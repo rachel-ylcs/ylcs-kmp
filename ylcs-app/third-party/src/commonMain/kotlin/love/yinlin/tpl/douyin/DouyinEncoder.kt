@@ -2,8 +2,8 @@ package love.yinlin.tpl.douyin
 
 import androidx.compose.runtime.Stable
 import io.ktor.http.encodeURLParameter
-import io.ktor.http.formUrlEncode
 import love.yinlin.concurrent.Mutex
+import love.yinlin.data.douyin.DouyinParameters
 import love.yinlin.extension.DateEx
 
 @Stable
@@ -66,8 +66,8 @@ object DouyinEncoder {
         return arr.concatToString()
     }
 
-    fun buildUrl(params: List<Pair<String, String>>): String {
-        val query = params.formUrlEncode()
-        return "${DouyinUrl.POST_URL}?${query}&a_bogus=${aBogus(query).encodeURLParameter()}"
+    fun buildUrl(baseUrl: String, params: DouyinParameters): String {
+        val query = params.encode()
+        return "$baseUrl?$query&a_bogus=${aBogus(query).encodeURLParameter()}"
     }
 }

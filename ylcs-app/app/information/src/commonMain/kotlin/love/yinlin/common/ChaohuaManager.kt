@@ -8,7 +8,7 @@ import love.yinlin.screen.ScreenChaohuaSettings
 import love.yinlin.tpl.weibo.WeiboAPI
 
 @Stable
-class ChaohuaManager : BasicWeiboManager() {
+object ChaohuaManager : BasicWeiboManager() {
     override val name: String = "超话"
     override val icon: ImageVector = Icons2.Chaohua
     override val level: APILevel = APILevel.STABLE

@@ -6,6 +6,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import love.yinlin.app
 import love.yinlin.compose.ds.DataSourceInformation
 import love.yinlin.compose.screen.BasicScreen
 import love.yinlin.compose.ui.floating.downloadPhotos
@@ -19,11 +20,13 @@ import love.yinlin.data.common.ThumbImage
 import love.yinlin.data.douyin.Douyin
 import love.yinlin.data.douyin.DouyinData
 import love.yinlin.data.douyin.DouyinMedia
-import love.yinlin.data.douyin.DouyinUserInfo
 import love.yinlin.data.information.DataValue
 import love.yinlin.data.information.UnifiedData
 import love.yinlin.data.information.UnifiedMedia
 import love.yinlin.data.information.UnifiedMessage
+import love.yinlin.data.information.UnifiedUserInfo
+import love.yinlin.extension.then
+import love.yinlin.screen.ScreenDouyinDetails
 import love.yinlin.screen.ScreenDouyinSettings
 import love.yinlin.screen.ScreenImagePreview
 import love.yinlin.screen.ScreenVideo
@@ -31,50 +34,59 @@ import love.yinlin.tpl.douyin.DouyinAPI
 import love.yinlin.tpl.douyin.DouyinCookie
 
 @Stable
-class DouyinManager : MessageManager<Douyin>() {
+object DouyinManager : MessageManager<Douyin>() {
     override val name: String = "抖音"
     override val icon: ImageVector = Icons2.Douyin
     override val level: APILevel = APILevel.ALPHA
 
-    companion object {
-        private var douyinCookie: DouyinCookie? = null
+    private var douyinCookie: DouyinCookie? = null
 
-        suspend fun fetchDouyinCookie(): DouyinCookie? {
-            val oldCookie = douyinCookie
-            if (oldCookie == null) {
-                val cookie = DouyinAPI.generateCookie()
-                douyinCookie = cookie
-                return cookie
-            }
-            return oldCookie
+    suspend fun fetchDouyinCookie(): DouyinCookie? {
+        val oldCookie = douyinCookie
+        if (oldCookie == null) {
+            val cookie = DouyinAPI.generateCookie()
+            douyinCookie = cookie
+            return cookie
         }
+        return oldCookie
+    }
 
-        internal fun resetDouyinCookies() {
-            douyinCookie = null
-        }
+    private fun resetDouyinCookies() {
+        douyinCookie = null
     }
 
     override suspend fun onNewData(flushContent: () -> Unit): Boolean {
-        val rachel = DouyinUserInfo.Default[0].id // 默认先银临
+        val users = app.config.douyinUsers.map { it.id }
+        if (users.isEmpty()) return false
 
         val cookie = fetchDouyinCookie()
-        if (cookie == null) {
-            items = []
-            return false
+        items = []
+        if (cookie == null) return false
+
+        // 批量更新
+        for (id in users) {
+            DouyinAPI.requestUserDouyin(id, cookie)?.then { result ->
+                items = (items + result).sortedDescending()
+                flushContent()
+            }
+            gridState.requestScrollToItem(0)
         }
-
-        val result = DouyinAPI.requestUserDouyin(rachel, cookie)
-        items = result?.sortedDescending() ?: []
-        gridState.requestScrollToItem(0)
-
         require(items.isNotEmpty()) { resetDouyinCookies() }
-
+        // 抖音只能加载一页，不能Loading
         return false
     }
 
     override suspend fun onMoreData(): Boolean = false // 不支持
 
     override fun BasicScreen.openSettings() = navigate(::ScreenDouyinSettings)
+
+    override fun BasicScreen.onMessageClick(message: UnifiedMessage) {
+        if (message is Douyin) navigate(::ScreenDouyinDetails, message)
+    }
+
+    override fun BasicScreen.onAvatarClick(user: UnifiedUserInfo) {
+
+    }
 
     @Composable
     override fun BasicScreen.MessageMediaLayout(modifier: Modifier, medias: List<UnifiedMedia>) {
@@ -84,7 +96,8 @@ class DouyinManager : MessageManager<Douyin>() {
             unique = true,
             onImageClick = { index, _ ->
                 navigate(::ScreenImagePreview, medias.map {
-                    ThumbImage(image = (it as DouyinMedia).image)
+                    val image = it as DouyinMedia
+                    ThumbImage(image = image.image, source = image.source)
                 }, index)
             },
             onVideoClick = { media ->

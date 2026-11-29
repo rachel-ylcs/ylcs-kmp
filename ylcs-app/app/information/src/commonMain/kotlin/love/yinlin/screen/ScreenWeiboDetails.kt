@@ -39,6 +39,26 @@ class ScreenWeiboDetails(private val weibo: Weibo) : Screen() {
         land(DataSourceInformation.CommonDownloadDialog)
     }
 
+    override val title: String = "微博详情"
+
+    override fun initialize() {
+        launch {
+            val cookie = BasicWeiboManager.fetchWeiboCookie()
+
+            supervisorScope {
+                this.launch {
+                    // 获取更多图片
+                    val newWeibo = WeiboAPI.requestWeiboDetails(weibo.id, cookie)
+                    if (newWeibo != null && newWeibo.medias.size > weibo.medias.size) actualWeibo = newWeibo
+                }
+                this.launch {
+                    // 获取评论
+                    comments = WeiboAPI.requestWeiboComment(weibo.id, cookie) ?: []
+                }
+            }
+        }
+    }
+
     @Composable
     private fun WeiboCommentCard(manager: BasicWeiboManager, modifier: Modifier, comment: WeiboComment) {
         Column(
@@ -126,26 +146,6 @@ class ScreenWeiboDetails(private val weibo: Weibo) : Screen() {
                             WeiboCommentCard(manager = manager, modifier = Modifier.fillMaxWidth(), comment = it)
                         }
                     }
-                }
-            }
-        }
-    }
-
-    override val title: String = "微博详情"
-
-    override fun initialize() {
-        launch {
-            val cookie = BasicWeiboManager.fetchWeiboCookie()
-
-            supervisorScope {
-                this.launch {
-                    // 获取更多图片
-                    val newWeibo = WeiboAPI.requestWeiboDetails(weibo.id, cookie)
-                    if (newWeibo != null && newWeibo.medias.size > weibo.medias.size) actualWeibo = newWeibo
-                }
-                this.launch {
-                    // 获取评论
-                    comments = WeiboAPI.requestWeiboComment(weibo.id, cookie) ?: emptyList()
                 }
             }
         }

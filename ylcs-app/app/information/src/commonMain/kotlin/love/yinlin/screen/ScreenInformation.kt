@@ -123,7 +123,7 @@ class ScreenInformation : BasicScreen() {
                             horizontalArrangement = Arrangement.spacedBy(Theme.padding.e),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            items(items = MessageType.entries, key = { it }) { type ->
+                            items(items = DataSourceInformation.sortedManagers, key = { it }) { type ->
                                 val manager: MessageManager<*> = DataSourceInformation.manager(type)
                                 val isSelected = currentManager == manager
 

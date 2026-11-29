@@ -12,6 +12,7 @@ import love.yinlin.extension.*
 import love.yinlin.foundation.NetClient
 import love.yinlin.foundation.http.NetCookie
 import love.yinlin.foundation.http.NetHeader
+import kotlin.collections.listOf
 import kotlin.time.Duration.Companion.milliseconds
 
 @Stable
@@ -41,7 +42,7 @@ object DouyinAPI {
                 for (picItem in pics) {
                     val pic = picItem.Object
                     val url = pic.arr("url_list").firstOrNull().StringNull ?: continue
-                    medias += DouyinMedia.Image(url)
+                    medias += DouyinMedia.Image(url, url)
                 }
             }
             else if ("video" in aweme) { // 视频
@@ -93,6 +94,30 @@ object DouyinAPI {
                 medias = extractMedias(aweme)
             )
         }
+
+        fun extractDouyinComment(comment: JsonObject): DouyinComment = DouyinComment(
+            id = comment["cid"].String,
+            user = extractUserInfo(comment.obj("user")),
+            time = ((comment["create_time"].LongNull ?: 0) * 1000).toLocalDateTime!!,
+            location = comment["ip_label"]?.StringNull ?: "IP未知",
+            content = comment["text"].StringNull ?: "",
+            medias = comment["image_list"].ArrayEmpty.map {
+                val image = it.Object
+                DouyinMedia.Image(
+                    image = image.obj("thumb_url").arr("url_list").first().String,
+                    source = image.obj("origin_url").arr("url_list").first().String
+                )
+            },
+            data = DouyinData(
+                recommendNum = 0,
+                commentNum = comment["reply_comment_total"].IntNull ?: comment["comment_reply_total"].IntNull ?: 0,
+                likeNum = comment["digg_count"].IntNull ?: 0,
+                admireNum = 0,
+                repostNum = 0,
+                collectNum = 0,
+            ),
+            replyToId = comment["reply_to_reply_id"]?.StringNull,
+        )
     }
 
     // ######## 相关API ########
@@ -104,14 +129,17 @@ object DouyinAPI {
         private val map = LinkedHashMap<String, String>()
         private val keepNames: Set<String> = ["__ac_nonce", "ttwid", "UIFID_TEMP"]
 
+        var webid: String = ""
+
         operator fun get(name: String): String? = map[name]
         operator fun set(name: String, value: String) { map[name] = value }
 
-        fun merge(respCookies: NetCookie) {
+        fun merge(respCookies: NetCookie, respHeaders: NetHeader) {
             for ([name, cookie] in respCookies) {
                 if (name !in keepNames) continue
                 if (!cookie.value.equals("deleted", ignoreCase = true)) map[name] = cookie.value
             }
+            webid = DouyinCookie.captureWebID(respHeaders) ?: return
         }
 
         fun asNetCookie(): NetCookie? = if (map.isEmpty()) null else NetCookie(map.map { [k, v] ->
@@ -128,7 +156,7 @@ object DouyinAPI {
         ]
         cookies = session.asNetCookie()
     }) {
-        session.merge(cookies)
+        session.merge(cookies, headers)
     } != null
 
     suspend fun generateCookie(): DouyinCookie? = catchingNull {
@@ -154,7 +182,8 @@ object DouyinAPI {
                                 msToken = DouyinEncoder.buildMsToken(),
                                 uifid = uifidTemp,
                                 acNonce = nonce,
-                                acSignature = acSignature
+                                acSignature = acSignature,
+                                webid = session.webid,
                             )
                         }
                     }
@@ -166,56 +195,32 @@ object DouyinAPI {
         null
     }
 
-    private fun userDouyinParameters(id: String, cookie: DouyinCookie): List<Pair<String, String>> = [
-        "device_platform" to "webapp",
-        "aid" to "6383",
-        "channel" to "channel_pc_web",
-        "pc_client_type" to "1",
-        "update_version_code" to "170400",
-        "version_code" to "170400",
-        "version_name" to "17.4.0",
-        "cookie_enabled" to "true",
-        "screen_width" to "1536",
-        "screen_height" to "864",
-        "browser_language" to "zh-CN",
-        "browser_platform" to "Win32",
-        "browser_name" to "Chrome",
-        "browser_version" to "120.0.0.0",
-        "browser_online" to "true",
-        "engine_name" to "Blink",
-        "engine_version" to "120.0.0.0",
-        "os_name" to "Windows",
-        "os_version" to "10",
-        "cpu_core_num" to "8",
-        "device_memory" to "8",
-        "platform" to "PC",
-        "support_h265" to "1",
-        "support_dash" to "1",
-        "sec_user_id" to id,
-        "max_cursor" to "0",
-        "count" to "18",
-        "locate_query" to "false",
-        "show_live_replay_strategy" to "1",
-        "need_time_list" to "1",
-        "time_list_query" to "0",
-        "whale_cut_token" to "",
-        "cut_version" to "1",
-        "publish_video_strategy_type" to "2",
-        "verifyFp" to cookie.fp,
-        "fp" to cookie.fp,
-        "msToken" to cookie.msToken
-    ]
+    private fun requestHeaders(referer: String): NetHeader = NetHeader(
+        HttpHeaders.UserAgent to DouyinEncoder.USER_AGENT,
+        HttpHeaders.Accept to "application/json, text/plain, */*",
+        HttpHeaders.Referrer to referer,
+        "x-tt-argus" to "1",
+    )
 
-    suspend fun requestUserDouyin(id: String, cookie: DouyinCookie): List<Douyin>? = NetClient.Common.request({
-        url = DouyinEncoder.buildUrl(userDouyinParameters(id, cookie))
-        headers = [
-            HttpHeaders.UserAgent to DouyinEncoder.USER_AGENT,
-            HttpHeaders.Referrer to DouyinUrl.userUrl(id),
-            "x-tt-argus" to "1",
-        ]
+    suspend fun requestUserDouyin(id: String, cookie: DouyinCookie): List<Douyin>? = NetClient.Common.request<JsonObject, List<Douyin>>({
+        url = DouyinEncoder.buildUrl(DouyinUrl.POST_URL, DouyinParameters([
+            "sec_user_id" to id,
+            "max_cursor" to "0",
+            "count" to "18",
+            "locate_query" to "false",
+            "show_live_replay_strategy" to "1",
+            "need_time_list" to "1",
+            "time_list_query" to "0",
+            "whale_cut_token" to "",
+            "cut_version" to "1",
+            "publish_video_strategy_type" to "2",
+        ]) + DouyinParameters.Common + cookie.asParameters)
+        headers = requestHeaders(DouyinUrl.userUrl(id))
         cookies = cookie.asCookies
-    }) { json: JsonObject ->
-        val awemeList = json.arr("aweme_list")
+    }) {
+        DouyinCookie.captureWebID(headers)?.then { cookie.webid = it }
+
+        val awemeList = body.arr("aweme_list")
         val items: MutableList<Douyin> = []
         for (item in awemeList) {
             catching {
@@ -225,9 +230,28 @@ object DouyinAPI {
         items
     }
 
-    suspend fun requestDouyinDetails(id: String, cookie: DouyinCookie) = NetClient.Common.request({
+    suspend fun requestDouyinComments(awemeId: String, cookie: DouyinCookie, cursor: Int = 0, count: Int = 50) = NetClient.Common.request<JsonObject, List<DouyinComment>>({
+        url = DouyinEncoder.buildUrl(DouyinUrl.COMMENT_URL, DouyinParameters([
+            "aweme_id" to awemeId,
+            "cursor" to cursor.toString(),
+            "count" to count.toString(),
+            "item_type" to "0",
+            "whale_cut_token" to "",
+            "cut_version" to "1",
+            "rcFT" to "",
+        ]) + DouyinParameters.Common + cookie.asParameters)
+        headers = requestHeaders(DouyinUrl.videoUrl(awemeId))
+        cookies = cookie.asCookies
+    }) {
+        DouyinCookie.captureWebID(headers)?.then { cookie.webid = it }
 
-    }) { json: JsonObject ->
-        json
+        val comments = body.arr("comments")
+        val items: MutableList<DouyinComment> = []
+        for (item in comments) {
+            catching {
+                items += Fetcher.extractDouyinComment(item.Object)
+            }
+        }
+        items
     }
 }

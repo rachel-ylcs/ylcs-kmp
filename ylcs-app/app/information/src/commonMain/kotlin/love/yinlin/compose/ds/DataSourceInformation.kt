@@ -9,12 +9,16 @@ import love.yinlin.compose.ui.floating.DialogDownload
 object DataSourceInformation {
     @PublishedApi
     internal val managers = mapOf(
-        MessageType.Weibo to WeiboManager(),
-        MessageType.Chaohua to ChaohuaManager(),
-        MessageType.Bilibili to BilibiliManager(),
-        MessageType.Douyin to DouyinManager(),
-        MessageType.RedBook to RedBookManager()
+        MessageType.Weibo to WeiboManager,
+        MessageType.Chaohua to ChaohuaManager,
+        MessageType.Bilibili to BilibiliManager,
+        MessageType.Douyin to DouyinManager,
+        MessageType.RedBook to RedBookManager,
     )
+
+    internal val sortedManagers = managers.map { [type, manager] ->
+        manager.level to type
+    }.sortedByDescending { [level, _] -> level.value }.map { [_, type] -> type }
 
     inline fun <reified M : MessageManager<*>> manager(type: MessageType): M = managers[type] as M
 

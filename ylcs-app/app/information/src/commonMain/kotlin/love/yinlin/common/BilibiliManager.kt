@@ -30,30 +30,28 @@ import love.yinlin.tpl.bilibili.BilibiliCookie
 import love.yinlin.tpl.bilibili.bilibiliRichTextToRichString
 
 @Stable
-class BilibiliManager : MessageManager<Bilibili>() {
-    companion object {
-        private var bilibiliCookie: BilibiliCookie? = null
-
-        suspend fun fetchBilibiliCookie(): BilibiliCookie? {
-            val oldCookie = bilibiliCookie
-            if (oldCookie == null) {
-                val cookie = BilibiliAPI.generateCookie()
-                bilibiliCookie = cookie
-                return cookie
-            }
-            return oldCookie
-        }
-
-        private fun resetBilibiliCookies() {
-            bilibiliCookie = null
-        }
-    }
-
+object BilibiliManager : MessageManager<Bilibili>() {
     override val name: String = "哔哩哔哩"
     override val icon: ImageVector = Icons2.Bilibili
     override val level: APILevel = APILevel.BETA
 
+    private var bilibiliCookie: BilibiliCookie? = null
+
     private var currentOffset: String? = null
+
+    suspend fun fetchBilibiliCookie(): BilibiliCookie? {
+        val oldCookie = bilibiliCookie
+        if (oldCookie == null) {
+            val cookie = BilibiliAPI.generateCookie()
+            bilibiliCookie = cookie
+            return cookie
+        }
+        return oldCookie
+    }
+
+    private fun resetBilibiliCookies() {
+        bilibiliCookie = null
+    }
 
     override suspend fun onNewData(flushContent: () -> Unit): Boolean {
         val cookie = fetchBilibiliCookie() ?: return false

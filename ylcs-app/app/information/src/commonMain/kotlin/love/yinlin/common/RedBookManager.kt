@@ -25,7 +25,7 @@ import love.yinlin.screen.ScreenRedBookSettings
 import love.yinlin.tpl.redbook.RedBookAPI
 
 @Stable
-class RedBookManager : MessageManager<RedBook>() {
+object RedBookManager : MessageManager<RedBook>() {
     override val name: String = "小红书"
     override val icon: ImageVector = Icons2.RedBook
     override val level: APILevel = APILevel.ALPHA

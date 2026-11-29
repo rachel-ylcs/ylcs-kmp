@@ -10,7 +10,7 @@ import love.yinlin.screen.ScreenWeiboSettings
 import love.yinlin.tpl.weibo.WeiboAPI
 
 @Stable
-class WeiboManager : BasicWeiboManager() {
+object WeiboManager : BasicWeiboManager() {
     override val name: String = "微博"
     override val icon: ImageVector = Icons2.Weibo
     override val level: APILevel = APILevel.STABLE

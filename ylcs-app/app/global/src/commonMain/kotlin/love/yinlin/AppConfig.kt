@@ -11,6 +11,7 @@ import love.yinlin.data.weibo.WeiboUserInfo
 import love.yinlin.compose.config.Config
 import love.yinlin.data.config.AnimationSpeedConfig
 import love.yinlin.data.config.FontScaleConfig
+import love.yinlin.data.douyin.DouyinUserInfo
 import love.yinlin.foundation.kv.KV
 import love.yinlin.media.lyrics.LyricsEngineConfig
 import love.yinlin.media.lyrics.LyricsEngineType
@@ -28,10 +29,12 @@ class AppConfig(kv: KV) : Config(kv) {
     // 悬浮提示
     var enabledTip by booleanState(false)
 
-    /* ------------------  微博  ------------------ */
+    /* ------------------  资讯  ------------------ */
 
-    // 微博用户
+    // Weibo 用户
     val weiboUsers by listState { WeiboUserInfo.Default }
+    // Douyin 用户
+    val douyinUsers by listState { DouyinUserInfo.Default }
 
     /* ------------------  听歌  ------------------ */
 
