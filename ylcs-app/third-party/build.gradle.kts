@@ -24,6 +24,7 @@ rachel {
                     projects.ylcsModule.foundation.network,
 
                     libs.compose.runtime,
+                    libs.compose.resources,
 
                     ExportLib,
                     projects.ylcsApp.mod,

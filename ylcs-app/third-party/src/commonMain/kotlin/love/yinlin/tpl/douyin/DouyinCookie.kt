@@ -11,6 +11,8 @@ data class DouyinCookie(
     val fp: String,
     val msToken: String,
     val uifid: String,
+    val acNonce: String = "",
+    val acSignature: String = "",
 ) {
     val asCookies: NetCookie = NetCookie([
         Cookie("ttwid", ttwid, encoding = CookieEncoding.RAW),
@@ -18,5 +20,7 @@ data class DouyinCookie(
         Cookie("msToken", msToken, encoding = CookieEncoding.RAW),
         Cookie("UIFID_TEMP", uifid, encoding = CookieEncoding.RAW),
         Cookie("UIFID", uifid, encoding = CookieEncoding.RAW),
+        Cookie("__ac_nonce", acNonce, encoding = CookieEncoding.RAW),
+        Cookie("__ac_signature", acSignature, encoding = CookieEncoding.RAW),
     ])
 }
