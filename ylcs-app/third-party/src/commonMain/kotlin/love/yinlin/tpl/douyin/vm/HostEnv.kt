@@ -10,12 +10,19 @@ interface HostEnv {
 
     /**
      * 依赖数组（对应 acrawler.js 末尾 _$jsvmprt 的第二个参数 e）
+     *
      * VM 通过 scope 索引访问这些宿主对象：
+     *
      * [0]=undefined [1]=exports [2]=module [3]=define [4]=Object [5]=undefined [6]=TypeError
+     *
      * [7]=document [8]=InstallTrigger [9]=safari [10]=Date [11]=Math [12]=navigator [13]=location
+     *
      * [14]=history [15]=Image [16]=console [17]=PluginArray [18]=indexedDB [19]=DOMException
+     *
      * [20]=parseInt [21]=String [22]=Array [23]=Error [24]=JSON [25]=Promise [26]=WebSocket
+     *
      * [27]=eval [28]=setTimeout [29]=encodeURIComponent [30]=encodeURI [31]=Request [32]=Headers
+     *
      * [33]=decodeURIComponent [34]=RegExp
      */
     val deps: List<Any?>

@@ -1,5 +1,6 @@
 package love.yinlin.tpl.douyin.vm
 
+import love.yinlin.io.ByteArrayIO
 import kotlin.math.floor
 
 /**
@@ -8,10 +9,15 @@ import kotlin.math.floor
  * 精确对应 acrawler.js 内嵌的 `_$jsvmprt`（interp_readable.js）
  */
 @Suppress("PrivatePropertyName", "SpellCheckingInspection", "LocalVariableName", "UNUSED_PARAMETER")
-class JsVm(private val bc: String, private val env: HostEnv) {
+class JsVm private constructor(private val bc: ByteArrayIO, private val env: HostEnv) {
+    constructor(bc: String, env: HostEnv) : this(bc.hexToByteArray(), env)
+
+    internal constructor(bc: ByteArray, env: HostEnv) : this(ByteArrayIO(bc), env)
+
     // 常量池
     private val ip: MutableList<Int> = []
     private val iq: MutableList<IntArray> = []
+    private val constantStrings: Array<String?>
 
     // 头部字段
     private var rKey = 0
@@ -42,13 +48,14 @@ class JsVm(private val bc: String, private val env: HostEnv) {
 
     init {
         parseHeader()
+        constantStrings = arrayOfNulls(iq.size)
     }
 
     // ============ 头部解析 ============
     private fun parseHeader() {
         // magic 校验（8 字节 = 16 hex 字符）
         val sb = StringBuilder()
-        for (c in 0 ..< 8) sb.append(parseInt2(bc, 2 * c).toChar())
+        for (c in 0 ..< 8) sb.append(readUnsignedByte(bc, 2 * c).toChar())
         require(sb.toString() == "HNOJ@?RC") { "error magic number $sb" }
         var m = 16
         // 读 1 字节（跳过）
@@ -57,17 +64,17 @@ class JsVm(private val bc: String, private val env: HostEnv) {
         rKey = 0
         for (w in 0 ..< 4) {
             val s = m + 2 * w
-            val x = parseInt2(bc, s)
+            val x = readUnsignedByte(bc, s)
             rKey += (x and 3) shl (2 * w)
         }
         m += 16
         m += 8
-        val z = parseInt8(bc, m) // 主段长度
+        val z = readInt(bc, m) // 主段长度
         Olen = z
         E = m + 8 // 主段起始
         m += 8
         m += z
-        val j = parseInt4(bc, m) // 常量池数量
+        val j = readUnsignedShort(bc, m) // 常量池数量
         m += 4
         // 解码常量池
         for (_ in 0 ..< j) {
@@ -85,52 +92,41 @@ class JsVm(private val bc: String, private val env: HostEnv) {
         }
     }
 
-    private fun parseInt2(b: String, e: Int): Int = b[e].digitToInt(16) * 16 + b[e + 1].digitToInt(16)
+    // 指令、跳转和缓存键沿用 VM 的 hex 字符偏移，读取时统一换算为字节索引。
+    private fun readUnsignedByte(b: ByteArrayIO, hexOffset: Int): Int = b.readUByte(hexOffset / 2).toInt()
 
-    private fun parseInt4(b: String, e: Int): Int = parseInt2(b, e) * 256 + parseInt2(b, e + 2)
+    private fun readUnsignedShort(b: ByteArrayIO, hexOffset: Int): Int = b.readUShort(hexOffset / 2).toInt()
 
-    private fun parseInt8(b: String, e: Int): Int = parseInt2(b, e) * 16777216 + parseInt2(b, e + 2) * 65536 + parseInt2(b, e + 4) * 256 + parseInt2(b, e + 6)
+    private fun readSignedByte(b: ByteArrayIO, hexOffset: Int): Int = b.readByte(hexOffset / 2).toInt()
+
+    private fun readSignedShort(b: ByteArrayIO, hexOffset: Int): Int = b.readShort(hexOffset / 2).toInt()
+
+    private fun readInt(b: ByteArrayIO, hexOffset: Int): Int = b.readInt(hexOffset / 2)
 
     /** 变长整数（l 函数）。返回 (长度, 值)，长度单位是字节。 */
-    private fun readVarInt(b: String, e: Int): Pair<Int, Int> {
-        var d = parseInt2(b, e)  // 读 1 字节（2 hex 字符）
+    private fun readVarInt(b: ByteArrayIO, e: Int): Pair<Int, Int> {
+        var d = readUnsignedByte(b, e)  // 读 1 字节（2 hex 字符）
         if ((d shr 7) == 0) return 1 to d
         if ((d shr 6) == 2) {
-            val c = parseInt2(b, e + 2)
+            val c = readUnsignedByte(b, e + 2)
             d = d and 63
             d = (d shl 8) + c
             return 2 to d
         }
-        val n = parseInt2(b, e + 2)
-        val i2 = parseInt2(b, e + 4)
+        val n = readUnsignedByte(b, e + 2)
+        val i2 = readUnsignedByte(b, e + 4)
         d = d and 63
         d = (d shl 16) + (n shl 8) + i2
         return 3 to d
     }
 
-    private fun readU8(b: String, e: Int): Int {
-        val f = parseInt2(b, e)
-        return if (f > 127) f - 256 else f
-    }
-
-    private fun readS16(b: String, e: Int): Int {
-        val f = parseInt4(b, e)
-        return if (f > 32767) f - 65536 else f
-    }
-
-    private fun readP8(b: String, e: Int): Int {
-        // JS: f = parseInt(...8hex)
-        // f = f > 2147483647 ? 0+f : f  —— 实际保持 32 位有符号语义
-        val f = parseInt2(b, e) * 16777216 + parseInt2(b, e + 2) * 65536 + parseInt2(b, e + 4) * 256 + parseInt2(b, e + 6)
-        return f
-    }
-
     /** 常量池字符串。 */
     private fun cpStr(z: Int): String {
+        constantStrings[z]?.let { return it }
         val range = iq[z]
         return buildString(range[1] - range[0]) {
             for (p in range[0] ..< range[1]) append((rKey xor ip[p]).toChar())
-        }
+        }.also { constantStrings[z] = it }
     }
 
     // ============ 入口 ============
@@ -222,7 +218,7 @@ class JsVm(private val bc: String, private val env: HostEnv) {
     }
 
     // ============ K 函数 ============
-    private fun kCall(b: String, e: Int, f: Int, a: List<Any?>, d: JsObject?, c: Any?, n: Any?, iFlag: Int): Any? {
+    private fun kCall(b: ByteArrayIO, e: Int, f: Int, a: List<Any?>, d: JsObject?, c: Any?, n: Any?, iFlag: Int): Any? {
         if (d != null && d["d"] == null) {
             d["d"] = 0
             d["$0"] = d
@@ -246,35 +242,35 @@ class JsVm(private val bc: String, private val env: HostEnv) {
     }
 
     /** F 函数：第二遍预解析（缓存 opcode 与立即数）。 */
-    private fun fResolve(b: String, e: Int, f: Int) {
+    private fun fResolve(b: ByteArrayIO, e: Int, f: Int) {
         var a = e
         while (a < e + f) {
-            val d = parseInt2(b, a)
+            val d = readUnsignedByte(b, a)
             B[a] = d
             a += 2
             when (d) {
                 72 -> {
-                    W[a] = readU8(b, a)
+                    W[a] = readSignedByte(b, a)
                     a += 2
                 }
                 5, 6, 70, 22, 23, 37, 73 -> {
-                    W[a] = readS16(b, a)
+                    W[a] = readSignedShort(b, a)
                     a += 4
                 }
                 74 -> {
-                    W[a] = readP8(b, a)
+                    W[a] = readInt(b, a)
                     a += 8
                 }
                 11, 12, 24, 26, 27, 31 -> {
-                    W[a] = parseInt2(b, a)
+                    W[a] = readUnsignedByte(b, a)
                     a += 2
                 }
                 10 -> {
-                    W[a] = parseInt4(b, a)
+                    W[a] = readUnsignedShort(b, a)
                     a += 4
                 }
                 2, 29, 30, 20 -> {
-                    W[a] = parseInt4(b, a)
+                    W[a] = readUnsignedShort(b, a)
                     a += 4
                 }
             }
@@ -284,7 +280,7 @@ class JsVm(private val bc: String, private val env: HostEnv) {
     // ============ G 解释器 ============
     // 对应原 JS：function G(b,e,f,a,c,l,m,I)
     // a=unused, c=scope, l=this, m=C-init, I=iFlag
-    private fun gCall(b: String, e: Int, f: Int, unused: Int, scope: JsObject?, thisArg: Any?, mParam: Any?, iFlag: Int): Pair<Int, Any?> {
+    private fun gCall(b: ByteArrayIO, e: Int, f: Int, unused: Int, scope: JsObject?, thisArg: Any?, mParam: Any?, iFlag: Int): Pair<Int, Any?> {
         var l = thisArg // this（对应原 l）
         if (l == null) l = this
         var C: Any? = null
@@ -322,7 +318,7 @@ class JsVm(private val bc: String, private val env: HostEnv) {
         // 主循环（第一遍 + 第二遍合一，通过 iFlag/I 判断读源）
         while (O < E) {
             instrCount++
-            val j = if (I != 0) B[O]!! else parseInt2(b, O)
+            val j = if (I != 0) B[O]!! else readUnsignedByte(b, O)
             O += 2
             var x = 13 * j % 241
             var A = x and 3
@@ -353,7 +349,7 @@ class JsVm(private val bc: String, private val env: HostEnv) {
                         }
                         av > 7 -> {
                             C = pop()
-                            val z = if (I != 0) W[O]!! else parseInt4(b, O)
+                            val z = if (I != 0) W[O]!! else readUnsignedShort(b, O)
                             val key = cpStr(z)
                             O += 4
                             val obj = pop()
@@ -405,7 +401,7 @@ class JsVm(private val bc: String, private val env: HostEnv) {
                     val av = x
                     when {
                         av > 14 -> {
-                            val z = if (I != 0) W[O]!! else readS16(b, O)
+                            val z = if (I != 0) W[O]!! else readSignedShort(b, O)
                             val U = JsFunc()
                             U.c = O + 4
                             U.l = z - 2
@@ -461,7 +457,7 @@ class JsVm(private val bc: String, private val env: HostEnv) {
                             setTop(jsAnd(S[R], C))
                         }
                         av > 5 -> {
-                            val z = if (I != 0) W[O]!! else parseInt2(b, O)
+                            val z = if (I != 0) W[O]!! else readUnsignedByte(b, O)
                             O += 2
                             val obj = S[R - z]
                             val args = if (z == 0) [] else S.slice(R - z + 1 .. R)
@@ -469,7 +465,7 @@ class JsVm(private val bc: String, private val env: HostEnv) {
                             R -= z
                         }
                         av > 3 -> {
-                            val z = if (I != 0) W[O]!! else readS16(b, O)
+                            val z = if (I != 0) W[O]!! else readSignedShort(b, O)
                             var caught = false
                             var handled: Pair<Int, Any?>? = null
                             val cur = if (o in t.indices) t[o] else null
@@ -504,7 +500,7 @@ class JsVm(private val bc: String, private val env: HostEnv) {
                     val av = x
                     when {
                         av > 12 -> {
-                            push(if (I != 0) W[O]!! else readU8(b, O))
+                            push(if (I != 0) W[O]!! else readSignedByte(b, O))
                             O += 2
                         }
                         av > 10 -> {
@@ -512,7 +508,7 @@ class JsVm(private val bc: String, private val env: HostEnv) {
                             setTop(jsShl(S[R], C))
                         }
                         av > 8 -> {
-                            val z = if (I != 0) W[O]!! else parseInt4(b, O)
+                            val z = if (I != 0) W[O]!! else readUnsignedShort(b, O)
                             val key = cpStr(z)
                             O += 4
                             setTop(getProp(S[R], key))
@@ -563,7 +559,7 @@ class JsVm(private val bc: String, private val env: HostEnv) {
                             setTop(jsDiv(S[R], C))
                         }
                         av > 1 -> {
-                            val z = if (I != 0) W[O]!! else readS16(b, O)
+                            val z = if (I != 0) W[O]!! else readSignedShort(b, O)
                             if (z < 0) {
                                 I = 1
                                 fResolve(b, e, 2 * f)
@@ -589,13 +585,13 @@ class JsVm(private val bc: String, private val env: HostEnv) {
                             setTop(jsOr(S[R], C))
                         }
                         av > 5 -> {
-                            val z = if (I != 0) W[O]!! else parseInt2(b, O)
+                            val z = if (I != 0) W[O]!! else readUnsignedByte(b, O)
                             O += 2
                             push(scope?.get("$$z"))
                         }
                         av > 3 -> {
                             // 原：t[o][0]&&!t[o][2] ? t[o][1]=[O+4,z-3] : t[o++]=[0,[O+4,z-3],0]
-                            val z = if (I != 0) W[O]!! else readS16(b, O)
+                            val z = if (I != 0) W[O]!! else readSignedShort(b, O)
                             val cur = if (o in t.indices) t[o] else null
                             if (cur != null && cur.hasTry() && cur.flag == 0) {
                                 cur.catchOff = O + 4
@@ -617,7 +613,7 @@ class JsVm(private val bc: String, private val env: HostEnv) {
                     val av = x
                     when {
                         av < 2 -> {
-                            val z = if (I != 0) W[O]!! else parseInt4(b, O)
+                            val z = if (I != 0) W[O]!! else readUnsignedShort(b, O)
                             push(cpStr(z))
                             O += 4
                         }
@@ -627,7 +623,7 @@ class JsVm(private val bc: String, private val env: HostEnv) {
                                 O += 4
                             }
                             else {
-                                val z = if (I != 0) W[O]!! else readS16(b, O)
+                                val z = if (I != 0) W[O]!! else readSignedShort(b, O)
                                 if (I == 0 && z < 0) {
                                     I = 1
                                     fResolve(b, e, 2 * f)
@@ -677,7 +673,7 @@ class JsVm(private val bc: String, private val env: HostEnv) {
                             S[R] = S[R] == 1
                         }
                         av < 9 -> {
-                            val z = if (I != 0) W[O]!! else parseInt4(b, O)
+                            val z = if (I != 0) W[O]!! else readUnsignedShort(b, O)
                             O += 4
                             val qq = R + 1
                             R -= z - 1
@@ -685,7 +681,7 @@ class JsVm(private val bc: String, private val env: HostEnv) {
                             S[R] = if (z != 0) S.slice(R.coerceAtLeast(0) ..< qq.coerceAtLeast(R.coerceAtLeast(0))).toMutableList() else mutableListOf()
                         }
                         av < 11 -> {
-                            val z = if (I != 0) W[O]!! else parseInt2(b, O)
+                            val z = if (I != 0) W[O]!! else readUnsignedByte(b, O)
                             O += 2
                             C = pop()
                             scope?.set(z, C)
@@ -695,7 +691,7 @@ class JsVm(private val bc: String, private val env: HostEnv) {
                             setTop(jsShr(S[R], C))
                         }
                         av < 15 -> {
-                            push(if (I != 0) W[O]!! else readS16(b, O))
+                            push(if (I != 0) W[O]!! else readSignedShort(b, O))
                             O += 4
                         }
                     }
@@ -709,7 +705,7 @@ class JsVm(private val bc: String, private val env: HostEnv) {
                     val av = x
                     when {
                         av > 13 -> {
-                            push(if (I != 0) W[O]!! else readP8(b, O))
+                            push(if (I != 0) W[O]!! else readInt(b, O))
                             O += 8
                         }
                         av > 11 -> {
@@ -718,7 +714,7 @@ class JsVm(private val bc: String, private val env: HostEnv) {
                         }
                         av > 9 -> push(true)
                         av > 7 -> {
-                            val z = if (I != 0) W[O]!! else parseInt2(b, O)
+                            val z = if (I != 0) W[O]!! else readUnsignedByte(b, O)
                             O += 2
                             setTop(getProp(S[R], z))
                         }
@@ -734,7 +730,7 @@ class JsVm(private val bc: String, private val env: HostEnv) {
                     when {
                         av > 10 -> {
                             // 原：t[++o]=[[O+4,z-3],0,0]（finally 标记）
-                            val z = if (I != 0) W[O]!! else readS16(b, O)
+                            val z = if (I != 0) W[O]!! else readSignedShort(b, O)
                             val e2 = TryEntry()
                             e2.tryOff = O + 4
                             e2.tryLen = z - 3
@@ -772,7 +768,7 @@ class JsVm(private val bc: String, private val env: HostEnv) {
                             })
                         }
                         av < 5 -> {
-                            val z = if (I != 0) W[O]!! else parseInt2(b, O)
+                            val z = if (I != 0) W[O]!! else readUnsignedByte(b, O)
                             O += 2
                             push(scope?.get(z))
                         }
@@ -802,7 +798,7 @@ class JsVm(private val bc: String, private val env: HostEnv) {
                             setTop(jsSub(S[R], C))
                         }
                         av > 0 -> {
-                            val z = if (I != 0) W[O]!! else parseInt4(b, O)
+                            val z = if (I != 0) W[O]!! else readUnsignedShort(b, O)
                             val s = cpStr(z)
                             O += 4
                             push(s.toDoubleOrNull() ?: 0.0)

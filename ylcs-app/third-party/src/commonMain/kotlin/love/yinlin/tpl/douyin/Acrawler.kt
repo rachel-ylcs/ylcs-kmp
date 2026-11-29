@@ -10,13 +10,8 @@ import kotlin.random.Random
 
 class Acrawler private constructor(
     private val vm: JsVm,
-    private val acrawlerObj: JsObject,
+    private val acrawlerObj: JsObject
 ) {
-    /**
-     * 计算 `__ac_signature`。
-     * @param url 请求 URL（通常空字符串 ""）
-     * @param nonce `__ac_nonce` cookie 值
-     */
     fun sign(url: String, nonce: String): String {
         val signFn = acrawlerObj["sign"]
         check(signFn is JsFunc) { "sign 不是 VM 函数" }
@@ -35,15 +30,13 @@ class Acrawler private constructor(
     }
 
     companion object {
-        private const val BYTECODE_PATH = "files/acrawler.bin"
-
         suspend fun create(
             userAgent: String,
             clock: () -> Long = { DateEx.CurrentLong },
             random: () -> Double = { Random.nextDouble() },
         ): Acrawler {
             val env = BrowserEnv(userAgent, clock, random)
-            val vm = JsVm(Res.readBytes(BYTECODE_PATH).toHexString(), env)
+            val vm = JsVm(Res.readBytes("files/acrawler.bin"), env)
             vm.run()
             return Acrawler(vm, env.exportsObj)
         }
