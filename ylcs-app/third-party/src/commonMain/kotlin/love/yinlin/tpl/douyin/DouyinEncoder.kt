@@ -66,50 +66,8 @@ object DouyinEncoder {
         return arr.concatToString()
     }
 
-    private fun queryParams(id: String, cookie: DouyinCookie): List<Pair<String, String>> = [
-        "device_platform" to "webapp",
-        "aid" to "6383",
-        "channel" to "channel_pc_web",
-        "pc_client_type" to "1",
-        "update_version_code" to "170400",
-        "version_code" to "170400",
-        "version_name" to "17.4.0",
-        "cookie_enabled" to "true",
-        "screen_width" to "1536",
-        "screen_height" to "864",
-        "browser_language" to "zh-CN",
-        "browser_platform" to "Win32",
-        "browser_name" to "Chrome",
-        "browser_version" to "120.0.0.0",
-        "browser_online" to "true",
-        "engine_name" to "Blink",
-        "engine_version" to "120.0.0.0",
-        "os_name" to "Windows",
-        "os_version" to "10",
-        "cpu_core_num" to "8",
-        "device_memory" to "8",
-        "platform" to "PC",
-        "support_h265" to "1",
-        "support_dash" to "1",
-        "sec_user_id" to id,
-        "max_cursor" to "0",
-        "count" to "18",
-        "locate_query" to "false",
-        "show_live_replay_strategy" to "1",
-        "need_time_list" to "1",
-        "time_list_query" to "0",
-        "whale_cut_token" to "",
-        "cut_version" to "1",
-        "publish_video_strategy_type" to "2",
-        "verifyFp" to cookie.fp,
-        "fp" to cookie.fp,
-        "msToken" to cookie.msToken
-    ]
-
-    internal fun buildQuery(id: String, cookie: DouyinCookie): String = queryParams(id, cookie).formUrlEncode()
-
-    fun buildUrl(id: String, cookie: DouyinCookie): String {
-        val query = buildQuery(id, cookie)
+    fun buildUrl(params: List<Pair<String, String>>): String {
+        val query = params.formUrlEncode()
         return "${DouyinUrl.POST_URL}?${query}&a_bogus=${aBogus(query).encodeURLParameter()}"
     }
 }

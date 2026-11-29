@@ -30,7 +30,7 @@ class WeiboManager : BasicWeiboManager() {
             }
             gridState.requestScrollToItem(0)
         }
-        require(items.isNotEmpty()) { resetWeiboCookies() }
+        require(items.isNotEmpty()) { resetWeiboCookie() }
         // 微博只能加载一页，不能Loading
         return false
     }

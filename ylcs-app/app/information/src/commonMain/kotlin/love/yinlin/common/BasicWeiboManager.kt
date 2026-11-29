@@ -53,7 +53,7 @@ abstract class BasicWeiboManager : MessageManager<Weibo>() {
             return oldCookie
         }
 
-        internal fun resetWeiboCookies() {
+        internal fun resetWeiboCookie() {
             weiboCookie = null
         }
     }

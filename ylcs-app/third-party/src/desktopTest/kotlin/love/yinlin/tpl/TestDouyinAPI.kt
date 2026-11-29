@@ -56,11 +56,6 @@ class TestDouyinAPI {
     }
 
     @Test
-    fun testQueryEncoding() {
-        assertEquals(frozenQuery, DouyinEncoder.buildQuery(secUid, cookie))
-    }
-
-    @Test
     fun testABogusFrozen() {
         val actual = DouyinEncoder.aBogus(frozenQuery, { frozenRandom }, { frozenTime })
         assertEquals(frozenABogus, actual)

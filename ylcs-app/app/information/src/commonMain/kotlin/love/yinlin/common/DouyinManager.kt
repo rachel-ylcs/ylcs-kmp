@@ -28,6 +28,7 @@ import love.yinlin.screen.ScreenDouyinSettings
 import love.yinlin.screen.ScreenImagePreview
 import love.yinlin.screen.ScreenVideo
 import love.yinlin.tpl.douyin.DouyinAPI
+import love.yinlin.tpl.douyin.DouyinCookie
 
 @Stable
 class DouyinManager : MessageManager<Douyin>() {
@@ -35,12 +36,38 @@ class DouyinManager : MessageManager<Douyin>() {
     override val icon: ImageVector = Icons2.Douyin
     override val level: APILevel = APILevel.ALPHA
 
+    companion object {
+        private var douyinCookie: DouyinCookie? = null
+
+        suspend fun fetchDouyinCookie(): DouyinCookie? {
+            val oldCookie = douyinCookie
+            if (oldCookie == null) {
+                val cookie = DouyinAPI.generateCookie()
+                douyinCookie = cookie
+                return cookie
+            }
+            return oldCookie
+        }
+
+        internal fun resetDouyinCookies() {
+            douyinCookie = null
+        }
+    }
+
     override suspend fun onNewData(flushContent: () -> Unit): Boolean {
-        val cookie = DouyinAPI.generateCookie()
         val rachel = DouyinUserInfo.Default[0].id // 默认先银临
+
+        val cookie = fetchDouyinCookie()
+        if (cookie == null) {
+            items = []
+            return false
+        }
 
         val result = DouyinAPI.requestUserDouyin(rachel, cookie)
         items = result?.sortedDescending() ?: []
+        gridState.requestScrollToItem(0)
+
+        require(items.isNotEmpty()) { resetDouyinCookies() }
 
         return false
     }

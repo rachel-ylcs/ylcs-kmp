@@ -19,7 +19,7 @@ class ChaohuaManager : BasicWeiboManager() {
         val cookie = fetchWeiboCookie()
 
         val result = WeiboAPI.requestChaohua(1, cookie)
-        require(!result.isNullOrEmpty()) { resetWeiboCookies() }
+        require(!result.isNullOrEmpty()) { resetWeiboCookie() }
         currentPage = 1
         items = result
         // 超话始终都能加载新的内容
@@ -31,7 +31,7 @@ class ChaohuaManager : BasicWeiboManager() {
 
         val newPage = currentPage + 1
         val result = WeiboAPI.requestChaohua(newPage, cookie)
-        require(result != null) { resetWeiboCookies() }
+        require(result != null) { resetWeiboCookie() }
         currentPage = newPage
         items = items + result
         return true
