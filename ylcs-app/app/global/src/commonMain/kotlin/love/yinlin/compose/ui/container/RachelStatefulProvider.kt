@@ -19,6 +19,7 @@ import love.yinlin.compose.ui.input.PrimaryButton
 import love.yinlin.compose.ui.input.SecondaryButton
 import love.yinlin.compose.ui.text.Text
 import love.yinlin.extension.catchingDefault
+import love.yinlin.extension.cleaning
 
 class RachelStatefulProvider(
     initStatus: StatefulStatus = StatefulStatus.Empty,
@@ -37,8 +38,12 @@ class RachelStatefulProvider(
     suspend inline fun withLoading(loading: Boolean = true, block: suspend () -> Boolean) {
         if (status != StatefulStatus.Loading) {
             if (loading) status = StatefulStatus.Loading
-            status = catchingDefault(StatefulStatus.NetworkError) {
-                if (block()) StatefulStatus.Content else StatefulStatus.Empty
+            status = cleaning({
+                catchingDefault(StatefulStatus.NetworkError) {
+                    if (block()) StatefulStatus.Content else StatefulStatus.Empty
+                }
+            }) {
+                if (status == StatefulStatus.Loading) status = StatefulStatus.NetworkError
             }
         }
     }

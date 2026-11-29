@@ -43,6 +43,7 @@ abstract class RachelApplication(context: PlatformContext) : AbstractRachelAppli
             screen(::ScreenChaohuaSettings)
             screen(::ScreenDouyinSettings)
             screen(::ScreenDouyinDetails)
+            screen(::ScreenDouyinUser)
             screen(::ScreenRedBookSettings)
             screen(::ScreenBilibiliSettings)
 

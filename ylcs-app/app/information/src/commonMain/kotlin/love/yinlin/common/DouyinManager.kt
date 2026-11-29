@@ -28,6 +28,7 @@ import love.yinlin.data.information.UnifiedUserInfo
 import love.yinlin.extension.then
 import love.yinlin.screen.ScreenDouyinDetails
 import love.yinlin.screen.ScreenDouyinSettings
+import love.yinlin.screen.ScreenDouyinUser
 import love.yinlin.screen.ScreenImagePreview
 import love.yinlin.screen.ScreenVideo
 import love.yinlin.tpl.douyin.DouyinAPI
@@ -85,7 +86,7 @@ object DouyinManager : MessageManager<Douyin>() {
     }
 
     override fun BasicScreen.onAvatarClick(user: UnifiedUserInfo) {
-
+        navigate(::ScreenDouyinUser, user.id)
     }
 
     @Composable

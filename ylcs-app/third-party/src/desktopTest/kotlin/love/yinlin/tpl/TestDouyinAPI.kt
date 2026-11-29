@@ -21,7 +21,13 @@ class TestDouyinAPI {
         tpAssert { items.isNotEmpty() }
 
         val item = items[0]
-        val comment by tp { DouyinAPI.requestDouyinComments(item.id, cookie) }
+        val comment by tp { DouyinAPI.requestComments(item.id, cookie) }
+
+        val detail by tp { DouyinAPI.requestUser(user, cookie) }
+
+        tpAssert { detail.user.id == user }
+        tpAssert { detail.user.name.isNotEmpty() }
+        tpAssert { detail.fansNum.isNotEmpty() }
     }
 
     // ######## 冻结基准与固定输入 ########

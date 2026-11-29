@@ -43,7 +43,7 @@ class ScreenDouyinDetails(private val douyin: Douyin) : Screen() {
         launch {
             comments = run {
                 val cookie = DouyinManager.fetchDouyinCookie()
-                if (cookie != null) DouyinAPI.requestDouyinComments(douyin.id, cookie) else null
+                if (cookie != null) DouyinAPI.requestComments(douyin.id, cookie) else null
             }
         }
     }

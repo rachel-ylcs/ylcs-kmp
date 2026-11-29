@@ -42,7 +42,6 @@ import love.yinlin.data.weibo.Weibo
 import love.yinlin.data.weibo.WeiboAlbum
 import love.yinlin.data.weibo.WeiboUser
 import love.yinlin.extension.DateEx
-import love.yinlin.extension.then
 import love.yinlin.tpl.weibo.WeiboAPI
 
 @Stable
@@ -75,16 +74,18 @@ class ScreenWeiboUser(private val userId: String) : Screen() {
             supervisorScope {
                 val cookie = BasicWeiboManager.fetchWeiboCookie()
 
-                // 请求微博
+                // 请求用户
                 this.launch {
                     currentWeiboUser = WeiboAPI.requestUser(userId, cookie)
-                    currentWeiboUser?.user?.id?.then { id ->
-                        provider.withLoading {
-                            val newItems = mutableMapOf<String, Weibo>()
-                            newItems += WeiboAPI.requestUserWeibo(id, cookie)!!.associateBy { it.id }
-                            items = newItems.map { it.value }.sortedDescending()
-                            newItems.isNotEmpty()
-                        }
+                }
+
+                // 请求微博
+                this.launch {
+                    provider.withLoading {
+                        val newItems = mutableMapOf<String, Weibo>()
+                        newItems += WeiboAPI.requestUserWeibo(userId, cookie)!!.associateBy { it.id }
+                        items = newItems.map { it.value }.sortedDescending()
+                        newItems.isNotEmpty()
                     }
                 }
 
@@ -106,6 +107,7 @@ class ScreenWeiboUser(private val userId: String) : Screen() {
         Row(
             modifier = modifier,
             horizontalArrangement = Arrangement.spacedBy(Theme.padding.h),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             WebImage(
                 source = weiboUser.user.avatar,

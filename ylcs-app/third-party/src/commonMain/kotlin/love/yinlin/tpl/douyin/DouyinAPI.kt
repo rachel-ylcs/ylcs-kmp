@@ -34,6 +34,42 @@ object DouyinAPI {
             )
         }
 
+        private fun convertInteger(value: Long?): String = when (val actualValue = value ?: 0L) {
+            in 0 .. 9999 -> actualValue.toString()
+            in 1000 .. Long.MAX_VALUE -> {
+                val intPart = actualValue / 10000L
+                val hundredths = (actualValue % 10000L) / 100L
+                if (hundredths == 0L) "${intPart}万"
+                else {
+                    val tens = hundredths / 10L
+                    val ones = hundredths % 10L
+                    val frac = if (ones == 0L) "$tens" else "$tens$ones"
+                    "$intPart.${frac}万"
+                }
+            }
+            else -> "0"
+        }
+
+        fun extractDouyinUser(user: JsonObject): DouyinUser {
+            val cover = user["cover_and_head_image_info"].ObjectNull
+                ?.get("profile_cover_list").ArrayEmpty
+                .firstOrNull().ObjectNull
+                ?.get("cover_url").ObjectNull
+                ?.get("url_list").ArrayEmpty
+                .firstOrNull().StringNull ?: ""
+
+            return DouyinUser(
+                user = extractUserInfo(user),
+                background = TPProxy.proxyRes(cover),
+                location = user["ip_location"].StringNull?.removePrefix("IP属地：") ?: "IP未知",
+                signature = user["signature"].StringNull ?: "",
+                douyinNum = convertInteger(user["aweme_count"].LongNull),
+                followNum = convertInteger(user["following_count"].LongNull),
+                fansNum = convertInteger(user["follower_count"].LongNull),
+                likeNum = convertInteger(user["total_favorited"].LongNull),
+            )
+        }
+
         fun extractMedias(aweme: JsonObject): List<DouyinMedia> {
             val medias: MutableList<DouyinMedia> = []
 
@@ -230,8 +266,22 @@ object DouyinAPI {
         items
     }
 
-    suspend fun requestDouyinComments(awemeId: String, cookie: DouyinCookie, cursor: Int = 0, count: Int = 50) = NetClient.Common.request<JsonObject, List<DouyinComment>>({
-        url = DouyinEncoder.buildUrl(DouyinUrl.COMMENT_URL, DouyinParameters([
+    suspend fun requestUser(id: String, cookie: DouyinCookie): DouyinUser? = NetClient.Common.request<JsonObject, DouyinUser>({
+        url = DouyinEncoder.buildUrl(DouyinUrl.PROFILE_URL, DouyinParameters([
+            "sec_user_id" to id,
+            "publish_video_strategy_type" to "2",
+            "source" to "channel_pc_web",
+            "personal_center_strategy" to "1",
+        ]) + DouyinParameters.Common + cookie.asParameters)
+        headers = requestHeaders(DouyinUrl.userUrl(id))
+        cookies = cookie.asCookies
+    }) {
+        DouyinCookie.captureWebID(headers)?.then { cookie.webid = it }
+
+        Fetcher.extractDouyinUser(body.obj("user"))
+    }
+
+    suspend fun requestComments(awemeId: String, cookie: DouyinCookie, cursor: Int = 0, count: Int = 50) = NetClient.Common.request<JsonObject, List<DouyinComment>>({        url = DouyinEncoder.buildUrl(DouyinUrl.COMMENT_URL, DouyinParameters([
             "aweme_id" to awemeId,
             "cursor" to cursor.toString(),
             "count" to count.toString(),
