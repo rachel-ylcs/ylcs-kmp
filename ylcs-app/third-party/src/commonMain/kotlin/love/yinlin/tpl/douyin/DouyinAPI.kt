@@ -62,7 +62,7 @@ object DouyinAPI {
                 user = extractUserInfo(user),
                 background = TPProxy.proxyRes(cover),
                 location = user["ip_location"].StringNull?.removePrefix("IP属地：") ?: "IP未知",
-                signature = user["signature"].StringNull ?: "",
+                signature = user["signature"].StringNull?.replace('\n', ' ') ?: "",
                 douyinNum = convertInteger(user["aweme_count"].LongNull),
                 followNum = convertInteger(user["following_count"].LongNull),
                 fansNum = convertInteger(user["follower_count"].LongNull),

@@ -47,13 +47,15 @@ class ScreenWeiboSettings : Screen() {
 
     private suspend fun refreshLocalUser() {
         val weiboUsers = app.config.weiboUsers
+        val cookie = BasicWeiboManager.fetchWeiboCookie()
+
         for ([index, user] in weiboUsers.withIndex()) {
             if (user.avatar.isEmpty()) {
-                val cookie = BasicWeiboManager.fetchWeiboCookie()
                 val data = WeiboAPI.requestUser(user.id, cookie)
                 if (data != null) weiboUsers[index] = data.user
             }
         }
+
         isLocal = true
     }
 
@@ -141,7 +143,7 @@ class ScreenWeiboSettings : Screen() {
         }
     }
 
-    private val searchDialog = this land DialogInput(hint = "输入微博用户昵称关键字", maxLength = 16)
+    private val searchDialog = this land DialogInput(hint = "输入微博用户昵称关键字", maxLength = 32)
 
     private val importSheet = this land object : Sheet() {
         @Composable
@@ -171,7 +173,7 @@ class ScreenWeiboSettings : Screen() {
                             catchingError {
                                 val localUsers = app.config.weiboUsers
                                 val items = state.text.parseJsonValue<List<WeiboUserInfo>>()
-                                for ((id, name) in items) {
+                                for ((val id, val name) in items) {
                                     if (!localUsers.contains { it.id == id }) localUsers += WeiboUserInfo(id, name, "")
                                 }
                                 slot.tip.success("导入成功")
