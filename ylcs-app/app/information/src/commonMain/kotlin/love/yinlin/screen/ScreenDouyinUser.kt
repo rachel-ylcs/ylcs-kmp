@@ -53,6 +53,7 @@ class ScreenDouyinUser(private val userId: String) : Screen() {
 
     init {
         land(DataSourceInformation.CommonDownloadDialog)
+        land(DataSourceInformation.ChoiceDialog)
     }
 
     private fun onFollowClick(douyinUser: DouyinUser, isFollow: Boolean) {

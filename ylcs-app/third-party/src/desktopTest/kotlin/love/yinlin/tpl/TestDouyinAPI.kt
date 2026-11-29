@@ -21,7 +21,12 @@ class TestDouyinAPI {
         tpAssert { items.isNotEmpty() }
 
         val item = items[0]
-        val comment by tp { DouyinAPI.requestComments(item.id, cookie) }
+        val commentPage by tp { DouyinAPI.requestComments(item.id, cookie) }
+        tpAssert { commentPage.items.isNotEmpty() }
+
+        val moreCommentPage by tp { DouyinAPI.requestComments(item.id, cookie, commentPage.cursor) }
+        tpAssert { moreCommentPage.items.isNotEmpty() }
+        tpAssert { moreCommentPage.items.any { next -> commentPage.items.none { it.id == next.id } } }
 
         val detail by tp { DouyinAPI.requestUser(user, cookie) }
 

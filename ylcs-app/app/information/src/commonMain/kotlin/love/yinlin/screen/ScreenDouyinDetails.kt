@@ -1,14 +1,9 @@
 package love.yinlin.screen
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Stable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import love.yinlin.common.DouyinManager
@@ -18,34 +13,51 @@ import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.Theme
 import love.yinlin.compose.ds.DataSourceInformation
 import love.yinlin.compose.extension.movableComposable
-import love.yinlin.compose.extension.mutableRefStateOf
 import love.yinlin.compose.rememberDeviceType
 import love.yinlin.compose.screen.Screen
-import love.yinlin.compose.ui.animation.CircleLoading
 import love.yinlin.compose.ui.container.Surface
-import love.yinlin.compose.ui.container.itemKey
+import love.yinlin.compose.ui.layout.Pagination
+import love.yinlin.compose.ui.layout.PaginationColumn
 import love.yinlin.data.douyin.Douyin
 import love.yinlin.data.douyin.DouyinComment
-import love.yinlin.extension.then
 import love.yinlin.tpl.douyin.DouyinAPI
 
 @Stable
 class ScreenDouyinDetails(private val douyin: Douyin) : Screen() {
-    private var comments: List<DouyinComment>? by mutableRefStateOf(null)
+    private val pageComments = object : Pagination<DouyinComment, String, Int>(
+        default = 0,
+        pageNum = DouyinAPI.COMMENT_PAGE_SIZE
+    ) {
+        var cursor: Int = default
+        override fun distinctValue(item: DouyinComment): String = item.id
+        override fun offset(item: DouyinComment): Int = cursor
+    }
 
     init {
         land(DataSourceInformation.CommonDownloadDialog)
+        land(DataSourceInformation.ChoiceDialog)
     }
 
     override val title: String = "抖音详情"
 
     override fun initialize() {
-        launch {
-            comments = run {
-                val cookie = DouyinManager.fetchDouyinCookie()
-                if (cookie != null) DouyinAPI.requestComments(douyin.id, cookie) else null
-            }
-        }
+        launch { requestNewComments() }
+    }
+
+    private suspend fun requestNewComments() {
+        val cookie = DouyinManager.fetchDouyinCookie() ?: return
+        (val cursor, val hasMore, val items) = DouyinAPI.requestComments(douyin.id, cookie, pageComments.default) ?: return
+        pageComments.cursor = cursor
+        pageComments.newData(items)
+        pageComments.canLoading = hasMore
+    }
+
+    private suspend fun requestMoreComments() {
+        val cookie = DouyinManager.fetchDouyinCookie() ?: return
+        (val cursor, val hasMore, val items) = DouyinAPI.requestComments(douyin.id, cookie, pageComments.offset) ?: return
+        pageComments.cursor = cursor
+        pageComments.moreData(items)
+        pageComments.canLoading = hasMore
     }
 
     @Composable
@@ -82,18 +94,19 @@ class ScreenDouyinDetails(private val douyin: Douyin) : Screen() {
 
     @Composable
     private fun Portrait(manager: DouyinManager) {
-        LazyColumn(
+        PaginationColumn(
+            items = pageComments.items,
             modifier = Modifier.padding(LocalImmersivePadding.current).fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(Theme.padding.v9)
-        ) {
-            itemKey("WeiboLayout") {
+            key = { it.id },
+            canRefresh = false,
+            canLoading = pageComments.canLoading,
+            onLoading = ::requestMoreComments,
+            verticalArrangement = Arrangement.spacedBy(Theme.padding.v9),
+            header = {
                 douyinInfoLayout(manager, Modifier.fillMaxWidth(), Modifier.fillMaxWidth())
             }
-            comments?.then { douyinComments ->
-                items(items = douyinComments, key = { it.id }) {
-                    DouyinCommentCard(manager = manager, modifier = Modifier.fillMaxWidth().padding(horizontal = Theme.padding.e), comment = it)
-                }
-            }
+        ) {
+            DouyinCommentCard(manager = manager, modifier = Modifier.fillMaxWidth().padding(horizontal = Theme.padding.e), comment = it)
         }
     }
 
@@ -101,22 +114,16 @@ class ScreenDouyinDetails(private val douyin: Douyin) : Screen() {
     private fun Landscape(manager: DouyinManager) {
         Row(modifier = Modifier.padding(LocalImmersivePadding.current).fillMaxSize()) {
             douyinInfoLayout(manager, Modifier.width(Theme.size.cell1 * 1.25f).fillMaxHeight(), Modifier.fillMaxSize().verticalScroll(rememberScrollState()))
-            Box(
+            PaginationColumn(
+                items = pageComments.items,
                 modifier = Modifier.weight(1f).fillMaxHeight().padding(Theme.padding.e),
-                contentAlignment = Alignment.Center
+                key = { it.id },
+                canRefresh = false,
+                canLoading = pageComments.canLoading,
+                onLoading = ::requestMoreComments,
+                verticalArrangement = Arrangement.spacedBy(Theme.padding.v9)
             ) {
-                val douyinComments = comments
-                if (douyinComments == null) CircleLoading.Content()
-                else if (douyinComments.isNotEmpty()) {
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        verticalArrangement = Arrangement.spacedBy(Theme.padding.v9)
-                    ) {
-                        items(items = douyinComments, key = { it.id }) {
-                            DouyinCommentCard(manager = manager, modifier = Modifier.fillMaxWidth(), comment = it)
-                        }
-                    }
-                }
+                DouyinCommentCard(manager = manager, modifier = Modifier.fillMaxWidth(), comment = it)
             }
         }
     }

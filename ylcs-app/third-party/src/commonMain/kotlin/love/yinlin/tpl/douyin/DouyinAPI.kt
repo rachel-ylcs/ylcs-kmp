@@ -158,6 +158,8 @@ object DouyinAPI {
 
     // ######## 相关API ########
 
+    const val COMMENT_PAGE_SIZE: Int = 20
+
     private const val RETRY_COUNT = 2
     private const val RETRY_COOLDOWN_STEP = 3000L
 
@@ -281,7 +283,8 @@ object DouyinAPI {
         Fetcher.extractDouyinUser(body.obj("user"))
     }
 
-    suspend fun requestComments(awemeId: String, cookie: DouyinCookie, cursor: Int = 0, count: Int = 50) = NetClient.Common.request<JsonObject, List<DouyinComment>>({        url = DouyinEncoder.buildUrl(DouyinUrl.COMMENT_URL, DouyinParameters([
+    suspend fun requestComments(awemeId: String, cookie: DouyinCookie, cursor: Int = 0, count: Int = COMMENT_PAGE_SIZE): DouyinCommentPage? = NetClient.Common.request<JsonObject, DouyinCommentPage>({
+        url = DouyinEncoder.buildUrl(DouyinUrl.COMMENT_URL, DouyinParameters([
             "aweme_id" to awemeId,
             "cursor" to cursor.toString(),
             "count" to count.toString(),
@@ -295,13 +298,20 @@ object DouyinAPI {
     }) {
         DouyinCookie.captureWebID(headers)?.then { cookie.webid = it }
 
-        val comments = body.arr("comments")
+        val resultBody = body
+        val hasMore = resultBody["has_more"]
+
         val items: MutableList<DouyinComment> = []
-        for (item in comments) {
+        for (item in resultBody.arr("comments")) {
             catching {
                 items += Fetcher.extractDouyinComment(item.Object)
             }
         }
-        items
+
+        DouyinCommentPage(
+            cursor = resultBody["cursor"].IntNull ?: (cursor + items.size),
+            hasMore = hasMore.BooleanNull ?: ((hasMore.IntNull ?: 0) != 0),
+            items = items
+        )
     }
 }
