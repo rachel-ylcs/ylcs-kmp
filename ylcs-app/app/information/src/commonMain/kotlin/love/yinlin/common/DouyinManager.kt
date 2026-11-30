@@ -35,7 +35,7 @@ import love.yinlin.tpl.douyin.DouyinCookie
 object DouyinManager : MessageManager<Douyin>() {
     override val name: String = "抖音"
     override val icon: ImageVector = Icons2.Douyin
-    override val level: APILevel = APILevel.ALPHA
+    override val level: APILevel = APILevel.RC
 
     private val cookieMutex = Mutex()
 

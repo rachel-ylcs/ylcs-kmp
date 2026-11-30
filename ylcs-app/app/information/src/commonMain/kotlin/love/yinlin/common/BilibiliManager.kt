@@ -37,7 +37,7 @@ import love.yinlin.tpl.bilibili.bilibiliRichTextToRichString
 object BilibiliManager : MessageManager<Bilibili>() {
     override val name: String = "哔哩哔哩"
     override val icon: ImageVector = Icons2.Bilibili
-    override val level: APILevel = APILevel.BETA
+    override val level: APILevel = APILevel.RC
 
     private val cookieMutex = Mutex()
 
