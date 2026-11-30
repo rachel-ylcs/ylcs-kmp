@@ -1,6 +1,5 @@
 package love.yinlin.common
 
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
@@ -12,8 +11,6 @@ import love.yinlin.compose.screen.BasicScreen
 import love.yinlin.compose.ui.floating.downloadPhotos
 import love.yinlin.compose.ui.floating.downloadVideo
 import love.yinlin.compose.ui.icon.Icons
-import love.yinlin.compose.ui.image.NineGrid
-import love.yinlin.compose.ui.image.WebImage
 import love.yinlin.compose.ui.text.RachelRichText
 import love.yinlin.concurrent.Mutex
 import love.yinlin.coroutines.ioContext
@@ -27,8 +24,6 @@ import love.yinlin.data.weibo.Weibo
 import love.yinlin.data.weibo.WeiboData
 import love.yinlin.data.weibo.WeiboMedia
 import love.yinlin.extension.catchingNull
-import love.yinlin.screen.ScreenImagePreview
-import love.yinlin.screen.ScreenVideo
 import love.yinlin.screen.ScreenWebpage
 import love.yinlin.screen.ScreenWeiboDetails
 import love.yinlin.screen.ScreenWeiboUser
@@ -66,8 +61,27 @@ abstract class BasicWeiboManager : MessageManager<Weibo>() {
         navigate(::ScreenWeiboUser, user.id)
     }
 
+    override fun convertThumbImage(media: UnifiedMedia): ThumbImage {
+        val image = media as? WeiboMedia.Image
+        return if (image != null) ThumbImage(image.image, image.source)
+        else {
+            val video = media as WeiboMedia.Video
+            ThumbImage(video.image, video.image)
+        }
+    }
+
+    override fun convertVideo(media: UnifiedMedia): String? = (media as? WeiboMedia.Video)?.video
+
+    override fun convertDataValueList(data: UnifiedData): List<DataValue> = if (data is WeiboData) [
+        DataValue(title = "点赞", value = data.likeNum.toString(), icon = Icons.ThumbUp),
+        DataValue(title = "评论", value = data.commentNum.toString(), icon = Icons.Comment),
+        DataValue(title = "转发", value = data.repostNum.toString(), icon = Icons.Share),
+    ] else []
+
     @Composable
     final override fun BasicScreen.MessageTextRender(modifier: Modifier, text: String, style: TextStyle) {
+        if (text.isBlank()) return
+
         val richString = remember(text) { weiboHtmlToRichString(text) }
 
         RachelRichText(
@@ -96,48 +110,6 @@ abstract class BasicWeiboManager : MessageManager<Weibo>() {
                 }
             }
         )
-    }
-
-    @Composable
-    override fun BasicScreen.MessageMediaLayout(modifier: Modifier, medias: List<UnifiedMedia>) {
-        NineGrid(
-            pics = medias,
-            modifier = modifier,
-            unique = true,
-            onImageClick = { index, _ ->
-                navigate(::ScreenImagePreview, medias.map {
-                    (val image, val source) = it as WeiboMedia.Image
-                    ThumbImage(image, source)
-                }, index)
-            },
-            onVideoClick = { media ->
-                val video = (media as? WeiboMedia.Video)?.video
-                if (video != null) navigate(::ScreenVideo, video)
-            }
-        ) { contentScale, media, onClick ->
-            WebImage(
-                source = media.image,
-                modifier = Modifier.fillMaxSize(),
-                contentScale = contentScale,
-                onClick = onClick
-            )
-        }
-    }
-
-    @Composable
-    override fun BasicScreen.MessageDataBar(modifier: Modifier, data: UnifiedData) {
-        if (data is WeiboData) {
-            MessageDataFlow(
-                modifier = modifier,
-                values = remember(data) {
-                    [
-                        DataValue(title = "点赞", value = data.likeNum.toString(), icon = Icons.ThumbUp),
-                        DataValue(title = "评论", value = data.commentNum.toString(), icon = Icons.Comment),
-                        DataValue(title = "转发", value = data.repostNum.toString(), icon = Icons.Share),
-                    ]
-                }
-            )
-        }
     }
 
     override fun checkExtraData(message: UnifiedMessage): Boolean = message.medias.isNotEmpty()

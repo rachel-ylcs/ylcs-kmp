@@ -28,6 +28,7 @@ import love.yinlin.compose.image.data.ImageOptions
 import love.yinlin.compose.rememberDeviceType
 import love.yinlin.compose.screen.Screen
 import love.yinlin.compose.ui.animation.CircleLoading
+import love.yinlin.compose.ui.common.BoxText
 import love.yinlin.compose.ui.container.RachelStatefulProvider
 import love.yinlin.compose.ui.container.StatefulBox
 import love.yinlin.compose.ui.icon.Icons
@@ -50,7 +51,6 @@ class ScreenBilibiliUser(private val userId: String) : Screen() {
     private val provider = RachelStatefulProvider()
     private var currentUser: BilibiliUser? by mutableRefStateOf(null)
 
-    // 动态列表按 offset 翻页，下一页游标由服务端返回
     private val pageDynamics = object : Pagination<Bilibili, String, String?>(
         default = null,
         pageNum = BilibiliAPI.PAGE_SIZE
@@ -94,20 +94,20 @@ class ScreenBilibiliUser(private val userId: String) : Screen() {
 
     private suspend fun requestNewDynamics(): Boolean {
         val cookie = BilibiliManager.fetchBilibiliCookie() ?: return false
-        val [dynamics, offset] = BilibiliAPI.requestUserDynamic(userId, cookie) ?: return false
-        pageDynamics.cursor = offset
-        pageDynamics.newData(dynamics)
-        pageDynamics.canLoading = offset != null
-        return dynamics.isNotEmpty()
+        (val cursor, val items) = BilibiliAPI.requestUserDynamic(userId, cookie) ?: return false
+        pageDynamics.cursor = cursor
+        pageDynamics.newData(items)
+        pageDynamics.canLoading = cursor != null
+        return items.isNotEmpty()
     }
 
     private suspend fun requestMoreDynamics() {
         val cookie = BilibiliManager.fetchBilibiliCookie() ?: return
-        val offset = pageDynamics.offset ?: return
-        val [dynamics, next] = BilibiliAPI.requestUserDynamic(userId, cookie, offset) ?: return
-        pageDynamics.cursor = next
-        pageDynamics.moreData(dynamics)
-        pageDynamics.canLoading = next != null
+        val cursor = pageDynamics.offset ?: return
+        (val newCursor = cursor, val items) = BilibiliAPI.requestUserDynamic(userId, cookie, cursor) ?: return
+        pageDynamics.cursor = newCursor
+        pageDynamics.moreData(items)
+        pageDynamics.canLoading = newCursor != null
     }
 
     @Composable
@@ -135,26 +135,20 @@ class ScreenBilibiliUser(private val userId: String) : Screen() {
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(Theme.padding.h),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(
-                        modifier = Modifier.weight(1f),
-                        horizontalArrangement = Arrangement.spacedBy(Theme.padding.h9),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        SimpleEllipsisText(
-                            text = user.user.name,
-                            style = Theme.typography.v6.bold,
-                            color = Theme.color.primary,
-                            modifier = Modifier.weight(1f)
-                        )
-                        SimpleEllipsisText(
-                            text = "LV${user.level}",
-                            style = Theme.typography.v8,
-                            color = LocalColorVariant.current
-                        )
-                    }
+                    SimpleEllipsisText(
+                        text = user.user.name,
+                        style = Theme.typography.v6.bold,
+                        color = Theme.color.primary
+                    )
+                    SimpleEllipsisText(
+                        text = "LV${user.level}",
+                        style = Theme.typography.v7.bold,
+                        color = Theme.color.secondary
+                    )
+                    Box(Modifier.weight(1f))
                     Icon(
                         icon = if (isFollowed) Icons.Favorite else Icons.FavoriteBorder,
                         tip = if (isFollowed) "取消关注" else "关注",

@@ -160,7 +160,7 @@ object DouyinAPI {
 
     const val COMMENT_PAGE_SIZE: Int = 20
 
-    private const val RETRY_COUNT = 2
+    private const val RETRY_COUNT = 3
     private const val RETRY_COOLDOWN_STEP = 3000L
 
     private class Session {

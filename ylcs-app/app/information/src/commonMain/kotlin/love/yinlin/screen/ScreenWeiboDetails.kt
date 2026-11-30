@@ -68,6 +68,7 @@ class ScreenWeiboDetails(private val weibo: Weibo) : Screen() {
             with(manager) {
                 MessageUserLayout(modifier = Modifier.fillMaxWidth(), message = comment)
                 MessageTextRender(modifier = Modifier.fillMaxWidth(), text = comment.content, style = Theme.typography.v7)
+                MessageMediaFlow(modifier = Modifier.fillMaxWidth(), comment.medias)
 
                 val subComments = comment.subComments
                 if (subComments.isNotEmpty()) {
@@ -104,7 +105,7 @@ class ScreenWeiboDetails(private val weibo: Weibo) : Screen() {
                 verticalArrangement = Arrangement.spacedBy(Theme.padding.v9)
             ) {
                 with(manager) {
-                    MessageLayout(modifier = Modifier.fillMaxWidth(), message = actualWeibo)
+                    InnerMessageLayout(modifier = Modifier.fillMaxWidth(), message = actualWeibo)
                 }
             }
         }

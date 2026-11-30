@@ -3,11 +3,7 @@ package love.yinlin.screen
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Stable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import love.yinlin.common.BilibiliManager
@@ -39,7 +35,6 @@ class ScreenBilibiliDetails(private val bilibili: Bilibili) : Screen() {
         override fun offset(item: BilibiliComment): Int = cursor
     }
 
-    // 楼中楼默认只有少量预览，展开后替换为完整列表
     private val expandedReplies = mutableStateMapOf<String, List<BilibiliSubComment>>()
     private val loadingReplies = mutableStateMapOf<String, Boolean>()
 
@@ -112,7 +107,7 @@ class ScreenBilibiliDetails(private val bilibili: Bilibili) : Screen() {
             with(manager) {
                 MessageUserLayout(modifier = Modifier.fillMaxWidth(), message = comment)
                 MessageTextRender(modifier = Modifier.fillMaxWidth(), text = comment.content, style = Theme.typography.v7)
-                MessageMediaLayout(modifier = Modifier.fillMaxWidth(), medias = comment.medias)
+                MessageMediaFlow(modifier = Modifier.fillMaxWidth(), medias = comment.medias)
             }
 
             val replies = expandedReplies[comment.id] ?: comment.subComments
@@ -141,7 +136,7 @@ class ScreenBilibiliDetails(private val bilibili: Bilibili) : Screen() {
                 verticalArrangement = Arrangement.spacedBy(Theme.padding.v9)
             ) {
                 with(manager) {
-                    MessageLayout(modifier = Modifier.fillMaxWidth(), message = bilibili)
+                    InnerMessageLayout(modifier = Modifier.fillMaxWidth(), message = bilibili)
                 }
             }
         }

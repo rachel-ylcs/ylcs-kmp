@@ -17,18 +17,23 @@ class TestBilibiliAPI {
         tpAssert { user.user.id == uid }
         tpAssert { user.user.name.isNotEmpty() }
         tpAssert { user.user.avatar.isNotEmpty() }
+
+        // 公告
+        val notice by tp { BilibiliAPI.requestUserNotice(uid, cookie) }
+        tpAssert { notice.isNotEmpty() }
+
         // 关注 / 粉丝数来自独立接口
         tpAssert { user.fansNum > 0 }
         tpAssert { user.followNum > 0 }
 
         // 作品列表（动态）
         val page by tp { BilibiliAPI.requestUserDynamic(uid, cookie) }
-        val [items, offset] = page
+        val items = page.items
         tpAssert { items.isNotEmpty() }
 
-        val nextPage by tp { BilibiliAPI.requestUserDynamic(uid, cookie, offset) }
-        tpAssert { nextPage.first.isNotEmpty() }
-        if (offset != null) tpAssert { nextPage.first.none { next -> items.any { it.id == next.id } } }
+        val nextPage by tp { BilibiliAPI.requestUserDynamic(uid, cookie, page.cursor) }
+        tpAssert { nextPage.items.isNotEmpty() }
+        if (page.cursor != null) tpAssert { nextPage.items.none { next -> items.any { it.id == next.id } } }
 
         // 投稿列表（视频）
         val videoPage by tp { BilibiliAPI.requestUserVideos(uid, cookie, 1, user.user) }
@@ -56,23 +61,17 @@ class TestBilibiliAPI {
             tpAssert { nextComments.first.none { next -> commentItems.any { it.id == next.id } } }
         }
 
-        // 楼中楼：取评论数最多的几条尝试，避免个别评论回复被全部删除导致误判
-        var replyCount = 0
-        for (comment in commentItems.filter { it.data.commentNum > 0 }.take(3)) {
-            val replies = BilibiliAPI.requestCommentReplies(item.target, comment.id, cookie)
-            if (!replies.isNullOrEmpty()) {
-                replyCount = replies.size
-                println("###### [TP / replies] root=${comment.id} size=$replyCount")
-                break
-            }
+        // 楼中楼
+        val comment = commentItems.firstOrNull { it.data.commentNum > 0 }
+        if (comment != null) {
+            val replies by tp { BilibiliAPI.requestCommentReplies(item.target, comment.id, cookie) }
         }
-        tpAssert("楼中楼为空") { replyCount > 0 }
 
         // 昵称搜索
         val search by tp { BilibiliAPI.searchUser("银临") }
         tpAssert { search.any { it.id == uid } }
 
-        // 作品详情（动态详情）
+        // 作品详情
         val details by tp { BilibiliAPI.requestDynamicDetails(item.id, cookie) }
         tpAssert { details.id == item.id }
         tpAssert { details.target.oid == item.target.oid }

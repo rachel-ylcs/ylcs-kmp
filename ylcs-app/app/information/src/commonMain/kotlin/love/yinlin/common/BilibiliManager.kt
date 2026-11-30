@@ -1,6 +1,5 @@
 package love.yinlin.common
 
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
@@ -12,13 +11,10 @@ import love.yinlin.app
 import love.yinlin.compose.screen.BasicScreen
 import love.yinlin.compose.ui.icon.Icons
 import love.yinlin.compose.ui.icon.Icons2
-import love.yinlin.compose.ui.image.NineGrid
-import love.yinlin.compose.ui.image.WebImage
 import love.yinlin.compose.ui.text.RachelRichText
 import love.yinlin.data.bilibili.Bilibili
 import love.yinlin.data.bilibili.BilibiliData
 import love.yinlin.data.bilibili.BilibiliMedia
-import love.yinlin.data.common.ThumbImage
 import love.yinlin.data.information.DataValue
 import love.yinlin.data.information.UnifiedData
 import love.yinlin.data.information.UnifiedMedia
@@ -28,7 +24,6 @@ import love.yinlin.extension.then
 import love.yinlin.screen.ScreenBilibiliDetails
 import love.yinlin.screen.ScreenBilibiliSettings
 import love.yinlin.screen.ScreenBilibiliUser
-import love.yinlin.screen.ScreenImagePreview
 import love.yinlin.screen.ScreenWebpage
 import love.yinlin.tpl.bilibili.BilibiliAPI
 import love.yinlin.tpl.bilibili.BilibiliCookie
@@ -42,9 +37,6 @@ object BilibiliManager : MessageManager<Bilibili>() {
     override val level: APILevel = APILevel.BETA
 
     private var bilibiliCookie: BilibiliCookie? = null
-
-    // 每个用户独立的翻页游标
-    private val offsets = mutableMapOf<String, String?>()
 
     suspend fun fetchBilibiliCookie(): BilibiliCookie? {
         val oldCookie = bilibiliCookie
@@ -65,38 +57,24 @@ object BilibiliManager : MessageManager<Bilibili>() {
         if (users.isEmpty()) return false
 
         val cookie = fetchBilibiliCookie()
-        items = []
-        offsets.clear()
-        if (cookie == null) return false
 
         // 批量更新
+        items = []
+        if (cookie == null) return false
+
         for (id in users) {
-            BilibiliAPI.requestUserDynamic(id, cookie)?.then { result ->
-                val [newItems, offset] = result
-                items = (items + newItems).distinctBy { it.id }.sortedDescending()
-                offsets[id] = offset
+            BilibiliAPI.requestUserDynamic(id, cookie)?.then { page ->
+                items = (items + page.items).distinctBy { it.id }.sortedDescending()
                 flushContent()
             }
             gridState.requestScrollToItem(0)
         }
         require(items.isNotEmpty()) { resetBilibiliCookies() }
-        return offsets.any { it.value != null }
+        // 首页不支持分页，更多动态去用户主页查看
+        return false
     }
 
-    override suspend fun onMoreData(): Boolean {
-        val cookie = fetchBilibiliCookie() ?: return false
-        val pending = offsets.filter { it.value != null }
-        if (pending.isEmpty()) return false
-
-        for ((id, offset) in pending) {
-            BilibiliAPI.requestUserDynamic(id, cookie, offset)?.then { result ->
-                val [newItems, next] = result
-                items = (items + newItems).distinctBy { it.id }.sortedDescending()
-                offsets[id] = next
-            }
-        }
-        return offsets.any { it.value != null }
-    }
+    override suspend fun onMoreData(): Boolean = false // 不支持
 
     override fun BasicScreen.openSettings() = navigate(::ScreenBilibiliSettings)
 
@@ -108,8 +86,24 @@ object BilibiliManager : MessageManager<Bilibili>() {
         navigate(::ScreenBilibiliUser, user.id)
     }
 
+    override fun BasicScreen.onMediaVideoClick(media: UnifiedMedia) {
+        // 视频播放需要另外的播放地址接口，这里直接跳转网页播放
+        val video = media as? BilibiliMedia.Video
+        if (video != null) ScreenWebpage.navigateFrom(this, BilibiliUrl.videoPage(video.bvid))
+    }
+
+    override fun convertDataValueList(data: UnifiedData): List<DataValue> = if (data is BilibiliData) [
+        DataValue(title = "点赞", value = data.likeNum.toString(), icon = Icons.ThumbUp),
+        DataValue(title = "评论", value = data.commentNum.toString(), icon = Icons.Comment),
+        DataValue(title = "转发", value = data.repostNum.toString(), icon = Icons.Share),
+        if (data.danmakuNum != null) DataValue(title = "弹幕", value = data.danmakuNum.toString(), icon = Icons.Commit) else DataValue.Empty,
+        if (data.playNum != null) DataValue(title = "播放", value = data.playNum.toString(), icon = Icons.Play) else DataValue.Empty
+    ] else []
+
     @Composable
     override fun BasicScreen.MessageTextRender(modifier: Modifier, text: String, style: TextStyle) {
+        if (text.isBlank()) return
+
         val richString = remember(text) { bilibiliRichTextToRichString(text) }
 
         RachelRichText(
@@ -119,52 +113,9 @@ object BilibiliManager : MessageManager<Bilibili>() {
             onLinkClick = { ScreenWebpage.navigateFrom(this, it) },
             onTopicClick = { ScreenWebpage.navigateFrom(this, it) },
             onAtClick = { _ ->
-
+                // TODO: bilibili at
             }
         )
-    }
-
-    @Composable
-    override fun BasicScreen.MessageMediaLayout(modifier: Modifier, medias: List<UnifiedMedia>) {
-        NineGrid(
-            pics = medias,
-            modifier = modifier,
-            unique = true,
-            onImageClick = { index, _ ->
-                navigate(::ScreenImagePreview, medias.map { ThumbImage(it.image) }, index)
-            },
-            onVideoClick = { media ->
-                // 视频播放需要另外的播放地址接口，这里直接跳转网页播放
-                val video = media as? BilibiliMedia.Video
-                if (video != null) ScreenWebpage.navigateFrom(this, BilibiliUrl.videoPage(video.bvid))
-            }
-        ) { contentScale, media, onClick ->
-            WebImage(
-                source = media.image,
-                modifier = Modifier.fillMaxSize(),
-                contentScale = contentScale,
-                onClick = onClick
-            )
-        }
-    }
-
-    @Composable
-    override fun BasicScreen.MessageDataBar(modifier: Modifier, data: UnifiedData) {
-        if (data is BilibiliData) {
-            MessageDataFlow(
-                modifier = modifier,
-                values = remember(data) {
-                    [
-                        DataValue(title = "点赞", value = data.likeNum.toString(), icon = Icons.ThumbUp),
-                        DataValue(title = "评论", value = data.commentNum.toString(), icon = Icons.Comment),
-                        DataValue(title = "转发", value = data.repostNum.toString(), icon = Icons.Share),
-                    ] + buildList {
-                        if (data.danmakuNum != null) add(DataValue(title = "弹幕", value = data.danmakuNum.toString(), icon = Icons.Commit))
-                        if (data.playNum != null) add(DataValue(title = "播放", value = data.playNum.toString(), icon = Icons.Play))
-                    }
-                }
-            )
-        }
     }
 
     override fun checkExtraData(message: UnifiedMessage): Boolean = false

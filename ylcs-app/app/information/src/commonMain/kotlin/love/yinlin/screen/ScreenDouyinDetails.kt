@@ -69,7 +69,7 @@ class ScreenDouyinDetails(private val douyin: Douyin) : Screen() {
             with(manager) {
                 MessageUserLayout(modifier = Modifier.fillMaxWidth(), message = comment)
                 MessageTextRender(modifier = Modifier.fillMaxWidth(), text = comment.content, style = Theme.typography.v7)
-                MessageMediaLayout(modifier = Modifier.fillMaxWidth(), medias = comment.medias)
+                MessageMediaFlow(modifier = Modifier.fillMaxWidth(), medias = comment.medias)
             }
         }
     }
@@ -86,7 +86,7 @@ class ScreenDouyinDetails(private val douyin: Douyin) : Screen() {
                 verticalArrangement = Arrangement.spacedBy(Theme.padding.v9)
             ) {
                 with(manager) {
-                    MessageLayout(modifier = Modifier.fillMaxWidth(), message = douyin)
+                    InnerMessageLayout(modifier = Modifier.fillMaxWidth(), message = douyin)
                 }
             }
         }
@@ -98,8 +98,9 @@ class ScreenDouyinDetails(private val douyin: Douyin) : Screen() {
             items = pageComments.items,
             modifier = Modifier.padding(LocalImmersivePadding.current).fillMaxSize(),
             key = { it.id },
-            canRefresh = false,
+            canRefresh = true,
             canLoading = pageComments.canLoading,
+            onRefresh = ::requestNewComments,
             onLoading = ::requestMoreComments,
             verticalArrangement = Arrangement.spacedBy(Theme.padding.v9),
             header = {
@@ -118,8 +119,9 @@ class ScreenDouyinDetails(private val douyin: Douyin) : Screen() {
                 items = pageComments.items,
                 modifier = Modifier.weight(1f).fillMaxHeight().padding(Theme.padding.e),
                 key = { it.id },
-                canRefresh = false,
+                canRefresh = true,
                 canLoading = pageComments.canLoading,
+                onRefresh = ::requestNewComments,
                 onLoading = ::requestMoreComments,
                 verticalArrangement = Arrangement.spacedBy(Theme.padding.v9)
             ) {
