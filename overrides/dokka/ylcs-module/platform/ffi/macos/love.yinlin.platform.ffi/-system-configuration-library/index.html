@@ -1,0 +1,835 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>SystemConfigurationLibrary</title>
+<link href="../../../../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../../../../styles/style.css" rel="Stylesheet">
+<link href="../../../../../../styles/main.css" rel="Stylesheet">
+<link href="../../../../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../../../../index.html" tabindex="1">
+                    Rachel
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">3.7.3
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true" data-filter=":ylcs-module:platform:ffi:macos/main">jvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ylcs-module:platform:ffi:macos/main" data-filter=":ylcs-module:platform:ffi:macos/main">
+                                <span class="checkbox--icon"></span>
+                                jvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="love.yinlin.platform.ffi.macos::love.yinlin.platform.ffi/SystemConfigurationLibrary///PointingToDeclaration//1304214559">
+  <div class="breadcrumbs"><a href="../../index.html">love.yinlin.platform.ffi.macos</a><span class="delimiter">/</span><a href="../index.html">love.yinlin.platform.ffi</a><span class="delimiter">/</span><span class="current">SystemConfigurationLibrary</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>System</span><wbr><span>Configuration</span><wbr><span><span>Library</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">SystemConfigurationLibrary</a> : <a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-native-library/index.html">NativeLibrary</a></div></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="2035354953%2FProperties%2F1304214559" anchor-label="SCCopyLastError" id="2035354953%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-copy-last-error.html"><span>SCCopy</span><wbr><span>Last</span><wbr><span><span>Error</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2035354953%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-copy-last-error.html">SCCopyLastError</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1458067753%2FProperties%2F1304214559" anchor-label="SCDynamicStoreCopyComputerName" id="-1458067753%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-dynamic-store-copy-computer-name.html"><span>SCDynamic</span><wbr><span>Store</span><wbr><span>Copy</span><wbr><span>Computer</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1458067753%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-dynamic-store-copy-computer-name.html">SCDynamicStoreCopyComputerName</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="289061787%2FProperties%2F1304214559" anchor-label="SCDynamicStoreCopyConsoleUser" id="289061787%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-dynamic-store-copy-console-user.html"><span>SCDynamic</span><wbr><span>Store</span><wbr><span>Copy</span><wbr><span>Console</span><wbr><span><span>User</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="289061787%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-dynamic-store-copy-console-user.html">SCDynamicStoreCopyConsoleUser</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1906896416%2FProperties%2F1304214559" anchor-label="SCDynamicStoreCopyKeyList" id="1906896416%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-dynamic-store-copy-key-list.html"><span>SCDynamic</span><wbr><span>Store</span><wbr><span>Copy</span><wbr><span>Key</span><wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1906896416%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-dynamic-store-copy-key-list.html">SCDynamicStoreCopyKeyList</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1055218689%2FProperties%2F1304214559" anchor-label="SCDynamicStoreCopyLocalHostName" id="-1055218689%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-dynamic-store-copy-local-host-name.html"><span>SCDynamic</span><wbr><span>Store</span><wbr><span>Copy</span><wbr><span>Local</span><wbr><span>Host</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1055218689%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-dynamic-store-copy-local-host-name.html">SCDynamicStoreCopyLocalHostName</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-204607411%2FProperties%2F1304214559" anchor-label="SCDynamicStoreCopyMultiple" id="-204607411%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-dynamic-store-copy-multiple.html"><span>SCDynamic</span><wbr><span>Store</span><wbr><span>Copy</span><wbr><span><span>Multiple</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-204607411%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-dynamic-store-copy-multiple.html">SCDynamicStoreCopyMultiple</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1933065777%2FProperties%2F1304214559" anchor-label="SCDynamicStoreCopyNotifiedKeys" id="1933065777%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-dynamic-store-copy-notified-keys.html"><span>SCDynamic</span><wbr><span>Store</span><wbr><span>Copy</span><wbr><span>Notified</span><wbr><span><span>Keys</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1933065777%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-dynamic-store-copy-notified-keys.html">SCDynamicStoreCopyNotifiedKeys</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="421571857%2FProperties%2F1304214559" anchor-label="SCDynamicStoreCopyProxies" id="421571857%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-dynamic-store-copy-proxies.html"><span>SCDynamic</span><wbr><span>Store</span><wbr><span>Copy</span><wbr><span><span>Proxies</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="421571857%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-dynamic-store-copy-proxies.html">SCDynamicStoreCopyProxies</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1460951348%2FProperties%2F1304214559" anchor-label="SCDynamicStoreCopyValue" id="-1460951348%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-dynamic-store-copy-value.html"><span>SCDynamic</span><wbr><span>Store</span><wbr><span>Copy</span><wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1460951348%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-dynamic-store-copy-value.html">SCDynamicStoreCopyValue</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1608095638%2FProperties%2F1304214559" anchor-label="SCDynamicStoreCreate" id="1608095638%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-dynamic-store-create.html"><span>SCDynamic</span><wbr><span>Store</span><wbr><span><span>Create</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1608095638%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-dynamic-store-create.html">SCDynamicStoreCreate</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1224296218%2FProperties%2F1304214559" anchor-label="SCDynamicStoreCreateRunLoopSource" id="1224296218%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-dynamic-store-create-run-loop-source.html"><span>SCDynamic</span><wbr><span>Store</span><wbr><span>Create</span><wbr><span>Run</span><wbr><span>Loop</span><wbr><span><span>Source</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1224296218%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-dynamic-store-create-run-loop-source.html">SCDynamicStoreCreateRunLoopSource</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1531348003%2FProperties%2F1304214559" anchor-label="SCDynamicStoreGetTypeID" id="-1531348003%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-dynamic-store-get-type-i-d.html"><span>SCDynamic</span><wbr><span>Store</span><wbr><span>Get</span><wbr><span>Type</span><wbr><span><span>ID</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1531348003%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-dynamic-store-get-type-i-d.html">SCDynamicStoreGetTypeID</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1948181241%2FProperties%2F1304214559" anchor-label="SCDynamicStoreKeyCreateNetworkGlobalEntity" id="1948181241%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-dynamic-store-key-create-network-global-entity.html"><span>SCDynamic</span><wbr><span>Store</span><wbr><span>Key</span><wbr><span>Create</span><wbr><span>Network</span><wbr><span>Global</span><wbr><span><span>Entity</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1948181241%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-dynamic-store-key-create-network-global-entity.html">SCDynamicStoreKeyCreateNetworkGlobalEntity</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1259915167%2FProperties%2F1304214559" anchor-label="SCDynamicStoreKeyCreateNetworkInterfaceEntity" id="1259915167%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-dynamic-store-key-create-network-interface-entity.html"><span>SCDynamic</span><wbr><span>Store</span><wbr><span>Key</span><wbr><span>Create</span><wbr><span>Network</span><wbr><span>Interface</span><wbr><span><span>Entity</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1259915167%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-dynamic-store-key-create-network-interface-entity.html">SCDynamicStoreKeyCreateNetworkInterfaceEntity</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1478516259%2FProperties%2F1304214559" anchor-label="SCDynamicStoreKeyCreateNetworkServiceEntity" id="1478516259%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-dynamic-store-key-create-network-service-entity.html"><span>SCDynamic</span><wbr><span>Store</span><wbr><span>Key</span><wbr><span>Create</span><wbr><span>Network</span><wbr><span>Service</span><wbr><span><span>Entity</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1478516259%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-dynamic-store-key-create-network-service-entity.html">SCDynamicStoreKeyCreateNetworkServiceEntity</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-573499139%2FProperties%2F1304214559" anchor-label="SCDynamicStoreSetDispatchQueue" id="-573499139%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-dynamic-store-set-dispatch-queue.html"><span>SCDynamic</span><wbr><span>Store</span><wbr><span>Set</span><wbr><span>Dispatch</span><wbr><span><span>Queue</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-573499139%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-dynamic-store-set-dispatch-queue.html">SCDynamicStoreSetDispatchQueue</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="668421543%2FProperties%2F1304214559" anchor-label="SCDynamicStoreSetNotificationKeys" id="668421543%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-dynamic-store-set-notification-keys.html"><span>SCDynamic</span><wbr><span>Store</span><wbr><span>Set</span><wbr><span>Notification</span><wbr><span><span>Keys</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="668421543%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-dynamic-store-set-notification-keys.html">SCDynamicStoreSetNotificationKeys</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-421452866%2FProperties%2F1304214559" anchor-label="SCError" id="-421452866%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-error.html"><span><span>SCError</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-421452866%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-error.html">SCError</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="787708909%2FProperties%2F1304214559" anchor-label="SCErrorString" id="787708909%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-error-string.html"><span>SCError</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="787708909%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-error-string.html">SCErrorString</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1284459237%2FProperties%2F1304214559" anchor-label="SCNetworkInterfaceCopyAll" id="1284459237%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-network-interface-copy-all.html"><span>SCNetwork</span><wbr><span>Interface</span><wbr><span>Copy</span><wbr><span><span>All</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1284459237%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-network-interface-copy-all.html">SCNetworkInterfaceCopyAll</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2007003775%2FProperties%2F1304214559" anchor-label="SCNetworkInterfaceGetBSDName" id="-2007003775%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-network-interface-get-b-s-d-name.html"><span>SCNetwork</span><wbr><span>Interface</span><wbr><span>Get</span><wbr><span><span>BSDName</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2007003775%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-network-interface-get-b-s-d-name.html">SCNetworkInterfaceGetBSDName</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-389721566%2FProperties%2F1304214559" anchor-label="SCNetworkInterfaceGetHardwareAddressString" id="-389721566%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-network-interface-get-hardware-address-string.html"><span>SCNetwork</span><wbr><span>Interface</span><wbr><span>Get</span><wbr><span>Hardware</span><wbr><span>Address</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-389721566%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-network-interface-get-hardware-address-string.html">SCNetworkInterfaceGetHardwareAddressString</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1841079174%2FProperties%2F1304214559" anchor-label="SCNetworkInterfaceGetInterface" id="1841079174%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-network-interface-get-interface.html"><span>SCNetwork</span><wbr><span>Interface</span><wbr><span>Get</span><wbr><span><span>Interface</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1841079174%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-network-interface-get-interface.html">SCNetworkInterfaceGetInterface</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="527314156%2FProperties%2F1304214559" anchor-label="SCNetworkInterfaceGetInterfaceType" id="527314156%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-network-interface-get-interface-type.html"><span>SCNetwork</span><wbr><span>Interface</span><wbr><span>Get</span><wbr><span>Interface</span><wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="527314156%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-network-interface-get-interface-type.html">SCNetworkInterfaceGetInterfaceType</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1082801129%2FProperties%2F1304214559" anchor-label="SCNetworkInterfaceGetLocalizedDisplayName" id="1082801129%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-network-interface-get-localized-display-name.html"><span>SCNetwork</span><wbr><span>Interface</span><wbr><span>Get</span><wbr><span>Localized</span><wbr><span>Display</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1082801129%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-network-interface-get-localized-display-name.html">SCNetworkInterfaceGetLocalizedDisplayName</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1798330568%2FProperties%2F1304214559" anchor-label="SCNetworkInterfaceGetSupportedProtocolTypes" id="1798330568%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-network-interface-get-supported-protocol-types.html"><span>SCNetwork</span><wbr><span>Interface</span><wbr><span>Get</span><wbr><span>Supported</span><wbr><span>Protocol</span><wbr><span><span>Types</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1798330568%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-network-interface-get-supported-protocol-types.html">SCNetworkInterfaceGetSupportedProtocolTypes</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1382700058%2FProperties%2F1304214559" anchor-label="SCNetworkInterfaceGetTypeID" id="-1382700058%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-network-interface-get-type-i-d.html"><span>SCNetwork</span><wbr><span>Interface</span><wbr><span>Get</span><wbr><span>Type</span><wbr><span><span>ID</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1382700058%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-network-interface-get-type-i-d.html">SCNetworkInterfaceGetTypeID</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1141376801%2FProperties%2F1304214559" anchor-label="SCNetworkServiceCopyAll" id="1141376801%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-network-service-copy-all.html"><span>SCNetwork</span><wbr><span>Service</span><wbr><span>Copy</span><wbr><span><span>All</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1141376801%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-network-service-copy-all.html">SCNetworkServiceCopyAll</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1157809854%2FProperties%2F1304214559" anchor-label="SCNetworkServiceGetEnabled" id="-1157809854%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-network-service-get-enabled.html"><span>SCNetwork</span><wbr><span>Service</span><wbr><span>Get</span><wbr><span><span>Enabled</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1157809854%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-network-service-get-enabled.html">SCNetworkServiceGetEnabled</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1766052662%2FProperties%2F1304214559" anchor-label="SCNetworkServiceGetInterface" id="-1766052662%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-network-service-get-interface.html"><span>SCNetwork</span><wbr><span>Service</span><wbr><span>Get</span><wbr><span><span>Interface</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1766052662%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-network-service-get-interface.html">SCNetworkServiceGetInterface</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-327600212%2FProperties%2F1304214559" anchor-label="SCNetworkServiceGetName" id="-327600212%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-network-service-get-name.html"><span>SCNetwork</span><wbr><span>Service</span><wbr><span>Get</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-327600212%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-network-service-get-name.html">SCNetworkServiceGetName</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="310117203%2FProperties%2F1304214559" anchor-label="SCNetworkServiceGetServiceID" id="310117203%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-network-service-get-service-i-d.html"><span>SCNetwork</span><wbr><span>Service</span><wbr><span>Get</span><wbr><span>Service</span><wbr><span><span>ID</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="310117203%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-network-service-get-service-i-d.html">SCNetworkServiceGetServiceID</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1471947894%2FProperties%2F1304214559" anchor-label="SCNetworkSetCopyCurrent" id="1471947894%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-network-set-copy-current.html"><span>SCNetwork</span><wbr><span>Set</span><wbr><span>Copy</span><wbr><span><span>Current</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1471947894%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-network-set-copy-current.html">SCNetworkSetCopyCurrent</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1255294797%2FProperties%2F1304214559" anchor-label="SCNetworkSetCopyServices" id="1255294797%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-network-set-copy-services.html"><span>SCNetwork</span><wbr><span>Set</span><wbr><span>Copy</span><wbr><span><span>Services</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1255294797%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-network-set-copy-services.html">SCNetworkSetCopyServices</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="567865049%2FProperties%2F1304214559" anchor-label="SCNetworkSetGetName" id="567865049%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-network-set-get-name.html"><span>SCNetwork</span><wbr><span>Set</span><wbr><span>Get</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="567865049%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-network-set-get-name.html">SCNetworkSetGetName</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1942161767%2FProperties%2F1304214559" anchor-label="SCPreferencesApplyChanges" id="-1942161767%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-preferences-apply-changes.html"><span>SCPreferences</span><wbr><span>Apply</span><wbr><span><span>Changes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1942161767%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-preferences-apply-changes.html">SCPreferencesApplyChanges</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="287712544%2FProperties%2F1304214559" anchor-label="SCPreferencesCommitChanges" id="287712544%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-preferences-commit-changes.html"><span>SCPreferences</span><wbr><span>Commit</span><wbr><span><span>Changes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="287712544%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-preferences-commit-changes.html">SCPreferencesCommitChanges</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1473409924%2FProperties%2F1304214559" anchor-label="SCPreferencesCopyKeyList" id="1473409924%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-preferences-copy-key-list.html"><span>SCPreferences</span><wbr><span>Copy</span><wbr><span>Key</span><wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1473409924%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-preferences-copy-key-list.html">SCPreferencesCopyKeyList</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1084441522%2FProperties%2F1304214559" anchor-label="SCPreferencesCreate" id="1084441522%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-preferences-create.html"><span>SCPreferences</span><wbr><span><span>Create</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1084441522%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-preferences-create.html">SCPreferencesCreate</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1905068609%2FProperties%2F1304214559" anchor-label="SCPreferencesGetTypeID" id="1905068609%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-preferences-get-type-i-d.html"><span>SCPreferences</span><wbr><span>Get</span><wbr><span>Type</span><wbr><span><span>ID</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1905068609%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-preferences-get-type-i-d.html">SCPreferencesGetTypeID</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1827854739%2FProperties%2F1304214559" anchor-label="SCPreferencesGetValue" id="1827854739%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-preferences-get-value.html"><span>SCPreferences</span><wbr><span>Get</span><wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1827854739%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-preferences-get-value.html">SCPreferencesGetValue</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-693568961%2FProperties%2F1304214559" anchor-label="SCPreferencesRemoveValue" id="-693568961%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-preferences-remove-value.html"><span>SCPreferences</span><wbr><span>Remove</span><wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-693568961%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-preferences-remove-value.html">SCPreferencesRemoveValue</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1393535391%2FProperties%2F1304214559" anchor-label="SCPreferencesSetValue" id="1393535391%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-preferences-set-value.html"><span>SCPreferences</span><wbr><span>Set</span><wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1393535391%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-preferences-set-value.html">SCPreferencesSetValue</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1105827428%2FProperties%2F1304214559" anchor-label="SCPreferencesSynchronize" id="-1105827428%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-c-preferences-synchronize.html"><span>SCPreferences</span><wbr><span><span>Synchronize</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1105827428%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-c-preferences-synchronize.html">SCPreferencesSynchronize</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="812123494%2FFunctions%2F1304214559" anchor-label="declare" id="812123494%2FFunctions%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#812123494%2FFunctions%2F1304214559"><span><span>declare</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="812123494%2FFunctions%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="index.html#812123494%2FFunctions%2F1304214559"><span class="token function">declare</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>type<span class="token operator">: </span><a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-layout/index.html">Layout</a><span class="token punctuation">, </span></span><span class="parameter ">retType<span class="token operator">: </span><a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-layout/index.html">Layout</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="java.lang.foreign/FunctionDescriptor///PointingToDeclaration/">FunctionDescriptor</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1462990611%2FFunctions%2F1304214559" anchor-label="func" id="-1462990611%2FFunctions%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-731810200%2FFunctions%2F1304214559"><span><span>func</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1462990611%2FFunctions%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="index.html#-731810200%2FFunctions%2F1304214559"><span class="token function">func</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-native-library/index.html">NativeLibrary</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><span data-unresolved-link="java.lang.foreign/FunctionDescriptor///PointingToDeclaration/">FunctionDescriptor</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.properties/-read-only-property/index.html">ReadOnlyProperty</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a><span class="token operator">&gt;</span></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="index.html#2058779409%2FFunctions%2F1304214559"><span class="token function">func</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>options<span class="token operator">: </span><span data-unresolved-link="java.lang.foreign/Linker.Option///PointingToDeclaration/">Linker.Option</span><span class="token punctuation">, </span></span><span class="parameter ">symbol<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-native-library/index.html">NativeLibrary</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><span data-unresolved-link="java.lang.foreign/FunctionDescriptor///PointingToDeclaration/">FunctionDescriptor</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.properties/-read-only-property/index.html">ReadOnlyProperty</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a><span class="token operator">&gt;</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1093435158%2FFunctions%2F1304214559" anchor-label="upcall" id="-1093435158%2FFunctions%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-1093435158%2FFunctions%2F1304214559"><span><span>upcall</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1093435158%2FFunctions%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="index.html#-1093435158%2FFunctions%2F1304214559"><span class="token function">upcall</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">handle<span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a><span class="token punctuation">, </span></span><span class="parameter ">function<span class="token operator">: </span><span data-unresolved-link="java.lang.foreign/FunctionDescriptor///PointingToDeclaration/">FunctionDescriptor</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-address/index.html">Address</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

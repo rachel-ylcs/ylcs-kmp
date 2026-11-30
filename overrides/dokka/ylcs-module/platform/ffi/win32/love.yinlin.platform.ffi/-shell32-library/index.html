@@ -1,0 +1,1375 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>Shell32Library</title>
+<link href="../../../../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../../../../styles/style.css" rel="Stylesheet">
+<link href="../../../../../../styles/main.css" rel="Stylesheet">
+<link href="../../../../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../../../../index.html" tabindex="1">
+                    Rachel
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">3.7.3
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true" data-filter=":ylcs-module:platform:ffi:win32/main">jvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ylcs-module:platform:ffi:win32/main" data-filter=":ylcs-module:platform:ffi:win32/main">
+                                <span class="checkbox--icon"></span>
+                                jvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="love.yinlin.platform.ffi.win32::love.yinlin.platform.ffi/Shell32Library///PointingToDeclaration//-665039897">
+  <div class="breadcrumbs"><a href="../../index.html">love.yinlin.platform.ffi.win32</a><span class="delimiter">/</span><a href="../index.html">love.yinlin.platform.ffi</a><span class="delimiter">/</span><span class="current">Shell32Library</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Shell32Library</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">Shell32Library</a> : <a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-native-library/index.html">NativeLibrary</a></div></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-2083098721%2FProperties%2F-665039897" anchor-label="CommandLineToArgvW" id="-2083098721%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-command-line-to-argv-w.html"><span>Command</span><wbr><span>Line</span><wbr><span>To</span><wbr><span>Argv</span><wbr><span><span>W</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2083098721%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-command-line-to-argv-w.html">CommandLineToArgvW</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1697128419%2FProperties%2F-665039897" anchor-label="DragAcceptFiles" id="1697128419%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-drag-accept-files.html"><span>Drag</span><wbr><span>Accept</span><wbr><span><span>Files</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1697128419%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-drag-accept-files.html">DragAcceptFiles</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1712822741%2FProperties%2F-665039897" anchor-label="DragFinish" id="1712822741%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-drag-finish.html"><span>Drag</span><wbr><span><span>Finish</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1712822741%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-drag-finish.html">DragFinish</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1712083403%2FProperties%2F-665039897" anchor-label="DragQueryFileA" id="1712083403%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-drag-query-file-a.html"><span>Drag</span><wbr><span>Query</span><wbr><span>File</span><wbr><span><span>A</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1712083403%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-drag-query-file-a.html">DragQueryFileA</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1900448139%2FProperties%2F-665039897" anchor-label="DragQueryFileW" id="-1900448139%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-drag-query-file-w.html"><span>Drag</span><wbr><span>Query</span><wbr><span>File</span><wbr><span><span>W</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1900448139%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-drag-query-file-w.html">DragQueryFileW</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-195268384%2FProperties%2F-665039897" anchor-label="DragQueryPoint" id="-195268384%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-drag-query-point.html"><span>Drag</span><wbr><span>Query</span><wbr><span><span>Point</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-195268384%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-drag-query-point.html">DragQueryPoint</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="504686746%2FProperties%2F-665039897" anchor-label="DuplicateIcon" id="504686746%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-duplicate-icon.html"><span>Duplicate</span><wbr><span><span>Icon</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="504686746%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-duplicate-icon.html">DuplicateIcon</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="944574651%2FProperties%2F-665039897" anchor-label="ExtractAssociatedIconA" id="944574651%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-extract-associated-icon-a.html"><span>Extract</span><wbr><span>Associated</span><wbr><span>Icon</span><wbr><span><span>A</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="944574651%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-extract-associated-icon-a.html">ExtractAssociatedIconA</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1627010405%2FProperties%2F-665039897" anchor-label="ExtractAssociatedIconW" id="1627010405%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-extract-associated-icon-w.html"><span>Extract</span><wbr><span>Associated</span><wbr><span>Icon</span><wbr><span><span>W</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1627010405%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-extract-associated-icon-w.html">ExtractAssociatedIconW</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-71037419%2FProperties%2F-665039897" anchor-label="ExtractIconA" id="-71037419%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-extract-icon-a.html"><span>Extract</span><wbr><span>Icon</span><wbr><span><span>A</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-71037419%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-extract-icon-a.html">ExtractIconA</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1271196392%2FProperties%2F-665039897" anchor-label="ExtractIconExA" id="1271196392%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-extract-icon-ex-a.html"><span>Extract</span><wbr><span>Icon</span><wbr><span>Ex</span><wbr><span><span>A</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1271196392%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-extract-icon-ex-a.html">ExtractIconExA</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1953632146%2FProperties%2F-665039897" anchor-label="ExtractIconExW" id="1953632146%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-extract-icon-ex-w.html"><span>Extract</span><wbr><span>Icon</span><wbr><span>Ex</span><wbr><span><span>W</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1953632146%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-extract-icon-ex-w.html">ExtractIconExW</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="611398335%2FProperties%2F-665039897" anchor-label="ExtractIconW" id="611398335%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-extract-icon-w.html"><span>Extract</span><wbr><span>Icon</span><wbr><span><span>W</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="611398335%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-extract-icon-w.html">ExtractIconW</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1250929664%2FProperties%2F-665039897" anchor-label="FindExecutableA" id="-1250929664%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-find-executable-a.html"><span>Find</span><wbr><span>Executable</span><wbr><span><span>A</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1250929664%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-find-executable-a.html">FindExecutableA</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-568493910%2FProperties%2F-665039897" anchor-label="FindExecutableW" id="-568493910%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-find-executable-w.html"><span>Find</span><wbr><span>Executable</span><wbr><span><span>W</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-568493910%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-find-executable-w.html">FindExecutableW</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="286731014%2FProperties%2F-665039897" anchor-label="GetCurrentProcessExplicitAppUserModelID" id="286731014%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-get-current-process-explicit-app-user-model-i-d.html"><span>Get</span><wbr><span>Current</span><wbr><span>Process</span><wbr><span>Explicit</span><wbr><span>App</span><wbr><span>User</span><wbr><span>Model</span><wbr><span><span>ID</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="286731014%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-get-current-process-explicit-app-user-model-i-d.html">GetCurrentProcessExplicitAppUserModelID</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1458924508%2FProperties%2F-665039897" anchor-label="ILClone" id="-1458924508%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-i-l-clone.html"><span><span>ILClone</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1458924508%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-i-l-clone.html">ILClone</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="344554882%2FProperties%2F-665039897" anchor-label="ILCombine" id="344554882%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-i-l-combine.html"><span><span>ILCombine</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="344554882%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-i-l-combine.html">ILCombine</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1817371919%2FProperties%2F-665039897" anchor-label="ILFindLastID" id="1817371919%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-i-l-find-last-i-d.html"><span>ILFind</span><wbr><span>Last</span><wbr><span><span>ID</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1817371919%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-i-l-find-last-i-d.html">ILFindLastID</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="131755821%2FProperties%2F-665039897" anchor-label="ILFree" id="131755821%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-i-l-free.html"><span><span>ILFree</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="131755821%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-i-l-free.html">ILFree</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1391869622%2FProperties%2F-665039897" anchor-label="ILGetSize" id="-1391869622%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-i-l-get-size.html"><span>ILGet</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1391869622%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-i-l-get-size.html">ILGetSize</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1470199031%2FProperties%2F-665039897" anchor-label="ILIsEqual" id="1470199031%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-i-l-is-equal.html"><span>ILIs</span><wbr><span><span>Equal</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1470199031%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-i-l-is-equal.html">ILIsEqual</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1863444955%2FProperties%2F-665039897" anchor-label="ILIsParent" id="-1863444955%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-i-l-is-parent.html"><span>ILIs</span><wbr><span><span>Parent</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1863444955%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-i-l-is-parent.html">ILIsParent</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1559290340%2FProperties%2F-665039897" anchor-label="ILRemoveLastID" id="1559290340%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-i-l-remove-last-i-d.html"><span>ILRemove</span><wbr><span>Last</span><wbr><span><span>ID</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1559290340%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-i-l-remove-last-i-d.html">ILRemoveLastID</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-39626374%2FProperties%2F-665039897" anchor-label="SetCurrentProcessExplicitAppUserModelID" id="-39626374%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-set-current-process-explicit-app-user-model-i-d.html"><span>Set</span><wbr><span>Current</span><wbr><span>Process</span><wbr><span>Explicit</span><wbr><span>App</span><wbr><span>User</span><wbr><span>Model</span><wbr><span><span>ID</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-39626374%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-set-current-process-explicit-app-user-model-i-d.html">SetCurrentProcessExplicitAppUserModelID</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1044938239%2FProperties%2F-665039897" anchor-label="SHAddToRecentDocs" id="-1044938239%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-add-to-recent-docs.html"><span>SHAdd</span><wbr><span>To</span><wbr><span>Recent</span><wbr><span><span>Docs</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1044938239%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-add-to-recent-docs.html">SHAddToRecentDocs</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-290188610%2FProperties%2F-665039897" anchor-label="SHAppBarMessage" id="-290188610%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-app-bar-message.html"><span>SHApp</span><wbr><span>Bar</span><wbr><span><span>Message</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-290188610%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-app-bar-message.html">SHAppBarMessage</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1056627469%2FProperties%2F-665039897" anchor-label="SHBrowseForFolderA" id="-1056627469%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-browse-for-folder-a.html"><span>SHBrowse</span><wbr><span>For</span><wbr><span>Folder</span><wbr><span><span>A</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1056627469%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-browse-for-folder-a.html">SHBrowseForFolderA</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-374191715%2FProperties%2F-665039897" anchor-label="SHBrowseForFolderW" id="-374191715%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-browse-for-folder-w.html"><span>SHBrowse</span><wbr><span>For</span><wbr><span>Folder</span><wbr><span><span>W</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-374191715%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-browse-for-folder-w.html">SHBrowseForFolderW</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="208655268%2FProperties%2F-665039897" anchor-label="SHChangeNotification_Lock" id="208655268%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-change-notification_-lock.html"><span>SHChange</span><wbr><span>Notification_</span><wbr><span>Lock</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="208655268%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-change-notification_-lock.html">SHChangeNotification_Lock</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1444400341%2FProperties%2F-665039897" anchor-label="SHChangeNotification_Unlock" id="-1444400341%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-change-notification_-unlock.html"><span>SHChange</span><wbr><span>Notification_</span><wbr><span>Unlock</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1444400341%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-change-notification_-unlock.html">SHChangeNotification_Unlock</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1550858542%2FProperties%2F-665039897" anchor-label="SHChangeNotify" id="1550858542%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-change-notify.html"><span>SHChange</span><wbr><span><span>Notify</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1550858542%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-change-notify.html">SHChangeNotify</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-713314774%2FProperties%2F-665039897" anchor-label="SHChangeNotifyDeregister" id="-713314774%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-change-notify-deregister.html"><span>SHChange</span><wbr><span>Notify</span><wbr><span><span>Deregister</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-713314774%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-change-notify-deregister.html">SHChangeNotifyDeregister</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1664890571%2FProperties%2F-665039897" anchor-label="SHChangeNotifyRegister" id="1664890571%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-change-notify-register.html"><span>SHChange</span><wbr><span>Notify</span><wbr><span><span>Register</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1664890571%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-change-notify-register.html">SHChangeNotifyRegister</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-285842347%2FProperties%2F-665039897" anchor-label="SHCreateItemFromIDList" id="-285842347%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-create-item-from-i-d-list.html"><span>SHCreate</span><wbr><span>Item</span><wbr><span>From</span><wbr><span><span>IDList</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-285842347%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-create-item-from-i-d-list.html">SHCreateItemFromIDList</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1017999025%2FProperties%2F-665039897" anchor-label="SHCreateItemFromParsingName" id="1017999025%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-create-item-from-parsing-name.html"><span>SHCreate</span><wbr><span>Item</span><wbr><span>From</span><wbr><span>Parsing</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1017999025%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-create-item-from-parsing-name.html">SHCreateItemFromParsingName</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1472099863%2FProperties%2F-665039897" anchor-label="SHCreateItemFromRelativeName" id="1472099863%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-create-item-from-relative-name.html"><span>SHCreate</span><wbr><span>Item</span><wbr><span>From</span><wbr><span>Relative</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1472099863%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-create-item-from-relative-name.html">SHCreateItemFromRelativeName</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1709287636%2FProperties%2F-665039897" anchor-label="SHCreateShellItem" id="-1709287636%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-create-shell-item.html"><span>SHCreate</span><wbr><span>Shell</span><wbr><span><span>Item</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1709287636%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-create-shell-item.html">SHCreateShellItem</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1593704526%2FProperties%2F-665039897" anchor-label="Shell_NotifyIconA" id="1593704526%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-shell_-notify-icon-a.html"><span>Shell_</span><wbr><span>Notify</span><wbr><span>Icon</span><wbr><span><span>A</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1593704526%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-shell_-notify-icon-a.html">Shell_NotifyIconA</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="474551029%2FProperties%2F-665039897" anchor-label="Shell_NotifyIconGetRect" id="474551029%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-shell_-notify-icon-get-rect.html"><span>Shell_</span><wbr><span>Notify</span><wbr><span>Icon</span><wbr><span>Get</span><wbr><span><span>Rect</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="474551029%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-shell_-notify-icon-get-rect.html">Shell_NotifyIconGetRect</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2018827016%2FProperties%2F-665039897" anchor-label="Shell_NotifyIconW" id="-2018827016%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-shell_-notify-icon-w.html"><span>Shell_</span><wbr><span>Notify</span><wbr><span>Icon</span><wbr><span><span>W</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2018827016%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-shell_-notify-icon-w.html">Shell_NotifyIconW</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1415404034%2FProperties%2F-665039897" anchor-label="ShellExecuteA" id="1415404034%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-shell-execute-a.html"><span>Shell</span><wbr><span>Execute</span><wbr><span><span>A</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1415404034%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-shell-execute-a.html">ShellExecuteA</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-482676843%2FProperties%2F-665039897" anchor-label="ShellExecuteExA" id="-482676843%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-shell-execute-ex-a.html"><span>Shell</span><wbr><span>Execute</span><wbr><span>Ex</span><wbr><span><span>A</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-482676843%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-shell-execute-ex-a.html">ShellExecuteExA</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="199758911%2FProperties%2F-665039897" anchor-label="ShellExecuteExW" id="199758911%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-shell-execute-ex-w.html"><span>Shell</span><wbr><span>Execute</span><wbr><span>Ex</span><wbr><span><span>W</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="199758911%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-shell-execute-ex-w.html">ShellExecuteExW</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2097839788%2FProperties%2F-665039897" anchor-label="ShellExecuteW" id="2097839788%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-shell-execute-w.html"><span>Shell</span><wbr><span>Execute</span><wbr><span><span>W</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2097839788%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-shell-execute-w.html">ShellExecuteW</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1062815897%2FProperties%2F-665039897" anchor-label="SHEmptyRecycleBinA" id="-1062815897%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-empty-recycle-bin-a.html"><span>SHEmpty</span><wbr><span>Recycle</span><wbr><span>Bin</span><wbr><span><span>A</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1062815897%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-empty-recycle-bin-a.html">SHEmptyRecycleBinA</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-380380143%2FProperties%2F-665039897" anchor-label="SHEmptyRecycleBinW" id="-380380143%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-empty-recycle-bin-w.html"><span>SHEmpty</span><wbr><span>Recycle</span><wbr><span>Bin</span><wbr><span><span>W</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-380380143%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-empty-recycle-bin-w.html">SHEmptyRecycleBinW</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="551455249%2FProperties%2F-665039897" anchor-label="SHFileOperationA" id="551455249%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-file-operation-a.html"><span>SHFile</span><wbr><span>Operation</span><wbr><span><span>A</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="551455249%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-file-operation-a.html">SHFileOperationA</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1233891003%2FProperties%2F-665039897" anchor-label="SHFileOperationW" id="1233891003%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-file-operation-w.html"><span>SHFile</span><wbr><span>Operation</span><wbr><span><span>W</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1233891003%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-file-operation-w.html">SHFileOperationW</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1369015051%2FProperties%2F-665039897" anchor-label="SHFreeNameMappings" id="1369015051%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-free-name-mappings.html"><span>SHFree</span><wbr><span>Name</span><wbr><span><span>Mappings</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1369015051%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-free-name-mappings.html">SHFreeNameMappings</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1186255795%2FProperties%2F-665039897" anchor-label="SHGetDesktopFolder" id="1186255795%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-desktop-folder.html"><span>SHGet</span><wbr><span>Desktop</span><wbr><span><span>Folder</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1186255795%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-desktop-folder.html">SHGetDesktopFolder</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1313331514%2FProperties%2F-665039897" anchor-label="SHGetFileInfoA" id="-1313331514%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-file-info-a.html"><span>SHGet</span><wbr><span>File</span><wbr><span>Info</span><wbr><span><span>A</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1313331514%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-file-info-a.html">SHGetFileInfoA</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-630895760%2FProperties%2F-665039897" anchor-label="SHGetFileInfoW" id="-630895760%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-file-info-w.html"><span>SHGet</span><wbr><span>File</span><wbr><span>Info</span><wbr><span><span>W</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-630895760%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-file-info-w.html">SHGetFileInfoW</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="66530938%2FProperties%2F-665039897" anchor-label="SHGetFolderLocation" id="66530938%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-folder-location.html"><span>SHGet</span><wbr><span>Folder</span><wbr><span><span>Location</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="66530938%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-folder-location.html">SHGetFolderLocation</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-917075217%2FProperties%2F-665039897" anchor-label="SHGetFolderPathA" id="-917075217%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-folder-path-a.html"><span>SHGet</span><wbr><span>Folder</span><wbr><span>Path</span><wbr><span><span>A</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-917075217%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-folder-path-a.html">SHGetFolderPathA</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-234639463%2FProperties%2F-665039897" anchor-label="SHGetFolderPathW" id="-234639463%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-folder-path-w.html"><span>SHGet</span><wbr><span>Folder</span><wbr><span>Path</span><wbr><span><span>W</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-234639463%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-folder-path-w.html">SHGetFolderPathW</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="125439227%2FProperties%2F-665039897" anchor-label="SHGetIDListFromObject" id="125439227%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-i-d-list-from-object.html"><span>SHGet</span><wbr><span>IDList</span><wbr><span>From</span><wbr><span><span>Object</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="125439227%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-i-d-list-from-object.html">SHGetIDListFromObject</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1551796644%2FProperties%2F-665039897" anchor-label="SHGetImageList" id="1551796644%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-image-list.html"><span>SHGet</span><wbr><span>Image</span><wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1551796644%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-image-list.html">SHGetImageList</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1667342899%2FProperties%2F-665039897" anchor-label="SHGetKnownFolderIDList" id="1667342899%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-known-folder-i-d-list.html"><span>SHGet</span><wbr><span>Known</span><wbr><span>Folder</span><wbr><span><span>IDList</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1667342899%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-known-folder-i-d-list.html">SHGetKnownFolderIDList</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-55262119%2FProperties%2F-665039897" anchor-label="SHGetKnownFolderItem" id="-55262119%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-known-folder-item.html"><span>SHGet</span><wbr><span>Known</span><wbr><span>Folder</span><wbr><span><span>Item</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-55262119%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-known-folder-item.html">SHGetKnownFolderItem</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1864248441%2FProperties%2F-665039897" anchor-label="SHGetKnownFolderPath" id="-1864248441%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-known-folder-path.html"><span>SHGet</span><wbr><span>Known</span><wbr><span>Folder</span><wbr><span><span>Path</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1864248441%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-known-folder-path.html">SHGetKnownFolderPath</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-860406217%2FProperties%2F-665039897" anchor-label="SHGetLocalizedName" id="-860406217%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-localized-name.html"><span>SHGet</span><wbr><span>Localized</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-860406217%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-localized-name.html">SHGetLocalizedName</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2045581743%2FProperties%2F-665039897" anchor-label="SHGetNameFromIDList" id="2045581743%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-name-from-i-d-list.html"><span>SHGet</span><wbr><span>Name</span><wbr><span>From</span><wbr><span><span>IDList</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2045581743%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-name-from-i-d-list.html">SHGetNameFromIDList</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1460972420%2FProperties%2F-665039897" anchor-label="SHGetPathFromIDListA" id="1460972420%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-path-from-i-d-list-a.html"><span>SHGet</span><wbr><span>Path</span><wbr><span>From</span><wbr><span>IDList</span><wbr><span><span>A</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1460972420%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-path-from-i-d-list-a.html">SHGetPathFromIDListA</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-681652638%2FProperties%2F-665039897" anchor-label="SHGetPathFromIDListEx" id="-681652638%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-path-from-i-d-list-ex.html"><span>SHGet</span><wbr><span>Path</span><wbr><span>From</span><wbr><span>IDList</span><wbr><span><span>Ex</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-681652638%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-path-from-i-d-list-ex.html">SHGetPathFromIDListEx</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2143408174%2FProperties%2F-665039897" anchor-label="SHGetPathFromIDListW" id="2143408174%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-path-from-i-d-list-w.html"><span>SHGet</span><wbr><span>Path</span><wbr><span>From</span><wbr><span>IDList</span><wbr><span><span>W</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2143408174%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-path-from-i-d-list-w.html">SHGetPathFromIDListW</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1975211352%2FProperties%2F-665039897" anchor-label="SHGetPropertyStoreFromParsingName" id="1975211352%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-property-store-from-parsing-name.html"><span>SHGet</span><wbr><span>Property</span><wbr><span>Store</span><wbr><span>From</span><wbr><span>Parsing</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1975211352%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-property-store-from-parsing-name.html">SHGetPropertyStoreFromParsingName</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1494682689%2FProperties%2F-665039897" anchor-label="SHGetSpecialFolderLocation" id="1494682689%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-special-folder-location.html"><span>SHGet</span><wbr><span>Special</span><wbr><span>Folder</span><wbr><span><span>Location</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1494682689%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-special-folder-location.html">SHGetSpecialFolderLocation</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1509565816%2FProperties%2F-665039897" anchor-label="SHGetSpecialFolderPathA" id="-1509565816%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-special-folder-path-a.html"><span>SHGet</span><wbr><span>Special</span><wbr><span>Folder</span><wbr><span>Path</span><wbr><span><span>A</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1509565816%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-special-folder-path-a.html">SHGetSpecialFolderPathA</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-827130062%2FProperties%2F-665039897" anchor-label="SHGetSpecialFolderPathW" id="-827130062%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-special-folder-path-w.html"><span>SHGet</span><wbr><span>Special</span><wbr><span>Folder</span><wbr><span>Path</span><wbr><span><span>W</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-827130062%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-special-folder-path-w.html">SHGetSpecialFolderPathW</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1448737600%2FProperties%2F-665039897" anchor-label="SHGetStockIconInfo" id="-1448737600%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-get-stock-icon-info.html"><span>SHGet</span><wbr><span>Stock</span><wbr><span>Icon</span><wbr><span><span>Info</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1448737600%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-get-stock-icon-info.html">SHGetStockIconInfo</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-522947710%2FProperties%2F-665039897" anchor-label="SHOpenFolderAndSelectItems" id="-522947710%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-open-folder-and-select-items.html"><span>SHOpen</span><wbr><span>Folder</span><wbr><span>And</span><wbr><span>Select</span><wbr><span><span>Items</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-522947710%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-open-folder-and-select-items.html">SHOpenFolderAndSelectItems</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1722599597%2FProperties%2F-665039897" anchor-label="SHParseDisplayName" id="1722599597%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-parse-display-name.html"><span>SHParse</span><wbr><span>Display</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1722599597%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-parse-display-name.html">SHParseDisplayName</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1419220638%2FProperties%2F-665039897" anchor-label="SHQueryRecycleBinA" id="-1419220638%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-query-recycle-bin-a.html"><span>SHQuery</span><wbr><span>Recycle</span><wbr><span>Bin</span><wbr><span><span>A</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1419220638%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-query-recycle-bin-a.html">SHQueryRecycleBinA</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-736784884%2FProperties%2F-665039897" anchor-label="SHQueryRecycleBinW" id="-736784884%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-query-recycle-bin-w.html"><span>SHQuery</span><wbr><span>Recycle</span><wbr><span>Bin</span><wbr><span><span>W</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-736784884%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-query-recycle-bin-w.html">SHQueryRecycleBinW</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1324505580%2FProperties%2F-665039897" anchor-label="SHQueryUserNotificationState" id="-1324505580%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-query-user-notification-state.html"><span>SHQuery</span><wbr><span>User</span><wbr><span>Notification</span><wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1324505580%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-query-user-notification-state.html">SHQueryUserNotificationState</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1280140847%2FProperties%2F-665039897" anchor-label="SHRemoveLocalizedName" id="-1280140847%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-remove-localized-name.html"><span>SHRemove</span><wbr><span>Localized</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1280140847%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-remove-localized-name.html">SHRemoveLocalizedName</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1341326483%2FProperties%2F-665039897" anchor-label="SHSetKnownFolderPath" id="1341326483%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-set-known-folder-path.html"><span>SHSet</span><wbr><span>Known</span><wbr><span>Folder</span><wbr><span><span>Path</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1341326483%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-set-known-folder-path.html">SHSetKnownFolderPath</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1681474115%2FProperties%2F-665039897" anchor-label="SHSetLocalizedName" id="1681474115%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-set-localized-name.html"><span>SHSet</span><wbr><span>Localized</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1681474115%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-set-localized-name.html">SHSetLocalizedName</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1256729354%2FProperties%2F-665039897" anchor-label="SHTestTokenMembership" id="-1256729354%2FProperties%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-h-test-token-membership.html"><span>SHTest</span><wbr><span>Token</span><wbr><span><span>Membership</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1256729354%2FProperties%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-h-test-token-membership.html">SHTestTokenMembership</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="812123494%2FFunctions%2F-665039897" anchor-label="declare" id="812123494%2FFunctions%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-user32-library/index.html#812123494%2FFunctions%2F-665039897"><span><span>declare</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="812123494%2FFunctions%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-user32-library/index.html#812123494%2FFunctions%2F-665039897"><span class="token function">declare</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>type<span class="token operator">: </span><a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-layout/index.html">Layout</a><span class="token punctuation">, </span></span><span class="parameter ">retType<span class="token operator">: </span><a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-layout/index.html">Layout</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="java.lang.foreign/FunctionDescriptor///PointingToDeclaration/">FunctionDescriptor</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1462990611%2FFunctions%2F-665039897" anchor-label="func" id="-1462990611%2FFunctions%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-user32-library/index.html#-731810200%2FFunctions%2F-665039897"><span><span>func</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1462990611%2FFunctions%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-user32-library/index.html#-731810200%2FFunctions%2F-665039897"><span class="token function">func</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-native-library/index.html">NativeLibrary</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><span data-unresolved-link="java.lang.foreign/FunctionDescriptor///PointingToDeclaration/">FunctionDescriptor</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.properties/-read-only-property/index.html">ReadOnlyProperty</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a><span class="token operator">&gt;</span></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-user32-library/index.html#2058779409%2FFunctions%2F-665039897"><span class="token function">func</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>options<span class="token operator">: </span><span data-unresolved-link="java.lang.foreign/Linker.Option///PointingToDeclaration/">Linker.Option</span><span class="token punctuation">, </span></span><span class="parameter ">symbol<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-native-library/index.html">NativeLibrary</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><span data-unresolved-link="java.lang.foreign/FunctionDescriptor///PointingToDeclaration/">FunctionDescriptor</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.properties/-read-only-property/index.html">ReadOnlyProperty</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a><span class="token operator">&gt;</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1093435158%2FFunctions%2F-665039897" anchor-label="upcall" id="-1093435158%2FFunctions%2F-665039897" data-filterable-set=":ylcs-module:platform:ffi:win32/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:win32/main" data-filterable-set=":ylcs-module:platform:ffi:win32/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-user32-library/index.html#-1093435158%2FFunctions%2F-665039897"><span><span>upcall</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1093435158%2FFunctions%2F-665039897"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:win32/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-user32-library/index.html#-1093435158%2FFunctions%2F-665039897"><span class="token function">upcall</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">handle<span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a><span class="token punctuation">, </span></span><span class="parameter ">function<span class="token operator">: </span><span data-unresolved-link="java.lang.foreign/FunctionDescriptor///PointingToDeclaration/">FunctionDescriptor</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-address/index.html">Address</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

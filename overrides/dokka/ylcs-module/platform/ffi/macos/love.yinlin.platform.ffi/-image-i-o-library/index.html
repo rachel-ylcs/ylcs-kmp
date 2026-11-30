@@ -1,0 +1,895 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>ImageIOLibrary</title>
+<link href="../../../../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../../../../styles/style.css" rel="Stylesheet">
+<link href="../../../../../../styles/main.css" rel="Stylesheet">
+<link href="../../../../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../../../../index.html" tabindex="1">
+                    Rachel
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">3.7.3
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true" data-filter=":ylcs-module:platform:ffi:macos/main">jvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ylcs-module:platform:ffi:macos/main" data-filter=":ylcs-module:platform:ffi:macos/main">
+                                <span class="checkbox--icon"></span>
+                                jvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="love.yinlin.platform.ffi.macos::love.yinlin.platform.ffi/ImageIOLibrary///PointingToDeclaration//1304214559">
+  <div class="breadcrumbs"><a href="../../index.html">love.yinlin.platform.ffi.macos</a><span class="delimiter">/</span><a href="../index.html">love.yinlin.platform.ffi</a><span class="delimiter">/</span><span class="current">ImageIOLibrary</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Image</span><wbr><span><span>IOLibrary</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">ImageIOLibrary</a> : <a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-native-library/index.html">NativeLibrary</a></div></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="218084633%2FProperties%2F1304214559" anchor-label="CGImageDestinationAddImage" id="218084633%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-destination-add-image.html"><span>CGImage</span><wbr><span>Destination</span><wbr><span>Add</span><wbr><span><span>Image</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="218084633%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-destination-add-image.html">CGImageDestinationAddImage</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="829184411%2FProperties%2F1304214559" anchor-label="CGImageDestinationAddImageAndMetadata" id="829184411%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-destination-add-image-and-metadata.html"><span>CGImage</span><wbr><span>Destination</span><wbr><span>Add</span><wbr><span>Image</span><wbr><span>And</span><wbr><span><span>Metadata</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="829184411%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-destination-add-image-and-metadata.html">CGImageDestinationAddImageAndMetadata</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-409632460%2FProperties%2F1304214559" anchor-label="CGImageDestinationAddImageFromSource" id="-409632460%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-destination-add-image-from-source.html"><span>CGImage</span><wbr><span>Destination</span><wbr><span>Add</span><wbr><span>Image</span><wbr><span>From</span><wbr><span><span>Source</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-409632460%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-destination-add-image-from-source.html">CGImageDestinationAddImageFromSource</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="175802918%2FProperties%2F1304214559" anchor-label="CGImageDestinationCopyImageSource" id="175802918%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-destination-copy-image-source.html"><span>CGImage</span><wbr><span>Destination</span><wbr><span>Copy</span><wbr><span>Image</span><wbr><span><span>Source</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="175802918%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-destination-copy-image-source.html">CGImageDestinationCopyImageSource</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1980412908%2FProperties%2F1304214559" anchor-label="CGImageDestinationCopyTypeIdentifiers" id="1980412908%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-destination-copy-type-identifiers.html"><span>CGImage</span><wbr><span>Destination</span><wbr><span>Copy</span><wbr><span>Type</span><wbr><span><span>Identifiers</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1980412908%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-destination-copy-type-identifiers.html">CGImageDestinationCopyTypeIdentifiers</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-442862745%2FProperties%2F1304214559" anchor-label="CGImageDestinationCreateWithData" id="-442862745%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-destination-create-with-data.html"><span>CGImage</span><wbr><span>Destination</span><wbr><span>Create</span><wbr><span>With</span><wbr><span><span>Data</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-442862745%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-destination-create-with-data.html">CGImageDestinationCreateWithData</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-284400111%2FProperties%2F1304214559" anchor-label="CGImageDestinationCreateWithDataConsumer" id="-284400111%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-destination-create-with-data-consumer.html"><span>CGImage</span><wbr><span>Destination</span><wbr><span>Create</span><wbr><span>With</span><wbr><span>Data</span><wbr><span><span>Consumer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-284400111%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-destination-create-with-data-consumer.html">CGImageDestinationCreateWithDataConsumer</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1709608602%2FProperties%2F1304214559" anchor-label="CGImageDestinationCreateWithURL" id="1709608602%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-destination-create-with-u-r-l.html"><span>CGImage</span><wbr><span>Destination</span><wbr><span>Create</span><wbr><span>With</span><wbr><span><span>URL</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1709608602%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-destination-create-with-u-r-l.html">CGImageDestinationCreateWithURL</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1431560523%2FProperties%2F1304214559" anchor-label="CGImageDestinationFinalize" id="-1431560523%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-destination-finalize.html"><span>CGImage</span><wbr><span>Destination</span><wbr><span><span>Finalize</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1431560523%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-destination-finalize.html">CGImageDestinationFinalize</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1011698364%2FProperties%2F1304214559" anchor-label="CGImageDestinationGetTypeID" id="1011698364%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-destination-get-type-i-d.html"><span>CGImage</span><wbr><span>Destination</span><wbr><span>Get</span><wbr><span>Type</span><wbr><span><span>ID</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1011698364%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-destination-get-type-i-d.html">CGImageDestinationGetTypeID</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="670364306%2FProperties%2F1304214559" anchor-label="CGImageDestinationSetProperties" id="670364306%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-destination-set-properties.html"><span>CGImage</span><wbr><span>Destination</span><wbr><span>Set</span><wbr><span><span>Properties</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="670364306%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-destination-set-properties.html">CGImageDestinationSetProperties</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-254368966%2FProperties%2F1304214559" anchor-label="CGImageMetadataCopyStringValueWithPath" id="-254368966%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-metadata-copy-string-value-with-path.html"><span>CGImage</span><wbr><span>Metadata</span><wbr><span>Copy</span><wbr><span>String</span><wbr><span>Value</span><wbr><span>With</span><wbr><span><span>Path</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-254368966%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-metadata-copy-string-value-with-path.html">CGImageMetadataCopyStringValueWithPath</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="361196508%2FProperties%2F1304214559" anchor-label="CGImageMetadataCopyTagMatchingImageProperty" id="361196508%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-metadata-copy-tag-matching-image-property.html"><span>CGImage</span><wbr><span>Metadata</span><wbr><span>Copy</span><wbr><span>Tag</span><wbr><span>Matching</span><wbr><span>Image</span><wbr><span><span>Property</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="361196508%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-metadata-copy-tag-matching-image-property.html">CGImageMetadataCopyTagMatchingImageProperty</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1644980324%2FProperties%2F1304214559" anchor-label="CGImageMetadataCopyTags" id="-1644980324%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-metadata-copy-tags.html"><span>CGImage</span><wbr><span>Metadata</span><wbr><span>Copy</span><wbr><span><span>Tags</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1644980324%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-metadata-copy-tags.html">CGImageMetadataCopyTags</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1427967680%2FProperties%2F1304214559" anchor-label="CGImageMetadataCopyTagWithPath" id="1427967680%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-metadata-copy-tag-with-path.html"><span>CGImage</span><wbr><span>Metadata</span><wbr><span>Copy</span><wbr><span>Tag</span><wbr><span>With</span><wbr><span><span>Path</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1427967680%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-metadata-copy-tag-with-path.html">CGImageMetadataCopyTagWithPath</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2036601551%2FProperties%2F1304214559" anchor-label="CGImageMetadataCreateFromXMPData" id="-2036601551%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-metadata-create-from-x-m-p-data.html"><span>CGImage</span><wbr><span>Metadata</span><wbr><span>Create</span><wbr><span>From</span><wbr><span><span>XMPData</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2036601551%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-metadata-create-from-x-m-p-data.html">CGImageMetadataCreateFromXMPData</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="997058374%2FProperties%2F1304214559" anchor-label="CGImageMetadataCreateMutable" id="997058374%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-metadata-create-mutable.html"><span>CGImage</span><wbr><span>Metadata</span><wbr><span>Create</span><wbr><span><span>Mutable</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="997058374%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-metadata-create-mutable.html">CGImageMetadataCreateMutable</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1708759249%2FProperties%2F1304214559" anchor-label="CGImageMetadataCreateMutableCopy" id="1708759249%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-metadata-create-mutable-copy.html"><span>CGImage</span><wbr><span>Metadata</span><wbr><span>Create</span><wbr><span>Mutable</span><wbr><span><span>Copy</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1708759249%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-metadata-create-mutable-copy.html">CGImageMetadataCreateMutableCopy</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-585201433%2FProperties%2F1304214559" anchor-label="CGImageMetadataCreateXMPData" id="-585201433%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-metadata-create-x-m-p-data.html"><span>CGImage</span><wbr><span>Metadata</span><wbr><span>Create</span><wbr><span><span>XMPData</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-585201433%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-metadata-create-x-m-p-data.html">CGImageMetadataCreateXMPData</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2015991387%2FProperties%2F1304214559" anchor-label="CGImageMetadataGetTypeID" id="-2015991387%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-metadata-get-type-i-d.html"><span>CGImage</span><wbr><span>Metadata</span><wbr><span>Get</span><wbr><span>Type</span><wbr><span><span>ID</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2015991387%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-metadata-get-type-i-d.html">CGImageMetadataGetTypeID</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1612514191%2FProperties%2F1304214559" anchor-label="CGImageMetadataRemoveTagWithPath" id="1612514191%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-metadata-remove-tag-with-path.html"><span>CGImage</span><wbr><span>Metadata</span><wbr><span>Remove</span><wbr><span>Tag</span><wbr><span>With</span><wbr><span><span>Path</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1612514191%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-metadata-remove-tag-with-path.html">CGImageMetadataRemoveTagWithPath</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-637301081%2FProperties%2F1304214559" anchor-label="CGImageMetadataSetTagWithPath" id="-637301081%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-metadata-set-tag-with-path.html"><span>CGImage</span><wbr><span>Metadata</span><wbr><span>Set</span><wbr><span>Tag</span><wbr><span>With</span><wbr><span><span>Path</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-637301081%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-metadata-set-tag-with-path.html">CGImageMetadataSetTagWithPath</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="801377264%2FProperties%2F1304214559" anchor-label="CGImageMetadataSetValueWithPath" id="801377264%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-metadata-set-value-with-path.html"><span>CGImage</span><wbr><span>Metadata</span><wbr><span>Set</span><wbr><span>Value</span><wbr><span>With</span><wbr><span><span>Path</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="801377264%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-metadata-set-value-with-path.html">CGImageMetadataSetValueWithPath</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-851894474%2FProperties%2F1304214559" anchor-label="CGImageMetadataTagCopyName" id="-851894474%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-metadata-tag-copy-name.html"><span>CGImage</span><wbr><span>Metadata</span><wbr><span>Tag</span><wbr><span>Copy</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-851894474%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-metadata-tag-copy-name.html">CGImageMetadataTagCopyName</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="578129310%2FProperties%2F1304214559" anchor-label="CGImageMetadataTagCopyNamespace" id="578129310%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-metadata-tag-copy-namespace.html"><span>CGImage</span><wbr><span>Metadata</span><wbr><span>Tag</span><wbr><span>Copy</span><wbr><span><span>Namespace</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="578129310%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-metadata-tag-copy-namespace.html">CGImageMetadataTagCopyNamespace</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1233005553%2FProperties%2F1304214559" anchor-label="CGImageMetadataTagCopyPrefix" id="-1233005553%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-metadata-tag-copy-prefix.html"><span>CGImage</span><wbr><span>Metadata</span><wbr><span>Tag</span><wbr><span>Copy</span><wbr><span><span>Prefix</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1233005553%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-metadata-tag-copy-prefix.html">CGImageMetadataTagCopyPrefix</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-955726776%2FProperties%2F1304214559" anchor-label="CGImageMetadataTagCopyValue" id="-955726776%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-metadata-tag-copy-value.html"><span>CGImage</span><wbr><span>Metadata</span><wbr><span>Tag</span><wbr><span>Copy</span><wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-955726776%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-metadata-tag-copy-value.html">CGImageMetadataTagCopyValue</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1402877030%2FProperties%2F1304214559" anchor-label="CGImageMetadataTagCreate" id="-1402877030%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-metadata-tag-create.html"><span>CGImage</span><wbr><span>Metadata</span><wbr><span>Tag</span><wbr><span><span>Create</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1402877030%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-metadata-tag-create.html">CGImageMetadataTagCreate</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1340041172%2FProperties%2F1304214559" anchor-label="CGImageMetadataTagGetType" id="1340041172%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-metadata-tag-get-type.html"><span>CGImage</span><wbr><span>Metadata</span><wbr><span>Tag</span><wbr><span>Get</span><wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1340041172%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-metadata-tag-get-type.html">CGImageMetadataTagGetType</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1026123431%2FProperties%2F1304214559" anchor-label="CGImageMetadataTagGetTypeID" id="-1026123431%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-metadata-tag-get-type-i-d.html"><span>CGImage</span><wbr><span>Metadata</span><wbr><span>Tag</span><wbr><span>Get</span><wbr><span>Type</span><wbr><span><span>ID</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1026123431%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-metadata-tag-get-type-i-d.html">CGImageMetadataTagGetTypeID</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1530980001%2FProperties%2F1304214559" anchor-label="CGImageSourceCopyMetadataAtIndex" id="1530980001%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-source-copy-metadata-at-index.html"><span>CGImage</span><wbr><span>Source</span><wbr><span>Copy</span><wbr><span>Metadata</span><wbr><span>At</span><wbr><span><span>Index</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1530980001%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-source-copy-metadata-at-index.html">CGImageSourceCopyMetadataAtIndex</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1272180310%2FProperties%2F1304214559" anchor-label="CGImageSourceCopyProperties" id="1272180310%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-source-copy-properties.html"><span>CGImage</span><wbr><span>Source</span><wbr><span>Copy</span><wbr><span><span>Properties</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1272180310%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-source-copy-properties.html">CGImageSourceCopyProperties</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1018524581%2FProperties%2F1304214559" anchor-label="CGImageSourceCopyPropertiesAtIndex" id="1018524581%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-source-copy-properties-at-index.html"><span>CGImage</span><wbr><span>Source</span><wbr><span>Copy</span><wbr><span>Properties</span><wbr><span>At</span><wbr><span><span>Index</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1018524581%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-source-copy-properties-at-index.html">CGImageSourceCopyPropertiesAtIndex</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1287544705%2FProperties%2F1304214559" anchor-label="CGImageSourceCopyTypeIdentifiers" id="1287544705%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-source-copy-type-identifiers.html"><span>CGImage</span><wbr><span>Source</span><wbr><span>Copy</span><wbr><span>Type</span><wbr><span><span>Identifiers</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1287544705%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-source-copy-type-identifiers.html">CGImageSourceCopyTypeIdentifiers</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2081077694%2FProperties%2F1304214559" anchor-label="CGImageSourceCreateImageAtIndex" id="2081077694%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-source-create-image-at-index.html"><span>CGImage</span><wbr><span>Source</span><wbr><span>Create</span><wbr><span>Image</span><wbr><span>At</span><wbr><span><span>Index</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2081077694%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-source-create-image-at-index.html">CGImageSourceCreateImageAtIndex</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-421056386%2FProperties%2F1304214559" anchor-label="CGImageSourceCreateIncremental" id="-421056386%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-source-create-incremental.html"><span>CGImage</span><wbr><span>Source</span><wbr><span>Create</span><wbr><span><span>Incremental</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-421056386%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-source-create-incremental.html">CGImageSourceCreateIncremental</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1234021681%2FProperties%2F1304214559" anchor-label="CGImageSourceCreateThumbnailAtIndex" id="-1234021681%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-source-create-thumbnail-at-index.html"><span>CGImage</span><wbr><span>Source</span><wbr><span>Create</span><wbr><span>Thumbnail</span><wbr><span>At</span><wbr><span><span>Index</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1234021681%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-source-create-thumbnail-at-index.html">CGImageSourceCreateThumbnailAtIndex</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1344987470%2FProperties%2F1304214559" anchor-label="CGImageSourceCreateWithData" id="-1344987470%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-source-create-with-data.html"><span>CGImage</span><wbr><span>Source</span><wbr><span>Create</span><wbr><span>With</span><wbr><span><span>Data</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1344987470%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-source-create-with-data.html">CGImageSourceCreateWithData</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1311460159%2FProperties%2F1304214559" anchor-label="CGImageSourceCreateWithDataProvider" id="-1311460159%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-source-create-with-data-provider.html"><span>CGImage</span><wbr><span>Source</span><wbr><span>Create</span><wbr><span>With</span><wbr><span>Data</span><wbr><span><span>Provider</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1311460159%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-source-create-with-data-provider.html">CGImageSourceCreateWithDataProvider</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="156487151%2FProperties%2F1304214559" anchor-label="CGImageSourceCreateWithURL" id="156487151%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-source-create-with-u-r-l.html"><span>CGImage</span><wbr><span>Source</span><wbr><span>Create</span><wbr><span>With</span><wbr><span><span>URL</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="156487151%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-source-create-with-u-r-l.html">CGImageSourceCreateWithURL</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="736775013%2FProperties%2F1304214559" anchor-label="CGImageSourceGetCount" id="736775013%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-source-get-count.html"><span>CGImage</span><wbr><span>Source</span><wbr><span>Get</span><wbr><span><span>Count</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="736775013%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-source-get-count.html">CGImageSourceGetCount</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-744298149%2FProperties%2F1304214559" anchor-label="CGImageSourceGetPrimaryImageIndex" id="-744298149%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-source-get-primary-image-index.html"><span>CGImage</span><wbr><span>Source</span><wbr><span>Get</span><wbr><span>Primary</span><wbr><span>Image</span><wbr><span><span>Index</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-744298149%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-source-get-primary-image-index.html">CGImageSourceGetPrimaryImageIndex</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1533048556%2FProperties%2F1304214559" anchor-label="CGImageSourceGetStatus" id="-1533048556%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-source-get-status.html"><span>CGImage</span><wbr><span>Source</span><wbr><span>Get</span><wbr><span><span>Status</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1533048556%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-source-get-status.html">CGImageSourceGetStatus</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="128444199%2FProperties%2F1304214559" anchor-label="CGImageSourceGetStatusAtIndex" id="128444199%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-source-get-status-at-index.html"><span>CGImage</span><wbr><span>Source</span><wbr><span>Get</span><wbr><span>Status</span><wbr><span>At</span><wbr><span><span>Index</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="128444199%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-source-get-status-at-index.html">CGImageSourceGetStatusAtIndex</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-36062964%2FProperties%2F1304214559" anchor-label="CGImageSourceGetType" id="-36062964%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-source-get-type.html"><span>CGImage</span><wbr><span>Source</span><wbr><span>Get</span><wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-36062964%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-source-get-type.html">CGImageSourceGetType</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-612270959%2FProperties%2F1304214559" anchor-label="CGImageSourceGetTypeID" id="-612270959%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-source-get-type-i-d.html"><span>CGImage</span><wbr><span>Source</span><wbr><span>Get</span><wbr><span>Type</span><wbr><span><span>ID</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-612270959%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-source-get-type-i-d.html">CGImageSourceGetTypeID</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1384586325%2FProperties%2F1304214559" anchor-label="CGImageSourceUpdateData" id="-1384586325%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-source-update-data.html"><span>CGImage</span><wbr><span>Source</span><wbr><span>Update</span><wbr><span><span>Data</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1384586325%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-source-update-data.html">CGImageSourceUpdateData</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-133926726%2FProperties%2F1304214559" anchor-label="CGImageSourceUpdateDataProvider" id="-133926726%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-g-image-source-update-data-provider.html"><span>CGImage</span><wbr><span>Source</span><wbr><span>Update</span><wbr><span>Data</span><wbr><span><span>Provider</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-133926726%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-c-g-image-source-update-data-provider.html">CGImageSourceUpdateDataProvider</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="812123494%2FFunctions%2F1304214559" anchor-label="declare" id="812123494%2FFunctions%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-system-configuration-library/index.html#812123494%2FFunctions%2F1304214559"><span><span>declare</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="812123494%2FFunctions%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-system-configuration-library/index.html#812123494%2FFunctions%2F1304214559"><span class="token function">declare</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>type<span class="token operator">: </span><a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-layout/index.html">Layout</a><span class="token punctuation">, </span></span><span class="parameter ">retType<span class="token operator">: </span><a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-layout/index.html">Layout</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="java.lang.foreign/FunctionDescriptor///PointingToDeclaration/">FunctionDescriptor</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1462990611%2FFunctions%2F1304214559" anchor-label="func" id="-1462990611%2FFunctions%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-system-configuration-library/index.html#-731810200%2FFunctions%2F1304214559"><span><span>func</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1462990611%2FFunctions%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-system-configuration-library/index.html#-731810200%2FFunctions%2F1304214559"><span class="token function">func</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-native-library/index.html">NativeLibrary</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><span data-unresolved-link="java.lang.foreign/FunctionDescriptor///PointingToDeclaration/">FunctionDescriptor</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.properties/-read-only-property/index.html">ReadOnlyProperty</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a><span class="token operator">&gt;</span></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-system-configuration-library/index.html#2058779409%2FFunctions%2F1304214559"><span class="token function">func</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>options<span class="token operator">: </span><span data-unresolved-link="java.lang.foreign/Linker.Option///PointingToDeclaration/">Linker.Option</span><span class="token punctuation">, </span></span><span class="parameter ">symbol<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-native-library/index.html">NativeLibrary</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><span data-unresolved-link="java.lang.foreign/FunctionDescriptor///PointingToDeclaration/">FunctionDescriptor</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.properties/-read-only-property/index.html">ReadOnlyProperty</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a><span class="token operator">&gt;</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1093435158%2FFunctions%2F1304214559" anchor-label="upcall" id="-1093435158%2FFunctions%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-system-configuration-library/index.html#-1093435158%2FFunctions%2F1304214559"><span><span>upcall</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1093435158%2FFunctions%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-system-configuration-library/index.html#-1093435158%2FFunctions%2F1304214559"><span class="token function">upcall</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">handle<span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a><span class="token punctuation">, </span></span><span class="parameter ">function<span class="token operator">: </span><span data-unresolved-link="java.lang.foreign/FunctionDescriptor///PointingToDeclaration/">FunctionDescriptor</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-address/index.html">Address</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

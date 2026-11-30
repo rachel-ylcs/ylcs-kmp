@@ -1,0 +1,760 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>AppKitLibrary</title>
+<link href="../../../../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../../../../styles/style.css" rel="Stylesheet">
+<link href="../../../../../../styles/main.css" rel="Stylesheet">
+<link href="../../../../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../../../../index.html" tabindex="1">
+                    Rachel
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">3.7.3
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true" data-filter=":ylcs-module:platform:ffi:macos/main">jvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ylcs-module:platform:ffi:macos/main" data-filter=":ylcs-module:platform:ffi:macos/main">
+                                <span class="checkbox--icon"></span>
+                                jvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="love.yinlin.platform.ffi.macos::love.yinlin.platform.ffi/AppKitLibrary///PointingToDeclaration//1304214559">
+  <div class="breadcrumbs"><a href="../../index.html">love.yinlin.platform.ffi.macos</a><span class="delimiter">/</span><a href="../index.html">love.yinlin.platform.ffi</a><span class="delimiter">/</span><span class="current">AppKitLibrary</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>App</span><wbr><span>Kit</span><wbr><span><span>Library</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">AppKitLibrary</a> : <a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-native-library/index.html">NativeLibrary</a></div></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-2124028203%2FProperties%2F1304214559" anchor-label="NSAccessibilityActionDescription" id="-2124028203%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-accessibility-action-description.html"><span>NSAccessibility</span><wbr><span>Action</span><wbr><span><span>Description</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2124028203%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-accessibility-action-description.html">NSAccessibilityActionDescription</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-651018124%2FProperties%2F1304214559" anchor-label="NSAccessibilityPostNotification" id="-651018124%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-accessibility-post-notification.html"><span>NSAccessibility</span><wbr><span>Post</span><wbr><span><span>Notification</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-651018124%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-accessibility-post-notification.html">NSAccessibilityPostNotification</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="756157621%2FProperties%2F1304214559" anchor-label="NSAccessibilityPostNotificationWithUserInfo" id="756157621%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-accessibility-post-notification-with-user-info.html"><span>NSAccessibility</span><wbr><span>Post</span><wbr><span>Notification</span><wbr><span>With</span><wbr><span>User</span><wbr><span><span>Info</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="756157621%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-accessibility-post-notification-with-user-info.html">NSAccessibilityPostNotificationWithUserInfo</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="406306965%2FProperties%2F1304214559" anchor-label="NSAccessibilityRoleDescription" id="406306965%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-accessibility-role-description.html"><span>NSAccessibility</span><wbr><span>Role</span><wbr><span><span>Description</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="406306965%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-accessibility-role-description.html">NSAccessibilityRoleDescription</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1182852554%2FProperties%2F1304214559" anchor-label="NSAccessibilityRoleDescriptionForUIElement" id="-1182852554%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-accessibility-role-description-for-u-i-element.html"><span>NSAccessibility</span><wbr><span>Role</span><wbr><span>Description</span><wbr><span>For</span><wbr><span><span>UIElement</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1182852554%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-accessibility-role-description-for-u-i-element.html">NSAccessibilityRoleDescriptionForUIElement</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1417533329%2FProperties%2F1304214559" anchor-label="NSAccessibilityUnignoredAncestor" id="-1417533329%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-accessibility-unignored-ancestor.html"><span>NSAccessibility</span><wbr><span>Unignored</span><wbr><span><span>Ancestor</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1417533329%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-accessibility-unignored-ancestor.html">NSAccessibilityUnignoredAncestor</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1717378499%2FProperties%2F1304214559" anchor-label="NSAccessibilityUnignoredChildren" id="1717378499%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-accessibility-unignored-children.html"><span>NSAccessibility</span><wbr><span>Unignored</span><wbr><span><span>Children</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1717378499%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-accessibility-unignored-children.html">NSAccessibilityUnignoredChildren</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1261839484%2FProperties%2F1304214559" anchor-label="NSAccessibilityUnignoredChildrenForOnlyChild" id="1261839484%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-accessibility-unignored-children-for-only-child.html"><span>NSAccessibility</span><wbr><span>Unignored</span><wbr><span>Children</span><wbr><span>For</span><wbr><span>Only</span><wbr><span><span>Child</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1261839484%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-accessibility-unignored-children-for-only-child.html">NSAccessibilityUnignoredChildrenForOnlyChild</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1353904965%2FProperties%2F1304214559" anchor-label="NSAccessibilityUnignoredDescendant" id="1353904965%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-accessibility-unignored-descendant.html"><span>NSAccessibility</span><wbr><span>Unignored</span><wbr><span><span>Descendant</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1353904965%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-accessibility-unignored-descendant.html">NSAccessibilityUnignoredDescendant</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-312558633%2FProperties%2F1304214559" anchor-label="NSApplicationLoad" id="-312558633%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-application-load.html"><span>NSApplication</span><wbr><span><span>Load</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-312558633%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-application-load.html">NSApplicationLoad</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-934936988%2FProperties%2F1304214559" anchor-label="NSApplicationMain" id="-934936988%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-application-main.html"><span>NSApplication</span><wbr><span><span>Main</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-934936988%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-application-main.html">NSApplicationMain</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-168533500%2FProperties%2F1304214559" anchor-label="NSAvailableWindowDepths" id="-168533500%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-available-window-depths.html"><span>NSAvailable</span><wbr><span>Window</span><wbr><span><span>Depths</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-168533500%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-available-window-depths.html">NSAvailableWindowDepths</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="569355167%2FProperties%2F1304214559" anchor-label="NSBeep" id="569355167%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-beep.html"><span><span>NSBeep</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="569355167%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-beep.html">NSBeep</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1183503602%2FProperties%2F1304214559" anchor-label="NSBestDepth" id="-1183503602%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-best-depth.html"><span>NSBest</span><wbr><span><span>Depth</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1183503602%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-best-depth.html">NSBestDepth</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-320676541%2FProperties%2F1304214559" anchor-label="NSBitsPerPixelFromDepth" id="-320676541%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-bits-per-pixel-from-depth.html"><span>NSBits</span><wbr><span>Per</span><wbr><span>Pixel</span><wbr><span>From</span><wbr><span><span>Depth</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-320676541%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-bits-per-pixel-from-depth.html">NSBitsPerPixelFromDepth</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1162467221%2FProperties%2F1304214559" anchor-label="NSBitsPerSampleFromDepth" id="1162467221%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-bits-per-sample-from-depth.html"><span>NSBits</span><wbr><span>Per</span><wbr><span>Sample</span><wbr><span>From</span><wbr><span><span>Depth</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1162467221%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-bits-per-sample-from-depth.html">NSBitsPerSampleFromDepth</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1238184681%2FProperties%2F1304214559" anchor-label="NSColorSpaceFromDepth" id="-1238184681%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-color-space-from-depth.html"><span>NSColor</span><wbr><span>Space</span><wbr><span>From</span><wbr><span><span>Depth</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1238184681%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-color-space-from-depth.html">NSColorSpaceFromDepth</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="580528486%2FProperties%2F1304214559" anchor-label="NSDottedFrameRect" id="580528486%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-dotted-frame-rect.html"><span>NSDotted</span><wbr><span>Frame</span><wbr><span><span>Rect</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="580528486%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-dotted-frame-rect.html">NSDottedFrameRect</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2005865673%2FProperties%2F1304214559" anchor-label="NSDrawButton" id="-2005865673%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-draw-button.html"><span>NSDraw</span><wbr><span><span>Button</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2005865673%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-draw-button.html">NSDrawButton</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1743733463%2FProperties%2F1304214559" anchor-label="NSDrawDarkBezel" id="-1743733463%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-draw-dark-bezel.html"><span>NSDraw</span><wbr><span>Dark</span><wbr><span><span>Bezel</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1743733463%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-draw-dark-bezel.html">NSDrawDarkBezel</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1001768106%2FProperties%2F1304214559" anchor-label="NSDrawGrayBezel" id="-1001768106%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-draw-gray-bezel.html"><span>NSDraw</span><wbr><span>Gray</span><wbr><span><span>Bezel</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1001768106%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-draw-gray-bezel.html">NSDrawGrayBezel</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-320487569%2FProperties%2F1304214559" anchor-label="NSDrawGroove" id="-320487569%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-draw-groove.html"><span>NSDraw</span><wbr><span><span>Groove</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-320487569%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-draw-groove.html">NSDrawGroove</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1550114527%2FProperties%2F1304214559" anchor-label="NSDrawLightBezel" id="-1550114527%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-draw-light-bezel.html"><span>NSDraw</span><wbr><span>Light</span><wbr><span><span>Bezel</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1550114527%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-draw-light-bezel.html">NSDrawLightBezel</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="959371536%2FProperties%2F1304214559" anchor-label="NSDrawTiledRects" id="959371536%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-draw-tiled-rects.html"><span>NSDraw</span><wbr><span>Tiled</span><wbr><span><span>Rects</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="959371536%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-draw-tiled-rects.html">NSDrawTiledRects</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-166046476%2FProperties%2F1304214559" anchor-label="NSDrawWhiteBezel" id="-166046476%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-draw-white-bezel.html"><span>NSDraw</span><wbr><span>White</span><wbr><span><span>Bezel</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-166046476%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-draw-white-bezel.html">NSDrawWhiteBezel</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1266499499%2FProperties%2F1304214559" anchor-label="NSDrawWindowBackground" id="1266499499%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-draw-window-background.html"><span>NSDraw</span><wbr><span>Window</span><wbr><span><span>Background</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1266499499%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-draw-window-background.html">NSDrawWindowBackground</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-531795556%2FProperties%2F1304214559" anchor-label="NSFrameRect" id="-531795556%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-frame-rect.html"><span>NSFrame</span><wbr><span><span>Rect</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-531795556%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-frame-rect.html">NSFrameRect</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2123933634%2FProperties%2F1304214559" anchor-label="NSFrameRectWithWidth" id="-2123933634%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-frame-rect-with-width.html"><span>NSFrame</span><wbr><span>Rect</span><wbr><span>With</span><wbr><span><span>Width</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2123933634%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-frame-rect-with-width.html">NSFrameRectWithWidth</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1574383227%2FProperties%2F1304214559" anchor-label="NSFrameRectWithWidthUsingOperation" id="1574383227%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-frame-rect-with-width-using-operation.html"><span>NSFrame</span><wbr><span>Rect</span><wbr><span>With</span><wbr><span>Width</span><wbr><span>Using</span><wbr><span><span>Operation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1574383227%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-frame-rect-with-width-using-operation.html">NSFrameRectWithWidthUsingOperation</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="676714452%2FProperties%2F1304214559" anchor-label="NSNumberOfColorComponents" id="676714452%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-number-of-color-components.html"><span>NSNumber</span><wbr><span>Of</span><wbr><span>Color</span><wbr><span><span>Components</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="676714452%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-number-of-color-components.html">NSNumberOfColorComponents</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2068345102%2FProperties%2F1304214559" anchor-label="NSPlanarFromDepth" id="2068345102%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-planar-from-depth.html"><span>NSPlanar</span><wbr><span>From</span><wbr><span><span>Depth</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2068345102%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-planar-from-depth.html">NSPlanarFromDepth</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="885911353%2FProperties%2F1304214559" anchor-label="NSRectClip" id="885911353%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-rect-clip.html"><span>NSRect</span><wbr><span><span>Clip</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="885911353%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-rect-clip.html">NSRectClip</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1864638917%2FProperties%2F1304214559" anchor-label="NSRectClipList" id="-1864638917%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-rect-clip-list.html"><span>NSRect</span><wbr><span>Clip</span><wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1864638917%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-rect-clip-list.html">NSRectClipList</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2099745690%2FProperties%2F1304214559" anchor-label="NSRectFill" id="-2099745690%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-rect-fill.html"><span>NSRect</span><wbr><span><span>Fill</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2099745690%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-rect-fill.html">NSRectFill</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1378222872%2FProperties%2F1304214559" anchor-label="NSRectFillList" id="-1378222872%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-rect-fill-list.html"><span>NSRect</span><wbr><span>Fill</span><wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1378222872%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-rect-fill-list.html">NSRectFillList</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="378495397%2FProperties%2F1304214559" anchor-label="NSRectFillListUsingOperation" id="378495397%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-rect-fill-list-using-operation.html"><span>NSRect</span><wbr><span>Fill</span><wbr><span>List</span><wbr><span>Using</span><wbr><span><span>Operation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="378495397%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-rect-fill-list-using-operation.html">NSRectFillListUsingOperation</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-305153550%2FProperties%2F1304214559" anchor-label="NSRectFillListWithColors" id="-305153550%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-rect-fill-list-with-colors.html"><span>NSRect</span><wbr><span>Fill</span><wbr><span>List</span><wbr><span>With</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-305153550%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-rect-fill-list-with-colors.html">NSRectFillListWithColors</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1170769199%2FProperties%2F1304214559" anchor-label="NSRectFillListWithColorsUsingOperation" id="1170769199%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-rect-fill-list-with-colors-using-operation.html"><span>NSRect</span><wbr><span>Fill</span><wbr><span>List</span><wbr><span>With</span><wbr><span>Colors</span><wbr><span>Using</span><wbr><span><span>Operation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1170769199%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-rect-fill-list-with-colors-using-operation.html">NSRectFillListWithColorsUsingOperation</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1273111389%2FProperties%2F1304214559" anchor-label="NSRectFillUsingOperation" id="-1273111389%2FProperties%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-n-s-rect-fill-using-operation.html"><span>NSRect</span><wbr><span>Fill</span><wbr><span>Using</span><wbr><span><span>Operation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1273111389%2FProperties%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-n-s-rect-fill-using-operation.html">NSRectFillUsingOperation</a><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="812123494%2FFunctions%2F1304214559" anchor-label="declare" id="812123494%2FFunctions%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-system-configuration-library/index.html#812123494%2FFunctions%2F1304214559"><span><span>declare</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="812123494%2FFunctions%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-system-configuration-library/index.html#812123494%2FFunctions%2F1304214559"><span class="token function">declare</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>type<span class="token operator">: </span><a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-layout/index.html">Layout</a><span class="token punctuation">, </span></span><span class="parameter ">retType<span class="token operator">: </span><a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-layout/index.html">Layout</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="java.lang.foreign/FunctionDescriptor///PointingToDeclaration/">FunctionDescriptor</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1462990611%2FFunctions%2F1304214559" anchor-label="func" id="-1462990611%2FFunctions%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-system-configuration-library/index.html#-731810200%2FFunctions%2F1304214559"><span><span>func</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1462990611%2FFunctions%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-system-configuration-library/index.html#-731810200%2FFunctions%2F1304214559"><span class="token function">func</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-native-library/index.html">NativeLibrary</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><span data-unresolved-link="java.lang.foreign/FunctionDescriptor///PointingToDeclaration/">FunctionDescriptor</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.properties/-read-only-property/index.html">ReadOnlyProperty</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a><span class="token operator">&gt;</span></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-system-configuration-library/index.html#2058779409%2FFunctions%2F1304214559"><span class="token function">func</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>options<span class="token operator">: </span><span data-unresolved-link="java.lang.foreign/Linker.Option///PointingToDeclaration/">Linker.Option</span><span class="token punctuation">, </span></span><span class="parameter ">symbol<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-native-library/index.html">NativeLibrary</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><span data-unresolved-link="java.lang.foreign/FunctionDescriptor///PointingToDeclaration/">FunctionDescriptor</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.properties/-read-only-property/index.html">ReadOnlyProperty</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a><span class="token operator">&gt;</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1093435158%2FFunctions%2F1304214559" anchor-label="upcall" id="-1093435158%2FFunctions%2F1304214559" data-filterable-set=":ylcs-module:platform:ffi:macos/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:ffi:macos/main" data-filterable-set=":ylcs-module:platform:ffi:macos/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-system-configuration-library/index.html#-1093435158%2FFunctions%2F1304214559"><span><span>upcall</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1093435158%2FFunctions%2F1304214559"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:ffi:macos/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-system-configuration-library/index.html#-1093435158%2FFunctions%2F1304214559"><span class="token function">upcall</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">handle<span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/invoke/MethodHandle.html">MethodHandle</a><span class="token punctuation">, </span></span><span class="parameter ">function<span class="token operator">: </span><span data-unresolved-link="java.lang.foreign/FunctionDescriptor///PointingToDeclaration/">FunctionDescriptor</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../../../../ylcs-module/platform/ffi/core/love.yinlin.platform.ffi/-address/index.html">Address</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
