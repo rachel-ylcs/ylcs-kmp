@@ -47,7 +47,7 @@ class ScreenModCenter : Screen() {
 
     override val title: String = "银临合集"
 
-    private fun searchSongs(filter: SongFilter): List<Song> = currentLibrary.filter { (val name, val singer, val lyricist, val composer, val album, val animation, val video, val rhyme, val accompaniment) ->
+    private fun searchSongs(filter: SongFilter): List<Song> = baseLibrary.filter { (val name, val singer, val lyricist, val composer, val album, val animation, val video, val rhyme, val accompaniment) ->
         (!filter.useAnimation || animation) &&
                 (!filter.useVideo || video) &&
                 (!filter.useRhyme || rhyme) &&
@@ -145,7 +145,7 @@ class ScreenModCenter : Screen() {
 
             item(key = ItemKey("title2"), span = { GridItemSpan(maxLineSpan) }) {
                 SimpleEllipsisText(
-                    text = "曲库 / ${baseLibrary.size} 首",
+                    text = if (currentFilter != null) "筛选 / ${currentLibrary.size} 首" else "曲库 / ${baseLibrary.size} 首",
                     style = Theme.typography.v5.bold,
                     color = Theme.color.tertiary,
                     modifier = Modifier.padding(Theme.padding.value9)
