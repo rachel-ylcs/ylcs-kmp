@@ -544,6 +544,47 @@ object BilibiliAPI {
         }
     }
 
+    suspend fun requestVideoParts(bvid: String, cookie: BilibiliCookie): List<BilibiliVideoPart>? = retry({ it.isNotEmpty() }) {
+        NetClient.Common.request({
+            url = BilibiliUrl.videoDetails(bvid)
+            headers = [
+                HttpHeaders.UserAgent to BilibiliEncoder.USER_AGENT,
+                HttpHeaders.Referrer to BilibiliUrl.videoPage(bvid),
+                HttpHeaders.Accept to BilibiliEncoder.ACCEPT_JSON
+            ]
+            cookies = cookie.asCookies
+        }) { json: JsonObject ->
+            val pages = json.requireOk().obj("data")["pages"].ArrayEmpty
+            pages.mapNotNull { page ->
+                val part = page.Object
+                val cid = part["cid"].LongNull?.toString() ?: return@mapNotNull null
+                BilibiliVideoPart(
+                    cid = cid,
+                    index = part["page"].IntNull ?: 0,
+                    title = part["part"].StringNull ?: "",
+                    duration = part["duration"].LongNull ?: 0L
+                )
+            }
+        }
+    }
+
+    suspend fun requestVideoPlayUrl(bvid: String, cookie: BilibiliCookie, part: Int = 0): String? = retry({ it.isNotEmpty() }) {
+        val parts = requestVideoParts(bvid, cookie) ?: return@retry null
+        val target = parts.getOrNull(part) ?: return@retry null
+
+        NetClient.Common.request({
+            url = BilibiliUrl.videoPlayUrl(bvid, target.cid)
+            headers = [
+                HttpHeaders.UserAgent to BilibiliEncoder.USER_AGENT,
+                HttpHeaders.Referrer to BilibiliUrl.videoPage(bvid),
+                HttpHeaders.Accept to BilibiliEncoder.ACCEPT_JSON
+            ]
+            cookies = cookie.asCookies
+        }) { json: JsonObject ->
+            json.requireOk().obj("data")["durl"].ArrayEmpty.firstOrNull()?.Object?.get("url")?.StringNull ?: ""
+        }
+    }
+
     suspend fun requestComments(target: BilibiliCommentTarget, cookie: BilibiliCookie, next: Int = 0): Pair<List<BilibiliComment>, Int?>? = retry({ it.first.isNotEmpty() }) {
         val params = mapOf(
             "oid" to target.oid,

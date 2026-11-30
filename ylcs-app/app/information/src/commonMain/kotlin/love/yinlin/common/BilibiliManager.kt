@@ -24,6 +24,7 @@ import love.yinlin.extension.then
 import love.yinlin.screen.ScreenBilibiliDetails
 import love.yinlin.screen.ScreenBilibiliSettings
 import love.yinlin.screen.ScreenBilibiliUser
+import love.yinlin.screen.ScreenVideo
 import love.yinlin.screen.ScreenWebpage
 import love.yinlin.tpl.bilibili.BilibiliAPI
 import love.yinlin.tpl.bilibili.BilibiliCookie
@@ -87,9 +88,14 @@ object BilibiliManager : MessageManager<Bilibili>() {
     }
 
     override fun BasicScreen.onMediaVideoClick(media: UnifiedMedia) {
-        // 视频播放需要另外的播放地址接口，这里直接跳转网页播放
-        val video = media as? BilibiliMedia.Video
-        if (video != null) ScreenWebpage.navigateFrom(this, BilibiliUrl.videoPage(video.bvid))
+        val video = media as? BilibiliMedia.Video ?: return
+        val screen = this
+        launch {
+            val cookie = fetchBilibiliCookie()
+            val url = if (cookie == null) null else BilibiliAPI.requestVideoPlayUrl(video.bvid, cookie)
+            if (url != null) screen.navigate(::ScreenVideo, url)
+            else ScreenWebpage.navigateFrom(screen, BilibiliUrl.videoPage(video.bvid))
+        }
     }
 
     override fun convertDataValueList(data: UnifiedData): List<DataValue> = if (data is BilibiliData) [

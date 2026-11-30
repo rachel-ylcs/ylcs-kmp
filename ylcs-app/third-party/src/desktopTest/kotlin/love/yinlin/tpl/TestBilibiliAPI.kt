@@ -49,6 +49,15 @@ class TestBilibiliAPI {
         tpAssert { videoDetails.target.oid == video.target.oid }
         tpAssert { videoDetails.data.playNum != null }
 
+        // 分P列表
+        val parts by tp { BilibiliAPI.requestVideoParts(video.id, cookie) }
+        tpAssert { parts.isNotEmpty() }
+        tpAssert { parts.first().cid.isNotEmpty() }
+
+        // 播放直链
+        val playUrl by tp { BilibiliAPI.requestVideoPlayUrl(video.id, cookie) }
+        tpAssert { playUrl.startsWith("http") }
+
         // 评论区
         val item = items.firstOrNull { it.data.commentNum > 0 } ?: items.first()
         val comments by tp { BilibiliAPI.requestComments(item.target, cookie) }
