@@ -47,11 +47,10 @@ class ScreenWeiboSettings : Screen() {
 
     private suspend fun refreshLocalUser() {
         val weiboUsers = app.config.weiboUsers
-        val cookie = BasicWeiboManager.fetchWeiboCookie()
 
         for ([index, user] in weiboUsers.withIndex()) {
             if (user.avatar.isEmpty()) {
-                val data = WeiboAPI.requestUser(user.id, cookie)
+                val data = BasicWeiboManager.withWeiboCookie { WeiboAPI.requestUser(user.id, it) }
                 if (data != null) weiboUsers[index] = data.user
             }
         }
@@ -62,8 +61,7 @@ class ScreenWeiboSettings : Screen() {
     private suspend fun onSearchWeiboUser() {
         searchDialog.open()?.then { key ->
             provider.withLoading {
-                val cookie = BasicWeiboManager.fetchWeiboCookie()
-                val result = WeiboAPI.searchUser(key, cookie)!!
+                val result = BasicWeiboManager.withWeiboCookie { WeiboAPI.searchUser(key, it) }!!
                 searchResult = result
                 result.isNotEmpty()
             }

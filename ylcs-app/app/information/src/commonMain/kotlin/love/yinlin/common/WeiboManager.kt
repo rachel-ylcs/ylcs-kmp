@@ -19,12 +19,10 @@ object WeiboManager : BasicWeiboManager() {
         val users = app.config.weiboUsers.map { it.id }
         if (users.isEmpty()) return false
 
-        val cookie = fetchWeiboCookie()
-
         // 批量更新
         items = []
         for (id in users) {
-            WeiboAPI.requestUserWeibo(id, cookie)?.then { result ->
+            withWeiboCookie { WeiboAPI.requestUserWeibo(id, it) }?.then { result ->
                 items = (items + result).sortedDescending()
                 flushContent()
             }

@@ -39,8 +39,9 @@ class ScreenWeiboAlbum(private val containerId: String, private val albumTitle: 
     private suspend fun requestAlbum(page: Int) {
         if (caches[page] == null) { // 无缓存
             provider.withLoading {
-                val cookie = BasicWeiboManager.fetchWeiboCookie()
-                val [data, count] = WeiboAPI.requestUserAlbumPics(containerId, page, WeiboAlbum.DEFAULT_LIMIT, cookie)!!
+                val [data, count] = BasicWeiboManager.withWeiboCookie {
+                    WeiboAPI.requestUserAlbumPics(containerId, page, WeiboAlbum.DEFAULT_LIMIT, it)
+                }!!
                 caches[page] = AlbumCache(count, data.map { (val image, val source) -> UUIDKey(ThumbImage(image, source)) })
                 true
             }

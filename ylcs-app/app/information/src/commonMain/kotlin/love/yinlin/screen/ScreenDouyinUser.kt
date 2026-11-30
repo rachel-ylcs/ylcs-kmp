@@ -69,18 +69,16 @@ class ScreenDouyinUser(private val userId: String) : Screen() {
     override fun initialize() {
         launch {
             supervisorScope {
-                val cookie = DouyinManager.fetchDouyinCookie() ?: return@supervisorScope
-
                 // 请求个人
                 this.launch {
-                    currentDouyinUser = DouyinAPI.requestUser(userId, cookie)
+                    currentDouyinUser = DouyinManager.withDouyinCookie { DouyinAPI.requestUser(userId, it) }
                 }
 
                 // 请求作品
                 this.launch {
                     provider.withLoading {
                         val newItems = mutableMapOf<String, Douyin>()
-                        newItems += DouyinAPI.requestUserDouyin(userId, cookie)!!.associateBy { it.id }
+                        newItems += DouyinManager.withDouyinCookie { DouyinAPI.requestUserDouyin(userId, it) }!!.associateBy { it.id }
                         items = newItems.map { it.value }.sortedDescending()
                         newItems.isNotEmpty()
                     }

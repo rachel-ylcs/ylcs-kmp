@@ -77,11 +77,9 @@ class ScreenBilibiliUser(private val userId: String) : Screen() {
     override fun initialize() {
         launch {
             supervisorScope {
-                val cookie = BilibiliManager.fetchBilibiliCookie() ?: return@supervisorScope
-
                 // 请求个人
                 this.launch {
-                    currentUser = BilibiliAPI.requestUserInfo(userId, cookie)
+                    currentUser = BilibiliManager.withBilibiliCookie { BilibiliAPI.requestUserInfo(userId, it) }
                 }
 
                 // 请求动态
@@ -93,8 +91,7 @@ class ScreenBilibiliUser(private val userId: String) : Screen() {
     }
 
     private suspend fun requestNewDynamics(): Boolean {
-        val cookie = BilibiliManager.fetchBilibiliCookie() ?: return false
-        (val cursor, val items) = BilibiliAPI.requestUserDynamic(userId, cookie) ?: return false
+        (val cursor, val items) = BilibiliManager.withBilibiliCookie { BilibiliAPI.requestUserDynamic(userId, it) } ?: return false
         pageDynamics.cursor = cursor
         pageDynamics.newData(items)
         pageDynamics.canLoading = cursor != null
@@ -102,9 +99,8 @@ class ScreenBilibiliUser(private val userId: String) : Screen() {
     }
 
     private suspend fun requestMoreDynamics() {
-        val cookie = BilibiliManager.fetchBilibiliCookie() ?: return
         val cursor = pageDynamics.offset ?: return
-        (val newCursor = cursor, val items) = BilibiliAPI.requestUserDynamic(userId, cookie, cursor) ?: return
+        (val newCursor = cursor, val items) = BilibiliManager.withBilibiliCookie { BilibiliAPI.requestUserDynamic(userId, it, cursor) } ?: return
         pageDynamics.cursor = newCursor
         pageDynamics.moreData(items)
         pageDynamics.canLoading = newCursor != null

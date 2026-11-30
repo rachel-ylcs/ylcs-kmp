@@ -11,6 +11,7 @@ import love.yinlin.compose.ui.floating.downloadPhotos
 import love.yinlin.compose.ui.floating.downloadVideo
 import love.yinlin.compose.ui.icon.Icons
 import love.yinlin.compose.ui.icon.Icons2
+import love.yinlin.concurrent.Mutex
 import love.yinlin.coroutines.ioContext
 import love.yinlin.data.common.ThumbImage
 import love.yinlin.data.douyin.Douyin
@@ -21,6 +22,7 @@ import love.yinlin.data.information.UnifiedData
 import love.yinlin.data.information.UnifiedMedia
 import love.yinlin.data.information.UnifiedMessage
 import love.yinlin.data.information.UnifiedUserInfo
+import love.yinlin.extension.catchingNull
 import love.yinlin.extension.then
 import love.yinlin.screen.ScreenDouyinDetails
 import love.yinlin.screen.ScreenDouyinSettings
@@ -35,20 +37,26 @@ object DouyinManager : MessageManager<Douyin>() {
     override val icon: ImageVector = Icons2.Douyin
     override val level: APILevel = APILevel.ALPHA
 
+    private val cookieMutex = Mutex()
+
     private var douyinCookie: DouyinCookie? = null
 
     suspend fun fetchDouyinCookie(): DouyinCookie? {
-        val oldCookie = douyinCookie
-        if (oldCookie == null) {
-            val cookie = DouyinAPI.generateCookie()
-            douyinCookie = cookie
-            return cookie
+        douyinCookie?.let { return it }
+        return cookieMutex.with {
+            douyinCookie ?: DouyinAPI.generateCookie()?.also { douyinCookie = it }
         }
-        return oldCookie
     }
 
     private fun resetDouyinCookies() {
         douyinCookie = null
+    }
+
+    internal suspend fun <T : Any> withDouyinCookie(block: suspend (DouyinCookie) -> T?): T? {
+        val cookie = fetchDouyinCookie() ?: return null
+        val result = catchingNull { block(cookie) }
+        if (result == null) resetDouyinCookies()
+        return result
     }
 
     override suspend fun onNewData(flushContent: () -> Unit): Boolean {
@@ -61,7 +69,7 @@ object DouyinManager : MessageManager<Douyin>() {
 
         // 批量更新
         for (id in users) {
-            DouyinAPI.requestUserDouyin(id, cookie)?.then { result ->
+            withDouyinCookie { DouyinAPI.requestUserDouyin(id, it) }?.then { result ->
                 items = (items + result).sortedDescending()
                 flushContent()
             }

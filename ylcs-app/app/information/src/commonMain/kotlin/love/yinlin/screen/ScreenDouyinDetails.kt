@@ -45,16 +45,14 @@ class ScreenDouyinDetails(private val douyin: Douyin) : Screen() {
     }
 
     private suspend fun requestNewComments() {
-        val cookie = DouyinManager.fetchDouyinCookie() ?: return
-        (val cursor, val hasMore, val items) = DouyinAPI.requestComments(douyin.id, cookie, pageComments.default) ?: return
+        (val cursor, val hasMore, val items) = DouyinManager.withDouyinCookie { DouyinAPI.requestComments(douyin.id, it, pageComments.default) } ?: return
         pageComments.cursor = cursor
         pageComments.newData(items)
         pageComments.canLoading = hasMore
     }
 
     private suspend fun requestMoreComments() {
-        val cookie = DouyinManager.fetchDouyinCookie() ?: return
-        (val cursor, val hasMore, val items) = DouyinAPI.requestComments(douyin.id, cookie, pageComments.offset) ?: return
+        (val cursor, val hasMore, val items) = DouyinManager.withDouyinCookie { DouyinAPI.requestComments(douyin.id, it, pageComments.offset) } ?: return
         pageComments.cursor = cursor
         pageComments.moreData(items)
         pageComments.canLoading = hasMore

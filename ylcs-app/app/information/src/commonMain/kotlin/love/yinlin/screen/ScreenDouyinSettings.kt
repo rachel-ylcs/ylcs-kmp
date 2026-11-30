@@ -43,11 +43,11 @@ class ScreenDouyinSettings : Screen() {
     private suspend fun refreshLocalUser() {
         val douyinUsers = app.config.douyinUsers
 
-        val cookie = DouyinManager.fetchDouyinCookie() ?: return
+        if (DouyinManager.fetchDouyinCookie() == null) return
 
         for ([index, user] in douyinUsers.withIndex()) {
             if (user.avatar.isEmpty()) {
-                val data = DouyinAPI.requestUser(user.id, cookie)
+                val data = DouyinManager.withDouyinCookie { DouyinAPI.requestUser(user.id, it) }
                 if (data != null) douyinUsers[index] = data.user
             }
         }

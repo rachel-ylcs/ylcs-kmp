@@ -16,9 +16,7 @@ object ChaohuaManager : BasicWeiboManager() {
     private var currentPage: Int = 1
 
     override suspend fun onNewData(flushContent: () -> Unit): Boolean {
-        val cookie = fetchWeiboCookie()
-
-        val result = WeiboAPI.requestChaohua(1, cookie)
+        val result = withWeiboCookie { WeiboAPI.requestChaohua(1, it) }
         require(!result.isNullOrEmpty()) { resetWeiboCookie() }
         currentPage = 1
         items = result
@@ -27,10 +25,8 @@ object ChaohuaManager : BasicWeiboManager() {
     }
 
     override suspend fun onMoreData(): Boolean {
-        val cookie = fetchWeiboCookie()
-
         val newPage = currentPage + 1
-        val result = WeiboAPI.requestChaohua(newPage, cookie)
+        val result = withWeiboCookie { WeiboAPI.requestChaohua(newPage, it) }
         require(result != null) { resetWeiboCookie() }
         currentPage = newPage
         items = items + result

@@ -49,17 +49,15 @@ class ScreenBilibiliDetails(private val bilibili: Bilibili) : Screen() {
     }
 
     private suspend fun requestNewComments() {
-        val cookie = BilibiliManager.fetchBilibiliCookie() ?: return
-        val [items, next] = BilibiliAPI.requestComments(bilibili.target, cookie, pageComments.default) ?: return
+        val [items, next] = BilibiliManager.withBilibiliCookie { BilibiliAPI.requestComments(bilibili.target, it, pageComments.default) } ?: return
         pageComments.cursor = next ?: pageComments.default
         pageComments.newData(items)
         pageComments.canLoading = next != null
     }
 
     private suspend fun requestMoreComments() {
-        val cookie = BilibiliManager.fetchBilibiliCookie() ?: return
         val next = pageComments.offset
-        val [items, cursor] = BilibiliAPI.requestComments(bilibili.target, cookie, next) ?: return
+        val [items, cursor] = BilibiliManager.withBilibiliCookie { BilibiliAPI.requestComments(bilibili.target, it, next) } ?: return
         pageComments.cursor = cursor ?: pageComments.default
         pageComments.moreData(items)
         pageComments.canLoading = cursor != null
@@ -69,8 +67,7 @@ class ScreenBilibiliDetails(private val bilibili: Bilibili) : Screen() {
         if (loadingReplies[comment.id] == true) return
         loadingReplies[comment.id] = true
         launch {
-            val cookie = BilibiliManager.fetchBilibiliCookie()
-            val replies = if (cookie == null) null else BilibiliAPI.requestCommentReplies(bilibili.target, comment.id, cookie)
+            val replies = BilibiliManager.withBilibiliCookie { BilibiliAPI.requestCommentReplies(bilibili.target, comment.id, it) }
             if (replies != null) expandedReplies[comment.id] = replies
             loadingReplies.remove(comment.id)
         }

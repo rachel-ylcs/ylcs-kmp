@@ -12,6 +12,7 @@ import love.yinlin.compose.screen.BasicScreen
 import love.yinlin.compose.ui.icon.Icons
 import love.yinlin.compose.ui.icon.Icons2
 import love.yinlin.compose.ui.text.RachelRichText
+import love.yinlin.concurrent.Mutex
 import love.yinlin.data.bilibili.Bilibili
 import love.yinlin.data.bilibili.BilibiliData
 import love.yinlin.data.bilibili.BilibiliMedia
@@ -20,6 +21,7 @@ import love.yinlin.data.information.UnifiedData
 import love.yinlin.data.information.UnifiedMedia
 import love.yinlin.data.information.UnifiedMessage
 import love.yinlin.data.information.UnifiedUserInfo
+import love.yinlin.extension.catchingNull
 import love.yinlin.extension.then
 import love.yinlin.screen.ScreenBilibiliDetails
 import love.yinlin.screen.ScreenBilibiliSettings
@@ -37,20 +39,27 @@ object BilibiliManager : MessageManager<Bilibili>() {
     override val icon: ImageVector = Icons2.Bilibili
     override val level: APILevel = APILevel.BETA
 
+    private val cookieMutex = Mutex()
+
     private var bilibiliCookie: BilibiliCookie? = null
 
     suspend fun fetchBilibiliCookie(): BilibiliCookie? {
-        val oldCookie = bilibiliCookie
-        if (oldCookie == null) {
-            val cookie = BilibiliAPI.generateCookie()
-            bilibiliCookie = cookie
-            return cookie
+        bilibiliCookie?.let { return it }
+        return cookieMutex.with {
+            bilibiliCookie ?: BilibiliAPI.generateCookie()?.also { bilibiliCookie = it }
         }
-        return oldCookie
     }
 
     private fun resetBilibiliCookies() {
         bilibiliCookie = null
+        BilibiliAPI.invalidateVisitor()
+    }
+
+    internal suspend fun <T : Any> withBilibiliCookie(block: suspend (BilibiliCookie) -> T?): T? {
+        val cookie = fetchBilibiliCookie() ?: return null
+        val result = catchingNull { block(cookie) }
+        if (result == null) resetBilibiliCookies()
+        return result
     }
 
     override suspend fun onNewData(flushContent: () -> Unit): Boolean {
@@ -64,7 +73,7 @@ object BilibiliManager : MessageManager<Bilibili>() {
         if (cookie == null) return false
 
         for (id in users) {
-            BilibiliAPI.requestUserDynamic(id, cookie)?.then { page ->
+            withBilibiliCookie { BilibiliAPI.requestUserDynamic(id, it) }?.then { page ->
                 items = (items + page.items).distinctBy { it.id }.sortedDescending()
                 flushContent()
             }
@@ -91,8 +100,7 @@ object BilibiliManager : MessageManager<Bilibili>() {
         val video = media as? BilibiliMedia.Video ?: return
         val screen = this
         launch {
-            val cookie = fetchBilibiliCookie()
-            val url = if (cookie == null) null else BilibiliAPI.requestVideoPlayUrl(video.bvid, cookie)
+            val url = withBilibiliCookie { BilibiliAPI.requestVideoPlayUrl(video.bvid, it) }
             if (url != null) screen.navigate(::ScreenVideo, url)
             else ScreenWebpage.navigateFrom(screen, BilibiliUrl.videoPage(video.bvid))
         }

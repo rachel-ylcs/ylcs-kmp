@@ -43,17 +43,15 @@ class ScreenWeiboDetails(private val weibo: Weibo) : Screen() {
 
     override fun initialize() {
         launch {
-            val cookie = BasicWeiboManager.fetchWeiboCookie()
-
             supervisorScope {
                 this.launch {
                     // 获取更多图片
-                    val newWeibo = WeiboAPI.requestWeiboDetails(weibo.id, cookie)
+                    val newWeibo = BasicWeiboManager.withWeiboCookie { WeiboAPI.requestWeiboDetails(weibo.id, it) }
                     if (newWeibo != null && newWeibo.medias.size > weibo.medias.size) actualWeibo = newWeibo
                 }
                 this.launch {
                     // 获取评论
-                    comments = WeiboAPI.requestWeiboComment(weibo.id, cookie) ?: []
+                    comments = BasicWeiboManager.withWeiboCookie { WeiboAPI.requestWeiboComment(weibo.id, it) } ?: []
                 }
             }
         }

@@ -36,20 +36,26 @@ abstract class BasicWeiboManager : MessageManager<Weibo>() {
     companion object {
         private val searchUserMutex = Mutex()
 
+        private val cookieMutex = Mutex()
+
         private var weiboCookie: WeiboCookie? = null
 
         suspend fun fetchWeiboCookie(): WeiboCookie {
-            val oldCookie = weiboCookie
-            if (oldCookie == null) {
-                val cookie = WeiboAPI.generateCookie()
-                weiboCookie = cookie
-                return cookie
+            weiboCookie?.let { return it }
+            return cookieMutex.with {
+                weiboCookie ?: WeiboAPI.generateCookie().also { weiboCookie = it }
             }
-            return oldCookie
         }
 
         internal fun resetWeiboCookie() {
             weiboCookie = null
+        }
+
+        internal suspend fun <T : Any> withWeiboCookie(block: suspend (WeiboCookie) -> T?): T? {
+            val cookie = fetchWeiboCookie()
+            val result = catchingNull { block(cookie) }
+            if (result == null) resetWeiboCookie()
+            return result
         }
     }
 
@@ -100,8 +106,7 @@ abstract class BasicWeiboManager : MessageManager<Weibo>() {
                 else if (searchUserMutex.tryLock()) {
                     launch {
                         val user = catchingNull {
-                            val cookie = fetchWeiboCookie()
-                            WeiboAPI.searchUser(name, cookie)?.find { it.name == name }
+                            withWeiboCookie { WeiboAPI.searchUser(name, it) }?.find { it.name == name }
                         }
                         searchUserMutex.unlock()
                         if (user == null) ScreenWebpage.navigateFrom(this@MessageTextRender, name)

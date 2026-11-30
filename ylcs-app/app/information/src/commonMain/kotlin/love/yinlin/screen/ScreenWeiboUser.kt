@@ -72,18 +72,16 @@ class ScreenWeiboUser(private val userId: String) : Screen() {
     override fun initialize() {
         launch {
             supervisorScope {
-                val cookie = BasicWeiboManager.fetchWeiboCookie()
-
                 // 请求用户
                 this.launch {
-                    currentWeiboUser = WeiboAPI.requestUser(userId, cookie)
+                    currentWeiboUser = BasicWeiboManager.withWeiboCookie { WeiboAPI.requestUser(userId, it) }
                 }
 
                 // 请求微博
                 this.launch {
                     provider.withLoading {
                         val newItems = mutableMapOf<String, Weibo>()
-                        newItems += WeiboAPI.requestUserWeibo(userId, cookie)!!.associateBy { it.id }
+                        newItems += BasicWeiboManager.withWeiboCookie { WeiboAPI.requestUserWeibo(userId, it) }!!.associateBy { it.id }
                         items = newItems.map { it.value }.sortedDescending()
                         newItems.isNotEmpty()
                     }
@@ -91,7 +89,7 @@ class ScreenWeiboUser(private val userId: String) : Screen() {
 
                 // 请求相册
                 this.launch {
-                    albums = WeiboAPI.requestUserAlbum(userId, cookie)
+                    albums = BasicWeiboManager.withWeiboCookie { WeiboAPI.requestUserAlbum(userId, it) }
                 }
             }
         }

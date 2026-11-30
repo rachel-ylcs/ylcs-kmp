@@ -336,6 +336,11 @@ object BilibiliAPI {
     private var visitor: BilibiliVisitor? = null
     private var visitorExpireAt: Long = 0L
 
+    fun invalidateVisitor() {
+        visitor = null
+        visitorExpireAt = 0L
+    }
+
     private suspend fun <T : Any> retry(isValid: (T) -> Boolean = { true }, block: suspend () -> T?): T? {
         var fallback: T? = null
         for (attempt in 0 ..< RETRY_COUNT) {

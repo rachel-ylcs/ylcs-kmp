@@ -47,11 +47,11 @@ class ScreenBilibiliSettings : Screen() {
 
     private suspend fun refreshLocalUser() {
         val bilibiliUsers = app.config.bilibiliUsers
-        val cookie = BilibiliManager.fetchBilibiliCookie() ?: return
+        if (BilibiliManager.fetchBilibiliCookie() == null) return
 
         for ([index, user] in bilibiliUsers.withIndex()) {
             if (user.avatar.isEmpty()) {
-                val data = BilibiliAPI.requestUserInfo(user.id, cookie)
+                val data = BilibiliManager.withBilibiliCookie { BilibiliAPI.requestUserInfo(user.id, it) }
                 if (data != null) bilibiliUsers[index] = data.user
             }
         }
