@@ -6,7 +6,6 @@ import io.ktor.http.CookieEncoding
 import io.ktor.http.HttpHeaders
 import kotlinx.coroutines.delay
 import kotlinx.serialization.json.JsonObject
-import love.yinlin.common.TPProxy
 import love.yinlin.data.douyin.*
 import love.yinlin.extension.*
 import love.yinlin.foundation.NetClient
@@ -25,7 +24,7 @@ object DouyinAPI {
             val uid = user["uid"].String
             val userName = user["nickname"].String
             val thumbAvatar = user.obj("avatar_thumb").arr("url_list").firstOrNull().StringNull ?: ""
-            val avatar = if (thumbAvatar.isEmpty()) "" else TPProxy.proxyRes(thumbAvatar.replace("100x100", "720x720"))
+            val avatar = if (thumbAvatar.isEmpty()) "" else thumbAvatar.replace("100x100", "720x720")
             return DouyinUserInfo(
                 id = userId,
                 uid = uid,
@@ -60,7 +59,7 @@ object DouyinAPI {
 
             return DouyinUser(
                 user = extractUserInfo(user),
-                background = TPProxy.proxyRes(cover),
+                background = cover,
                 location = user["ip_location"].StringNull?.removePrefix("IP属地：") ?: "IP未知",
                 signature = user["signature"].StringNull?.replace('\n', ' ') ?: "",
                 douyinNum = convertInteger(user["aweme_count"].LongNull),

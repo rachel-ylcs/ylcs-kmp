@@ -5,7 +5,6 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpMethod
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
-import love.yinlin.common.TPProxy
 import love.yinlin.data.weibo.*
 import love.yinlin.extension.*
 import love.yinlin.foundation.NetClient
@@ -21,7 +20,7 @@ object WeiboAPI {
             // 提取名称和头像
             val userId = user["id"].String
             val userName = user["screen_name"].String
-            val avatar = TPProxy.proxyRes(user["avatar_hd"].String)
+            val avatar = user["avatar_hd"].String
             return WeiboUserInfo(
                 id = userId,
                 name = userName,
@@ -69,10 +68,7 @@ object WeiboAPI {
                     val pic = picItem.Object
                     val imageUrl = pic["url"].String
                     val sourceUrl = pic["large"].ObjectNull?.get("url")?.StringNull ?: imageUrl
-                    medias += WeiboMedia.Image(
-                        image = TPProxy.proxyRes(imageUrl),
-                        source = TPProxy.proxyRes(sourceUrl)
-                    )
+                    medias += WeiboMedia.Image(image = imageUrl, source = sourceUrl)
                 }
             }
             else if ("page_info" in blog) { // 视频微博
@@ -81,10 +77,7 @@ object WeiboAPI {
                     val urls = pageInfo.obj("urls")
                     val videoUrl = urls["mp4_720p_mp4"].StringNull ?: urls["mp4_hd_mp4"].StringNull ?: urls["mp4_ld_mp4"].String
                     val videoPicUrl = pageInfo.obj("page_pic")["url"].String
-                    medias += WeiboMedia.Video(
-                        image = TPProxy.proxyRes(videoPicUrl),
-                        video = TPProxy.proxyRes(videoUrl)
-                    )
+                    medias += WeiboMedia.Video(image = videoPicUrl, video = videoUrl)
                 }
             }
             return medias
@@ -109,10 +102,7 @@ object WeiboAPI {
                         "bmiddle" in pic -> "bmiddle"
                         else -> "thumbnail"
                     }].Object["url"].String
-                    medias += WeiboMedia.Image(
-                        image = TPProxy.proxyRes(imageUrl),
-                        source = TPProxy.proxyRes(sourceUrl)
-                    )
+                    medias += WeiboMedia.Image(image = imageUrl, source = sourceUrl)
                 }
             }
             else if ("page_info" in blog) { // 视频微博
@@ -121,10 +111,7 @@ object WeiboAPI {
                     val mediaInfo = pageInfo.obj("media_info")
                     val videoUrl = mediaInfo["mp4_720p_mp4"].StringNull ?: mediaInfo["mp4_hd_url"].StringNull ?: mediaInfo["mp4_sd_url"].String
                     val videoPicUrl = pageInfo["url"].String
-                    medias += WeiboMedia.Video(
-                        image = TPProxy.proxyRes(videoPicUrl),
-                        video = TPProxy.proxyRes(videoUrl)
-                    )
+                    medias += WeiboMedia.Video(image = videoPicUrl, video = videoUrl)
                 }
             }
             return medias
@@ -147,10 +134,7 @@ object WeiboAPI {
             // 带图片
             val picture = if ("pic" in card) {
                 val pic = card.obj("pic")
-                WeiboMedia.Image(
-                    image = TPProxy.proxyRes(pic["url"].String),
-                    source = TPProxy.proxyRes(pic.obj("large")["url"].String)
-                )
+                WeiboMedia.Image(image = pic["url"].String, source = pic.obj("large")["url"].String)
             } else null
             // 楼中楼
             val subComments: MutableList<WeiboSubComment> = []
@@ -228,8 +212,8 @@ object WeiboAPI {
         val userInfo = json.obj("data").obj("userInfo")
         val id = userInfo["id"].String
         val name = userInfo["screen_name"].String
-        val avatar = TPProxy.proxyRes(userInfo["avatar_hd"].String)
-        val background = TPProxy.proxyRes(userInfo["cover_image_phone"].String)
+        val avatar = userInfo["avatar_hd"].String
+        val background = userInfo["cover_image_phone"].String
         val signature = userInfo["description"].String
         val followNum = userInfo["follow_count"].String
         val fansNum = userInfo["followers_count_str"]?.StringNull ?: userInfo["followers_count"].String
@@ -262,7 +246,7 @@ object WeiboAPI {
                             title = album["title_sub"].String,
                             num = album["desc1"].String,
                             time = album["desc2"].String,
-                            pic = TPProxy.proxyRes(album["pic"].String)
+                            pic = album["pic"].String
                         )
                     }
                 }
@@ -286,8 +270,8 @@ object WeiboAPI {
             for (item2 in card.arr("pics")) {
                 val pic = item2.Object
                 pics += WeiboMedia.Image(
-                    image = TPProxy.proxyRes(pic["pic_middle"].String),
-                    source = TPProxy.proxyRes(pic["pic_ori"].String)
+                    image = pic["pic_middle"].String,
+                    source = pic["pic_ori"].String
                 )
             }
         }
@@ -353,7 +337,7 @@ object WeiboAPI {
                         items += WeiboUserInfo(
                             id = user["id"].String,
                             name = user["screen_name"].String,
-                            avatar = TPProxy.proxyRes(user["avatar_hd"].String)
+                            avatar = user["avatar_hd"].String
                         )
                     }
                 }
