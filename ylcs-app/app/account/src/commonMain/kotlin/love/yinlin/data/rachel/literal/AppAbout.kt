@@ -9,10 +9,10 @@ import love.yinlin.compose.ui.icon.Icons
 internal object AppAbout {
      val updateInfo = AppUpdateInfo(
         platform = "全平台发布",
-        title = "银临茶舍 界面UI焕新",
-        force = true,
-        maintenance = true,
-        date = LocalDate(2026, 11, 18),
+        title = "银临茶舍 网页版完整支持",
+        force = false,
+        maintenance = false,
+        date = LocalDate(2026, 12, 1),
         groups = [
             AppUpdateRecordGroup(
                 type = "特性",
@@ -20,8 +20,9 @@ internal object AppAbout {
                 color = Colors.Steel5,
                 background = Colors.Steel2,
                 records = [
-                    "1. 界面焕新 UI新设计",
-                    "2. 平台音乐极速下载"
+                    "1. 网页版全功能支持（听歌+社区）",
+                    "2. B站/抖音免登录关注用户及资讯详情",
+                    "3. 工坊曲库动态歌词和音游上新100首",
                 ]
             ),
             AppUpdateRecordGroup(
@@ -30,9 +31,9 @@ internal object AppAbout {
                 color = Colors.Pink4,
                 background = Colors.Pink2,
                 records = [
-                    "1. 输入框增加标题提示",
-                    "2. 按钮悬浮提示默认关闭",
-                    "3. 演出记忆唯一清单关闭非银临歌曲",
+                    "1. 优化音乐页和资讯页UI界面",
+                    "2. windows11端支持最大化停靠面板",
+                    "3. iOS端返回键可以退回桌面",
                 ]
             ),
             AppUpdateRecordGroup(
@@ -41,10 +42,8 @@ internal object AppAbout {
                 color = Colors.Red4,
                 background = Colors.Red2,
                 records = [
-                    "1. 修复全平台大图无法加载的问题",
-                    "2. 修复Android端背景模糊闪白的问题",
-                    "3. 修复iOS端播放，下载，键盘异常的问题",
-                    "4. 修复macOS端鼠标滚动距离的问题"
+                    "1. 修复电脑端最小化页面刷新的问题",
+                    "2. 修复工坊搜索筛选异常的问题",
                 ]
             )
         ]
