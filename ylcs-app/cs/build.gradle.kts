@@ -15,6 +15,10 @@ rachel {
         nativeDesktopTarget = true
 
         sources {
+            commonTest {
+                lib(libs.test)
+            }
+
             commonMain {
                 lib(
                     projects.ylcsModule.foundation.cryptography,

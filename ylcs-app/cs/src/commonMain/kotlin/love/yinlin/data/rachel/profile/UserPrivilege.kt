@@ -8,6 +8,7 @@ object UserPrivilege {
 	const val VIP_ACCOUNT = 16 // 账号管理
 	const val VIP_TOPIC = 32 // 主题管理
 	const val VIP_CALENDAR = 64 // 日历管理
+	const val VIP_LOTTERY = 128 // 抽奖管理
 
 	fun has(privilege: Int, mask: Int): Boolean = (privilege and mask) != 0
 	fun backup(privilege: Int): Boolean = has(privilege, BACKUP)
@@ -16,5 +17,5 @@ object UserPrivilege {
 	fun vipAccount(privilege: Int): Boolean = has(privilege, VIP_ACCOUNT)
 	fun vipTopic(privilege: Int): Boolean = has(privilege, VIP_TOPIC)
 	fun vipCalendar(privilege: Int): Boolean = has(privilege, VIP_CALENDAR)
-	fun vipPrize(privilege: Int): Boolean = has(privilege, VIP_TOPIC)
+	fun vipLottery(privilege: Int): Boolean = has(privilege, VIP_LOTTERY)
 }

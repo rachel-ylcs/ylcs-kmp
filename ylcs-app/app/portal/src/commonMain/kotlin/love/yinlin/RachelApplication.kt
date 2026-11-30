@@ -26,7 +26,6 @@ abstract class RachelApplication(context: PlatformContext) : AbstractRachelAppli
             screen(::ScreenLogin)
             screen(::ScreenUser)
             screen(::ScreenMail)
-            screen(::ScreenPrice)
             screen(::ScreenAdmin)
 
             // activity

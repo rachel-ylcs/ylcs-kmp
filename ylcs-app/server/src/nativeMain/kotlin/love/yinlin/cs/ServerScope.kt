@@ -24,6 +24,7 @@ class ServerScope(engine: ServerEngine) : APIScope(engine) {
         concertAPI()
         followsAPI()
         gameAPI()
+        lotteryAPI()
         mailAPI()
         photoAPI()
         profileAPI()
