@@ -11,6 +11,7 @@ import love.yinlin.data.weibo.WeiboUserInfo
 import love.yinlin.compose.config.Config
 import love.yinlin.data.config.AnimationSpeedConfig
 import love.yinlin.data.config.FontScaleConfig
+import love.yinlin.data.bilibili.BilibiliUserInfo
 import love.yinlin.data.douyin.DouyinUserInfo
 import love.yinlin.foundation.kv.KV
 import love.yinlin.media.lyrics.LyricsEngineConfig
@@ -35,6 +36,8 @@ class AppConfig(kv: KV) : Config(kv) {
     val weiboUsers by listState { WeiboUserInfo.Default }
     // Douyin 用户
     val douyinUsers by listState { DouyinUserInfo.Default }
+    // Bilibili 用户
+    val bilibiliUsers by listState { BilibiliUserInfo.Default }
 
     /* ------------------  听歌  ------------------ */
 

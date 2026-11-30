@@ -46,6 +46,8 @@ abstract class RachelApplication(context: PlatformContext) : AbstractRachelAppli
             screen(::ScreenDouyinUser)
             screen(::ScreenRedBookSettings)
             screen(::ScreenBilibiliSettings)
+            screen(::ScreenBilibiliDetails)
+            screen(::ScreenBilibiliUser)
 
             // music
             screen(::ScreenAccompaniment)

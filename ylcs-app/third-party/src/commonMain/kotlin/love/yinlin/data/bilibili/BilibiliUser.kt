@@ -11,6 +11,8 @@ data class BilibiliUser(
     val birthday: String, // 生日
     val signature: String, // 个性签名
     val level: Int, // 等级
+    val followNum: Int, // 关注数
+    val fansNum: Int, // 粉丝数
     val official: BilibiliOfficial?, // 官方标志
     val vipTitle: String?, // 会员标题
     val background: String, // 背景图

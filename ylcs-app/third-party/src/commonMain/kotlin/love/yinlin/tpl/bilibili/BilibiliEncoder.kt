@@ -9,6 +9,13 @@ import love.yinlin.foundation.cryptography.MD5
 
 @Stable
 object BilibiliEncoder {
+    // 哔哩哔哩会按 UA 做风控：框架默认的 Edg/155 标识会被判为异常请求直接 -352，
+    // 同版本号的纯 Chrome UA 才放行
+    internal const val USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"
+
+    // 浏览器 XHR 的 Accept，用 */* 会被风控当成非浏览器请求直接返回 412 页面
+    internal const val ACCEPT_JSON = "application/json, text/plain, */*"
+
     // Wbi摘要
 
     private val TABLE: IntArray = [
@@ -91,5 +98,12 @@ object BilibiliEncoder {
             "spmid" with "333.1387"
             "mobi_app" with "web_cn"
         }.toJsonString(),
+    ]
+
+    // 移动端设备信息
+    // 评论接口用 web 身份只返回 3 条「精彩评论」，声明为移动端才会按页返回完整评论
+    internal val DefaultMobileInfo: Array<Pair<String, String>> = [
+        "mobi_app" to "android",
+        "platform" to "android",
     ]
 }

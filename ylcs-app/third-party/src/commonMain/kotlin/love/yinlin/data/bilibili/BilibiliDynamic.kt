@@ -11,5 +11,6 @@ data class BilibiliDynamic(
     val user: BilibiliUserInfo,
     val time: LocalDateTime,
     val location: String,
+    val target: BilibiliCommentTarget,
     val data: BilibiliData
 )
