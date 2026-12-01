@@ -95,7 +95,7 @@ fun ServerScope.concertAPI() {
                 concert.firstOrNull()?.to<Concert>() ?: failure("该演出不存在")
             }
 
-            require(request.songIds.count { it == null } != request.newSongNames.size)
+            if (request.songIds.count { it == null } != request.newSongNames.size) failure("歌单中的新歌曲信息不一致，请重新添加歌曲")
 
             val orderedNames = request.newSongNames.map { it.trim() }
             val names = orderedNames.distinct().sorted()
