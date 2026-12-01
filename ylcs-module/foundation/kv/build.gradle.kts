@@ -46,8 +46,6 @@ rachel {
                 )
             }
 
-            iosMainList(iosMain)
-
             desktopMain(commonMain) {
                 lib(projects.ylcsModule.foundation.libloader)
             }
@@ -58,13 +56,7 @@ rachel {
 
             wasmJsMain(webMain)
 
-            nativeMain(commonMain)
-
-            windowsMain(nativeMain)
-
-            linuxMain(nativeMain)
-
-            macosMain(nativeMain)
+            nativeDesktopMain(commonMain)
         }
     }
 }

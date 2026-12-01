@@ -14,7 +14,7 @@ rachel {
         nativeDesktopTarget = true
 
         sources {
-            nativeMain(commonMain) {
+            nativeDesktopMain(commonMain) {
                 lib(
                     projects.ylcsApp.cs,
 
@@ -25,10 +25,6 @@ rachel {
                     projects.ylcsModule.cs.serverServiceRedis,
                 )
             }
-
-            windowsMain(nativeMain)
-            linuxMain(nativeMain)
-            macosMain(nativeMain)
         }
 
         artifacts {

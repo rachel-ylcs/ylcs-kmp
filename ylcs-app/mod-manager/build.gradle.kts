@@ -24,7 +24,7 @@ rachel {
                 lib(libs.compose.resources)
             }
 
-            nativeMain(commonMain) {
+            nativeDesktopMain(commonMain) {
                 lib(
                     projects.ylcsModule.foundation.compression,
                     projects.ylcsApp.mod,
@@ -34,12 +34,6 @@ rachel {
                     projects.ylcsModule.compose.components.image,
                 )
             }
-
-            windowsMain(nativeMain)
-
-            linuxMain(nativeMain)
-
-            macosMain(nativeMain)
         }
 
         composeDesktopPackage {

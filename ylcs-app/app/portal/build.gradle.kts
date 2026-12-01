@@ -49,17 +49,13 @@ rachel {
 
             desktopMain(clientMain)
 
-            nativeMain(clientMain)
+            iosMain(clientMain)
 
-            iosMain(nativeMain)
+            windowsMain(clientMain)
 
-            iosMainList(iosMain)
+            linuxMain(clientMain)
 
-            windowsMain(nativeMain)
-
-            linuxMain(nativeMain)
-
-            macosMain(nativeMain)
+            macosMain(clientMain)
 
             webMain(commonMain)
 

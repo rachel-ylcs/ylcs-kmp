@@ -28,6 +28,7 @@ import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinJsTargetDsl
 import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinWasmJsTargetDsl
 import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 import org.jetbrains.kotlin.gradle.targets.jvm.KotlinJvmTarget
+import org.jetbrains.kotlin.konan.target.Family
 
 class NativeSourceSetReference internal constructor(resolve: () -> KotlinSourceSet) {
     internal val actions = mutableListOf<KotlinSourceSet.() -> Unit>()
@@ -43,25 +44,24 @@ class KotlinMultiplatformSourceSetsScope(
     val commonTest: KotlinSourceSet by lazy { with(extension) { set.commonTest.get() } }
     val nativeMain = NativeSourceSetReference { set.maybeCreate("nativeMain") }
     val nativeTest = NativeSourceSetReference { set.maybeCreate("nativeTest") }
+    val nativeDesktopMain = NativeSourceSetReference { set.maybeCreate("nativeDesktopMain") }
+    val nativeDesktopTest = NativeSourceSetReference { set.maybeCreate("nativeDesktopTest") }
     val androidMain: KotlinSourceSet by lazy { with(extension) { set.androidMain.get() } }
     val androidTest: KotlinSourceSet by lazy { set.getByName("androidHostTest") }
     val appleMain: KotlinSourceSet by lazy { with(extension) { set.appleMain.get() } }
     val appleTest: KotlinSourceSet by lazy { with(extension) { set.appleTest.get() } }
-    val iosMain: KotlinSourceSet by lazy { with(extension) { set.iosMain.get() } }
-    val iosTest: KotlinSourceSet by lazy { with(extension) { set.iosTest.get() } }
-    val iosMainList: List<KotlinSourceSet> by lazy {
-        buildList {
-            with(extension) {
-                add(set.iosArm64Main.get())
-                if (p.buildDefaults.platform == BuildPlatform.Mac) {
-                    when (p.buildDefaults.architecture) {
-                        BuildArchitecture.AARCH64 -> add(set.iosSimulatorArm64Main.get())
-                        else -> {}
-                    }
+    val iosMain: KotlinSourceSet by lazy {
+        val sourceSet = with(extension) { set.iosMain.get() }
+        extension.targets.withType(KotlinNativeTarget::class.java).configureEach {
+            if (konanTarget.family == Family.IOS) {
+                compilations.configureEach {
+                    if (name == "main" && defaultSourceSet != sourceSet) defaultSourceSet.dependsOn(sourceSet)
                 }
             }
         }
+        sourceSet
     }
+    val iosTest: KotlinSourceSet by lazy { with(extension) { set.iosTest.get() } }
     val desktopMain: KotlinSourceSet by lazy { set.getByName("desktopMain") }
     val desktopTest: KotlinSourceSet by lazy { set.getByName("desktopTest") }
     val webMain: KotlinSourceSet by lazy { with(extension) { set.webMain.get() } }
@@ -116,6 +116,8 @@ class KotlinMultiplatformSourceSetsScope(
         for (target in extension.targets.withType(KotlinNativeTarget::class.java)) {
             for (compilation in target.compilations) {
                 val source = desktopSources[compilation.defaultSourceSet.name] ?: continue
+                val shared = if (compilation.name == "main") nativeDesktopMain else nativeDesktopTest
+                if (shared.actions.isNotEmpty()) compilation.defaultSourceSet.dependsOn(shared.sourceSet)
                 if (source.actions.isNotEmpty()) source.sourceSet
             }
         }

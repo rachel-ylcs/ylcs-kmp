@@ -21,8 +21,6 @@ rachel {
 
             iosMain(posixMain)
 
-            iosMainList(iosMain)
-
             desktopMain(jvmMain)
 
             webMain(commonMain)

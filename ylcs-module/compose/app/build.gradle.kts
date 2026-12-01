@@ -39,17 +39,7 @@ rachel {
 
             iosMain(commonMain)
 
-            iosMainList(iosMain)
-
-            desktopMain(commonMain)
-
-            nativeMain(commonMain)
-
-            windowsMain(nativeMain)
-
-            linuxMain(nativeMain)
-
-            macosMain(nativeMain)
+            nativeDesktopMain(commonMain)
 
             webMain(commonMain)
 

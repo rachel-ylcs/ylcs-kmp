@@ -54,8 +54,6 @@ rachel {
 
             iosMain(appleMain)
 
-            iosMainList(iosMain)
-
             // appleMain是原生objc，desktopMain是基于jvm的，不许在这加appleMain了:(
             desktopMain(jvmMain) {
                 lib(

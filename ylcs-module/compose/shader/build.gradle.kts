@@ -30,23 +30,17 @@ rachel {
 
             iosMain(skikoMain)
 
-            iosMainList(iosMain)
-
             desktopMain(skikoMain)
 
-            nativeMain(skikoMain)
+            windowsMain(skikoMain)
 
-            windowsMain(nativeMain)
+            linuxMain(skikoMain)
 
-            linuxMain(nativeMain)
+            macosMain(skikoMain)
 
-            macosMain(nativeMain)
+            jsMain(skikoMain)
 
-            webMain(skikoMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
+            wasmJsMain(skikoMain)
         }
     }
 }

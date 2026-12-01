@@ -50,8 +50,6 @@ rachel {
 
             iosMain(appleMain)
 
-            iosMainList(iosMain)
-
             desktopMain(jvmMain)
 
             webMain(commonMain)

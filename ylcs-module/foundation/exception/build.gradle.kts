@@ -31,8 +31,6 @@ rachel {
 
             iosMain(appleMain)
 
-            iosMainList(iosMain)
-
             desktopMain(jvmMain)
 
             webMain(commonMain)
@@ -41,11 +39,11 @@ rachel {
 
             wasmJsMain(webMain)
 
-            nativeMain(commonMain)
+            val windowsLinuxMain by create(commonMain)
 
-            windowsMain(nativeMain)
+            windowsMain(windowsLinuxMain)
 
-            linuxMain(nativeMain)
+            linuxMain(windowsLinuxMain)
 
             macosMain(appleMain)
         }

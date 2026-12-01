@@ -13,16 +13,12 @@ rachel {
         nativeDesktopTarget = true
 
         sources {
-            nativeMain(commonMain) {
+            nativeDesktopMain(commonMain) {
                 lib(
                     libs.rethis,
                     projects.ylcsModule.cs.serverEngine,
                 )
             }
-
-            windowsMain(nativeMain)
-            linuxMain(nativeMain)
-            macosMain(nativeMain)
         }
     }
 }

@@ -15,7 +15,7 @@ rachel {
         nativeDesktopTarget = true
 
         sources {
-            nativeMain(commonMain) {
+            nativeDesktopMain(commonMain) {
                 lib(
                     libs.ktor.json,
                     libs.ktor.server.cio,
@@ -27,10 +27,6 @@ rachel {
                     projects.ylcsModule.cs.core,
                 )
             }
-
-            windowsMain(nativeMain)
-            linuxMain(nativeMain)
-            macosMain(nativeMain)
         }
     }
 }

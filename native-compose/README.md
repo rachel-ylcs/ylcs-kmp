@@ -188,7 +188,7 @@ Windows/Linux 的 UI 工件在应用启动时自动注册 `Dispatchers.Main`，�
 
 `compose:ui` 的 Native `WindowScope` 是 `org.jetbrains.skiko.window.NativeWindowScope` 的类型别名。`DragArea` 是作用域扩展，创建跟随组合生命周期的拖动区域；区域离开组合时注销注册，窗口或拖动配置改变时更新绑定。应用不再通过 `WindowController.draggable` 配置全局拖动开关。
 
-实际主窗口在 `PlatformApplication.native.kt` 的 `ComposedLayout` 内使用：
+实际主窗口在 `PlatformApplication.nativeDesktop.kt` 的 `ComposedLayout` 内使用：
 
 ```kotlin
 DragArea(enabled = !controller.maximize, onDoubleClick = { controller.toggleMaximize() }, modifier = Modifier.fillMaxWidth()) {
@@ -199,6 +199,6 @@ DragArea(enabled = !controller.maximize, onDoubleClick = { controller.toggleMaxi
 `controller`、`TopBar` 与 `onMainWindowClose` 属于应用宿主。需要额外拖动区域的组件应传入当前窗口作用域，避免持有其他窗口的 scope。`addDragArea` 的返回值具有注销责任；直接使用底层接口时必须在所属生命周期结束时关闭注册。
 
 - [DragArea 公共签名](../ylcs-module/compose/ui/src/pcMain/kotlin/love/yinlin/compose/ui/window/DragArea.kt)
-- [Native 拖动实现](../ylcs-module/compose/ui/src/nativeMain/kotlin/love/yinlin/compose/ui/window/DragArea.native.kt)
-- [Native 应用宿主](../ylcs-module/compose/app/src/nativeMain/kotlin/love/yinlin/compose/PlatformApplication.native.kt)
-- [独立 Native 窗口扩展](../ylcs-module/compose/app/src/nativeMain/kotlin/love/yinlin/compose/ApplicationWindow.native.kt)
+- [Native 拖动实现](../ylcs-module/compose/ui/src/nativeDesktopMain/kotlin/love/yinlin/compose/ui/window/DragArea.nativeDesktop.kt)
+- [Native 应用宿主](../ylcs-module/compose/app/src/nativeDesktopMain/kotlin/love/yinlin/compose/PlatformApplication.nativeDesktop.kt)
+- [独立 Native 窗口扩展](../ylcs-module/compose/app/src/nativeDesktopMain/kotlin/love/yinlin/compose/ApplicationWindow.nativeDesktop.kt)

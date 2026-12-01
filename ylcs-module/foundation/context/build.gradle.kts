@@ -34,8 +34,6 @@ rachel {
 
             iosMain(skikoMain)
 
-            iosMainList(iosMain)
-
             desktopMain(skikoMain)
 
             webMain(skikoMain)
@@ -44,13 +42,7 @@ rachel {
 
             wasmJsMain(webMain)
 
-            nativeMain(commonMain)
-
-            windowsMain(nativeMain)
-
-            linuxMain(nativeMain)
-
-            macosMain(nativeMain)
+            nativeDesktopMain(skikoMain)
         }
     }
 }

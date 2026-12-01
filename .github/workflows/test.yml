@@ -71,6 +71,8 @@ jobs:
               - *common
               - 'ylcs-module/**/src/{nativeMain,nativeTest,nativeInterop}/**'
               - 'ylcs-module/compose/components/media/src/{audioMain,nativeAudioMain}/**'
+            nativeDesktop: &nativeDesktop
+              - 'ylcs-module/**/src/{nativeDesktopMain,nativeDesktopTest}/**'
             apple: &apple
               - *native
               - 'ylcs-module/**/src/{appleMain,appleTest,posixMain,posixTest}/**'
@@ -100,14 +102,17 @@ jobs:
               - 'ylcs-module/**/src/{wasmJsMain,wasmJsTest}/**'
             windows:
               - *native
+              - *nativeDesktop
               - *skiko
-              - 'ylcs-module/**/src/{windowsMain,windowsTest}/**'
+              - 'ylcs-module/**/src/{windowsMain,windowsTest,windowsLinuxMain}/**'
             linux:
               - *native
+              - *nativeDesktop
               - *skiko
-              - 'ylcs-module/**/src/{linuxMain,linuxTest,posixMain,posixTest}/**'
+              - 'ylcs-module/**/src/{linuxMain,linuxTest,posixMain,posixTest,windowsLinuxMain}/**'
             macos:
               - *apple
+              - *nativeDesktop
               - *skiko
               - 'ylcs-module/**/src/{macosMain,macosTest}/**'
 

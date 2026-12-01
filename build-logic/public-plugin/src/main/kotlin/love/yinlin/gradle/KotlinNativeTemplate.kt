@@ -17,6 +17,8 @@ class KotlinNativeSourceSetsScope(
     val commonMain: KotlinSourceSet by lazy { with(extension) { set.commonMain.get() } }
     val nativeMain: KotlinSourceSet by lazy { with(extension) { set.nativeMain.get() } }
     val nativeTest: KotlinSourceSet by lazy { with(extension) { set.nativeTest.get() } }
+    val nativeDesktopMain: KotlinSourceSet by lazy { set.maybeCreate("nativeDesktopMain") }
+    val nativeDesktopTest: KotlinSourceSet by lazy { set.maybeCreate("nativeDesktopTest") }
     val windowsMain: KotlinSourceSet by lazy { set.getByName("windowsMain") }
     val windowsTest: KotlinSourceSet by lazy { set.getByName("windowsTest") }
     val linuxMain: KotlinSourceSet by lazy { set.getByName("linuxMain") }
@@ -113,6 +115,12 @@ open class KotlinNativeTemplate : KotlinTemplate<KotlinMultiplatformExtension>()
 
             // SourceSet
             KotlinNativeSourceSetsScope(this@build, extension, sourceSets).source()
+            val nativeDesktopMain = sourceSets.findByName("nativeDesktopMain")?.apply { dependsOn(nativeMain) }
+            val nativeDesktopTest = sourceSets.findByName("nativeDesktopTest")?.apply { dependsOn(nativeTest) }
+            nativeTargets.forEach { target ->
+                nativeDesktopMain?.let { target.compilations.getByName("main").defaultSourceSet.dependsOn(it) }
+                nativeDesktopTest?.let { target.compilations.getByName("test").defaultSourceSet.dependsOn(it) }
+            }
 
             action()
         }

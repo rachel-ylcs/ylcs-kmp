@@ -20,19 +20,13 @@ rachel {
         desktopTarget = false
 
         sources {
-            nativeMain(commonMain) {
+            nativeDesktopMain(commonMain) {
                 lib(
                     libs.compose.resources,
                     projects.ylcsApp.app.portal,
                     projects.ylcsModule.foundation.os,
                 )
             }
-
-            windowsMain(nativeMain)
-
-            linuxMain(nativeMain)
-
-            macosMain(nativeMain)
         }
 
         composeDesktopPackage {

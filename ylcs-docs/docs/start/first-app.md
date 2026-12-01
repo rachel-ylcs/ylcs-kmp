@@ -145,7 +145,7 @@ class ScreenDetails(private val id: String) : Screen() {
 
 === "Native Desktop"
 
-    ```kotlin title="nativeMain/Main.kt"
+    ```kotlin title="nativeDesktopMain/Main.kt"
     private val applicationReference = LazyReference<NativeHelloApplication>()
 
     private class NativeHelloApplication(

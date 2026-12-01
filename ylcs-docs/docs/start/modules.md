@@ -36,7 +36,6 @@ rachel {
 
             androidMain(commonMain)
             iosMain(commonMain)
-            iosMainList(iosMain)
             desktopMain(commonMain)
             webMain(commonMain)
             jsMain(webMain)
@@ -58,20 +57,16 @@ rachel {
 
 ## 源集：显式建立继承
 
-仓库关闭了 Kotlin 默认层级模板。`commonMain` 不会自动成为 `androidMain`、`iosMain` 或 `desktopMain` 的父源集，必须显式声明：
+仓库关闭了 Kotlin 默认层级模板。目标叶子源集仍会继承 `commonMain`，模块只需要声明实际使用的中间共享层。
 
 ```kotlin title="源集关系"
 sources {
     commonMain { /* ... */ }
 
-    clientMain(commonMain)
     nativeMain(commonMain)
-    posixMain(nativeMain)
+    nativeDesktopMain(nativeMain)
 
-    androidMain(commonMain)
-    iosMain(commonMain)
-    desktopMain(commonMain)
-
+    iosMain(nativeMain)
     webMain(commonMain)
     jsMain(webMain)
     wasmJsMain(webMain)
@@ -83,10 +78,12 @@ sources {
 | 源集 | 典型内容 |
 | --- | --- |
 | `commonMain` | 所有已启用目标共享的模型、状态与逻辑 |
-| `clientMain` | 客户端共享、排除服务端的实现 |
+| `clientMain` | Android、iOS、JVM 和 Native 桌面端共享实现 |
 | `jvmMain` | Android 与 JVM Desktop 共享实现 |
 | `webMain` | JS 与 WasmJS 共享实现 |
-| `nativeMain`、`posixMain` | Kotlin/Native 与 POSIX 能力 |
+| `nativeMain` | Kotlin/Native 目标共享实现 |
+| `nativeDesktopMain` | Windows、Linux、macOS 的 Kotlin/Native 共享实现 |
+| `posixMain` | iOS、Linux、macOS 共享的 POSIX 实现 |
 | `skikoMain` | 依赖 Skiko 的共享实现 |
 | `androidMain`、`iosMain`、`desktopMain` | 平台专属入口与系统 API |
 

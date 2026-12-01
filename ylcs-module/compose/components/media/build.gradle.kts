@@ -59,21 +59,13 @@ rachel {
 
             iosMain(nativeAudioMain)
 
-            iosMainList(iosMain)
-
             pcMain(audioMain)
 
             desktopMain(pcMain) {
                 lib(projects.ylcsModule.foundation.libloader)
             }
 
-            nativeMain(pcMain, nativeAudioMain)
-
-            windowsMain(nativeMain)
-
-            linuxMain(nativeMain)
-
-            macosMain(nativeMain)
+            nativeDesktopMain(pcMain, nativeAudioMain)
 
             webMain(commonMain) {
                 lib(projects.ylcsModule.compose.platformView)

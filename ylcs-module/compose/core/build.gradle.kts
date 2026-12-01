@@ -54,8 +54,6 @@ rachel {
                 )
             }
 
-            appleMain(commonMain)
-
             skikoMain(commonMain) {
                 lib(
                     ExportLib,
@@ -63,9 +61,7 @@ rachel {
                 )
             }
 
-            iosMain(skikoMain, appleMain)
-
-            iosMainList(iosMain)
+            iosMain(skikoMain)
 
             desktopMain(skikoMain)
 

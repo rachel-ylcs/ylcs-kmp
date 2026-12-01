@@ -4,39 +4,34 @@ description: 理解 Rachel 的显式源集层级、依赖导出、公共 API 与
 
 # 源集与 API
 
-<p class="rc-lead">Rachel 关闭了 Kotlin 默认层级模板，所有源集继承都显式声明。这样做的代价是配置更长，收益是每个模块的平台边界都可以被审查，而不是依赖目录名猜测。</p>
+<p class="rc-lead">Rachel 关闭了 Kotlin 默认层级模板。目标叶子仍继承 commonMain 或 commonTest，模块可以声明其他共享源集及其依赖关系。</p>
 
 ## 源集层级
 
 ```text title="典型层级"
 commonMain
-├─ clientMain
-│  ├─ jvmMain
-│  │  ├─ androidMain
-│  │  └─ desktopMain
-│  ├─ appleMain
-│  │  └─ iosMain
-│  ├─ webMain
-│  │  ├─ jsMain
-│  │  └─ wasmJsMain
-│  └─ skikoMain
+├─ jvmMain → androidMain / desktopMain
+├─ webMain → jsMain / wasmJsMain
 └─ nativeMain
-   └─ posixMain
+   ├─ iosMain → iosArm64Main / iosSimulatorArm64Main
+   └─ nativeDesktopMain → windowsMain / linuxMain / macosMain
 ```
 
 | 源集 | 典型职责 |
 | --- | --- |
 | `commonMain` | 所有启用目标共享的模型、状态与逻辑 |
-| `clientMain` | 客户端共享，排除服务端 |
+| `clientMain` | Android、iOS、JVM 和 Native 桌面端共享实现 |
 | `jvmMain` | Android 与 JVM Desktop 共享实现 |
 | `webMain` | JS 与 WasmJS 共享实现 |
 | `nativeMain` | Kotlin/Native 共享实现 |
-| `posixMain` | POSIX 平台共享实现 |
-| `appleMain`、`iosMain` | Apple / iOS 共享实现 |
-| `skikoMain` | 依赖 Skiko 的共享实现 |
+| `nativeDesktopMain` | Windows、Linux、macOS 的 Kotlin/Native 共享实现 |
+| `posixMain` | iOS、Linux、macOS 共享的 POSIX 实现 |
+| `appleMain`、`iosMain` | Apple 共享实现和 iOS 专属实现 |
+| `skikoMain` | Android 之外使用 Skiko 的目标共享实现 |
+| `pcMain` | JVM 桌面和三个桌面 Native 目标共享实现 |
 | `androidMain`、`desktopMain` | 平台专属入口与系统 API |
 
-同名源集在不同模块中可能具有不同继承关系。以模块的 `sources { }` 为准。
+声明 `iosMain` 后，模板会让已注册的 iOS 目标继承它。声明 `nativeDesktopMain` 或 `nativeDesktopTest` 后，实际启用的桌面 Native 目标继承对应的源集。源集也可以有多个父节点，例如 macOS 可以同时继承桌面 Native 与 Apple 共享实现。只有转接作用的空源集可以省略，已有依赖、资源或共享实现的源集应保留。
 
 ## 依赖导出
 

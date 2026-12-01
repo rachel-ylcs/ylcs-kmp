@@ -33,13 +33,7 @@ rachel {
 
             desktopMain(pcMain)
 
-            nativeMain(pcMain)
-
-            windowsMain(nativeMain)
-
-            linuxMain(nativeMain)
-
-            macosMain(nativeMain)
+            nativeDesktopMain(pcMain)
         }
     }
 }

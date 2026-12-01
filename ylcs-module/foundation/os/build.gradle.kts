@@ -25,11 +25,7 @@ rachel {
 
             pcMain(commonMain)
 
-            androidMain(commonMain)
-
             iosMain(commonMain)
-
-            iosMainList(iosMain)
 
             desktopMain(pcMain) {
                 lib(
@@ -39,13 +35,11 @@ rachel {
                 )
             }
 
-            nativeMain(pcMain)
+            windowsMain(pcMain)
 
-            windowsMain(nativeMain)
+            linuxMain(pcMain)
 
-            linuxMain(nativeMain)
-
-            macosMain(nativeMain)
+            macosMain(pcMain)
 
             webMain(commonMain)
 

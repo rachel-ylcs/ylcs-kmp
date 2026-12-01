@@ -76,10 +76,12 @@ jobs:
               - *client
               - 'ylcs-module/**/appleMain/**'
               - 'ylcs-module/**/iosMain/**'
+              - 'ylcs-module/**/src/nativeMain/{kotlin,resources,composeResources}/**'
               - 'ylcs-module/compose/components/media/src/{audioMain,nativeAudioMain,nativeInterop,nativeMain/cpp}/**'
               - 'ylcs-app/app/**/nativeInterop/**'
               - 'ylcs-app/app/**/appleMain/**'
               - 'ylcs-app/app/**/iosMain/**'
+              - 'ylcs-app/app/**/src/nativeMain/{kotlin,resources,composeResources}/**'
               - 'ylcs-app/iosApp/**'
             desktop:
               - *client
@@ -92,8 +94,8 @@ jobs:
             nativeDesktop:
               - *client
               - 'ylcs-module/compose/components/media/src/{audioMain,nativeAudioMain}/**'
-              - 'ylcs-module/**/src/{nativeMain,nativeInterop,pcMain,skikoMain,posixMain,appleMain,windowsMain,linuxMain,macosMain}/**'
-              - 'ylcs-app/app/**/src/{nativeMain,nativeInterop,pcMain,skikoMain,posixMain,appleMain,windowsMain,linuxMain,macosMain}/**'
+              - 'ylcs-module/**/src/{nativeMain,nativeDesktopMain,nativeInterop,pcMain,skikoMain,posixMain,appleMain,windowsLinuxMain,windowsMain,linuxMain,macosMain}/**'
+              - 'ylcs-app/app/**/src/{nativeMain,nativeDesktopMain,nativeInterop,pcMain,skikoMain,posixMain,appleMain,windowsMain,linuxMain,macosMain}/**'
               - 'native-compose/adaptation/**'
               - 'native-compose/upstream/**'
               - 'native-compose/gradle/**'
@@ -109,10 +111,13 @@ jobs:
               - 'ylcs-app/web-app/**'
             server:
               - *common
+              - 'ylcs-module/cs/**/src/nativeDesktopMain/**'
+              - 'ylcs-module/foundation/exception/src/windowsLinuxMain/**'
               - 'ylcs-app/server/**'
             modManager:
               - *common
               - 'ylcs-module/**/nativeMain/**'
+              - 'ylcs-module/**/src/{nativeDesktopMain,windowsLinuxMain}/**'
               - 'ylcs-module/**/pcMain/**'
               - 'ylcs-module/**/skikoMain/**'
               - 'ylcs-module/**/windowsMain/**'

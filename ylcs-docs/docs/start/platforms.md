@@ -47,26 +47,21 @@ rachel {
 
 ```text title="源集结构"
 commonMain
-├─ clientMain
-│  ├─ jvmMain
-│  │  ├─ androidMain
-│  │  └─ desktopMain
-│  ├─ appleMain
-│  │  └─ iosMain
-│  └─ webMain
-│     ├─ jsMain
-│     └─ wasmJsMain
+├─ jvmMain → androidMain / desktopMain
+├─ webMain → jsMain / wasmJsMain
 └─ nativeMain
-   └─ posixMain
+   ├─ iosMain
+   └─ nativeDesktopMain → windowsMain / linuxMain / macosMain
 ```
 
 | 内容 | 应放置的位置 |
 | --- | --- |
 | 业务模型、状态与纯逻辑 | `commonMain` |
-| 客户端共享、不含服务端 | `clientMain` |
+| Android、iOS、JVM 和 Native 桌面端共享 | `clientMain` |
 | Android 与 JVM Desktop 共享 | `jvmMain` |
 | 浏览器共享 | `webMain` |
-| 原生共享 | `nativeMain` |
+| Kotlin/Native 目标共享 | `nativeMain` |
+| Windows、Linux、macOS 的 Kotlin/Native 共享 | `nativeDesktopMain` |
 | 平台入口与系统 API | 对应平台源集 |
 
 !!! tip "优先下沉，而不是复制"

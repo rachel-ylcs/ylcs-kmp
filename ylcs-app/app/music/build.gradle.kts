@@ -39,8 +39,6 @@ rachel {
 
             iosMain(commonMain)
 
-            iosMainList(iosMain)
-
             desktopMain(commonMain) {
                 lib(
                     projects.ylcsModule.platform.ffi.posix,
@@ -49,13 +47,7 @@ rachel {
                 )
             }
 
-            nativeMain(commonMain)
-
-            windowsMain(nativeMain)
-
-            linuxMain(nativeMain)
-
-            macosMain(nativeMain)
+            nativeDesktopMain(commonMain)
 
             webMain(commonMain)
 

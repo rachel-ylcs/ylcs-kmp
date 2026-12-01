@@ -40,19 +40,15 @@ rachel {
 
             iosMain(appleMain)
 
-            iosMainList(iosMain)
-
             desktopMain(commonMain) {
                 lib(libs.ktor.okhttp)
             }
 
-            nativeMain(commonMain)
-
-            windowsMain(nativeMain) {
+            windowsMain {
                 lib(libs.ktor.windows)
             }
 
-            linuxMain(nativeMain) {
+            linuxMain {
                 lib(libs.ktor.cio)
             }
 

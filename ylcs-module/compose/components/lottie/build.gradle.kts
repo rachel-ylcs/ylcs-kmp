@@ -34,25 +34,21 @@ rachel {
                 lib(libs.skiko.lottie)
             }
 
-            iosMainList(skikoMain)
+            iosMain(skikoMain)
 
             desktopMain(skikoMain) {
                 lib(libs.skiko.lottie.awt)
             }
 
-            nativeMain(skikoMain)
+            windowsMain(skikoMain)
 
-            windowsMain(nativeMain)
+            linuxMain(skikoMain)
 
-            linuxMain(nativeMain)
+            macosMain(skikoMain)
 
-            macosMain(nativeMain)
+            jsMain(skikoMain)
 
-            webMain(skikoMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
+            wasmJsMain(skikoMain)
         }
     }
 }

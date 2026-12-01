@@ -13,14 +13,15 @@ import org.jetbrains.kotlin.konan.target.HostManager
 import java.io.File
 
 internal fun Project.registerNativeCpp(extension: KotlinMultiplatformExtension) {
-    val source = layout.projectDirectory.dir("src/nativeMain/cpp").asFile
+    val desktopSources = file("src/nativeDesktopMain/cpp")
+    val source = if (desktopSources.resolve("CMakeLists.txt").isFile) desktopSources else file("src/nativeMain/cpp")
     val platformDirectories = listOf("windowsMain", "linuxMain", "macosMain").map { file("src/$it/cpp") }
-    require(platformDirectories.none { it.isDirectory }) { "Place Native C/C++ sources in src/nativeMain/cpp and select platform sources in CMakeLists.txt" }
+    require(platformDirectories.none { it.isDirectory }) { "Place Native C/C++ sources in src/nativeDesktopMain/cpp or src/nativeMain/cpp and select platform sources in CMakeLists.txt" }
     if (!source.resolve("CMakeLists.txt").isFile || source.resolve("native.ignore").exists()) return
     extension.targets.withType<KotlinNativeTarget>().configureEach {
         if (konanTarget.name !in setOf("mingw_x64", "linux_x64", "macos_arm64")) return@configureEach
         val compilation = compilations.getByName("main")
-        if (compilation.allKotlinSourceSets.none { it.name == "nativeMain" }) return@configureEach
+        if (compilation.allKotlinSourceSets.none { it.name == "nativeDesktopMain" || it.name == "nativeMain" }) return@configureEach
         registerCmakeCpp(this, source)
     }
 }

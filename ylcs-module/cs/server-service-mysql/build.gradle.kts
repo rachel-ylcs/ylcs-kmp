@@ -13,17 +13,13 @@ rachel {
         nativeDesktopTarget = true
 
         sources {
-            nativeMain(commonMain) {
+            nativeDesktopMain(commonMain) {
                 lib(
                     libs.jetbrains.annotation,
                     libs.sqlx4k,
                     projects.ylcsModule.cs.serverEngine,
                 )
             }
-
-            windowsMain(nativeMain)
-            linuxMain(nativeMain)
-            macosMain(nativeMain)
         }
     }
 }

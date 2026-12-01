@@ -66,7 +66,9 @@ Material3 的基础 UI、Foundation 与 Ripple 会随依赖图引入。不要手
 
 ## 入口
 
-```kotlin title="nativeMain/Main.kt"
+在 `sources` 中声明 `nativeDesktopMain(commonMain)`，然后编写桌面 Native 入口。
+
+```kotlin title="nativeDesktopMain/Main.kt"
 private val appReference = LazyReference<DesktopApplication>()
 
 class DesktopApplication(

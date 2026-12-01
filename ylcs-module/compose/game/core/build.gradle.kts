@@ -26,7 +26,7 @@ rachel {
 
             skikoMain(commonMain)
 
-            iosMainList(skikoMain)
+            iosMain(skikoMain)
 
             desktopMain(skikoMain)
 
@@ -36,11 +36,9 @@ rachel {
 
             macosMain(skikoMain)
 
-            webMain(skikoMain)
+            jsMain(skikoMain)
 
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
+            wasmJsMain(skikoMain)
         }
     }
 }
