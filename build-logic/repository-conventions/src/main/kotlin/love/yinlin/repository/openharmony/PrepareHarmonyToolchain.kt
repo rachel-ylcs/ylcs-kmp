@@ -10,9 +10,11 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.process.ExecOperations
 import org.gradle.work.DisableCachingByDefault
 import java.io.File
+import java.io.FileOutputStream
 import java.nio.file.FileSystems
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
+import java.util.Properties
 import java.util.zip.ZipFile
 import javax.inject.Inject
 
@@ -122,7 +124,7 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
         val changed = git(source, "diff", "--cached", "--name-only", "--", "native/utils/src/*.kt", "kotlin-native/backend.native/*.kt").lines()
         process.harmonyCommand(jvmCompiler + listOf("-opt-in=kotlinx.cinterop.ExperimentalForeignApi", "-module-name", "rachel_ohos_konan", "-d", overlay.absolutePath) +
             changed.map { source.resolve(it).absolutePath }, workspace)
-        installCompiler(stock, dist, source, overlay)
+        installCompiler(stock, dist, source, overlay, sdk)
         buildUpstream(source, environment, listOf("-PohosNativeUtils=$nativeUtils", "-Pkonan.home=$dist", "-PdeployVersion=$version",
             "-x", ":kotlin-native:distInvalidateStaleCaches", ":kotlin-native:ohos_arm64CrossDistRuntime"))
 
@@ -157,7 +159,7 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
         return target
     }
 
-    private fun installCompiler(stock: File, dist: File, source: File, overlay: File) {
+    private fun installCompiler(stock: File, dist: File, source: File, overlay: File, sdk: File) {
         for (name in listOf("bin", "konan", "klib/common", "licenses", "tools")) {
             val original = stock.resolve(name)
             if (!original.isDirectory) continue
@@ -173,7 +175,10 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
             }
         }
         val properties = source.resolve("kotlin-native/konan/konan.properties").readLines().filter { Regex("^[^=]+\\.ohos_arm64\\s*=").containsMatchIn(it) }
-        dist.resolve("konan/konan.properties").appendText(properties.joinToString("\n", prefix = "\n", postfix = "\n"))
+        val konanProperties = dist.resolve("konan/konan.properties")
+        konanProperties.appendText(properties.joinToString("\n", prefix = "\n", postfix = "\n"))
+        val sdkLocation = Properties().apply { setProperty("ohosSdkRoot.ohos_arm64", sdk.invariantSeparatorsPath) }
+        FileOutputStream(konanProperties, true).use { sdkLocation.store(it, null) }
         FileSystems.newFileSystem(dist.resolve(compilerPath).toPath(), emptyMap<String, Any>()).use { compiler ->
             ZipFile(overlay).use { zip ->
                 for (entry in zip.entries().asSequence().filter { it.name.endsWith(".class") || it.name.endsWith(".kotlin_module") }) {

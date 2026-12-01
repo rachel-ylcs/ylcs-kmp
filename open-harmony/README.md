@@ -35,7 +35,7 @@ bash ./gradlew -p open-harmony prepareVerification
 
 准备任务按根 `libs.versions.toml` 选择 Kotlin 标签和当前宿主的同版本官方 Kotlin/Native 发行包，在 `vendor/` 中为宿主、Kotlin 版本和补丁隔离工作区，重建 stdlib、OHOS runtime 和平台 KLIB。任务还会按版本目录同步 Kotlinx 库的上游源码。可用 `-Pharmony.officialNative` 指定已有的同版本发行包，或用 `--offline` 复用已准备的输入。
 
-首次准备完成后，在 IDEA 重新加载根 Gradle 工程。根工程会导入 `harmony-verification` 的 `runtime`、`application` 和移植库模块，它们都有真实的 `ohosArm64` 目标和 `harmonyMain`。验证工程使用独立的 KGP 类路径，并通过当前 Kotlin 版本的内部 preset 注册接口接入 OHOS。移植库的依赖替换作用于此验证工程。
+首次准备完成后，在 IDEA 重新加载根 Gradle 工程。根工程会导入 `harmony-verification` 的 `runtime`、`application` 和移植库模块，它们都有真实的 `ohosArm64` 目标和 `harmonyMain`。准备任务会将选定的 SDK 路径写入本机 Kotlin/Native 发行版，IDEA 同步时 cinterop 会读取该路径。更换 SDK 后重新执行 `prepareVerification`。验证工程使用独立的 KGP 类路径，并通过当前 Kotlin 版本的内部 preset 注册接口接入 OHOS。移植库的依赖替换作用于此验证工程。
 
 ## ARM64 HAP 与模拟器
 

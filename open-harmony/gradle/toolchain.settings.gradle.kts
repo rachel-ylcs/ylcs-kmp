@@ -15,6 +15,7 @@ gradle.extensions.extraProperties.apply {
     set("rachel.harmony.kotlin", kotlin)
     set("rachel.harmony.workspace", workspace)
     set("rachel.harmony.directory", directory)
+    set("rachel.harmony.konanData", directory.resolve(if (linux) "vendor/konan-data-linux-x64" else "vendor/konan-data"))
     set("rachel.harmony.coroutines", version("coroutines"))
     set("rachel.harmony.atomicfu", version("atomicfu"))
     set("rachel.harmony.io", version("kotlinxIo"))

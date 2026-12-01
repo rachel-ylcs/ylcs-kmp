@@ -6,6 +6,7 @@ import org.jetbrains.kotlin.gradle.dsl.configureOrCreate
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 import org.jetbrains.kotlin.gradle.targets.android.internal.InternalKotlinTargetPreset
 import org.jetbrains.kotlin.gradle.tasks.KotlinNativeCompile
+import org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink
 
 buildscript {
     val kotlin = gradle.extensions.extraProperties.get("rachel.harmony.kotlin") as String
@@ -28,6 +29,7 @@ buildscript {
 plugins { idea }
 
 val workspace = gradle.extensions.extraProperties.get("rachel.harmony.workspace") as File
+val konanData = gradle.extensions.extraProperties.get("rachel.harmony.konanData") as File
 val mirror = gradle.extensions.extraProperties.get("rachel.harmony.mirror") as? String
 @Suppress("UNCHECKED_CAST")
 val ports = gradle.extensions.extraProperties.get("rachel.harmony.modules") as List<String>
@@ -60,10 +62,20 @@ subprojects {
         @Suppress("UNCHECKED_CAST")
         val preset = presetFunctions.presets.getByName("ohosArm64") as InternalKotlinTargetPreset<KotlinNativeTarget>
         val target = presetFunctions.configureOrCreate("ohosArm64", preset, project)
+        target.compilations.configureEach {
+            cinterops.configureEach { extraOpts("-Xkonan-data-dir", konanData.invariantSeparatorsPath) }
+        }
         val harmonyMain = sourceSets.create("harmonyMain") {
             dependsOn(sourceSets.getByName("commonMain"))
         }
         target.compilations.getByName("main").defaultSourceSet.dependsOn(harmonyMain)
+    }
+
+    tasks.withType<KotlinNativeCompile>().configureEach {
+        compilerOptions.freeCompilerArgs.add("-Xkonan-data-dir=${konanData.invariantSeparatorsPath}")
+    }
+    tasks.withType<KotlinNativeLink>().configureEach {
+        toolOptions.freeCompilerArgs.add("-Xkonan-data-dir=${konanData.invariantSeparatorsPath}")
     }
 
     if (name in ports) {

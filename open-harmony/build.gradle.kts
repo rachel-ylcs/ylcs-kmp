@@ -21,7 +21,7 @@ val workspace = gradle.extensions.extraProperties.get("rachel.harmony.workspace"
 val dist = workspace.resolve("dist")
 val windows = System.getProperty("os.name").startsWith("Windows", ignoreCase = true)
 val exe = if (windows) ".exe" else ""
-val konanData = layout.projectDirectory.dir(if (windows) "vendor/konan-data" else "vendor/konan-data-linux-x64").asFile
+val konanData = gradle.extensions.extraProperties.get("rachel.harmony.konanData") as File
 val offline = gradle.startParameter.isOffline
 
 if (sdk != null) {
@@ -105,9 +105,6 @@ if (sdk != null) {
             "--max-workers=${gradle.startParameter.maxWorkerCount}", ":application:linkReleaseSharedOhosArm64"))
         if (offline) args.add("--offline")
         commandLine(args)
-        environment("OHOS_NATIVE_SDK", sdk.invariantSeparatorsPath)
-        environment("KONAN_DATA_DIR", konanData.absolutePath)
-        environment("LIBCLANG_DISABLE_CRASH_RECOVERY", "1")
     }
     val library = layout.buildDirectory.file("verification/application/bin/ohosArm64/releaseShared/librachel_ohos_probe.so")
     val verifyArm64Link = tasks.register<Exec>("verifyArm64Link") {

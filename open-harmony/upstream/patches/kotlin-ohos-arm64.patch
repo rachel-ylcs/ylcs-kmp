@@ -40,7 +40,7 @@ index fbd4c20fb..94805c2e6 100644
  linkerKonanFlags.android_arm32 = -lm -lc++_static -lc++abi -landroid -llog -latomic
  
  
-+# OpenHarmony ARM64. OHOS_NATIVE_SDK supplies the target sysroot and SDK driver.
++# OpenHarmony ARM64. The prepared distribution records the Native SDK location.
 +targetTriple.ohos_arm64 = aarch64-unknown-linux-ohos
 +targetCpu.ohos_arm64 = generic
 +clangFlags.ohos_arm64 = -cc1 -emit-obj -disable-llvm-passes -x ir
@@ -186,16 +186,13 @@ diff --git a/native/utils/src/org/jetbrains/kotlin/konan/target/Configurables.kt
 index 0907a42e0..8b982bc75 100644
 --- a/native/utils/src/org/jetbrains/kotlin/konan/target/Configurables.kt
 +++ b/native/utils/src/org/jetbrains/kotlin/konan/target/Configurables.kt
-@@ -133,3 +133,13 @@ interface GccConfigurables : Configurables, ClangFlags {
+@@ -133,3 +133,10 @@ interface GccConfigurables : Configurables, ClangFlags {
  }
  
  interface AndroidConfigurables : Configurables, ClangFlags
 +
 +interface OhosConfigurables : Configurables, ClangFlags {
 +    val sdkRoot: String
-+        get() = requireNotNull(System.getenv("OHOS_NATIVE_SDK")?.takeIf(String::isNotBlank)) {
-+            "Set OHOS_NATIVE_SDK to the OpenHarmony Native SDK directory."
-+        }
 +
 +    override val absoluteTargetSysRoot get() = "$sdkRoot/sysroot"
 +    override val absoluteTargetToolchain get() = "$sdkRoot/llvm"
@@ -204,17 +201,23 @@ diff --git a/native/utils/src/org/jetbrains/kotlin/konan/target/ConfigurablesImp
 index d89b75d4c..a9396a649 100644
 --- a/native/utils/src/org/jetbrains/kotlin/konan/target/ConfigurablesImpl.kt
 +++ b/native/utils/src/org/jetbrains/kotlin/konan/target/ConfigurablesImpl.kt
-@@ -29,6 +29,9 @@ class GccConfigurablesImpl(target: KonanTarget, properties: Properties, dependen
+@@ -29,6 +29,15 @@ class GccConfigurablesImpl(target: KonanTarget, properties: Properties, dependen
  class AndroidConfigurablesImpl(target: KonanTarget, properties: Properties, dependenciesRoot: String?, progressCallback: ProgressCallback) : AndroidConfigurables,
      KonanPropertiesLoader(target, properties, dependenciesRoot, progressCallback = progressCallback)
  
 +class OhosConfigurablesImpl(target: KonanTarget, properties: Properties, dependenciesRoot: String?, progressCallback: ProgressCallback) : OhosConfigurables,
-+    KonanPropertiesLoader(target, properties, dependenciesRoot, progressCallback = progressCallback)
++    KonanPropertiesLoader(target, properties, dependenciesRoot, progressCallback = progressCallback) {
++    override val sdkRoot: String
++        get() = requireNotNull(
++            properties.getProperty("ohosSdkRoot.ohos_arm64")?.takeIf(String::isNotBlank)
++                ?: System.getenv("OHOS_NATIVE_SDK")?.takeIf(String::isNotBlank)
++        ) { "Prepare the OpenHarmony Native SDK with Gradle or set OHOS_NATIVE_SDK." }
++}
 +
  fun loadConfigurables(
      target: KonanTarget,
      properties: Properties,
-@@ -43,5 +46,7 @@ fun loadConfigurables(
+@@ -43,5 +52,7 @@ fun loadConfigurables(
  
      Family.ANDROID -> AndroidConfigurablesImpl(target, properties, dependenciesRoot, progressCallback)
  

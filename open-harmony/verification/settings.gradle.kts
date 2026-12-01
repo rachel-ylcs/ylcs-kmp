@@ -32,7 +32,7 @@ dependencyResolutionManagement.versionCatalogs.create("libs") {
     from(files(directory.parentFile.resolve("libs.versions.toml")))
 }
 
-if (harmony && nativeUtils.isFile &&
+if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFile &&
     platformLibraries.all { platform.resolve("org.jetbrains.kotlin.native.platform.harmony.$it/default/manifest").isFile } &&
     modules.values.all { (key, tree) ->
         val root = sources.resolve("$key-${extras.get("rachel.harmony.$key")}")

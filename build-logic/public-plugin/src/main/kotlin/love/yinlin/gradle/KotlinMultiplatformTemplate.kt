@@ -135,8 +135,7 @@ class KotlinMultiplatformSourceSetsScope(
 
 open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExtension>() {
     /** Whether this module may register its requested desktop Kotlin/Native targets. */
-    private val nativeDesktopTargetsEnabled: Boolean
-        get() = defaults.native.composeEnabled || !owner.pluginManager.hasPlugin("love.yinlin.native-bridge")
+    private val nativeDesktopTargetsEnabled: Boolean get() = defaults.native.composeEnabled || !owner.pluginManager.hasPlugin("love.yinlin.native-bridge")
 
     internal val interopSettings = KotlinMultiplatformInterop()
     fun interop(block: KotlinMultiplatformInterop.() -> Unit) { interopSettings.block() }
