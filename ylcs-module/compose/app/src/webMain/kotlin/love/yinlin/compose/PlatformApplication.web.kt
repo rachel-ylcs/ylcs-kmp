@@ -50,7 +50,12 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
 
             lifecycle.bind(document.readyState == DocumentReadyState.COMPLETE)
 
-            ComposeViewport(configure = { isA11YEnabled = enableAccessibility }) {
+            ComposeViewport(
+                configure = {
+                    isA11YEnabled = enableAccessibility
+                    fontFallbackUrl = null
+                }
+            ) {
                 ComposedLayout {
                     BeginContent()
                     Content()

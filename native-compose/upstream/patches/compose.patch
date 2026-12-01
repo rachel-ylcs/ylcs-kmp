@@ -755,42 +755,6 @@ index 4c4c4733771..39942a0907f 100644
  actual fun Paragraph(
      text: String,
      style: TextStyle,
-diff --git a/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/ParagraphIntrisics.nonAndroid.kt b/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/ParagraphIntrisics.nonAndroid.kt
-index 0f7cf3b5fee..38e5f3cef4d 100644
---- a/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/ParagraphIntrisics.nonAndroid.kt
-+++ b/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/ParagraphIntrisics.nonAndroid.kt
-@@ -35,6 +35,7 @@ import kotlin.jvm.JvmName
-             "fontFamilyResolver"
-     ),
- )
-+@Suppress("DEPRECATION")
- actual fun ParagraphIntrinsics(
-     text: String,
-     style: TextStyle,
-@@ -55,6 +56,7 @@ actual fun ParagraphIntrinsics(
-             defaultLocaleList = LocaleList.current,
-         )
- 
-+@Suppress("DEPRECATION")
- actual fun ParagraphIntrinsics(
-     text: String,
-     style: TextStyle,
-@@ -101,6 +103,7 @@ actual fun ParagraphIntrinsics(
-         "ParagraphIntrinsics(text, style, spanStyles, density, fontFamilyResolver, placeholders)"
-     ),
- )
-+@Suppress("DEPRECATION")
- actual fun ParagraphIntrinsics(
-     text: String,
-     style: TextStyle,
-@@ -120,6 +123,7 @@ actual fun ParagraphIntrinsics(
-             defaultLocaleList = LocaleList.current,
-         )
- 
-+@Suppress("DEPRECATION")
- actual fun ParagraphIntrinsics(
-     text: String,
-     style: TextStyle,
 diff --git a/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/platform/Synchronization.nonAndroid.kt b/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/platform/Synchronization.nonAndroid.kt
 deleted file mode 100644
 index 310c0c790e3..00000000000

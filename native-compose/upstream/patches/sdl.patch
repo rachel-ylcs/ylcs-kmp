@@ -975,7 +975,7 @@ diff --git a/src/video/x11/SDL_x11events.c b/src/video/x11/SDL_x11events.c
              }
 
              // reply with status
-@@ -1794,14 +1826,16 @@
+@@ -1824,15 +1856,17 @@
              m.message_type = videodata->atoms.XdndStatus;
              m.format = 32;
              m.data.l[0] = data->xwindow;
@@ -989,6 +989,7 @@ diff --git a/src/video/x11/SDL_x11events.c b/src/video/x11/SDL_x11events.c
              X11_XSendEvent(display, xevent->xclient.data.l[0], False, NoEventMask, (XEvent *)&m);
              X11_XFlush(display);
          } else if (xevent->xclient.message_type == videodata->atoms.XdndDrop) {
+             data->dnd_seq_active = false;
 +            SDL_PropertiesID props = SDL_GetWindowProperties(data->window);
 +            data->xdnd_req = X11_RachelDropTarget(data->window, SDL_GetFloatProperty(props, "rachel.drop.x", 0), SDL_GetFloatProperty(props, "rachel.drop.y", 0));
              if (data->xdnd_req == None) {

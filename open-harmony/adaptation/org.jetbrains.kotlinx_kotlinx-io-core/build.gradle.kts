@@ -1,6 +1,6 @@
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
-version = libs.versions.kotlinxIo.get()
+version = libs.versions.io.get()
 val upstream = gradle.extensions.extraProperties.get("rachel.harmony.$name.sources") as File
 
 extensions.configure<KotlinMultiplatformExtension> {

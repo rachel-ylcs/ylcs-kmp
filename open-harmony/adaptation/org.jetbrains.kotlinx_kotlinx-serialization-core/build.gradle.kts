@@ -1,7 +1,7 @@
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 apply(plugin = "org.jetbrains.kotlin.plugin.serialization")
-version = libs.versions.kotlinxSerialization.get()
+version = libs.versions.json.get()
 val upstream = gradle.extensions.extraProperties.get("rachel.harmony.$name.sources") as File
 
 extensions.configure<KotlinMultiplatformExtension> {

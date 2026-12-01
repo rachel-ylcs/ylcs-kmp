@@ -14,7 +14,7 @@ rachelMinimumCode = "370"
 
 kotlin = "2.5.0-RC2"
 agp = "9.4.1"
-cmp = "1.13.0-rc01"
+cmp = "1.13.0"
 mavenPublish = "0.37.0"
 dokka = "2.3.0"
 ktlint = "2.0.0-ALPHA-5"
@@ -28,9 +28,9 @@ material3-adaptive = "1.4.0-alpha01"
 navigation3 = "1.2.0"
 coroutines = "1.11.0"
 atomicfu = "0.33.0"
-kotlinxIo = "0.9.3"
-kotlinxSerialization = "1.13.0"
-kotlinxDatetime = "0.8.0"
+io = "0.9.3"
+json = "1.13.0"
+datetime = "0.8.0"
 ktor = "3.6.2"
 mmkv = "2.4.3"
 
@@ -41,7 +41,7 @@ media3 = "1.12.0-rc01"
 
 # ----- [Native Desktop] ----- #
 
-sdl = "3.4.20"
+sdl = "3.4.22"
 #noinspection UnusedVersionCatalogEntry
 icu = "78.2"
 webview2 = "1.0.4314.35"
@@ -152,11 +152,11 @@ compose-material3-adaptive-navigation3 = { module = "org.jetbrains.compose.mater
 kotlinx-atomicfu = { module = "org.jetbrains.kotlinx:atomicfu", version.ref = "atomicfu" }
 kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
-kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinxDatetime" }
-kotlinx-io = { module = "org.jetbrains.kotlinx:kotlinx-io-core", version.ref = "kotlinxIo" }
-kotlinx-bytestring = { module = "org.jetbrains.kotlinx:kotlinx-io-bytestring", version.ref = "kotlinxIo" }
-kotlinx-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
-kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinxSerialization" }
+kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "datetime" }
+kotlinx-io = { module = "org.jetbrains.kotlinx:kotlinx-io-core", version.ref = "io" }
+kotlinx-bytestring = { module = "org.jetbrains.kotlinx:kotlinx-io-bytestring", version.ref = "io" }
+kotlinx-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "json" }
+kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "json" }
 
 # ktor
 ktor-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktor" }

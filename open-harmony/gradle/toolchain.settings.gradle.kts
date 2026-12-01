@@ -18,8 +18,8 @@ gradle.extensions.extraProperties.apply {
     set("rachel.harmony.konanData", directory.resolve(if (linux) "vendor/konan-data-linux-x64" else "vendor/konan-data"))
     set("rachel.harmony.coroutines", version("coroutines"))
     set("rachel.harmony.atomicfu", version("atomicfu"))
-    set("rachel.harmony.io", version("kotlinxIo"))
-    set("rachel.harmony.serialization", version("kotlinxSerialization"))
-    set("rachel.harmony.datetime", version("kotlinxDatetime"))
+    set("rachel.harmony.io", version("io"))
+    set("rachel.harmony.serialization", version("json"))
+    set("rachel.harmony.datetime", version("datetime"))
     set("rachel.harmony.platformLibraries", listOf("posix", "ability", "time"))
 }
