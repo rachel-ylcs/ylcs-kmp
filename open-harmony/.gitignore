@@ -1,4 +1,5 @@
 /vendor/
+!/upstream/sdk.properties
 /build/
 /.gradle/
 /.kotlin/

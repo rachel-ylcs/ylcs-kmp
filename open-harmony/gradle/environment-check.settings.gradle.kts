@@ -1,24 +1,39 @@
 import java.io.File
-val repositoryDir = if (settingsDir.resolve("libs.versions.toml").isFile) settingsDir else settingsDir.parentFile
+import java.util.Properties
+
+val rootBuild = settingsDir.resolve("libs.versions.toml").isFile
+val repositoryDir = if (rootBuild) settingsDir else settingsDir.parentFile
 val extras = gradle.extensions.extraProperties
 
 val os = System.getProperty("os.name")
 val arch = System.getProperty("os.arch").lowercase()
-if (!os.startsWith("Windows", ignoreCase = true) || arch !in setOf("amd64", "x86_64")) {
-    throw GradleException("[ERROR] OpenHarmony — 当前 ohos_arm64 工具链支持 Windows x64 宿主，检测到 $os / $arch")
+val windows = os.startsWith("Windows", ignoreCase = true)
+val linux = os.startsWith("Linux", ignoreCase = true)
+if ((!windows && !linux) || arch !in setOf("amd64", "x86_64")) {
+    throw GradleException("[ERROR] OpenHarmony — 当前 ohos_arm64 工具链支持 Windows x64 和 Linux x64 宿主，检测到 $os / $arch")
 }
+val exe = if (windows) ".exe" else ""
+val sdkPackage = Properties().apply {
+    repositoryDir.resolve("open-harmony/upstream/sdk.properties").inputStream().use(::load)
+}
+val sdkKey = sdkPackage.getProperty("sha256").take(12)
+val managed = repositoryDir.resolve("open-harmony/vendor/sdk/$sdkKey/${if (windows) "windows" else "linux"}/native").canonicalFile
+extras.set("rachel.harmony.managedSdk", managed.path)
 
-val sdkRoots = listOfNotNull(
+val configuredRoots = listOfNotNull(
     providers.gradleProperty("harmony.sdk.dir").orNull,
     if (extras.has("harmony.sdk.dir")) extras.get("harmony.sdk.dir") as String else null,
     providers.environmentVariable("OHOS_NATIVE_SDK").orNull,
-    providers.environmentVariable("DEVECO_SDK_HOME").orNull,
-    providers.environmentVariable("ProgramFiles").orNull?.let { "$it/Huawei/DevEco Studio/sdk" }
+    providers.environmentVariable("DEVECO_SDK_HOME").orNull
+).filter(String::isNotBlank)
+val sdkRoots = configuredRoots + listOfNotNull(
+    providers.environmentVariable("ProgramFiles").orNull?.let { "$it/Huawei/DevEco Studio/sdk" },
+    managed.path
 )
 val nativeFiles = listOf(
-    "llvm/bin/clang.exe",
-    "llvm/bin/clang++.exe",
-    "llvm/bin/llvm-readobj.exe",
+    "llvm/bin/clang$exe",
+    "llvm/bin/clang++$exe",
+    "llvm/bin/llvm-readobj$exe",
     "llvm/include/libcxx-ohos/include/c++/v1/string",
     "llvm/lib/aarch64-linux-ohos/libc++_shared.so",
     "sysroot/usr/lib/aarch64-linux-ohos/libc.so"
@@ -32,10 +47,15 @@ val sdk = sdkRoots.asSequence()
     }
     .firstOrNull { root -> nativeFiles.all { root.resolve(it).isFile } }
     ?.canonicalFile
-    ?: throw GradleException(
-        "[ERROR] OpenHarmony Native SDK — 未找到完整的 ARM64 Native SDK。请配置 local.properties 的 harmony.sdk.dir，" +
-            "或设置 OHOS_NATIVE_SDK / DEVECO_SDK_HOME"
-    )
 
-extras.set("rachel.harmony.nativeSdk", sdk.path)
-println("[PASS] OpenHarmony Native SDK — $sdk")
+val sdkHint = "未找到完整的 ARM64 Native SDK。可配置 local.properties 的 harmony.sdk.dir，" +
+    "或通过鸿蒙 Gradle 工程的 installNativeSdk 任务安装"
+when {
+    sdk != null -> {
+        extras.set("rachel.harmony.nativeSdk", sdk.path)
+        println("[PASS] OpenHarmony Native SDK — $sdk")
+    }
+    rootBuild -> println("[WARN] OpenHarmony Native SDK — $sdkHint")
+    configuredRoots.isEmpty() && !managed.exists() -> extras.set("rachel.harmony.nativeSdk", managed.path)
+    else -> throw GradleException("[ERROR] OpenHarmony Native SDK — $sdkHint")
+}

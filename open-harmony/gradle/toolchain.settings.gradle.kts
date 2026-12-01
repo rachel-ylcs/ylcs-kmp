@@ -8,7 +8,8 @@ fun version(key: String) = checkNotNull(Regex("""(?m)^$key\s*=\s*"([^"]+)"\s*$""
 val kotlin = version("kotlin")
 val patch = directory.resolve("upstream/patches/kotlin-ohos-arm64.patch")
 val patchHash = MessageDigest.getInstance("SHA-256").digest(patch.readBytes()).take(6).joinToString("") { "%02x".format(it) }
-val workspace = directory.resolve("vendor/ohos-$kotlin-$patchHash")
+val linux = System.getProperty("os.name").startsWith("Linux", ignoreCase = true)
+val workspace = directory.resolve("vendor/ohos-$kotlin-$patchHash${if (linux) "-linux-x64" else ""}")
 
 gradle.extensions.extraProperties.apply {
     set("rachel.harmony.kotlin", kotlin)

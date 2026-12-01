@@ -337,12 +337,6 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
     internal fun KotlinNativeTarget.native() { nativeBlock(this) }
 
     final override fun Project.build(extension: KotlinMultiplatformExtension) {
-        if (defaults.native.composeDesktopOnly) {
-            check(pluginManager.hasPlugin("love.yinlin.native-bridge") && !iosTarget && !desktopTarget && !webTarget &&
-                extensions.findByType<KotlinMultiplatformAndroidLibraryTarget>() == null && (windowsTarget || linuxTarget || macosTarget)) {
-                "$path declares native-compose-desktop in rachel-targets and must only enable bridged desktop Native targets"
-            }
-        }
         val exportResources = hasKMPResources
 
         composeDesktopPackageBlock?.takeIf { nativeDesktopTargetsEnabled }?.let { block ->

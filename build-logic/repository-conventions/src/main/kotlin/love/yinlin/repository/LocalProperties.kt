@@ -7,26 +7,35 @@ import java.io.Serializable
 import java.util.Properties
 
 @Suppress("unused")
-class LocalProperties private constructor(private val values: Map<String, String>) : Serializable {
+class LocalProperties private constructor(private val values: Map<String, String>, val harmony: Boolean) : Serializable {
     val mirror: String? get() = this["mirror"]
     val androidKeyName: String? get() = this["androidKeyName"]
     val androidKeyPassword: String? get() = this["androidKeyPassword"]
     val nativeCompose: Boolean = !this["rachel.native.compose"]?.trim().equals("false", ignoreCase = true)
-    val harmony: Boolean = !this["rachel.harmony"]?.trim().equals("false", ignoreCase = true)
 
     operator fun get(key: String): String? = values[key]
 
     companion object {
         @Suppress("UnstableApiUsage")
-        internal fun load(settings: Settings): LocalProperties = LocalProperties(try {
-            val contents = settings.providers.fileContents(settings.layout.settingsDirectory.file("local.properties")).asBytes.get()
-            val properties = Properties()
-            contents.inputStream().use { properties.load(it) }
-            properties.stringPropertyNames().associateWith { properties.getProperty(it) }
+        internal fun load(settings: Settings): LocalProperties {
+            val providers = settings.providers
+            val values = try {
+                val contents = providers.fileContents(settings.layout.settingsDirectory.file("local.properties")).asBytes.get()
+                val properties = Properties()
+                contents.inputStream().use { properties.load(it) }
+                properties.stringPropertyNames().associateWith { properties.getProperty(it) }
+            }
+            catch (_: Exception) {
+                emptyMap()
+            }
+            val os = providers.systemProperty("os.name").get()
+            val arch = providers.systemProperty("os.arch").get().lowercase()
+            val windows = os.startsWith("Windows", ignoreCase = true)
+            val linux = os.startsWith("Linux", ignoreCase = true)
+            val supported = (windows || linux) && arch in setOf("amd64", "x86_64")
+            val enabled = !values["rachel.harmony"]?.trim().equals("false", ignoreCase = true)
+            return LocalProperties(values, supported && enabled)
         }
-        catch (_: Exception) {
-            emptyMap()
-        })
     }
 }
 

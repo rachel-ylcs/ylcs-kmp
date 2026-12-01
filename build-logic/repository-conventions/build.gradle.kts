@@ -61,5 +61,11 @@ gradlePlugin {
             displayName = "Rachel repository conventions"
             description = "Local shared Rachel and YLCS build configuration"
         }
+        create("openHarmony") {
+            id = "ylcs.open-harmony"
+            implementationClass = "love.yinlin.repository.openharmony.OpenHarmonyPlugin"
+            displayName = "Rachel OpenHarmony"
+            description = "OpenHarmony SDK and Kotlin/Native toolchain tasks"
+        }
     }
 }

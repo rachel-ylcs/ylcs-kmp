@@ -243,8 +243,9 @@ index 5884dde29..5fbd6dbb4 100644
 @@ -75,7 +75,7 @@ open class HostManager() {
  
      val enabledByHost: Map<KonanTarget, Set<KonanTarget>> = mapOf(
-         LINUX_X64 to commonTargets,
+-        LINUX_X64 to commonTargets,
 -        MINGW_X64 to commonTargets,
++        LINUX_X64 to commonTargets + OHOS_ARM64,
 +        MINGW_X64 to commonTargets + OHOS_ARM64,
          MACOS_ARM64 to commonTargets + appleTargets
      )
@@ -298,16 +299,17 @@ diff --git a/native/utils/src/org/jetbrains/kotlin/konan/target/Linker.kt b/nati
 index 60f59941b..39d0f9a7a 100644
 --- a/native/utils/src/org/jetbrains/kotlin/konan/target/Linker.kt
 +++ b/native/utils/src/org/jetbrains/kotlin/konan/target/Linker.kt
-@@ -227,6 +227,42 @@ class AndroidLinker(targetProperties: AndroidConfigurables)
+@@ -227,6 +227,43 @@ class AndroidLinker(targetProperties: AndroidConfigurables)
      }
  }
  
 +class OhosLinker(targetProperties: OhosConfigurables)
 +    : LinkerFlags(targetProperties), OhosConfigurables by targetProperties {
 +
-+    private val clang = "$absoluteTargetToolchain/bin/clang++.exe"
-+    private val lld = "$absoluteLlvmHome/bin/ld.lld.exe"
-+    private val llvmAr = "$absoluteLlvmHome/bin/llvm-ar.exe"
++    private val exe = if (HostManager.hostIsMingw) ".exe" else ""
++    private val clang = "$absoluteTargetToolchain/bin/clang++$exe"
++    private val lld = "$absoluteLlvmHome/bin/ld.lld$exe"
++    private val llvmAr = "$absoluteLlvmHome/bin/llvm-ar$exe"
 +
 +    override val useCompilerDriverAsLinker: Boolean get() = true
 +
@@ -341,7 +343,7 @@ index 60f59941b..39d0f9a7a 100644
  class MacOSBasedLinker(targetProperties: AppleConfigurables)
      : LinkerFlags(targetProperties), AppleConfigurables by targetProperties {
  
-@@ -579,6 +615,7 @@ fun linker(configurables: Configurables): LinkerFlags =
+@@ -579,6 +616,7 @@ fun linker(configurables: Configurables): LinkerFlags =
              is GccConfigurables -> GccBasedLinker(configurables)
              is AppleConfigurables -> MacOSBasedLinker(configurables)
              is AndroidConfigurables-> AndroidLinker(configurables)

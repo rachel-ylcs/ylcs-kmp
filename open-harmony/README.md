@@ -11,20 +11,28 @@
 
 ## 准备工具链与 IDEA
 
-在根目录的 `local.properties` 配置 DevEco Studio SDK。Windows 路径可使用正斜杠。
+Windows x64 和 Linux x64 使用同一套 Gradle 任务。根 Gradle Wrapper 使用 JDK 25，上游 Kotlin 构建使用 JDK 21 和 JDK 17 工具链。Linux 需要 Git、tar 和 unzip。
+
+可在根目录的 `local.properties` 指定已有的 DevEco Studio 或 OpenHarmony SDK。Windows 路径可使用正斜杠。
 
 ```properties
 rachel.harmony=true
 harmony.sdk.dir=C:/Tools/DevEco Studio/sdk
 ```
 
-`rachel.harmony` 默认开启。设为 `false` 时，根构建跳过鸿蒙 SDK 环境检查和验证工程的导入。也可用 `OHOS_NATIVE_SDK`、`DEVECO_SDK_HOME` 或 Gradle 参数 `-Pharmony.sdk.dir` 指定 SDK。当前构建宿主为 Windows x64，使用根 Gradle Wrapper、JDK 25 和 Git。工具链准备、打包和签名任务暂时还通过 `gradle/` 中的 PowerShell 7.4+ 辅助脚本调用外部工具。
+Windows x64 和 Linux x64 的根构建默认启用鸿蒙，包括 GitHub Actions。将 `rachel.harmony` 设为 `false` 可关闭。启用时，根工程的环境检查会探测 SDK，缺少 SDK 时输出提示并继续配置。鸿蒙专用 Gradle 工程会使用探测到的 SDK，或由准备任务自动安装。也可通过 `OHOS_NATIVE_SDK`、`DEVECO_SDK_HOME` 或 `-Pharmony.sdk.dir` 指定 SDK。
 
 ```powershell
 ./gradlew.bat -p open-harmony prepareVerification
 ```
 
-准备任务按根 `libs.versions.toml` 选择 Kotlin 标签和同版本的官方 Windows Native 发行包。独立发行包位于 `vendor/ohos-<version>-<patchHash>/dist/`，包含重新构建的 stdlib、OHOS runtime 和平台 KLIB。官方宿主 DLL 会逐一核对 SHA-256。任务还会按版本目录选择 AtomicFU、协程、I/O、序列化和日期库的 Git 标签，在 `vendor/kotlinx-sources/` 准备源码。验证应用使用标准版本目录依赖，由工程解析到本地 OHOS 工件。协程和序列化加载 Kotlin 同版本的编译器插件。可用 `-Pharmony.officialNative` 指定已有的同版本发行包，`--offline` 复用已准备的上游输入和 Gradle 依赖。
+```bash
+bash ./gradlew -p open-harmony prepareVerification
+```
+
+缺少 SDK 时，`prepareVerification` 依赖 `installNativeSdk`，后者按 `upstream/sdk.properties` 下载并校验官方压缩包，只安装当前宿主的 Native、ArkTS、JS 和工具链组件。也可单独运行 `installNativeSdk`，或用 `-Pharmony.sdk.archive=<文件>` 复用同一官方压缩包。
+
+准备任务按根 `libs.versions.toml` 选择 Kotlin 标签和当前宿主的同版本官方 Kotlin/Native 发行包，在 `vendor/` 中为宿主、Kotlin 版本和补丁隔离工作区，重建 stdlib、OHOS runtime 和平台 KLIB。任务还会按版本目录同步 Kotlinx 库的上游源码。可用 `-Pharmony.officialNative` 指定已有的同版本发行包，或用 `--offline` 复用已准备的输入。
 
 首次准备完成后，在 IDEA 重新加载根 Gradle 工程。根工程会导入 `harmony-verification` 的 `runtime`、`application` 和移植库模块，它们都有真实的 `ohosArm64` 目标和 `harmonyMain`。验证工程使用独立的 KGP 类路径，并通过当前 Kotlin 版本的内部 preset 注册接口接入 OHOS。移植库的依赖替换作用于此验证工程。
 
@@ -35,7 +43,11 @@ harmony.sdk.dir=C:/Tools/DevEco Studio/sdk
 ./gradlew.bat -p open-harmony assembleHap
 ```
 
-Gradle 构建验证模块并检查 ELF 架构、Kotlin 导出符号和 `getpid` 系统依赖。DevEco Studio 的 Hvigor 和 ohpm 将该共享库、N-API 入口和 SDK 的 `libc++_shared.so` 打入 HAP，构建逐一核对包内的 ARM64 共享库。生成的工程和 HAP 位于 `open-harmony/build/hap/`。
+Gradle 构建验证模块并检查 ELF 架构、Kotlin 导出符号和 `getpid` 系统依赖。Hvigor 和 ohpm 将共享库、N-API 入口和 SDK 的 `libc++_shared.so` 打入 HAP。Windows 可复用 DevEco Studio 随附的工具，两种宿主都可用 `-Pharmony.commandLineTools=<解压后的 command-line-tools 目录>` 或 `DEVECO_COMMAND_LINE_TOOLS_HOME` 指定官方 DevEco 命令行工具。Linux 上将上述命令的 `./gradlew.bat` 换成 `bash ./gradlew`。生成的工程和 HAP 位于 `open-harmony/build/hap/`。
+
+GitHub Actions 的 [OpenHarmony Maintenance](../.github/workflows/open-harmony.yml) 在 Linux x64 上安装公开 SDK，运行 `verifyNativeSdk` 和 `verifyArm64Link`。两个任务覆盖 SDK C 编译和链接、移植工具链准备、cinterop、Kotlinx 验证模块以及 ARM64 ELF 检查。
+
+当前 `ohosArm64` 目标由验证工程使用。后续业务模块应用鸿蒙桥插件后，模块的常规 `build` 将编译其 `ohosArm64` 目标，并通过插件的任务依赖复用鸿蒙工具链准备。
 
 Windows x64 可以在 WSL 中用 QEMU 的 TCG 模式启动 [OpenHarmony ARM64 镜像](https://github.com/harmony-contrib/ohos-qemu/releases/tag/v20261117)。在解压后的 `arm64_virt-phone` 目录运行 `bash launch/linux.sh --headless --accel tcg --audio none --hdc-port 15555`，等待系统和 HDC 启动。已验证的客体是 OpenHarmony 7.0.0.39，API 26。
 
@@ -60,6 +72,6 @@ $hdc = 'C:/Tools/DevEco Studio/sdk/default/openharmony/toolchains/hdc.exe'
 
 `verifyNativeSdk` 使用 SDK 的 Clang 和 sysroot 链接 ARM64 C 探针。可用 `-Pharmony.kotlinClang` 指定 Kotlin 配套的 Clang，额外验证由它生成的 LLVM bitcode 和 AArch64 对象，再用配套 LLD 链接。
 
-`buildWindowsBaseline` 用于从源码重建完整的上游 Windows 发行包，产物位于 `vendor/kotlin-<version>/kotlin-native/dist/`。此任务会编译宿主 JNI 库，需要 MSVC 和 Windows SDK。当前上游 Wrapper 的 Gradle JVM 为 JDK 21，构建辅助插件请求 JDK 17，可通过 `-Pharmony.jdk17` 传入路径。日常 `prepareToolchain` 使用同版本的官方宿主 DLL。
+`buildWindowsBaseline` 用于从源码重建完整的上游 Windows 发行包，产物位于 `vendor/kotlin-<version>/kotlin-native/dist/`。此任务会编译宿主 JNI 库，需要 MSVC 和 Windows SDK。可通过 `-Pharmony.jdk17` 传入 JDK 17 路径。日常 `prepareToolchain` 复用同版本发行包中的官方宿主库，并逐一核对 SHA-256。
 
 使用 Kotlin 配套的 Clang 编译 OHOS C++ 时，C++ 头文件和运行库应来自同一套 OHOS SDK。当前验证过的 SDK 使用 `native/llvm/include/libcxx-ohos/include/c++/v1`，可用 `-nostdinc++ -isystem <目录>` 选中这套头文件。链接沿用 SDK 的 OHOS libc++ 配置。

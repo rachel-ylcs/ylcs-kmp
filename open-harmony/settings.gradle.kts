@@ -1,5 +1,14 @@
 import java.util.Properties
 
+pluginManagement {
+    includeBuild("../build-logic")
+    repositories {
+        mavenCentral()
+        google()
+        gradlePluginPortal()
+    }
+}
+
 rootProject.name = "rachel-open-harmony"
 apply(from = "gradle/toolchain.settings.gradle.kts")
 

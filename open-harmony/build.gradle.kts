@@ -1,9 +1,14 @@
 import java.io.ByteArrayOutputStream
 import java.util.Properties
 import javax.inject.Inject
+import love.yinlin.repository.openharmony.BuildHarmonyHap
+import love.yinlin.repository.openharmony.HarmonyEmulatorSigning
 import org.gradle.process.ExecOperations
 
-plugins { idea }
+plugins {
+    idea
+    id("ylcs.open-harmony")
+}
 
 idea.module {
     excludeDirs.addAll(files("vendor", "build", ".gradle", ".kotlin").files)
@@ -14,7 +19,9 @@ val sdk = gradle.extensions.extraProperties.let {
 }
 val workspace = gradle.extensions.extraProperties.get("rachel.harmony.workspace") as File
 val dist = workspace.resolve("dist")
-val konanData = layout.projectDirectory.dir("vendor/konan-data").asFile
+val windows = System.getProperty("os.name").startsWith("Windows", ignoreCase = true)
+val exe = if (windows) ".exe" else ""
+val konanData = layout.projectDirectory.dir(if (windows) "vendor/konan-data" else "vendor/konan-data-linux-x64").asFile
 val offline = gradle.startParameter.isOffline
 
 if (sdk != null) {
@@ -40,35 +47,7 @@ if (sdk != null) {
         description = "Prepare catalog-selected kotlinx libraries for ohosArm64"
         dependsOn(prepareAtomicfu, prepareCoroutines, prepareIo, prepareSerialization, prepareDatetime)
     }
-    val prepareToolchain = tasks.register<Exec>("prepareToolchain") {
-        group = "open harmony"
-        description = "Prepare the catalog-selected Kotlin/Native compiler, standard library and ARM64 runtime"
-        val args = mutableListOf(
-            "pwsh", "-NoProfile", "-File", file("gradle/build-ohos-arm64.ps1").absolutePath,
-            "-ReuseToolchain", "-NativeSdk", sdk.absolutePath
-        )
-        providers.gradleProperty("harmony.officialNative").orNull?.let { args.addAll(listOf("-OfficialNative", it)) }
-        if (offline) args.add("-Offline")
-        commandLine(args)
-    }
-    tasks.register<Exec>("buildWindowsBaseline") {
-        group = "open harmony"
-        description = "Rebuild the official Windows Kotlin/Native toolchain baseline from source"
-        val args = mutableListOf("pwsh", "-NoProfile", "-File", file("gradle/build-kotlin-baseline.ps1").absolutePath)
-        providers.gradleProperty("harmony.jdk17").orNull?.let { args.addAll(listOf("-Jdk17", it)) }
-        if (offline) args.add("-Offline")
-        commandLine(args)
-    }
-    tasks.register<Exec>("verifyNativeSdk") {
-        group = "verification"
-        description = "Verify the SDK's AArch64 C compiler and linker"
-        val args = mutableListOf(
-            "pwsh", "-NoProfile", "-File", file("gradle/verify-ohos-sdk.ps1").absolutePath,
-            "-NativeSdk", sdk.absolutePath
-        )
-        providers.gradleProperty("harmony.kotlinClang").orNull?.let { args.addAll(listOf("-KotlinClang", it)) }
-        commandLine(args)
-    }
+    val prepareToolchain = tasks.named("prepareToolchain")
     @Suppress("UNCHECKED_CAST")
     val platformNames = extras.get("rachel.harmony.platformLibraries") as List<String>
     val installPlatformLibraries = platformNames.map { binding ->
@@ -119,10 +98,11 @@ if (sdk != null) {
         group = "verification"
         description = "Compile the KMP verification application and its ported libraries and link an ARM64 shared library"
         dependsOn(prepareVerification)
-        val args = mutableListOf(
-            rootDir.parentFile.resolve("gradlew.bat").absolutePath, "-p", file("verification").absolutePath,
-            "--no-daemon", "--console=plain", ":application:linkReleaseSharedOhosArm64"
-        )
+        val args = mutableListOf<String>()
+        if (!windows) args.add("bash")
+        args.add(rootDir.parentFile.resolve(if (windows) "gradlew.bat" else "gradlew").absolutePath)
+        args.addAll(listOf("-p", file("verification").absolutePath, "--no-daemon", "--console=plain",
+            "--max-workers=${gradle.startParameter.maxWorkerCount}", ":application:linkReleaseSharedOhosArm64"))
         if (offline) args.add("--offline")
         commandLine(args)
         environment("OHOS_NATIVE_SDK", sdk.invariantSeparatorsPath)
@@ -137,7 +117,7 @@ if (sdk != null) {
         inputs.file(library)
         val result = ByteArrayOutputStream()
         standardOutput = result
-        commandLine(sdk.resolve("llvm/bin/llvm-readobj.exe"), "--file-header", "--dyn-symbols", "--needed-libs", library.get().asFile)
+        commandLine(sdk.resolve("llvm/bin/llvm-readobj$exe"), "--file-header", "--dyn-symbols", "--needed-libs", library.get().asFile)
         doLast {
             val elf = result.toString(Charsets.UTF_8)
             val symbols = elf.split("  Symbol {")
@@ -152,44 +132,40 @@ if (sdk != null) {
         }
     }
     val hap = layout.buildDirectory.file("hap/rachel-ohos-probe-arm64-unsigned.hap")
-    val assembleHap = tasks.register<Exec>("assembleHap") {
+    val assembleHap = tasks.register<BuildHarmonyHap>("assembleHap") {
         group = "build"
         description = "Package the Gradle-linked Kotlin/Native library into the ARM64 verification HAP"
         dependsOn(verifyArm64Link)
-        commandLine(
-            "pwsh", "-NoProfile", "-File", file("gradle/build-ohos-hap.ps1").absolutePath,
-            "-NativeSdk", sdk.absolutePath, "-NativeLibrary", library.get().asFile.absolutePath
-        )
-        inputs.file(library)
-        inputs.file(library.map { it.asFile.resolveSibling("librachel_ohos_probe_api.h") })
-        inputs.dir("verification/hap")
-        inputs.file("gradle/build-ohos-hap.ps1")
-        inputs.file(sdk.resolve("oh-uni-package.json"))
-        outputs.file(hap)
+        nativeLibrary.set(library)
+        nativeHeader.fileProvider(library.map { it.asFile.resolveSibling("librachel_ohos_probe_api.h") })
+        sources.set(layout.projectDirectory.dir("verification/hap"))
+        sdkManifest.fileValue(sdk.resolve("oh-uni-package.json"))
+        commandLineTools.fileProvider(providers.gradleProperty("harmony.commandLineTools")
+            .orElse(providers.environmentVariable("DEVECO_COMMAND_LINE_TOOLS_HOME")).map(::file))
+        hvigorHome.set(layout.projectDirectory.dir(if (windows) "vendor/hvigor-home" else "vendor/hvigor-home-linux-x64"))
+        outputHap.set(hap)
     }
 
     tasks.register<VerifyHarmonyEmulator>("verifyEmulator") {
         group = "verification"
         description = "Install and run the ARM64 verification HAP on the selected HDC target"
         dependsOn(assembleHap)
-        hdc.fileValue(sdk.resolve("../toolchains/hdc.exe").canonicalFile)
-        devEcoStudio.fileValue(sdk.resolve("../../../..").canonicalFile)
+        hdc.fileValue(sdk.resolve("../toolchains/hdc$exe").canonicalFile)
+        sdkLibraries.fileValue(sdk.resolve("../toolchains/lib").canonicalFile)
         target.set(providers.gradleProperty("harmony.target"))
         inputHap.set(hap)
         signedHap.set(layout.buildDirectory.file("hap/rachel-ohos-probe-arm64-emulator.hap"))
         appManifest.set(layout.projectDirectory.file("verification/hap/AppScope/app.json5"))
-        signingScript.set(layout.projectDirectory.file("gradle/sign-ohos-emulator-hap.ps1"))
     }
 }
 
 abstract class VerifyHarmonyEmulator @Inject constructor(private val process: ExecOperations) : DefaultTask() {
     @get:InputFile abstract val hdc: RegularFileProperty
-    @get:Internal abstract val devEcoStudio: DirectoryProperty
+    @get:Internal abstract val sdkLibraries: DirectoryProperty
     @get:Input abstract val target: Property<String>
     @get:InputFile abstract val inputHap: RegularFileProperty
     @get:Internal abstract val signedHap: RegularFileProperty
     @get:InputFile abstract val appManifest: RegularFileProperty
-    @get:InputFile abstract val signingScript: RegularFileProperty
 
     @TaskAction
     fun verify() {
@@ -209,16 +185,9 @@ abstract class VerifyHarmonyEmulator @Inject constructor(private val process: Ex
         val udid = checkNotNull(Regex("""\b[0-9a-fA-F]{64}\b""").find(remote("shell", "bm", "get", "--udid"))) {
             "The emulator did not return a valid UDID"
         }.value
-        process.exec {
-            commandLine(
-                "pwsh", "-NoProfile", "-File", signingScript.get().asFile.absolutePath,
-                "-DevEcoStudio", devEcoStudio.get().asFile.absolutePath, "-EmulatorUdid", udid,
-                "-Hap", inputHap.get().asFile.absolutePath
-            )
-        }
-
         val manifest = groovy.json.JsonSlurper().parse(appManifest.get().asFile) as Map<*, *>
         val bundle = (manifest["app"] as Map<*, *>)["bundleName"] as String
+        HarmonyEmulatorSigning.sign(process, sdkLibraries.get().asFile, bundle, udid, inputHap.get().asFile, signedHap.get().asFile)
         val install = remote("install", "-r", signedHap.get().asFile.absolutePath)
         check("install bundle successfully" in install) { install }
         val start = remote("shell", "aa", "start", "-a", "EntryAbility", "-b", bundle, "-m", "entry")

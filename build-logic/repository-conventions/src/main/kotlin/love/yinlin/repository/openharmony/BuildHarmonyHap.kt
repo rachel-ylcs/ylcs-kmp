@@ -1,0 +1,129 @@
+package love.yinlin.repository.openharmony
+
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+import love.yinlin.repository.nativecompose.sourceHash
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.file.FileSystemOperations
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.tasks.InputDirectory
+import org.gradle.api.tasks.InputFile
+import org.gradle.api.tasks.Internal
+import org.gradle.api.tasks.Optional
+import org.gradle.api.tasks.OutputFile
+import org.gradle.api.tasks.TaskAction
+import org.gradle.process.ExecOperations
+import org.gradle.work.DisableCachingByDefault
+import java.io.File
+import java.nio.file.Files
+import java.util.zip.ZipFile
+import javax.inject.Inject
+
+@DisableCachingByDefault(because = "HAP builds use a locally installed DevEco toolchain")
+abstract class BuildHarmonyHap @Inject constructor(
+    private val process: ExecOperations,
+    private val files: FileSystemOperations,
+) : DefaultTask() {
+    @get:InputDirectory abstract val sources: DirectoryProperty
+    @get:InputFile abstract val nativeLibrary: RegularFileProperty
+    @get:InputFile abstract val nativeHeader: RegularFileProperty
+    @get:InputFile abstract val sdkManifest: RegularFileProperty
+    @get:Optional @get:InputDirectory abstract val commandLineTools: DirectoryProperty
+    @get:OutputFile abstract val outputHap: RegularFileProperty
+    @get:Internal abstract val hvigorHome: DirectoryProperty
+
+    private fun json(file: File): Map<*, *> = JsonSlurper().parse(file) as Map<*, *>
+
+    @TaskAction
+    fun assemble() {
+        val artifact = outputHap.get().asFile
+        val output = artifact.parentFile
+        val project = output.resolve("project").apply { mkdirs() }
+        val probe = nativeLibrary.get().asFile
+        val manifest = sdkManifest.get().asFile
+        val sdk = manifest.parentFile
+        val components = sdk.parentFile
+        val platform = components.parentFile
+        val tools = commandLineTools.orNull?.asFile?.canonicalFile
+        val windowsCli = if (harmonyWindows) ".bat" else ""
+        val installed = tools ?: platform.parentFile.parentFile
+        val node = if (tools == null) installed.resolve("tools/node") else tools.resolve(if (harmonyWindows) "tool/node" else "tool/node/bin")
+        val hvigor = if (tools == null) listOf(node.resolve("node.exe").absolutePath, installed.resolve("tools/hvigor/bin/hvigorw.js").absolutePath)
+        else listOf(tools.resolve("bin/hvigorw$windowsCli").absolutePath)
+        val ohpm = if (tools == null) installed.resolve("tools/ohpm/bin/ohpm.bat") else tools.resolve("bin/ohpm$windowsCli")
+        check((tools != null || harmonyWindows) && ohpm.isFile && hvigor.all { File(it).isFile }) {
+            "HAP assembly needs DevEco tools for this host. Set -Pharmony.commandLineTools or DEVECO_COMMAND_LINE_TOOLS_HOME."
+        }
+        val sdkHome = if (tools == null) platform.parentFile else tools.resolve("sdk")
+        val version = if (tools == null) (json(platform.resolve("sdk-pkg.json"))["data"] as Map<*, *>)["platformVersion"]
+        else json(manifest).let { it["platformVersion"] ?: it["apiVersion"] }
+        check(version != null && version.toString().matches(Regex("[0-9]+(?:\\.[0-9]+)*"))) { "Invalid OpenHarmony SDK platform version" }
+
+        files.copy {
+            from(sources)
+            into(project)
+        }
+        val sdkProjection = output.resolve("openharmony-sdk").apply { mkdirs() }
+        val link = sdkProjection.resolve(version.toString())
+        val componentPath = components.canonicalFile
+        if (!Files.exists(link.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+            if (harmonyWindows) process.harmonyCommand(listOf("cmd", "/d", "/c", "mklink", "/j", link.absolutePath, componentPath.absolutePath), output)
+            else Files.createSymbolicLink(link.toPath(), componentPath.toPath())
+        }
+        check(link.canonicalFile == componentPath) { "Expected $link to reference $componentPath" }
+        val profile = mapOf(
+            "app" to mapOf(
+                "products" to listOf(mapOf("name" to "default", "runtimeOS" to "OpenHarmony", "compileSdkVersion" to version,
+                    "compatibleSdkVersion" to 25, "targetSdkVersion" to version)),
+                "buildModeSet" to listOf(mapOf("name" to "debug")),
+            ),
+            "modules" to listOf(mapOf("name" to "entry", "srcPath" to "./entry",
+                "targets" to listOf(mapOf("name" to "default", "applyToProducts" to listOf("default"))))),
+        )
+        project.resolve("build-profile.json5").writeText(JsonOutput.toJson(profile))
+        val abi = "arm64-v8a"
+        val libraries = project.resolve("entry/libs/$abi").apply { mkdirs() }
+        val probeName = "librachel_ohos_probe.so"
+        val napi = "librachel_probe_napi.so"
+        val cpp = "libc++_shared.so"
+        probe.copyTo(libraries.resolve(probeName), overwrite = true)
+        sdk.resolve("llvm/lib/aarch64-linux-ohos/$cpp").copyTo(libraries.resolve(cpp), overwrite = true)
+        process.harmonyCommand(listOf(sdk.resolve("llvm/bin/clang$harmonyExe").absolutePath, "--target=aarch64-linux-ohos", "--sysroot=${sdk.resolve("sysroot")}",
+            "-fPIC", "-shared", "-O2", "-Wall", "-Wextra", "-Werror", "-I${nativeHeader.get().asFile.parentFile}", "-L$libraries",
+            "-Wl,--no-undefined", "-Wl,-soname,$napi", "entry/src/main/cpp/probe_napi.c", "-lrachel_ohos_probe", "-lace_napi.z", "-o",
+            libraries.resolve(napi).absolutePath), project)
+
+        val environment = mapOf(
+            "DEVECO_SDK_HOME" to sdkHome.absolutePath,
+            "OHOS_BASE_SDK_HOME" to sdkProjection.absolutePath,
+            "HVIGOR_USER_HOME" to hvigorHome.get().asFile.absolutePath,
+            "PATH" to listOf(node.absolutePath, File(System.getProperty("java.home"), "bin").absolutePath, System.getenv("PATH")).joinToString(File.pathSeparator),
+        )
+        val hvigorVersion = if (tools == null) json(installed.resolve("tools/hvigor/hvigor/package.json"))["version"].toString()
+        else checkNotNull(Regex("""(?m)^\s*(\d+\.\d+\.\d+(?:[-+][\w.-]+)?)\s*$""")
+            .find(process.harmonyCommand(hvigor + "-v", project, environment, capture = true))) { "Unable to determine the Hvigor version" }.groupValues[1]
+        project.resolve("hvigor/hvigor-config.json5").apply {
+            parentFile.mkdirs()
+            writeText(JsonOutput.toJson(mapOf("modelVersion" to hvigorVersion, "dependencies" to emptyMap<String, String>())))
+        }
+        project.resolve("oh-package.json5").apply {
+            writeText(JsonOutput.toJson(json(this) + ("modelVersion" to hvigorVersion)))
+        }
+        process.harmonyCommand(listOf(ohpm.absolutePath, "install", "--all"), project, environment)
+        process.harmonyCommand(hvigor + listOf("--mode", "module", "-p", "module=entry@default", "-p", "buildMode=debug", "assembleHap", "--no-daemon"), project, environment)
+
+        val hap = project.resolve("entry/build/default/outputs/default/entry-default-unsigned.hap")
+        ZipFile(hap).use { zip ->
+            check(zip.getEntry("ets/modules.abc") != null) { "The HAP is missing its ArkTS entry" }
+            for (name in listOf(probeName, napi, cpp)) {
+                val entry = checkNotNull(zip.getEntry("libs/$abi/$name")) { "The HAP is missing $name" }
+                val packaged = temporaryDir.resolve(name)
+                zip.getInputStream(entry).use { input -> packaged.outputStream().use { input.copyTo(it) } }
+                check(packaged.sourceHash() == libraries.resolve(name).sourceHash()) { "The HAP changed the contents of $name" }
+            }
+        }
+        hap.copyTo(artifact, overwrite = true)
+        logger.lifecycle("Verified HAP at $artifact")
+    }
+}
