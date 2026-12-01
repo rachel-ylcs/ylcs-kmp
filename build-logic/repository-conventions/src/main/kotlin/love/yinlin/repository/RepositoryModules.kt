@@ -1,6 +1,6 @@
 package love.yinlin.repository
 
-class RepositoryModules internal constructor(private val modulePaths: MutableList<String>, private val parentPath: String = "") {
+class RepositoryModules internal constructor(private val modulePaths: MutableList<String>, private val nativeComposeEnabled: Boolean, private val parentPath: String = "") {
     private fun checkPath(path: String) = require(path.isNotBlank() && path.split(':').all { it.isNotEmpty() }) {
         "module() requires a relative project path without empty segments: $path"
     }
@@ -22,6 +22,10 @@ class RepositoryModules internal constructor(private val modulePaths: MutableLis
 
     fun module(path: String, block: RepositoryModules.() -> Unit) {
         val qualifiedPath = register(path)
-        RepositoryModules(modulePaths, qualifiedPath).block()
+        RepositoryModules(modulePaths, nativeComposeEnabled, qualifiedPath).block()
+    }
+
+    fun nativeCompose(block: RepositoryModules.() -> Unit) {
+        if (nativeComposeEnabled) block()
     }
 }

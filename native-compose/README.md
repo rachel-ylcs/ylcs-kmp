@@ -21,7 +21,7 @@
 
 未修改的 macOS 实现直接从当前版本的上游源码目录加入 `macosMain`，与适配源码一起编译成 Rachel 工件。例如 `ui-util` 使用上游 `macosMain`，`ui-text` 使用上游 `nativeMain`、`darwinMain` 和 `macosMain`。适配目录没有同名文件，不代表使用官方 macOS 二进制工件。
 
-源码同步位于 `build-logic/repository-conventions`，SDL 构建及验证工具位于 `build-logic/native-bridge`，Release 二进制与符号处理的共享实现位于 `build-logic/native-binaries`。后者由插件编译其源码，不是 `build-logic/settings.gradle.kts` 中单独 include 的项目。维护流程使用 Gradle/Kotlin，不依赖 Python。
+`build-logic/public-plugin` 提供公开的模块构建模板。`build-logic/native-bridge` 提供公开的 Native 依赖桥接和窗口运行时。两个插件共用 `public-plugin` 中的二进制与符号处理源码。仓库私有的源码同步、SDL 构建、验证、Dokka、编译告警处理和移植库发布编排位于 `build-logic/repository-conventions` 的 `nativecompose` 包和 `gradle/native-compose` 目录，使用 Gradle 和 Kotlin。
 
 SDL 静态 SDK 使用 [upstream/sdl.json](upstream/sdl.json) 中的窗口宿主构建配置：保留窗口、输入、剪贴板、拖放、托盘、原生对话框和 Skiko 所需的图形上下文接入，以及 SDL 软件渲染回退；关闭音频、摄像头、手柄、触觉、HIDAPI、传感器、电源查询、独立 SDL GPU 和 SDL 自身不使用的硬件 renderer。Compose 的 D3D12/Metal/OpenGL GPU 渲染继续由 Skia/Skiko 提供。源码同步会对 SDL 的动态 API 总开关应用可重复、带上游格式检查的调整，让静态链接可以裁剪未引用 API；该 SDK 不支持通过 `SDL3_DYNAMIC_API` 替换运行时实现。配置和同步逻辑均参与源码/SDK 缓存身份，修改后会自动重建。
 

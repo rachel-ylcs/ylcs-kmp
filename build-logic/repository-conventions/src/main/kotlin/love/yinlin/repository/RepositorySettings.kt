@@ -47,7 +47,7 @@ class RepositorySettings : Serializable {
 
     internal val modulePaths: MutableList<String> = mutableListOf()
 
-    fun modules(block: RepositoryModules.() -> Unit) { RepositoryModules(modulePaths).block() }
+    fun modules(block: RepositoryModules.() -> Unit) { RepositoryModules(modulePaths, rachel.native.composeEnabled).block() }
 
     internal val rachel = BuildDefaults()
 

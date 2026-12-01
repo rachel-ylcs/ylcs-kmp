@@ -81,9 +81,9 @@ tasks.register<Sync>("publishHost") {
 val repositoryBuildLogic = gradle.includedBuilds.single { it.projectDir.canonicalFile == nativeDirectory.dir("../build-logic").asFile.canonicalFile }
 for ((name, target) in mapOf(
     "prepareSources" to ":repository-conventions:prepareNativeSources",
-    "checkSources" to ":native-bridge:checkNativeSources",
-    "verifyHost" to ":native-bridge:verifyNativeHost",
-    "assembleVerificationRepository" to ":native-bridge:assembleNativeRepository",
+    "checkSources" to ":repository-conventions:checkNativeSources",
+    "verifyHost" to ":repository-conventions:verifyNativeHost",
+    "assembleVerificationRepository" to ":repository-conventions:assembleNativeRepository",
 )) {
     tasks.register(name) {
         group = if (name == "prepareSources") "native setup" else "verification"

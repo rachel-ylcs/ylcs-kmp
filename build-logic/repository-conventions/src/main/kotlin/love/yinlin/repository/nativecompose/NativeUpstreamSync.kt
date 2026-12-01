@@ -35,7 +35,7 @@ class NativeUpstreamSync(directory: File) {
     private fun inputHashes(): Map<String, String> {
         val files = mutableListOf<File>()
         for (relative in listOf("native-compose/upstream", "native-compose/gradle", "native-compose/adaptation/provenance",
-            "build-logic/repository-conventions/src/main/kotlin/love/yinlin/repository/nativecompose", "build-logic/native-bridge/gradle")) {
+            "build-logic/repository-conventions/src/main/kotlin/love/yinlin/repository/nativecompose", "build-logic/repository-conventions/gradle/native-compose")) {
             files.addAll(repository.resolve(relative).walkTopDown().filter { it.isFile })
         }
         files.addAll(listOf("native-compose/build.gradle.kts", ".gitattributes", "settings.gradle.kts", "gradle.properties", "gradle/wrapper/gradle-wrapper.properties",
@@ -272,6 +272,11 @@ class NativeUpstreamSync(directory: File) {
                 val source = script.readText()
                 if (!source.startsWith(suppressWarnings)) script.writeText(suppressWarnings + source)
             }
+            // Compiler artifacts resolve through a composite include outside pluginManagement.
+            val skikoSettings = staging.resolve("skiko/settings.gradle.kts")
+            val buildLogic = destination.resolve("skiko").toPath().relativize(repository.resolve("build-logic").toPath()).toString().replace(File.separatorChar, '/')
+            val includeBuild = "includeBuild(\"$buildLogic\")"
+            if (includeBuild !in skikoSettings.readLines()) skikoSettings.appendText("\n$includeBuild\n")
             val buildSrcSettings = staging.resolve("skiko/buildSrc/settings.gradle.kts")
             val settings = buildSrcSettings.readText()
             if (!Regex("(?m)^rootProject[.]name\\s*=").containsMatchIn(settings)) {

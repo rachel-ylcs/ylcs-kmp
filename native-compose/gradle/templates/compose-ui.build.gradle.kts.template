@@ -18,6 +18,7 @@ plugins {
     // Native Bridge Settings supplies KGP from the root build-logic version catalog.
     id("org.jetbrains.kotlin.multiplatform") apply false
     alias(libs.plugins.composeCompiler) apply false
+    alias(libs.plugins.dokka) apply false
     id("love.yinlin.native-dokka") apply false
     id("love.yinlin.native-vendor-diagnostics") apply false
 }

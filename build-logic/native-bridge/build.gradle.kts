@@ -12,11 +12,11 @@ version = libs.versions.rachel.get()
 
 kotlin {
     jvmToolchain(25)
-    sourceSets.main { kotlin.srcDir("../native-binaries/src/main/kotlin") }
+    // Both public plugins embed the same binary tooling and remain independently usable.
+    sourceSets.main { kotlin.srcDir("../public-plugin/src/nativeBinary/kotlin") }
 }
 
 val settingsSource = sourceSets.create("settings")
-val verificationSource = sourceSets.create("verification")
 sourceSets.main {
     compileClasspath += settingsSource.output
     runtimeClasspath += settingsSource.output
@@ -27,19 +27,6 @@ dependencies {
     add(settingsSource.compileOnlyConfigurationName, gradleKotlinDsl())
     implementation(libs.gradle.plugin.kotlin)
     compileOnly(libs.gradle.plugin.compose)
-    add(verificationSource.implementationConfigurationName, localGroovy())
-    add(verificationSource.implementationConfigurationName, kotlin("stdlib"))
-}
-
-for ((taskName, command) in mapOf("checkNativeSources" to "sources", "verifyNativeHost" to "host", "assembleNativeRepository" to "assemble")) {
-    tasks.register<JavaExec>(taskName) {
-        group = "verification"
-        description = "Verify Native Compose $command using maintained Kotlin checks"
-        classpath = verificationSource.runtimeClasspath
-        mainClass.set("love.yinlin.nativebridge.verification.NativeVerification")
-        args(command, rootProject.file("../native-compose").absolutePath)
-        if (command != "sources") dependsOn(":repository-conventions:prepareNativeSources")
-    }
 }
 
 val writeCompatibility = tasks.register<WriteProperties>("writeCompatibility") {

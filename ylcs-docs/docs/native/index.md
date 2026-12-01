@@ -15,7 +15,7 @@ description: Rachel Native Compose 在 Windows、Linux、macOS 上以 Kotlin/Nat
 3. 提供原生窗口、事件循环、资源与文本后端；
 4. 处理 ICU、Skia SDK、动态库与分发目录。
 
-Rachel 将这些工作拆分为 `native-compose`（移植与适配）、`build-logic/native-bridge`（桥插件与窗口运行时）与 `native-binaries`（符号与二进制处理）。
+`native-compose` 保存移植源码和适配配置，`build-logic/native-bridge` 提供桥插件和窗口运行时。仓库的源码同步、验证和发布由 `build-logic/repository-conventions` 管理。二进制与符号处理源码由桥插件和模块构建模板共享，位于 `build-logic/public-plugin`。
 
 ```mermaid
 flowchart TB

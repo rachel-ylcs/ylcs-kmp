@@ -11,6 +11,9 @@ dependencies {
     implementation(localGroovy())
     implementation(project(path = ":public-plugin", configuration = "bootstrapElements"))
     implementation(project(path = ":native-bridge", configuration = "settingsElements"))
+    compileOnly(libs.gradle.plugin.dokka)
+    compileOnly(libs.gradle.plugin.kotlin.api)
+    compileOnly(libs.gradle.plugin.kotlin.compiler.embeddable)
 }
 
 val nativeSourcesDirectory = rootProject.layout.projectDirectory.dir("../native-compose")
@@ -30,6 +33,19 @@ tasks.register<JavaExec>("prepareNativeSources") {
     args(nativeSourcesDirectory.asFile.absolutePath)
     if (gradle.startParameter.isOffline) args("offline")
 }
+
+for ((taskName, command) in mapOf("checkNativeSources" to "sources", "verifyNativeHost" to "host", "assembleNativeRepository" to "assemble")) {
+    tasks.register<JavaExec>(taskName) {
+        group = "verification"
+        description = "Verify Native Compose $command using maintained Kotlin checks"
+        classpath = sourceSets.main.get().runtimeClasspath
+        mainClass.set("love.yinlin.repository.nativecompose.verification.NativeVerification")
+        args(command, nativeSourcesDirectory.asFile.absolutePath)
+        if (command != "sources") dependsOn("prepareNativeSources")
+    }
+}
+
+apply(from = "gradle/native-compose/publications.gradle.kts")
 
 kotlin {
     jvmToolchain(25)
@@ -54,6 +70,7 @@ sourceSets.main {
 }
 
 gradlePlugin {
+    isAutomatedPublishing = false
     plugins {
         create("repository") {
             id = libs.plugins.repository.get().pluginId
@@ -66,6 +83,18 @@ gradlePlugin {
             implementationClass = "love.yinlin.repository.openharmony.OpenHarmonyPlugin"
             displayName = "Rachel OpenHarmony"
             description = "OpenHarmony SDK and Kotlin/Native toolchain tasks"
+        }
+        create("openHarmonySettings") {
+            id = "ylcs.open-harmony.settings"
+            implementationClass = "love.yinlin.repository.openharmony.OpenHarmonySettingsPlugin"
+        }
+        create("nativeDokka") {
+            id = "love.yinlin.native-dokka"
+            implementationClass = "love.yinlin.repository.nativecompose.dokka.NativeDokkaPlugin"
+        }
+        create("nativeVendorDiagnostics") {
+            id = "love.yinlin.native-vendor-diagnostics"
+            implementationClass = "love.yinlin.repository.nativecompose.diagnostics.NativeVendorDiagnosticsPlugin"
         }
     }
 }

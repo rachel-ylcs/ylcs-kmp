@@ -11,6 +11,11 @@ import org.jetbrains.skiko.build.cpp.StripCoffDirectivesTask
 import org.jetbrains.skiko.build.utils.Arch
 import org.jetbrains.skiko.build.utils.OS
 
+buildscript {
+    repositories { mavenCentral() }
+    dependencies { classpath(libs.dokka.gradlePlugin) }
+}
+
 plugins {
     kotlin("multiplatform")
     `maven-publish`
@@ -89,10 +94,10 @@ tasks.withType<AbstractArchiveTask>().configureEach {
 
 // SDL belongs to the Native producer. Consumers receive its bindings, static
 // archive and portable system dependencies through this module's publication.
-apply(from = nativeComposeDirectory.parentFile.resolve("build-logic/native-bridge/gradle/skiko-library-tests.gradle.kts"))
+apply(from = nativeComposeDirectory.parentFile.resolve("build-logic/repository-conventions/gradle/native-compose/skiko-library-tests.gradle.kts"))
 val sdlHost = HostManager.host.name
 val sdlArchive = if (sdlHost == "mingw_x64") "SDL3-static.lib" else "libSDL3.a"
-apply(from = nativeComposeDirectory.parentFile.resolve("build-logic/native-bridge/gradle/sdl-sdk.gradle.kts"))
+apply(from = nativeComposeDirectory.parentFile.resolve("build-logic/repository-conventions/gradle/native-compose/sdl-sdk.gradle.kts"))
 val prepareSdl = tasks.named("prepareSdlStatic")
 val sdlSdk = extensions.extraProperties["rachel.sdl.sdk"] as File
 

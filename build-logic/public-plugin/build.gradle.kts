@@ -31,8 +31,7 @@ dependencies {
 
 kotlin {
     jvmToolchain(25)
-    // Embed the shared binary tooling so plain Native projects do not need the Compose bridge.
-    sourceSets.main { kotlin.srcDir("../native-binaries/src/main/kotlin") }
+    sourceSets.main { kotlin.srcDir("src/nativeBinary/kotlin") }
 }
 
 val bootstrapJar = tasks.register<Jar>("bootstrapJar") {

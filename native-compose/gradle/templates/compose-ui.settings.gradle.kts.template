@@ -32,6 +32,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "native-compose-ui"
 val repositoryDirectory = settingsDir.resolve("__REPOSITORY__").canonicalFile
+includeBuild(repositoryDirectory.resolve("build-logic"))
 val nativeDirectory = repositoryDirectory.resolve("native-compose")
 val generation = settingsDir.resolve("../../..").canonicalFile
 val ready = JsonSlurper().parse(generation.resolve("ready.json")) as Map<*, *>

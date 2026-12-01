@@ -1,6 +1,7 @@
 package love.yinlin.repository
 
 import org.gradle.api.Project
+import org.gradle.api.file.RegularFile
 import org.gradle.api.initialization.Settings
 import org.gradle.kotlin.dsl.getByType
 import java.io.Serializable
@@ -17,10 +18,10 @@ class LocalProperties private constructor(private val values: Map<String, String
 
     companion object {
         @Suppress("UnstableApiUsage")
-        internal fun load(settings: Settings): LocalProperties {
+        internal fun load(settings: Settings, propertiesFile: RegularFile = settings.layout.settingsDirectory.file("local.properties")): LocalProperties {
             val providers = settings.providers
             val values = try {
-                val contents = providers.fileContents(settings.layout.settingsDirectory.file("local.properties")).asBytes.get()
+                val contents = providers.fileContents(propertiesFile).asBytes.get()
                 val properties = Properties()
                 contents.inputStream().use { properties.load(it) }
                 properties.stringPropertyNames().associateWith { properties.getProperty(it) }

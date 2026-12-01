@@ -28,8 +28,5 @@ apply(from = "../gradle/wrapper/check-version.settings.gradle.kts")
 include(
     "public-plugin",
     "repository-conventions",
-    "native-bridge",
-    "native-dokka",
-    "native-vendor-diagnostics",
-    "native-publications"
+    "native-bridge"
 )

@@ -1,20 +1,9 @@
-import love.yinlin.repository.localProperties
-import love.yinlin.repository.nativeComposeMaintainer
-
 pluginManagement {
     includeBuild("build-logic")
 }
 
 plugins {
     id("ylcs.repository")
-}
-
-apply(from = "gradle/environment-check.settings.gradle.kts")
-
-val nativeCompose = localProperties.nativeCompose
-nativeComposeMaintainer()
-if (localProperties.harmony) includeBuild("open-harmony/verification") {
-    name = "harmony-verification"
 }
 
 repository {
@@ -185,7 +174,7 @@ repository {
 
             module("cs", "mod", "third-party")
             module("gallery", "modern-screen")
-            if (nativeCompose) {
+            nativeCompose {
                 module("mod-manager")
                 module("native-desktop-app")
             }

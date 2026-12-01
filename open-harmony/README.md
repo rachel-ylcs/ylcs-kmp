@@ -8,6 +8,7 @@
 - `upstream/patches/` 保存上游差异，包括 Kotlin 编译目标、SDK、stdlib 和 runtime，AtomicFU 和 I/O 的 POSIX 绑定，协程的 Kotlin 2.5 兼容，以及日期库的系统时区数据库接入。
 - `verification/runtime/` 是验证 Worker 调度、异常捕获和显式 GC 的独立 KMP 库。`verification/application/` 从 `harmonyMain` 消费移植工件和平台绑定，构建供 HAP 调用的 Kotlin 共享库。`verification/hap/` 保存 N-API 入口和 ArkTS 宿主源码。
 - `vendor/` 保存忽略的上游 checkout、编译器发行版、工具链和缓存。`build/` 保存忽略的 KLIB、HAP、签名材料和验证输出。仓库只维护可重建这些内容的源码、配置和补丁。
+- `build-logic/repository-conventions` 的 `openharmony` 包维护 SDK 探测、安装、工具链构建和打包任务，供根工程和鸿蒙专用 Gradle 入口使用。
 
 ## 准备工具链与 IDEA
 
