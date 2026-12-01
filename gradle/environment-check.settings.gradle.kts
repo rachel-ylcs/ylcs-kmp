@@ -11,6 +11,8 @@ val linux = os.startsWith("linux")
 val mac = os.startsWith("mac")
 val exe = if (win) ".exe" else ""
 val reports = mutableListOf<String>()
+val extras = gradle.extensions.extraProperties
+val nativeCompose = !extras.has("rachel.native.compose") || extras.get("rachel.native.compose") == true
 
 fun report(name: String, value: String?, hint: String = "", required: Boolean = true) {
     if (value != null) reports.add("[PASS] $name — $value")
@@ -54,7 +56,7 @@ fun windowsCmakeRoots(): List<File> {
     }.map { it.resolve("Common7/IDE/CommonExtensions/Microsoft/CMake") }.distinct()
 }
 
-fun nativeTool(name: String, hints: List<File>, versionPrefix: String = ""): Pair<File, String> {
+fun nativeTool(name: String, hints: List<File>, versionPrefix: String = ""): Pair<File, String>? {
     val candidates = (pathDirectories().map { it.resolve("$name$exe") } + hints).filter(File::isFile).distinct()
     for (candidate in candidates) {
         val executable = candidate.canonicalFile
@@ -64,7 +66,8 @@ fun nativeTool(name: String, hints: List<File>, versionPrefix: String = ""): Pai
         return executable to version
     }
     val hint = if (candidates.isEmpty()) "未在 PATH 或已安装的工具目录中找到 $name" else "无法执行 ${candidates.joinToString { it.absolutePath }}"
-    throw GradleException("[ERROR] $name — $hint")
+    report(name, null, hint, required = nativeCompose)
+    return null
 }
 
 fun command(name: String, hints: List<File> = emptyList()): String {
@@ -101,10 +104,10 @@ report("Android SDK", sdk?.let { "${it.absolutePath} (sdk.dir=${props.getPropert
 val android = sdk!!
 
 // # 4-2 : g++ / clang ++
-if (linux) report("Linux C++ 编译器", (locate("g++") ?: locate("clang++"))?.absolutePath, "未找到 g++/clang++；安装 Ubuntu C++ 工具链")
+if (linux && nativeCompose) report("Linux C++ 编译器", (locate("g++") ?: locate("clang++"))?.absolutePath, "未找到 g++/clang++；安装 Ubuntu C++ 工具链")
 
 // # 4-3 : xcode / macOS SDK
-val xcode = if (mac) {
+val xcode = if (mac && nativeCompose) {
     val developer = env["DEVELOPER_DIR"]?.let(::File) ?: quick("/usr/bin/xcode-select", "-p")?.let(::File) ?: File("/Applications/Xcode.app/Contents/Developer")
     val sdkDir = File(developer, "Platforms/MacOSX.platform/Developer/SDKs")
     report("Xcode / macOS SDK", developer.takeIf { sdkDir.isDirectory && File("/usr/bin/xcrun").isFile }?.absolutePath, "未找到完整 Xcode/macOS SDK；当前 DEVELOPER_DIR=${developer.absolutePath}")
@@ -122,14 +125,17 @@ val cmakeHints = buildList {
     windowsCmake.mapTo(this) { it.resolve("CMake/bin/cmake.exe") }
     androidCmake.mapTo(this) { it.resolve("bin/cmake$exe") }
 }
-val (cmake, cmakeVersion) = nativeTool("cmake", cmakeHints, versionPrefix = "cmake version ")
-val version = Regex("cmake version (\\d+)\\.(\\d+)").find(cmakeVersion)?.groupValues
-if (!(version != null && (version[1].toInt() > 3 || version[1].toInt() == 3 && version[2].toInt() >= 24))) {
-    throw GradleException("[ERROR] CMake — 检测到 $cmakeVersion；本仓库的 CMake 脚本需要 >= 3.24")
+val cmake = nativeTool("cmake", cmakeHints, versionPrefix = "cmake version ")
+if (cmake != null) {
+    val cmakeVersion = cmake.second
+    val version = Regex("cmake version (\\d+)\\.(\\d+)").find(cmakeVersion)?.groupValues
+    if (!(version != null && (version[1].toInt() > 3 || version[1].toInt() == 3 && version[2].toInt() >= 24))) {
+        report("CMake", null, "检测到 $cmakeVersion；本仓库的 CMake 脚本需要 >= 3.24", required = nativeCompose)
+    }
 }
 
 // # 6 : ninja
-val ninja = nativeTool("ninja", windowsCmake.map { it.resolve("Ninja/ninja.exe") } + androidCmake.map { it.resolve("bin/ninja$exe") }).first
+val ninja = nativeTool("ninja", windowsCmake.map { it.resolve("Ninja/ninja.exe") } + androidCmake.map { it.resolve("bin/ninja$exe") })
 
 // # 7 : Submodules
 for ((name, relative) in listOf(
@@ -161,11 +167,11 @@ val chrome = locate("google-chrome", listOfNotNull(
 report("Chrome / Chromium", chrome?.absolutePath, "未找到浏览器；Web ChromeHeadless 测试可能不可用", false)
 
 // # 12 : iOS Simulator
-if (mac) {
-    val simulator = File(xcode!!, "Platforms/iPhoneSimulator.platform/Developer/SDKs")
+if (xcode != null) {
+    val simulator = File(xcode, "Platforms/iPhoneSimulator.platform/Developer/SDKs")
     report("iOS Simulator SDK", simulator.takeIf { it.isDirectory }?.absolutePath, "缺少 ${simulator.absolutePath}；模拟器运行可能受限", false)
 }
 
-gradle.extensions.extraProperties.set("rachel.native.cmakeExecutable", cmake.path)
-gradle.extensions.extraProperties.set("rachel.native.ninjaExecutable", ninja.path)
+cmake?.let { extras.set("rachel.native.cmakeExecutable", it.first.path) }
+ninja?.let { extras.set("rachel.native.ninjaExecutable", it.first.path) }
 println(reports.joinToString("\n"))

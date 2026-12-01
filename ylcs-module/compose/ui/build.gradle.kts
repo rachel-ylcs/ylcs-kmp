@@ -33,13 +33,15 @@ rachel {
 
             desktopMain(pcMain)
 
-            nativeMain(pcMain)
+            if (nativeDesktopTargetsEnabled) {
+                nativeMain(pcMain)
 
-            windowsMain(nativeMain)
+                windowsMain(nativeMain)
 
-            linuxMain(nativeMain)
+                linuxMain(nativeMain)
 
-            macosMain(nativeMain)
+                macosMain(nativeMain)
+            }
         }
     }
 }

@@ -6,6 +6,9 @@ internal object NativeSdlSource {
     private const val upstream = "#define SDL_DYNAMIC_API 1"
     private const val prepared = "#define SDL_DYNAMIC_API 0 /* Rachel: direct calls for the static Compose window host. */"
 
+    fun archive(inputs: NativeSourceInputs, version: String): NativeSourceInputs.Archive =
+        inputs.archive("sdl", version, "https://github.com/libsdl-org/SDL/releases/download/release-$version/SDL3-$version.zip", 128L * 1024 * 1024)
+
     fun disableDynamicApi(directory: File) {
         // SDL deliberately requires a source edit; a compiler definition triggers an error in this header.
         val header = directory.resolve("src/dynapi/SDL_dynapi.h")

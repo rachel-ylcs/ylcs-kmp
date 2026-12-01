@@ -10,9 +10,15 @@ class NativeUpstreamSync(directory: File) {
     internal val repository = nativeDirectory.parentFile
     internal val vendor = nativeDirectory.resolve("vendor")
     internal val catalog = NativeSourceCatalog(repository)
-    internal val patches = SourcePatches(nativeDirectory)
+    internal val patches by lazy { SourcePatches(nativeDirectory) }
     internal val workspace = SourceWorkspace(vendor)
     private val skikoOrigins = nativeDirectory.resolve("adaptation/provenance/adaptation-origins.json")
+    private val composeSpec by lazy { nativeDirectory.resolve("upstream/compose.json").sourceJson() }
+    private val sdlSpec by lazy { nativeDirectory.resolve("upstream/sdl.json").sourceJson() }
+    private val versions by lazy { catalog.upstreamVersions(composeSpec["modules"].sourceObject()) }
+    private val hash by lazy { bytesHash(sourceBytes(versions)) }
+    // Keep paths short for MSVC/CMake; the marker always verifies all 256 bits.
+    private val generation by lazy { checkedSourcePath(vendor, vendor.resolve("g/${hash.take(24)}")) }
 
     internal fun kotlinProperties(): Map<String, String> {
         val properties = Properties().apply { repository.resolve("gradle.properties").inputStream().use(::load) }
@@ -23,7 +29,6 @@ class NativeUpstreamSync(directory: File) {
 
     init {
         check(nativeDirectory.name == "native-compose" && nativeDirectory.resolve("upstream").isDirectory) { "Not a Native Compose source directory: $directory" }
-        vendor.mkdirs()
         check(vendor.canonicalFile.parentFile == nativeDirectory && !Files.isSymbolicLink(vendor.toPath())) { "Native vendor directory escapes its repository" }
     }
 
@@ -66,10 +71,32 @@ class NativeUpstreamSync(directory: File) {
     }
 
     /** Returns the exact generation prepared for this Gradle invocation. */
-    fun prepare(offline: Boolean = false): File = workspace.locked(vendor) {
+    fun prepare(offline: Boolean = false): File = withInputs(offline, ::prepare)
+
+    internal fun sdlSourceDirectory(): File = generation.resolve("sdl/source")
+
+    internal fun preparePickerSdl(offline: Boolean): File = withInputs(offline) { resolver ->
+        val owner = generationOwner()
+        val sdlVersion = version("sdl")
+        val archive = NativeSdlSource.archive(resolver, sdlVersion)
+        val metadata = sdlSpec + mapOf("version" to sdlVersion, "source" to archive.metadata)
+        if (!owner.isFile) writeSource(vendor, owner, sourceBytes(mapOf("sha256" to hash, "identity" to versions)))
+        prepareSdl(generation, archive, metadata)
+        sdlSourceDirectory()
+    }
+
+    private fun generationOwner(): File {
+        val owner = checkedSourcePath(vendor, generation.resolve(".rachel-generation.json"))
+        if (generation.exists()) {
+            check(owner.isFile && owner.sourceJson()["sha256"] == hash) { "Unrecognized Native generation preserved: $generation" }
+        }
+        return owner
+    }
+
+    private fun <T> withInputs(offline: Boolean, action: (NativeSourceInputs) -> T): T = workspace.locked(vendor) {
         val prefix = ".inputs-"
         val staging = lazy { Files.createTempDirectory(vendor.toPath(), prefix).toFile() }
-        try { prepare(NativeSourceInputs(vendor, offline) { staging.value }) }
+        try { action(NativeSourceInputs(vendor, offline) { staging.value }) }
         finally {
             if (staging.isInitialized()) removeStage(staging.value, prefix)
         }
@@ -83,18 +110,9 @@ class NativeUpstreamSync(directory: File) {
         val skikoVersion = version("skiko")
         val sdlVersion = version("sdl")
         val icuVersion = version("icu")
-        val composeSpec = nativeDirectory.resolve("upstream/compose.json").sourceJson()
-        val versions = catalog.upstreamVersions(composeSpec["modules"].sourceObject())
-        val hash = bytesHash(sourceBytes(versions))
-        // Keep paths short for MSVC/CMake; the marker always verifies all 256 bits.
-        val generation = checkedSourcePath(vendor, vendor.resolve("g/${hash.take(24)}"))
-        val owner = checkedSourcePath(vendor, generation.resolve(".rachel-generation.json"))
-        if (generation.exists()) {
-            check(owner.isFile && owner.sourceJson()["sha256"] == hash) { "Unrecognized Native generation preserved: $generation" }
-        }
+        val owner = generationOwner()
         val skikoSpec = nativeDirectory.resolve("upstream/skiko.json").sourceJson()
         check(skikoSpec["group"] == "love.yinlin.native.skiko") { "Invalid Native Skiko publication namespace" }
-        val sdlSpec = nativeDirectory.resolve("upstream/sdl.json").sourceJson()
         val icuSpec = nativeDirectory.resolve("upstream/icu.json").sourceJson()
         val maven = linkedMapOf<String, NativeSourceInputs.Archive>()
         val modules = composeSpec["modules"].sourceObject().mapValues { (name, value) ->
@@ -128,7 +146,7 @@ class NativeUpstreamSync(directory: File) {
         val patchOrigins = skikoOrigins.sourceJson().getValue("patchOrigins")
         val skiko = skikoSpec + mapOf("patchOrigins" to patchOrigins, "version" to skikoVersion, "source" to (skikoArchive.metadata + ("ref" to "refs/tags/v$skikoVersion")), "skia" to skia,
             "skiaAssets" to sdk.mapValues { it.value.metadata })
-        val sdlArchive = resolver.archive("sdl", sdlVersion, "https://github.com/libsdl-org/SDL/releases/download/release-$sdlVersion/SDL3-$sdlVersion.zip", 128L * 1024 * 1024)
+        val sdlArchive = NativeSdlSource.archive(resolver, sdlVersion)
         val sdl = sdlSpec + mapOf("version" to sdlVersion, "source" to sdlArchive.metadata)
         val icuArchive = resolver.archive("icu", icuVersion, "https://github.com/unicode-org/icu/releases/download/release-$icuVersion/icu4c-$icuVersion-data-bin-l.zip", 64L * 1024 * 1024)
         if (!owner.isFile) writeSource(vendor, owner, sourceBytes(mapOf("sha256" to hash, "identity" to versions)))
@@ -316,7 +334,7 @@ class NativeUpstreamSync(directory: File) {
     }
 
     private fun prepareSdl(generation: File, archive: NativeSourceInputs.Archive, metadata: SourceObject) {
-        val destination = generation.resolve("sdl/source")
+        val destination = sdlSourceDirectory()
         val record = generation.resolve("sdl/files.json")
         val identity = mapOf("sourceSha256" to metadata["source"].sourceObject()["sha256"], "patch" to patches.manifest["sdl"], "build" to metadata["build"])
         if (workspace.reusable(destination, record, identity)) return

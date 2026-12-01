@@ -40,6 +40,7 @@ private fun Settings.includeNativeComposeSources(directory: File) {
 
 @Suppress("unused")
 fun Settings.nativeComposeMaintainer() {
+    if (!localProperties.nativeCompose) return
     gradle.extensions.extraProperties.set("love.yinlin.nativeCompose.maintainer", true)
 
     pluginManager.apply("love.yinlin.native-bridge.settings")

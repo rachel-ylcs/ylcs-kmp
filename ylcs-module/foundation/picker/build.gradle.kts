@@ -1,4 +1,7 @@
 import love.yinlin.gradle.ExportLib
+import love.yinlin.gradle.task.BuildDesktopNativeTask
+import love.yinlin.repository.PreparePickerSdlTask
+import love.yinlin.repository.localProperties
 
 plugins {
     install(
@@ -12,21 +15,34 @@ plugins {
     )
 }
 
+if (!localProperties.nativeCompose) {
+    val sharedSources = rootProject.layout.projectDirectory.dir("native-compose")
+    val sdl = tasks.register<PreparePickerSdlTask>("preparePickerSdl") {
+        nativeDirectory.set(sharedSources)
+    }
+    tasks.withType<BuildDesktopNativeTask>().configureEach {
+        dependsOn(sdl)
+        additionalSourceDirs.from(sdl.flatMap { it.sourceDirectory })
+    }
+}
+
 rachel {
     multiplatform {
         nativeDesktopTarget = true
 
-        interop {
-            val sdlSource = nativeBridge.sdlSourceDirectory.get()
+        if (nativeDesktopTargetsEnabled) {
+            interop {
+                val sdlSource = nativeBridge.sdlSourceDirectory.get()
 
-            desktop {
-                cpp(sdlSource.asFile.path)
-            }
+                desktop {
+                    cpp(sdlSource.asFile.path)
+                }
 
-            native {
-                cpp("sdl3") {
-                    dependencyFiles = files()
-                    includeDirs(sdlSource.dir("include").asFile.path)
+                native {
+                    cpp("sdl3") {
+                        dependencyFiles = files()
+                        includeDirs(sdlSource.dir("include").asFile.path)
+                    }
                 }
             }
         }
@@ -53,15 +69,17 @@ rachel {
 
             wasmJsMain(webMain)
 
-            nativeMain(commonMain) {
-                lib(libs.skiko)
+            if (nativeDesktopTargetsEnabled) {
+                nativeMain(commonMain) {
+                    lib(libs.skiko)
+                }
+
+                windowsMain(nativeMain)
+
+                linuxMain(nativeMain)
+
+                macosMain(nativeMain)
             }
-
-            windowsMain(nativeMain)
-
-            linuxMain(nativeMain)
-
-            macosMain(nativeMain)
         }
     }
 }

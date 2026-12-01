@@ -24,7 +24,13 @@ import java.io.File
 class NativeBridgePlugin : Plugin<Project> {
     override fun apply(project: Project) {
         val bridge = project.extensions.create("nativeBridge", NativeBridgeExtension::class.java)
+        val application = project.extensions.create("nativeApplication", NativeApplicationExtension::class.java)
+        application.baseName.convention(project.name)
         val extras = project.gradle.extensions.extraProperties
+        if (extras.has("rachel.native.compose") && extras.get("rachel.native.compose") == false) {
+            bridge.localSdlSource.disallowChanges()
+            return
+        }
         if (extras.has("love.yinlin.nativeCompose.generation")) {
             val generation = extras.get("love.yinlin.nativeCompose.generation") as File
             bridge.localSdlSource.fileValue(generation.resolve("sdl/source"))
@@ -55,8 +61,6 @@ class NativeBridgePlugin : Plugin<Project> {
                 module.set(compatibility.getProperty("compose.$artifact.module"))
             }
         }
-        val application = project.extensions.create("nativeApplication", NativeApplicationExtension::class.java)
-        application.baseName.convention(project.name)
         project.pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") {
             val kotlin = project.extensions.getByType(KotlinMultiplatformExtension::class.java)
             kotlin.targets.withType(KotlinNativeTarget::class.java).configureEach {

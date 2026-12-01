@@ -10,15 +10,8 @@ group = "love.yinlin.native"
 version = "${libs.versions.rachel.get()}-cmp-${libs.versions.cmp.get()}"
 
 val repositoryDirectory = rootDir.parentFile
-val nativeDirectory = repositoryDirectory.resolve("native-compose")
 val repositoryPath = providers.gradleProperty("native.publishing.repository")
 val inputRepository = repositoryPath.orNull?.let { repositoryDirectory.resolve(it).canonicalFile }
-val compose = JsonSlurper().parse(nativeDirectory.resolve("upstream/compose.json")) as Map<*, *>
-val skiko = JsonSlurper().parse(nativeDirectory.resolve("upstream/skiko.json")) as Map<*, *>
-val modules = compose["modules"] as Map<*, *>
-val coordinates = listOf("skiko", "skiko-skottie").map { skiko["group"].toString() to it } + modules.map { (name, value) ->
-    ((value as Map<*, *>)["group"] ?: compose["group"]).toString() to name.toString()
-}
 
 fun Element.appendTextElement(name: String, value: String): Element = ownerDocument.createElement(name).also {
     it.textContent = value
@@ -27,6 +20,13 @@ fun Element.appendTextElement(name: String, value: String): Element = ownerDocum
 
 if (inputRepository != null) {
     require(inputRepository.isDirectory) { "Missing assembled Native Maven repository: $inputRepository" }
+    val nativeDirectory = repositoryDirectory.resolve("native-compose")
+    val compose = JsonSlurper().parse(nativeDirectory.resolve("upstream/compose.json")) as Map<*, *>
+    val skiko = JsonSlurper().parse(nativeDirectory.resolve("upstream/skiko.json")) as Map<*, *>
+    val modules = compose["modules"] as Map<*, *>
+    val coordinates = listOf("skiko", "skiko-skottie").map { skiko["group"].toString() to it } + modules.map { (name, value) ->
+        ((value as Map<*, *>)["group"] ?: compose["group"]).toString() to name.toString()
+    }
     val factory = DocumentBuilderFactory.newInstance().apply {
         setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
         setFeature("http://xml.org/sax/features/external-general-entities", false)

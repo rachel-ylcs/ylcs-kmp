@@ -45,11 +45,13 @@ rachel {
 
             iosMainList(iosMain)
 
-            windowsMain(nativeMain)
+            if (nativeDesktopTargetsEnabled) {
+                windowsMain(nativeMain)
 
-            linuxMain(nativeMain)
+                linuxMain(nativeMain)
 
-            macosMain(nativeMain)
+                macosMain(nativeMain)
+            }
 
             webMain(commonMain)
 

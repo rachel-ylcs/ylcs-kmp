@@ -44,13 +44,15 @@ rachel {
 
             iosMainList(iosMain)
 
-            nativeMain(commonMain)
+            if (nativeDesktopTargetsEnabled) {
+                nativeMain(commonMain)
 
-            windowsMain(nativeMain)
+                windowsMain(nativeMain)
 
-            linuxMain(nativeMain)
+                linuxMain(nativeMain)
 
-            macosMain(nativeMain)
+                macosMain(nativeMain)
+            }
 
             webMain(commonMain)
 
@@ -59,16 +61,18 @@ rachel {
             wasmJsMain(webMain)
         }
 
-        actions {
-            val sdk = tasks.register<PrepareNuGetPackageTask>("prepareWebView2Sdk") {
-                packageId.set("Microsoft.Web.WebView2")
-                packageVersion.set(libs.versions.webview2)
-            }
-            val archive = sdk.flatMap { it.archive }
-            tasks.withType<BuildNativeCppTask>().matching { it.name == "buildWindowsNative" }.configureEach {
-                dependsOn(sdk)
-                inputs.file(archive)
-                cmakeOptions.add(archive.map { "RACHEL_WEBVIEW2_ARCHIVE" to it.asFile.invariantSeparatorsPath })
+        if (nativeDesktopTargetsEnabled) {
+            actions {
+                val sdk = tasks.register<PrepareNuGetPackageTask>("prepareWebView2Sdk") {
+                    packageId.set("Microsoft.Web.WebView2")
+                    packageVersion.set(libs.versions.webview2)
+                }
+                val archive = sdk.flatMap { it.archive }
+                tasks.withType<BuildNativeCppTask>().matching { it.name == "buildWindowsNative" }.configureEach {
+                    dependsOn(sdk)
+                    inputs.file(archive)
+                    cmakeOptions.add(archive.map { "RACHEL_WEBVIEW2_ARCHIVE" to it.asFile.invariantSeparatorsPath })
+                }
             }
         }
     }

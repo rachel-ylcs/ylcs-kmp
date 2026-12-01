@@ -67,13 +67,15 @@ rachel {
                 lib(projects.ylcsModule.foundation.libloader)
             }
 
-            nativeMain(pcMain, nativeAudioMain)
+            if (nativeDesktopTargetsEnabled) {
+                nativeMain(pcMain, nativeAudioMain)
 
-            windowsMain(nativeMain)
+                windowsMain(nativeMain)
 
-            linuxMain(nativeMain)
+                linuxMain(nativeMain)
 
-            macosMain(nativeMain)
+                macosMain(nativeMain)
+            }
 
             webMain(commonMain) {
                 lib(projects.ylcsModule.compose.platformView)

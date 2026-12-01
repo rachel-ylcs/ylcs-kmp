@@ -1,3 +1,4 @@
+import love.yinlin.repository.localProperties
 import love.yinlin.repository.nativeComposeMaintainer
 
 pluginManagement {
@@ -63,8 +64,9 @@ repository {
         }
 
         native {
-            cmakeExecutable = gradle.extensions.extraProperties.get("rachel.native.cmakeExecutable") as String
-            ninjaExecutable = gradle.extensions.extraProperties.get("rachel.native.ninjaExecutable") as String
+            val toolPaths = gradle.extensions.extraProperties
+            if (toolPaths.has("rachel.native.cmakeExecutable")) cmakeExecutable = toolPaths.get("rachel.native.cmakeExecutable") as String
+            if (toolPaths.has("rachel.native.ninjaExecutable")) ninjaExecutable = toolPaths.get("rachel.native.ninjaExecutable") as String
             outputDirectory = "artifacts/desktopNative"
             jniHeadersDirectory = "artifacts/include"
             buildType = "Release"
@@ -179,8 +181,12 @@ repository {
 
             module("cs", "mod", "third-party")
             module("gallery", "modern-screen")
-            module("mod-manager")
-            module("android-app", "desktop-app", "native-desktop-app", "web-app", "server")
+            if (localProperties.nativeCompose) {
+                module("mod-manager")
+                module("native-desktop-app")
+            }
+            module("android-app", "desktop-app")
+            module("web-app", "server")
         }
     }
 }

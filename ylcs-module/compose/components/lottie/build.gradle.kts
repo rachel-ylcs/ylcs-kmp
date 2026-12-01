@@ -40,13 +40,15 @@ rachel {
                 lib(libs.skiko.lottie.awt)
             }
 
-            nativeMain(skikoMain)
+            if (nativeDesktopTargetsEnabled) {
+                nativeMain(skikoMain)
 
-            windowsMain(nativeMain)
+                windowsMain(nativeMain)
 
-            linuxMain(nativeMain)
+                linuxMain(nativeMain)
 
-            macosMain(nativeMain)
+                macosMain(nativeMain)
+            }
 
             webMain(skikoMain)
 

@@ -1,5 +1,6 @@
 import groovy.json.JsonSlurper
 import love.yinlin.repository.C
+import love.yinlin.repository.localProperties
 import org.jetbrains.dokka.gradle.DokkaPlugin
 
 plugins {
@@ -18,7 +19,7 @@ parent!!.subprojects.forEach { p ->
     }
 }
 
-if (providers.gradleProperty("rachel.dokka").orNull == "true") {
+if (localProperties.nativeCompose && providers.gradleProperty("rachel.dokka").orNull == "true") {
     val nativeDirectory = rootProject.file("native-compose")
     val compose = JsonSlurper().parse(nativeDirectory.resolve("upstream/compose.json")) as Map<*, *>
     val modules = compose["modules"] as Map<*, *>

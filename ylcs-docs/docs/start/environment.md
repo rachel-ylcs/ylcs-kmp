@@ -73,6 +73,18 @@ Kotlin Multiplatform 允许声明多个目标，但每个目标仍受宿主限�
 
 ## 环境校验与常见问题
 
+### 关闭本地 Native Compose
+
+只开发 Android、桌面 JVM、Web、iOS 或独立 Native 模块时，可以在仓库根目录的 `local.properties` 中关闭此功能。
+
+```properties
+rachel.native.compose=false
+```
+
+省略该项时默认开启，CI 会继续准备和构建完整的 Native Compose 移植。关闭后，Gradle 跳过移植源码同步、组合构建和桥插件的依赖重定向，移除 `:native-compose`、`:ylcs-app:native-desktop-app` 和 `:ylcs-app:mod-manager`。使用桥插件的 KMP 模块停用 Windows、Linux 和 macOS 的 Kotlin/Native 目标。iOS 继续使用官方依赖和其所需的共享源集。核心库、服务端等独立 Native 模块仍提供原有目标。
+
+Android、桌面 JVM、Web 和 iOS 任务仍按各自的要求使用官方依赖和平台工具。桌面 JVM 文件选择器在构建 JNI 库时单独准备 SDL，两个模式都使用 `native-compose/vendor` 中的同一份 SDL 源码。构建 JNI 库或运行独立 Native 任务时仍需要相应的本机工具链。
+
 ### Gradle 能启动，但任务找不到
 
 先确认任务确实存在于当前模块：

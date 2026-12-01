@@ -11,6 +11,7 @@ class LocalProperties private constructor(private val values: Map<String, String
     val mirror: String? get() = this["mirror"]
     val androidKeyName: String? get() = this["androidKeyName"]
     val androidKeyPassword: String? get() = this["androidKeyPassword"]
+    val nativeCompose: Boolean get() = this["rachel.native.compose"]?.trim()?.equals("false", ignoreCase = true) != true
 
     operator fun get(key: String): String? = values[key]
 

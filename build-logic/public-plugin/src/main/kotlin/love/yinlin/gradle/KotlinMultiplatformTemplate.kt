@@ -86,6 +86,10 @@ class KotlinMultiplatformSourceSetsScope(
 }
 
 open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExtension>() {
+    /** Whether this module may register its requested desktop Kotlin/Native targets. */
+    val nativeDesktopTargetsEnabled: Boolean
+        get() = defaults.native.composeEnabled || !owner.pluginManager.hasPlugin("love.yinlin.native-bridge")
+
     internal val interopSettings = KotlinMultiplatformInterop()
     fun interop(block: KotlinMultiplatformInterop.() -> Unit) { interopSettings.block() }
 
@@ -287,7 +291,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
     final override fun Project.build(extension: KotlinMultiplatformExtension) {
         val exportResources = hasKMPResources
 
-        composeDesktopPackageBlock?.let { block ->
+        composeDesktopPackageBlock?.takeIf { nativeDesktopTargetsEnabled }?.let { block ->
             check(pluginManager.hasPlugin("love.yinlin.native-bridge")) { "composeDesktopPackage requires libs.plugins.nativeBridge in the module's plugins block" }
             check(windowsTarget || linuxTarget || macosTarget) { "composeDesktopPackage requires an enabled desktop Native target (nativeDesktopTarget, windowsTarget, linuxTarget or macosTarget)" }
             val application = extensions.getByType<NativeApplicationExtension>()
@@ -470,12 +474,14 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
             }
 
             // DesktopNative
-            buildList {
-                if (windowsTarget) add(mingwX64("windows") { windows() })
-                if (linuxTarget) add(linuxX64("linux") { linux() })
-                if (macosTarget) add(macosArm64("macos") { macos() })
-            }.forEach { target ->
-                target.native()
+            if (nativeDesktopTargetsEnabled) {
+                buildList {
+                    if (windowsTarget) add(mingwX64("windows") { windows() })
+                    if (linuxTarget) add(linuxX64("linux") { linux() })
+                    if (macosTarget) add(macosArm64("macos") { macos() })
+                }.forEach { target ->
+                    target.native()
+                }
             }
 
             // SourceSet
@@ -585,7 +591,9 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
 
         configureActions()
         registerDesktopNative(desktopNativeKMPSourceDir, "desktopJar", interopSettings.desktopSettings.sources.toList())
-        interopSettings.configureNative(extension)
-        registerNativeCpp(extension)
+        if (nativeDesktopTargetsEnabled) {
+            interopSettings.configureNative(extension)
+            registerNativeCpp(extension)
+        }
     }
 }

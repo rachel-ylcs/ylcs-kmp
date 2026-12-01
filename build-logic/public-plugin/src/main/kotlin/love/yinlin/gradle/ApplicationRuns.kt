@@ -67,6 +67,7 @@ class ApplicationRuns internal constructor(private val project: Project) {
     }
 
     fun nativeDesktop(block: ProcessRun.() -> Unit) {
+        if (!project.buildDefaults.native.composeEnabled) return
         val run = ProcessRun().apply(block)
         val application = project.extensions.getByType<NativeApplicationExtension>()
         for ([mode, alias] in run.modes.ifEmpty { RunMode.entries.associateWith { null } }) {

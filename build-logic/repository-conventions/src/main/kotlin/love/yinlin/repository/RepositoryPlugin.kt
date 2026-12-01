@@ -20,6 +20,8 @@ class RepositoryPlugin @Inject constructor(private val objects: ObjectFactory) :
     override fun apply(target: Settings) {
         val configuration = RepositorySettings()
         val localProperties = LocalProperties.load(target)
+        configuration.rachel.native.composeEnabled = localProperties.nativeCompose
+        target.gradle.extensions.extraProperties.set("rachel.native.compose", localProperties.nativeCompose)
         target.extensions.add("repository", configuration)
         target.extensions.add("localProperties", localProperties)
         target.gradle.settingsEvaluated {
