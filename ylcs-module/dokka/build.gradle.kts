@@ -1,6 +1,4 @@
-import groovy.json.JsonSlurper
 import love.yinlin.repository.C
-import love.yinlin.repository.localProperties
 import org.jetbrains.dokka.gradle.DokkaPlugin
 
 plugins {
@@ -19,18 +17,9 @@ parent!!.subprojects.forEach { p ->
     }
 }
 
-if (localProperties.nativeCompose && providers.gradleProperty("rachel.dokka").orNull == "true") {
-    val nativeDirectory = rootProject.file("native-compose")
-    val compose = JsonSlurper().parse(nativeDirectory.resolve("upstream/compose.json")) as Map<*, *>
-    val modules = compose["modules"] as Map<*, *>
+if (providers.gradleProperty("rachel.dokka").orNull == "true") {
     dependencies {
-        dokka(nativeBridge.port(libs.skiko))
-        dokka(nativeBridge.port(libs.skiko.lottie))
-        for ((artifact, value) in modules) {
-            val module = value as Map<*, *>
-            val upstream = module["upstreamGroup"] ?: "org.jetbrains.compose.${module["family"] ?: "ui"}"
-            dokka(nativeBridge.port("$upstream:$artifact"))
-        }
+        for (port in nativeBridge.publishedPorts()) dokka(port)
     }
 }
 

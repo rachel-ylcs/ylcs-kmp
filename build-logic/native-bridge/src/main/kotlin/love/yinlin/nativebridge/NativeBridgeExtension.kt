@@ -30,6 +30,9 @@ abstract class NativeBridgeExtension @Inject constructor(objects: ObjectFactory)
         redirects.create(name, configure)
     }
 
+    /** Published Maven coordinates of the configured ports. */
+    fun publishedPorts(): List<String> = redirects.mapNotNull { it.module.orNull }
+
     /** Returns this plugin's pinned Native coordinates for an owned upstream `group:artifact`. */
     fun port(upstream: String): String {
         val rule = redirects.singleOrNull { it.upstream.get() == upstream }

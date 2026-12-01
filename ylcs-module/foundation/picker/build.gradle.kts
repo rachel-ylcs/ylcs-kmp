@@ -1,7 +1,6 @@
 import love.yinlin.gradle.ExportLib
 import love.yinlin.gradle.task.BuildDesktopNativeTask
 import love.yinlin.repository.PreparePickerSdlTask
-import love.yinlin.repository.localProperties
 
 plugins {
     install(
@@ -15,34 +14,23 @@ plugins {
     )
 }
 
-if (!localProperties.nativeCompose) {
-    val sharedSources = rootProject.layout.projectDirectory.dir("native-compose")
-    val sdl = tasks.register<PreparePickerSdlTask>("preparePickerSdl") {
-        nativeDirectory.set(sharedSources)
-    }
-    tasks.withType<BuildDesktopNativeTask>().configureEach {
-        dependsOn(sdl)
-        additionalSourceDirs.from(sdl.flatMap { it.sourceDirectory })
-    }
+val sdl = tasks.register<PreparePickerSdlTask>("preparePickerSdl") {
+    nativeDirectory.set(rootProject.layout.projectDirectory.dir("native-compose"))
+}
+tasks.withType<BuildDesktopNativeTask>().configureEach {
+    dependsOn(sdl)
+    additionalSourceDirs.from(sdl.flatMap { it.sourceDirectory })
 }
 
 rachel {
     multiplatform {
         nativeDesktopTarget = true
 
-        if (nativeDesktopTargetsEnabled) {
-            interop {
-                val sdlSource = nativeBridge.sdlSourceDirectory.get()
-
-                desktop {
-                    cpp(sdlSource.asFile.path)
-                }
-
-                native {
-                    cpp("sdl3") {
-                        dependencyFiles = files()
-                        includeDirs(sdlSource.dir("include").asFile.path)
-                    }
+        interop {
+            native {
+                cpp("sdl3") {
+                    dependencyFiles = files()
+                    includeDirs(nativeBridge.sdlSourceDirectory.get().dir("include").asFile.path)
                 }
             }
         }
@@ -69,17 +57,15 @@ rachel {
 
             wasmJsMain(webMain)
 
-            if (nativeDesktopTargetsEnabled) {
-                nativeMain(commonMain) {
-                    lib(libs.skiko)
-                }
-
-                windowsMain(nativeMain)
-
-                linuxMain(nativeMain)
-
-                macosMain(nativeMain)
+            nativeMain(commonMain) {
+                lib(libs.skiko)
             }
+
+            windowsMain(nativeMain)
+
+            linuxMain(nativeMain)
+
+            macosMain(nativeMain)
         }
     }
 }

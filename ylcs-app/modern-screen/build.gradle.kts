@@ -27,15 +27,13 @@ rachel {
 
             desktopMain(commonMain)
 
-            if (nativeDesktopTargetsEnabled) {
-                nativeMain(commonMain)
+            nativeMain(commonMain)
 
-                windowsMain(nativeMain)
+            windowsMain(nativeMain)
 
-                linuxMain(nativeMain)
+            linuxMain(nativeMain)
 
-                macosMain(nativeMain)
-            }
+            macosMain(nativeMain)
 
             wasmJsMain(commonMain)
         }

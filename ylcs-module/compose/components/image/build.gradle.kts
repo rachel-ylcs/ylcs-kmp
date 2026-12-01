@@ -41,15 +41,13 @@ rachel {
 
             desktopMain(skikoMain, jvmMain)
 
-            if (nativeDesktopTargetsEnabled) {
-                nativeMain(skikoMain)
+            nativeMain(skikoMain)
 
-                windowsMain(nativeMain)
+            windowsMain(nativeMain)
 
-                linuxMain(nativeMain)
+            linuxMain(nativeMain)
 
-                macosMain(nativeMain)
-            }
+            macosMain(nativeMain)
 
             webMain(skikoMain)
 

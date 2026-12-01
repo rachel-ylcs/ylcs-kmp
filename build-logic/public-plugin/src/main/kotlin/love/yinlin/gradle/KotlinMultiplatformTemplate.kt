@@ -29,15 +29,20 @@ import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinWasmJsTargetDsl
 import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 import org.jetbrains.kotlin.gradle.targets.jvm.KotlinJvmTarget
 
+class NativeSourceSetReference internal constructor(resolve: () -> KotlinSourceSet) {
+    internal val actions = mutableListOf<KotlinSourceSet.() -> Unit>()
+    internal val sourceSet: KotlinSourceSet by lazy { resolve().apply { actions.forEach { it(this) } } }
+}
+
 class KotlinMultiplatformSourceSetsScope(
     p: Project,
     private val extension: KotlinMultiplatformExtension,
-    set: NamedDomainObjectContainer<KotlinSourceSet>
+    private val set: NamedDomainObjectContainer<KotlinSourceSet>
 ) : KotlinSourceSetsScope(p, set) {
     val commonMain: KotlinSourceSet by lazy { with(extension) { set.commonMain.get() } }
     val commonTest: KotlinSourceSet by lazy { with(extension) { set.commonTest.get() } }
-    val nativeMain: KotlinSourceSet by lazy { with(extension) { set.nativeMain.get() } }
-    val nativeTest: KotlinSourceSet by lazy { with(extension) { set.nativeTest.get() } }
+    val nativeMain = NativeSourceSetReference { set.maybeCreate("nativeMain") }
+    val nativeTest = NativeSourceSetReference { set.maybeCreate("nativeTest") }
     val androidMain: KotlinSourceSet by lazy { with(extension) { set.androidMain.get() } }
     val androidTest: KotlinSourceSet by lazy { set.getByName("androidHostTest") }
     val appleMain: KotlinSourceSet by lazy { with(extension) { set.appleMain.get() } }
@@ -66,12 +71,55 @@ class KotlinMultiplatformSourceSetsScope(
     val wasmJsMain: KotlinSourceSet by lazy { with(extension) { set.wasmJsMain.get() } }
     val wasmJsTest: KotlinSourceSet by lazy { with(extension) { set.wasmJsTest.get() } }
 
-    val windowsMain: KotlinSourceSet by lazy { set.getByName("windowsMain") }
-    val windowsTest: KotlinSourceSet by lazy { set.getByName("windowsTest") }
-    val linuxMain: KotlinSourceSet by lazy { set.getByName("linuxMain") }
-    val linuxTest: KotlinSourceSet by lazy { set.getByName("linuxTest") }
-    val macosMain: KotlinSourceSet by lazy { set.getByName("macosMain") }
-    val macosTest: KotlinSourceSet by lazy { set.getByName("macosTest") }
+    private val desktopSources = mutableMapOf<String, NativeSourceSetReference>()
+    val windowsMain = desktopSource("windowsMain")
+    val windowsTest = desktopSource("windowsTest")
+    val linuxMain = desktopSource("linuxMain")
+    val linuxTest = desktopSource("linuxTest")
+    val macosMain = desktopSource("macosMain")
+    val macosTest = desktopSource("macosTest")
+
+    private val nativeParents = mutableListOf<() -> Unit>()
+
+    private fun desktopSource(name: String): NativeSourceSetReference =
+        NativeSourceSetReference { set.getByName(name) }.also { desktopSources[name] = it }
+
+    operator fun NativeSourceSetReference.invoke(vararg parents: KotlinSourceSet, block: KotlinSourceSet.() -> Unit = {}) {
+        actions += {
+            parents.forEach { dependsOn(it) }
+            block()
+        }
+    }
+
+    operator fun NativeSourceSetReference.invoke(parent: NativeSourceSetReference, vararg parents: KotlinSourceSet, block: KotlinSourceSet.() -> Unit = {}) {
+        actions += {
+            dependsOn(parent.sourceSet)
+            parents.forEach { dependsOn(it) }
+            block()
+        }
+    }
+
+    operator fun KotlinSourceSet.invoke(parent: NativeSourceSetReference, vararg parents: KotlinSourceSet, block: KotlinSourceSet.() -> Unit = {}) {
+        nativeParents += {
+            dependsOn(parent.sourceSet)
+            parents.forEach { dependsOn(it) }
+            block()
+        }
+    }
+
+    operator fun List<KotlinSourceSet>.invoke(parent: NativeSourceSetReference, vararg parents: KotlinSourceSet, block: KotlinSourceSet.() -> Unit = {}) {
+        for (source in this) source(parent, *parents, block = block)
+    }
+
+    internal fun configureNativeSources() {
+        nativeParents.forEach { it() }
+        for (target in extension.targets.withType(KotlinNativeTarget::class.java)) {
+            for (compilation in target.compilations) {
+                val source = desktopSources[compilation.defaultSourceSet.name] ?: continue
+                if (source.actions.isNotEmpty()) source.sourceSet
+            }
+        }
+    }
 
     val skikoMain: KotlinSourceSet by lazy { set.maybeCreate("skikoMain") }
     val skikoTest: KotlinSourceSet by lazy { set.maybeCreate("skikoTest") }
@@ -87,7 +135,7 @@ class KotlinMultiplatformSourceSetsScope(
 
 open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExtension>() {
     /** Whether this module may register its requested desktop Kotlin/Native targets. */
-    val nativeDesktopTargetsEnabled: Boolean
+    private val nativeDesktopTargetsEnabled: Boolean
         get() = defaults.native.composeEnabled || !owner.pluginManager.hasPlugin("love.yinlin.native-bridge")
 
     internal val interopSettings = KotlinMultiplatformInterop()
@@ -289,6 +337,12 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
     internal fun KotlinNativeTarget.native() { nativeBlock(this) }
 
     final override fun Project.build(extension: KotlinMultiplatformExtension) {
+        if (defaults.native.composeDesktopOnly) {
+            check(pluginManager.hasPlugin("love.yinlin.native-bridge") && !iosTarget && !desktopTarget && !webTarget &&
+                extensions.findByType<KotlinMultiplatformAndroidLibraryTarget>() == null && (windowsTarget || linuxTarget || macosTarget)) {
+                "$path declares native-compose-desktop in rachel-targets and must only enable bridged desktop Native targets"
+            }
+        }
         val exportResources = hasKMPResources
 
         composeDesktopPackageBlock?.takeIf { nativeDesktopTargetsEnabled }?.let { block ->
@@ -485,7 +539,10 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
             }
 
             // SourceSet
-            KotlinMultiplatformSourceSetsScope(this@build, extension, sourceSets).source()
+            KotlinMultiplatformSourceSetsScope(this@build, extension, sourceSets).apply {
+                source()
+                configureNativeSources()
+            }
 
             action()
         }
