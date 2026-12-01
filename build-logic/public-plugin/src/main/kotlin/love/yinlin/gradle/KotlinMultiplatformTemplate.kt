@@ -600,7 +600,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
 
                             modules(*dpkg.jvmModules.toTypedArray())
 
-                            stripJreFonts = dpkg.useJreFonts
+                            stripJreFonts = !dpkg.useJreFonts
 
                             appResourcesRootDir.set(project.packageResourcesDir)
 
