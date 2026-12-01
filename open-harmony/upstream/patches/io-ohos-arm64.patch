@@ -1,0 +1,131 @@
+diff --git a/core/native/src/files/FileSystemNative.kt b/core/native/src/files/FileSystemNative.kt
+--- a/core/native/src/files/FileSystemNative.kt
++++ b/core/native/src/files/FileSystemNative.kt
+@@ -10,7 +10,7 @@
+ import kotlinx.io.IOException
+ import kotlinx.io.RawSink
+ import kotlinx.io.RawSource
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
+ @OptIn(ExperimentalForeignApi::class)
+ public actual val SystemFileSystem: FileSystem = object : SystemFileSystemImpl() {
+diff --git a/core/native/src/files/PathsNative.kt b/core/native/src/files/PathsNative.kt
+--- a/core/native/src/files/PathsNative.kt
++++ b/core/native/src/files/PathsNative.kt
+@@ -10,7 +10,10 @@
+ import kotlinx.cinterop.*
+ import kotlinx.io.*
+ import kotlinx.io.unsafe.UnsafeBufferOperations
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
++internal val errno: Int
++    get() = posixErrno()
++
+ /*
+  * The very base skeleton just to play around
+diff --git a/core/nativeNonAndroid/src/files/FileSystemNativeNonAndroid.kt b/core/nativeNonAndroid/src/files/FileSystemNativeNonAndroid.kt
+--- a/core/nativeNonAndroid/src/files/FileSystemNativeNonAndroid.kt
++++ b/core/nativeNonAndroid/src/files/FileSystemNativeNonAndroid.kt
+@@ -10,15 +10,14 @@
+ import kotlinx.cinterop.get
+ import kotlinx.cinterop.toKString
+ import kotlinx.io.IOException
+-import platform.posix.DIR
+-import platform.posix.closedir
+-import platform.posix.errno
+-import platform.posix.strerror
++import platform.harmony.posix.DIR
++import platform.harmony.posix.closedir
++import platform.harmony.posix.strerror
+ 
+ @OptIn(ExperimentalForeignApi::class)
+ internal actual class OpaqueDirEntry(private val dir: CPointer<DIR>) : AutoCloseable {
+     actual fun readdir(): String? {
+-        val entry = platform.posix.readdir(dir) ?: return null
++        val entry = platform.harmony.posix.readdir(dir) ?: return null
+         return entry[0].d_name.toKString()
+     }
+ 
+@@ -33,7 +32,7 @@
+ 
+ @OptIn(ExperimentalForeignApi::class)
+ internal actual fun opendir(path: String): OpaqueDirEntry {
+-    val dirent = platform.posix.opendir(path)
++    val dirent = platform.harmony.posix.opendir(path)
+     if (dirent != null) return OpaqueDirEntry(dirent)
+ 
+     val err = errno
+diff --git a/core/nativeNonApple/src/files/FileSystemNativeNonApple.kt b/core/nativeNonApple/src/files/FileSystemNativeNonApple.kt
+--- a/core/nativeNonApple/src/files/FileSystemNativeNonApple.kt
++++ b/core/nativeNonApple/src/files/FileSystemNativeNonApple.kt
+@@ -7,7 +7,7 @@
+ 
+ import kotlinx.cinterop.*
+ import kotlinx.io.IOException
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
+ @OptIn(ExperimentalForeignApi::class, UnsafeNumber::class)
+ internal actual fun metadataOrNullImpl(path: Path): FileMetadata? {
+diff --git a/core/nativeNonMingw/src/files/FileSystemNativeNonMingw.kt b/core/nativeNonMingw/src/files/FileSystemNativeNonMingw.kt
+--- a/core/nativeNonMingw/src/files/FileSystemNativeNonMingw.kt
++++ b/core/nativeNonMingw/src/files/FileSystemNativeNonMingw.kt
+@@ -5,7 +5,9 @@
+ 
+ package kotlinx.io.files
+ 
+-import platform.posix.O_CLOEXEC
++import kotlinx.cinterop.ExperimentalForeignApi
++import platform.harmony.posix.O_CLOEXEC
+ 
++@OptIn(ExperimentalForeignApi::class)
+ internal actual val DefaultOpenFlags: Int
+     get() = O_CLOEXEC
+diff --git a/core/unix/src/files/FileSystemUnix.kt b/core/unix/src/files/FileSystemUnix.kt
+--- a/core/unix/src/files/FileSystemUnix.kt
++++ b/core/unix/src/files/FileSystemUnix.kt
+@@ -12,17 +12,7 @@
+ import kotlinx.cinterop.convert
+ import kotlinx.cinterop.toKString
+ import kotlinx.io.IOException
+-import platform.posix.*
+-
+-// TMPDIR is unset in most containers, systemd units and CI runners;
+-// an empty fallback made every temporary path resolve against the filesystem root.
+-public actual val SystemTemporaryDirectory: Path
+-    get(): Path {
+-        val envValue = getenv("TMPDIR")?.toKString()?.ifBlank { null }
+-            ?: getenv("TMP")?.toKString()?.ifBlank { null }
+-            ?: "/tmp"
+-        return Path(envValue)
+-    }
++import platform.harmony.posix.*
+ 
+ internal actual fun atomicMoveImpl(source: Path, destination: Path) {
+     if (rename(source.path, destination.path) != 0) {
+diff --git a/core/linux/src/files/FileSystemLinux.kt b/core/harmony/src/files/FileSystemHarmony.kt
+rename from core/linux/src/files/FileSystemLinux.kt
+rename to core/harmony/src/files/FileSystemHarmony.kt
+--- a/core/linux/src/files/FileSystemLinux.kt
++++ b/core/harmony/src/files/FileSystemHarmony.kt
+@@ -9,8 +9,8 @@
+ import kotlinx.cinterop.cstr
+ import kotlinx.cinterop.memScoped
+ import kotlinx.cinterop.toKString
+-import platform.posix.__xpg_basename
+-import platform.posix.dirname
++import platform.harmony.posix.basename
++import platform.harmony.posix.dirname
+ 
+ @OptIn(ExperimentalForeignApi::class)
+ internal actual fun dirnameImpl(path: String): String {
+@@ -25,6 +25,6 @@
+ @OptIn(ExperimentalForeignApi::class)
+ internal actual fun basenameImpl(path: String): String {
+     memScoped {
+-        return __xpg_basename(path.cstr.ptr)?.toKString() ?: ""
++        return basename(path.cstr.ptr)?.toKString() ?: ""
+     }
+ }

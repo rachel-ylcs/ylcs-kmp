@@ -12,7 +12,8 @@ val mac = os.startsWith("mac")
 val exe = if (win) ".exe" else ""
 val reports = mutableListOf<String>()
 val extras = gradle.extensions.extraProperties
-val nativeCompose = !extras.has("rachel.native.compose") || extras.get("rachel.native.compose") == true
+val nativeCompose = extras.get("rachel.native.compose") as Boolean
+val harmony = extras.get("rachel.harmony") as Boolean
 
 fun report(name: String, value: String?, hint: String = "", required: Boolean = true) {
     if (value != null) reports.add("[PASS] $name — $value")
@@ -102,6 +103,12 @@ val sdk = listOfNotNull(
 ).firstOrNull { it.isDirectory && File(it, "platforms").isDirectory }
 report("Android SDK", sdk?.let { "${it.absolutePath} (sdk.dir=${props.getProperty("sdk.dir") ?: "未设置"}, ANDROID_HOME=${env["ANDROID_HOME"] ?: "未设置"})" }, "未找到有效 SDK；检查 local.properties 的 sdk.dir 或 ANDROID_HOME")
 val android = sdk!!
+
+// # 4-1 : OpenHarmony Native SDK
+if (harmony) {
+    props.getProperty("harmony.sdk.dir")?.let { extras.set("harmony.sdk.dir", it) }
+    apply(from = settingsDir.resolve("open-harmony/gradle/environment-check.settings.gradle.kts"))
+}
 
 // # 4-2 : g++ / clang ++
 if (linux && nativeCompose) report("Linux C++ 编译器", (locate("g++") ?: locate("clang++"))?.absolutePath, "未找到 g++/clang++；安装 Ubuntu C++ 工具链")

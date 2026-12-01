@@ -11,7 +11,11 @@ plugins {
 
 apply(from = "gradle/environment-check.settings.gradle.kts")
 
+val nativeCompose = localProperties.nativeCompose
 nativeComposeMaintainer()
+if (localProperties.harmony) includeBuild("open-harmony/verification") {
+    name = "harmony-verification"
+}
 
 repository {
     name = "ylcs-kmp"
@@ -181,7 +185,7 @@ repository {
 
             module("cs", "mod", "third-party")
             module("gallery", "modern-screen")
-            if (localProperties.nativeCompose) {
+            if (nativeCompose) {
                 module("mod-manager")
                 module("native-desktop-app")
             }

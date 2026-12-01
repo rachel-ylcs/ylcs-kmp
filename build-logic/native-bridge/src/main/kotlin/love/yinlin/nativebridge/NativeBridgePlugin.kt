@@ -27,7 +27,8 @@ class NativeBridgePlugin : Plugin<Project> {
         val application = project.extensions.create("nativeApplication", NativeApplicationExtension::class.java)
         application.baseName.convention(project.name)
         val extras = project.gradle.extensions.extraProperties
-        if (extras.has("rachel.native.compose") && extras.get("rachel.native.compose") == false) {
+        val nativeCompose = !extras.has("rachel.native.compose") || extras.get("rachel.native.compose") == true
+        if (!nativeCompose) {
             bridge.localSdlSource.disallowChanges()
             return
         }

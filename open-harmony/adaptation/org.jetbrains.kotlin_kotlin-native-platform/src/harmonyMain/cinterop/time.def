@@ -1,0 +1,4 @@
+headers = BasicServicesKit/time_service.h
+headerFilter = BasicServicesKit/time_service.h
+package = platform.harmony.time
+linkerOpts = -ltime_service_ndk

@@ -1,0 +1,5 @@
+headers = dirent.h errno.h fcntl.h libgen.h pthread.h stdio.h stdlib.h string.h sys/stat.h time.h unistd.h
+headerFilter = bits/dirent.h bits/errno.h bits/fcntl.h bits/stat.h dirent.h errno.h fcntl.h libgen.h pthread.h stdio.h stdlib.h string.h sys/stat.h time.h unistd.h
+package = platform.harmony.posix
+---
+static inline int posixErrno(void) { return errno; }

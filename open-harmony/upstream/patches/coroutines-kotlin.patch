@@ -1,0 +1,39 @@
+diff --git a/kotlinx-coroutines-core/common/src/channels/BufferedChannel.kt b/kotlinx-coroutines-core/common/src/channels/BufferedChannel.kt
+--- a/kotlinx-coroutines-core/common/src/channels/BufferedChannel.kt
++++ b/kotlinx-coroutines-core/common/src/channels/BufferedChannel.kt
+@@ -89,6 +89,10 @@
+     private val sendSegment: AtomicRef<ChannelSegment<E>>
+     private val receiveSegment: AtomicRef<ChannelSegment<E>>
+     private val bufferEndSegment: AtomicRef<ChannelSegment<E>>
+ 
++    // Keep Native AtomicFU field intrinsics in this file when sendImpl is inlined into a subclass.
++    private fun sendSegmentSnapshot() = sendSegment.value
++    private fun incrementSendersAndReadCloseStatus() = sendersAndCloseStatus.getAndIncrement()
++
+     init {
+         @Suppress("LeakingThis")
+@@ -267,11 +271,11 @@
+     ): R {
+         // Read the segment reference before the counter increment;
+         // it is crucial to be able to find the required segment later.
+-        var segment = sendSegment.value
++        var segment = sendSegmentSnapshot()
+         while (true) {
+             // Atomically increment the `senders` counter and obtain the
+             // value right before the increment along with the close status.
+-            val sendersAndCloseStatusCur = sendersAndCloseStatus.getAndIncrement()
++            val sendersAndCloseStatusCur = incrementSendersAndReadCloseStatus()
+             val s = sendersAndCloseStatusCur.sendersCounter
+             // Is this channel already closed? Keep the information.
+             val closed = sendersAndCloseStatusCur.isClosedForSend0
+diff --git a/kotlinx-coroutines-core/common/src/channels/Deprecated.kt b/kotlinx-coroutines-core/common/src/channels/Deprecated.kt
+--- a/kotlinx-coroutines-core/common/src/channels/Deprecated.kt
++++ b/kotlinx-coroutines-core/common/src/channels/Deprecated.kt
+@@ -656,6 +656,6 @@
+ public fun <E> CoroutineScope.produce(
+     context: Job,
+     capacity: Int = Channel.RENDEZVOUS,
+-    @BuilderInference block: suspend ProducerScope<E>.() -> Unit
++    block: suspend ProducerScope<E>.() -> Unit
+ ): ReceiveChannel<E> =
+     produce(context as CoroutineContext, capacity, block)

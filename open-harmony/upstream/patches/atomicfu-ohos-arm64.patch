@@ -1,0 +1,37 @@
+diff --git a/atomicfu/src/nativeMain/kotlin/kotlinx/atomicfu/locks/NativeParkingUtils.kt b/atomicfu/src/nativeMain/kotlin/kotlinx/atomicfu/locks/NativeParkingUtils.kt
+--- a/atomicfu/src/nativeMain/kotlin/kotlinx/atomicfu/locks/NativeParkingUtils.kt
++++ b/atomicfu/src/nativeMain/kotlin/kotlinx/atomicfu/locks/NativeParkingUtils.kt
+@@ -1,6 +1,6 @@
+ package kotlinx.atomicfu.locks
+ 
+-import platform.posix.strerror
++import platform.harmony.posix.strerror
+ 
+ internal inline fun callAndVerify(expectedReturn: Int = 0, block: () -> Int) = block().also {
+         check(it == expectedReturn) {
+diff --git a/atomicfu/src/nativeUnixLikeMain/kotlin/kotlinx/atomicfu/locks/PosixParkingDelegator.kt b/atomicfu/src/nativeUnixLikeMain/kotlin/kotlinx/atomicfu/locks/PosixParkingDelegator.kt
+--- a/atomicfu/src/nativeUnixLikeMain/kotlin/kotlinx/atomicfu/locks/PosixParkingDelegator.kt
++++ b/atomicfu/src/nativeUnixLikeMain/kotlin/kotlinx/atomicfu/locks/PosixParkingDelegator.kt
+@@ -1,7 +1,7 @@
+ package kotlinx.atomicfu.locks
+ 
+ import kotlinx.cinterop.*
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
+ @OptIn(ExperimentalForeignApi::class, UnsafeNumber::class)
+ internal actual object ParkingDelegator {
+diff --git a/atomicfu/src/linuxMain/kotlin/kotlinx/atomicfu/locks/NativeMutexNode.kt b/atomicfu/src/harmonyMain/kotlin/kotlinx/atomicfu/locks/NativeMutexNode.kt
+rename from atomicfu/src/linuxMain/kotlin/kotlinx/atomicfu/locks/NativeMutexNode.kt
+rename to atomicfu/src/harmonyMain/kotlin/kotlinx/atomicfu/locks/NativeMutexNode.kt
+--- a/atomicfu/src/linuxMain/kotlin/kotlinx/atomicfu/locks/NativeMutexNode.kt
++++ b/atomicfu/src/harmonyMain/kotlin/kotlinx/atomicfu/locks/NativeMutexNode.kt
+@@ -8,7 +8,7 @@
+ import kotlinx.cinterop.ExperimentalForeignApi
+ import kotlinx.cinterop.alloc
+ import kotlinx.cinterop.ptr
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
+ @OptIn(ExperimentalForeignApi::class)
+ internal actual class NativeMutexNode {

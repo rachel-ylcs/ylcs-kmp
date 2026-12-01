@@ -1,0 +1,6 @@
+/vendor/
+/build/
+/.gradle/
+/.kotlin/
+**/.hvigor/
+**/oh_modules/

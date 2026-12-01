@@ -1,0 +1,66 @@
+diff --git a/core/androidNative/src/internal/TzdbBionic.kt b/core/tzfile/src/internal/TzdbOpenHarmony.kt
+rename from core/androidNative/src/internal/TzdbBionic.kt
+rename to core/tzfile/src/internal/TzdbOpenHarmony.kt
+--- a/core/androidNative/src/internal/TzdbBionic.kt
++++ b/core/tzfile/src/internal/TzdbOpenHarmony.kt
+@@ -9,7 +9,7 @@
+ 
+ package kotlinx.datetime.internal
+ 
+-private class TzdbBionic(private val rules: Map<String, Entry>) : TimeZoneDatabase {
++private class TzdbOpenHarmony(private val rules: Map<String, Entry>) : TimeZoneDatabase {
+     override fun rulesForId(id: String): TimeZoneRulesCommon =
+         rules[id]?.readRules() ?: throw IllegalStateException("Unknown time zone $id")
+ 
+@@ -20,25 +20,23 @@
+     }
+ }
+ 
+-// see https://android.googlesource.com/platform/bionic/+/master/libc/tzcode/bionic.cpp for the format
+-internal fun TzdbBionic(): TimeZoneDatabase = TzdbBionic(buildMap<String, TzdbBionic.Entry> {
+-    for (path in listOf(
+-        Path.fromString("/system/usr/share/zoneinfo/tzdata"), // immutable fallback tzdb
+-        Path.fromString("/apex/com.android.tzdata/etc/tz/tzdata"), // an up-to-date tzdb, may not exist
+-    )) {
++// OpenHarmony keeps the Bionic header and TZif payloads but omits the index entry's raw UTC offset.
++private const val INDEX_ENTRY_SIZE = 48
++
++internal fun TzdbOpenHarmony(paths: List<Path>): TimeZoneDatabase = TzdbOpenHarmony(buildMap<String, TzdbOpenHarmony.Entry> {
++    for (path in paths) {
+         // be careful to only read each file a single time and keep many references to the same ByteArray in memory.
+         val content = path.readBytes() ?: continue // this file does not exist
+         val header = BionicTzdbHeader.parse(content)
+         val indexSize = header.data_offset - header.index_offset
+-        check(indexSize % 52 == 0) { "Invalid index size: $indexSize (must be a multiple of 52)" }
++        check(indexSize % INDEX_ENTRY_SIZE == 0) { "Invalid OpenHarmony time zone index size: $indexSize" }
+         val reader = BinaryDataReader(content, header.index_offset)
+-        repeat(indexSize / 52) {
++        repeat(indexSize / INDEX_ENTRY_SIZE) {
+             val name = reader.readNullTerminatedUtf8String(40)
+             val start = reader.readInt()
+             val length = reader.readInt()
+-            reader.readInt() // unused
+             // intentionally overwrite the older entries
+-            put(name, TzdbBionic.Entry(content, header.data_offset + start, length))
++            put(name, TzdbOpenHarmony.Entry(content, header.data_offset + start, length))
+         }
+     }
+ })
+diff --git a/core/tzfile/src/internal/filesystem.kt b/core/tzfile/src/internal/filesystem.kt
+--- a/core/tzfile/src/internal/filesystem.kt
++++ b/core/tzfile/src/internal/filesystem.kt
+@@ -7,7 +7,7 @@
+ package kotlinx.datetime.internal
+ 
+ import kotlinx.cinterop.*
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
+ internal class Path(val isAbsolute: Boolean, val components: List<String>) {
+     override fun toString(): String = buildString {
+@@ -49,4 +49,4 @@
+ }
+ 
+ private val errnoString
+-    get() = strerror(errno)?.toKString() ?: "Unknown error"
++    get() = strerror(posixErrno())?.toKString() ?: "Unknown error"

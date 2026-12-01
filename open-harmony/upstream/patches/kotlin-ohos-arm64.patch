@@ -1,0 +1,351 @@
+diff --git a/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/llvm/LlvmAttributes.kt b/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/llvm/LlvmAttributes.kt
+index a367966e8..430034f14 100644
+--- a/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/llvm/LlvmAttributes.kt
++++ b/kotlin-native/backend.native/compiler/ir/backend.native/src/org/jetbrains/kotlin/backend/konan/llvm/LlvmAttributes.kt
+@@ -42,7 +42,7 @@ private fun shouldEnforceFramePointer(context: NativeBackendContext): Boolean {
+ 
+     return when (context.config.target.family) {
+         Family.OSX, Family.IOS, Family.WATCHOS, Family.TVOS -> context.shouldContainLocationDebugInfo()
+-        Family.LINUX, Family.MINGW, Family.ANDROID -> false
++        Family.LINUX, Family.MINGW, Family.ANDROID, Family.OHOS -> false
+     }
+ }
+ 
+diff --git a/kotlin-native/build-tools/build.gradle.kts b/kotlin-native/build-tools/build.gradle.kts
+index 275cf710d..cdd7299db 100644
+--- a/kotlin-native/build-tools/build.gradle.kts
++++ b/kotlin-native/build-tools/build.gradle.kts
+@@ -26,7 +26,15 @@ dependencies {
+ 
+     implementation("org.jetbrains.kotlin:kotlin-reflect:$embeddedKotlinVersion") { isTransitive = false }
+     implementation(kotlinBuildHelpers())
+-    implementation("org.jetbrains.kotlin:kotlin-native-utils:${project.bootstrapKotlinVersion}")
++    val ohosNativeUtils = providers.gradleProperty("ohosNativeUtils").orNull
++    if (ohosNativeUtils == null) {
++        implementation("org.jetbrains.kotlin:kotlin-native-utils:${project.bootstrapKotlinVersion}")
++    } else {
++        implementation(files(ohosNativeUtils))
++        configurations.configureEach {
++            exclude(group = "org.jetbrains.kotlin", module = "kotlin-native-utils")
++        }
++    }
+ 
+     // To build Konan Gradle plugin
+     implementation("org.jetbrains.kotlin:kotlin-gradle-plugin:${project.bootstrapKotlinVersion}")
+diff --git a/kotlin-native/konan/konan.properties b/kotlin-native/konan/konan.properties
+index fbd4c20fb..94805c2e6 100644
+--- a/kotlin-native/konan/konan.properties
++++ b/kotlin-native/konan/konan.properties
+@@ -638,6 +638,19 @@ targetSysRoot.android_arm32 = target-sysroot-1-android_ndk
+ linkerKonanFlags.android_arm32 = -lm -lc++_static -lc++abi -landroid -llog -latomic
+ 
+ 
++# OpenHarmony ARM64. OHOS_NATIVE_SDK supplies the target sysroot and SDK driver.
++targetTriple.ohos_arm64 = aarch64-unknown-linux-ohos
++targetCpu.ohos_arm64 = generic
++clangFlags.ohos_arm64 = -cc1 -emit-obj -disable-llvm-passes -x ir
++clangNooptFlags.ohos_arm64 = -O1
++clangOptFlags.ohos_arm64 = -O3 -ffunction-sections
++clangDebugFlags.ohos_arm64 = -O0
++dynamicLibraryRelocationMode.ohos_arm64 = pic
++staticLibraryRelocationMode.ohos_arm64 = pic
++linkerKonanFlags.ohos_arm64 = -Wl,--no-undefined -lm
++linkerOptimizationFlags.ohos_arm64 = -Wl,--gc-sections
++linkerNoDebugFlags.ohos_arm64 = -Wl,-S
++
+ # Android ARM64, based on NDK.
+ targetToolchain.macos_x64-android_arm64 = target-toolchain-2-osx-android_ndk
+ dependencies.macos_x64-android_arm64 = \
+diff --git a/kotlin-native/runtime/build.gradle.kts b/kotlin-native/runtime/build.gradle.kts
+index 14937062c..7d8615516 100644
+--- a/kotlin-native/runtime/build.gradle.kts
++++ b/kotlin-native/runtime/build.gradle.kts
+@@ -235,7 +235,7 @@ bitcode {
+                 TargetArchitecture.X86, TargetArchitecture.ARM32 -> 32
+             }
+             val useMachO = target.family.isAppleFamily
+-            val useElf = target.family in listOf(Family.LINUX, Family.ANDROID)
++            val useElf = target.binaryFormat() == BinaryFormat.ELF
+ 
+             sourceSets {
+                 main {
+@@ -657,13 +657,17 @@ tasks.named("clean", Delete::class) {
+ 
+ // region: Stdlib
+ 
+-val nativeBootstrapDistribution = registerNativeBootstrapDistribution()
++val stdlibCompilerRoot = if (providers.gradleProperty("ohosNativeUtils").isPresent) {
++    layout.dir(providers.gradleProperty("konan.home").map(::File))
++} else {
++    registerNativeBootstrapDistribution().map { it.root }
++}
+ 
+ val stdlibBuildTask = tasks.register("stdlibBuildTask", KonanCompileTask::class) {
+     group = BasePlugin.BUILD_GROUP
+     description = "Build the Kotlin/Native standard library"
+ 
+-    this.compilerDistributionRoot.set(nativeBootstrapDistribution.map { it.root })
++    this.compilerDistributionRoot.set(stdlibCompilerRoot)
+ 
+     this.outputDirectory.set(
+             layout.buildDirectory.dir("stdlib/${HostManager.hostName}/stdlib")
+diff --git a/kotlin-native/runtime/src/main/cpp/Porting.cpp b/kotlin-native/runtime/src/main/cpp/Porting.cpp
+index 9d5bb8688..f768173de 100644
+--- a/kotlin-native/runtime/src/main/cpp/Porting.cpp
++++ b/kotlin-native/runtime/src/main/cpp/Porting.cpp
+@@ -246,7 +246,7 @@ NO_EXTERNAL_CALLS_CHECK uintptr_t currentThreadId() {
+         RuntimeCheck(*(reinterpret_cast<int32_t*>(&tid) + 1) == 0, "Thread id does not fit in a pointer");
+     }
+     return tid;
+-#elif KONAN_ANDROID
++#elif KONAN_ANDROID || KONAN_OHOS
+     return gettid();
+ #elif KONAN_LINUX
+     return gettid();
+diff --git a/kotlin-native/runtime/src/main/cpp/Random.cpp b/kotlin-native/runtime/src/main/cpp/Random.cpp
+index 1469a38a8..08e188c86 100644
+--- a/kotlin-native/runtime/src/main/cpp/Random.cpp
++++ b/kotlin-native/runtime/src/main/cpp/Random.cpp
+@@ -13,6 +13,9 @@
+ #include <unistd.h>
+ #include <sys/syscall.h>
+ #include <errno.h>
++#elif KONAN_OHOS
++#include <sys/random.h>
++#include <errno.h>
+ #elif KONAN_WINDOWS
+ #include <windows.h>
+ #include <bcrypt.h>
+@@ -27,7 +30,7 @@
+ 
+ namespace {
+ 
+-#if KONAN_LINUX || KONAN_WINDOWS
++#if KONAN_LINUX || KONAN_OHOS || KONAN_WINDOWS
+ RUNTIME_NORETURN __attribute__((format(printf, 1, 2))) void throwReadingRandomBytesFailed(const char* format, ...) {
+     va_list args;
+     va_start(args, format);
+@@ -55,10 +58,14 @@ void Kotlin_Uuid_getRandomBytes(KRef byteArray, KInt size) {
+ 
+ #if KONAN_MACOSX || KONAN_IOS || KONAN_TVOS || KONAN_WATCHOS || KONAN_ANDROID
+     arc4random_buf(address, size);
+-#elif KONAN_LINUX
++#elif KONAN_LINUX || KONAN_OHOS
+     long count = 0;
+     while (count < size) {
++#if KONAN_OHOS
++        long ret = getrandom(address + count, size - count, 0);
++#else
+         long ret = syscall(SYS_getrandom, address + count, size - count, 0); // blocking
++#endif
+         if (ret >= 0) {
+             count += ret;
+         } else if (errno != EINTR) { // repeat if interrupted
+diff --git a/kotlin-native/runtime/src/main/cpp/Runtime.cpp b/kotlin-native/runtime/src/main/cpp/Runtime.cpp
+index 8be8712c1..f57e4d35d 100644
+--- a/kotlin-native/runtime/src/main/cpp/Runtime.cpp
++++ b/kotlin-native/runtime/src/main/cpp/Runtime.cpp
+@@ -231,6 +231,8 @@ KInt Konan_Platform_getOsFamily() {
+   return 7;
+ #elif KONAN_WATCHOS
+   return 8;
++#elif KONAN_OHOS
++  return 9;
+ #else
+ #warning "Unknown platform"
+   return 0;
+diff --git a/kotlin-native/runtime/src/main/kotlin/kotlin/native/Platform.kt b/kotlin-native/runtime/src/main/kotlin/kotlin/native/Platform.kt
+index 2d05e7754..6295c7d03 100644
+--- a/kotlin-native/runtime/src/main/kotlin/kotlin/native/Platform.kt
++++ b/kotlin-native/runtime/src/main/kotlin/kotlin/native/Platform.kt
+@@ -21,7 +21,8 @@ public enum class OsFamily {
+     ANDROID,
+     WASM,
+     TVOS,
+-    WATCHOS
++    WATCHOS,
++    OHOS
+ }
+ 
+ /**
+diff --git a/native/utils/src/org/jetbrains/kotlin/konan/target/ClangArgs.kt b/native/utils/src/org/jetbrains/kotlin/konan/target/ClangArgs.kt
+index ac40df1af..a9302e4bf 100644
+--- a/native/utils/src/org/jetbrains/kotlin/konan/target/ClangArgs.kt
++++ b/native/utils/src/org/jetbrains/kotlin/konan/target/ClangArgs.kt
+@@ -165,6 +165,9 @@ sealed class ClangArgs(
+      * Clang args for C++ compilation.
+      */
+     val clangXXArgs: Array<String> = clangArgs + when (configurables) {
++        is OhosConfigurables -> arrayOf(
++                "-nostdinc++", "-isystem", "$absoluteTargetToolchain/include/libcxx-ohos/include/c++/v1"
++        )
+         is AppleConfigurables -> arrayOf(
+                 "-stdlib=libc++"
+         )
+diff --git a/native/utils/src/org/jetbrains/kotlin/konan/target/Configurables.kt b/native/utils/src/org/jetbrains/kotlin/konan/target/Configurables.kt
+index 0907a42e0..8b982bc75 100644
+--- a/native/utils/src/org/jetbrains/kotlin/konan/target/Configurables.kt
++++ b/native/utils/src/org/jetbrains/kotlin/konan/target/Configurables.kt
+@@ -133,3 +133,13 @@ interface GccConfigurables : Configurables, ClangFlags {
+ }
+ 
+ interface AndroidConfigurables : Configurables, ClangFlags
++
++interface OhosConfigurables : Configurables, ClangFlags {
++    val sdkRoot: String
++        get() = requireNotNull(System.getenv("OHOS_NATIVE_SDK")?.takeIf(String::isNotBlank)) {
++            "Set OHOS_NATIVE_SDK to the OpenHarmony Native SDK directory."
++        }
++
++    override val absoluteTargetSysRoot get() = "$sdkRoot/sysroot"
++    override val absoluteTargetToolchain get() = "$sdkRoot/llvm"
++}
+diff --git a/native/utils/src/org/jetbrains/kotlin/konan/target/ConfigurablesImpl.kt b/native/utils/src/org/jetbrains/kotlin/konan/target/ConfigurablesImpl.kt
+index d89b75d4c..a9396a649 100644
+--- a/native/utils/src/org/jetbrains/kotlin/konan/target/ConfigurablesImpl.kt
++++ b/native/utils/src/org/jetbrains/kotlin/konan/target/ConfigurablesImpl.kt
+@@ -29,6 +29,9 @@ class GccConfigurablesImpl(target: KonanTarget, properties: Properties, dependen
+ class AndroidConfigurablesImpl(target: KonanTarget, properties: Properties, dependenciesRoot: String?, progressCallback: ProgressCallback) : AndroidConfigurables,
+     KonanPropertiesLoader(target, properties, dependenciesRoot, progressCallback = progressCallback)
+ 
++class OhosConfigurablesImpl(target: KonanTarget, properties: Properties, dependenciesRoot: String?, progressCallback: ProgressCallback) : OhosConfigurables,
++    KonanPropertiesLoader(target, properties, dependenciesRoot, progressCallback = progressCallback)
++
+ fun loadConfigurables(
+     target: KonanTarget,
+     properties: Properties,
+@@ -43,5 +46,7 @@ fun loadConfigurables(
+ 
+     Family.ANDROID -> AndroidConfigurablesImpl(target, properties, dependenciesRoot, progressCallback)
+ 
++    Family.OHOS -> OhosConfigurablesImpl(target, properties, dependenciesRoot, progressCallback)
++
+     Family.MINGW -> MingwConfigurablesImpl(target, properties, dependenciesRoot, progressCallback)
+ }
+diff --git a/native/utils/src/org/jetbrains/kotlin/konan/target/Family.kt b/native/utils/src/org/jetbrains/kotlin/konan/target/Family.kt
+index 0a1d7ff5a..79cd7f62e 100644
+--- a/native/utils/src/org/jetbrains/kotlin/konan/target/Family.kt
++++ b/native/utils/src/org/jetbrains/kotlin/konan/target/Family.kt
+@@ -18,7 +18,8 @@ enum class Family(
+     WATCHOS("kexe", "lib", "dylib", "lib", "a"),
+     LINUX("kexe", "lib", "so", "lib", "a"),
+     MINGW("exe", "", "dll", "lib", "a"),
+-    ANDROID("kexe", "lib", "so", "lib", "a");
++    ANDROID("kexe", "lib", "so", "lib", "a"),
++    OHOS("kexe", "lib", "so", "lib", "a");
+ 
+     val isAppleFamily: Boolean
+         get() = this == OSX || this == IOS || this == TVOS || this == WATCHOS
+diff --git a/native/utils/src/org/jetbrains/kotlin/konan/target/HostManager.kt b/native/utils/src/org/jetbrains/kotlin/konan/target/HostManager.kt
+index 5884dde29..5fbd6dbb4 100644
+--- a/native/utils/src/org/jetbrains/kotlin/konan/target/HostManager.kt
++++ b/native/utils/src/org/jetbrains/kotlin/konan/target/HostManager.kt
+@@ -75,7 +75,7 @@ open class HostManager() {
+ 
+     val enabledByHost: Map<KonanTarget, Set<KonanTarget>> = mapOf(
+         LINUX_X64 to commonTargets,
+-        MINGW_X64 to commonTargets,
++        MINGW_X64 to commonTargets + OHOS_ARM64,
+         MACOS_ARM64 to commonTargets + appleTargets
+     )
+ 
+diff --git a/native/utils/src/org/jetbrains/kotlin/konan/target/KonanTarget.kt b/native/utils/src/org/jetbrains/kotlin/konan/target/KonanTarget.kt
+index ad513ff5f..88a02a301 100644
+--- a/native/utils/src/org/jetbrains/kotlin/konan/target/KonanTarget.kt
++++ b/native/utils/src/org/jetbrains/kotlin/konan/target/KonanTarget.kt
+@@ -35,6 +35,8 @@ sealed class KonanTarget(override val name: String, val family: Family, val arch
+     object MACOS_ARM64 : KonanTarget("macos_arm64", Family.OSX, Architecture.ARM64)
+     object LINUX_ARM64 : KonanTarget("linux_arm64", Family.LINUX, Architecture.ARM64)
+ 
++    object OHOS_ARM64 : KonanTarget("ohos_arm64", Family.OHOS, Architecture.ARM64)
++
+     object LINUX_ARM32_HFP : KonanTarget("linux_arm32_hfp", Family.LINUX, Architecture.ARM32)
+ 
+     override fun toString() = name
+@@ -51,7 +53,8 @@ sealed class KonanTarget(override val name: String, val family: Family, val arch
+                 LINUX_X64,
+                 MINGW_X64,
+                 MACOS_X64, MACOS_ARM64,
+-                LINUX_ARM64, LINUX_ARM32_HFP
++                LINUX_ARM64, LINUX_ARM32_HFP,
++                OHOS_ARM64,
+             ).associateBy { it.name }
+         }
+ 
+diff --git a/native/utils/src/org/jetbrains/kotlin/konan/target/KonanTargetExtenstions.kt b/native/utils/src/org/jetbrains/kotlin/konan/target/KonanTargetExtenstions.kt
+index da9de8c30..8418edb63 100644
+--- a/native/utils/src/org/jetbrains/kotlin/konan/target/KonanTargetExtenstions.kt
++++ b/native/utils/src/org/jetbrains/kotlin/konan/target/KonanTargetExtenstions.kt
+@@ -16,7 +16,7 @@ fun KonanTarget.binaryFormat() = when (family) {
+     Family.IOS -> BinaryFormat.MACH_O
+     Family.TVOS -> BinaryFormat.MACH_O
+     Family.OSX -> BinaryFormat.MACH_O
+-    Family.ANDROID -> BinaryFormat.ELF
++    Family.ANDROID, Family.OHOS -> BinaryFormat.ELF
+     Family.LINUX -> BinaryFormat.ELF
+     Family.MINGW -> BinaryFormat.PE_COFF
+ }
+@@ -41,7 +41,7 @@ fun KonanTarget.supportsCoreSymbolication(): Boolean =
+                 KonanTarget.WATCHOS_X64, KonanTarget.WATCHOS_SIMULATOR_ARM64
+         )
+ 
+-fun KonanTarget.supportsGccUnwind(): Boolean = family == Family.ANDROID || family == Family.LINUX
++fun KonanTarget.supportsGccUnwind(): Boolean = family == Family.ANDROID || family == Family.LINUX || family == Family.OHOS
+ // MINGW_X64 target does not support GCC unwind, since its sysroot contains libgcc version < 12 having misfeature, see KT-49240
+ fun KonanTarget.supportsWinAPIUnwind(): Boolean = this is KonanTarget.MINGW_X64
+ 
+diff --git a/native/utils/src/org/jetbrains/kotlin/konan/target/Linker.kt b/native/utils/src/org/jetbrains/kotlin/konan/target/Linker.kt
+index 60f59941b..39d0f9a7a 100644
+--- a/native/utils/src/org/jetbrains/kotlin/konan/target/Linker.kt
++++ b/native/utils/src/org/jetbrains/kotlin/konan/target/Linker.kt
+@@ -227,6 +227,42 @@ class AndroidLinker(targetProperties: AndroidConfigurables)
+     }
+ }
+ 
++class OhosLinker(targetProperties: OhosConfigurables)
++    : LinkerFlags(targetProperties), OhosConfigurables by targetProperties {
++
++    private val clang = "$absoluteTargetToolchain/bin/clang++.exe"
++    private val lld = "$absoluteLlvmHome/bin/ld.lld.exe"
++    private val llvmAr = "$absoluteLlvmHome/bin/llvm-ar.exe"
++
++    override val useCompilerDriverAsLinker: Boolean get() = true
++
++    override fun filterStaticLibraries(binaries: List<String>) = binaries.filter { it.isUnixStaticLib }
++
++    override fun LinkerArguments.finalLinkCommands(): List<Command> {
++        require(sanitizer == null) { "Sanitizers are unsupported on OpenHarmony" }
++        if (kind == LinkerOutputKind.STATIC_LIBRARY) {
++            return llvmArStaticLibraryCommands(llvmAr, executable, objectFiles, staticLibraries, tempFiles)
++        }
++
++        val dynamic = kind == LinkerOutputKind.DYNAMIC_LIBRARY
++        return listOf(Command(clang).apply {
++            +listOf("--target=$targetTriple", "--sysroot=$absoluteTargetSysRoot", "--ld-path=$lld", "-stdlib=libc++")
++            +listOf("-o", executable)
++            if (dynamic) {
++                +listOf("-shared", "-Wl,-soname," + Path(executable).name)
++            }
++            +objectFiles
++            if (optimize) +linkerOptimizationFlags
++            if (!debug) +linkerNoDebugFlags
++            if (dynamic) +linkerDynamicFlags
++            +linkerKonanFlags
++            +staticLibraries
++            +dynamicLibraries
++            +linkerArgs
++        })
++    }
++}
++
+ class MacOSBasedLinker(targetProperties: AppleConfigurables)
+     : LinkerFlags(targetProperties), AppleConfigurables by targetProperties {
+ 
+@@ -579,6 +615,7 @@ fun linker(configurables: Configurables): LinkerFlags =
+             is GccConfigurables -> GccBasedLinker(configurables)
+             is AppleConfigurables -> MacOSBasedLinker(configurables)
+             is AndroidConfigurables-> AndroidLinker(configurables)
++            is OhosConfigurables -> OhosLinker(configurables)
+             is MingwConfigurables -> MingwLinker(configurables)
+             else -> error("Unexpected target: ${configurables.target}")
+         }

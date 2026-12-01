@@ -1,0 +1,4 @@
+headers = AbilityKit/ability_runtime/application_context.h
+headerFilter = AbilityKit/ability_runtime/application_context.h AbilityKit/ability_runtime/ability_runtime_common.h
+package = platform.harmony.ability
+linkerOpts = -lability_runtime
