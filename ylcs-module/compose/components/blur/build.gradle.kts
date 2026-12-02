@@ -22,6 +22,7 @@ rachel {
             commonMain {
                 lib(
                     libs.jetbrains.annotation,
+                    projects.ylcsModule.compose.shader,
                     ExportLib,
                     projects.ylcsModule.compose.core
                 )

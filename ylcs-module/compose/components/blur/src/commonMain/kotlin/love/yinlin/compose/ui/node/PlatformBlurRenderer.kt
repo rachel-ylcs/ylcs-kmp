@@ -5,7 +5,7 @@ import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import kotlinx.coroutines.DisposableHandle
 import kotlinx.coroutines.Job
 
-internal expect fun createBlurRenderer(node: CompositionLocalConsumerModifierNode): BlurRenderer
+internal expect fun createBlurGrain(node: CompositionLocalConsumerModifierNode): BlurGrain
 
 internal expect fun DrawScope.supportsBlur(): Boolean
 

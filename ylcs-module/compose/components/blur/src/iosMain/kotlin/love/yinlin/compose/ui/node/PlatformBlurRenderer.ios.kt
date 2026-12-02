@@ -8,10 +8,12 @@ import platform.UIKit.UIApplicationDidReceiveMemoryWarningNotification
 
 internal actual fun registerBlurMemoryCallback(node: CompositionLocalConsumerModifierNode, onTrim: () -> Unit): DisposableHandle {
     val center = NSNotificationCenter.defaultCenter
+
     val observer = center.addObserverForName(
         UIApplicationDidReceiveMemoryWarningNotification,
         null,
         NSOperationQueue.mainQueue,
     ) { onTrim() }
+
     return DisposableHandle { center.removeObserver(observer) }
 }

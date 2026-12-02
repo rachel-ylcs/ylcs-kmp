@@ -1,9 +1,10 @@
 package love.yinlin.compose.graphics
 
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Shader
 import org.intellij.lang.annotations.Language
 
-internal typealias ShaderBackend = (List<ShaderUniform>) -> (Size) -> Shader
+internal interface ShaderBackend {
+    fun brush(uniforms: List<ShaderUniform>): ShaderBuilder
+    fun layerEffect(inputName: String): ShaderLayerEffect? = null
+}
 
 internal expect fun createShaderBackend(@Language("AGSL") source: String): ShaderBackend

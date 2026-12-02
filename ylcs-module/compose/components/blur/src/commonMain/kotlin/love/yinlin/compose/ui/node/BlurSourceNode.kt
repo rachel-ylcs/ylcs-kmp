@@ -1,12 +1,5 @@
-// Copyright 2023-2026, Christopher Banes and the Haze project contributors
-// SPDX-License-Identifier: Apache-2.0
-// Adapted for Rachel: a single, same-root source and demand-driven capture.
-
 package love.yinlin.compose.ui.node
 
-import androidx.compose.runtime.snapshots.ObserverHandle
-import androidx.compose.runtime.snapshots.Snapshot
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
@@ -22,31 +15,30 @@ import androidx.compose.ui.node.invalidatePlacement
 import androidx.compose.ui.node.updateLayerBlock
 import androidx.compose.ui.unit.Constraints
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.launch
 import love.yinlin.extension.cleaning
 import kotlin.math.roundToInt
 
 internal class BlurSourceNode(private var state: BlurState) : BlurNode(), GlobalPositionAwareModifierNode, LayoutAwareModifierNode, LayoutModifierNode {
     internal var contentLayer: GraphicsLayer? = null
         private set
-
     internal var contentVersion: Long = 0L
         private set
-
     internal var isRecording: Boolean = false
         private set
 
-    private var captureDemand = false
-    private var needsNewCaptureLayer = false
-    private var refreshJob: Job? = null
-    private var windowObservationJob: Job? = null
-    private var snapshotObserver: ObserverHandle? = null
+    private var hasConsumers = false
+    private var replaceLayer = false
+    private var refresh: BlurFrameRequests? = null
+    private var window: Job? = null
 
     internal fun update(newState: BlurState) {
         if (state === newState) return
+
         if (isAttached) state.detachSource(this)
         releaseResources()
+
         state = newState
+
         if (isAttached) {
             state.attachSource(this)
             invalidatePlacement()
@@ -54,141 +46,123 @@ internal class BlurSourceNode(private var state: BlurState) : BlurNode(), Global
         }
     }
 
-    override fun attachBlur() {
-        state.attachSource(this)
-    }
+    override fun attachBlur() = state.attachSource(this)
 
     override fun detachBlur() {
-        stopWindowObservation()
-        stopInvalidationObserver()
+        setFrameRefresh(false)
+        changeWindowObservation(false)
         state.detachSource(this)
     }
 
     internal fun updateCaptureDemand() {
-        val newDemand = state.hasTargets
-        if (captureDemand != newDemand) {
-            captureDemand = newDemand
-            if (!newDemand) releaseResources()
+        val required = state.hasTargets
+
+        if (hasConsumers != required) {
+            hasConsumers = required
+            if (!required) releaseResources()
             invalidatePlacement()
             invalidateDraw()
         }
-        if (newDemand && windowObservationJob == null) windowObservationJob = observeBlurWindow()
-        else if (!newDemand) stopWindowObservation()
-        updateInvalidationObserver()
+
+        changeWindowObservation(required)
+        setFrameRefresh(required && !hostStopped)
+    }
+
+    private fun changeWindowObservation(enabled: Boolean) {
+        if (enabled) {
+            if (window == null) window = observeBlurWindow()
+        }
+        else {
+            window?.cancel()
+            window = null
+        }
+    }
+
+    private fun setFrameRefresh(enabled: Boolean) {
+        if (enabled && needsBlurInvalidationWorkaround()) {
+            if (refresh == null) refresh = BlurFrameRequests(coroutineScope, ::publishFrame)
+        }
+        else {
+            refresh?.close()
+            refresh = null
+        }
     }
 
     internal fun invalidateCapture() {
-        if (!isAttached || !captureDemand || hostStopped) return
-        needsNewCaptureLayer = true
-        invalidateDraw()
-    }
-
-    private fun stopWindowObservation() {
-        windowObservationJob?.cancel()
-        windowObservationJob = null
-    }
-
-    private fun updateInvalidationObserver() {
-        if (hostStopped || !captureDemand || !needsBlurInvalidationWorkaround()) {
-            stopInvalidationObserver()
+        if (isAttached && hasConsumers && !hostStopped) {
+            replaceLayer = true
+            invalidateDraw()
         }
-        else if (snapshotObserver == null) {
-            val scope = coroutineScope
-            snapshotObserver = Snapshot.registerApplyObserver { _, _ ->
-                scope.launch {
-                    if (isAttached && captureDemand && !hostStopped) scheduleRefresh()
-                }
-            }
-        }
-    }
-
-    private fun scheduleRefresh() {
-        if (!isAttached || !captureDemand || hostStopped || refreshJob?.isActive == true) return
-
-        refreshJob = coroutineScope.launch {
-            withFrameNanos { }
-            if (isAttached && captureDemand && !hostStopped) {
-                contentVersion++
-                state.invalidateTargets()
-            }
-        }
-    }
-
-    private fun stopInvalidationObserver() {
-        snapshotObserver?.dispose()
-        snapshotObserver = null
-        refreshJob?.cancel()
-        refreshJob = null
     }
 
     override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
-        val placeable = measurable.measure(constraints)
-        return layout(placeable.width, placeable.height) {
-            if (captureDemand) placeable.placeWithLayer(0, 0)
-            else placeable.place(0, 0)
+        val child = measurable.measure(constraints)
+        return layout(child.width, child.height) {
+            if (hasConsumers) child.placeWithLayer(0, 0)
+            else child.place(0, 0)
         }
     }
 
-    override fun onPlaced(coordinates: LayoutCoordinates) {
-        this.coordinates = coordinates
-        state.invalidateTargets()
-    }
+    override fun onPlaced(coordinates: LayoutCoordinates) = setPosition(coordinates)
 
-    override fun onGloballyPositioned(coordinates: LayoutCoordinates) {
-        this.coordinates = coordinates
+    override fun onGloballyPositioned(coordinates: LayoutCoordinates) = setPosition(coordinates)
+
+    private fun setPosition(value: LayoutCoordinates) {
+        coordinates = value
         state.invalidateTargets()
     }
 
     override fun ContentDrawScope.draw() {
-        if (captureDemand && !supportsBlur()) {
-            drawContent()
-            return
-        }
-
-        if (!captureDemand || size.minDimension.roundToInt() < 1) {
-            releaseCapture()
-            drawContent()
-            return
-        }
-
         val context = graphicsContext
-        if (context == null) {
-            drawContent()
+        if (!hasConsumers || size.minDimension.roundToInt() < 1) discardFrame()
+        else if (context != null && supportsBlur()) {
+            if (replaceLayer) {
+                replaceLayer = false
+                discardFrame()
+            }
+
+            val previous = contentLayer
+            val destination = if (previous == null || previous.isReleased) {
+                context.createGraphicsLayer().also { contentLayer = it }
+            }
+            else previous
+
+            isRecording = true
+            cleaning({
+                destination.record { this@draw.drawContent() }
+            }) {
+                isRecording = false
+            }
+
+            contentVersion++
+
+            drawLayer(destination)
+            state.invalidateTargets()
+            refresh?.request()
+
             return
         }
-        if (needsNewCaptureLayer) {
-            needsNewCaptureLayer = false
-            releaseCapture()
-        }
-        val layer = contentLayer?.takeUnless { it.isReleased } ?: context.createGraphicsLayer().also { contentLayer = it }
-
-        isRecording = true
-        cleaning({
-            layer.record {
-                this@draw.drawContent()
-            }
-        }) {
-            isRecording = false
-        }
-        contentVersion++
-        drawLayer(layer)
-        state.invalidateTargets()
-
-        if (needsBlurInvalidationWorkaround()) scheduleRefresh()
+        drawContent()
     }
 
-    private fun releaseCapture() {
-        val layer = contentLayer ?: return
-        contentLayer = null
-        if (!layer.isReleased) graphicsContext?.releaseGraphicsLayer(layer)
+    private fun publishFrame() {
         contentVersion++
         state.invalidateTargets()
+    }
+
+    private fun discardFrame() {
+        val previous = contentLayer ?: return
+        contentLayer = null
+
+        if (!previous.isReleased) graphicsContext?.releaseGraphicsLayer(previous)
+
+        publishFrame()
     }
 
     override fun releaseResources() {
-        needsNewCaptureLayer = false
-        releaseCapture()
-        if (hostStopped) stopInvalidationObserver()
+        replaceLayer = false
+        discardFrame()
+        if (hostStopped) setFrameRefresh(false)
     }
 
     override fun resetBlur() {
@@ -197,17 +171,17 @@ internal class BlurSourceNode(private var state: BlurState) : BlurNode(), Global
     }
 
     override fun onHostStopped() {
-        stopInvalidationObserver()
+        setFrameRefresh(false)
     }
 
     override fun onHostStarted() {
         resetBlur()
-        updateInvalidationObserver()
+        setFrameRefresh(hasConsumers)
         onHostWindowStateChanged()
         state.invalidateTargets()
     }
 
     override fun onHostWindowStateChanged() {
-        if (windowObservationJob != null) invalidateCapture()
+        if (window != null) invalidateCapture()
     }
 }
