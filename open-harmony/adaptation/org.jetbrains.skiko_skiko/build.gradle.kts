@@ -8,7 +8,6 @@ val vendor = extras.get("rachel.harmony.vendor") as File
 val upstream = vendor.resolve("skiko-sources/$skiko/skiko/src")
 val archive = rootDir.parentFile.resolve("build/skia/$skiko/librachel_skiko.a")
 
-group = "org.jetbrains.skiko"
 version = skiko
 
 extensions.configure<KotlinMultiplatformExtension> {
