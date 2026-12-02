@@ -51,6 +51,7 @@ half4 main(float2 position) {
 
     private var bindings: ShaderLayerEffect? = null
     private var tryShader = LayerEffectFilters.prefersSoftLightShader
+    private var input: RenderEffect? = null
     private var output: RenderEffect? = null
     private var invalidated = true
     private var radius = 0f
@@ -65,32 +66,28 @@ half4 main(float2 position) {
     fun install(layer: GraphicsLayer, radius: Float, tint: Color, amount: Float, scale: Float) {
         if (invalidated || this.radius != radius || this.tint != tint || this.amount != amount || this.scale != scale) {
             layer.renderEffect = null
-            create(radius, tint, amount, scale)
+            val resetInput = invalidated || this.radius != radius
+            invalidated = true
+            releaseOutput()
+            if (resetInput) releaseInput()
+            val blurred = input ?: LayerEffectFilters.blur(radius).also { input = it }
+            output = decorate(blurred, tint, amount, scale)
             this.radius = radius
             this.tint = tint
             this.amount = amount
             this.scale = scale
             invalidated = false
         }
-        layer.renderEffect = output
+        if (layer.renderEffect !== output) layer.renderEffect = output
     }
 
-    private fun create(radius: Float, tint: Color, amount: Float, scale: Float) {
-        output?.let(LayerEffectFilters::release)
-        output = null
-
-        val blurred = LayerEffectFilters.blur(radius)
-        try {
-            val grain = if (amount > 0f) grainSource.shader(scale) else null
-            val combined = if (grain != null && tint != Color.Transparent) combine(blurred, grain, amount, tint) else null
-            output = when {
-                combined != null -> combined
-                grain != null || tint != Color.Transparent -> LayerEffectFilters.softLight(blurred, grain, amount, tint)
-                else -> blurred
-            }
-        }
-        finally {
-            if (output !== blurred) LayerEffectFilters.release(blurred)
+    private fun decorate(blurred: RenderEffect, tint: Color, amount: Float, scale: Float): RenderEffect {
+        val grain = if (amount > 0f) grainSource.shader(scale) else null
+        val combined = if (grain != null && tint != Color.Transparent) combine(blurred, grain, amount, tint) else null
+        return when {
+            combined != null -> combined
+            grain != null || tint != Color.Transparent -> LayerEffectFilters.softLight(blurred, grain, amount, tint)
+            else -> blurred
         }
     }
 
@@ -116,9 +113,20 @@ half4 main(float2 position) {
         }
     }
 
-    fun release() {
-        output?.let(LayerEffectFilters::release)
+    private fun releaseOutput() {
+        val previous = output
         output = null
+        if (previous != null && previous !== input) LayerEffectFilters.release(previous)
+    }
+
+    private fun releaseInput() {
+        input?.let(LayerEffectFilters::release)
+        input = null
+    }
+
+    fun release() {
+        releaseOutput()
+        releaseInput()
         bindings?.close()
         bindings = null
         grainSource.release()

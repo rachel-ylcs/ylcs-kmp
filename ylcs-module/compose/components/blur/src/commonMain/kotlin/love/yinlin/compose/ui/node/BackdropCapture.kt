@@ -36,6 +36,7 @@ internal class BackdropCapture {
         scale: Float,
         fill: Color,
         mapping: Matrix,
+        resetEffect: Boolean,
     ): Boolean {
         if (isFromAnotherSource(source)) release(context)
 
@@ -52,7 +53,9 @@ internal class BackdropCapture {
                 sourceToViewport.values.contentEquals(mapping.values)) return false
             current
         }
-        output.renderEffect = null
+        // Android 12 needs a new effect after recording a source; other backends keep their layer effect.
+        if (resetEffect) output.renderEffect = null
+        viewport = Size.Zero
         output.record(scope, scope.layoutDirection, pixels) {
             drawRect(fill)
             withTransform({
@@ -78,7 +81,7 @@ internal class BackdropCapture {
     fun layerFor(viewport: Size, scale: Float): GraphicsLayer? {
         val current = layer ?: return null
         if (current.isReleased || this.viewport != viewport) return null
-        return if (current.size == (crop.size * scale).roundToIntSize()) current else null
+        return if (this.scale == scale || current.size == (crop.size * scale).roundToIntSize()) current else null
     }
 
     fun draw(scope: DrawScope, image: GraphicsLayer) = with(scope) {

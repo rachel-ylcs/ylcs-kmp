@@ -87,16 +87,17 @@ internal class BlurTargetNode(private var state: BlurState, private var paramete
         here.transformFrom(there, sourceMapping)
         val sourceExtent = sourceMapping.map(Rect(Offset.Zero, there.size.toSize()))
 
-        rootMapping.reset()
-        here.transformFrom(root, rootMapping)
-
-        (val left, val top, val right, val bottom) = rootMapping.map(Rect(Offset.Zero, root.size.toSize()))
-        val available = if (parameters.clipToSource) sourceExtent else Rect(
-            min(left, sourceExtent.left),
-            min(top, sourceExtent.top),
-            max(right, sourceExtent.right),
-            max(bottom, sourceExtent.bottom),
-        )
+        val available = if (parameters.clipToSource) sourceExtent else {
+            rootMapping.reset()
+            here.transformFrom(root, rootMapping)
+            (val left, val top, val right, val bottom) = rootMapping.map(Rect(Offset.Zero, root.size.toSize()))
+            Rect(
+                min(left, sourceExtent.left),
+                min(top, sourceExtent.top),
+                max(right, sourceExtent.right),
+                max(bottom, sourceExtent.bottom),
+            )
+        }
 
         val viewport = Rect(Offset.Zero, size)
         val radius = parameters.radiusPx(density)
@@ -110,8 +111,9 @@ internal class BlurTargetNode(private var state: BlurState, private var paramete
         }
 
         val sourceChanged = capture.isFromAnotherSource(frame)
-        val recorded = capture.record(this, context, frame, source.contentVersion, crop, pixels, scale, parameters.backgroundColor, sourceMapping)
-        if (recorded && (sourceChanged || needsBlurInvalidationWorkaround())) effect?.invalidate()
+        val resetEffect = needsBlurInvalidationWorkaround()
+        val recorded = capture.record(this, context, frame, source.contentVersion, crop, pixels, scale, parameters.backgroundColor, sourceMapping, resetEffect)
+        if (recorded && (sourceChanged || resetEffect)) effect?.invalidate()
     }
 
     override fun releaseResources() {
