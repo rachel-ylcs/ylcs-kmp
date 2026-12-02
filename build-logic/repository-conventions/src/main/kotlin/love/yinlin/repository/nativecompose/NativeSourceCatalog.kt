@@ -1,5 +1,6 @@
 package love.yinlin.repository.nativecompose
 
+import love.yinlin.repository.upstream.*
 import java.io.File
 
 internal class NativeSourceCatalog(private val repository: File, val file: File = repository.resolve("libs.versions.toml")) {

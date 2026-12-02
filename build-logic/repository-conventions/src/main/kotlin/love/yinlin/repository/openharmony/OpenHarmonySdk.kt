@@ -20,7 +20,7 @@ internal fun Settings.resolveOpenHarmonySdk(repositoryDir: File, configuredSdkDi
         repositoryDir.resolve("open-harmony/upstream/sdk.properties").inputStream().use(::load)
     }
     val sdkKey = sdkPackage.getProperty("sha256").take(12)
-    val managed = repositoryDir.resolve("open-harmony/vendor/sdk/$sdkKey/${if (windows) "windows" else "linux"}/native").canonicalFile
+    val managed = repositoryDir.resolve("vendor/open-harmony/sdk/$sdkKey/${if (windows) "windows" else "linux"}/native").canonicalFile
     extras.set("rachel.harmony.managedSdk", managed.path)
 
     val configuredRoots = listOfNotNull(

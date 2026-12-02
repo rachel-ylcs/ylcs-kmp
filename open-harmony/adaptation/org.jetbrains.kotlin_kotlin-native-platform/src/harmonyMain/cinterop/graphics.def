@@ -1,0 +1,18 @@
+headers = native_window/external_window.h native_buffer/native_buffer.h native_vsync/native_vsync.h EGL/egl.h GLES3/gl3.h
+headerFilter = native_window/** native_buffer/** native_vsync/** EGL/egl.h EGL/eglplatform.h GLES3/gl3.h
+compilerOpts = -DOHOS_PLATFORM
+package = platform.harmony.graphics
+nonStrictEnums = NativeWindowOperation OH_NativeBuffer_Usage OH_NativeBuffer_Format
+linkerOpts = -lnative_window -lnative_buffer -lnative_vsync -lEGL -lGLESv3
+---
+#include <errno.h>
+#include <poll.h>
+static inline int harmonyWaitForBuffer(int fd) {
+    if (fd < 0) return 0;
+    struct pollfd fence = {fd, POLLIN, 0};
+    int result;
+    do {
+        result = poll(&fence, 1, 3000);
+    } while (result < 0 && errno == EINTR);
+    return result > 0 && (fence.revents & POLLIN) ? 0 : -1;
+}

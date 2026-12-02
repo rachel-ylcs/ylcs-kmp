@@ -1,0 +1,4 @@
+headers = rachel_tls.h
+headerFilter = rachel_tls.h
+package = platform.harmony.tls
+staticLibraries = librachel_tls.a libmbedtls.a libmbedx509.a libtfpsacrypto.a

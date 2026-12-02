@@ -1,0 +1,14 @@
+headers = zlib.h
+headerFilter = zlib.h zconf.h
+package = platform.harmony.zlib
+linkerOpts = -lz
+---
+static inline int zlibDeflateInit(z_streamp stream, int window_bits) {
+    *stream = (z_stream){0};
+    return deflateInit2(stream, Z_DEFAULT_COMPRESSION, Z_DEFLATED, window_bits, 8, Z_DEFAULT_STRATEGY);
+}
+
+static inline int zlibInflateInit(z_streamp stream, int window_bits) {
+    *stream = (z_stream){0};
+    return inflateInit2(stream, window_bits);
+}

@@ -34,7 +34,7 @@ WORKFLOWS = (
     ("Docs", "docs", "main"),
     ("Publish", "publish", None),
 )
-PLATFORMS = ("Android", "iOS", "JVM", "Windows", "Linux", "macOS", "JS", "Wasm", "Server", "Compose", "Kotlin")
+PLATFORMS = ("Android", "iOS", "HarmonyOS", "JVM", "Windows", "Linux", "macOS", "JS", "Wasm", "Server", "Compose", "Kotlin")
 MODULE_GROUPS = ("core", "foundation", "compose", "cs", "platform")
 LANGUAGE_COLORS = ("#bca0ff", "#f4ad99", "#8fb0ff", "#79dbc9", "#f2ce81", "#ee9acb", "#8e819e")
 ICONS = {

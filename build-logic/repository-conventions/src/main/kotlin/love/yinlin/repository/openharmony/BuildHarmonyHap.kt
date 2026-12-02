@@ -2,7 +2,7 @@ package love.yinlin.repository.openharmony
 
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
-import love.yinlin.repository.nativecompose.sourceHash
+import love.yinlin.repository.upstream.sourceHash
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.FileSystemOperations
@@ -26,6 +26,7 @@ abstract class BuildHarmonyHap @Inject constructor(
     private val files: FileSystemOperations,
 ) : DefaultTask() {
     @get:InputDirectory abstract val sources: DirectoryProperty
+    @get:InputFile abstract val composeAbility: RegularFileProperty
     @get:InputFile abstract val nativeLibrary: RegularFileProperty
     @get:InputFile abstract val nativeHeader: RegularFileProperty
     @get:InputFile abstract val sdkManifest: RegularFileProperty
@@ -64,6 +65,10 @@ abstract class BuildHarmonyHap @Inject constructor(
             from(sources)
             into(project)
         }
+        files.copy {
+            from(composeAbility)
+            into(project.resolve("entry/src/main/ets/rachel"))
+        }
         val sdkProjection = output.resolve("openharmony-sdk").apply { mkdirs() }
         val link = sdkProjection.resolve(version.toString())
         val componentPath = components.canonicalFile
@@ -100,8 +105,7 @@ abstract class BuildHarmonyHap @Inject constructor(
             "HVIGOR_USER_HOME" to hvigorHome.get().asFile.absolutePath,
             "PATH" to listOf(node.absolutePath, File(System.getProperty("java.home"), "bin").absolutePath, System.getenv("PATH")).joinToString(File.pathSeparator),
         )
-        val hvigorVersion = if (tools == null) json(installed.resolve("tools/hvigor/hvigor/package.json"))["version"].toString()
-        else checkNotNull(Regex("""(?m)^\s*(\d+\.\d+\.\d+(?:[-+][\w.-]+)?)\s*$""")
+        val hvigorVersion = checkNotNull(Regex("""(?m)^\s*(\d+\.\d+\.\d+(?:[-+][\w.-]+)?)\s*$""")
             .find(process.harmonyCommand(hvigor + "-v", project, environment, capture = true))) { "Unable to determine the Hvigor version" }.groupValues[1]
         project.resolve("hvigor/hvigor-config.json5").apply {
             parentFile.mkdirs()

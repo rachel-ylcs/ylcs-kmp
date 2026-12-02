@@ -10,6 +10,7 @@ class OpenHarmonyPlugin : Plugin<Project> {
         val extras = project.gradle.extensions.extraProperties
         val sdk = (extras.properties["rachel.harmony.nativeSdk"] as? String)?.let(::File) ?: return
         val managed = File(extras.get("rachel.harmony.managedSdk") as String)
+        val vendor = extras.get("rachel.harmony.vendor") as File
         val workspace = extras.get("rachel.harmony.workspace") as File
         val version = extras.get("rachel.harmony.kotlin") as String
         val offline = project.gradle.startParameter.isOffline
@@ -27,6 +28,7 @@ class OpenHarmonyPlugin : Plugin<Project> {
             description = "Prepare the catalog-selected Kotlin/Native toolchain and ARM64 runtime"
             if (sdk == managed) dependsOn(install)
             directory.set(project.layout.projectDirectory)
+            vendorDirectory.fileValue(vendor)
             distributionWorkspace.fileValue(workspace)
             kotlinVersion.set(version)
             nativeSdk.fileValue(sdk)
@@ -38,6 +40,7 @@ class OpenHarmonyPlugin : Plugin<Project> {
             group = "open harmony"
             description = "Rebuild the official Windows Kotlin/Native baseline from source"
             directory.set(project.layout.projectDirectory)
+            vendorDirectory.fileValue(vendor)
             distributionWorkspace.fileValue(workspace)
             kotlinVersion.set(version)
             nativeSdk.fileValue(sdk)

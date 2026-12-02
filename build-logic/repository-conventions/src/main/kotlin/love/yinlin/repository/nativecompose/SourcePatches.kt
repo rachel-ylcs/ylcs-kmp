@@ -1,5 +1,6 @@
 package love.yinlin.repository.nativecompose
 
+import love.yinlin.repository.upstream.*
 import java.io.File
 
 internal class SourcePatches(private val nativeDirectory: File) {

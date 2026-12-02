@@ -11,13 +11,17 @@ import kotlinx.io.files.SystemFileSystem
 import kotlinx.io.files.SystemTemporaryDirectory
 import kotlinx.io.readByteString
 import kotlinx.io.write
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.io.decodeFromSource
+import kotlinx.serialization.json.io.encodeToSink
 import kotlin.time.Instant
 
 @Serializable
 private data class ProbeRecord(val name: String, val date: LocalDate)
 
+@OptIn(ExperimentalSerializationApi::class)
 internal fun verifyKotlinxLibraries(pid: Int) {
     val record = ProbeRecord("鸿蒙", LocalDate(2026, 12, 1))
     val json = Json.encodeToString(record)
@@ -25,6 +29,8 @@ internal fun verifyKotlinxLibraries(pid: Int) {
 
     val bytes = json.encodeToByteString()
     val buffer = Buffer()
+    Json.encodeToSink(record, buffer)
+    check(Json.decodeFromSource<ProbeRecord>(buffer) == record) { "JSON IO round trip failed" }
     buffer.write(bytes)
     check(buffer.readByteString() == bytes) { "ByteString round trip failed" }
 

@@ -1,0 +1,129 @@
+package androidx.compose.ui.platform
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.InternalComposeUiApi
+import androidx.compose.ui.graphics.SkiaCanvasHolder
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.scene.CanvasLayersComposeScene
+import androidx.compose.ui.scene.ComposeScenePointer
+import androidx.compose.ui.scene.SingleComposeSceneRenderingScope
+import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.intl.isRtl
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.toDpSize
+import androidx.compose.ui.unit.toSize
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.enableSavedStateHandles
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import org.jetbrains.skia.Canvas
+import org.jetbrains.skiko.HarmonySkiaSurface
+import org.jetbrains.skiko.SkiaLayer
+import org.jetbrains.skiko.SkikoRenderDelegate
+
+/** Hosts Compose on an attached XComponent surface. Call all operations on the UI thread. */
+@InternalComposeUiApi
+class HarmonyComposeScene(
+    private val surface: HarmonySkiaSurface,
+    private val onDrawn: ((Canvas) -> Unit)? = null,
+    private val onFramePresented: (() -> Unit)? = null,
+    initiallyForeground: Boolean = true,
+) : AutoCloseable {
+    init { registerSkikoComposeImplementation() }
+
+    private val layer = SkiaLayer()
+    private val canvasHolder = SkiaCanvasHolder()
+    private val info = WindowInfoImpl()
+    private val owner = DefaultArchitectureComponentsOwner()
+    private val rendering = SingleComposeSceneRenderingScope(::invalidate)
+    private val recomposer = FrameRecomposer(Dispatchers.Main, ::invalidate)
+    private val density = Density(surface.contentScale)
+    private val context = object : PlatformContext.Empty() {
+        override val windowInfo: WindowInfo get() = info
+        override val architectureComponentsOwner: PlatformArchitectureComponentsOwner get() = owner
+        override val taskDispatchers: TaskDispatchers = object : TaskDispatchers {
+            override val Default = Dispatchers.Default
+            override val IO = Dispatchers.IO
+        }
+    }
+    @Suppress("DEPRECATION")
+    private val scene = CanvasLayersComposeScene(
+        recomposer,
+        density = density,
+        layoutDirection = if (LocaleList.current[0].isRtl()) LayoutDirection.Rtl else LayoutDirection.Ltr,
+        platformContext = context,
+        invalidateLayout = rendering::onSceneInvalidation,
+        invalidateDraw = rendering::onSceneInvalidation,
+    )
+    private var closed = false
+
+    init {
+        owner.enableSavedStateHandles()
+        layer.renderDelegate = object : SkikoRenderDelegate {
+            override fun onRender(canvas: Canvas, width: Int, height: Int, nanoTime: Long) {
+                with(rendering) {
+                    canvasHolder.drawInto(canvas) { scene.render(recomposer, this@drawInto, nanoTime) }
+                }
+                onDrawn?.invoke(canvas)
+            }
+        }
+        layer.onFramePresented = onFramePresented
+        layer.attachTo(surface)
+        setForeground(initiallyForeground)
+    }
+
+    fun setForeground(foreground: Boolean) {
+        if (closed) return
+        info.isWindowFocused = foreground
+        owner.setLifecycleState(if (foreground) Lifecycle.State.RESUMED else Lifecycle.State.CREATED)
+        if (!foreground) scene.cancelPointerInput()
+    }
+
+    fun setContent(content: @Composable () -> Unit) {
+        check(!closed)
+        scene.setContent(content = content)
+    }
+
+    fun resize(width: Int, height: Int) {
+        check(!closed)
+        require(width >= 0 && height >= 0)
+        val size = IntSize(width, height)
+        scene.size = size
+        info.containerSize = size
+        info.containerDpSize = with(density) { size.toSize().toDpSize() }
+        layer.resize(width, height)
+    }
+
+    fun sendTouch(event: PointerEventType, pointers: List<ComposeScenePointer>, timeMillis: Long) {
+        if (!closed) scene.sendPointerEvent(event, pointers, timeMillis = timeMillis)
+    }
+
+    fun cancelTouch() {
+        if (!closed) scene.cancelPointerInput()
+    }
+
+    private fun invalidate() = layer.needRender()
+
+    override fun close() {
+        if (closed) return
+        closed = true
+        layer.detach()
+        layer.renderDelegate = null
+        layer.onFramePresented = null
+        try {
+            scene.close()
+        }
+        finally {
+            recomposer.close()
+            try {
+                owner.setLifecycleState(Lifecycle.State.DESTROYED)
+            }
+            finally {
+                try { owner.navigationEventDispatcher.dispose() }
+                finally { surface.close() }
+            }
+        }
+    }
+}

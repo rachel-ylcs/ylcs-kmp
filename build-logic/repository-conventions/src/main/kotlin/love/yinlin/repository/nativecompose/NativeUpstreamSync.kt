@@ -1,5 +1,6 @@
 package love.yinlin.repository.nativecompose
 
+import love.yinlin.repository.upstream.*
 import java.io.File
 import java.nio.file.Files
 import java.util.Properties
@@ -8,7 +9,7 @@ import java.util.zip.ZipFile
 class NativeUpstreamSync(directory: File) {
     internal val nativeDirectory = directory.canonicalFile
     internal val repository = nativeDirectory.parentFile
-    internal val vendor = nativeDirectory.resolve("vendor")
+    internal val vendor = repository.resolve("vendor/native-compose")
     internal val catalog = NativeSourceCatalog(repository)
     internal val patches by lazy { SourcePatches(nativeDirectory) }
     internal val workspace = SourceWorkspace(vendor)
@@ -29,13 +30,15 @@ class NativeUpstreamSync(directory: File) {
 
     init {
         check(nativeDirectory.name == "native-compose" && nativeDirectory.resolve("upstream").isDirectory) { "Not a Native Compose source directory: $directory" }
-        check(vendor.canonicalFile.parentFile == nativeDirectory && !Files.isSymbolicLink(vendor.toPath())) { "Native vendor directory escapes its repository" }
+        check(vendor.canonicalFile == vendor && !Files.isSymbolicLink(vendor.toPath())) { "Native vendor directory escapes its repository" }
     }
 
     private fun inputHashes(): Map<String, String> {
         val files = mutableListOf<File>()
         for (relative in listOf("native-compose/upstream", "native-compose/gradle", "native-compose/adaptation/provenance",
-            "build-logic/repository-conventions/src/main/kotlin/love/yinlin/repository/nativecompose", "build-logic/repository-conventions/gradle/native-compose")) {
+            "build-logic/repository-conventions/src/main/kotlin/love/yinlin/repository/nativecompose",
+            "build-logic/repository-conventions/src/main/kotlin/love/yinlin/repository/upstream",
+            "build-logic/repository-conventions/gradle/native-compose")) {
             files.addAll(repository.resolve(relative).walkTopDown().filter { it.isFile })
         }
         files.addAll(listOf("native-compose/build.gradle.kts", ".gitattributes", "settings.gradle.kts", "gradle.properties", "gradle/wrapper/gradle-wrapper.properties",
@@ -46,24 +49,7 @@ class NativeUpstreamSync(directory: File) {
     internal fun <T> stage(prefix: String, action: (File) -> T): T {
         val directory = Files.createTempDirectory(vendor.toPath(), prefix).toFile()
         try { return action(directory) }
-        finally { removeStage(directory, prefix) }
-    }
-
-    private fun removeStage(directory: File, prefix: String) {
-        checkedSourcePath(vendor, directory)
-        check(directory.parentFile.canonicalFile == vendor.canonicalFile && directory.name.startsWith(prefix))
-        if (File.separatorChar == '\\') {
-            // Git can mark loose objects and packs read-only on Windows.
-            Files.walk(directory.toPath()).use { paths ->
-                paths.filter { Files.isRegularFile(it, java.nio.file.LinkOption.NOFOLLOW_LINKS) }.forEach {
-                    val attributes = Files.getFileAttributeView(it, java.nio.file.attribute.DosFileAttributeView::class.java, java.nio.file.LinkOption.NOFOLLOW_LINKS)
-                    if (attributes.readAttributes().isReadOnly) attributes.setReadOnly(false)
-                }
-            }
-        }
-        Files.walk(directory.toPath()).use { paths ->
-            paths.sorted(Comparator.reverseOrder()).forEach { Files.delete(it) }
-        }
+        finally { UpstreamSources.removeStaging(vendor, directory) }
     }
 
     private fun version(name: String): String = catalog.versions.getValue(name).also {
@@ -93,16 +79,10 @@ class NativeUpstreamSync(directory: File) {
         return owner
     }
 
-    private fun <T> withInputs(offline: Boolean, action: (NativeSourceInputs) -> T): T = workspace.locked(vendor) {
-        val prefix = ".inputs-"
-        val staging = lazy { Files.createTempDirectory(vendor.toPath(), prefix).toFile() }
-        try { action(NativeSourceInputs(vendor, offline) { staging.value }) }
-        finally {
-            if (staging.isInitialized()) removeStage(staging.value, prefix)
-        }
-    }
+    private fun <T> withInputs(offline: Boolean, action: (UpstreamSourceInputs) -> T): T =
+        workspace.locked(vendor) { UpstreamSources.withInputs(repository, offline, action) }
 
-    private fun prepare(resolver: NativeSourceInputs): File {
+    private fun prepare(resolver: UpstreamSourceInputs): File {
         val inputs = inputHashes()
         val catalogHash = catalog.sha256
         check(catalog.file.sourceHash() == catalogHash) { "Version catalog changed during Native source preparation; retry synchronization." }
@@ -114,7 +94,7 @@ class NativeUpstreamSync(directory: File) {
         val skikoSpec = nativeDirectory.resolve("upstream/skiko.json").sourceJson()
         check(skikoSpec["group"] == "love.yinlin.native.skiko") { "Invalid Native Skiko publication namespace" }
         val icuSpec = nativeDirectory.resolve("upstream/icu.json").sourceJson()
-        val maven = linkedMapOf<String, NativeSourceInputs.Archive>()
+        val maven = linkedMapOf<String, UpstreamSourceInputs.Archive>()
         val modules = composeSpec["modules"].sourceObject().mapValues { (name, value) ->
             val module = value.sourceObject()
             val selectedVersion = version(module["versionRef"] as? String ?: "cmp")
@@ -131,7 +111,8 @@ class NativeUpstreamSync(directory: File) {
         val core = resolver.gitTree("compose", composeSpec["repository"] as String, cmpVersion, modules.filterValues { it["sourceRepository"] == null }.map { (name, module) -> ComposeSourceSync.sourcePath(name, module) })
         val resources = resolver.gitTree("resources", composeSpec["resourceSource"].sourceObject()["repository"] as String, cmpVersion, listOf("components/resources/library"))
         val compose = composeSpec + core.metadata + mapOf("resourceSource" to resources.metadata, "modules" to modules)
-        val skikoArchive = resolver.archive("skiko", skikoVersion, "https://codeload.github.com/JetBrains/skiko/zip/refs/tags/v$skikoVersion", 128L * 1024 * 1024)
+        val skikoArchive = resolver.skiko(skikoVersion)
+        skikoArchive.file
         val skikoRecord = checkedSourcePath(vendor, generation.resolve("metadata/skiko.json"))
         val previousSkiko = if (skikoRecord.isFile) skikoRecord.sourceJson() else emptyMap()
         val skia = (previousSkiko["skia"] as? String)?.takeIf {
@@ -168,10 +149,10 @@ class NativeUpstreamSync(directory: File) {
         if (hostSdk.isFile && hostSdk.sourceHash() == hostArchive.metadata["sha256"]) {
             check(hostSdk.delete()) { "Cannot remove superseded Skia archive: $hostSdk" }
         }
-        val current = mapOf("directory" to generation.relativeTo(nativeDirectory).invariantSeparatorsPath, "sha256" to hash, "catalogSha256" to catalogHash, "inputs" to inputs)
+        val current = mapOf("directory" to generation.relativeTo(repository).invariantSeparatorsPath, "sha256" to hash, "catalogSha256" to catalogHash, "inputs" to inputs)
         writeSource(vendor, generation.resolve("ready.json"), sourceBytes(current))
         writeSource(vendor, vendor.resolve("current.json"), sourceBytes(current))
-        println("Prepared Native Compose $cmpVersion / Skiko $skikoVersion / SDL $sdlVersion: $generation")
+        println("Prepared Native Compose upstreams — ${UpstreamSources.versionSummary(repository)} — $generation")
         return generation
     }
 
@@ -187,7 +168,7 @@ class NativeUpstreamSync(directory: File) {
             ?: error("Cannot resolve the Skia SDK from Skiko's release")
     }
 
-    private fun prepareIcu(generation: File, version: String, archive: NativeSourceInputs.Archive, sdk: NativeSourceInputs.Archive, runtime: SourceObject, skia: String) {
+    private fun prepareIcu(generation: File, version: String, archive: UpstreamSourceInputs.Archive, sdk: UpstreamSourceInputs.Archive, runtime: SourceObject, skia: String) {
         val destination = generation.resolve("icu/workspace")
         val record = generation.resolve("icu/files.json")
         val identity = mapOf("archiveSha256" to archive.metadata["sha256"], "sdkSha256" to sdk.metadata["sha256"], "version" to version, "runtime" to runtime)
@@ -211,7 +192,7 @@ class NativeUpstreamSync(directory: File) {
             "licenseSha256" to destination.resolve("icu-LICENSE.txt").sourceHash()))
     }
 
-    private fun prepareSkia(generation: File, target: String, destination: File, archive: NativeSourceInputs.Archive) {
+    private fun prepareSkia(generation: File, target: String, destination: File, archive: UpstreamSourceInputs.Archive) {
         val record = generation.resolve("skia/$target/files.json")
         val identity = mapOf("archiveSha256" to archive.metadata["sha256"], "layout" to 1)
         if (workspace.reusable(destination, record, identity)) return
@@ -227,7 +208,7 @@ class NativeUpstreamSync(directory: File) {
         }
     }
 
-    private fun prepareSkiko(generation: File, archive: NativeSourceInputs.Archive, skiko: SourceObject, sdl: SourceObject, refreshBuild: Boolean) {
+    private fun prepareSkiko(generation: File, archive: UpstreamSourceInputs.Archive, skiko: SourceObject, sdl: SourceObject, refreshBuild: Boolean) {
         val destination = generation.resolve("skiko/workspace")
         val record = generation.resolve("skiko/files.json")
         val identity = mapOf("sourceSha256" to skiko["source"].sourceObject()["sha256"], "patch" to patches.manifest["skiko"], "originsSha256" to skikoOrigins.sourceHash())
@@ -338,7 +319,7 @@ class NativeUpstreamSync(directory: File) {
         }
     }
 
-    private fun prepareSdl(generation: File, archive: NativeSourceInputs.Archive, metadata: SourceObject) {
+    private fun prepareSdl(generation: File, archive: UpstreamSourceInputs.Archive, metadata: SourceObject) {
         val destination = sdlSourceDirectory()
         val record = generation.resolve("sdl/files.json")
         val identity = mapOf("sourceSha256" to metadata["source"].sourceObject()["sha256"], "patch" to patches.manifest["sdl"], "build" to metadata["build"])

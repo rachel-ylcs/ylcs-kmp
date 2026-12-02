@@ -44,7 +44,11 @@ namespace {
 
     // Keep the loader alive while Skia's process-wide Vulkan entry points can reference it.
     void* vulkanLoader() {
+#if defined(__OHOS__)
+        static void* loader = dlopen("libvulkan.so", RTLD_NOW | RTLD_LOCAL);
+#else
         static void* loader = dlopen("libvulkan.so.1", RTLD_NOW | RTLD_LOCAL);
+#endif
         return loader;
     }
 
@@ -120,7 +124,7 @@ namespace {
                 return fail("Invalid Vulkan surface factory or instance extensions");
             void* loader = vulkanLoader();
             if (!loader)
-                return fail("libvulkan.so.1 is unavailable");
+                return fail("The Vulkan loader is unavailable");
             getInstanceProc = reinterpret_cast<PFN_vkGetInstanceProcAddr>(dlsym(loader, "vkGetInstanceProcAddr"));
             if (!getInstanceProc)
                 return fail("vkGetInstanceProcAddr is unavailable");

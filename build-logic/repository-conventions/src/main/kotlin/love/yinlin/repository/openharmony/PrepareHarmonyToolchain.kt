@@ -1,7 +1,8 @@
 package love.yinlin.repository.openharmony
 
-import love.yinlin.repository.nativecompose.SourceWorkspace
-import love.yinlin.repository.nativecompose.sourceHash
+import love.yinlin.repository.upstream.SourceWorkspace
+import love.yinlin.repository.upstream.UpstreamSources
+import love.yinlin.repository.upstream.sourceHash
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.provider.Property
@@ -21,6 +22,7 @@ import javax.inject.Inject
 @DisableCachingByDefault(because = "This task prepares and validates a host-specific compiler distribution")
 abstract class PrepareHarmonyToolchain @Inject constructor(private val process: ExecOperations) : DefaultTask() {
     @get:Internal abstract val directory: DirectoryProperty
+    @get:Internal abstract val vendorDirectory: DirectoryProperty
     @get:Internal abstract val distributionWorkspace: DirectoryProperty
     @get:Internal abstract val kotlinVersion: Property<String>
     @get:Internal abstract val nativeSdk: DirectoryProperty
@@ -36,14 +38,11 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
     }
 
     private val compilerPath = "konan/lib/kotlin-native-compiler-embeddable.jar"
-    private val upstream = "https://github.com/JetBrains/kotlin.git"
-
     @TaskAction
     fun prepare() {
         val root = directory.get().asFile
-        val vendor = root.resolve("vendor")
+        val vendor = vendorDirectory.get().asFile
         val version = kotlinVersion.get()
-        val checkout = vendor.resolve("kotlin-$version")
         val tag = "v$version"
         val environment = mapOf(
             "GRADLE_USER_HOME" to vendor.resolve("gradle-home$harmonyCacheSuffix").absolutePath,
@@ -51,10 +50,13 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
             "OHOS_NATIVE_SDK" to nativeSdk.get().asFile.invariantSeparatorsPath,
         )
         SourceWorkspace(vendor).locked(vendor) {
-            prepareCheckout(checkout, tag)
+            val checkout = UpstreamSources.checkout(root.parentFile, "JetBrains/kotlin", tag, offlineMode.get())
             if (baseline.get()) {
                 check(harmonyWindows) { "buildWindowsBaseline requires Windows x64" }
-                buildUpstream(checkout, environment, listOf(":kotlin-native:dist"))
+                val source = vendor.resolve("baseline-$version")
+                if (!source.exists()) git(checkout, "worktree", "add", "--detach", source.absolutePath, tag)
+                check(git(source, "rev-parse", "HEAD") == git(checkout, "rev-parse", "refs/tags/$tag^{commit}"))
+                buildUpstream(source, environment, listOf(":kotlin-native:dist"))
             }
             else {
                 prepareDistribution(root, checkout, tag, environment)
@@ -62,21 +64,7 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
         }
     }
 
-    private fun git(directory: File, vararg args: String) =
-        process.harmonyCommand(listOf("git", "-c", "core.longpaths=true") + args, directory, capture = true)
-
-    private fun prepareCheckout(checkout: File, tag: String) {
-        if (!checkout.exists()) {
-            check(!offlineMode.get()) { "Kotlin $tag checkout is missing. Rerun without --offline." }
-            process.harmonyCommand(
-                listOf("git", "clone", "--config", "core.longpaths=true", "--depth", "1", "--single-branch", "--branch", tag, "--filter=blob:none", "--", upstream, checkout.absolutePath),
-                checkout.parentFile,
-            )
-        }
-        check(git(checkout, "remote", "get-url", "origin") == upstream) { "Unexpected Git origin in $checkout" }
-        check(git(checkout, "rev-parse", "HEAD") == git(checkout, "rev-parse", "refs/tags/$tag^{commit}") &&
-            git(checkout, "status", "--porcelain=v1", "--untracked-files=no").isEmpty()) { "Expected a clean Kotlin checkout at $tag: $checkout" }
-    }
+    private fun git(directory: File, vararg args: String) = UpstreamSources.git(directory, *args)
 
     private fun prepareDistribution(root: File, checkout: File, tag: String, environment: Map<String, String>) {
         val workspace = distributionWorkspace.get().asFile.apply { mkdirs() }
@@ -98,7 +86,7 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
         val source = workspace.resolve("source")
         val patch = root.resolve("upstream/patches/kotlin-ohos-arm64.patch").absolutePath
         if (!source.exists()) {
-            process.harmonyCommand(listOf("git", "-c", "core.longpaths=true", "worktree", "add", "--detach", source.absolutePath, tag), checkout)
+            git(checkout, "worktree", "add", "--detach", source.absolutePath, tag)
         }
         check(git(source, "rev-parse", "HEAD") == git(checkout, "rev-parse", "refs/tags/$tag^{commit}")) { "Expected the isolated Kotlin checkout at $tag: $source" }
         if (git(source, "diff", "--cached", "--name-only").isEmpty()) {
@@ -108,7 +96,7 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
         val unstaged = git(source, "diff", "--name-only", "--", ".", ":(exclude)libraries/stdlib/src/kotlin/util/KotlinVersion.kt")
         check(unstaged.isEmpty()) { "Review unstaged changes in $source before building:\n$unstaged" }
 
-        val stock = officialNative.orNull?.asFile ?: resolveOfficial(root.resolve("vendor"), version)
+        val stock = officialNative.orNull?.asFile ?: resolveOfficial(UpstreamSources.directory(root.parentFile), version)
         val baseCompiler = stock.resolve(compilerPath)
         val java = harmonyJava()
         val stockVersion = process.harmonyCommand(listOf(java, "--enable-native-access=ALL-UNNAMED", "-Dkonan.home=$stock", "-cp", baseCompiler.absolutePath,

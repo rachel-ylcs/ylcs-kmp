@@ -1,4 +1,4 @@
-package love.yinlin.repository.nativecompose
+package love.yinlin.repository.upstream
 
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
@@ -63,8 +63,28 @@ internal fun writeSource(root: File, file: File, bytes: ByteArray) {
 
 internal fun File.resolveSibling(name: String): File = parentFile.resolve(name)
 
-internal fun sourceCommand(directory: File, arguments: List<String>, allowedExitCodes: Set<Int> = setOf(0)): String {
-    val process = ProcessBuilder(arguments).directory(directory).start()
+internal fun sourceCommand(
+    directory: File,
+    arguments: List<String>,
+    allowedExitCodes: Set<Int> = setOf(0),
+    environment: Map<String, String> = emptyMap(),
+): String {
+    val builder = ProcessBuilder(arguments).directory(directory)
+    builder.environment().putAll(environment)
+    if (File.separatorChar == '\\' && arguments.first() == "git") {
+        val env = builder.environment()
+        val count = env["GIT_CONFIG_COUNT"]?.toIntOrNull() ?: 0
+        if (count in 1 .. 1024 && (0 until count).any { env["GIT_CONFIG_VALUE_$it"] == null }) {
+            // Windows Gradle daemons can omit empty environment values. Preserve the Git options as CLI arguments.
+            val config = (0 until count).flatMap { index ->
+                val key = checkNotNull(env.remove("GIT_CONFIG_KEY_$index")) { "Missing injected Git option at index $index" }
+                listOf("-c", "$key=${env.remove("GIT_CONFIG_VALUE_$index").orEmpty()}")
+            }
+            env.remove("GIT_CONFIG_COUNT")
+            builder.command(listOf("git") + config + arguments.drop(1))
+        }
+    }
+    val process = builder.start()
     val bytes = ByteArrayOutputStream()
     val diagnostics = ByteArrayOutputStream()
     val total = AtomicInteger()
@@ -101,9 +121,9 @@ internal fun sourceCommand(directory: File, arguments: List<String>, allowedExit
     return output
 }
 
-internal fun sourceGit(directory: File, vararg arguments: String): String = sourceCommand(directory, buildList {
+internal fun sourceGit(directory: File, vararg arguments: String, allowedExitCodes: Set<Int> = setOf(0)): String = sourceCommand(directory, buildList {
     addAll(listOf("git", "-c", "safe.directory=${directory.canonicalFile.invariantSeparatorsPath}", "-c", "core.fsmonitor=false", "-c", "core.autocrlf=false", "-c", "core.eol=lf"))
     addAll(if (File.separatorChar == '\\') listOf("-c", "core.longpaths=true") else emptyList())
     addAll(listOf("-C", directory.absolutePath))
     addAll(arguments)
-})
+}, allowedExitCodes)

@@ -49,6 +49,7 @@ extensions.configure<KotlinMultiplatformExtension> {
         }
         getByName("harmonyMain") {
             dependsOn(nativeOtherMain)
+            kotlin.srcDir("src/harmonyMain/kotlin")
         }
     }
 }

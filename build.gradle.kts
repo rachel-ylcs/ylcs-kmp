@@ -21,7 +21,7 @@ plugins {
 }
 
 idea.module {
-    excludeDirs.add(file("native-compose/vendor"))
+    excludeDirs.add(file("vendor"))
 }
 
 val kotlinLanguage = KotlinVersion.fromVersion(libs.versions.kotlin.get().split('.').take(2).joinToString("."))

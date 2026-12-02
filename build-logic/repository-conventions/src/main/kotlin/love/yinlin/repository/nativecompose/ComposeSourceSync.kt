@@ -1,5 +1,6 @@
 package love.yinlin.repository.nativecompose
 
+import love.yinlin.repository.upstream.*
 import java.io.File
 
 internal class ComposeSourceSync(private val sync: NativeUpstreamSync, private val generation: File, private val metadata: SourceObject) {
@@ -9,7 +10,7 @@ internal class ComposeSourceSync(private val sync: NativeUpstreamSync, private v
     private val targets = setOf("mingw_x64", "linux_x64", "macos_arm64")
     private val families = setOf("ui", "foundation", "animation", "components", "navigation3", "material", "material3", "adaptive")
 
-    fun prepare(core: NativeSourceInputs.GitTree, resources: NativeSourceInputs.GitTree, archives: Map<String, NativeSourceInputs.Archive>) {
+    fun prepare(core: UpstreamSourceInputs.GitTree, resources: UpstreamSourceInputs.GitTree, archives: Map<String, UpstreamSourceInputs.Archive>) {
         validate()
         prepareTree("compose", core)
         prepareTree("resources", resources)
@@ -52,7 +53,7 @@ internal class ComposeSourceSync(private val sync: NativeUpstreamSync, private v
         else -> generation.resolve("compose/workspace")
     }
 
-    private fun prepareTree(name: String, tree: NativeSourceInputs.GitTree) {
+    private fun prepareTree(name: String, tree: UpstreamSourceInputs.GitTree) {
         val destination = generation.resolve("$name/workspace")
         val record = generation.resolve("$name/files.json")
         val identity = tree.metadata + ("patch" to sync.patches.manifest[name])
@@ -65,7 +66,7 @@ internal class ComposeSourceSync(private val sync: NativeUpstreamSync, private v
         }
     }
 
-    private fun prepareMaven(name: String, module: SourceObject, archive: NativeSourceInputs.Archive) {
+    private fun prepareMaven(name: String, module: SourceObject, archive: UpstreamSourceInputs.Archive) {
         val source = module["sourceArchive"].sourceObject()
         val patch = sync.patches.manifest["maven"].sourceObject()[name]?.sourceObject()
         val replacements = (module["sourceReplacements"] as? Map<*, *>) ?: emptyMap<String, String>()

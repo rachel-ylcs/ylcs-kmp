@@ -37,3 +37,28 @@ diff --git a/kotlinx-coroutines-core/common/src/channels/Deprecated.kt b/kotlinx
 +    block: suspend ProducerScope<E>.() -> Unit
  ): ReceiveChannel<E> =
      produce(context as CoroutineContext, capacity, block)
+diff --git a/kotlinx-coroutines-core/nativeOther/src/Dispatchers.kt b/kotlinx-coroutines-core/nativeOther/src/Dispatchers.kt
+--- a/kotlinx-coroutines-core/nativeOther/src/Dispatchers.kt
++++ b/kotlinx-coroutines-core/nativeOther/src/Dispatchers.kt
+@@ -3,7 +3,4 @@
+ import kotlin.coroutines.*
+ import kotlin.native.*
+-
+-internal actual fun createMainDispatcher(default: CoroutineDispatcher): MainCoroutineDispatcher =
+-    MissingMainDispatcher
+ 
+ internal actual fun createDefaultDispatcher(): CoroutineDispatcher = DefaultDispatcher
+@@ -18,13 +15,3 @@
+ }
+ 
+-private object MissingMainDispatcher : MainCoroutineDispatcher() {
+-    override val immediate: MainCoroutineDispatcher
+-        get() = notImplemented()
+-    override fun dispatch(context: CoroutineContext, block: Runnable) = notImplemented()
+-    override fun isDispatchNeeded(context: CoroutineContext): Boolean = notImplemented()
+-    override fun dispatchYield(context: CoroutineContext, block: Runnable) = notImplemented()
+-
+-    private fun notImplemented(): Nothing = TODO("Dispatchers.Main is missing on the current platform")
+-}
+-
+ internal actual inline fun platformAutoreleasePool(crossinline block: () -> Unit) = block()

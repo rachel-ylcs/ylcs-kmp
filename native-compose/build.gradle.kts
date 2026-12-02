@@ -11,7 +11,7 @@ val compose = JsonSlurper().parse(generation.resolve("metadata/compose.json")) a
 val modules = compose["modules"] as Map<*, *>
 idea.module {
     // Included builds provide their own source roots inside vendor.
-    excludeDirs.addAll(files("vendor", ".gradle", ".kotlin").files)
+    excludeDirs.addAll(files(".gradle", ".kotlin").files)
 }
 val sourceBuild = gradle.includedBuilds.find { it.name == "skiko" }
 val hostPublication = when (HostManager.host.name) {

@@ -1,0 +1,3 @@
+package = org.jetbrains.skiko.internal
+staticLibraries = librachel_skiko.a
+linkerOpts = -lEGL -lGLESv3 -lz

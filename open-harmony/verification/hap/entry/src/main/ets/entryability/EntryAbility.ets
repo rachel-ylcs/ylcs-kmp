@@ -1,8 +1,4 @@
-import { UIAbility } from '@kit.AbilityKit';
-import { window } from '@kit.ArkUI';
+import { ComposeAbility } from '../rachel/ComposeAbility';
 
-export default class EntryAbility extends UIAbility {
-    onWindowStageCreate(windowStage: window.WindowStage): void {
-        windowStage.loadContent('pages/Index');
-    }
+export default class EntryAbility extends ComposeAbility {
 }

@@ -1,4 +1,4 @@
-package love.yinlin.repository.nativecompose
+package love.yinlin.repository.upstream
 
 import groovy.json.JsonSlurper
 import java.io.File
@@ -6,12 +6,19 @@ import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import java.security.DigestInputStream
 import java.security.MessageDigest
 import java.time.Duration
 
 /** The reference records are local download receipts, never a second source of versions. */
-internal class NativeSourceInputs(private val vendor: File, private val offline: Boolean, private val staging: () -> File) {
+internal class UpstreamSourceInputs(
+    private val vendor: File,
+    private val legacyVendor: File,
+    private val offline: Boolean,
+    private val staging: () -> File
+) {
     private val client by lazy {
         HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(30)).followRedirects(HttpClient.Redirect.NORMAL).build()
     }
@@ -28,38 +35,59 @@ internal class NativeSourceInputs(private val vendor: File, private val offline:
 
     data class GitSnapshot(val directory: File, val files: Set<String>)
 
-    private fun receipt(name: String, version: String, key: String): File =
-        checkedSourcePath(vendor, vendor.resolve("metadata/${sourceRelativePath(name)}/${sourceRelativePath(version)}/$key.json"))
+    fun skiko(version: String): Archive =
+        archive("skiko", version, "https://codeload.github.com/JetBrains/skiko/zip/refs/tags/v$version", 128L * 1024 * 1024)
+
+    private fun current(kind: String, name: String): File =
+        checkedSourcePath(vendor, vendor.resolve("metadata/$kind/${sourceRelativePath(name)}.json"))
+
+    private fun legacy(name: String, version: String, key: String, kind: String): File =
+        checkedSourcePath(legacyVendor, legacyVendor.resolve("$kind/${sourceRelativePath(name)}/${sourceRelativePath(version)}/$key.json"))
+
+    private fun archiveFile(name: String, metadata: SourceObject): File {
+        val url = metadata["url"] as String
+        val hash = metadata["sha256"] as String
+        check(Regex("[a-f0-9]{64}").matches(hash) && (metadata["publishedSha256"] == null || metadata["publishedSha256"] == hash))
+        val key = bytesHash(url.toByteArray())
+        return checkedSourcePath(vendor, vendor.resolve("archives/${sourceRelativePath(name)}/$key-$hash.zip"))
+    }
 
     fun archive(name: String, version: String, url: String, maximum: Long, existing: File? = null): Archive {
         val uri = URI(url)
         check(uri.scheme == "https" && uri.host in setOf("codeload.github.com", "github.com", "repo.maven.apache.org")) { "Unexpected upstream archive URL: $url" }
         val key = bytesHash(url.toByteArray())
-        val receipt = receipt(name, version, key)
-        val legacy = checkedSourcePath(vendor, vendor.resolve("archives/$name/$version/$key.json"))
-        val previous = when {
-            receipt.isFile -> receipt.sourceJson()
-            legacy.isFile -> legacy.sourceJson()
-            else -> null
-        }
-        if (previous != null) {
-            check(previous["url"] == url && previous["version"] == version) { "Invalid archive receipt: $receipt" }
-            val hash = previous["sha256"] as String
-            check(Regex("[a-f0-9]{64}").matches(hash) && (previous["publishedSha256"] == null || previous["publishedSha256"] == hash)) { "Invalid archive digest: $receipt" }
-            writeSource(vendor, receipt, sourceBytes(previous))
-            return Archive(previous) {
-                val legacyZip = checkedSourcePath(vendor, legacy.resolveSibling("$hash.zip"))
-                val cached = existing?.takeIf { it.isFile } ?: legacyZip.takeIf { it.isFile }
-                if (cached == null) download(uri, version, maximum, key, hash).file
-                else {
-                    check(cached.length() in 1 .. maximum && cached.sourceHash() == hash) { "Cached archive SHA-256 mismatch: $cached" }
-                    cached
+        val receipt = current("archives", name)
+        val active = receipt.takeIf(File::isFile)?.sourceJson()
+        val legacyArchive = legacy(name, version, key, "archives")
+        fun matching(metadata: SourceObject?) = metadata?.takeIf { it["url"] == url && it["version"] == version }
+        val previous = matching(active) ?: listOf(legacy(name, version, key, "metadata"), legacyArchive)
+            .firstOrNull(File::isFile)?.sourceJson()?.let { checkNotNull(matching(it)) { "Invalid archive receipt for $url" } }
+        val fetched = if (previous == null) download(uri, version, maximum, key, null) else null
+        val metadata = previous ?: checkNotNull(fetched).metadata
+        return Archive(metadata) {
+            val hash = metadata["sha256"] as String
+            val cached = archiveFile(name, metadata)
+            if (!cached.isFile) {
+                val old = checkedSourcePath(legacyVendor, legacyArchive.resolveSibling("$hash.zip"))
+                val source = existing?.takeIf(File::isFile) ?: old.takeIf(File::isFile)
+                    ?: (fetched ?: download(uri, version, maximum, key, hash)).file
+                check(source.length() in 1 .. maximum && source.sourceHash() == hash) { "Cached archive SHA-256 mismatch: $source" }
+                cached.parentFile.mkdirs()
+                val temporary = checkedSourcePath(vendor, staging().resolve("$key.active"))
+                Files.copy(source.toPath(), temporary.toPath(), StandardCopyOption.REPLACE_EXISTING)
+                Files.move(temporary.toPath(), cached.toPath(), StandardCopyOption.REPLACE_EXISTING)
+            }
+            else check(cached.length() in 1 .. maximum && cached.sourceHash() == hash) { "Cached archive SHA-256 mismatch: $cached" }
+            writeSource(vendor, receipt, sourceBytes(metadata))
+            if (active != null && active != metadata) {
+                val superseded = archiveFile(name, active)
+                if (superseded != cached && superseded.isFile) {
+                    check(superseded.sourceHash() == active["sha256"]) { "Locally modified upstream archive preserved: $superseded" }
+                    Files.delete(superseded.toPath())
                 }
             }
+            cached
         }
-        val archive = download(uri, version, maximum, key, null)
-        writeSource(vendor, receipt, sourceBytes(archive.metadata))
-        return archive
     }
 
     private fun download(uri: URI, version: String, maximum: Long, key: String, expected: String?): Archive {
@@ -121,50 +149,19 @@ internal class NativeSourceInputs(private val vendor: File, private val offline:
         val url = "https://github.com/$repository.git"
         val selected = (paths.map(::sourceRelativePath) + "LICENSE.txt").distinct().sorted()
         val selector = bytesHash(sourceBytes(listOf(url, ref, selected)))
-        val receipt = receipt(name, version, selector)
-        val legacy = checkedSourcePath(vendor, vendor.resolve("git/$name/$version/$selector.json"))
-        val record = when {
-            receipt.isFile -> receipt.sourceJson()
-            legacy.isFile -> legacy.sourceJson()
-            else -> null
-        }
-        if (record != null) {
-            check(record["repository"] == repository && record["version"] == version && record["ref"] == ref && record["paths"] == selected &&
-                (record["sha256"] as? String)?.matches(Regex("[a-f0-9]{64}")) == true) { "Invalid Git source receipt: $receipt" }
-            val metadata = record - "files"
-            writeSource(vendor, receipt, sourceBytes(metadata))
-            return GitTree(metadata) {
-                val legacyTree = checkedSourcePath(vendor, legacy.resolveSibling(metadata["sha256"] as String))
-                if (legacyTree.isDirectory && legacy.isFile) {
-                    val hashes = legacy.sourceJson()["files"].sourceObject()
-                    check(hashes.isNotEmpty() && bytesHash(sourceBytes(hashes.toSortedMap())) == metadata["sha256"]) { "Invalid Git source inventory: $legacy" }
-                    for ((relative, hash) in hashes) {
-                        val file = checkedSourcePath(legacyTree, legacyTree.resolve(sourceRelativePath(relative)))
-                        check(file.isFile && file.sourceHash() == hash) { "Cached Git source changed: $file" }
-                    }
-                    GitSnapshot(legacyTree, hashes.keys)
-                }
-                else fetchGitTree(name, repository, version, url, ref, paths, selected, metadata).snapshot
-            }
-        }
-        val tree = fetchGitTree(name, repository, version, url, ref, paths, selected, null)
+        val receipt = current("git", name)
+        val active = receipt.takeIf(File::isFile)?.sourceJson()
+        val old = legacy(name, version, selector, "metadata").takeIf(File::isFile)?.sourceJson()
+        val expected = (active?.takeIf { it["version"] == version && it["paths"] == selected } ?: old)?.minus("files")
+        val tree = fetchGitTree(repository, version, ref, paths, selected, expected)
         writeSource(vendor, receipt, sourceBytes(tree.metadata))
         return tree
     }
 
-    private fun fetchGitTree(name: String, repository: String, version: String, url: String, ref: String, paths: List<String>, selected: List<String>, expected: SourceObject?): GitTree {
-        check(!offline) { "Offline Git sources are missing: $repository@$ref" }
-        val checkout = staging().resolve("git-${sourceRelativePath(name)}").apply { mkdirs() }
-        sourceGit(checkout, "init", "-q")
-        sourceGit(checkout, "config", "core.autocrlf", "false")
-        sourceGit(checkout, "remote", "add", "origin", url)
-        sourceGit(checkout, "config", "remote.origin.promisor", "true")
-        sourceGit(checkout, "config", "remote.origin.partialclonefilter", "blob:none")
-        sourceGit(checkout, "sparse-checkout", "set", "--cone", "--", *paths.toTypedArray())
-        sourceGit(checkout, "fetch", "--depth=1", "--filter=blob:none", "--no-tags", "origin", ref)
-        val commit = sourceGit(checkout, "rev-parse", "FETCH_HEAD^{commit}").trim()
+    private fun fetchGitTree(repository: String, version: String, ref: String, paths: List<String>, selected: List<String>, expected: SourceObject?): GitTree {
+        val checkout = UpstreamSources.checkout(vendor, repository, ref.removePrefix("refs/tags/"), offline, paths)
+        val commit = sourceGit(checkout, "rev-parse", "$ref^{commit}").trim()
         check(Regex("[a-f0-9]{40}").matches(commit)) { "Invalid Git commit for $repository@$ref" }
-        sourceGit(checkout, "checkout", "--detach", commit)
         val files = sourceGit(checkout, "ls-files", "-z", "--", *selected.toTypedArray()).split('\u0000').filter { it.isNotEmpty() }
         check("LICENSE.txt" in files && paths.all { path -> files.any { it.startsWith("$path/") } }) { "Missing selected Git sources in $repository@$ref" }
         val hashes = files.associate { relative ->

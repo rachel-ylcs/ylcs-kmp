@@ -1,6 +1,6 @@
 package love.yinlin.repository.openharmony
 
-import love.yinlin.repository.nativecompose.sourceHash
+import love.yinlin.repository.upstream.sourceHash
 import org.gradle.process.ExecOperations
 import java.io.ByteArrayOutputStream
 import java.io.File

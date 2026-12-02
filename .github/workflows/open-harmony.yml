@@ -49,15 +49,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - uses: actions/cache@v6
         with:
-          path: open-harmony/vendor/sdk
-          key: ohos-sdk-linux-x64-${{ hashFiles('open-harmony/upstream/sdk.properties', 'build-logic/repository-conventions/src/main/kotlin/love/yinlin/repository/openharmony/InstallHarmonySdk.kt') }}
+          path: vendor/open-harmony/sdk
+          key: ohos-sdk-v2-linux-x64-${{ hashFiles('open-harmony/upstream/sdk.properties', 'build-logic/repository-conventions/src/main/kotlin/love/yinlin/repository/openharmony/InstallHarmonySdk.kt') }}
       - uses: actions/cache@v6
         with:
           path: |
-            open-harmony/vendor/official
-            open-harmony/vendor/konan-data-linux-x64
-            open-harmony/vendor/gradle-home-linux-x64/wrapper
-            open-harmony/vendor/gradle-home-linux-x64/caches/modules-2
-          key: ohos-toolchain-linux-x64-${{ hashFiles('libs.versions.toml', 'open-harmony/upstream/patches/kotlin-ohos-arm64.patch') }}
+            vendor/upstream/official
+            vendor/open-harmony/konan-data-linux-x64
+            vendor/open-harmony/gradle-home-linux-x64/wrapper
+            vendor/open-harmony/gradle-home-linux-x64/caches/modules-2
+          key: ohos-toolchain-v3-linux-x64-${{ hashFiles('libs.versions.toml', 'open-harmony/upstream/patches/kotlin-ohos-arm64.patch') }}
       - name: Install SDK and verify Kotlin/Native ARM64 link
         run: bash ./gradlew -p open-harmony verifyNativeSdk verifyArm64Link --console=plain --max-workers=2

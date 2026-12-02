@@ -1,0 +1,4 @@
+headers = ace/xcomponent/native_interface_xcomponent.h window_manager/oh_display_manager.h hilog/log.h hitrace/trace.h
+headerFilter = ace/xcomponent/native_interface_xcomponent.h window_manager/oh_display_manager.h hilog/log.h hitrace/trace.h
+package = platform.harmony.ui
+linkerOpts = -lace_ndk.z -lnative_display_manager -lhilog_ndk.z -lhitrace_ndk.z

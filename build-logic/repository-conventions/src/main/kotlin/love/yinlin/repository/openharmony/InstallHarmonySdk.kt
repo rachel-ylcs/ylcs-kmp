@@ -1,7 +1,7 @@
 package love.yinlin.repository.openharmony
 
-import love.yinlin.repository.nativecompose.SourceWorkspace
-import love.yinlin.repository.nativecompose.sourceHash
+import love.yinlin.repository.upstream.SourceWorkspace
+import love.yinlin.repository.upstream.sourceHash
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.FileSystemOperations

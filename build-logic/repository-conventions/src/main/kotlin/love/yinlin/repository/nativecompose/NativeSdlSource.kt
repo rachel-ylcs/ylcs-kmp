@@ -1,12 +1,13 @@
 package love.yinlin.repository.nativecompose
 
+import love.yinlin.repository.upstream.*
 import java.io.File
 
 internal object NativeSdlSource {
     private const val upstream = "#define SDL_DYNAMIC_API 1"
     private const val prepared = "#define SDL_DYNAMIC_API 0 /* Rachel: direct calls for the static Compose window host. */"
 
-    fun archive(inputs: NativeSourceInputs, version: String): NativeSourceInputs.Archive =
+    fun archive(inputs: UpstreamSourceInputs, version: String): UpstreamSourceInputs.Archive =
         inputs.archive("sdl", version, "https://github.com/libsdl-org/SDL/releases/download/release-$version/SDL3-$version.zip", 128L * 1024 * 1024)
 
     fun disableDynamicApi(directory: File) {

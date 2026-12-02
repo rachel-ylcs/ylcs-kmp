@@ -129,7 +129,7 @@ fun sdkLinkOptions(text: String): List<String> {
 }
 
 val sdkGeneration = rootProject.projectDir.resolve("../../..").canonicalFile
-val sdkNativeDirectory = sdkGeneration.resolve("../../..").canonicalFile
+val sdkNativeDirectory = sdkGeneration.resolve("../../../../native-compose").canonicalFile
 val sdkMetadataFile = sdkGeneration.resolve("metadata/sdl.json")
 val sdkMetadata = JsonSlurper().parse(sdkMetadataFile) as Map<*, *>
 val sdkBuildProfile = sdkMetadata["build"] as Map<*, *>

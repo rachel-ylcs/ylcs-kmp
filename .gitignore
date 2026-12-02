@@ -25,6 +25,7 @@ xcuserdata/
 **/Version.xcconfig
 
 # native
+/vendor/
 **/.cxx/
 artifacts/**/*.dll
 artifacts/**/*.so

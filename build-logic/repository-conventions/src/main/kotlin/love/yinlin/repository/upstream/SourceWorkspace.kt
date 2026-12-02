@@ -1,4 +1,4 @@
-package love.yinlin.repository.nativecompose
+package love.yinlin.repository.upstream
 
 import java.io.File
 import java.nio.channels.FileChannel
@@ -59,7 +59,7 @@ internal class SourceWorkspace(private val vendor: File) {
             var acquired: FileLock? = null
             while (acquired == null) {
                 acquired = try { channel.tryLock() } catch (_: OverlappingFileLockException) { null }
-                check(acquired != null || System.nanoTime() < deadline) { "Timed out waiting for Native source preparation: $directory" }
+                check(acquired != null || System.nanoTime() < deadline) { "Timed out waiting for upstream source preparation: $directory" }
                 if (acquired == null) Thread.sleep(100)
             }
             acquired.use { action() }

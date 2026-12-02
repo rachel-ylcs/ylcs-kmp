@@ -3,6 +3,7 @@ package love.yinlin.repository
 import love.yinlin.gradle.GeneratedBuildSources
 import love.yinlin.repository.environment.RepositoryEnvironmentCheck
 import love.yinlin.repository.nativecompose.nativeComposeMaintainer
+import love.yinlin.repository.upstream.UpstreamSources
 import org.gradle.api.IsolatedAction
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -31,8 +32,11 @@ class RepositoryPlugin @Inject constructor(private val objects: ObjectFactory) :
         target.extensions.add("localProperties", localProperties)
         RepositoryEnvironmentCheck(target, localProperties).check()
         if (nativeCompose) target.nativeComposeMaintainer(configuration)
-        if (localProperties.harmony) target.includeBuild("open-harmony/verification") {
-            name = "harmony-verification"
+        if (localProperties.harmony) {
+            println("OpenHarmony upstreams — ${UpstreamSources.versionSummary(target.settingsDir)}")
+            target.includeBuild("open-harmony/verification") {
+                name = "harmony-verification"
+            }
         }
         target.gradle.settingsEvaluated {
             configureSettings(target, configuration)

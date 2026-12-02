@@ -116,7 +116,7 @@ jobs:
         run: |
           bash ./gradlew -p build-logic :repository-conventions:assembleNativeRepository \
             --no-configuration-cache --build-cache --max-workers=1 --stacktrace
-          printf 'generation=native-compose/%s\n' "$(jq -er '.directory' native-compose/vendor/current.json)" >> "$GITHUB_OUTPUT"
+          printf 'generation=%s\n' "$(jq -er '.directory' vendor/native-compose/current.json)" >> "$GITHUB_OUTPUT"
 
       - name: Upload Native Compose and public Gradle plugins
         env:

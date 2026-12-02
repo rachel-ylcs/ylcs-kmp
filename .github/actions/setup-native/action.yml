@@ -59,9 +59,11 @@ runs:
       uses: actions/cache/restore@v5
       with:
         path: |
-          native-compose/vendor/metadata
-          native-compose/vendor/g
-        key: native-upstream-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.inputs.outputs.native-inputs }}-${{ hashFiles('native-compose/upstream/**') }}
+          vendor/native-compose/g
+          vendor/upstream/archives
+          vendor/upstream/metadata
+          vendor/upstream/git/JetBrains
+        key: native-upstream-v3-${{ runner.os }}-${{ runner.arch }}-${{ steps.inputs.outputs.native-inputs }}-${{ hashFiles('native-compose/upstream/**') }}
     - name: Linux desktop Native toolchain dependencies
       if: ${{ runner.os == 'Linux' && inputs.tools == 'true' }}
       shell: bash
@@ -100,19 +102,21 @@ runs:
         bash ./gradlew -p build-logic --no-daemon --max-workers=2 --stacktrace \
           -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process \
           :repository-conventions:prepareNativeSources
-        printf 'generation=native-compose/%s\n' "$(jq -er '.directory' native-compose/vendor/current.json)" >> "$GITHUB_OUTPUT"
-        printf 'sha256=%s\n' "$(jq -er '.sha256' native-compose/vendor/current.json)" >> "$GITHUB_OUTPUT"
+        printf 'generation=%s\n' "$(jq -er '.directory' vendor/native-compose/current.json)" >> "$GITHUB_OUTPUT"
+        printf 'sha256=%s\n' "$(jq -er '.sha256' vendor/native-compose/current.json)" >> "$GITHUB_OUTPUT"
     - name: Save prepared upstream sources and Skia SDK
       if: ${{ steps.upstream.outputs.cache-hit != 'true' }}
       uses: actions/cache/save@v5
       with:
         path: |
-          native-compose/vendor/metadata
-          native-compose/vendor/g
+          vendor/native-compose/g
+          vendor/upstream/archives
+          vendor/upstream/metadata
+          vendor/upstream/git/JetBrains
         key: ${{ steps.upstream.outputs.cache-primary-key }}
     - name: Restore the static SDL SDK for this generation
       if: ${{ inputs.tools == 'true' }}
       uses: actions/cache@v5
       with:
         path: ${{ steps.prepare.outputs.generation }}/sdl/sdk
-        key: native-sdl-sdk-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.inputs.outputs.image-version }}-${{ steps.prepare.outputs.sha256 }}
+        key: native-sdl-sdk-v2-${{ runner.os }}-${{ runner.arch }}-${{ steps.inputs.outputs.image-version }}-${{ steps.prepare.outputs.sha256 }}

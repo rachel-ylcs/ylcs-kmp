@@ -23,7 +23,7 @@ object HarmonyEmulatorSigning {
                 "-keystore", keystore.absolutePath, "-storepass", password, "-file", pem.absolutePath), signing)
             pem.readText().trim().replace("\r\n", "\n")
         }
-        val dn = "C=CN,O=OpenHarmony Team,OU=OpenHarmony,CN="
+        val dn = "C=CN,O=OpenHarmony,OU=OpenHarmony Team,CN="
         process.harmonyCommand(java + listOf("generate-app-cert", "-keyAlias", appAlias, "-issuerKeyAlias", caAlias,
             "-issuer", dn + "OpenHarmony Application CA", "-subject", dn + "OpenHarmony Application Release",
             "-keystoreFile", keystore.absolutePath, "-keystorePwd", password, "-keyPwd", password, "-issuerKeyPwd", password,
@@ -39,7 +39,9 @@ object HarmonyEmulatorSigning {
         val bundleInfo = profile.getValue("bundle-info") as MutableMap<String, Any?>
         bundleInfo["bundle-name"] = bundle
         bundleInfo["development-certificate"] = "$leaf\n"
-        profile["debug-info"] = mapOf("device-ids" to listOf(udid))
+        @Suppress("UNCHECKED_CAST")
+        val debugInfo = profile.getValue("debug-info") as MutableMap<String, Any?>
+        debugInfo["device-ids"] = listOf(udid)
         profile["acls"] = mapOf("allowed-acls" to emptyList<String>())
         profile["permissions"] = mapOf("restricted-permissions" to emptyList<String>())
         val unsignedProfile = signing.resolve("debug-profile.json").apply { writeText(JsonOutput.toJson(profile)) }

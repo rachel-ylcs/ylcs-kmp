@@ -6,7 +6,7 @@
 
 共 26 个工件：Skiko Core/Skottie、UI 八工件、Foundation 两工件、Animation 三工件、Resources、Navigation3 UI、Material3 主族四工件、Material Ripple、Adaptive 四工件。Runtime 等已具备三个目标支持的依赖使用官方工件。
 
-在根 [libs.versions.toml](../libs.versions.toml) 选择上游版本。Material3 主族跟随 `cmp`，四个 Adaptive 工件跟随 `material3-adaptive`，完整 ICU 数据由 `icu` 选择。Skia SDK 版本从所选 Skiko 发布源码读取。同步器计算下载内容的摘要并生成来源记录，保存在 Git 忽略的 `vendor/` 下。移植库的 Maven 版本仍采用 Rachel 的发布格式。
+在根 [libs.versions.toml](../libs.versions.toml) 选择上游版本。Material3 主族跟随 `cmp`，四个 Adaptive 工件跟随 `material3-adaptive`，完整 ICU 数据由 `icu` 选择。Skia SDK 版本从所选 Skiko 发布源码读取。Native Compose 和 OpenHarmony 共用版本目录及根目录的 `vendor/upstream/` 原始缓存。移植库的 Maven 版本仍采用 Rachel 的发布格式。
 
 ## 目标与源码边界
 
@@ -16,7 +16,7 @@
 - `upstream/*.json`：上游仓库、工件和构建配置。`upstream/patches` 保存上游差异；同步器检查补丁能否应用，计算摘要并保留原始许可证和版权。
 - `adaptation/provenance/`：记录维护中适配源码的原始出处。只有替换适配源码来源时才需要更新，随移植工件发布供追溯。
 - `gradle/templates`：Compose included build 模板。上游 `commonMain`、`skikoMain` 等编译片段由生成配置组织，保留元数据和 expect/actual 边界，不要求适配目录增加相同层次。
-- `vendor`：忽略的上游源码、归档、SDK 和构建输出，由 Kotlin 同步器管理。维护差异放入适配源码或补丁，不直接修改生成源码。
+- 根目录的 `vendor/native-compose/` 保存桌面专用的准备结果，`vendor/upstream/` 保存共用的原始输入。两者均由 Git 忽略。
 - `verification`：独立 Maven 发布/消费工程，验证脱离源码复合构建后的使用方式。
 
 未修改的 macOS 实现直接从当前版本的上游源码目录加入 `macosMain`，与适配源码一起编译成 Rachel 工件。例如 `ui-util` 使用上游 `macosMain`，`ui-text` 使用上游 `nativeMain`、`darwinMain` 和 `macosMain`。适配目录没有同名文件，不代表使用官方 macOS 二进制工件。
@@ -49,13 +49,15 @@ Gradle 版本由根 `gradle/wrapper/gradle-wrapper.properties` 中的 `distribut
 
 `prepareNativeSources` 按版本目录选择 Git 标签和发布归档，按需获取输入、校验 SHA-256、应用补丁并生成 included builds。同步时同时准备并校验已解压的宿主 Skia SDK，Skiko 构建直接读取其中的头文件和库。根 Gradle Sync 自动执行同一准备过程；准备源码本身不执行 CMake 或库编译。离线模式可复用当前版本已准备且通过校验的工作区。切换版本、修改补丁或补齐缺失文件时，若缺少所需原始输入，应联网重新准备。
 
-同步结束后，`vendor/metadata/` 保存版本、来源及摘要记录，`vendor/g/<id>/` 保存准备好的源码和 SDK。下载的归档和原始 Git 检出放在本次同步的临时目录内。首次使用新机制时可以复用旧缓存，成功准备后可删除旧的 `vendor/archives/` 和 `vendor/git/`；同步器在成功准备后也会删除当前宿主已校验的旧 Skia SDK ZIP。
+同步会在控制台打印 Kotlin、CMP、Skiko、SDL 和 ICU 的版本。原始 Git 检出位于 `vendor/upstream/git/<组织>/<仓库>/`，每个仓库使用同一个目录切换当前标签。官方归档保存在 `vendor/upstream/archives/`，SHA-256 和来源记录保存在 `vendor/upstream/metadata/`。新归档校验完成后替换旧的受管版本。`vendor/native-compose/g/<id>/` 保存打过补丁的桌面源码及 SDK。
+
+已有 checkout 可将原来的 `native-compose/vendor/` 移到根目录的 `vendor/native-compose/`，再运行源码准备任务刷新生成路径。桌面复用 JetBrains 发布的 Skia SDK，鸿蒙从 `vendor/upstream/skia/source/` 交叉编译同一标签的源码。后续桌面按源码构建时可使用这个检出。
 
 同步输入未变且工作区校验通过时，直接复用现有源码、SDK 和 Skiko 构建脚本。只有需要下载、检出、解包或更新生成文件时才创建对应的临时目录。Skiko 的 `clean` 保留由源码同步管理的 Skia SDK。
 
-`vendor/g/<id>/` 只由实际选择上游源码的版本组合决定：`kotlin`、`cmp`、`skiko`、`sdl`、`icu`，以及 `upstream/compose.json` 中模块使用的 `versionRef`（当前为 `navigation3` 和 `material3-adaptive`）；Material3 主族跟随 `cmp`。其中包含 Skiko、Compose、ICU、SDL，以及此组合的 CMake、SDK、Gradle 输出和 Maven 验证仓库。修改 `adaptation` 中的 Kotlin/C++ 源码由 Gradle 按任务输入重新编译，不切换上游目录。框架版本、仅供编译的依赖、构建属性和 Wrapper 变化时，在原目录刷新生成的构建配置，保持未变源码的时间戳和已有构建输出。
+`vendor/native-compose/g/<id>/` 只由实际选择上游源码的版本组合决定：`kotlin`、`cmp`、`skiko`、`sdl`、`icu`，以及 `upstream/compose.json` 中模块使用的 `versionRef`（当前为 `navigation3` 和 `material3-adaptive`）；Material3 主族跟随 `cmp`。其中包含 Skiko、Compose、ICU、SDL，以及此组合的 CMake、SDK、Gradle 输出和 Maven 验证仓库。修改 `adaptation` 中的 Kotlin/C++ 源码由 Gradle 按任务输入重新编译，不切换上游目录。框架版本、仅供编译的依赖、构建属性和 Wrapper 变化时，在原目录刷新生成的构建配置，保持未变源码的时间戳和已有构建输出。
 
-上游补丁或源码布局配置变化时，按需重新获取受影响组件的原始输入，在原目录更新相关文件，复用其他组件。源码记录继续校验 SHA-256，并在覆盖前拒绝未记录的本地修改。`vendor/current.json` 只在整套源码准备成功后更新，供独立验证和 CI 定位产物。切换到新的版本组合键时会首次建立新目录，旧版目录会保留，回滚版本可复用仍完整的对应工作区。
+上游补丁或源码布局配置变化时，在原工作区更新受影响的文件。源码记录继续校验 SHA-256，并在覆盖前拒绝未记录的本地修改。`vendor/native-compose/current.json` 只在整套源码准备成功后更新，供独立验证和 CI 定位当前版本组的产物。
 
 升级时修改版本目录即可触发同步。若新发布改变了补丁上下文、源码布局或 SDK 结构，准备过程会在不兼容的位置报错，此时需要更新对应适配。Windows 构建 SDL 需要 x64 MSVC、Windows SDK 和 Ninja：脚本会检查 Gradle 进程实际可见的编译器，必要时通过 `VS_PATH`、`SKIKO_VSBT_PATH`、`VSINSTALLDIR` 或 `vswhere` 找到安装，再初始化 `vcvars64.bat`。
 

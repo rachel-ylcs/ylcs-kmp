@@ -1,6 +1,7 @@
 package love.yinlin.repository.environment
 
 import love.yinlin.repository.LocalProperties
+import love.yinlin.repository.openharmony.requireOpenHarmonyPython
 import love.yinlin.repository.openharmony.resolveOpenHarmonySdk
 import org.gradle.api.GradleException
 import org.gradle.api.initialization.Settings
@@ -107,7 +108,11 @@ internal class RepositoryEnvironmentCheck(private val settings: Settings, privat
         val android = sdk!!
 
         // # 4-1 : OpenHarmony Native SDK
-        if (properties.harmony) settings.resolveOpenHarmonySdk(settings.settingsDir, properties["harmony.sdk.dir"], required = false)
+        if (properties.harmony) {
+            settings.resolveOpenHarmonySdk(settings.settingsDir, properties["harmony.sdk.dir"], required = false)
+            val (python, version) = settings.requireOpenHarmonyPython(properties["harmony.python"])
+            report("OpenHarmony Python", "Python $version — ${python.path}")
+        }
 
         // # 4-2 : g++ / clang ++
         if (linux && nativeCompose) report("Linux C++ 编译器", (locate("g++") ?: locate("clang++"))?.absolutePath, "未找到 g++/clang++；安装 Ubuntu C++ 工具链")

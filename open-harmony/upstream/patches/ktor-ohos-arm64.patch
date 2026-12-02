@@ -1,0 +1,255 @@
+diff --git a/ktor-io/linux/src/CharsetLinux.kt b/ktor-io/linux/src/CharsetLinux.kt
+--- a/ktor-io/linux/src/CharsetLinux.kt
++++ b/ktor-io/linux/src/CharsetLinux.kt
+@@ -10,4 +10,3 @@
+ import kotlinx.io.unsafe.*
+-import platform.iconv.*
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
+@@ -50,3 +49,3 @@
+     if (iconvOpenResults == null || iconvOpenResults === negativePointer) {
+-        throw IllegalArgumentException("Failed to open iconv for charset $charset with error code ${posix_errno()}")
++        throw IllegalArgumentException("Failed to open iconv for charset $charset with error code ${posixErrno()}")
+     }
+@@ -90,3 +89,3 @@
+                             if (convertResult == MAX_SIZE.toULong()) {
+-                                checkIconvResult(posix_errno())
++                                checkIconvResult(posixErrno())
+                             }
+@@ -137,3 +136,3 @@
+                             if (result == MAX_SIZE.toULong()) {
+-                                checkIconvResult(posix_errno())
++                                checkIconvResult(posixErrno())
+                             }
+diff --git a/ktor-io/posix/src/io/ktor/utils/io/Input.posix.kt b/ktor-io/posix/src/io/ktor/utils/io/Input.posix.kt
+--- a/ktor-io/posix/src/io/ktor/utils/io/Input.posix.kt
++++ b/ktor-io/posix/src/io/ktor/utils/io/Input.posix.kt
+@@ -10,3 +10,3 @@
+ import kotlinx.io.unsafe.*
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
+diff --git a/ktor-io/posix/src/io/ktor/utils/io/core/BytePacketBuilderOperations.posix.kt b/ktor-io/posix/src/io/ktor/utils/io/core/BytePacketBuilderOperations.posix.kt
+--- a/ktor-io/posix/src/io/ktor/utils/io/core/BytePacketBuilderOperations.posix.kt
++++ b/ktor-io/posix/src/io/ktor/utils/io/core/BytePacketBuilderOperations.posix.kt
+@@ -9,3 +9,3 @@
+ import kotlinx.io.unsafe.*
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
+diff --git a/ktor-io/posix/src/io/ktor/utils/io/errors/PosixErrors.kt b/ktor-io/posix/src/io/ktor/utils/io/errors/PosixErrors.kt
+--- a/ktor-io/posix/src/io/ktor/utils/io/errors/PosixErrors.kt
++++ b/ktor-io/posix/src/io/ktor/utils/io/errors/PosixErrors.kt
+@@ -9,3 +9,3 @@
+ import kotlinx.cinterop.toKString
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
+@@ -79,3 +79,3 @@
+          *
+-         * @param errno error code returned by [platform.posix.errno]
++         * @param errno error code returned by [posixErrno]
+          * @param posixFunctionName optional function name to be included to the exception message
+@@ -85,3 +85,3 @@
+         public fun forErrno(
+-            errno: Int = platform.posix.errno,
++            errno: Int = posixErrno(),
+             posixFunctionName: String? = null
+diff --git a/ktor-network/linux/src/io/ktor/network/util/SocketUtils.linux.kt b/ktor-network/linux/src/io/ktor/network/util/SocketUtils.linux.kt
+--- a/ktor-network/linux/src/io/ktor/network/util/SocketUtils.linux.kt
++++ b/ktor-network/linux/src/io/ktor/network/util/SocketUtils.linux.kt
+@@ -9,5 +9,3 @@
+ import kotlinx.cinterop.*
+-import platform.linux.inet_ntop
+-import platform.linux.sockaddr_un
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
+diff --git a/ktor-network/nix/src/io/ktor/network/selector/SelectUtilsNix.kt b/ktor-network/nix/src/io/ktor/network/selector/SelectUtilsNix.kt
+--- a/ktor-network/nix/src/io/ktor/network/selector/SelectUtilsNix.kt
++++ b/ktor-network/nix/src/io/ktor/network/selector/SelectUtilsNix.kt
+@@ -14,3 +14,3 @@
+ import kotlinx.io.IOException
+-import platform.posix.*
++import platform.harmony.posix.*
+ import kotlin.coroutines.*
+@@ -266,3 +266,3 @@
+     private fun isDescriptorValid(descriptor: Int): Boolean {
+-        return fcntl(descriptor, F_GETFL) != -1 || errno != EBADF
++        return fcntl(descriptor, F_GETFL) != -1 || posixErrno() != EBADF
+     }
+diff --git a/ktor-network/nix/src/io/ktor/network/selector/SignalPoint.kt b/ktor-network/nix/src/io/ktor/network/selector/SignalPoint.kt
+--- a/ktor-network/nix/src/io/ktor/network/selector/SignalPoint.kt
++++ b/ktor-network/nix/src/io/ktor/network/selector/SignalPoint.kt
+@@ -13,3 +13,3 @@
+ import kotlinx.cinterop.*
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
+diff --git a/ktor-network/nix/src/io/ktor/network/util/NativeSocketAddressNix.kt b/ktor-network/nix/src/io/ktor/network/util/NativeSocketAddressNix.kt
+--- a/ktor-network/nix/src/io/ktor/network/util/NativeSocketAddressNix.kt
++++ b/ktor-network/nix/src/io/ktor/network/util/NativeSocketAddressNix.kt
+@@ -7,3 +7,3 @@
+ import kotlinx.cinterop.*
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
+diff --git a/ktor-network/nix/src/io/ktor/network/util/SocketUtils.nix.kt b/ktor-network/nix/src/io/ktor/network/util/SocketUtils.nix.kt
+--- a/ktor-network/nix/src/io/ktor/network/util/SocketUtils.nix.kt
++++ b/ktor-network/nix/src/io/ktor/network/util/SocketUtils.nix.kt
+@@ -9,3 +9,3 @@
+ import kotlinx.cinterop.*
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
+@@ -95,3 +95,3 @@
+ internal actual fun signalIgnoreSigpipe() {
+-    signal(SIGPIPE, SIG_IGN)
++    // Socket sends suppress SIGPIPE per call to preserve the HAP process signal handler.
+ }
+@@ -100,3 +100,3 @@
+ internal actual fun ktor_send(socket: Int, buf: CValuesRef<ByteVar>?, len: Int, flags: Int): Int {
+-    return send(socket, buf, len.convert(), flags).convert()
++    return send(socket, buf, len.convert(), flags or MSG_NOSIGNAL).convert()
+ }
+@@ -117,3 +117,3 @@
+ ): Int {
+-    return sendto(__fd, __buf, __n.convert(), __flags, __addr, __addr_len.convert()).convert()
++    return sendto(__fd, __buf, __n.convert(), __flags or MSG_NOSIGNAL, __addr, __addr_len.convert()).convert()
+ }
+@@ -150,3 +150,3 @@
+ internal actual fun getSocketError(): Int {
+-    return errno
++    return posixErrno()
+ }
+diff --git a/ktor-network/posix/src/io/ktor/network/sockets/ConnectUtilsNative.kt b/ktor-network/posix/src/io/ktor/network/sockets/ConnectUtilsNative.kt
+--- a/ktor-network/posix/src/io/ktor/network/sockets/ConnectUtilsNative.kt
++++ b/ktor-network/posix/src/io/ktor/network/sockets/ConnectUtilsNative.kt
+@@ -12,3 +12,3 @@
+ import kotlinx.io.IOException
+-import platform.posix.SOCK_STREAM
++import platform.harmony.posix.SOCK_STREAM
+ 
+diff --git a/ktor-network/posix/src/io/ktor/network/sockets/DatagramSocketNative.kt b/ktor-network/posix/src/io/ktor/network/sockets/DatagramSocketNative.kt
+--- a/ktor-network/posix/src/io/ktor/network/sockets/DatagramSocketNative.kt
++++ b/ktor-network/posix/src/io/ktor/network/sockets/DatagramSocketNative.kt
+@@ -15,3 +15,3 @@
+ import kotlinx.io.IOException
+-import platform.posix.*
++import platform.harmony.posix.*
+ import kotlin.coroutines.*
+diff --git a/ktor-network/posix/src/io/ktor/network/sockets/NativeSocketOptions.kt b/ktor-network/posix/src/io/ktor/network/sockets/NativeSocketOptions.kt
+--- a/ktor-network/posix/src/io/ktor/network/sockets/NativeSocketOptions.kt
++++ b/ktor-network/posix/src/io/ktor/network/sockets/NativeSocketOptions.kt
+@@ -8,3 +8,3 @@
+ import kotlinx.cinterop.*
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
+diff --git a/ktor-network/posix/src/io/ktor/network/sockets/TCPServerSocketNative.kt b/ktor-network/posix/src/io/ktor/network/sockets/TCPServerSocketNative.kt
+--- a/ktor-network/posix/src/io/ktor/network/sockets/TCPServerSocketNative.kt
++++ b/ktor-network/posix/src/io/ktor/network/sockets/TCPServerSocketNative.kt
+@@ -13,3 +13,3 @@
+ import kotlinx.io.IOException
+-import platform.posix.*
++import platform.harmony.posix.*
+ import kotlin.coroutines.*
+diff --git a/ktor-network/posix/src/io/ktor/network/sockets/TCPSocketNative.kt b/ktor-network/posix/src/io/ktor/network/sockets/TCPSocketNative.kt
+--- a/ktor-network/posix/src/io/ktor/network/sockets/TCPSocketNative.kt
++++ b/ktor-network/posix/src/io/ktor/network/sockets/TCPSocketNative.kt
+@@ -10,3 +10,3 @@
+ import kotlinx.cinterop.*
+-import platform.posix.*
++import platform.harmony.posix.*
+ import kotlin.coroutines.*
+diff --git a/ktor-network/posix/src/io/ktor/network/sockets/UDPSocketBuilderNative.kt b/ktor-network/posix/src/io/ktor/network/sockets/UDPSocketBuilderNative.kt
+--- a/ktor-network/posix/src/io/ktor/network/sockets/UDPSocketBuilderNative.kt
++++ b/ktor-network/posix/src/io/ktor/network/sockets/UDPSocketBuilderNative.kt
+@@ -9,3 +9,3 @@
+ import kotlinx.cinterop.*
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
+diff --git a/ktor-network/posix/src/io/ktor/network/util/NativeSocketAddress.kt b/ktor-network/posix/src/io/ktor/network/util/NativeSocketAddress.kt
+--- a/ktor-network/posix/src/io/ktor/network/util/NativeSocketAddress.kt
++++ b/ktor-network/posix/src/io/ktor/network/util/NativeSocketAddress.kt
+@@ -10,3 +10,3 @@
+ import kotlinx.cinterop.convert
+-import platform.posix.sockaddr
++import platform.harmony.posix.sockaddr
+ 
+diff --git a/ktor-network/posix/src/io/ktor/network/util/SocketAddressUtils.kt b/ktor-network/posix/src/io/ktor/network/util/SocketAddressUtils.kt
+--- a/ktor-network/posix/src/io/ktor/network/util/SocketAddressUtils.kt
++++ b/ktor-network/posix/src/io/ktor/network/util/SocketAddressUtils.kt
+@@ -9,3 +9,3 @@
+ import kotlinx.cinterop.convert
+-import platform.posix.AF_UNIX
++import platform.harmony.posix.AF_UNIX
+ 
+diff --git a/ktor-network/posix/src/io/ktor/network/util/SocketUtils.kt b/ktor-network/posix/src/io/ktor/network/util/SocketUtils.kt
+--- a/ktor-network/posix/src/io/ktor/network/util/SocketUtils.kt
++++ b/ktor-network/posix/src/io/ktor/network/util/SocketUtils.kt
+@@ -11,3 +11,3 @@
+ import kotlinx.cinterop.*
+-import platform.posix.*
++import platform.harmony.posix.*
+ import kotlin.experimental.*
+diff --git a/ktor-utils/linux/src/io/ktor/util/ThreadInfoLinux.kt b/ktor-utils/linux/src/io/ktor/util/ThreadInfoLinux.kt
+--- a/ktor-utils/linux/src/io/ktor/util/ThreadInfoLinux.kt
++++ b/ktor-utils/linux/src/io/ktor/util/ThreadInfoLinux.kt
+@@ -7,4 +7,3 @@
+ import kotlinx.cinterop.*
+-import platform.linux.*
+-import platform.posix.*
++import platform.harmony.posix.*
+ import threadUtils.*
+diff --git a/ktor-utils/nix/src/io/ktor/util/CryptoPosix.kt b/ktor-utils/nix/src/io/ktor/util/CryptoPosix.kt
+--- a/ktor-utils/nix/src/io/ktor/util/CryptoPosix.kt
++++ b/ktor-utils/nix/src/io/ktor/util/CryptoPosix.kt
+@@ -7,3 +7,3 @@
+ import kotlinx.cinterop.*
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
+diff --git a/ktor-utils/nix/src/io/ktor/util/date/DateNix.kt b/ktor-utils/nix/src/io/ktor/util/date/DateNix.kt
+--- a/ktor-utils/nix/src/io/ktor/util/date/DateNix.kt
++++ b/ktor-utils/nix/src/io/ktor/util/date/DateNix.kt
+@@ -7,3 +7,3 @@
+ import kotlinx.cinterop.*
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
+diff --git a/ktor-utils/posix/src/io/ktor/util/ThreadInfo.kt b/ktor-utils/posix/src/io/ktor/util/ThreadInfo.kt
+--- a/ktor-utils/posix/src/io/ktor/util/ThreadInfo.kt
++++ b/ktor-utils/posix/src/io/ktor/util/ThreadInfo.kt
+@@ -9,3 +9,3 @@
+ import kotlinx.cinterop.*
+-import platform.posix.*
++import platform.harmony.posix.*
+ import kotlin.experimental.*
+diff --git a/ktor-utils/posix/src/io/ktor/util/date/DateNative.kt b/ktor-utils/posix/src/io/ktor/util/date/DateNative.kt
+--- a/ktor-utils/posix/src/io/ktor/util/date/DateNative.kt
++++ b/ktor-utils/posix/src/io/ktor/util/date/DateNative.kt
+@@ -7,3 +7,3 @@
+ import kotlinx.cinterop.*
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
+diff --git a/ktor-utils/posix/src/io/ktor/util/logging/KtorSimpleLoggerNative.kt b/ktor-utils/posix/src/io/ktor/util/logging/KtorSimpleLoggerNative.kt
+--- a/ktor-utils/posix/src/io/ktor/util/logging/KtorSimpleLoggerNative.kt
++++ b/ktor-utils/posix/src/io/ktor/util/logging/KtorSimpleLoggerNative.kt
+@@ -7,3 +7,3 @@
+ import kotlinx.cinterop.*
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
+diff --git a/ktor-utils/posix/src/io/ktor/util/pipeline/PipelineContext.posix.kt b/ktor-utils/posix/src/io/ktor/util/pipeline/PipelineContext.posix.kt
+--- a/ktor-utils/posix/src/io/ktor/util/pipeline/PipelineContext.posix.kt
++++ b/ktor-utils/posix/src/io/ktor/util/pipeline/PipelineContext.posix.kt
+@@ -7,4 +7,4 @@
+ import kotlinx.cinterop.*
+-import platform.posix.*
++import platform.harmony.posix.*
+ 
+ @OptIn(ExperimentalForeignApi::class)

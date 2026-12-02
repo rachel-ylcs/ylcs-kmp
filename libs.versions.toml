@@ -31,7 +31,13 @@ atomicfu = "0.33.0"
 io = "0.9.3"
 json = "1.13.0"
 datetime = "0.8.0"
+annotation = "1.11.0"
+collection = "1.7.0"
+graphics-shapes = "1.1.0"
+window-core = "1.5.1"
+navigation-event = "1.2.0"
 ktor = "3.6.2"
+mbedtls = "4.1.2"
 mmkv = "2.4.3"
 
 # ----- [Android] ----- #
@@ -102,11 +108,11 @@ skiko = { module = "org.jetbrains.skiko:skiko", version.ref = "skiko" }
 skiko-lottie = { module = "org.jetbrains.skiko:skiko-skottie", version.ref = "skiko" }
 
 # androidx
-androidx-annotation = { module = "androidx.annotation:annotation", version = "1.11.0" }
-androidx-collection = { module = "androidx.collection:collection", version = "1.7.0" }
-androidx-graphics-shapes = { module = "androidx.graphics:graphics-shapes", version = "1.1.0" }
-androidx-window-core = { module = "androidx.window:window-core", version = "1.5.1" }
-androidx-navigation-event = { module = "androidx.navigationevent:navigationevent-compose", version = "1.2.0" }
+androidx-annotation = { module = "androidx.annotation:annotation", version.ref = "annotation" }
+androidx-collection = { module = "androidx.collection:collection", version.ref = "collection" }
+androidx-graphics-shapes = { module = "androidx.graphics:graphics-shapes", version.ref = "graphics-shapes" }
+androidx-window-core = { module = "androidx.window:window-core", version.ref = "window-core" }
+androidx-navigation-event = { module = "androidx.navigationevent:navigationevent-compose", version.ref = "navigation-event" }
 androidx-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "navigation3" }
 androidx-navigation3 = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "navigation3" }
 androidx-navigation3-viewmodel = { module = "androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "lifecycle" }
@@ -117,7 +123,7 @@ androidx-lifecycle = { module = "androidx.lifecycle:lifecycle-runtime-compose", 
 androidx-viewmodel-savedstate = { module = "androidx.lifecycle:lifecycle-viewmodel-savedstate", version.ref = "lifecycle" }
 
 # compose
-compose-runtime-retain = { module = "androidx.compose.runtime:runtime-retain", version = "1.13.0" }
+compose-runtime-retain = { module = "androidx.compose.runtime:runtime-retain", version.ref = "cmp" }
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "cmp" }
 compose-runtime-saveable = { module = "org.jetbrains.compose.runtime:runtime-saveable", version.ref = "cmp" }
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "cmp" }

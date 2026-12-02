@@ -18,7 +18,8 @@ import urllib.error
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[2]
-SCOPES = ("ylcs-app", "ylcs-module", "build-logic", "ylcs-docs", "native-compose/adaptation")
+CHANGE_SCOPES = ("ylcs-app", "ylcs-module", "build-logic", "ylcs-docs", "native-compose/adaptation", "open-harmony/adaptation")
+SCOPES = (*CHANGE_SCOPES, "open-harmony/verification")
 EXCLUDED_DIRS = {"vendor", "vendors", "upstream", "upstreams", "third_party", "third-party"}
 TOOL_MODULES = {"build-tool", "lint", "dokka"}
 PLACEHOLDERS = {".gitkeep", ".keep", ".placeholder", "placeholder", ".empty"}
@@ -40,13 +41,14 @@ LANGUAGE_EXTENSIONS = {
     "Rust": {".rs"},
     "CMake": {".cmake"},
     "Shell": {".sh", ".bash", ".zsh"},
-    "JavaScript": {".html", ".htm", ".js", ".mjs", ".cjs", ".css", ".scss", ".ts", ".tsx", ".jsx"},
+    "JavaScript": {".html", ".htm", ".js", ".mjs", ".cjs", ".css", ".scss", ".jsx"},
+    "TypeScript": {".ts", ".tsx", ".ets"},
     "Groovy": {".gradle"},
     "JSON": {".json"},
     "SQL": {".sql"},
     "Markdown": {".md", ".mdx"},
     "Config": {
-        ".xml", ".plist", ".storyboard", ".xib", ".yml", ".yaml", ".toml",
+        ".xml", ".plist", ".storyboard", ".xib", ".yml", ".yaml", ".toml", ".json5",
         ".properties", ".conf", ".ini", ".cfg", ".pro", ".proguard",
     },
 }
@@ -55,6 +57,7 @@ COMMENT_RULES = {
     "Objective-C++": (("//",), ("/*", "*/")), "Java": (("//",), ("/*", "*/")),
     "Swift": (("//",), ("/*", "*/")), "Rust": (("//",), ("/*", "*/")),
     "JavaScript": (("//",), ("/*", "*/")), "Groovy": (("//",), ("/*", "*/")),
+    "TypeScript": (("//",), ("/*", "*/")),
     "Python": (("#",), None), "Shell": (("#",), None), "Config": (("#",), None),
     "CMake": (("#",), None), "SQL": (("--",), ("/*", "*/")),
     "Markdown": ((), ("<!--", "-->")), "JSON": ((), None),
@@ -142,6 +145,8 @@ def comment_rules_for(language: str, suffix: str):
     if language == "Config":
         if suffix in {".xml", ".plist", ".storyboard", ".xib"}:
             return (), ("<!--", "-->")
+        if suffix == ".json5":
+            return (("//",), ("/*", "*/"))
         if suffix in {".properties", ".conf", ".ini", ".cfg", ".pro", ".proguard"}:
             return ("#", ";"), None
         return ("#",), None
@@ -281,7 +286,7 @@ def classify_asset(path: Path) -> str:
         return "Binary / libraries"
     if suffix in {".xml", ".json", ".plist", ".pbxproj", ".xcscheme", ".xcconfig"}:
         return "Structured resources / configuration"
-    if suffix in {".toml", ".yaml", ".yml", ".properties", ".ini", ".conf", ".cfg"}:
+    if suffix in {".toml", ".yaml", ".yml", ".properties", ".ini", ".conf", ".cfg", ".json5"}:
         return "Configuration"
     return "Other assets"
 
@@ -480,7 +485,7 @@ def git_history(catalog: dict) -> dict:
         old, new = previous["commit"], current["commit"]
         if old == new:
             continue
-        name_status = git("diff", "--name-status", "--find-renames", old, new, "--", *SCOPES).splitlines()
+        name_status = git("diff", "--name-status", "--find-renames", old, new, "--", *CHANGE_SCOPES).splitlines()
         added = deleted = modified = renamed = 0
         for line in name_status:
             status = line.split("\t", 1)[0]
@@ -492,14 +497,14 @@ def git_history(catalog: dict) -> dict:
                 renamed += 1
             else:
                 modified += 1
-        numstat = git("diff", "--numstat", "--find-renames", old, new, "--", *SCOPES).splitlines()
+        numstat = git("diff", "--numstat", "--find-renames", old, new, "--", *CHANGE_SCOPES).splitlines()
         added_lines = deleted_lines = 0
         for line in numstat:
             fields = line.split("\t", 2)
             if len(fields) == 3 and fields[0].isdigit() and fields[1].isdigit():
                 added_lines += int(fields[0])
                 deleted_lines += int(fields[1])
-        patch = git("diff", "--no-ext-diff", "--unified=0", old, new, "--", *SCOPES)
+        patch = git("diff", "--no-ext-diff", "--unified=0", old, new, "--", *CHANGE_SCOPES)
         added_code_lines = deleted_code_lines = 0
         current_language = None
         current_suffix = ""

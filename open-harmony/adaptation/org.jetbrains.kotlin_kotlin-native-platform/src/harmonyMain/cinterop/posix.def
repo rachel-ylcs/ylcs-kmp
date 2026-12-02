@@ -1,5 +1,5 @@
-headers = dirent.h errno.h fcntl.h libgen.h pthread.h stdio.h stdlib.h string.h sys/stat.h time.h unistd.h
-headerFilter = bits/dirent.h bits/errno.h bits/fcntl.h bits/stat.h dirent.h errno.h fcntl.h libgen.h pthread.h stdio.h stdlib.h string.h sys/stat.h time.h unistd.h
+headers = arpa/inet.h dirent.h errno.h execinfo.h fcntl.h iconv.h libgen.h netdb.h netinet/in.h netinet/tcp.h pthread.h stdio.h stdlib.h string.h sys/socket.h sys/stat.h sys/un.h time.h unistd.h
+headerFilter = arpa/inet.h bits/dirent.h bits/errno.h bits/fcntl.h bits/socket.h bits/stat.h dirent.h errno.h execinfo.h fcntl.h iconv.h libgen.h netdb.h netinet/in.h netinet/tcp.h pthread.h stdio.h stdlib.h string.h sys/socket.h sys/stat.h sys/un.h time.h unistd.h
 package = platform.harmony.posix
 ---
 static inline int posixErrno(void) { return errno; }
