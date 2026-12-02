@@ -6,7 +6,6 @@ import love.yinlin.repository.openharmony.resolveOpenHarmonySdk
 import org.gradle.api.GradleException
 import org.gradle.api.initialization.Settings
 import java.io.File
-import java.util.concurrent.TimeUnit
 
 internal class RepositoryEnvironmentCheck(private val settings: Settings, private val properties: LocalProperties) {
     private val env = System.getenv()
@@ -26,12 +25,7 @@ internal class RepositoryEnvironmentCheck(private val settings: Settings, privat
         else throw GradleException("[ERROR] $name — $hint")
     }
 
-    private fun quickOutput(vararg args: String): String? {
-        val process = try { ProcessBuilder(*args).redirectErrorStream(true).start() } catch (_: Exception) { return null }
-        if (!process.waitFor(3, TimeUnit.SECONDS)) { process.destroyForcibly(); return null }
-        if (process.exitValue() != 0) return null
-        return process.inputStream.bufferedReader().use { it.readText().trim() }
-    }
+    private fun quickOutput(vararg args: String): String? = settings.providers.probeTool(*args)
 
     private fun quick(vararg args: String): String? = quickOutput(*args)?.lineSequence()?.firstOrNull()?.trim()
 
@@ -107,17 +101,10 @@ internal class RepositoryEnvironmentCheck(private val settings: Settings, privat
         report("Android SDK", sdk?.let { "${it.absolutePath} (sdk.dir=${properties["sdk.dir"] ?: "未设置"}, ANDROID_HOME=${env["ANDROID_HOME"] ?: "未设置"})" }, "未找到有效 SDK；检查 local.properties 的 sdk.dir 或 ANDROID_HOME")
         val android = sdk!!
 
-        // # 4-1 : OpenHarmony Native SDK
-        if (properties.harmony) {
-            settings.resolveOpenHarmonySdk(settings.settingsDir, properties["harmony.sdk.dir"], required = false)
-            val (python, version) = settings.requireOpenHarmonyPython(properties["harmony.python"])
-            report("OpenHarmony Python", "Python $version — ${python.path}")
-        }
-
-        // # 4-2 : g++ / clang ++
+        // # 4-1 : g++ / clang ++
         if (linux && nativeCompose) report("Linux C++ 编译器", (locate("g++") ?: locate("clang++"))?.absolutePath, "未找到 g++/clang++；安装 Ubuntu C++ 工具链")
 
-        // # 4-3 : xcode / macOS SDK
+        // # 4-2 : xcode / macOS SDK
         val xcode = if (mac && nativeCompose) {
             val developer = env["DEVELOPER_DIR"]?.let(::File) ?: quick("/usr/bin/xcode-select", "-p")?.let(::File) ?: File("/Applications/Xcode.app/Contents/Developer")
             val sdkDir = File(developer, "Platforms/MacOSX.platform/Developer/SDKs")
@@ -169,7 +156,14 @@ internal class RepositoryEnvironmentCheck(private val settings: Settings, privat
         val adb = File(android, "platform-tools/adb$exe")
         report("Android ADB", adb.takeIf { it.isFile }?.absolutePath, "缺少 ${adb.absolutePath}；真机运行可能受限", false)
 
-        // # 11 : Chrome
+        // # 11 : OpenHarmony Native SDK and Python
+        if (properties.harmony) {
+            settings.resolveOpenHarmonySdk(settings.settingsDir, properties["harmony.sdk.dir"], required = false) { reports.add(it) }
+            val (python, version) = settings.requireOpenHarmonyPython(properties["harmony.python"])
+            report("Python", "$version — ${python.path}")
+        }
+
+        // # 12 : Chrome
         val chrome = locate("google-chrome", listOfNotNull(
             env["CHROME_BIN"]?.let(::File),
             if (win) env["ProgramFiles"]?.let { File(it, "Google/Chrome/Application/chrome.exe") } else null,
@@ -177,7 +171,7 @@ internal class RepositoryEnvironmentCheck(private val settings: Settings, privat
         ) ?: locate("chromium") ?: locate("chromium-browser")
         report("Chrome / Chromium", chrome?.absolutePath, "未找到浏览器；Web ChromeHeadless 测试可能不可用", false)
 
-        // # 12 : iOS Simulator
+        // # 13 : iOS Simulator
         if (xcode != null) {
             val simulator = File(xcode, "Platforms/iPhoneSimulator.platform/Developer/SDKs")
             report("iOS Simulator SDK", simulator.takeIf { it.isDirectory }?.absolutePath, "缺少 ${simulator.absolutePath}；模拟器运行可能受限", false)

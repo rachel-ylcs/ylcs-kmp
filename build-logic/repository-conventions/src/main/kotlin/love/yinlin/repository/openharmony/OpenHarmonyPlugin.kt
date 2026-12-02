@@ -1,5 +1,6 @@
 package love.yinlin.repository.openharmony
 
+import love.yinlin.gradle.BuildDefaults
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.register
@@ -8,6 +9,16 @@ import java.io.File
 class OpenHarmonyPlugin : Plugin<Project> {
     override fun apply(project: Project) {
         val extras = project.gradle.extensions.extraProperties
+        val harmony = (extras.properties["rachel.harmony.sdkVersions"] as? BuildDefaults.Harmony) ?: BuildDefaults.Harmony()
+        project.extensions.add("harmony", harmony)
+        project.tasks.withType(BuildHarmonyHap::class.java).configureEach {
+            minSdk.convention(project.provider { harmony.minSdk })
+            compileSdk.convention(project.provider { harmony.compileSdk })
+            targetSdk.convention(project.provider { harmony.targetSdk ?: harmony.compileSdk })
+        }
+        project.tasks.withType(PrepareHarmonyToolchain::class.java).configureEach {
+            compileSdk.convention(project.provider { harmony.compileSdk })
+        }
         val sdk = (extras.properties["rachel.harmony.nativeSdk"] as? String)?.let(::File) ?: return
         val managed = File(extras.get("rachel.harmony.managedSdk") as String)
         val vendor = extras.get("rachel.harmony.vendor") as File

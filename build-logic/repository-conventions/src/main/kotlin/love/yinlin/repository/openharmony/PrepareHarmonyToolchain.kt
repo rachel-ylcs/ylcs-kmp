@@ -26,6 +26,7 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
     @get:Internal abstract val distributionWorkspace: DirectoryProperty
     @get:Internal abstract val kotlinVersion: Property<String>
     @get:Internal abstract val nativeSdk: DirectoryProperty
+    @get:Internal abstract val compileSdk: Property<Int>
     @get:Internal abstract val officialNative: DirectoryProperty
     @get:Internal abstract val jdk17: DirectoryProperty
     @get:Internal abstract val offlineMode: Property<Boolean>
@@ -44,10 +45,12 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
         val vendor = vendorDirectory.get().asFile
         val version = kotlinVersion.get()
         val tag = "v$version"
+        val sdk = nativeSdk.get().asFile
+        requireHarmonyCompileSdk(sdk.resolve("oh-uni-package.json"), compileSdk.get())
         val environment = mapOf(
             "GRADLE_USER_HOME" to vendor.resolve("gradle-home$harmonyCacheSuffix").absolutePath,
             "KONAN_DATA_DIR" to vendor.resolve("konan-data$harmonyCacheSuffix").absolutePath,
-            "OHOS_NATIVE_SDK" to nativeSdk.get().asFile.invariantSeparatorsPath,
+            "OHOS_NATIVE_SDK" to sdk.invariantSeparatorsPath,
         )
         SourceWorkspace(vendor).locked(vendor) {
             val checkout = UpstreamSources.checkout(root.parentFile, "JetBrains/kotlin", tag, offlineMode.get())

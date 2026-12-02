@@ -44,6 +44,7 @@ class BuildDefaults : Serializable {
 
     val jvm = Jvm()
     val android = Android()
+    val harmony = Harmony()
     val ios = Ios()
     val desktop = Desktop()
     val web = Web()
@@ -56,6 +57,7 @@ class BuildDefaults : Serializable {
 
     fun jvm(block: Jvm.() -> Unit) { jvm.block() }
     fun android(block: Android.() -> Unit) { android.block() }
+    fun harmony(block: Harmony.() -> Unit) { harmony.block() }
     fun ios(block: Ios.() -> Unit) { ios.block() }
     fun desktop(block: Desktop.() -> Unit) { desktop.block() }
     fun web(block: Web.() -> Unit) { web.block() }
@@ -79,6 +81,12 @@ class BuildDefaults : Serializable {
         var ndkAbi: List<String> = emptyList()
         var ndkVersion: String = ""
         var proguardRule: String = "proguard-android-optimize.txt"
+    }
+
+    class Harmony : Serializable {
+        var minSdk: Int = 23
+        var compileSdk: Int = 26
+        var targetSdk: Int? = null
     }
 
     class Ios : Serializable {

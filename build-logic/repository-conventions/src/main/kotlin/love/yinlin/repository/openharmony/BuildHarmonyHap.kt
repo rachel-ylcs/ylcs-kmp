@@ -7,6 +7,8 @@ import org.gradle.api.DefaultTask
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.FileSystemOperations
 import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.provider.Property
+import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputDirectory
 import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.Internal
@@ -30,11 +32,16 @@ abstract class BuildHarmonyHap @Inject constructor(
     @get:InputFile abstract val nativeLibrary: RegularFileProperty
     @get:InputFile abstract val nativeHeader: RegularFileProperty
     @get:InputFile abstract val sdkManifest: RegularFileProperty
+    @get:Input abstract val minSdk: Property<Int>
+    @get:Input abstract val compileSdk: Property<Int>
+    @get:Input abstract val targetSdk: Property<Int>
     @get:Optional @get:InputDirectory abstract val commandLineTools: DirectoryProperty
     @get:OutputFile abstract val outputHap: RegularFileProperty
     @get:Internal abstract val hvigorHome: DirectoryProperty
 
     private fun json(file: File): Map<*, *> = JsonSlurper().parse(file) as Map<*, *>
+
+    private fun profileVersion(api: Int): Any = if (api >= 26) "$api.0.0" else api
 
     @TaskAction
     fun assemble() {
@@ -57,8 +64,15 @@ abstract class BuildHarmonyHap @Inject constructor(
             "HAP assembly needs DevEco tools for this host. Set -Pharmony.commandLineTools or DEVECO_COMMAND_LINE_TOOLS_HOME."
         }
         val sdkHome = if (tools == null) platform.parentFile else tools.resolve("sdk")
+        val minApi = minSdk.get()
+        val compileApi = compileSdk.get()
+        val targetApi = targetSdk.get()
+        check(minApi in 1 .. targetApi && targetApi <= compileApi) {
+            "Expected 1 <= harmony.minSdk ($minApi) <= harmony.targetSdk ($targetApi) <= harmony.compileSdk ($compileApi)"
+        }
+        val nativeManifest = requireHarmonyCompileSdk(manifest, compileApi)
         val version = if (tools == null) (json(platform.resolve("sdk-pkg.json"))["data"] as Map<*, *>)["platformVersion"]
-        else json(manifest).let { it["platformVersion"] ?: it["apiVersion"] }
+        else nativeManifest["platformVersion"] ?: nativeManifest["apiVersion"]
         check(version != null && version.toString().matches(Regex("[0-9]+(?:\\.[0-9]+)*"))) { "Invalid OpenHarmony SDK platform version" }
 
         files.copy {
@@ -80,7 +94,7 @@ abstract class BuildHarmonyHap @Inject constructor(
         val profile = mapOf(
             "app" to mapOf(
                 "products" to listOf(mapOf("name" to "default", "runtimeOS" to "OpenHarmony", "compileSdkVersion" to version,
-                    "compatibleSdkVersion" to 25, "targetSdkVersion" to version)),
+                    "compatibleSdkVersion" to profileVersion(minApi), "targetSdkVersion" to if (targetApi == compileApi) version else profileVersion(targetApi))),
                 "buildModeSet" to listOf(mapOf("name" to "debug")),
             ),
             "modules" to listOf(mapOf("name" to "entry", "srcPath" to "./entry",

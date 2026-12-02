@@ -1,11 +1,19 @@
 package love.yinlin.repository.openharmony
 
+import groovy.json.JsonSlurper
 import org.gradle.api.GradleException
 import org.gradle.api.initialization.Settings
 import java.io.File
 import java.util.Properties
 
-internal fun Settings.resolveOpenHarmonySdk(repositoryDir: File, configuredSdkDir: String?, required: Boolean): File? {
+internal fun requireHarmonyCompileSdk(manifest: File, api: Int): Map<*, *> {
+    val contents = JsonSlurper().parse(manifest) as Map<*, *>
+    val installed = contents["apiVersion"]?.toString()?.toIntOrNull()
+    check(installed == api) { "harmony.compileSdk requires OpenHarmony API $api. The SDK at ${manifest.parentFile} declares ${contents["apiVersion"]}." }
+    return contents
+}
+
+internal fun Settings.resolveOpenHarmonySdk(repositoryDir: File, configuredSdkDir: String?, required: Boolean, report: (String) -> Unit = ::println): File? {
     val extras = gradle.extensions.extraProperties
 
     val os = System.getProperty("os.name")
@@ -56,11 +64,11 @@ internal fun Settings.resolveOpenHarmonySdk(repositoryDir: File, configuredSdkDi
     return when {
         sdk != null -> {
             extras.set("rachel.harmony.nativeSdk", sdk.path)
-            println("[PASS] OpenHarmony Native SDK — $sdk")
+            report("[PASS] OpenHarmony Native SDK — $sdk")
             sdk
         }
         !required -> {
-            println("[WARN] OpenHarmony Native SDK — $sdkHint")
+            report("[WARN] OpenHarmony Native SDK — $sdkHint")
             null
         }
         configuredRoots.isEmpty() && !managed.exists() -> managed.also {

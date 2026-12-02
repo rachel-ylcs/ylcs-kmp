@@ -1,3 +1,5 @@
+import love.yinlin.repository.openharmony.applyHarmonySdkProfile
+
 pluginManagement {
     includeBuild("build-logic")
 }
@@ -40,6 +42,10 @@ repository {
             targetSdk = 37
             ndkAbi = listOf("arm64-v8a")
             ndkVersion = "29.0.14206865"
+        }
+
+        harmony {
+            settings.applyHarmonySdkProfile(this, settingsDir.resolve("open-harmony"))
         }
 
         ios {

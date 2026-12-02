@@ -1,6 +1,7 @@
 package love.yinlin.repository.upstream
 
 import love.yinlin.repository.nativecompose.NativeSourceCatalog
+import love.yinlin.repository.nativecompose.NativeUpstreamSync
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.LinkOption
@@ -82,9 +83,27 @@ object UpstreamSources {
 
     fun git(directory: File, vararg args: String): String = sourceGit(directory, *args).trim()
 
-    fun versionSummary(repository: File): String {
+    fun nativeComposeDirectory(repository: File): File = NativeUpstreamSync(repository.resolve("native-compose")).generationDirectory()
+
+    fun report(repository: File, nativeCompose: File?, openHarmony: File?): String {
         val versions = NativeSourceCatalog(repository).versions
-        return listOf("Kotlin" to "kotlin", "CMP" to "cmp", "Skiko" to "skiko", "SDL" to "sdl", "ICU" to "icu")
-            .joinToString(" / ") { (title, key) -> "$title ${versions.getValue(key)}" }
+        val keys = listOf("kotlin", "cmp", "skiko", "sdl", "icu")
+        val nativeStatus = if (nativeCompose == null) "disabled" else "enabled"
+        val harmonyStatus = if (openHarmony == null) "disabled" else "enabled"
+        return buildString {
+            appendLine("Upstream synchronization")
+            appendLine("  Native-Compose: $nativeStatus")
+            appendLine("  Open-Harmony: $harmonyStatus")
+            appendLine("  Version bindings: ${keys.joinToString(" / ") { key -> "$key=${versions.getValue(key)}" }}")
+            appendLine("  Intermediate directories:")
+            appendLine("    Native-Compose: ${workspacePath(nativeCompose, "ready.json")}")
+            append("    Open-Harmony: ${workspacePath(openHarmony, ".toolchain-ready")}")
+        }
+    }
+
+    private fun workspacePath(directory: File?, marker: String): String = when {
+        directory == null -> "disabled"
+        directory.resolve(marker).isFile -> directory.absolutePath
+        else -> "${directory.absolutePath} (pending)"
     }
 }

@@ -292,8 +292,9 @@ if (sdk != null) {
         group = "open harmony"
         description = "Prepare the toolchain, platform bindings and upstream sources for Gradle import"
         dependsOn(preparePlatformLibraries, prepareKotlinxSources, prepareAndroidxSources, prepareKtor, prepareTlsFixture, prepareSkikoSources, prepareComposeUi)
+        val nativeWorkspace = if (extras.get("rachel.native.compose") as Boolean) UpstreamSources.nativeComposeDirectory(repositoryRoot) else null
         doLast {
-            logger.lifecycle("Prepared OpenHarmony upstreams — ${UpstreamSources.versionSummary(repositoryRoot)} — $workspace")
+            logger.lifecycle(UpstreamSources.report(repositoryRoot, nativeWorkspace, workspace))
         }
     }
     val compileVerification = tasks.register<Exec>("compileVerification") {

@@ -31,13 +31,15 @@ class RepositoryPlugin @Inject constructor(private val objects: ObjectFactory) :
         target.extensions.add("repository", configuration)
         target.extensions.add("localProperties", localProperties)
         RepositoryEnvironmentCheck(target, localProperties).check()
-        if (nativeCompose) target.nativeComposeMaintainer(configuration)
+        val nativeWorkspace = if (nativeCompose) target.nativeComposeMaintainer(configuration) else null
         if (localProperties.harmony) {
-            println("OpenHarmony upstreams — ${UpstreamSources.versionSummary(target.settingsDir)}")
+            target.apply(mapOf("from" to target.settingsDir.resolve("open-harmony/gradle/workspace.settings.gradle.kts")))
             target.includeBuild("open-harmony/verification") {
                 name = "harmony-verification"
             }
         }
+        val harmonyWorkspace = if (localProperties.harmony) extras.get("rachel.harmony.workspace") as File else null
+        println(UpstreamSources.report(target.settingsDir, nativeWorkspace, harmonyWorkspace))
         target.gradle.settingsEvaluated {
             configureSettings(target, configuration)
             val bytes = ByteArrayOutputStream().use { buffer ->

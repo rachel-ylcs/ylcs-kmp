@@ -59,6 +59,8 @@ class NativeUpstreamSync(directory: File) {
     /** Returns the exact generation prepared for this Gradle invocation. */
     fun prepare(offline: Boolean = false): File = withInputs(offline, ::prepare)
 
+    internal fun generationDirectory(): File = generation
+
     internal fun sdlSourceDirectory(): File = generation.resolve("sdl/source")
 
     internal fun preparePickerSdl(offline: Boolean): File = withInputs(offline) { resolver ->
@@ -152,7 +154,6 @@ class NativeUpstreamSync(directory: File) {
         val current = mapOf("directory" to generation.relativeTo(repository).invariantSeparatorsPath, "sha256" to hash, "catalogSha256" to catalogHash, "inputs" to inputs)
         writeSource(vendor, generation.resolve("ready.json"), sourceBytes(current))
         writeSource(vendor, vendor.resolve("current.json"), sourceBytes(current))
-        println("Prepared Native Compose upstreams — ${UpstreamSources.versionSummary(repository)} — $generation")
         return generation
     }
 

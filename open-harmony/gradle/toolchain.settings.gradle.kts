@@ -1,17 +1,14 @@
-import java.security.MessageDigest
 import java.util.Properties
 
-val directory = if (settingsDir.resolve("upstream").isDirectory) settingsDir else settingsDir.parentFile
+val directory = checkNotNull(buildscript.sourceFile).parentFile.parentFile
+apply(from = directory.resolve("gradle/workspace.settings.gradle.kts"))
+
 val vendor = directory.parentFile.resolve("vendor/open-harmony")
 val catalog = directory.parentFile.resolve("libs.versions.toml").readText()
 fun version(key: String) = checkNotNull(Regex("""(?m)^$key\s*=\s*"([^"]+)"\s*$""").find(catalog)) {
     "Cannot read the $key version from libs.versions.toml"
 }.groupValues[1]
-val kotlin = version("kotlin")
-val patch = directory.resolve("upstream/patches/kotlin-ohos-arm64.patch")
-val patchHash = MessageDigest.getInstance("SHA-256").digest(patch.readBytes()).take(6).joinToString("") { "%02x".format(it) }
 val linux = System.getProperty("os.name").startsWith("Linux", ignoreCase = true)
-val workspace = vendor.resolve("ohos-$kotlin-$patchHash${if (linux) "-linux-x64" else ""}")
 val localProperties = Properties().apply {
     val file = directory.parentFile.resolve("local.properties")
     if (file.isFile) file.inputStream().use(::load)
@@ -50,8 +47,6 @@ val ktorModules = listOf(
 )
 
 gradle.extensions.extraProperties.apply {
-    set("rachel.harmony.kotlin", kotlin)
-    set("rachel.harmony.workspace", workspace)
     set("rachel.harmony.directory", directory)
     set("rachel.harmony.vendor", vendor)
     set("rachel.harmony.konanData", vendor.resolve(if (linux) "konan-data-linux-x64" else "konan-data"))

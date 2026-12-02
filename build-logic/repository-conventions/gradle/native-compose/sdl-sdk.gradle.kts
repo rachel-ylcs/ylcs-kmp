@@ -1,5 +1,7 @@
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
+import org.gradle.api.logging.Logger
+import org.gradle.api.provider.ProviderFactory
 import org.jetbrains.kotlin.konan.target.HostManager
 import java.io.File
 import java.security.MessageDigest
@@ -11,8 +13,8 @@ fun sdkDigest(file: File): String {
     return digest.digest().joinToString("") { "%02x".format(it) }
 }
 
-fun Project.sdkOutput(arguments: List<String>, variables: Map<String, String>): String {
-    val result = providers.exec {
+fun ProviderFactory.sdkOutput(arguments: List<String>, variables: Map<String, String>): String {
+    val result = exec {
         commandLine(arguments)
         setEnvironment(variables)
         isIgnoreExitValue = true
@@ -26,7 +28,7 @@ fun sdkTool(variables: Map<String, String>, name: String): File? =
     variables["PATH"].orEmpty().split(File.pathSeparator).asSequence().map { it.trim().trim('"') }
         .filter { it.isNotEmpty() }.map { File(it, name) }.firstOrNull { it.isFile }?.canonicalFile
 
-fun Project.sdkWindowsEnvironment(base: Map<String, String>, work: File): Map<String, String> {
+fun ProviderFactory.sdkWindowsEnvironment(base: Map<String, String>, work: File): Map<String, String> {
     val variables = base.mapKeys { it.key.uppercase(java.util.Locale.ROOT) }
     fun ready(environment: Map<String, String>): Boolean {
         val compiler = sdkTool(environment, "cl.exe") ?: return false
@@ -81,7 +83,7 @@ fun Project.sdkWindowsEnvironment(base: Map<String, String>, work: File): Map<St
     return environment
 }
 
-fun Project.sdkLinuxOptions(nativeHome: File, variables: Map<String, String>, work: File): Pair<List<String>, Map<String, String>> {
+fun ProviderFactory.sdkLinuxOptions(nativeHome: File, variables: Map<String, String>, work: File, logger: Logger): Pair<List<String>, Map<String, String>> {
     val properties = nativeHome.resolve("konan/konan.properties").readText()
     val identities = listOf("toolchainDependency.linux_x64", "llvm.linux_x64.user").associateWith { key ->
         Regex("(?m)^${Regex.escape(key)}[ \\t]*=[ \\t]*([A-Za-z0-9_.-]+)[ \\t]*$").find(properties)?.groupValues?.get(1)
@@ -145,6 +147,7 @@ val sdkArchiveName = if (sdkHost == "mingw_x64") "SDL3-static.lib" else "libSDL3
 val sdkScript = sdkNativeDirectory.parentFile.resolve("build-logic/repository-conventions/gradle/native-compose/sdl-sdk.gradle.kts")
 val sdkSourceRecord = sdkGeneration.resolve("sdl/files.json")
 val sdkNativeLocation = layout.buildDirectory.file("konan.txt")
+val sdkProviders = providers
 
 tasks.register("prepareSdlStatic") {
     group = "native setup"
@@ -164,7 +167,7 @@ tasks.register("prepareSdlStatic") {
         val dynamicApiHeader = sdkSource.resolve("src/dynapi/SDL_dynapi.h")
         check(dynamicApiHeader.readText().contains("#define SDL_DYNAMIC_API 0 /* Rachel:")) { "Prepare the direct-call SDL source profile before building its SDK" }
         val work = sdkGeneration.resolve("sdl/cmake/$sdkHost").apply { mkdirs() }
-        val environment = if (sdkHost == "mingw_x64") project.sdkWindowsEnvironment(System.getenv(), work) else System.getenv()
+        val environment = if (sdkHost == "mingw_x64") sdkProviders.sdkWindowsEnvironment(System.getenv(), work) else System.getenv()
         val source = sdkMetadata["source"] as Map<*, *>
         val profile = mutableMapOf<String, Any>("version" to sdkVersion, "target" to sdkHost, "archive" to sdkArchiveName,
             "linkage" to "static", "buildType" to "Release", "sourceSha256" to source["sha256"]!!, "scriptSha256" to sdkDigest(sdkScript),
@@ -174,7 +177,7 @@ tasks.register("prepareSdlStatic") {
         } else "cmake"
         val nativeOptions = when (sdkHost) {
             "linux_x64" -> {
-                val (options, identities) = project.sdkLinuxOptions(File(sdkNativeLocation.get().asFile.readText().trim()), environment, work.resolve("bootstrap"))
+                val (options, identities) = sdkProviders.sdkLinuxOptions(File(sdkNativeLocation.get().asFile.readText().trim()), environment, work.resolve("bootstrap"), logger)
                 profile["nativeToolchain"] = identities
                 options
             }
@@ -202,7 +205,7 @@ tasks.register("prepareSdlStatic") {
         try {
             for (command in listOf(listOf(cmake, "-S", sdkSource.path, "-B", build.path) + options,
                 listOf(cmake, "--build", build.path, "--config", "Release", "--parallel", "2"), listOf(cmake, "--install", build.path, "--config", "Release"))) {
-                logger.lifecycle(project.sdkOutput(command, environment))
+                logger.lifecycle(sdkProviders.sdkOutput(command, environment))
             }
         }
         finally {
@@ -218,7 +221,7 @@ tasks.register("prepareSdlStatic") {
         val requirements = Regex("(?m)^Requires(?:\\.private)?:[ \\t]*(.*)$").findAll(pc).any { it.groupValues[1].isNotBlank() }
         val dependencies = if (requirements) {
             val variables = environment + ("PKG_CONFIG_PATH" to (pcDirectory.path + File.pathSeparator + environment["PKG_CONFIG_PATH"].orEmpty()))
-            project.sdkOutput(listOf("pkg-config", "--static", "--libs", "sdl3"), variables)
+            sdkProviders.sdkOutput(listOf("pkg-config", "--static", "--libs", "sdl3"), variables)
         } else Regex("(?m)^Libs(?:\\.private)?:[ \\t]*(.*)$").findAll(pc).joinToString(" ") { it.groupValues[1] }
         profile["linkerOpts"] = sdkLinkOptions(dependencies)
         profile["archiveSha256"] = sdkDigest(archive)

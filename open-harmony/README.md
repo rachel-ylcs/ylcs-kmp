@@ -36,9 +36,9 @@ bash ./gradlew -p open-harmony prepareVerification
 
 缺少 SDK 时，`prepareVerification` 依赖 `installNativeSdk`，后者按 `upstream/sdk.properties` 下载并校验官方压缩包，只安装当前宿主的 Native、ArkTS、JS 和工具链组件。也可单独运行 `installNativeSdk`，或用 `-Pharmony.sdk.archive=<文件>` 复用同一官方压缩包。
 
-准备任务按根 `libs.versions.toml` 选择 Kotlin 标签和当前宿主的同版本官方 Kotlin/Native 发行包，在根目录的 `vendor/open-harmony/` 中为宿主、Kotlin 版本和补丁隔离工作区，重建 stdlib、OHOS runtime 和平台 KLIB。任务还会按版本目录同步 Kotlinx 和 Ktor 的发行标签，以及 Google Maven 发布的 AndroidX Native 源码 JAR。所有移植产物都由 `ohosArm64` 编译。可用 `-Pharmony.officialNative` 指定已有的同版本发行包，或用 `--offline` 复用已缓存的输入。
+准备任务按根 `libs.versions.toml` 选择 Kotlin 标签和当前宿主的同版本官方 Kotlin/Native 发行包，在 `vendor/open-harmony/g/<hash>/` 中为宿主、Kotlin 版本和补丁隔离工作区，重建 stdlib、OHOS runtime 和平台 KLIB。任务还会按版本目录同步 Kotlinx 和 Ktor 的发行标签，以及 Google Maven 发布的 AndroidX Native 源码 JAR。所有移植产物都由 `ohosArm64` 编译。可用 `-Pharmony.officialNative` 指定已有的同版本发行包，或用 `--offline` 复用已缓存的输入。
 
-根工程同步和 `prepareVerification` 都会输出 Kotlin、CMP、Skiko、SDL 和 ICU 的当前绑定版本。首次下载后，Git 缓存按仓库复用目录，已校验的归档按工件复用。同一个根版本目录的改动对两套移植同时生效。
+根工程同步和 `prepareVerification` 都会输出一份上游同步报告，依次列出 `Native-Compose` 和 `Open-Harmony` 的启用状态、根版本目录的 `kotlin`、`cmp`、`skiko`、`sdl`、`icu`，以及两套移植各自的中间目录。尚未准备好的目录标记为 `pending`。首次下载后，Git 缓存按仓库复用目录，已校验的归档按工件复用。同一个根版本目录的改动对两套移植同时生效。
 
 Ktor CIO 使用根版本目录选定的 Mbed TLS。准备任务校验发行源码的 SHA-256，使用鸿蒙 SDK 随附的 Clang、CMake 和 Ninja 构建 ARM64 静态库，并通过 `platform.harmony.tls` 链入 Kotlin/Native。TLS 默认读取 OpenHarmony 系统根证书并验证主机名。私有 CA 可通过鸿蒙的 `https { trustedCertificatesPem = pem }` 配置。
 
@@ -51,6 +51,10 @@ Ktor CIO 使用根版本目录选定的 Mbed TLS。准备任务校验发行源�
 `prepareComposeUi` 从根版本目录选定的 CMP 标签准备八个 UI 工件。验证模块通过 `org.jetbrains.compose.ui:ui` 消费 OHOS 变体。Compose 场景使用现有 Skiko 绘制层和主线程调度器。XComponent 的窗口生命周期、显示密度与触摸事件通过 `platform.harmony.ui` 接入，ArkTS 声明页面容器。
 
 首次准备完成后，在 IDEA 重新加载根 Gradle 工程。根工程会导入 `harmony-verification` 的 `runtime`、`application` 和移植库模块，它们都有真实的 `ohosArm64` 目标和 `harmonyMain`。准备任务会将选定的 SDK 路径写入本机 Kotlin/Native 发行版，IDEA 同步时 cinterop 会读取该路径。更换 SDK 后重新执行 `prepareVerification`。验证工程使用独立的 KGP 类路径，并通过当前 Kotlin 版本的内部 preset 注册接口接入 OHOS。移植库的依赖替换作用于此验证工程。
+
+## App SDK 版本
+
+根 `repository { rachel { harmony { ... } } }` 和独立鸿蒙构建加载同一份 [SDK 配置](gradle/sdk.settings.gradle.kts)。当前 `compileSdk` 和 `targetSdk` 为 API 26，`minSdk` 为 API 23。准备工具链时校验已选 Native SDK 的 API，打包时校验 `minSdk ≤ targetSdk ≤ compileSdk`，并把版本写到项目级 `build-profile.json5`。验证 HAP 当前在 API 26 QEMU 上运行。API 23 是声明的兼容下限，仍待该版本设备的运行验证。
 
 ## Ability 入口
 
