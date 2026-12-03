@@ -140,6 +140,7 @@ compose-animation = { module = "org.jetbrains.compose.animation:animation", vers
 compose-animation-graphics = { module = "org.jetbrains.compose.animation:animation-graphics", version.ref = "cmp" }
 compose-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "cmp" }
 #noinspection UnusedVersionCatalogEntry
+compose-material = { module = "org.jetbrains.compose.material:material", version.ref = "cmp" }
 compose-material-ripple = { module = "org.jetbrains.compose.material:material-ripple", version.ref = "cmp" }
 compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "cmp" }
 #noinspection UnusedVersionCatalogEntry

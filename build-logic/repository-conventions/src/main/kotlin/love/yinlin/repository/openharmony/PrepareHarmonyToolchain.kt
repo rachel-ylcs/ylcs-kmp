@@ -53,23 +53,23 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
             "OHOS_NATIVE_SDK" to sdk.invariantSeparatorsPath,
         )
         SourceWorkspace(vendor).locked(vendor) {
-            val checkout = UpstreamSources.checkout(root.parentFile, "JetBrains/kotlin", tag, offlineMode.get())
             if (baseline.get()) {
                 check(harmonyWindows) { "buildWindowsBaseline requires Windows x64" }
+                val checkout = UpstreamSources.checkout(root.parentFile, "JetBrains/kotlin", tag, offlineMode.get())
                 val source = vendor.resolve("baseline-$version")
                 if (!source.exists()) git(checkout, "worktree", "add", "--detach", source.absolutePath, tag)
                 check(git(source, "rev-parse", "HEAD") == git(checkout, "rev-parse", "refs/tags/$tag^{commit}"))
                 buildUpstream(source, environment, listOf(":kotlin-native:dist"))
             }
             else {
-                prepareDistribution(root, checkout, tag, environment)
+                prepareDistribution(root, tag, environment)
             }
         }
     }
 
     private fun git(directory: File, vararg args: String) = UpstreamSources.git(directory, *args)
 
-    private fun prepareDistribution(root: File, checkout: File, tag: String, environment: Map<String, String>) {
+    private fun prepareDistribution(root: File, tag: String, environment: Map<String, String>) {
         val workspace = distributionWorkspace.get().asFile.apply { mkdirs() }
         val dist = workspace.resolve("dist")
         val version = kotlinVersion.get()
@@ -86,6 +86,7 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
             return
         }
         Files.deleteIfExists(ready.toPath())
+        val checkout = UpstreamSources.checkout(root.parentFile, "JetBrains/kotlin", tag, offlineMode.get())
         val source = workspace.resolve("source")
         val patch = root.resolve("upstream/patches/kotlin-ohos-arm64.patch").absolutePath
         if (!source.exists()) {

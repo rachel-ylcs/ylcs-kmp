@@ -15,7 +15,10 @@ import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.enableSavedStateHandles
 import kotlinx.coroutines.yield
+import org.jetbrains.skia.Bitmap
+import org.jetbrains.skia.ImageInfo
 import org.jetbrains.skia.Surface
+import org.jetbrains.skia.impl.use
 import kotlin.coroutines.CoroutineContext
 
 internal class PublishedSceneFixture(context: CoroutineContext) : AutoCloseable {
@@ -41,6 +44,12 @@ internal class PublishedSceneFixture(context: CoroutineContext) : AutoCloseable 
             with(rendering) { scene.render(recomposer, surface.canvas.asComposeCanvas(), time) }
             yield()
         }
+    }
+
+    fun pixelAt(x: Int, y: Int): Int = Bitmap().use { pixel ->
+        check(pixel.allocPixels(ImageInfo.makeN32Premul(1, 1)))
+        check(surface.readPixels(pixel, x, y))
+        pixel.getColor(0, 0)
     }
 
     override fun close() {

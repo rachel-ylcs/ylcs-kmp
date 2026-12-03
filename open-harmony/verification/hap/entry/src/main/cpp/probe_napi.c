@@ -37,7 +37,17 @@ static void complete_probe(napi_env env, napi_status status, void *data) {
 }
 
 static napi_value kotlin_pid(napi_env env, napi_callback_info info) {
-    (void)info;
+    size_t argc = 1;
+    napi_value resources;
+    if (napi_get_cb_info(env, info, &argc, &resources, NULL, NULL) != napi_ok || argc != 1) {
+        napi_throw_type_error(env, NULL, "Expected the Ability ResourceManager");
+        return NULL;
+    }
+    char error[1024] = {0};
+    if (!rachel_ohos_initialize_resources(env, resources, error, sizeof(error))) {
+        napi_throw_error(env, NULL, error);
+        return NULL;
+    }
     struct probe_work *work = calloc(1, sizeof(*work));
     if (work == NULL) {
         napi_throw_error(env, NULL, "Could not allocate the Kotlin probe");
@@ -104,6 +114,61 @@ static napi_value set_compose_foreground(napi_env env, napi_callback_info info) 
     return napi_get_undefined(env, &value) == napi_ok ? value : NULL;
 }
 
+static napi_value refresh_compose_theme(napi_env env, napi_callback_info info) {
+    size_t argc = 1;
+    napi_value resources;
+    if (napi_get_cb_info(env, info, &argc, &resources, NULL, NULL) != napi_ok || argc != 1) {
+        napi_throw_type_error(env, NULL, "Expected the Ability ResourceManager");
+        return NULL;
+    }
+    if (!rachel_ohos_refresh_theme(env, resources)) {
+        napi_throw_error(env, NULL, "Could not read the Ability color mode");
+        return NULL;
+    }
+    napi_value result;
+    return napi_get_undefined(env, &result) == napi_ok ? result : NULL;
+}
+
+static napi_value set_compose_viewport(napi_env env, napi_callback_info info) {
+    size_t argc = 3;
+    napi_value argv[3];
+    int32_t windowId;
+    int32_t left;
+    int32_t top;
+    napi_value result;
+    if (napi_get_cb_info(env, info, &argc, argv, NULL, NULL) != napi_ok || argc != 3 ||
+        napi_get_value_int32(env, argv[0], &windowId) != napi_ok || windowId < 0 ||
+        napi_get_value_int32(env, argv[1], &left) != napi_ok || napi_get_value_int32(env, argv[2], &top) != napi_ok) {
+        napi_throw_type_error(env, NULL, "Expected a window ID and window-relative viewport offsets");
+        return NULL;
+    }
+    if (!rachel_ohos_set_compose_viewport(windowId, left, top)) {
+        napi_throw_error(env, NULL, "Could not update the OpenHarmony Compose viewport");
+        return NULL;
+    }
+    return napi_get_undefined(env, &result) == napi_ok ? result : NULL;
+}
+
+static napi_value dispatch_compose_back(napi_env env, napi_callback_info info) {
+    (void)info;
+    napi_value result;
+    return napi_get_boolean(env, rachel_ohos_dispatch_compose_back(), &result) == napi_ok ? result : NULL;
+}
+
+static napi_value request_clipboard_paste(napi_env env, napi_callback_info info) {
+    size_t argc = 1;
+    napi_value authorization;
+    bool granted;
+    if (napi_get_cb_info(env, info, &argc, &authorization, NULL, NULL) != napi_ok || argc != 1 ||
+        napi_get_value_bool(env, authorization, &granted) != napi_ok) {
+        napi_throw_type_error(env, NULL, "Expected the PasteButton authorization result");
+        return NULL;
+    }
+    rachel_ohos_request_clipboard_paste(granted);
+    napi_value result;
+    return napi_get_undefined(env, &result) == napi_ok ? result : NULL;
+}
+
 static napi_value init(napi_env env, napi_value exports) {
     if (!rachel_harmony_initialize_main_dispatcher(env)) {
         napi_throw_error(env, NULL, "Could not initialize the OpenHarmony Kotlin main dispatcher");
@@ -116,6 +181,10 @@ static napi_value init(napi_env env, napi_value exports) {
     napi_property_descriptor properties[] = {
         {.utf8name = "kotlinPid", .method = kotlin_pid, .attributes = napi_default},
         {.utf8name = "setComposeForeground", .method = set_compose_foreground, .attributes = napi_default},
+        {.utf8name = "refreshComposeTheme", .method = refresh_compose_theme, .attributes = napi_default},
+        {.utf8name = "setComposeViewport", .method = set_compose_viewport, .attributes = napi_default},
+        {.utf8name = "dispatchComposeBack", .method = dispatch_compose_back, .attributes = napi_default},
+        {.utf8name = "requestClipboardPaste", .method = request_clipboard_paste, .attributes = napi_default},
         {.utf8name = "renderSkiko", .method = render_skiko, .attributes = napi_default}
     };
     if (napi_define_properties(env, exports, sizeof(properties) / sizeof(properties[0]), properties) != napi_ok) {

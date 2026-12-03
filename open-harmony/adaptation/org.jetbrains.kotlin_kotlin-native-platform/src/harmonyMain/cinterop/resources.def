@@ -1,0 +1,5 @@
+headers = rawfile/raw_file_manager.h resourcemanager/ohresmgr.h
+headerFilter = rawfile/raw_file_manager.h rawfile/raw_file.h rawfile/raw_dir.h resourcemanager/ohresmgr.h resourcemanager/resmgr_common.h
+package = platform.harmony.resources
+nonStrictEnums = ResourceManager_ColorMode ResourceManager_ErrorCode
+linkerOpts = -lrawfile.z -lohresmgr

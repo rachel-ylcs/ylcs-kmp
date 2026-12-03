@@ -1,7 +1,11 @@
 package androidx.compose.ui.platform
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.InternalComposeUiApi
+import androidx.compose.ui.LocalSystemTheme
+import androidx.compose.ui.asComposeSystemTheme
 import androidx.compose.ui.graphics.SkiaCanvasHolder
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.scene.CanvasLayersComposeScene
@@ -10,18 +14,28 @@ import androidx.compose.ui.scene.SingleComposeSceneRenderingScope
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.intl.isRtl
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.toDpSize
 import androidx.compose.ui.unit.toSize
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.enableSavedStateHandles
+import androidx.navigationevent.DirectNavigationEventInput
+import androidx.navigationevent.NavigationEventDispatcher
+import androidx.navigationevent.NavigationEventDispatcherOwner
+import cnames.structs.OH_NativeXComponent
+import kotlinx.cinterop.CPointer
+import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import org.jetbrains.skia.Canvas
 import org.jetbrains.skiko.HarmonySkiaSurface
+import org.jetbrains.skiko.InternalSkikoApi
 import org.jetbrains.skiko.SkiaLayer
 import org.jetbrains.skiko.SkikoRenderDelegate
+import org.jetbrains.skiko.harmonySystemTheme
 
 /** Hosts Compose on an attached XComponent surface. Call all operations on the UI thread. */
 @InternalComposeUiApi
@@ -37,12 +51,25 @@ class HarmonyComposeScene(
     private val canvasHolder = SkiaCanvasHolder()
     private val info = WindowInfoImpl()
     private val owner = DefaultArchitectureComponentsOwner()
+    private var backUnhandled = false
+    private val backInput = DirectNavigationEventInput()
+    private val navigationOwner = object : PlatformArchitectureComponentsOwner by owner, NavigationEventDispatcherOwner {
+        override val navigationEventDispatcherOwner get() = this
+        override val navigationEventDispatcher = NavigationEventDispatcher(onBackCompletedFallback = { backUnhandled = true })
+    }
+    private val insets = HarmonyWindowInsets()
+    private val textInput = HarmonyTextInputService()
+    private var windowId = 0
+    private var viewportOffset = IntOffset.Zero
     private val rendering = SingleComposeSceneRenderingScope(::invalidate)
     private val recomposer = FrameRecomposer(Dispatchers.Main, ::invalidate)
     private val density = Density(surface.contentScale)
     private val context = object : PlatformContext.Empty() {
         override val windowInfo: WindowInfo get() = info
-        override val architectureComponentsOwner: PlatformArchitectureComponentsOwner get() = owner
+        override val architectureComponentsOwner: PlatformArchitectureComponentsOwner get() = navigationOwner
+        override val windowInsets: PlatformWindowInsets get() = insets
+        override val textInputService get() = textInput
+        override suspend fun startInputMethod(request: PlatformTextInputMethodRequest): Nothing = textInput.startInputMethod(request)
         override val taskDispatchers: TaskDispatchers = object : TaskDispatchers {
             override val Default = Dispatchers.Default
             override val IO = Dispatchers.IO
@@ -58,9 +85,11 @@ class HarmonyComposeScene(
         invalidateDraw = rendering::onSceneInvalidation,
     )
     private var closed = false
+    private val keyboard = HarmonyHardwareKeyboard { !closed && info.isWindowFocused && scene.sendKeyEvent(it) }
 
     init {
         owner.enableSavedStateHandles()
+        navigationOwner.navigationEventDispatcher.addInput(backInput)
         layer.renderDelegate = object : SkikoRenderDelegate {
             override fun onRender(canvas: Canvas, width: Int, height: Int, nanoTime: Long) {
                 with(rendering) {
@@ -77,13 +106,23 @@ class HarmonyComposeScene(
     fun setForeground(foreground: Boolean) {
         if (closed) return
         info.isWindowFocused = foreground
+        textInput.updateWindow(windowId, foreground)
         owner.setLifecycleState(if (foreground) Lifecycle.State.RESUMED else Lifecycle.State.CREATED)
-        if (!foreground) scene.cancelPointerInput()
+        if (foreground) refreshWindowInsets()
+        if (!foreground) {
+            keyboard.resetModifiers()
+            scene.cancelPointerInput()
+        }
     }
 
+    @OptIn(InternalSkikoApi::class)
+    @Suppress("DEPRECATION")
     fun setContent(content: @Composable () -> Unit) {
         check(!closed)
-        scene.setContent(content = content)
+        scene.setContent {
+            val theme = harmonySystemTheme.collectAsState().value.asComposeSystemTheme()
+            CompositionLocalProvider(LocalSystemTheme provides theme, content = content)
+        }
     }
 
     fun resize(width: Int, height: Int) {
@@ -93,11 +132,45 @@ class HarmonyComposeScene(
         scene.size = size
         info.containerSize = size
         info.containerDpSize = with(density) { size.toSize().toDpSize() }
+        refreshWindowInsets()
         layer.resize(width, height)
+    }
+
+    fun setWindowViewport(windowId: Int, offsetInWindow: IntOffset) {
+        if (closed) return
+        this.windowId = windowId
+        viewportOffset = offsetInWindow
+        textInput.updateWindow(windowId, info.isWindowFocused)
+        refreshWindowInsets()
+    }
+
+    private fun refreshWindowInsets() {
+        insets.update(windowId, IntRect(viewportOffset, info.containerSize))
+    }
+
+    /** Dispatches a completed system back event and reports whether Compose consumed it. */
+    fun dispatchSystemBack(): Boolean {
+        if (closed || !info.isWindowFocused) return false
+        if (textInput.dismissKeyboard()) return true
+        val previous = backUnhandled
+        backUnhandled = false
+        try {
+            backInput.backCompleted()
+            return !backUnhandled
+        }
+        finally {
+            backUnhandled = previous
+        }
     }
 
     fun sendTouch(event: PointerEventType, pointers: List<ComposeScenePointer>, timeMillis: Long) {
         if (!closed) scene.sendPointerEvent(event, pointers, timeMillis = timeMillis)
+    }
+
+    @OptIn(ExperimentalForeignApi::class)
+    fun bindHardwareKeyboard(component: CPointer<OH_NativeXComponent>) {
+        check(!closed)
+        keyboard.attach(component)
     }
 
     fun cancelTouch() {
@@ -109,6 +182,8 @@ class HarmonyComposeScene(
     override fun close() {
         if (closed) return
         closed = true
+        keyboard.close()
+        textInput.close()
         layer.detach()
         layer.renderDelegate = null
         layer.onFramePresented = null
@@ -121,8 +196,11 @@ class HarmonyComposeScene(
                 owner.setLifecycleState(Lifecycle.State.DESTROYED)
             }
             finally {
-                try { owner.navigationEventDispatcher.dispose() }
-                finally { surface.close() }
+                try { navigationOwner.navigationEventDispatcher.dispose() }
+                finally {
+                    try { owner.navigationEventDispatcher.dispose() }
+                    finally { surface.close() }
+                }
             }
         }
     }

@@ -1,0 +1,4 @@
+headers = database/pasteboard/oh_pasteboard.h database/udmf/udmf.h database/udmf/uds.h
+headerFilter = database/pasteboard/oh_pasteboard.h database/udmf/udmf.h database/udmf/uds.h
+package = platform.harmony.pasteboard
+linkerOpts = -lpasteboard -ludmf

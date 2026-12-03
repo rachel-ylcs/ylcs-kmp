@@ -35,6 +35,13 @@ val androidx = mapOf(
     "androidx.navigationevent:navigationevent-compose" to version("navigation-event"),
     "androidx.navigation3:navigation3-runtime" to version("navigation3")
 )
+val composeMavenModules =
+    listOf("material-ripple", "material").associateWith { "org.jetbrains.compose.material" to version("cmp") } +
+        listOf("material3-ripple", "material3", "material3-window-size-class", "material3-adaptive-navigation-suite")
+            .associateWith { "org.jetbrains.compose.material3" to version("cmp") } +
+        listOf("adaptive", "adaptive-layout", "adaptive-navigation", "adaptive-navigation3")
+            .associateWith { "org.jetbrains.compose.material3.adaptive" to version("material3-adaptive") } +
+        ("navigation3-ui" to ("org.jetbrains.androidx.navigation3" to version("navigation3")))
 val ktorModules = listOf(
     "ktor-io", "ktor-utils", "ktor-http", "ktor-http/ktor-http-cio", "ktor-network", "ktor-network/ktor-network-tls",
     "ktor-shared/ktor-events", "ktor-shared/ktor-sse", "ktor-shared/ktor-websockets", "ktor-shared/ktor-websocket-serialization",
@@ -60,9 +67,17 @@ gradle.extensions.extraProperties.apply {
     set("rachel.harmony.mbedtls", version("mbedtls"))
     set("rachel.harmony.skiko", version("skiko"))
     set("rachel.harmony.cmp", version("cmp"))
-    set("rachel.harmony.composeUiModules", listOf("ui-util", "ui-geometry", "ui-unit", "ui-graphics", "ui-text", "ui-skiko", "ui-backhandler", "ui"))
+    set("rachel.harmony.composeModules", listOf("ui-util", "ui-geometry", "ui-unit", "ui-graphics", "ui-text", "ui-skiko", "ui-backhandler", "ui")
+        .associateWith { "ui" } + mapOf(
+            "foundation-layout" to "foundation",
+            "animation-core" to "animation",
+            "animation" to "animation",
+            "animation-graphics" to "animation",
+            "foundation" to "foundation"
+        ))
+    set("rachel.harmony.composeMavenModules", composeMavenModules)
     set("rachel.harmony.ktorModules", ktorModules)
     set("rachel.harmony.mirror", localProperties.getProperty("mirror")?.trimEnd('/'))
     set("rachel.harmony.enabled", !localProperties.getProperty("rachel.harmony")?.trim().equals("false", ignoreCase = true))
-    set("rachel.harmony.platformLibraries", listOf("posix", "ability", "time", "zlib", "tls", "napi", "graphics", "ui"))
+    set("rachel.harmony.platformLibraries", listOf("posix", "ability", "time", "zlib", "tls", "napi", "graphics", "ui", "resources", "window", "pasteboard", "inputmethod"))
 }

@@ -521,6 +521,39 @@
                 ]
             }
         },
+        "material": {
+            "family": "material",
+            "upstreamGroup": "org.jetbrains.compose.material",
+            "group": "love.yinlin.native.compose.material",
+            "sourceRepository": "maven",
+            "sourcePath": "material",
+            "sourceArchive": {
+                "licensePath": "META-INF/org/jetbrains/compose/material/material/LICENSE.txt"
+            },
+            "redirectTargets": [
+                "mingw_x64",
+                "linux_x64",
+                "macos_arm64"
+            ],
+            "metadataTargets": [
+                "mingw_x64",
+                "linux_x64",
+                "macos_arm64"
+            ],
+            "requiresSkiko": true,
+            "sourceSets": {
+                "commonMain": [
+                    "src/commonMain/kotlin"
+                ],
+                "skikoMain": [
+                    "src/skikoMain/kotlin"
+                ],
+                "nativeMain": [
+                    "src/nonJvmMain/kotlin",
+                    "src/nativeMain/kotlin"
+                ]
+            }
+        },
         "material-ripple": {
             "family": "material",
             "upstreamGroup": "org.jetbrains.compose.material",

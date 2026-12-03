@@ -38,6 +38,13 @@ internal class UpstreamSourceInputs(
     fun skiko(version: String): Archive =
         archive("skiko", version, "https://codeload.github.com/JetBrains/skiko/zip/refs/tags/v$version", 128L * 1024 * 1024)
 
+    fun composeMaven(group: String, module: String, version: String): Archive {
+        val path = group.replace('.', '/')
+        val artifact = "$module-macosarm64"
+        val url = "https://repo.maven.apache.org/maven2/$path/$artifact/$version/$artifact-$version-sources.jar"
+        return archive("maven-$module", version, url, 32L * 1024 * 1024)
+    }
+
     private fun current(kind: String, name: String): File =
         checkedSourcePath(vendor, vendor.resolve("metadata/$kind/${sourceRelativePath(name)}.json"))
 

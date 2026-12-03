@@ -102,10 +102,7 @@ class NativeUpstreamSync(directory: File) {
             val selectedVersion = version(module["versionRef"] as? String ?: "cmp")
             if (module["sourceRepository"] != "maven") module + ("version" to selectedVersion)
             else {
-                val group = (module["upstreamGroup"] as String).replace('.', '/')
-                val artifact = "$name-macosarm64"
-                val url = "https://repo.maven.apache.org/maven2/$group/$artifact/$selectedVersion/$artifact-$selectedVersion-sources.jar"
-                val archive = resolver.archive("maven-$name", selectedVersion, url, 32L * 1024 * 1024)
+                val archive = resolver.composeMaven(module["upstreamGroup"] as String, name, selectedVersion)
                 maven[name] = archive
                 module + mapOf("version" to selectedVersion, "sourceArchive" to (module["sourceArchive"].sourceObject() + archive.metadata))
             }

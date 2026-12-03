@@ -73,5 +73,3 @@ actual open class SkiaLayer {
         renderDelegate?.onRender(canvas, width, height, currentNanoTime())
     }
 }
-
-actual val currentSystemTheme: SystemTheme = SystemTheme.UNKNOWN

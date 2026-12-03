@@ -2,27 +2,60 @@
 
 package androidx.compose.ui.platform
 
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.text.AnnotatedString
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.withContext
 
-actual class NativeClipboard private constructor()
+private const val PlainText = "text/plain"
 
-actual class ClipEntry private constructor(actual val clipMetadata: ClipMetadata)
+actual class ClipMetadata internal constructor(val mimeTypes: Set<String>) {
+    fun hasMimeType(mimeType: String): Boolean = mimeTypes.any {
+        it.equals(mimeType, ignoreCase = true) || mimeType == "*/*" ||
+            (mimeType.endsWith("/*") && it.substringBefore('/').equals(mimeType.substringBefore('/'), ignoreCase = true))
+    }
+}
+
+actual class ClipEntry private constructor(private val readText: () -> String?) {
+    actual val clipMetadata: ClipMetadata = ClipMetadata([PlainText])
+
+    fun getPlainText(): String? = readText()
+
+    companion object {
+        fun withPlainText(text: String): ClipEntry = ClipEntry { text }
+
+        internal fun fromClipboard(clipboard: NativeClipboard): ClipEntry = ClipEntry(clipboard::getText)
+    }
+}
 
 internal actual fun createPlatformClipboard(): Clipboard = HarmonyClipboard
 
 internal actual fun createPlatformClipboardManager(): ClipboardManager = HarmonyClipboard
 
+/** Returns the text capability without reading pasteboard data or requesting paste access. */
+@InternalComposeUiApi
+fun Clipboard.harmonyHasPlainText(): Boolean? = if (this === HarmonyClipboard) nativeClipboard.hasText() else null
+
 private object HarmonyClipboard : Clipboard, ClipboardManager {
-    override suspend fun getClipEntry(): ClipEntry? = null
-    override suspend fun setClipEntry(clipEntry: ClipEntry?) {
-        if (clipEntry != null) throw UnsupportedOperationException("OpenHarmony pasteboard is unavailable in this host")
+    override val nativeClipboard = NativeClipboard()
+
+    override suspend fun getClipEntry(): ClipEntry? = withContext(Dispatchers.IO) {
+        nativeClipboard.getText()?.let(ClipEntry::withPlainText)
     }
 
-    override val nativeClipboard: NativeClipboard
-        get() = throw UnsupportedOperationException("OpenHarmony pasteboard is unavailable in this host")
+    override suspend fun setClipEntry(clipEntry: ClipEntry?) = withContext(Dispatchers.IO) { setClip(clipEntry) }
 
-    override fun getText(): AnnotatedString? = null
-    override fun setText(annotatedString: AnnotatedString) {
-        throw UnsupportedOperationException("OpenHarmony pasteboard is unavailable in this host")
+    override fun getText(): AnnotatedString? = nativeClipboard.getText()?.let(::AnnotatedString)
+
+    override fun setText(annotatedString: AnnotatedString) = nativeClipboard.setText(annotatedString.text)
+
+    override fun hasText(): Boolean = nativeClipboard.hasText()
+
+    override fun getClip(): ClipEntry? = if (hasText()) ClipEntry.fromClipboard(nativeClipboard) else null
+
+    override fun setClip(clipEntry: ClipEntry?) {
+        if (clipEntry == null) nativeClipboard.clear()
+        else clipEntry.getPlainText()?.let(nativeClipboard::setText)
     }
 }

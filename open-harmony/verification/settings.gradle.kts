@@ -24,13 +24,24 @@ val stdlib = workspace.resolve("dist/klib/common/stdlib/default/manifest")
 @Suppress("UNCHECKED_CAST")
 val platformLibraries = extras.get("rachel.harmony.platformLibraries") as List<String>
 val platform = workspace.resolve("dist/klib/platform/ohos_arm64")
+fun hasPlatformLibrary(name: String) = platform.resolve("org.jetbrains.kotlin.native.platform.harmony.$name/default/manifest").isFile
+val ktorPrepared = hasPlatformLibrary("tls") && ktorRoot.resolve(".prepared").isFile &&
+    ktorSources.values.all { it.resolve("common/src").isDirectory }
 val sources = vendor.resolve("kotlinx-sources")
 val skikoVersion = extras.get("rachel.harmony.skiko") as String
 val skikoSources = vendor.resolve("skiko-sources/$skikoVersion")
 val cmp = extras.get("rachel.harmony.cmp") as String
 @Suppress("UNCHECKED_CAST")
-val composeUiModules = extras.get("rachel.harmony.composeUiModules") as List<String>
-val composeUiSources = vendor.resolve("compose-ui-sources/$cmp")
+val composeModules = extras.get("rachel.harmony.composeModules") as Map<String, String>
+val composeRoot = vendor.resolve("compose-ui-sources/$cmp")
+val composeResourcesRoot = vendor.resolve("compose-resources-sources/$cmp")
+@Suppress("UNCHECKED_CAST")
+val composeMavenModules = extras.get("rachel.harmony.composeMavenModules") as Map<String, Pair<String, String>>
+val composeMavenSources = composeMavenModules.mapValues { (name, upstream) ->
+    vendor.resolve("compose-maven-sources/${upstream.second}/$name")
+}
+val composeSources = composeModules.mapValues { (name, family) -> composeRoot.resolve("compose/$family/$name") } +
+        composeMavenSources + ("components-resources" to composeResourcesRoot.resolve("components/resources/library"))
 val modules = mapOf(
     "atomicfu" to ("atomicfu" to "atomicfu"),
     "kotlinx-coroutines-core" to ("coroutines" to "kotlinx-coroutines-core"),
@@ -48,22 +59,23 @@ dependencyResolutionManagement.versionCatalogs.create("libs") {
 }
 
 if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFile &&
-    platformLibraries.all { platform.resolve("org.jetbrains.kotlin.native.platform.harmony.$it/default/manifest").isFile } &&
+    platformLibraries.filter { it != "tls" }.all(::hasPlatformLibrary) &&
     androidxSources.values.all { it.resolve(".prepared").isFile && it.resolve("commonMain").isDirectory } &&
-    ktorRoot.resolve(".prepared").isFile && ktorSources.values.all { it.resolve("common/src").isDirectory } &&
     skikoSources.resolve(".prepared").isFile &&
-    composeUiSources.resolve(".prepared").isFile && composeUiModules.all { composeUiSources.resolve("compose/ui/$it/src").isDirectory } &&
+    composeRoot.resolve(".prepared").isFile && composeSources.values.all { it.resolve("src").isDirectory } &&
+    composeResourcesRoot.resolve(".prepared").isFile &&
+    composeMavenSources.values.all { it.resolve(".prepared").isFile } &&
     modules.values.all { (key, tree) ->
         val root = sources.resolve("$key-${extras.get("rachel.harmony.$key")}")
         root.resolve(".prepared").isFile && root.resolve(tree).isDirectory
     } &&
     stdlib.isFile && Regex("""(?m)^native_targets=.*\bohos_arm64\b""").containsMatchIn(stdlib.readText())) {
-    include("runtime", "application", "skiko")
+    include("application", "skiko")
     project(":skiko").projectDir = directory.resolve("adaptation/org.jetbrains.skiko_skiko")
-    composeUiModules.forEach { name ->
+    composeSources.forEach { (name, source) ->
         include(name)
         project(":$name").apply {
-            projectDir = composeUiSources.resolve("compose/ui/$name")
+            projectDir = source
             buildFileName = "harmony.gradle.kts"
         }
     }
@@ -77,7 +89,8 @@ if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFil
         include(module)
         project(":$module").projectDir = androidxSources.getValue(coordinate)
     }
-    ktorSources.forEach { (module, source) ->
+    val availableKtor = if (ktorPrepared) ktorSources else emptyMap()
+    availableKtor.forEach { (module, source) ->
         include(module)
         project(":$module").apply {
             projectDir = source
@@ -85,8 +98,10 @@ if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFil
         }
     }
     extras.set("rachel.harmony.modules", modules.keys.associateWith { "org.jetbrains.kotlinx:$it" } +
-            androidxModules + ktorSources.keys.associateWith { "io.ktor:$it" } + ("skiko" to "org.jetbrains.skiko:skiko") +
-            composeUiModules.associateWith { "org.jetbrains.compose.ui:$it" })
+            androidxModules + availableKtor.keys.associateWith { "io.ktor:$it" } + ("skiko" to "org.jetbrains.skiko:skiko") +
+            composeModules.mapValues { (name, family) -> "org.jetbrains.compose.$family:$name" } +
+            composeMavenModules.mapValues { (name, upstream) -> "${upstream.first}:$name" } +
+            ("components-resources" to "org.jetbrains.compose.components:components-resources"))
 }
 else {
     rootProject.buildFileName = "unprepared.gradle.kts"

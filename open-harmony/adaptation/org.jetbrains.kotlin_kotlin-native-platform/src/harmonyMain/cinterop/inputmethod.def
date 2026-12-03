@@ -1,0 +1,5 @@
+headers = uchar.h inputmethod/inputmethod_controller_capi.h inputmethod/inputmethod_cursor_info_capi.h
+headerFilter = inputmethod/*_capi.h
+package = platform.harmony.inputmethod
+nonStrictEnums = InputMethod_ErrorCode InputMethod_TextInputType InputMethod_EnterKeyType InputMethod_KeyboardStatus InputMethod_Direction InputMethod_ExtendAction
+linkerOpts = -lohinputmethod

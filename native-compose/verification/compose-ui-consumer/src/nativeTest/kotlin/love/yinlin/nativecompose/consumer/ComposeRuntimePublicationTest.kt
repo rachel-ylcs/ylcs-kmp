@@ -6,17 +6,25 @@ import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material.MaterialTheme as Material2Theme
+import androidx.compose.material.Surface as Material2Surface
+import androidx.compose.material.lightColors
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color as ComposeColor
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.registerSkikoComposeImplementation
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavEntry
@@ -35,10 +43,24 @@ import org.jetbrains.skia.impl.use
 import org.jetbrains.skia.skottie.Animation
 import kotlin.test.*
 
-/** Foundation, Material3, Navigation3, Resources and Skottie use the published dependency graph. */
+/** Foundation, Material, Material3, Navigation3, Resources and Skottie use the published dependency graph. */
 class ComposeRuntimePublicationTest {
     @BeforeTest
     fun installGraphicsBackend() { registerSkikoComposeImplementation() }
+
+    @Test
+    fun materialSurfaceDrawsItsThemeColorFromMaven() = runPublishedComposeTest {
+        val color = ComposeColor(0xFF3A5274)
+        PublishedSceneFixture(coroutineContext).use { scene ->
+            scene.content {
+                Material2Theme(colors = lightColors(surface = color)) {
+                    Material2Surface(Modifier.size(24.dp)) {}
+                }
+            }
+            scene.settle()
+            assertEquals(color.toArgb(), scene.pixelAt(12, 12))
+        }
+    }
 
     @Test
     fun materialDatePickerRendersAndUpdatesItsSelectionFromMaven() = runPublishedComposeTest {

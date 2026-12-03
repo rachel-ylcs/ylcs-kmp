@@ -1,37 +1,57 @@
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
+import org.jetbrains.kotlin.gradle.plugin.mpp.NativeBuildType
+import org.jetbrains.compose.ComposeExtension
+import org.jetbrains.compose.resources.ResourcesExtension
 
 apply(plugin = "org.jetbrains.kotlin.plugin.serialization")
+apply(plugin = "org.jetbrains.compose")
 
-@Suppress("UNCHECKED_CAST")
-val androidx = gradle.extensions.extraProperties.get("rachel.harmony.androidx") as Map<String, String>
 val vendor = gradle.extensions.extraProperties.get("rachel.harmony.vendor") as File
+val cmp = libs.versions.cmp.get()
+val resourceFixture = tasks.register<Sync>("prepareHarmonyResourceFixture") {
+    from(layout.projectDirectory.dir("src/harmonyMain/composeResources"))
+    from(vendor.resolve("compose-resources-sources/$cmp/components/resources/library/src/commonTest/resources/Workbench-Regular.ttf")) {
+        into("font")
+    }
+    into(layout.buildDirectory.dir("resource-fixture"))
+}
+extensions.configure<ComposeExtension> {
+    extensions.configure<ResourcesExtension> {
+        packageOfResClass = "love.yinlin.harmony.verification.resources"
+        generateResClass = always
+        customDirectory("harmonyMain", layout.dir(resourceFixture.map { it.destinationDir }))
+    }
+}
 
 extensions.configure<KotlinMultiplatformExtension> {
     compilerOptions.freeCompilerArgs.add("-Xcollection-literals")
-    sourceSets.getByName("harmonyMain").kotlin.srcDir(vendor.resolve("tls-fixture/kotlin"))
     sourceSets.getByName("harmonyMain").dependencies {
-        implementation(project(":runtime"))
         implementation(libs.kotlinx.coroutines)
-        implementation(libs.kotlinx.coroutines.test)
-        implementation(libs.kotlinx.datetime)
-        implementation(libs.kotlinx.io)
-        implementation(libs.kotlinx.json)
         implementation(libs.compose.runtime)
-        implementation(libs.compose.runtime.saveable)
-        implementation(libs.compose.runtime.retain)
         implementation(libs.compose.ui)
+        implementation(libs.compose.resources)
+        implementation(libs.compose.foundation.layout)
+        implementation(libs.compose.animation)
+        implementation(libs.compose.animation.graphics)
+        implementation(libs.compose.foundation)
+        implementation(libs.compose.material)
+        implementation(libs.compose.material3)
+        implementation(libs.compose.material3.windowSizeClass)
+        implementation(libs.compose.material3.adaptive)
+        implementation(libs.compose.material3.adaptive.layout)
+        implementation(libs.compose.material3.adaptive.navigation)
+        implementation(libs.compose.material3.adaptive.navigation3)
+        implementation(libs.compose.material3.adaptive.navigation.suite)
+        implementation(libs.androidx.navigation3)
         implementation(libs.skiko)
-        implementation("org.jetbrains.kotlinx:kotlinx-serialization-json-io:${libs.versions.json.get()}")
-        implementation(libs.ktor.client)
-        implementation(libs.ktor.cio)
-        implementation(libs.ktor.client.negotiation)
-        implementation(libs.ktor.client.encoding)
-        implementation(libs.ktor.client.websockets)
-        implementation(libs.ktor.json)
-        androidx.forEach { (coordinate, version) -> implementation("$coordinate:$version") }
     }
-    (targets.getByName("ohosArm64") as KotlinNativeTarget).binaries.sharedLib {
+    val target = targets.getByName("ohosArm64") as KotlinNativeTarget
+    target.binaries.sharedLib(listOf(NativeBuildType.DEBUG)) {
         baseName = "rachel_ohos_probe"
+    }
+    tasks.register<Sync>("prepareHarmonyHapResources") {
+        from(target.compilations.getByName("main").defaultSourceSet.resources)
+        into(layout.buildDirectory.dir("hap-resources"))
     }
 }

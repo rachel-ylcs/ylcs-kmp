@@ -18,7 +18,11 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.process.ExecOperations
 import org.gradle.work.DisableCachingByDefault
 import java.io.File
+import java.io.OutputStream
 import java.nio.file.Files
+import java.security.DigestInputStream
+import java.security.MessageDigest
+import java.util.HexFormat
 import java.util.zip.ZipFile
 import javax.inject.Inject
 
@@ -28,6 +32,7 @@ abstract class BuildHarmonyHap @Inject constructor(
     private val files: FileSystemOperations,
 ) : DefaultTask() {
     @get:InputDirectory abstract val sources: DirectoryProperty
+    @get:InputDirectory abstract val composeResources: DirectoryProperty
     @get:InputFile abstract val composeAbility: RegularFileProperty
     @get:InputFile abstract val nativeLibrary: RegularFileProperty
     @get:InputFile abstract val nativeHeader: RegularFileProperty
@@ -82,6 +87,14 @@ abstract class BuildHarmonyHap @Inject constructor(
         files.copy {
             from(composeAbility)
             into(project.resolve("entry/src/main/ets/rachel"))
+        }
+        val rawfile = "entry/src/main/resources/rawfile"
+        val resourceSource = composeResources.get().asFile
+        check(resourceSource.resolve("composeResources").isDirectory) { "No assembled Compose resources at $resourceSource" }
+        files.sync {
+            from(sources.dir(rawfile), resourceSource)
+            into(project.resolve(rawfile))
+            duplicatesStrategy = org.gradle.api.file.DuplicatesStrategy.FAIL
         }
         val sdkProjection = output.resolve("openharmony-sdk").apply { mkdirs() }
         val link = sdkProjection.resolve(version.toString())
@@ -139,6 +152,13 @@ abstract class BuildHarmonyHap @Inject constructor(
                 val packaged = temporaryDir.resolve(name)
                 zip.getInputStream(entry).use { input -> packaged.outputStream().use { input.copyTo(it) } }
                 check(packaged.sourceHash() == libraries.resolve(name).sourceHash()) { "The HAP changed the contents of $name" }
+            }
+            for (resource in resourceSource.walkTopDown().filter(File::isFile)) {
+                val path = resource.relativeTo(resourceSource).invariantSeparatorsPath
+                val entry = checkNotNull(zip.getEntry("resources/rawfile/$path")) { "The HAP is missing Compose resource $path" }
+                val digest = MessageDigest.getInstance("SHA-256")
+                DigestInputStream(zip.getInputStream(entry), digest).use { it.transferTo(OutputStream.nullOutputStream()) }
+                check(resource.sourceHash() == HexFormat.of().formatHex(digest.digest())) { "The HAP changed Compose resource $path" }
             }
         }
         hap.copyTo(artifact, overwrite = true)

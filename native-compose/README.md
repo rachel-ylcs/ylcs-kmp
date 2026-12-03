@@ -4,9 +4,9 @@
 
 本目录维护 Windows x64、Linux x64、macOS arm64 的 Kotlin/Native 桌面 Compose 移植，三个目标均使用 Rachel 移植工件。
 
-共 26 个工件：Skiko Core/Skottie、UI 八工件、Foundation 两工件、Animation 三工件、Resources、Navigation3 UI、Material3 主族四工件、Material Ripple、Adaptive 四工件。Runtime 等已具备三个目标支持的依赖使用官方工件。
+共 27 个工件，包括 Skiko Core/Skottie、UI 八工件、Foundation 两工件、Animation 三工件、Resources、Navigation3 UI、Material 和 Material Ripple、Material3 主族四工件、Adaptive 四工件。Runtime 等已具备三个目标支持的依赖使用官方工件。
 
-在根 [libs.versions.toml](../libs.versions.toml) 选择上游版本。Material3 主族跟随 `cmp`，四个 Adaptive 工件跟随 `material3-adaptive`，完整 ICU 数据由 `icu` 选择。Skia SDK 版本从所选 Skiko 发布源码读取。Native Compose 和 OpenHarmony 共用版本目录及根目录的 `vendor/upstream/` 原始缓存。移植库的 Maven 版本仍采用 Rachel 的发布格式。
+在根 [libs.versions.toml](../libs.versions.toml) 选择上游版本。Material 和 Material3 主族跟随 `cmp`，四个 Adaptive 工件跟随 `material3-adaptive`，完整 ICU 数据由 `icu` 选择。Skia SDK 版本从所选 Skiko 发布源码读取。Native Compose 和 OpenHarmony 共用版本目录及根目录的 `vendor/upstream/` 原始缓存。移植库的 Maven 版本仍采用 Rachel 的发布格式。
 
 ## 目标与源码边界
 
@@ -55,7 +55,7 @@ Gradle 版本由根 `gradle/wrapper/gradle-wrapper.properties` 中的 `distribut
 
 同步输入未变且工作区校验通过时，直接复用现有源码、SDK 和 Skiko 构建脚本。只有需要下载、检出、解包或更新生成文件时才创建对应的临时目录。Skiko 的 `clean` 保留由源码同步管理的 Skia SDK。
 
-`vendor/native-compose/g/<id>/` 只由实际选择上游源码的版本组合决定：`kotlin`、`cmp`、`skiko`、`sdl`、`icu`，以及 `upstream/compose.json` 中模块使用的 `versionRef`（当前为 `navigation3` 和 `material3-adaptive`）；Material3 主族跟随 `cmp`。其中包含 Skiko、Compose、ICU、SDL，以及此组合的 CMake、SDK、Gradle 输出和 Maven 验证仓库。修改 `adaptation` 中的 Kotlin/C++ 源码由 Gradle 按任务输入重新编译，不切换上游目录。框架版本、仅供编译的依赖、构建属性和 Wrapper 变化时，在原目录刷新生成的构建配置，保持未变源码的时间戳和已有构建输出。
+`vendor/native-compose/g/<id>/` 由实际选择上游源码的版本组合决定，包含 `kotlin`、`cmp`、`skiko`、`sdl`、`icu` 以及 `upstream/compose.json` 中使用的 `versionRef`。当前额外的版本引用是 `navigation3` 和 `material3-adaptive`，Material 和 Material3 主族跟随 `cmp`。目录包含 Skiko、Compose、ICU、SDL，以及此组合的 CMake、SDK、Gradle 输出和 Maven 验证仓库。修改 `adaptation` 中的 Kotlin/C++ 源码由 Gradle 按任务输入重新编译，不切换上游目录。框架版本、仅供编译的依赖、构建属性和 Wrapper 变化时，在原目录刷新生成的构建配置，保持未变源码的时间戳和已有构建输出。
 
 上游补丁或源码布局配置变化时，在原工作区更新受影响的文件。源码记录继续校验 SHA-256，并在覆盖前拒绝未记录的本地修改。`vendor/native-compose/current.json` 只在整套源码准备成功后更新，供独立验证和 CI 定位当前版本组的产物。
 
@@ -63,7 +63,7 @@ Gradle 版本由根 `gradle/wrapper/gradle-wrapper.properties` 中的 `distribut
 
 Kotlin 警告沿用仓库模块的默认行为，源码保留原有的局部 `@Suppress` 注解。同步器保留上游的版权声明。
 
-Material3、Adaptive、Navigation3 使用官方 macOS sources JAR 中的真实共享实现；缺失 actual 由适配源码提供。日期和数字本地化共用 Skia ICU，macOS 的 `CalendarLocale` 保留 `NSLocale` 类型身份。
+Material、Material3、Adaptive、Navigation3 使用官方 macOS sources JAR 中的共享实现。移植源码补齐所需的 actual。日期和数字本地化共用 Skia ICU，macOS 的 `CalendarLocale` 保留 `NSLocale` 类型身份。
 
 应用默认分发 JetBrains Skia SDK 自带的约 3.72 MiB 裁剪版 ICU 数据，包含中英文文本边界规则、中日文词典及 Unicode 规范化等基础数据。同步生成的 `metadata/icu.json` 记录源 SDK 和两份数据的 SHA-256；三个桌面目标共用同一份小端数据，以 `icudtl-text@dat` 随 Skiko publication 发布，桥插件在分发目录中将其命名为 `icudtl.dat`。应用分发目录不额外复制 ICU 许可证，适配源码也不单独维护许可证副本；上游归档及 Maven 许可来源保持原有管理方式。
 
@@ -107,7 +107,7 @@ rachel {
 }
 ```
 
-按需使用 `libs.compose.ui`、`libs.compose.foundation`、`libs.compose.material3`、`libs.compose.material3.windowSizeClass`、`libs.compose.material3.adaptive.navigation.suite`、`libs.compose.material3.adaptive.layout`、`libs.compose.material3.adaptive.navigation`、`libs.compose.material3.adaptive.navigation3`。Material3 的基础 UI、Foundation 和 Ripple 随依赖图引入。Resources 同时应用官方 Compose Multiplatform 插件，沿用 `src/commonMain/composeResources` 和生成的 `Res`。
+按需使用 `libs.compose.ui`、`libs.compose.foundation`、`libs.compose.material`、`libs.compose.material3`、`libs.compose.material3.windowSizeClass`、`libs.compose.material3.adaptive.navigation.suite`、`libs.compose.material3.adaptive.layout`、`libs.compose.material3.adaptive.navigation`、`libs.compose.material3.adaptive.navigation3`。Material 与 Material3 的基础 UI、Foundation 和 Ripple 随依赖图引入。Resources 同时应用官方 Compose Multiplatform 插件，沿用 `src/commonMain/composeResources` 和生成的 `Res`。
 
 桌面入口位于 Native 源集，调用 `androidx.compose.ui.window.NativeWindow`。
 

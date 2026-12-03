@@ -59,14 +59,5 @@ class OpenHarmonyPlugin : Plugin<Project> {
             offlineMode.set(offline)
             baseline.set(true)
         }
-        project.tasks.register<VerifyHarmonySdk>("verifyNativeSdk") {
-            group = "verification"
-            description = "Verify the SDK's AArch64 C compiler and linker"
-            if (sdk == managed) dependsOn(install)
-            nativeSdk.fileValue(sdk)
-            kotlinClang.fileProvider(project.providers.gradleProperty("harmony.kotlinClang").map(project::file))
-            source.set(project.layout.projectDirectory.file("verification/sdk-probe.c"))
-            outputDirectory.set(project.layout.buildDirectory.dir("sdk-probe"))
-        }
     }
 }

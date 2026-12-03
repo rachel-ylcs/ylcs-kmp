@@ -87,7 +87,7 @@ object UpstreamSources {
 
     fun report(repository: File, nativeCompose: File?, openHarmony: File?): String {
         val versions = NativeSourceCatalog(repository).versions
-        val keys = listOf("kotlin", "cmp", "skiko", "sdl", "icu")
+        val keys = listOf("kotlin", "cmp", "material3-adaptive", "navigation3", "skiko", "sdl", "icu")
         val nativeStatus = if (nativeCompose == null) "disabled" else "enabled"
         val harmonyStatus = if (openHarmony == null) "disabled" else "enabled"
         return buildString {

@@ -47,17 +47,57 @@ jobs:
             25
       - uses: gradle/actions/wrapper-validation@v6
       - uses: gradle/actions/setup-gradle@v6
-      - uses: actions/cache@v6
+      - name: Report runner capacity
+        run: |
+          free -h
+          df -h "$GITHUB_WORKSPACE"
+      - uses: actions/cache/restore@v6
+        id: sdk-cache
         with:
           path: vendor/open-harmony/sdk
           key: ohos-sdk-v2-linux-x64-${{ hashFiles('open-harmony/upstream/sdk.properties', 'build-logic/repository-conventions/src/main/kotlin/love/yinlin/repository/openharmony/InstallHarmonySdk.kt') }}
-      - uses: actions/cache@v6
+      - name: Install the pinned Native SDK
+        run: bash ./gradlew -p open-harmony installNativeSdk --no-daemon --console=plain --max-workers=1
+      - uses: actions/cache/save@v6
+        if: steps.sdk-cache.outputs.cache-hit != 'true'
+        with:
+          path: vendor/open-harmony/sdk
+          key: ${{ steps.sdk-cache.outputs.cache-primary-key }}
+      - name: Read the Kotlin version from the catalog
+        id: kotlin
+        run: |
+          version=$(awk -F'"' '/^kotlin[[:space:]]*=/ {print $2; exit}' libs.versions.toml)
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v6
+        id: toolchain-cache
         with:
           path: |
-            vendor/upstream/official
+            vendor/open-harmony/g/*/dist
+            vendor/open-harmony/g/*/.toolchain-ready
+            vendor/open-harmony/g/*/kotlin-native-utils.jar
             vendor/open-harmony/konan-data-linux-x64
+          key: ohos-dist-v1-linux-x64-${{ steps.kotlin.outputs.version }}-${{ hashFiles('open-harmony/upstream/sdk.properties', 'open-harmony/gradle/sdk.settings.gradle.kts', 'open-harmony/gradle/workspace.settings.gradle.kts', 'open-harmony/upstream/patches/kotlin-ohos-arm64.patch', 'build-logic/repository-conventions/src/main/kotlin/love/yinlin/repository/openharmony/PrepareHarmonyToolchain.kt', 'build-logic/repository-conventions/src/main/kotlin/love/yinlin/repository/openharmony/HarmonyTools.kt') }}
+      - uses: actions/cache@v6
+        if: steps.toolchain-cache.outputs.cache-hit != 'true'
+        with:
+          path: |
             vendor/open-harmony/gradle-home-linux-x64/wrapper
             vendor/open-harmony/gradle-home-linux-x64/caches/modules-2
-          key: ohos-toolchain-v3-linux-x64-${{ hashFiles('libs.versions.toml', 'open-harmony/upstream/patches/kotlin-ohos-arm64.patch') }}
-      - name: Install SDK and verify Kotlin/Native ARM64 link
-        run: bash ./gradlew -p open-harmony verifyNativeSdk verifyArm64Link --console=plain --max-workers=2
+          key: ohos-upstream-gradle-v1-linux-x64-${{ steps.kotlin.outputs.version }}
+          restore-keys: ohos-upstream-gradle-v1-linux-x64-
+      - name: Prepare the Kotlin/Native distribution
+        run: bash ./gradlew -p open-harmony prepareToolchain --no-daemon --console=plain --max-workers=2
+      - uses: actions/cache/save@v6
+        if: steps.toolchain-cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            vendor/open-harmony/g/*/dist
+            vendor/open-harmony/g/*/.toolchain-ready
+            vendor/open-harmony/g/*/kotlin-native-utils.jar
+            vendor/open-harmony/konan-data-linux-x64
+          key: ${{ steps.toolchain-cache.outputs.cache-primary-key }}
+      - name: Prepare Compose sources and Skiko
+        run: bash ./gradlew -p open-harmony prepareLinkVerification --no-daemon --build-cache --console=plain --max-workers=2
+      - name: Verify ARM64 Compose debug link
+        run: bash ./gradlew -p open-harmony verifyArm64Link -x prepareLinkVerification --no-daemon --build-cache --console=plain --max-workers=1

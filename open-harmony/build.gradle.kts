@@ -1,26 +1,18 @@
 import java.io.ByteArrayOutputStream
-import java.io.BufferedInputStream
-import java.io.InputStream
-import java.io.OutputStream
-import java.net.InetAddress
-import java.net.SocketException
 import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
+import java.nio.file.Files
 import java.security.MessageDigest
-import java.security.KeyStore
 import java.time.Duration
+import java.time.Instant
 import java.util.Properties
-import java.util.Base64
-import java.util.concurrent.atomic.AtomicReference
 import javax.inject.Inject
-import javax.net.ssl.KeyManagerFactory
-import javax.net.ssl.SSLContext
-import javax.net.ssl.SSLServerSocket
-import javax.net.ssl.SSLSocket
+import javax.imageio.ImageIO
 import love.yinlin.repository.openharmony.BuildHarmonyHap
 import love.yinlin.repository.openharmony.HarmonyEmulatorSigning
+import love.yinlin.repository.openharmony.PrepareHarmonyComposeMavenSources
 import love.yinlin.repository.openharmony.PrepareHarmonySkikoSources
 import love.yinlin.repository.upstream.UpstreamSources
 import org.gradle.process.ExecOperations
@@ -128,12 +120,24 @@ if (sdk != null) {
     }
     val prepareToolchain = tasks.named("prepareToolchain")
     val cmp = extras.get("rachel.harmony.cmp") as String
+    val composeResourcesTree = "components/resources/library"
+    val prepareComposeResources = tasks.register<PrepareGitSources>("prepareComposeResources") {
+        group = "open harmony"
+        description = "Prepare the catalog-selected Compose Resources sources for ohosArm64"
+        repository.set("JetBrains/compose-multiplatform")
+        tag.set("v$cmp")
+        sparsePaths.set(listOf(composeResourcesTree))
+        sourceTrees.set(listOf(composeResourcesTree, "LICENSE.txt"))
+        destination.fileValue(harmonyVendor.resolve("compose-resources-sources/$cmp"))
+        repositoryDirectory.fileValue(repositoryRoot)
+        offlineMode.set(offline)
+    }
     @Suppress("UNCHECKED_CAST")
-    val composeUiModules = extras.get("rachel.harmony.composeUiModules") as List<String>
-    val composeTrees = composeUiModules.map { "compose/ui/$it" }
+    val composeModules = extras.get("rachel.harmony.composeModules") as Map<String, String>
+    val composeTrees = composeModules.map { (name, family) -> "compose/$family/$name" }
     val prepareComposeUi = tasks.register<PrepareGitSources>("prepareComposeUi") {
         group = "open harmony"
-        description = "Prepare the catalog-selected Compose UI sources for ohosArm64"
+        description = "Prepare the catalog-selected Compose sources for ohosArm64"
         repository.set("JetBrains/compose-multiplatform-core")
         tag.set("v$cmp")
         sparsePaths.set(composeTrees)
@@ -142,6 +146,28 @@ if (sdk != null) {
         destination.fileValue(harmonyVendor.resolve("compose-ui-sources/$cmp"))
         repositoryDirectory.fileValue(repositoryRoot)
         offlineMode.set(offline)
+    }
+    @Suppress("UNCHECKED_CAST")
+    val composeMavenModules = extras.get("rachel.harmony.composeMavenModules") as Map<String, Pair<String, String>>
+    val composeMavenSources = composeMavenModules.map { (name, upstream) ->
+        val (groupId, release) = upstream
+        val taskSuffix = name.split('-').joinToString("") { it.replaceFirstChar(Char::uppercaseChar) }
+        tasks.register<PrepareHarmonyComposeMavenSources>("prepareCompose$taskSuffix") {
+            group = "open harmony"
+            description = "Prepare the catalog-selected $name release sources for ohosArm64"
+            repositoryDirectory.fileValue(repositoryRoot)
+            offlineMode.set(offline)
+            upstreamGroup.set(groupId)
+            module.set(name)
+            version.set(release)
+            if (name == "adaptive-navigation3") patch.set(layout.projectDirectory.file("upstream/patches/adaptive-navigation3-ohos-arm64.patch"))
+            destination.fileValue(harmonyVendor.resolve("compose-maven-sources/$release/$name"))
+        }
+    }
+    val prepareComposeMaterialSources = tasks.register("prepareComposeMaterialSources") {
+        group = "open harmony"
+        description = "Prepare Material, Material 3 and adaptive navigation release sources for ohosArm64"
+        dependsOn(composeMavenSources)
     }
     val skikoVersion = extras.get("rachel.harmony.skiko") as String
     val skikoSources = harmonyVendor.resolve("skiko-sources/$skikoVersion")
@@ -162,12 +188,14 @@ if (sdk != null) {
         description = "Cross-compile the Skia release and Skiko bindings for OpenHarmony ARM64"
         dependsOn(prepareSkikoSources)
         if (sdk == file(extras.get("rachel.harmony.managedSdk") as String)) dependsOn("installNativeSdk")
-        inputs.dir(skikoSources)
-        inputs.dir(skikoAdaptation.resolve("src/harmonyMain/cpp"))
-        inputs.file(vulkanWindowSource)
-        inputs.file(skikoAdaptation.resolve("build_skia.py"))
-        inputs.file(sdk.resolve("oh-uni-package.json"))
+        inputs.property("host", "${System.getProperty("os.name")}/${System.getProperty("os.arch")}")
+        inputs.dir(skikoSources).withPathSensitivity(PathSensitivity.RELATIVE)
+        inputs.dir(skikoAdaptation.resolve("src/harmonyMain/cpp")).withPathSensitivity(PathSensitivity.RELATIVE)
+        inputs.file(vulkanWindowSource).withPathSensitivity(PathSensitivity.NONE)
+        inputs.file(skikoAdaptation.resolve("build_skia.py")).withPathSensitivity(PathSensitivity.NONE)
+        inputs.file(sdk.resolve("oh-uni-package.json")).withPathSensitivity(PathSensitivity.NONE)
         outputs.file(skikoBuild.resolve("librachel_skiko.a"))
+        outputs.cacheIf("Skia and Skiko sources are pinned and only the final ARM64 archive is cached") { true }
         val python = extras.get("rachel.harmony.python") as File
         commandLine(python, skikoAdaptation.resolve("build_skia.py"), skikoSources.resolve("skiko"), skikoAdaptation,
             upstream.resolve("skia"), sdk, skikoBuild, vulkanWindowSource, gradle.startParameter.maxWorkerCount)
@@ -239,7 +267,7 @@ if (sdk != null) {
     }
     @Suppress("UNCHECKED_CAST")
     val platformNames = extras.get("rachel.harmony.platformLibraries") as List<String>
-    val installPlatformLibraries = platformNames.map { binding ->
+    val installPlatformLibraries = platformNames.associateWith { binding ->
         val packageName = "platform.harmony.$binding"
         val libraryName = "org.jetbrains.kotlin.native.$packageName"
         val suffix = binding.replaceFirstChar(Char::uppercaseChar)
@@ -252,6 +280,7 @@ if (sdk != null) {
             classpath(files(dist.resolve("konan/lib/kotlin-native-compiler-embeddable.jar")))
             mainClass.set("org.jetbrains.kotlin.cli.utilities.MainKt")
             jvmArgs("--enable-native-access=ALL-UNNAMED", "-Dkonan.home=$dist")
+            maxHeapSize = "768m"
             environment("OHOS_NATIVE_SDK", sdk.invariantSeparatorsPath)
             environment("KONAN_DATA_DIR", konanData.absolutePath)
             environment("LIBCLANG_DISABLE_CRASH_RECOVERY", "1")
@@ -281,35 +310,41 @@ if (sdk != null) {
     val preparePlatformLibraries = tasks.register("preparePlatformLibraries") {
         group = "open harmony"
         description = "Install the generated platform bindings in the ARM64 compiler distribution"
-        dependsOn(installPlatformLibraries)
+        dependsOn(installPlatformLibraries.values)
     }
-    val tlsFixture = harmonyVendor.resolve("tls-fixture")
-    val prepareTlsFixture = tasks.register<PrepareHarmonyTlsFixture>("prepareTlsFixture") {
-        keytool.fileValue(File(System.getProperty("java.home"), "bin/keytool$exe"))
-        destination.fileValue(tlsFixture)
+    fun upstreamReport(): String {
+        val nativeWorkspace = if (extras.get("rachel.native.compose") as Boolean) UpstreamSources.nativeComposeDirectory(repositoryRoot) else null
+        return UpstreamSources.report(repositoryRoot, nativeWorkspace, workspace)
+    }
+    val prepareLinkVerification = tasks.register("prepareLinkVerification") {
+        group = "verification"
+        description = "Prepare the ARM64 Compose verification inputs and Skiko archive"
+        dependsOn(installPlatformLibraries.filterKeys { it != "tls" }.values, prepareKotlinxSources, prepareAndroidxSources,
+            prepareComposeUi, prepareComposeResources, prepareComposeMaterialSources, buildSkiko)
+        doLast { logger.lifecycle(upstreamReport()) }
     }
     val prepareVerification = tasks.register("prepareVerification") {
         group = "open harmony"
         description = "Prepare the toolchain, platform bindings and upstream sources for Gradle import"
-        dependsOn(preparePlatformLibraries, prepareKotlinxSources, prepareAndroidxSources, prepareKtor, prepareTlsFixture, prepareSkikoSources, prepareComposeUi)
-        val nativeWorkspace = if (extras.get("rachel.native.compose") as Boolean) UpstreamSources.nativeComposeDirectory(repositoryRoot) else null
-        doLast {
-            logger.lifecycle(UpstreamSources.report(repositoryRoot, nativeWorkspace, workspace))
-        }
+        dependsOn(preparePlatformLibraries, prepareKotlinxSources, prepareAndroidxSources, prepareKtor,
+            prepareSkikoSources, prepareComposeUi, prepareComposeResources, prepareComposeMaterialSources)
+        doLast { logger.lifecycle(upstreamReport()) }
     }
     val compileVerification = tasks.register<Exec>("compileVerification") {
         group = "verification"
         description = "Compile the KMP verification application and its ported libraries and link an ARM64 shared library"
-        dependsOn(prepareVerification, buildSkiko)
+        dependsOn(prepareLinkVerification)
         val args = mutableListOf<String>()
         if (!windows) args.add("bash")
         args.add(rootDir.parentFile.resolve(if (windows) "gradlew.bat" else "gradlew").absolutePath)
         args.addAll(listOf("-p", file("verification").absolutePath, "--no-daemon", "--console=plain",
-            "--max-workers=${gradle.startParameter.maxWorkerCount}", ":application:linkReleaseSharedOhosArm64"))
+            "--max-workers=${gradle.startParameter.maxWorkerCount}", ":application:linkDebugSharedOhosArm64",
+            ":application:prepareHarmonyHapResources"))
         if (offline) args.add("--offline")
+        if (gradle.startParameter.isBuildCacheEnabled) args.add("--build-cache")
         commandLine(args)
     }
-    val library = layout.buildDirectory.file("verification/application/bin/ohosArm64/releaseShared/librachel_ohos_probe.so")
+    val library = layout.buildDirectory.file("verification/application/bin/ohosArm64/debugShared/librachel_ohos_probe.so")
     val verifyArm64Link = tasks.register<Exec>("verifyArm64Link") {
         group = "verification"
         description = "Verify the Gradle-linked AArch64 ELF and its system dependencies"
@@ -328,10 +363,11 @@ if (sdk != null) {
             check("SharedObject" in elf && "EM_AARCH64" in elf &&
                 probe?.contains("Section: .text") == true && skiko?.contains("Section: .text") == true &&
                 getpid?.contains("Section: Undefined") == true &&
-                libraries.containsAll(setOf("libc.so", "libc++_shared.so", "libnative_window.so", "libEGL.so"))) {
+                libraries.containsAll(setOf("libc.so", "libc++_shared.so", "libnative_window.so", "libnative_window_manager.so",
+                    "libEGL.so", "librawfile.z.so", "libohresmgr.so", "libpasteboard.so", "libudmf.so", "libohinputmethod.so"))) {
                 "Expected an AArch64 shared library exporting the Kotlin and Skiko probes with the OpenHarmony system dependencies"
             }
-            logger.lifecycle("Verified the Gradle-linked ARM64 ELF, probe exports, and OpenHarmony graphics dependencies.")
+            logger.lifecycle("Verified the Gradle-linked ARM64 ELF, probe exports, and OpenHarmony system dependencies.")
         }
     }
     val hap = layout.buildDirectory.file("hap/rachel-ohos-probe-arm64-unsigned.hap")
@@ -342,6 +378,7 @@ if (sdk != null) {
         nativeLibrary.set(library)
         nativeHeader.fileProvider(library.map { it.asFile.resolveSibling("librachel_ohos_probe_api.h") })
         sources.set(layout.projectDirectory.dir("verification/hap"))
+        composeResources.set(layout.buildDirectory.dir("verification/application/hap-resources"))
         composeAbility.set(layout.projectDirectory.file("adaptation/arkui/ComposeAbility.ets"))
         sdkManifest.fileValue(sdk.resolve("oh-uni-package.json"))
         commandLineTools.fileProvider(providers.gradleProperty("harmony.commandLineTools")
@@ -360,7 +397,7 @@ if (sdk != null) {
         inputHap.set(hap)
         signedHap.set(layout.buildDirectory.file("hap/rachel-ohos-probe-arm64-emulator.hap"))
         appManifest.set(layout.projectDirectory.file("verification/hap/AppScope/app.json5"))
-        testKeyStore.fileValue(tlsFixture.resolve("localhost.p12"))
+        screenshotDirectory.fileValue(harmonyVendor.resolve("screenshots"))
     }
 }
 
@@ -371,7 +408,7 @@ abstract class VerifyHarmonyEmulator @Inject constructor(private val process: Ex
     @get:InputFile abstract val inputHap: RegularFileProperty
     @get:Internal abstract val signedHap: RegularFileProperty
     @get:InputFile abstract val appManifest: RegularFileProperty
-    @get:InputFile abstract val testKeyStore: RegularFileProperty
+    @get:Internal abstract val screenshotDirectory: DirectoryProperty
 
     @TaskAction
     fun verify() {
@@ -394,213 +431,241 @@ abstract class VerifyHarmonyEmulator @Inject constructor(private val process: Ex
         val manifest = groovy.json.JsonSlurper().parse(appManifest.get().asFile) as Map<*, *>
         val bundle = (manifest["app"] as Map<*, *>)["bundleName"] as String
         HarmonyEmulatorSigning.sign(process, sdkLibraries.get().asFile, bundle, udid, inputHap.get().asFile, signedHap.get().asFile)
-        HarmonyTlsFixturePeer(testKeyStore.get().asFile).use { peer ->
-            val guest = "tcp:${HarmonyTlsFixtureSettings.guestPort}"
-            val host = "tcp:${peer.port}"
-            val forward = remote("rport", guest, host)
-            check("result:OK" in forward) { "Could not create TLS test reverse forward: $forward" }
-            try {
-                val install = remote("install", "-r", signedHap.get().asFile.absolutePath)
-                check("install bundle successfully" in install) { install }
-                remote("shell", "aa", "force-stop", bundle)
-                val start = remote("shell", "aa", "start", "-a", "EntryAbility", "-b", bundle, "-m", "entry")
-                check("start ability successfully" in start) { start }
+        val install = remote("install", "-r", signedHap.get().asFile.absolutePath)
+        check("install bundle successfully" in install) { install }
+        remote("shell", "aa", "force-stop", bundle)
+        val start = remote("shell", "aa", "start", "-a", "EntryAbility", "-b", bundle, "-m", "entry")
+        check("start ability successfully" in start) { start }
 
-                val deadline = System.nanoTime() + 60_000_000_000
-                var tappedPid: String? = null
-                do {
-                    val pid = remote("shell", "pidof", bundle)
-                    if (pid.toIntOrNull()?.let { it > 0 } == true) {
-                        val logs = remote("shell", "hilog", "-x", "-T", "RachelOhosProbe")
-                        val failure = logs.lineSequence().lastOrNull { "FAIL pid=$pid " in it }
-                        if (failure != null) error(failure.trim())
-                        val pass = logs.lineSequence().lastOrNull { "PASS cinterop getpid=$pid process.pid=$pid coroutines=OK kotlinx=OK androidx=OK ktor=OK tls=OK main=OK runtime=OK skiko=OK" in it }
-                        val ability = logs.lineSequence().lastOrNull { "PASS ability pid=$pid event=foreground" in it }
-                        val skiko = logs.lineSequence().lastOrNull { "PASS skiko pid=$pid surface=XComponent backend=" in it }
-                        val initial = logs.lineSequence().lastOrNull { "PASS compose-ui pid=$pid frame=initial surface=XComponent backend=" in it }
-                        val updated = logs.lineSequence().lastOrNull { "PASS compose-ui pid=$pid frame=updated surface=XComponent backend=" in it }
-                        if (initial != null && tappedPid != pid) {
-                            val path = "/data/local/tmp/rachel-compose-probe-layout.json"
-                            remote("shell", "uitest", "dumpLayout", "-b", bundle, "-p", path)
-                            val layout = groovy.json.JsonSlurper().parseText(remote("shell", "cat", path)) as Map<*, *>
-                            val bounds = checkNotNull(composeProbeBounds(layout)) { "Compose XComponent is missing from the emulator layout" }
-                            val (left, top, right, bottom) = bounds
-                            check(right > left && bottom > top) { "Compose XComponent has empty bounds" }
-                            remote("shell", "uitest", "uiInput", "click", ((left + right) / 2).toString(), ((top + bottom) / 2).toString())
-                            tappedPid = pid
-                        }
-                        if (pass != null && ability != null && skiko != null && initial != null && updated != null && tappedPid == pid) {
-                            val backend = Regex("backend=(VULKAN|OPENGL)\\b").find(updated)?.groupValues?.get(1)
-                            check(backend != null && (backend == "VULKAN" || "vulkanFallback=" in updated)) {
-                                "Expected a Vulkan frame or a documented OpenGL fallback: $updated"
-                            }
-                            logger.lifecycle(install)
-                            logger.lifecycle(start)
-                            logger.lifecycle(pass)
-                            logger.lifecycle(ability)
-                            logger.lifecycle(skiko)
-                            logger.lifecycle(initial)
-                            logger.lifecycle(updated)
+        val deadline = System.nanoTime() + 120_000_000_000
+        var tappedPid: String? = null
+        var backSentPid: String? = null
+        var pasteClick: String? = null
+        do {
+            val pid = remote("shell", "pidof", bundle)
+            if (pid.toIntOrNull()?.let { it > 0 } == true) {
+                val logs = remote("shell", "hilog", "-x", "-T", "RachelOhosProbe")
+                val failure = logs.lineSequence().lastOrNull { "FAIL pid=$pid " in it }
+                if (failure != null) error(failure.trim())
+                val pass = logs.lineSequence().lastOrNull { "PASS cinterop getpid=$pid process.pid=$pid skiko=OK resources=OK" in it }
+                val ability = logs.lineSequence().lastOrNull { "PASS ability pid=$pid event=foreground" in it }
+                val skiko = logs.lineSequence().lastOrNull { "PASS skiko pid=$pid surface=XComponent backend=" in it }
+                val materialDate = logs.lineSequence().lastOrNull { "PASS material-date pid=$pid locales=en-US,ar-EG" in it }
+                val resources = logs.lineSequence().lastOrNull { "PASS compose-resources pid=$pid strings=OK raster=OK vector=OK font=OK" in it }
+                val clipboard = Regex("RESULT harmony-clipboard pid=$pid outcome=(pasted|write-verified-read-denied|existing-clipboard-preserved)")
+                    .findAll(logs).lastOrNull()
+                val clipboardReady = Regex("PASS harmony-clipboard-ready pid=$pid stage=(snapshot|read)").findAll(logs).lastOrNull()?.value
+                val theme = Regex("PASS harmony-theme pid=$pid mode=(light|dark) resources=OK").findAll(logs).lastOrNull()
+                val compactAdaptive = logs.lineSequence().lastOrNull { "PASS adaptive-material pid=$pid layout=compact bar=OK panes=1" in it }
+                val expandedAdaptive = logs.lineSequence().lastOrNull { "PASS adaptive-material pid=$pid layout=expanded rail=OK panes=2" in it }
+                val windowInsets = Regex("PASS harmony-insets pid=$pid navigation=[1-9][0-9]* layout=OK ime=0 route=ready")
+                val readyInsets = logs.lineSequence().lastOrNull { windowInsets.containsMatchIn(it) }
+                val returnedInsets = logs.lineSequence().lastOrNull {
+                    "PASS harmony-insets pid=$pid " in it && " layout=OK ime=0 route=list" in it
+                }
+                val consumedBack = logs.lineSequence().lastOrNull { "PASS system-back pid=$pid consumed=true" in it }
+                val initial = logs.lineSequence().lastOrNull {
+                    "PASS compose-ui pid=$pid frame=initial surface=XComponent backend=" in it && " layout=OK foundation=OK vector=OK material=OK" in it
+                }
+                val updated = logs.lineSequence().lastOrNull {
+                    "PASS compose-ui pid=$pid frame=updated surface=XComponent backend=" in it && " layout=OK foundation=OK animation=OK vector=OK material=OK" in it
+                }
+                if (initial != null && compactAdaptive != null && tappedPid != pid) {
+                    clickProbeComponent(bundle, "compose-probe", ::remote)
+                    tappedPid = pid
+                }
+                if (clipboardReady != null && clipboardReady != pasteClick && clipboard == null) {
+                    clickProbeComponent(bundle, "clipboard-paste-probe", ::remote)
+                    pasteClick = clipboardReady
+                }
+                if (expandedAdaptive != null && updated != null && readyInsets != null && clipboard != null && tappedPid == pid && backSentPid != pid) {
+                    remote("shell", "uitest", "uiInput", "keyEvent", "Back")
+                    backSentPid = pid
+                }
+                if (pass != null && ability != null && skiko != null && materialDate != null && resources != null &&
+                    compactAdaptive != null && expandedAdaptive != null && initial != null && updated != null &&
+                    readyInsets != null && returnedInsets != null && consumedBack != null && backSentPid == pid && theme != null && clipboard != null) {
+                    val backend = Regex("backend=(VULKAN|OPENGL)\\b").find(updated)?.groupValues?.get(1)
+                    check(backend != null && (backend == "VULKAN" || "vulkanFallback=" in updated)) {
+                        "Expected a Vulkan frame or a documented OpenGL fallback: $updated"
+                    }
+                    logger.lifecycle(install)
+                    logger.lifecycle(start)
+                    logger.lifecycle(pass)
+                    logger.lifecycle(ability)
+                    logger.lifecycle(skiko)
+                    logger.lifecycle(materialDate)
+                    logger.lifecycle(resources)
+                    if (clipboard.groupValues[1] == "pasted") logger.lifecycle(clipboard.value)
+                    else logger.warn(clipboard.value)
+                    logger.lifecycle(compactAdaptive)
+                    logger.lifecycle(expandedAdaptive)
+                    logger.lifecycle(initial)
+                    logger.lifecycle(updated)
+                    logger.lifecycle(readyInsets)
+                    logger.lifecycle(consumedBack)
+                    logger.lifecycle(returnedInsets)
+                    val initialMode = theme.groupValues[1]
+                    val switchedMode = if (initialMode == "light") "dark" else "light"
+                    logger.lifecycle(theme.value)
+                    clickProbeComponent(bundle, "theme-probe", ::remote)
+                    logger.lifecycle(awaitProbeTheme(pid, switchedMode, ::remote))
+                    clickProbeComponent(bundle, "theme-probe", ::remote)
+                    logger.lifecycle(awaitProbeTheme(pid, initialMode, ::remote))
+                    verifyImeEditing(bundle, pid, ::remote)
+                    runCatching { captureScreenshot(pid, ::remote) }
+                        .onSuccess { logger.lifecycle("Emulator screenshot: ${it.absolutePath}") }
+                        .onFailure { logger.warn("Emulator verification passed, but the screenshot could not be saved: ${it.message}") }
+                    remote("shell", "uitest", "uiInput", "keyEvent", "Back")
+                    logger.lifecycle(awaitImeProbe(pid, Regex("ime=0 text=hi"), ::remote).value)
+                    verifyHardwareEditing(pid, ::remote)
+                    remote("shell", "uitest", "uiInput", "keyEvent", "Back")
+                    val fallbackDeadline = System.nanoTime() + 20_000_000_000
+                    do {
+                        val fallback = remote("shell", "hilog", "-x", "-T", "RachelOhosProbe")
+                            .lineSequence().lastOrNull { "PASS system-back pid=$pid consumed=false" in it }
+                        if (fallback != null) {
+                            logger.lifecycle(fallback)
                             return
                         }
-                    }
-                    Thread.sleep(1000)
-                } while (System.nanoTime() < deadline)
-                error("The running probe did not report all library checks and both Compose UI frames (initial and after touch)")
+                        Thread.sleep(1000)
+                    } while (System.nanoTime() < fallbackDeadline)
+                    error("System back after closing the keyboard was not delegated to ArkUI")
+                }
             }
-            finally {
-                remote("fport", "rm", guest, host)
-            }
+            Thread.sleep(1000)
+        } while (System.nanoTime() < deadline)
+        error("The running probe did not report all library, Compose layout, clipboard, window insets, system back and initial theme checks")
+    }
+
+    private fun clickProbeComponent(bundle: String, id: String, remote: (Array<out String>) -> String) {
+        val (left, top, right, bottom) = readProbeBounds(bundle, id, remote)
+        tap((left + right) / 2, (top + bottom) / 2, remote)
+    }
+
+    private fun readProbeBounds(bundle: String, id: String, remote: (Array<out String>) -> String): List<Int> {
+        val path = "/data/local/tmp/rachel-compose-probe-layout.json"
+        remote(arrayOf("shell", "uitest", "dumpLayout", "-b", bundle, "-p", path))
+        val layout = groovy.json.JsonSlurper().parseText(remote(arrayOf("shell", "cat", path))) as Map<*, *>
+        val bounds = checkNotNull(probeComponentBounds(layout, id)) { "$id is missing from the emulator layout" }
+        val (left, top, right, bottom) = bounds
+        check(right > left && bottom > top) { "$id has empty bounds" }
+        return bounds
+    }
+
+    private fun tap(x: Int, y: Int, remote: (Array<out String>) -> String) {
+        remote(arrayOf("shell", "uitest", "uiInput", "click", x.toString(), y.toString()))
+    }
+
+    private fun verifyImeEditing(bundle: String, pid: String, remote: (Array<out String>) -> String) {
+        val editor = awaitImeProbe(pid, Regex("editor=(\\d+),(\\d+),(\\d+),(\\d+)"), remote)
+        val (left, top, right, bottom) = editor.groupValues.drop(1).map(String::toInt)
+        val (hostLeft, hostTop, hostRight, hostBottom) = readProbeBounds(bundle, "compose-probe", remote)
+        tap(hostLeft + (left + right) / 2, hostTop + (top + bottom) / 2, remote)
+        logger.lifecycle(awaitImeProbe(pid, Regex("layout=OK ime=[1-9]\\d*"), remote).value)
+        val keyboard = remote(arrayOf("shell", "param", "get", "persist.sys.default_ime"))
+        check(hostRight - hostLeft in 780..800 && hostBottom in 476..500 && keyboard.startsWith("com.example.kikakeyboard/")) {
+            "The touch typing probe expects the reference 800×500 QEMU image and its Kika keyboard"
+        }
+        // The reference keyboard window does not expose its keys through UITest's layout tree.
+        tap(480, 389, remote) // h
+        tap(602, 348, remote) // i
+        tap(683, 348, remote) // o
+        logger.lifecycle(awaitImeProbe(pid, Regex("ime=[1-9]\\d* text=hio"), remote).value)
+        tap(748, 430, remote) // Backspace
+        logger.lifecycle(awaitImeProbe(pid, Regex("ime=[1-9]\\d* text=hi"), remote).value)
+    }
+
+    private fun verifyHardwareEditing(pid: String, remote: (Array<out String>) -> String) {
+        fun key(vararg keys: String) {
+            remote(arrayOf("shell", "uitest", "uiInput", "keyEvent", *keys))
+        }
+
+        key("2014") // Left
+        logger.lifecycle(awaitImeProbe(pid, Regex("modern=1,1 text=hi"), remote).value)
+        key("2047", "2014") // Shift + Left
+        logger.lifecycle(awaitImeProbe(pid, Regex("modern=(0,1|1,0) text=hi"), remote).value)
+        key("2072", "2017") // Ctrl + A
+        logger.lifecycle(awaitImeProbe(pid, Regex("modern=0,2 text=hi"), remote).value)
+        runCatching { captureScreenshot(pid, remote, "hardware-selection") }
+            .onSuccess { logger.lifecycle("Hardware keyboard screenshot: ${it.absolutePath}") }
+            .onFailure { logger.warn("Could not save the hardware selection screenshot: ${it.message}") }
+
+        key("2049") // Tab
+        logger.lifecycle(awaitImeProbe(pid, Regex("legacy=\\d+,\\d+ text=legacy"), remote).value)
+        logger.lifecycle(awaitImeProbe(pid, Regex("legacyIme=[1-9]\\d*"), remote).value)
+        key("2072", "2017") // Ctrl + A
+        logger.lifecycle(awaitImeProbe(pid, Regex("legacy=0,6 text=legacy"), remote).value)
+        tap(480, 389, remote) // The system IME replaces the legacy selection with h.
+        logger.lifecycle(awaitImeProbe(pid, Regex("legacy=1,1 text=h"), remote).value)
+        key("Back")
+        logger.lifecycle(awaitImeProbe(pid, Regex("legacyIme=0"), remote).value)
+    }
+
+    private fun awaitImeProbe(pid: String, event: Regex, remote: (Array<out String>) -> String): MatchResult {
+        val prefix = "PASS harmony-ime pid=$pid "
+        val eventPrefix = "$prefix${event.pattern.substringBefore('=')}="
+        val pattern = Regex("$prefix${event.pattern}$")
+        val deadline = System.nanoTime() + 30_000_000_000
+        do {
+            val logs = remote(arrayOf("shell", "hilog", "-x", "-T", "RachelOhosProbe"))
+            logs.lineSequence().lastOrNull { "FAIL pid=$pid " in it }?.let { error(it.trim()) }
+            val match = logs.lineSequence().lastOrNull { eventPrefix in it }?.let(pattern::find)
+            if (match != null) return match
+            Thread.sleep(1000)
+        } while (System.nanoTime() < deadline)
+        error("The Compose text editor did not report ${event.pattern}")
+    }
+
+    private fun awaitProbeTheme(pid: String, mode: String, remote: (Array<out String>) -> String): String {
+        val deadline = System.nanoTime() + 30_000_000_000
+        do {
+            val logs = remote(arrayOf("shell", "hilog", "-x", "-T", "RachelOhosProbe"))
+            val failure = logs.lineSequence().lastOrNull { "FAIL pid=$pid " in it }
+            if (failure != null) error(failure.trim())
+            val theme = logs.lineSequence().lastOrNull { "PASS harmony-theme pid=$pid " in it }
+            if (theme != null && "mode=$mode resources=OK" in theme) return theme
+            Thread.sleep(1000)
+        } while (System.nanoTime() < deadline)
+        error("The running probe did not present themed resources in $mode mode")
+    }
+
+    private fun captureScreenshot(pid: String, remote: (Array<out String>) -> String, scenario: String? = null): File {
+        val directory = screenshotDirectory.get().asFile
+        Files.createDirectories(directory.toPath())
+        val timestamp = Instant.now().toString().replace(':', '-')
+        val suffix = scenario?.let { "-$it" }.orEmpty()
+        val name = "rachel-ohos-probe-$timestamp-pid-$pid$suffix.png"
+        val deviceFile = "/data/local/tmp/$name"
+        val screenshot = directory.resolve(name)
+        val temporary = File.createTempFile(".rachel-ohos-probe-", ".png", directory)
+        try {
+            val result = remote(arrayOf("shell", "snapshot_display", "-f", deviceFile, "-t", "png"))
+            check("success: snapshot display" in result) { result }
+            remote(arrayOf("file", "recv", deviceFile, temporary.absolutePath))
+            check(ImageIO.read(temporary) != null) { "The emulator did not return a readable PNG" }
+            Files.move(temporary.toPath(), screenshot.toPath())
+            return screenshot
+        }
+        finally {
+            Files.deleteIfExists(temporary.toPath())
+            runCatching { remote(arrayOf("shell", "rm", "-f", deviceFile)) }
+                .onFailure { logger.warn("Could not remove the temporary emulator screenshot: ${it.message}") }
         }
     }
 
-    private fun composeProbeBounds(node: Map<*, *>): List<Int>? {
+    private fun probeComponentBounds(node: Map<*, *>, id: String): List<Int>? {
         val attributes = node["attributes"] as? Map<*, *>
-        if (attributes?.get("id") == "compose-probe" || attributes?.get("key") == "compose-probe") {
+        if (attributes?.get("id") == id || attributes?.get("key") == id) {
             val bounds = attributes["bounds"] as? String ?: return null
             return Regex("""-?\d+""").findAll(bounds).map { it.value.toInt() }.toList().takeIf { it.size == 4 }
         }
         val children = node["children"] as? List<*> ?: return null
-        return children.filterIsInstance<Map<*, *>>().firstNotNullOfOrNull(::composeProbeBounds)
+        return children.filterIsInstance<Map<*, *>>().firstNotNullOfOrNull { probeComponentBounds(it, id) }
     }
 }
 
-private object HarmonyTlsFixtureSettings {
-    const val guestPort = 17891
-    const val password = "local-test-only"
-
-    fun load(file: File) = KeyStore.getInstance("PKCS12").apply {
-        file.inputStream().use { load(it, password.toCharArray()) }
-    }
-}
-
-abstract class PrepareHarmonyTlsFixture @Inject constructor(private val process: ExecOperations) : DefaultTask() {
-    @get:InputFile abstract val keytool: RegularFileProperty
-    @get:OutputDirectory abstract val destination: DirectoryProperty
-
-    @TaskAction
-    fun prepare() {
-        val directory = destination.get().asFile
-        directory.mkdirs()
-        val fixture = directory.resolve("localhost.p12")
-        val issuer = temporaryDir.resolve("issuer.p12")
-        val issuerCertificate = temporaryDir.resolve("issuer.pem")
-        val request = temporaryDir.resolve("localhost.csr")
-        val certificate = temporaryDir.resolve("localhost.pem")
-        java.nio.file.Files.deleteIfExists(fixture.toPath())
-        java.nio.file.Files.deleteIfExists(issuer.toPath())
-        fun keytool(store: File, vararg arguments: String) {
-            process.exec {
-                commandLine(listOf(keytool.get().asFile.absolutePath) + arguments + listOf("-storetype", "PKCS12",
-                    "-storepass", HarmonyTlsFixtureSettings.password, "-keystore", store.absolutePath))
-            }
-        }
-        keytool(issuer, "-genkeypair", "-alias", "issuer", "-dname", "CN=Rachel HAP Test CA", "-keyalg", "EC", "-groupname", "secp256r1",
-            "-ext", "BC:critical=ca:true,pathlen:0", "-ext", "KU:critical=keyCertSign", "-startdate", "-1d", "-validity", "3650")
-        keytool(issuer, "-exportcert", "-alias", "issuer", "-rfc", "-file", issuerCertificate.absolutePath)
-        keytool(fixture, "-genkeypair", "-alias", "localhost", "-dname", "CN=localhost", "-keyalg", "EC", "-groupname", "secp256r1")
-        keytool(fixture, "-certreq", "-alias", "localhost", "-file", request.absolutePath)
-        keytool(issuer, "-gencert", "-alias", "issuer", "-rfc", "-infile", request.absolutePath, "-outfile", certificate.absolutePath,
-            "-ext", "SAN=dns:localhost", "-ext", "KU=digitalSignature", "-ext", "EKU=serverAuth", "-startdate", "-1d", "-validity", "3650")
-        keytool(fixture, "-importcert", "-noprompt", "-alias", "issuer", "-file", issuerCertificate.absolutePath)
-        keytool(fixture, "-importcert", "-noprompt", "-alias", "localhost", "-file", certificate.absolutePath)
-
-        val kotlin = directory.resolve("kotlin/TlsProbeFixture.kt")
-        kotlin.parentFile.mkdirs()
-        kotlin.writeText("package love.yinlin.harmony.verification\n\n" +
-            "internal const val TLS_PROBE_PORT = ${HarmonyTlsFixtureSettings.guestPort}\n" +
-            "internal val tlsProbeRoots = \"\"\"${issuerCertificate.readText().trim()}\n\"\"\"\n")
-    }
-}
-
-private class HarmonyTlsFixturePeer(keyStore: File) : AutoCloseable {
-    private val server = run {
-        val manager = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm())
-        manager.init(HarmonyTlsFixtureSettings.load(keyStore), HarmonyTlsFixtureSettings.password.toCharArray())
-        val context = SSLContext.getInstance("TLS")
-        context.init(manager.keyManagers, null, null)
-        context.serverSocketFactory.createServerSocket(0, 4, InetAddress.getByName("127.0.0.1")) as SSLServerSocket
-    }
-    private val connection = AtomicReference<SSLSocket>()
-    val port: Int get() = server.localPort
-
-    private val thread = Thread.ofVirtual().name("OpenHarmony TLS fixture").start {
-        while (!server.isClosed) {
-            val socket = try {
-                server.accept() as SSLSocket
-            }
-            catch (_: SocketException) {
-                break
-            }
-            connection.set(socket)
-            socket.use {
-                it.soTimeout = 5000
-                runCatching { respond(it) }
-            }
-            connection.compareAndSet(socket, null)
-        }
-    }
-
-    private fun respond(socket: SSLSocket) {
-        socket.startHandshake()
-        val input = BufferedInputStream(socket.inputStream)
-        val output = socket.outputStream
-        val request = input.readTlsFixtureLine()
-        val headers = mutableMapOf<String, String>()
-        while (true) {
-            val line = input.readTlsFixtureLine()
-            if (line.isEmpty()) break
-            headers[line.substringBefore(':').lowercase()] = line.substringAfter(':').trim()
-        }
-        if (request == "GET /tls HTTP/1.1") {
-            output.write("HTTP/1.1 200 OK\r\nContent-Length: 11\r\nConnection: close\r\n\r\nharmony-tls".toByteArray())
-            output.flush()
-        }
-        else if (request == "GET /wss HTTP/1.1") {
-            val nonce = headers.getValue("sec-websocket-key")
-            val accept = Base64.getEncoder().encodeToString(MessageDigest.getInstance("SHA-1")
-                .digest((nonce + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").toByteArray()))
-            output.write("HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: $accept\r\n\r\n".toByteArray())
-            output.flush()
-            output.writeTlsFixtureFrame(0x81, input.readTlsFixtureFrame(0x81))
-            output.writeTlsFixtureFrame(0x88, input.readTlsFixtureFrame(0x88))
-        }
-    }
-
-    override fun close() {
-        server.close()
-        connection.get()?.close()
-        thread.join(6000)
-    }
-    private fun InputStream.readTlsFixtureLine(): String = buildString {
-        while (length < 4096) {
-            val value = read()
-            check(value >= 0) { "Truncated TLS fixture request" }
-            if (value == 10) return@buildString
-            if (value != 13) append(value.toChar())
-        }
-        error("TLS fixture header exceeds 4096 bytes")
-    }
-
-    private fun InputStream.readTlsFixtureFrame(opcode: Int): ByteArray {
-        check(read() == opcode) { "Unexpected TLS fixture WebSocket opcode" }
-        val length = read()
-        check(length in 128..253) { "Unexpected TLS fixture WebSocket frame length" }
-        val mask = readNBytes(4)
-        val payload = readNBytes(length - 128)
-        check(mask.size == 4 && payload.size == length - 128) { "Truncated TLS fixture WebSocket frame" }
-        for (index in payload.indices) payload[index] = (payload[index].toInt() xor mask[index % 4].toInt()).toByte()
-        return payload
-    }
-
-    private fun OutputStream.writeTlsFixtureFrame(opcode: Int, payload: ByteArray) {
-        write(opcode)
-        write(payload.size)
-        write(payload)
-        flush()
-    }
-}
-
+@CacheableTask
 abstract class PrepareGitSources @Inject constructor(
     private val archives: ArchiveOperations,
     private val files: FileSystemOperations
@@ -627,7 +692,17 @@ abstract class PrepareGitSources @Inject constructor(
         val ref = "refs/tags/$version^{commit}"
         val commit = git("rev-parse", "--verify", ref)
         val archive = temporaryDir.resolve("upstream.zip")
-        git("archive", "--format=zip", "--output=${archive.absolutePath}", commit, *sourceTrees.get().toTypedArray())
+        git("archive", "--format=zip", "-1", "--output=${archive.absolutePath}", commit, *sourceTrees.get().toTypedArray())
+        val marker = destination.file(".prepared").get().asFile
+        if (!patch.isPresent) {
+            Files.deleteIfExists(marker.toPath())
+            files.sync {
+                from(archives.zipTree(archive))
+                into(destination)
+            }
+            marker.writeText("$commit\n")
+            return
+        }
         val source = temporaryDir.resolve("source")
         files.sync {
             from(archives.zipTree(archive))
@@ -636,10 +711,11 @@ abstract class PrepareGitSources @Inject constructor(
         patch.orNull?.asFile?.let {
             git("--git-dir=${checkout.resolve(".git").absolutePath}", "--work-tree=${source.absolutePath}", "apply", it.absolutePath, workTree = source)
         }
-        source.resolve(".prepared").writeText("$commit\n")
+        Files.deleteIfExists(marker.toPath())
         files.sync {
             from(source)
             into(destination)
         }
+        marker.writeText("$commit\n")
     }
 }

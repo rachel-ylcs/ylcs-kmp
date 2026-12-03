@@ -8,9 +8,11 @@ import org.jetbrains.kotlin.gradle.plugin.NATIVE_COMPILER_PLUGIN_CLASSPATH_CONFI
 import org.jetbrains.kotlin.gradle.targets.android.internal.InternalKotlinTargetPreset
 import org.jetbrains.kotlin.gradle.tasks.KotlinNativeCompile
 import org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink
+import org.gradle.api.artifacts.component.ModuleComponentSelector
 
 buildscript {
     val kotlin = gradle.extensions.extraProperties.get("rachel.harmony.kotlin") as String
+    val compose = gradle.extensions.extraProperties.get("rachel.harmony.cmp") as String
     val workspace = gradle.extensions.extraProperties.get("rachel.harmony.workspace") as File
     val mirror = gradle.extensions.extraProperties.get("rachel.harmony.mirror") as? String
     repositories {
@@ -24,6 +26,7 @@ buildscript {
         }
         classpath("org.jetbrains.kotlin:kotlin-serialization:$kotlin")
         classpath("org.jetbrains.kotlin:compose-compiler-gradle-plugin:$kotlin")
+        classpath("org.jetbrains.compose:compose-gradle-plugin:$compose")
         classpath(files(workspace.resolve("kotlin-native-utils.jar")))
     }
 }
@@ -91,7 +94,9 @@ val androidxDependencies = mapOf(
 val composeModules = setOf("compose-runtime", "runtime-saveable", "runtime-retain", "lifecycle-runtime-compose", "lifecycle-viewmodel-compose",
     "savedstate-compose", "navigationevent-compose", "navigation3-runtime", "lifecycle-viewmodel-navigation3", "application")
 val composeRuntimeAliases = mapOf("runtime" to "compose-runtime", "runtime-saveable" to "runtime-saveable")
-val composeUiModules = ports.filterValues { it.startsWith("org.jetbrains.compose.ui:") }
+val cmpVersion = gradle.extensions.extraProperties.get("rachel.harmony.cmp") as String
+@Suppress("UNCHECKED_CAST")
+val composeMavenModules = gradle.extensions.extraProperties.get("rachel.harmony.composeMavenModules") as Map<String, Pair<String, String>>
 val sourceSetsByModule = mapOf(
     "ui-util" to listOf("nonJvmMain"),
     "ui-geometry" to emptyList(),
@@ -100,7 +105,24 @@ val sourceSetsByModule = mapOf(
     "ui-text" to listOf("nonAndroidMain", "nonJvmMain", "nativeMain"),
     "ui-skiko" to listOf("nonAndroidMain", "nonAndroidExcludingWebMain", "nonJvmMain", "nativeMain"),
     "ui-backhandler" to listOf("jbMain"),
-    "ui" to listOf("skikoMain", "nonJvmMain", "nativeMain")
+    "ui" to listOf("skikoMain", "nonJvmMain", "nativeMain"),
+    "foundation-layout" to listOf("skikoMain", "nonJvmMain"),
+    "animation-core" to listOf("nonJvmMain"),
+    "animation" to listOf("nonAndroidMain", "nonJvmMain"),
+    "animation-graphics" to emptyList(),
+    "foundation" to listOf("skikoMain", "nonJvmMain", "nativeMain"),
+    "material-ripple" to listOf("nonAndroidMain"),
+    "material" to listOf("skikoMain", "nonJvmMain", "nativeMain"),
+    "material3-ripple" to listOf("nonAndroidMain"),
+    "material3" to listOf("skikoMain", "nonJvmMain", "nativeMain"),
+    "material3-window-size-class" to listOf("skikoMain", "nonJvmMain"),
+    "material3-adaptive-navigation-suite" to emptyList(),
+    "adaptive" to listOf("nonAndroidMain"),
+    "adaptive-layout" to listOf("skikoMain", "nativeMain"),
+    "adaptive-navigation" to emptyList(),
+    "adaptive-navigation3" to emptyList(),
+    "navigation3-ui" to emptyList(),
+    "components-resources" to listOf("skikoMain", "blockingMain", "nativeMain")
 )
 val apiDependencies = mapOf(
     "ui-unit" to listOf("ui-geometry"),
@@ -108,7 +130,24 @@ val apiDependencies = mapOf(
     "ui-text" to listOf("ui-graphics", "ui-unit"),
     "ui-skiko" to listOf("ui-graphics", "ui-text", "skiko"),
     "ui" to listOf("ui-geometry", "ui-graphics", "ui-text", "ui-unit", "ui-util", "ui-skiko",
-        "skiko", "runtime-retain", "runtime-saveable", "lifecycle-runtime-compose", "savedstate-compose")
+        "skiko", "runtime-retain", "runtime-saveable", "lifecycle-runtime-compose", "savedstate-compose"),
+    "foundation-layout" to listOf("ui"),
+    "animation-core" to listOf("kotlinx-coroutines-core"),
+    "animation" to listOf("animation-core", "foundation-layout", "compose-runtime", "ui-geometry"),
+    "animation-graphics" to listOf("animation", "foundation-layout", "compose-runtime", "ui", "ui-geometry"),
+    "foundation" to listOf("collection", "animation", "compose-runtime", "ui", "ui-skiko"),
+    "material-ripple" to listOf("foundation", "compose-runtime", "ui-util"),
+    "material" to listOf("foundation", "foundation-layout", "material-ripple", "compose-runtime", "ui", "ui-text"),
+    "material3-ripple" to listOf("foundation", "compose-runtime", "ui-util"),
+    "material3" to listOf("foundation", "foundation-layout", "material-ripple", "compose-runtime", "ui", "ui-text", "graphics-shapes"),
+    "material3-window-size-class" to listOf("compose-runtime", "ui", "ui-unit", "ui-util"),
+    "material3-adaptive-navigation-suite" to listOf("material3", "adaptive", "window-core"),
+    "adaptive" to listOf("foundation", "ui", "window-core"),
+    "adaptive-layout" to listOf("adaptive", "animation", "animation-core", "foundation", "foundation-layout", "ui", "ui-geometry", "window-core"),
+    "adaptive-navigation" to listOf("adaptive-layout", "foundation", "ui-util"),
+    "adaptive-navigation3" to listOf("adaptive-navigation", "navigation3-ui", "navigationevent-compose"),
+    "navigation3-ui" to listOf("navigation3-runtime", "animation", "ui", "navigationevent-compose", "lifecycle-runtime-compose", "savedstate-compose"),
+    "components-resources" to listOf("compose-runtime", "foundation", "ui", "ui-text", "ui-graphics", "ui-unit")
 )
 val implementationDependencies = mapOf(
     "ui-geometry" to listOf("ui-util"),
@@ -117,9 +156,22 @@ val implementationDependencies = mapOf(
     "ui-text" to listOf("ui-util", "runtime-saveable", "skiko"),
     "ui-skiko" to listOf("ui-util"),
     "ui-backhandler" to listOf("ui-util", "navigationevent-compose"),
-    "ui" to listOf("ui-backhandler", "lifecycle-viewmodel-compose", "lifecycle-viewmodel-savedstate", "navigationevent-compose")
+    "ui" to listOf("ui-backhandler", "lifecycle-viewmodel-compose", "lifecycle-viewmodel-savedstate", "navigationevent-compose"),
+    "foundation-layout" to listOf("ui-util", "ui-unit"),
+    "animation-core" to listOf("ui", "ui-unit", "ui-graphics", "ui-util"),
+    "animation" to listOf("ui", "ui-util", "ui-graphics"),
+    "animation-graphics" to listOf("ui-util"),
+    "foundation" to listOf("foundation-layout", "ui-text", "ui-util", "graphics-shapes", "skiko"),
+    "material-ripple" to listOf("animation"),
+    "material" to listOf("animation", "animation-core", "ui-util"),
+    "material3-ripple" to listOf("animation", "lifecycle-runtime"),
+    "material3" to listOf("animation-core", "ui-util", "material3-ripple", "kotlinx-datetime", "skiko"),
+    "material3-window-size-class" to listOf("lifecycle-runtime-compose"),
+    "components-resources" to listOf("skiko")
 )
 val harmonyBuild = rootDir.parentFile.resolve("build/verification")
+val projectsByCoordinate = ports.entries.associate { (name, coordinate) -> coordinate to name } +
+    composeRuntimeAliases.mapKeys { (artifact, _) -> "org.jetbrains.compose.runtime:$artifact" }
 layout.buildDirectory.set(harmonyBuild)
 idea.module {
     excludeDirs.addAll(files(".gradle", ".kotlin", "hap").files)
@@ -130,7 +182,7 @@ subprojects {
     extra["kotlin.native.home"] = workspace.resolve("dist").absolutePath
     extra["kotlin.mpp.applyDefaultHierarchyTemplate"] = "false"
     apply(plugin = "org.jetbrains.kotlin.multiplatform")
-    if (name in composeModules || name in composeUiModules) apply(plugin = "org.jetbrains.kotlin.plugin.compose")
+    if (name in composeModules || name in sourceSetsByModule) apply(plugin = "org.jetbrains.kotlin.plugin.compose")
     val coordinate = ports[name]
     val androidxVersion = coordinate?.let(androidx::get)
     val ktor = coordinate?.startsWith("io.ktor:") == true
@@ -153,11 +205,10 @@ subprojects {
 
     configurations.configureEach {
         resolutionStrategy.dependencySubstitution {
-            ports.forEach { (name, coordinate) ->
-                substitute(module(coordinate)).using(project(":$name"))
-            }
-            composeRuntimeAliases.forEach { (artifact, name) ->
-                substitute(module("org.jetbrains.compose.runtime:$artifact")).using(project(":$name"))
+            all {
+                val module = requested as? ModuleComponentSelector ?: return@all
+                val local = projectsByCoordinate["${module.group}:${module.module}"] ?: return@all
+                useTarget(project(":$local"))
             }
         }
     }
@@ -241,21 +292,37 @@ subprojects {
             harmonyMain.kotlin.srcDir(rootDir.parentFile.resolve("adaptation/${checkNotNull(coordinate).replace(':', '_')}/src/harmonyMain/kotlin"))
             if (name == "collection") harmonyMain.kotlin.srcDir(file("linuxMain"))
         }
-        if (name in composeUiModules) {
+        if (name in sourceSetsByModule) {
             val module = project.name
-            version = gradle.extensions.extraProperties.get("rachel.harmony.cmp") as String
+            version = composeMavenModules[module]?.second ?: cmpVersion
             compilerOptions {
                 freeCompilerArgs.addAll("-Xexpect-actual-classes", "-Xcollection-literals")
                 optIn.addAll("androidx.compose.ui.ExperimentalComposeUiApi", "androidx.compose.ui.InternalComposeUiApi",
                     "kotlin.contracts.ExperimentalContracts")
                 if (module in setOf("ui", "ui-graphics", "ui-text", "ui-skiko")) optIn.add("androidx.compose.ui.graphics.ExperimentalGraphicsApi")
                 if (module in setOf("ui", "ui-text", "ui-skiko")) optIn.add("androidx.compose.ui.text.ExperimentalTextApi")
+                if (module == "foundation") optIn.addAll("androidx.compose.foundation.ExperimentalFoundationApi", "androidx.compose.ui.text.InternalTextApi")
+                if (module in setOf("material3", "material3-adaptive-navigation-suite")) optIn.addAll("androidx.compose.material3.ExperimentalMaterial3Api",
+                    "androidx.compose.material3.ExperimentalMaterial3ExpressiveApi", "androidx.compose.foundation.ExperimentalFoundationApi",
+                    "androidx.compose.animation.ExperimentalAnimationApi", "kotlin.time.ExperimentalTime")
+                if (module in setOf("adaptive-layout", "adaptive-navigation", "adaptive-navigation3", "material3-adaptive-navigation-suite")) {
+                    optIn.add("androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi")
+                }
+                if (module == "components-resources") {
+                    optIn.addAll("org.jetbrains.compose.resources.InternalResourceApi", "org.jetbrains.compose.resources.ExperimentalResourceApi",
+                        "kotlinx.cinterop.ExperimentalForeignApi")
+                }
             }
             var upstream = sourceSets.getByName("commonMain") {
+                if (module == "animation-graphics") {
+                    kotlin.srcDir(rootDir.parentFile.resolve("adaptation/org.jetbrains.compose.animation_animation-graphics/src/commonMain/kotlin"))
+                }
                 dependencies {
-                    for (name in apiDependencies[module].orEmpty()) api(project(":$name"))
-                    for (name in listOf("compose-runtime", "annotation", "collection", "atomicfu", "kotlinx-coroutines-core") +
-                        implementationDependencies[module].orEmpty()) implementation(project(":$name"))
+                    val apiProjects = apiDependencies[module].orEmpty()
+                    for (name in apiProjects) api(project(":$name"))
+                    val implementationProjects = listOf("compose-runtime", "annotation", "collection", "atomicfu", "kotlinx-coroutines-core") +
+                        implementationDependencies[module].orEmpty()
+                    for (name in implementationProjects - apiProjects.toSet()) implementation(project(":$name"))
                 }
             }
             for (name in sourceSetsByModule.getValue(module)) {
@@ -264,11 +331,28 @@ subprojects {
                 upstream = sourceSets.create(name) {
                     dependsOn(upstream)
                     kotlin.srcDir(source)
+                    if (module == "foundation" && name == "nativeMain") {
+                        kotlin.exclude("androidx/compose/foundation/text/KeyEventHelpers.native.kt",
+                            "androidx/compose/foundation/text/contextmenu/internal/ProvideDefaultPlatformTextContextMenuProviders.native.kt")
+                    }
+                    if (module == "foundation" && name == "skikoMain") {
+                        kotlin.exclude("androidx/compose/foundation/content/MediaType.skiko.kt",
+                            "androidx/compose/foundation/content/TransferableContent.skiko.kt",
+                            "androidx/compose/foundation/content/internal/ReceiveContentDragAndDropNode.skiko.kt")
+                    }
+                    if (module == "material3" && name == "nonJvmMain") {
+                        kotlin.exclude("androidx/compose/material3/CalendarLocale.nonJvm.kt")
+                    }
+                    if (module == "components-resources" && name == "nativeMain") {
+                        kotlin.exclude("org/jetbrains/compose/resources/ResourceLock.native.kt",
+                            "org/jetbrains/compose/resources/vector/xmldom/DomXmlParser.kt")
+                        kotlin.srcDir(rootDir.parentFile.resolve("adaptation/org.jetbrains.compose.components_components-resources/src/nativeMain/kotlin"))
+                    }
                 }
             }
             sourceSets.getByName("harmonyMain") {
                 dependsOn(upstream)
-                kotlin.srcDir(rootDir.parentFile.resolve("adaptation/org.jetbrains.compose.ui_$module/src/harmonyMain/kotlin"))
+                kotlin.srcDir(rootDir.parentFile.resolve("adaptation/${checkNotNull(coordinate).replace(':', '_')}/src/harmonyMain/kotlin"))
             }
         }
         target.compilations.getByName("main").defaultSourceSet.dependsOn(harmonyMain)

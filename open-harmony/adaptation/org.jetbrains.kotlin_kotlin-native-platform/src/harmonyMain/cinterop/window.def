@@ -1,0 +1,5 @@
+headers = multimedia/image_framework/image/pixelmap_native.h window_manager/oh_window.h
+headerFilter = window_manager/oh_window.h window_manager/oh_window_comm.h
+package = platform.harmony.window
+nonStrictEnums = WindowManager_AvoidAreaType WindowManager_ErrorCode
+linkerOpts = -lnative_window_manager
