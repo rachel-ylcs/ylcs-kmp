@@ -106,7 +106,22 @@ GitHub Actions 的 [OpenHarmony Maintenance](../.github/workflows/open-harmony.y
 
 `prepareLinkVerification` 准备当前 Compose 探针用到的绑定和源码。`prepareVerification` 用于本地完整导入，还会准备 Ktor 和 TLS。`verifyArm64Link` 检查当前探针导出的符号、架构和系统动态依赖。模拟器上的 UI 和输入交互通过 `verifyEmulator` 验证。
 
-当前 `ohosArm64` 目标由验证工程使用。后续业务模块应用鸿蒙桥插件后，模块的常规 `build` 将编译其 `ohosArm64` 目标，并通过插件的任务依赖复用鸿蒙工具链准备。
+### 构建鸿蒙应用模块
+
+[`ylcs-app/harmony-app`](../ylcs-app/harmony-app/) 当前承载测试应用的 Kotlin、ArkTS 和 HAP 清单，后续可沿用该模块接入业务。根设置通过 `harmony { module("harmony-app") }` 接入该模块。模块任务在独立 Gradle 进程运行 [`verification`](verification/) 中的鸿蒙构建，并复用本目录准备的工具链和移植源码。
+
+应用依赖模块目录下的普通 KMP 库 `feature`。库在 `commonMain` 声明上游 Coroutines 坐标，通过 `love.yinlin.harmony-bridge` 添加 `ohosArm64` 和 `harmonyMain`。鸿蒙目标解析本地移植工程，JVM 继续使用上游 Maven 工件。应用显式声明的 ArkTS `EntryAbility` 继承 `ComposeAbility`，将窗口生命周期传给 XComponent，由 Kotlin 调用 `HarmonyComposeScene.setContent`。Compose 根布局使用 `safeDrawingPadding()` 避让系统栏和挖孔。
+
+独立构建中的应用脚本使用 `love.yinlin.harmony-application`，由它应用鸿蒙桥插件并接上 Kotlin/Native DSL 声明的 Debug 共享库。应用通过 `harmonyApplication.napiModule` 指定 N-API 模块名。插件从应用目录的 `hap/` 读取 ArkTS 工程，从 `hap/entry/src/main/cpp/<napiModule>.c` 编译 N-API 入口，并使用链接任务生成的头文件和共享库。
+
+```powershell
+./gradlew.bat :ylcs-app:harmony-app:assembleHarmonyHap
+./gradlew.bat :ylcs-app:harmony-app:verifyHarmonyHap '-Pharmony.target=127.0.0.1:15555'
+```
+
+`assembleHarmonyHap` 检查两套依赖图、编译 JVM 及 OpenHarmony 目标并生成 `open-harmony/build/verification/harmony-app/hap/harmony-app-unsigned.hap`。`verifyHarmonyHap` 在模拟器安装并启动 HAP，核对 Kotlin cinterop 的 PID，点击 Compose 按钮并等待计数从 0 变为 1 后截图。
+
+在根目录 `local.properties` 设置 `rachel.harmony=false` 后，主仓库不加载 `harmony-app`，测试库保留 JVM 目标。此时可以用 `./gradlew.bat -p open-harmony/verification :harmony-app-feature:compileKotlinJvm` 构建该库。首次在 IDE 中导入鸿蒙 Kotlin 源集，可先执行 `./gradlew.bat -p open-harmony prepareLinkVerification`，然后打开 `open-harmony/verification`。
 
 Windows x64 可以在 WSL 中用 QEMU 的 TCG 模式启动 [OpenHarmony ARM64 镜像](https://github.com/harmony-contrib/ohos-qemu/releases/tag/v20261117)。可以在根目录的 `vendor/open-harmony/` 解压镜像。在解压后的 `arm64_virt-phone` 目录运行 `bash launch/linux.sh --headless --accel tcg --audio none --hdc-port 15555`，等待系统和 HDC 启动。已验证的客体是 OpenHarmony 7.0.0.39，API 26。
 

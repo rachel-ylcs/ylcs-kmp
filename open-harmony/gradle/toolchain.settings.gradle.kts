@@ -78,6 +78,8 @@ gradle.extensions.extraProperties.apply {
     set("rachel.harmony.composeMavenModules", composeMavenModules)
     set("rachel.harmony.ktorModules", ktorModules)
     set("rachel.harmony.mirror", localProperties.getProperty("mirror")?.trimEnd('/'))
-    set("rachel.harmony.enabled", !localProperties.getProperty("rachel.harmony")?.trim().equals("false", ignoreCase = true))
+    if (!has("rachel.harmony.enabled")) {
+        set("rachel.harmony.enabled", !localProperties.getProperty("rachel.harmony")?.trim().equals("false", ignoreCase = true))
+    }
     set("rachel.harmony.platformLibraries", listOf("posix", "ability", "time", "zlib", "tls", "napi", "graphics", "ui", "resources", "window", "pasteboard", "inputmethod"))
 }

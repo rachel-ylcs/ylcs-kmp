@@ -8,22 +8,28 @@ import java.io.File
 
 fun Settings.applyHarmonySdkProfile(harmony: BuildDefaults.Harmony, directory: File) {
     apply(mapOf("from" to directory.resolve("gradle/sdk.settings.gradle.kts")))
-    val profile = gradle.extensions.extraProperties.get("rachel.harmony.sdkProfile") as Map<*, *>
-    harmony.minSdk = profile["minSdk"] as Int
-    harmony.compileSdk = profile["compileSdk"] as Int
-    harmony.targetSdk = profile["targetSdk"] as Int?
+    harmony.useHarmonySdkProfile(gradle.extensions.extraProperties.get("rachel.harmony.sdkProfile") as Map<*, *>)
+}
+
+internal fun BuildDefaults.Harmony.useHarmonySdkProfile(profile: Map<*, *>) {
+    minSdk = profile["minSdk"] as Int
+    compileSdk = profile["compileSdk"] as Int
+    targetSdk = profile["targetSdk"] as Int?
 }
 
 class OpenHarmonySettingsPlugin : Plugin<Settings> {
     override fun apply(settings: Settings) {
         val repositoryDir = settings.layout.settingsDirectory.dir("..")
         val localProperties = LocalProperties.load(settings, repositoryDir.file("local.properties"))
+        val enabled = localProperties.harmony
         val harmony = BuildDefaults.Harmony()
         settings.applyHarmonySdkProfile(harmony, settings.settingsDir)
         settings.extensions.add("harmony", harmony)
-        settings.gradle.extensions.extraProperties.set("rachel.harmony.sdkVersions", harmony)
-        settings.gradle.extensions.extraProperties.set("rachel.native.compose", localProperties.nativeCompose)
-        val enabled = localProperties.harmony
+        settings.gradle.extensions.extraProperties.apply {
+            set("rachel.harmony.enabled", enabled)
+            set("rachel.harmony.sdkVersions", harmony)
+            set("rachel.native.compose", localProperties.nativeCompose)
+        }
         val sdk = if (enabled) settings.resolveOpenHarmonySdk(repositoryDir.asFile, localProperties["harmony.sdk.dir"], required = true) else null
         if (sdk != null) {
             val (python, version) = settings.requireOpenHarmonyPython(localProperties["harmony.python"])

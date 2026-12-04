@@ -14,6 +14,7 @@ dependencies {
     compileOnly(libs.gradle.plugin.dokka)
     compileOnly(libs.gradle.plugin.kotlin.api)
     compileOnly(libs.gradle.plugin.kotlin.compiler.embeddable)
+    compileOnly(libs.gradle.plugin.kotlin) { isTransitive = false }
 }
 
 val nativeSourcesDirectory = rootProject.layout.projectDirectory.dir("../native-compose")
@@ -87,6 +88,16 @@ gradlePlugin {
         create("openHarmonySettings") {
             id = "ylcs.open-harmony.settings"
             implementationClass = "love.yinlin.repository.openharmony.OpenHarmonySettingsPlugin"
+        }
+        create("harmonyBridge") {
+            id = "love.yinlin.harmony-bridge"
+            implementationClass = "love.yinlin.repository.openharmony.HarmonyBridgePlugin"
+            displayName = "Rachel OpenHarmony KMP bridge"
+        }
+        create("harmonyApplication") {
+            id = "love.yinlin.harmony-application"
+            implementationClass = "love.yinlin.repository.openharmony.HarmonyApplicationPlugin"
+            displayName = "Rachel OpenHarmony application packaging"
         }
         create("nativeDokka") {
             id = "love.yinlin.native-dokka"

@@ -14,6 +14,8 @@ import love.yinlin.repository.openharmony.BuildHarmonyHap
 import love.yinlin.repository.openharmony.HarmonyEmulatorSigning
 import love.yinlin.repository.openharmony.PrepareHarmonyComposeMavenSources
 import love.yinlin.repository.openharmony.PrepareHarmonySkikoSources
+import love.yinlin.repository.openharmony.VerifyHarmonyApp
+import love.yinlin.repository.openharmony.registerHarmonyGradle
 import love.yinlin.repository.upstream.UpstreamSources
 import org.gradle.process.ExecOperations
 
@@ -380,10 +382,6 @@ if (sdk != null) {
         sources.set(layout.projectDirectory.dir("verification/hap"))
         composeResources.set(layout.buildDirectory.dir("verification/application/hap-resources"))
         composeAbility.set(layout.projectDirectory.file("adaptation/arkui/ComposeAbility.ets"))
-        sdkManifest.fileValue(sdk.resolve("oh-uni-package.json"))
-        commandLineTools.fileProvider(providers.gradleProperty("harmony.commandLineTools")
-            .orElse(providers.environmentVariable("DEVECO_COMMAND_LINE_TOOLS_HOME")).map(::file))
-        hvigorHome.fileValue(harmonyVendor.resolve(if (windows) "hvigor-home" else "hvigor-home-linux-x64"))
         outputHap.set(hap)
     }
 
@@ -397,6 +395,26 @@ if (sdk != null) {
         inputHap.set(hap)
         signedHap.set(layout.buildDirectory.file("hap/rachel-ohos-probe-arm64-emulator.hap"))
         appManifest.set(layout.projectDirectory.file("verification/hap/AppScope/app.json5"))
+        screenshotDirectory.fileValue(harmonyVendor.resolve("screenshots"))
+    }
+
+    val assembleApp = registerHarmonyGradle("assembleHarmonyApp", repositoryRoot, file("verification"),
+        ":harmony-app-feature:verifyHarmonyDependencyRouting", ":harmony-app-feature:compileKotlinJvm", ":harmony-app:assembleHarmonyHap") {
+        group = "build"
+        description = "Build the repository's OpenHarmony ARM64 application"
+        dependsOn(prepareLinkVerification)
+        environment("OHOS_NATIVE_SDK", sdk.absolutePath)
+    }
+    tasks.register<VerifyHarmonyApp>("verifyHarmonyApp") {
+        group = "verification"
+        description = "Sign, run and capture the repository's application on an ARM64 emulator"
+        dependsOn(assembleApp)
+        hdc.fileValue(sdk.resolve("../toolchains/hdc$exe").canonicalFile)
+        sdkLibraries.fileValue(sdk.resolve("../toolchains/lib").canonicalFile)
+        target.set(providers.gradleProperty("harmony.target"))
+        inputHap.set(layout.buildDirectory.file("verification/harmony-app/hap/harmony-app-unsigned.hap"))
+        signedHap.set(layout.buildDirectory.file("harmony-app/harmony-app-emulator.hap"))
+        appManifest.fileValue(repositoryRoot.resolve("ylcs-app/harmony-app/hap/AppScope/app.json5"))
         screenshotDirectory.fileValue(harmonyVendor.resolve("screenshots"))
     }
 }

@@ -46,8 +46,11 @@ class RepositorySettings : Serializable {
     var copyright: String = ""
 
     internal val modulePaths: MutableList<String> = mutableListOf()
+    internal var harmonyEnabled = false
 
-    fun modules(block: RepositoryModules.() -> Unit) { RepositoryModules(modulePaths, rachel.native.composeEnabled).block() }
+    fun modules(block: RepositoryModules.() -> Unit) {
+        RepositoryModules(modulePaths, rachel.native.composeEnabled, harmonyEnabled).block()
+    }
 
     internal val rachel = BuildDefaults()
 

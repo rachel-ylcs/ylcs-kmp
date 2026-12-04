@@ -15,6 +15,8 @@ export abstract class ComposeAbility extends UIAbility {
         return 'pages/Index';
     }
 
+    protected onContentLoaded(_window: window.Window): void {}
+
     onWindowStageCreate(windowStage: window.WindowStage): void {
         const page = this.getContentPage();
         this.composeStorage.setOrCreate('rachelComposeForeground', false);
@@ -33,7 +35,9 @@ export abstract class ComposeAbility extends UIAbility {
         windowStage.loadContent(page, this.composeStorage, (error) => {
             if (error.code !== 0) {
                 hilog.error(0x0000, 'ComposeAbility', 'Failed to load %{public}s: %{public}s', page, error.message);
+                return;
             }
+            if (this.mainWindow) this.onContentLoaded(this.mainWindow);
         });
     }
 

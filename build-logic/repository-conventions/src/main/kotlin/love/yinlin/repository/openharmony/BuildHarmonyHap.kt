@@ -2,8 +2,10 @@ package love.yinlin.repository.openharmony
 
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
+import love.yinlin.gradle.BuildDefaults
 import love.yinlin.repository.upstream.sourceHash
 import org.gradle.api.DefaultTask
+import org.gradle.api.Project
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.FileSystemOperations
 import org.gradle.api.file.RegularFileProperty
@@ -26,13 +28,34 @@ import java.util.HexFormat
 import java.util.zip.ZipFile
 import javax.inject.Inject
 
+internal fun Project.configureHarmonyHapDefaults(harmony: BuildDefaults.Harmony) {
+    val extras = gradle.extensions.extraProperties.properties
+    val sdk = (extras["rachel.harmony.nativeSdk"] as? String)?.let(::File)
+    val nativeSdk = if (sdk == null) providers.environmentVariable("OHOS_NATIVE_SDK").map(::File) else provider { sdk }
+    val vendor = extras["rachel.harmony.vendor"] as? File
+    val repository = (extras["rachel.harmony.directory"] as? File)?.parentFile ?: rootDir
+    val tools = providers.gradleProperty("harmony.commandLineTools")
+        .orElse(providers.environmentVariable("DEVECO_COMMAND_LINE_TOOLS_HOME")).map(repository::resolve)
+    tasks.withType(BuildHarmonyHap::class.java).configureEach {
+        val owner = this@configureHarmonyHapDefaults
+        minSdk.convention(owner.provider { harmony.minSdk })
+        compileSdk.convention(owner.provider { harmony.compileSdk })
+        targetSdk.convention(owner.provider { harmony.targetSdk ?: harmony.compileSdk })
+        sdkManifest.convention(owner.layout.file(nativeSdk.map { it.resolve("oh-uni-package.json") }))
+        if (vendor != null) hvigorHome.convention(owner.layout.dir(owner.provider {
+            vendor.resolve(if (harmonyWindows) "hvigor-home" else "hvigor-home-linux-x64")
+        }))
+        commandLineTools.convention(owner.layout.dir(tools))
+    }
+}
+
 @DisableCachingByDefault(because = "HAP builds use a locally installed DevEco toolchain")
 abstract class BuildHarmonyHap @Inject constructor(
     private val process: ExecOperations,
     private val files: FileSystemOperations,
 ) : DefaultTask() {
     @get:InputDirectory abstract val sources: DirectoryProperty
-    @get:InputDirectory abstract val composeResources: DirectoryProperty
+    @get:Optional @get:InputDirectory abstract val composeResources: DirectoryProperty
     @get:InputFile abstract val composeAbility: RegularFileProperty
     @get:InputFile abstract val nativeLibrary: RegularFileProperty
     @get:InputFile abstract val nativeHeader: RegularFileProperty
@@ -40,9 +63,16 @@ abstract class BuildHarmonyHap @Inject constructor(
     @get:Input abstract val minSdk: Property<Int>
     @get:Input abstract val compileSdk: Property<Int>
     @get:Input abstract val targetSdk: Property<Int>
+    @get:Input abstract val napiModule: Property<String>
+    @get:Input abstract val napiSource: Property<String>
     @get:Optional @get:InputDirectory abstract val commandLineTools: DirectoryProperty
     @get:OutputFile abstract val outputHap: RegularFileProperty
     @get:Internal abstract val hvigorHome: DirectoryProperty
+
+    init {
+        napiModule.convention("rachel_probe_napi")
+        napiSource.convention("entry/src/main/cpp/probe_napi.c")
+    }
 
     private fun json(file: File): Map<*, *> = JsonSlurper().parse(file) as Map<*, *>
 
@@ -53,7 +83,7 @@ abstract class BuildHarmonyHap @Inject constructor(
         val artifact = outputHap.get().asFile
         val output = artifact.parentFile
         val project = output.resolve("project").apply { mkdirs() }
-        val probe = nativeLibrary.get().asFile
+        val kotlinLibrary = nativeLibrary.get().asFile
         val manifest = sdkManifest.get().asFile
         val sdk = manifest.parentFile
         val components = sdk.parentFile
@@ -89,10 +119,13 @@ abstract class BuildHarmonyHap @Inject constructor(
             into(project.resolve("entry/src/main/ets/rachel"))
         }
         val rawfile = "entry/src/main/resources/rawfile"
-        val resourceSource = composeResources.get().asFile
-        check(resourceSource.resolve("composeResources").isDirectory) { "No assembled Compose resources at $resourceSource" }
+        val resourceSource = composeResources.orNull?.asFile
+        if (resourceSource != null) {
+            check(resourceSource.resolve("composeResources").isDirectory) { "No assembled Compose resources at $resourceSource" }
+        }
         files.sync {
-            from(sources.dir(rawfile), resourceSource)
+            from(sources.dir(rawfile))
+            if (resourceSource != null) from(resourceSource)
             into(project.resolve(rawfile))
             duplicatesStrategy = org.gradle.api.file.DuplicatesStrategy.FAIL
         }
@@ -116,14 +149,15 @@ abstract class BuildHarmonyHap @Inject constructor(
         project.resolve("build-profile.json5").writeText(JsonOutput.toJson(profile))
         val abi = "arm64-v8a"
         val libraries = project.resolve("entry/libs/$abi").apply { mkdirs() }
-        val probeName = "librachel_ohos_probe.so"
-        val napi = "librachel_probe_napi.so"
+        val libraryName = kotlinLibrary.name
+        check(libraryName.matches(Regex("lib[\\w-]+\\.so"))) { "Expected a named Kotlin shared library at $kotlinLibrary" }
+        val napi = "lib${napiModule.get()}.so"
         val cpp = "libc++_shared.so"
-        probe.copyTo(libraries.resolve(probeName), overwrite = true)
+        kotlinLibrary.copyTo(libraries.resolve(libraryName), overwrite = true)
         sdk.resolve("llvm/lib/aarch64-linux-ohos/$cpp").copyTo(libraries.resolve(cpp), overwrite = true)
         process.harmonyCommand(listOf(sdk.resolve("llvm/bin/clang$harmonyExe").absolutePath, "--target=aarch64-linux-ohos", "--sysroot=${sdk.resolve("sysroot")}",
             "-fPIC", "-shared", "-O2", "-Wall", "-Wextra", "-Werror", "-I${nativeHeader.get().asFile.parentFile}", "-L$libraries",
-            "-Wl,--no-undefined", "-Wl,-soname,$napi", "entry/src/main/cpp/probe_napi.c", "-lrachel_ohos_probe", "-lace_napi.z", "-o",
+            "-Wl,--no-undefined", "-Wl,-soname,$napi", napiSource.get(), "-l:$libraryName", "-lace_napi.z", "-o",
             libraries.resolve(napi).absolutePath), project)
 
         val environment = mapOf(
@@ -147,18 +181,20 @@ abstract class BuildHarmonyHap @Inject constructor(
         val hap = project.resolve("entry/build/default/outputs/default/entry-default-unsigned.hap")
         ZipFile(hap).use { zip ->
             check(zip.getEntry("ets/modules.abc") != null) { "The HAP is missing its ArkTS entry" }
-            for (name in listOf(probeName, napi, cpp)) {
+            for (name in listOf(libraryName, napi, cpp)) {
                 val entry = checkNotNull(zip.getEntry("libs/$abi/$name")) { "The HAP is missing $name" }
                 val packaged = temporaryDir.resolve(name)
                 zip.getInputStream(entry).use { input -> packaged.outputStream().use { input.copyTo(it) } }
                 check(packaged.sourceHash() == libraries.resolve(name).sourceHash()) { "The HAP changed the contents of $name" }
             }
-            for (resource in resourceSource.walkTopDown().filter(File::isFile)) {
-                val path = resource.relativeTo(resourceSource).invariantSeparatorsPath
-                val entry = checkNotNull(zip.getEntry("resources/rawfile/$path")) { "The HAP is missing Compose resource $path" }
-                val digest = MessageDigest.getInstance("SHA-256")
-                DigestInputStream(zip.getInputStream(entry), digest).use { it.transferTo(OutputStream.nullOutputStream()) }
-                check(resource.sourceHash() == HexFormat.of().formatHex(digest.digest())) { "The HAP changed Compose resource $path" }
+            if (resourceSource != null) {
+                for (resource in resourceSource.walkTopDown().filter(File::isFile)) {
+                    val path = resource.relativeTo(resourceSource).invariantSeparatorsPath
+                    val entry = checkNotNull(zip.getEntry("resources/rawfile/$path")) { "The HAP is missing Compose resource $path" }
+                    val digest = MessageDigest.getInstance("SHA-256")
+                    DigestInputStream(zip.getInputStream(entry), digest).use { it.transferTo(OutputStream.nullOutputStream()) }
+                    check(resource.sourceHash() == HexFormat.of().formatHex(digest.digest())) { "The HAP changed Compose resource $path" }
+                }
             }
         }
         hap.copyTo(artifact, overwrite = true)

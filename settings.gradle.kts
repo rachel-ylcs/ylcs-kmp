@@ -185,6 +185,9 @@ repository {
                 module("native-desktop-app")
             }
             module("android-app", "desktop-app")
+            harmony {
+                module("harmony-app")
+            }
             module("web-app", "server")
         }
     }

@@ -1,0 +1,37 @@
+package love.yinlin.repository.openharmony
+
+import org.gradle.api.Project
+import org.gradle.api.tasks.Exec
+import org.gradle.api.tasks.TaskProvider
+import org.gradle.kotlin.dsl.register
+import java.io.File
+
+fun Project.registerHarmonyGradle(
+    name: String,
+    repository: File,
+    directory: File,
+    vararg tasksToRun: String,
+    configure: Exec.() -> Unit,
+): TaskProvider<Exec> {
+    val parameters = gradle.startParameter
+    val wrapper = repository.resolve(if (harmonyWindows) "gradlew.bat" else "gradlew")
+    val forwardedProperties = setOf("harmony.target", "harmony.sdk.dir", "harmony.sdk.archive",
+        "harmony.commandLineTools", "harmony.python", "harmony.jdk17", "harmony.officialNative")
+    val args = buildList {
+        if (!harmonyWindows) add("bash")
+        add(wrapper.absolutePath)
+        addAll(listOf("-p", directory.absolutePath, "--no-daemon", "--console=plain",
+            "--gradle-user-home", parameters.gradleUserHomeDir.absolutePath, "--max-workers=${parameters.maxWorkerCount}"))
+        if (parameters.isOffline) add("--offline")
+        if (parameters.isBuildCacheEnabled) add("--build-cache")
+        for ((key, value) in parameters.projectProperties) {
+            if (key in forwardedProperties) add("-P$key=$value")
+        }
+        addAll(tasksToRun)
+    }
+    return tasks.register<Exec>(name) {
+        commandLine(args)
+        workingDir(wrapper.parentFile)
+        configure()
+    }
+}

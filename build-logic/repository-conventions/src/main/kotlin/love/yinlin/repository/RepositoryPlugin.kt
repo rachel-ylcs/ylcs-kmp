@@ -24,21 +24,23 @@ class RepositoryPlugin @Inject constructor(private val objects: ObjectFactory) :
         val configuration = RepositorySettings()
         val localProperties = LocalProperties.load(target)
         val nativeCompose = localProperties.nativeCompose
+        val harmony = localProperties.harmony
         configuration.rachel.native.composeEnabled = nativeCompose
+        configuration.harmonyEnabled = harmony
         val extras = target.gradle.extensions.extraProperties
         extras.set("rachel.native.compose", nativeCompose)
-        extras.set("rachel.harmony", localProperties.harmony)
+        extras.set("rachel.harmony", harmony)
         target.extensions.add("repository", configuration)
         target.extensions.add("localProperties", localProperties)
         RepositoryEnvironmentCheck(target, localProperties).check()
         val nativeWorkspace = if (nativeCompose) target.nativeComposeMaintainer(configuration) else null
-        if (localProperties.harmony) {
+        if (harmony) {
             target.apply(mapOf("from" to target.settingsDir.resolve("open-harmony/gradle/workspace.settings.gradle.kts")))
             target.includeBuild("open-harmony/verification") {
                 name = "harmony-verification"
             }
         }
-        val harmonyWorkspace = if (localProperties.harmony) extras.get("rachel.harmony.workspace") as File else null
+        val harmonyWorkspace = if (harmony) extras.get("rachel.harmony.workspace") as File else null
         println(UpstreamSources.report(target.settingsDir, nativeWorkspace, harmonyWorkspace))
         target.gradle.settingsEvaluated {
             configureSettings(target, configuration)

@@ -169,7 +169,7 @@ val implementationDependencies = mapOf(
     "material3-window-size-class" to listOf("lifecycle-runtime-compose"),
     "components-resources" to listOf("skiko")
 )
-val harmonyBuild = rootDir.parentFile.resolve("build/verification")
+val harmonyBuild = rootDir.parentFile.resolve("build/${rootDir.name}")
 val projectsByCoordinate = ports.entries.associate { (name, coordinate) -> coordinate to name } +
     composeRuntimeAliases.mapKeys { (artifact, _) -> "org.jetbrains.compose.runtime:$artifact" }
 layout.buildDirectory.set(harmonyBuild)
@@ -179,6 +179,7 @@ idea.module {
 
 subprojects {
     layout.buildDirectory.set(harmonyBuild.resolve(name))
+    if (name !in ports && name != "application") return@subprojects
     extra["kotlin.native.home"] = workspace.resolve("dist").absolutePath
     extra["kotlin.mpp.applyDefaultHierarchyTemplate"] = "false"
     apply(plugin = "org.jetbrains.kotlin.multiplatform")
