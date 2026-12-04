@@ -21,7 +21,7 @@ runs:
         IPA_NAME: ${{ inputs.ipa-name }}
       run: |
         xcodebuild archive \
-          -project ./ylcs-app/iosApp/iosApp.xcodeproj \
+          -project ./ylcs-app/ios-app/iosApp.xcodeproj \
           -scheme iosApp \
           -configuration Release \
           -destination 'generic/platform=iOS' \

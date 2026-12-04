@@ -82,7 +82,7 @@ jobs:
               - 'ylcs-app/app/**/appleMain/**'
               - 'ylcs-app/app/**/iosMain/**'
               - 'ylcs-app/app/**/src/nativeMain/{kotlin,resources,composeResources}/**'
-              - 'ylcs-app/iosApp/**'
+              - 'ylcs-app/ios-app/**'
             desktop:
               - *client
               - 'ylcs-module/**/jvmMain/**'

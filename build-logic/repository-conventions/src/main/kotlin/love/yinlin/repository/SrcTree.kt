@@ -16,7 +16,7 @@ class AppNode(val root: RootProjectNode, c: Constants) : Directory by root.dir("
     }
     val config = ConfigNode(this, c)
 
-    class IosAppNode(parent: AppNode) : Directory by parent.dir("iosApp") {
+    class IosAppNode(parent: AppNode) : Directory by parent.dir("ios-app") {
         val configurationFile: RegularFile = dir("Configuration").file("Version.xcconfig")
     }
     val iosApp = IosAppNode(this)
