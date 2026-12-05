@@ -10,14 +10,15 @@ import org.gradle.kotlin.dsl.register
 import org.gradle.kotlin.dsl.withType
 import org.jetbrains.dokka.gradle.DokkaExtension
 import org.jetbrains.dokka.gradle.tasks.DokkaGenerateTask
+import java.io.File
+import java.net.URI
 
 class NativeDokkaPlugin : Plugin<Project> {
     override fun apply(project: Project) {
         project.pluginManager.apply("org.jetbrains.dokka")
-        val adaptationDirectory = project.buildFile.parentFile.canonicalFile.toPath()
-        val nativeDirectory = adaptationDirectory.parent.parent
-
         project.afterEvaluate {
+            val adaptationDirectory = (project.extensions.extraProperties.get("love.yinlin.adaptation.directory") as File).toPath()
+            val repository = adaptationDirectory.parent.parent
             val dokka = project.extensions.getByType<DokkaExtension>()
             dokka.dokkaSourceSets.all {
                 if (suppress.get()) return@all
@@ -31,13 +32,19 @@ class NativeDokkaPlugin : Plugin<Project> {
                         include("**/*.kt", "**/*.java")
                         eachFile {
                             val original = file.canonicalFile.toPath()
-                            require(original.startsWith(nativeDirectory)) { "Native documentation source is outside $nativeDirectory: $original" }
+                            require(original.startsWith(repository)) { "Native documentation source is outside $repository: $original" }
                             val category = if (original.startsWith(adaptationDirectory)) "adaptation" else "upstream"
-                            path = "$category/${nativeDirectory.relativize(original).toString().replace('\\', '/')}"
+                            path = "$category/${repository.relativize(original).toString().replace('\\', '/')}"
                         }
                     }
                 }
                 sourceRoots.setFrom(sources.map { it.destinationDir })
+                sourceLink {
+                    val revision = project.providers.environmentVariable("GITHUB_SHA").orElse("main")
+                    localDirectory.set(project.layout.dir(sources.map { it.destinationDir.resolve("adaptation/ylcs-adaptation") }))
+                    remoteUrl.set(revision.map { URI("https://github.com/rachel-ylcs/ylcs-kmp/tree/$it/ylcs-adaptation") })
+                    remoteLineSuffix.set("#L")
+                }
                 suppressedFiles.setFrom(sources.map { task ->
                     project.fileTree(task.destinationDir.resolve("upstream")) { include("**/*.kt", "**/*.java") }
                 })

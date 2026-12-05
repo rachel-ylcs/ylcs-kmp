@@ -1,29 +1,29 @@
 {
     "schema": 2,
     "skiko": {
-        "file": "skiko.patch"
+        "file": "ylcs-adaptation/org.jetbrains.skiko.skiko/patch/native/skiko.patch"
     },
     "compose": {
-        "file": "compose.patch"
+        "file": "ylcs-adaptation/org.jetbrains.compose.ui.ui/patch/native/compose.patch"
     },
     "resources": {
-        "file": "resources.patch"
+        "file": "ylcs-adaptation/org.jetbrains.compose.components.components-resources/patch/native/resources.patch"
     },
     "sdl": {
         "file": "sdl.patch"
     },
     "maven": {
         "material3": {
-            "file": "material3.patch"
+            "file": "ylcs-adaptation/org.jetbrains.compose.material3.material3/patch/native/material3.patch"
         },
         "material-ripple": {
-            "file": "material-ripple.patch"
+            "file": "ylcs-adaptation/org.jetbrains.compose.material.material-ripple/patch/native/material-ripple.patch"
         },
         "adaptive-layout": {
-            "file": "adaptive-layout.patch"
+            "file": "ylcs-adaptation/org.jetbrains.compose.material3.adaptive.adaptive-layout/patch/native/adaptive-layout.patch"
         },
         "adaptive-navigation3": {
-            "file": "adaptive-navigation3.patch"
+            "file": "ylcs-adaptation/org.jetbrains.compose.material3.adaptive.adaptive-navigation3/patch/native/adaptive-navigation3.patch"
         }
     }
 }

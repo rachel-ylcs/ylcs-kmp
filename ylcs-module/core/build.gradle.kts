@@ -14,6 +14,7 @@ plugins {
 rachel {
     multiplatform {
         nativeDesktopTarget = true
+        harmonyTarget = true
 
         sources {
             commonMain {
@@ -53,6 +54,8 @@ rachel {
             }
 
             iosMain(appleMain)
+
+            harmonyMain(nativeMain)
 
             // appleMain是原生objc，desktopMain是基于jvm的，不许在这加appleMain了:(
             desktopMain(jvmMain) {

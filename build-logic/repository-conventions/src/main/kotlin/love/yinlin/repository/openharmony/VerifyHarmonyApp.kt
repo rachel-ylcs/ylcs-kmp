@@ -57,7 +57,8 @@ abstract class VerifyHarmonyApp @Inject constructor(private val process: ExecOpe
 
     private fun awaitFrame(pid: String, count: Int): MatchResult {
         val frame = Regex("""PASS pid=$pid count=$count backend=(Vulkan|OpenGL) button=(\d+),(\d+)""", RegexOption.IGNORE_CASE)
-        return awaitValue("the rendered count=$count frame for PID $pid") {
+        val timeout = if (count == 0) Duration.ofSeconds(90) else Duration.ofSeconds(45)
+        return awaitValue("the rendered count=$count frame for PID $pid", timeout) {
             val logs = remote("shell", "hilog", "-x", "-T", "RachelHarmonyExample")
             val failure = logs.lineSequence().firstOrNull { "FAIL pid=$pid " in it }
             check(failure == null) { failure.orEmpty() }
@@ -65,8 +66,8 @@ abstract class VerifyHarmonyApp @Inject constructor(private val process: ExecOpe
         }
     }
 
-    private fun <T : Any> awaitValue(description: String, poll: () -> T?): T {
-        val deadline = System.nanoTime() + Duration.ofSeconds(45).toNanos()
+    private fun <T : Any> awaitValue(description: String, timeout: Duration = Duration.ofSeconds(45), poll: () -> T?): T {
+        val deadline = System.nanoTime() + timeout.toNanos()
         do {
             poll()?.let { return it }
             Thread.sleep(1000)

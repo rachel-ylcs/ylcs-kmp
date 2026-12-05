@@ -37,7 +37,7 @@ subprojects {
             }
         }
     }
-    if (name in setOf("public-plugin", "native-bridge", "repository-conventions")) {
+    if (name in setOf("public-plugin", "native-bridge", "harmony-bridge", "adaptation-registry", "adaptation-plugin", "repository-conventions")) {
         pluginManager.apply(if (name == "repository-conventions") "com.vanniktech.maven.publish.base" else "com.vanniktech.maven.publish")
         extensions.configure<MavenPublishBaseExtension> {
             publishToMavenCentral(automaticRelease = false)

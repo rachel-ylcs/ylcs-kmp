@@ -13,7 +13,7 @@ class NativeUpstreamSync(directory: File) {
     internal val catalog = NativeSourceCatalog(repository)
     internal val patches by lazy { SourcePatches(nativeDirectory) }
     internal val workspace = SourceWorkspace(vendor)
-    private val skikoOrigins = nativeDirectory.resolve("adaptation/provenance/adaptation-origins.json")
+    private val skikoOrigins = repository.resolve("native-compose/upstream/adaptation-origins.json")
     private val composeSpec by lazy { nativeDirectory.resolve("upstream/compose.json").sourceJson() }
     private val sdlSpec by lazy { nativeDirectory.resolve("upstream/sdl.json").sourceJson() }
     private val versions by lazy { catalog.upstreamVersions(composeSpec["modules"].sourceObject()) }
@@ -35,12 +35,13 @@ class NativeUpstreamSync(directory: File) {
 
     private fun inputHashes(): Map<String, String> {
         val files = mutableListOf<File>()
-        for (relative in listOf("native-compose/upstream", "native-compose/gradle", "native-compose/adaptation/provenance",
+        for (relative in listOf("native-compose/upstream", "native-compose/gradle", "native-compose/upstream",
             "build-logic/repository-conventions/src/main/kotlin/love/yinlin/repository/nativecompose",
             "build-logic/repository-conventions/src/main/kotlin/love/yinlin/repository/upstream",
             "build-logic/repository-conventions/gradle/native-compose")) {
             files.addAll(repository.resolve(relative).walkTopDown().filter { it.isFile })
         }
+        files.addAll(repository.resolve("ylcs-adaptation").walkTopDown().filter { it.isFile && (it.extension == "patch" || it.name == "build.gradle.kts") })
         files.addAll(listOf("native-compose/build.gradle.kts", ".gitattributes", "settings.gradle.kts", "gradle.properties", "gradle/wrapper/gradle-wrapper.properties",
             "gradle/wrapper/gradle-wrapper.jar", "gradle/wrapper/check-version.settings.gradle.kts", "gradlew", "gradlew.bat").map(repository::resolve))
         return files.distinct().sortedBy { it.invariantSeparatorsPath }.associate { it.relativeTo(repository).invariantSeparatorsPath to it.sourceHash() }
@@ -63,7 +64,7 @@ class NativeUpstreamSync(directory: File) {
 
     internal fun sdlSourceDirectory(): File = generation.resolve("sdl/source")
 
-    internal fun preparePickerSdl(offline: Boolean): File = withInputs(offline) { resolver ->
+    internal fun prepareSdlSources(offline: Boolean): File = withInputs(offline) { resolver ->
         val owner = generationOwner()
         val sdlVersion = version("sdl")
         val archive = NativeSdlSource.archive(resolver, sdlVersion)
@@ -256,6 +257,8 @@ class NativeUpstreamSync(directory: File) {
             val buildLogic = destination.resolve("skiko").toPath().relativize(repository.resolve("build-logic").toPath()).toString().replace(File.separatorChar, '/')
             val includeBuild = "includeBuild(\"$buildLogic\")"
             if (includeBuild !in skikoSettings.readLines()) skikoSettings.appendText("\n$includeBuild\n")
+            val publicationSettings = "apply(from = \"$buildLogic/gradle/adaptation-publications.settings.gradle.kts\")"
+            if (publicationSettings !in skikoSettings.readLines()) skikoSettings.appendText("\n$publicationSettings\n")
             val buildSrcSettings = staging.resolve("skiko/buildSrc/settings.gradle.kts")
             val settings = buildSrcSettings.readText()
             if (!Regex("(?m)^rootProject[.]name\\s*=").containsMatchIn(settings)) {
@@ -311,7 +314,7 @@ class NativeUpstreamSync(directory: File) {
     private fun removeShadows(directory: File) {
         val origins = skikoOrigins.sourceJson()["files"].sourceObject()
         for ((relative, origin) in origins) {
-            val maintained = nativeDirectory.resolve(sourceRelativePath(relative))
+            val maintained = repository.resolve(sourceRelativePath(relative))
             check(maintained.isFile) { "Missing maintained Skiko source: $relative" }
             checkedSourcePath(directory, directory.resolve(sourceRelativePath(origin as String))).delete()
         }
@@ -320,14 +323,15 @@ class NativeUpstreamSync(directory: File) {
     private fun prepareSdl(generation: File, archive: UpstreamSourceInputs.Archive, metadata: SourceObject) {
         val destination = sdlSourceDirectory()
         val record = generation.resolve("sdl/files.json")
-        val identity = mapOf("sourceSha256" to metadata["source"].sourceObject()["sha256"], "patch" to patches.manifest["sdl"], "build" to metadata["build"])
+        val patch = patches.entry("sdl")
+        val identity = mapOf("sourceSha256" to metadata["source"].sourceObject()["sha256"], "patch" to patch, "build" to metadata["build"])
         if (workspace.reusable(destination, record, identity)) return
         stage(".sdl-") { staging ->
             SourceArchive.extract(archive.file, staging, true)
             check(staging.resolve("include/SDL3/SDL.h").isFile && staging.resolve("LICENSE.txt").isFile) { "SDL headers/license are missing" }
             check(metadata["build"].sourceObject()["dynamicApi"] == false) { "The static Compose SDL profile requires direct API calls" }
             NativeSdlSource.disableDynamicApi(staging)
-            patches.apply(staging, patches.manifest["sdl"].sourceObject())
+            patches.apply(staging, patch)
             workspace.synchronize(staging, destination, record, identity)
         }
     }

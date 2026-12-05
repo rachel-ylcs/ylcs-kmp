@@ -13,10 +13,11 @@ enum class Platform {
     WebJs,
     WindowsNative,
     LinuxNative,
-    MacOSNative;
+    MacOSNative,
+    Harmony;
 
     companion object {
-        val Phone: Array<Platform> = [Android, IOS]
+        val Phone: Array<Platform> = [Android, IOS, Harmony]
         val Desktop: Array<Platform> = [Windows, Linux, MacOS]
         val DesktopNative: Array<Platform> = [WindowsNative, LinuxNative, MacOSNative]
         val Web: Array<Platform> = [WebJs, WebWasm]

@@ -2,10 +2,18 @@ import love.yinlin.repository.openharmony.applyHarmonySdkProfile
 
 pluginManagement {
     includeBuild("build-logic")
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
 }
 
 plugins {
     id("ylcs.repository")
+}
+
+adaptations {
+    directory("ylcs-adaptation")
 }
 
 repository {

@@ -10,7 +10,7 @@ import java.io.File
 
 internal object SkikoTestRuntime {
     fun configure(project: Project, bridge: NativeBridgeExtension) {
-        val suffix = NativeRuntimeAttributes.artifactSuffixes[HostManager.host.name] ?: return
+        if (HostManager.host.name !in NativeRuntimeAttributes.artifactSuffixes) return
         val kotlin = project.extensions.getByType(KotlinMultiplatformExtension::class.java)
         val targets = kotlin.targets.withType(KotlinNativeTarget::class.java).filter { it.konanTarget == HostManager.host }
         if (targets.isEmpty()) return
@@ -28,7 +28,7 @@ internal object SkikoTestRuntime {
                 isTransitive = false
             }
             NativeRuntimeAttributes.configure(project, runtime, HostManager.host.name)
-            project.dependencies.add(runtime.name, "${module[0]}:${module[1]}-$suffix:${module[2]}:icudtl@dat")
+            project.dependencies.add(runtime.name, "${module[0]}:${module[1]}:${module[2]}:icudtl@dat")
             data.from(runtime)
         }
         val tests = project.tasks.withType(KotlinNativeTest::class.java).matching { test -> targets.any { test.name.startsWith(it.name) } }

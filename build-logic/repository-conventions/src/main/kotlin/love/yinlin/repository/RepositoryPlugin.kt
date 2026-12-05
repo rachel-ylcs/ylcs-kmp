@@ -1,9 +1,11 @@
 package love.yinlin.repository
 
 import love.yinlin.gradle.GeneratedBuildSources
+import love.yinlin.adaptation.AdaptationSettingsPlugin
 import love.yinlin.repository.environment.RepositoryEnvironmentCheck
 import love.yinlin.repository.nativecompose.nativeComposeMaintainer
 import love.yinlin.repository.upstream.UpstreamSources
+import love.yinlin.repository.upstream.registerUpstreamSources
 import org.gradle.api.IsolatedAction
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -21,6 +23,7 @@ import javax.inject.Inject
 @Suppress("unused", "UnstableApiUsage")
 class RepositoryPlugin @Inject constructor(private val objects: ObjectFactory) : Plugin<Settings> {
     override fun apply(target: Settings) {
+        target.pluginManager.apply(AdaptationSettingsPlugin::class.java)
         val configuration = RepositorySettings()
         val localProperties = LocalProperties.load(target)
         val nativeCompose = localProperties.nativeCompose
@@ -34,6 +37,9 @@ class RepositoryPlugin @Inject constructor(private val objects: ObjectFactory) :
         target.extensions.add("localProperties", localProperties)
         RepositoryEnvironmentCheck(target, localProperties).check()
         val nativeWorkspace = if (nativeCompose) target.nativeComposeMaintainer(configuration) else null
+        if (target.providers.gradleProperty("rachel.adaptation.publish").orNull == "true") {
+            target.apply(mapOf("from" to target.settingsDir.resolve("build-logic/gradle/adaptation-publications.settings.gradle.kts")))
+        }
         if (harmony) {
             target.apply(mapOf("from" to target.settingsDir.resolve("open-harmony/gradle/workspace.settings.gradle.kts")))
             target.includeBuild("open-harmony/verification") {
@@ -55,7 +61,7 @@ class RepositoryPlugin @Inject constructor(private val objects: ObjectFactory) :
                 modulePaths.add(descriptor.path)
                 descriptors.addAll(descriptor.children)
             }
-            target.gradle.lifecycle.beforeProject(ConfigureRepository(bytes, target.settingsDir.absolutePath, modulePaths, localProperties))
+            target.gradle.lifecycle.beforeProject(ConfigureRepository(bytes, target.settingsDir.absolutePath, modulePaths, localProperties, nativeWorkspace))
             target.gradle.lifecycle.afterProject(ConfigureCommonizerDiagnostics())
         }
     }
@@ -101,6 +107,7 @@ internal class ConfigureRepository(
     private val rootDirectory: String,
     private val modulePaths: List<String>,
     private val localProperties: LocalProperties,
+    private val nativeWorkspace: File?,
 ) : IsolatedAction<Project> {
     override fun execute(target: Project) {
         val configuration = ObjectInputStream(ByteArrayInputStream(data)).use { it.readObject() as RepositorySettings }
@@ -123,9 +130,11 @@ internal class ConfigureRepository(
             scmConnection = "scm:git:git${configuration.homepage.removePrefix("https")}.git"
         }
         target.extensions.add("rachelDefaults", defaults)
+        target.configureFrameworkPublication(defaults, root)
         val directory = target.objects.directoryProperty().fileValue(root).get()
         target.extensions.add("repositoryConfiguration", Constants(target, directory, configuration, defaults))
         target.extensions.add("localProperties", localProperties)
+        target.registerUpstreamSources(root, nativeWorkspace)
         GeneratedBuildSources.elements(target)
         if (target.path == ":") GeneratedBuildSources.aggregate(target, modulePaths)
     }

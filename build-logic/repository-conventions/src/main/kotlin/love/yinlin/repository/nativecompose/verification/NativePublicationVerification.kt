@@ -24,8 +24,9 @@ internal class NativePublicationVerification(private val nativeDirectory: File, 
             val reference = module["versionRef"] as? String ?: "cmp"
             check(reference in catalogVersions()) { "Unknown version alias for $artifact: $reference" }
         }
-        val allowed = setOf("nativeMain", "windowsMain", "linuxMain", "macosMain", "nativeTest", "windowsTest", "linuxTest", "macosTest")
-        for (module in nativeDirectory.resolve("adaptation").listFiles().orEmpty().filter { it.isDirectory }) {
+        val allowed = setOf("commonMain", "nativeMain", "nativeDesktopMain", "windowsMain", "linuxMain", "macosMain",
+            "harmonyMain", "harmonyNativeMain", "nativeTest", "windowsTest", "linuxTest", "macosTest", "harmonyTest")
+        for (module in nativeAdaptations()) {
             for (source in module.resolve("src").listFiles().orEmpty()) {
                 check(source.isDirectory && source.name in allowed) { "Unexpected maintained source root: $source" }
                 if (source.name.endsWith("Test")) {
@@ -34,8 +35,8 @@ internal class NativePublicationVerification(private val nativeDirectory: File, 
             }
         }
         for (manifest in listOf("adaptation-origins.json", "compose-origins.json")) {
-            for (relative in nativeDirectory.resolve("adaptation/provenance/$manifest").readJson()["files"].jsonObject().keys) {
-                check(relative.startsWith("adaptation/") && nativeDirectory.contained(relative).isFile) { "Missing maintained source: $relative" }
+            for (relative in nativeDirectory.parentFile.resolve("native-compose/upstream/$manifest").readJson()["files"].jsonObject().keys) {
+                check(relative.startsWith("ylcs-adaptation/") && nativeDirectory.parentFile.contained(relative).isFile) { "Missing maintained source: $relative" }
             }
         }
         println("PASS: ${modules.size + 2} owned libraries; uniform Native roots and catalog references")
@@ -166,9 +167,13 @@ internal class NativePublicationVerification(private val nativeDirectory: File, 
         }
     }
 
+    private fun nativeAdaptations(): List<File> = nativeDirectory.resolve("gradle/ports").listFiles().orEmpty()
+        .filter { it.name.endsWith(".gradle.kts") }
+        .map { nativeDirectory.parentFile.resolve("ylcs-adaptation/${it.name.removeSuffix(".gradle.kts")}") }
+
     internal fun expectedTests(target: String, skikoOnly: Boolean): Map<String, Int> {
         val result = linkedMapOf<String, Int>()
-        for (module in nativeDirectory.resolve("adaptation").listFiles().orEmpty().filter { it.isDirectory && it.name.startsWith("org.jetbrains.skiko_") == skikoOnly }) {
+        for (module in nativeAdaptations().filter { it.name.startsWith("org.jetbrains.skiko.") == skikoOnly }) {
             for (sourceSet in listOf("nativeTest", "${targetSourceNames.getValue(target)}Test")) {
                 for (file in module.resolve("src/$sourceSet").walkTopDown().filter { it.isFile && it.extension == "kt" }) {
                     val text = file.readText()

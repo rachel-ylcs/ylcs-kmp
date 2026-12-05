@@ -5,19 +5,32 @@ import org.gradle.api.artifacts.result.ResolvedDependencyResult
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 plugins {
-    id("love.yinlin.harmony-bridge")
+    id("love.yinlin.rachel")
 }
-apply(plugin = "org.jetbrains.kotlin.multiplatform")
 
 repositories {
     (gradle.extensions.extraProperties.get("rachel.harmony.mirror") as? String)?.let { maven("$it/central") }
     mavenCentral()
 }
 
-extensions.configure<KotlinMultiplatformExtension> {
-    jvm()
-    sourceSets.getByName("commonMain").dependencies {
-        api(libs.kotlinx.coroutines)
+rachel {
+    multiplatform {
+        iosTarget = false
+        desktopTarget = false
+        webTarget = false
+        harmonyTarget = true
+
+        kotlin { jvm() }
+
+        sources {
+            commonMain {
+                lib(love.yinlin.gradle.ExportLib, libs.kotlinx.coroutines)
+            }
+
+            harmonyMain {
+                lib(project(":ylcs-module:core"))
+            }
+        }
     }
 }
 

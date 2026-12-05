@@ -42,7 +42,7 @@ JVM、Android 与 Web 继续使用官方 Compose 工件，桥插件只在 Native
 
 | 关注点 | 归属 |
 | --- | --- |
-| Compose API 与上游兼容 | `native-compose/adaptation`、上游锁 |
+| Compose API 与上游兼容 | `ylcs-adaptation`、上游锁 |
 | 依赖替换与窗口 | `build-logic/native-bridge` |
 | 资源、ICU、可执行程序 | 桥插件与模板 |
 | 移植验证 | `native-compose/verification` |

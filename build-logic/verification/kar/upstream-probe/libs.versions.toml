@@ -1,0 +1,5 @@
+[versions]
+local-probe = "1.0"
+
+[libraries]
+local-probe = { module = "org.example.karprobe:local-probe", version.ref = "local-probe" }

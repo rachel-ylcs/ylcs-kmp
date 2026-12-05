@@ -1,0 +1,308 @@
+package love.yinlin.repository.publication
+
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+import org.tukaani.xz.LZMA2Options
+import org.tukaani.xz.XZInputStream
+import org.tukaani.xz.XZOutputStream
+import java.io.File
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.security.MessageDigest
+import java.util.Properties
+import java.util.zip.Deflater
+import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
+
+private typealias JsonObject = Map<String, Any?>
+private const val ProjectStructurePath = "metadata/kotlin-project-structure-metadata.json"
+
+object KarRepository {
+    @JvmStatic
+    fun main(arguments: Array<String>) {
+        if (arguments.firstOrNull() == "--framework") {
+            require(arguments.size == 4) { "Expected a framework KAR, its OpenHarmony slice and an output directory" }
+            overlayFramework(File(arguments[1]).canonicalFile, File(arguments[2]).canonicalFile, File(arguments[3]).canonicalFile)
+            return
+        }
+        require(arguments.size >= 3) { "Expected output directory, required KAR presets and one or more host repositories" }
+        val output = File(arguments[0]).canonicalFile
+        val targets = arguments[1].split(',').associate { target ->
+            val pair = target.split(':')
+            require(pair.size == 2 && pair.all { it.matches(Regex("[a-zA-Z0-9_]+")) }) { "Expected preset:target, got $target" }
+            pair.first() to pair.last()
+        }
+        val repositories = arguments.drop(2).map { File(it).canonicalFile }
+        require(repositories.distinct().size == repositories.size && repositories.all(File::isDirectory)) {
+            "Expected distinct host repositories: $repositories"
+        }
+        require(!output.exists() && repositories.none { output.toPath().startsWith(it.toPath()) || it.toPath().startsWith(output.toPath()) }) {
+            "Use a new output directory outside the input repositories: $output"
+        }
+        val identities = repositories.map { repository ->
+            val identity = repository.resolve("adaptation-release.properties")
+            check(identity.isFile) { "Missing release identity in $repository" }
+            Properties().apply { identity.inputStream().use(::load) }
+        }
+        val canonicalIdentities = identities.map { identity -> identity.entries.filter { it.key != "hostTarget" }.associate { it.key to it.value } }
+        check(canonicalIdentities.distinct().size == 1 && identities.first().getProperty("sha256").orEmpty().matches(Regex("[0-9a-f]{64}"))) {
+            "Host repository release identities disagree or lack a full SHA-256"
+        }
+        val identity = identities.first()
+        val hostTargets = repositories.zip(identities.map { it.getProperty("hostTarget") }).toMap()
+        val declaredHosts = hostTargets.values.filterNotNull()
+        if (declaredHosts.isNotEmpty()) {
+            check(declaredHosts.size == repositories.size && declaredHosts.size == targets.size && declaredHosts.toSet() == targets.values.toSet()) {
+                "Expected one fragment repository for each required host ${targets.values}, found $declaredHosts"
+            }
+        }
+        val version = identity.getProperty("version")
+        require(version.matches(Regex("[A-Za-z0-9.]+-[a-z]{6}"))) { "Invalid port version $version" }
+        val coordinates = identity.getProperty("modules").split(',')
+        val routing = PortDependencies(identity.getProperty("platform"), version, coordinates)
+        val expectedArchives = coordinates.map { coordinate ->
+            val (group, artifact) = coordinate.split(':')
+            require(group.matches(Regex("[A-Za-z0-9.-]+")) && artifact.matches(Regex("[A-Za-z0-9_.-]+"))) { "Invalid port coordinate $coordinate" }
+            "${group.replace('.', '/')}/$artifact/$version/$artifact-$version.kar.xz"
+        }.toSet()
+        output.parentFile.mkdirs()
+        val temporary = Files.createTempDirectory(output.parentFile.toPath(), ".kar-release-").toFile()
+        try {
+            val staging = temporary.resolve("repository").apply { mkdir() }
+            val scratch = temporary.resolve("scratch").apply { mkdir() }
+            val allFiles = repositories.flatMap { repository ->
+                repository.walkTopDown().filter { it.isFile && !it.isGeneratedMavenSidecar() }
+                    .map { it.relativeTo(repository).invariantSeparatorsPath to it }.toList()
+            }.groupBy({ it.first }, { it.second })
+            val archives = allFiles.filterKeys { it.endsWith(".kar.xz") }
+            check(archives.keys == expectedArchives) {
+                "Unexpected Kotlin archive set. Missing ${expectedArchives - archives.keys}; unexpected ${archives.keys - expectedArchives}"
+            }
+
+            for ((name, fragments) in archives.toSortedMap()) {
+                val targetArchive = staging.resolve(name)
+                targetArchive.parentFile.mkdirs()
+                val modulePath = name.removeSuffix(".kar.xz") + ".module"
+                val modules = allFiles[modulePath] ?: error("Missing Gradle metadata for $name")
+                val ownedPresets = fragments.map { fragment ->
+                    val repository = repositories.single { fragment.toPath().startsWith(it.toPath()) }
+                    targets.entries.singleOrNull { it.value == hostTargets[repository] }?.key
+                }
+                val manifests = mergeArchive(fragments, ownedPresets, targetArchive, scratch, routing)
+                check(targets.all { (preset, konan) -> manifests[preset] == konan }) {
+                    "Incomplete Kotlin archive $name. Expected $targets, found $manifests"
+                }
+                mergeMetadata(modules, manifests, targets, targetArchive, staging.resolve(modulePath), routing)
+                check(allFiles.containsKey(name.removeSuffix(".kar.xz") + ".pom")) { "Missing POM for $name" }
+            }
+            val merged = archives.keys.flatMap { listOf(it, it.removeSuffix(".kar.xz") + ".module") }.toSet()
+            for ((name, fragments) in allFiles) {
+                if (name !in merged) {
+                    val original = fragments.first()
+                    val target = staging.resolve(name)
+                    if (name == "adaptation-release.properties") {
+                        target.writeText(canonicalIdentities.first().entries.sortedBy { it.key.toString() }.joinToString("\n", postfix = "\n") { "${it.key}=${it.value}" })
+                    }
+                    else {
+                        check(fragments.all { Files.mismatch(original.toPath(), it.toPath()) == -1L }) { "Host repositories disagree on $name" }
+                        if (name.endsWith(".pom")) routing.copyPom(original, target)
+                        else original.copyTo(target)
+                    }
+                }
+            }
+            staging.resolve("verified-kar.properties").writeText("targets=${targets.values.sorted().joinToString(",")}\n")
+            Files.move(staging.toPath(), output.toPath(), StandardCopyOption.ATOMIC_MOVE)
+            println("Merged ${archives.size} Kotlin archives covering ${targets.keys.joinToString()} in $output")
+        } finally {
+            temporary.deleteRecursively()
+        }
+    }
+
+    private fun overlayFramework(base: File, harmony: File, output: File) {
+        require(base.isFile && harmony.isFile && base.name == harmony.name && base.name.endsWith(".kar.xz")) { "Expected the same framework coordinate in $base and $harmony" }
+        require(!output.exists()) { "Use a new framework output directory: $output" }
+        output.parentFile.mkdirs()
+        val temporary = Files.createTempDirectory(output.parentFile.toPath(), ".framework-kar-").toFile()
+        try {
+            val staging = temporary.resolve("publication").apply { mkdir() }
+            val prefix = base.name.removeSuffix(".kar.xz")
+            val metadata = listOf(base, harmony).map { it.resolveSibling("$prefix.module") }
+            val records = metadata.map(::parse)
+            require(records[0]["component"] == records[1]["component"]) { "Framework fragments have different GAVs" }
+            val archive = staging.resolve(base.name)
+            val routing = PortDependencies("framework", "", emptyList())
+            val presets = mergeArchive(listOf(base, harmony), listOf(null, "ohosArm64"), archive, temporary, routing, true)
+            val targets = mapOf("iosArm64" to "ios_arm64", "ohosArm64" to "ohos_arm64")
+            check(targets.all { (preset, target) -> presets[preset] == target }) { "Framework KAR must contain iOS and OpenHarmony: $presets" }
+            val sourceName = "$prefix-sources.jar"
+            val sources = staging.resolve(sourceName)
+            mergeSources(listOf(base.resolveSibling(sourceName), harmony.resolveSibling(sourceName)), sources)
+            mergeMetadata(metadata, presets, targets, archive, staging.resolve("$prefix.module"), routing, sources)
+            Files.move(staging.toPath(), output.toPath(), StandardCopyOption.ATOMIC_MOVE)
+            println("Combined the framework KAR and source attachments for ${presets.values.joinToString()} in $output")
+        } finally {
+            temporary.deleteRecursively()
+        }
+    }
+
+    private fun mergeSources(inputs: List<File>, output: File) {
+        val archives = inputs.map(::ZipFile)
+        try {
+            val entries = sortedMapOf<String, Pair<ZipFile, ZipEntry>>()
+            for (zip in archives) for (entry in zip.entries()) {
+                val old = entries.putIfAbsent(entry.name, zip to entry)
+                check(old == null || entry.isDirectory || zip.digest(entry) == old.first.digest(old.second)) { "Conflicting framework source ${entry.name}" }
+            }
+            ZipOutputStream(output.outputStream().buffered()).use { stream ->
+                for ((path, source) in entries) {
+                    stream.putNextEntry(ZipEntry(path).apply { time = 0 })
+                    if (!source.second.isDirectory) source.first.getInputStream(source.second).use { it.copyTo(stream) }
+                    stream.closeEntry()
+                }
+            }
+        } finally {
+            archives.forEach(ZipFile::close)
+        }
+    }
+
+    private fun mergeArchive(fragments: List<File>, ownedPresets: List<String?>, output: File, scratch: File, routing: PortDependencies, framework: Boolean = false): Map<String, String> {
+        val archives = fragments.map { compressed ->
+            val expanded = Files.createTempFile(scratch.toPath(), "archive-", ".kar").toFile()
+            XZInputStream(compressed.inputStream().buffered()).use { input ->
+                expanded.outputStream().buffered().use(input::copyTo)
+            }
+            expanded
+        }
+        val sources = archives.map(::ZipFile)
+        try {
+            val entries = sortedMapOf<String, Pair<ZipFile, ZipEntry>>(compareBy<String> { it.trimEnd('/').substringAfterLast('/') }.thenBy { it })
+            val structures = mutableListOf<JsonObject>()
+            for ((zip, ownedPreset) in sources.zip(ownedPresets)) {
+                for (entry in zip.entries()) {
+                    val path = entry.name
+                    val parts = path.trimEnd('/').split('/')
+                    check(parts.none { it.isEmpty() || it == "." || it == ".." || ':' in it || '\\' in it }) {
+                        "Invalid Kotlin archive entry $path in ${zip.name}"
+                    }
+                    if (ownedPreset != null && parts.size >= 2 && parts.first() in setOf("platform", "cinterop", "resources") && parts[1] != ownedPreset) continue
+                    if (framework && ownedPreset != null && path != ProjectStructurePath && parts.first() !in setOf("platform", "cinterop", "resources")) continue
+                    val previous = entries.putIfAbsent(path, zip to entry)
+                    if (path == ProjectStructurePath) {
+                        zip.getInputStream(entry).bufferedReader(Charsets.UTF_8).use { reader ->
+                            structures.add(jsonObject(JsonSlurper().parse(reader)))
+                        }
+                    }
+                    else if (previous != null && !entry.isDirectory) {
+                        val (other, otherEntry) = previous
+                        check(entry.size == otherEntry.size && zip.digest(entry) == other.digest(otherEntry)) {
+                            "Conflicting Kotlin archive entry $path for ${output.name}"
+                        }
+                    }
+                }
+            }
+            check("manifest.json" in entries && structures.size == sources.size) {
+                "Missing Kotlin archive metadata for ${output.name}"
+            }
+            val structure = mergeProjectStructures(structures, output.name, routing, framework)
+            ZipOutputStream(XZOutputStream(output.outputStream().buffered(), LZMA2Options())).use { zip ->
+                zip.setLevel(Deflater.NO_COMPRESSION)
+                for ((path, source) in entries) {
+                    zip.putNextEntry(ZipEntry(path).apply { time = 0 })
+                    if (path == ProjectStructurePath) zip.write(structure)
+                    else if (!source.second.isDirectory) source.first.getInputStream(source.second).use { it.copyTo(zip) }
+                    zip.closeEntry()
+                }
+            }
+            return entries.entries.mapNotNull { (path, source) ->
+                val parts = path.split('/')
+                if (parts.size != 4 || parts[0] != "platform" || parts[2] != "default" || parts[3] != "manifest") return@mapNotNull null
+                val manifest = Properties().apply { source.first.getInputStream(source.second).use(::load) }
+                val target = manifest.getProperty("native_targets") ?: return@mapNotNull null
+                parts[1] to target
+            }.toMap()
+        } finally {
+            sources.forEach(ZipFile::close)
+            archives.forEach(File::delete)
+        }
+    }
+
+    private fun mergeProjectStructures(documents: List<JsonObject>, name: String, routing: PortDependencies, framework: Boolean): ByteArray {
+        val structures = documents.map { jsonObject(it.getValue("projectStructure")) }
+        val immutableFields = structures.first() - listOf("variants", "sourceSets")
+        check(structures.all { it - listOf("variants", "sourceSets") == immutableFields }) { "Incompatible Kotlin project structure versions for $name" }
+        val merged = immutableFields + listOf("variants", "sourceSets").associateWith { field ->
+            val records = structures.flatMapIndexed { index, structure ->
+                val named = (structure.getValue(field) as List<*>).map(::jsonObject)
+                if (!framework || index == 0) named
+                else if (field == "variants") named.filter { it.getValue("name").toString().startsWith("ohosArm64") }
+                else emptyList()
+            }
+            val resolved = if (field == "sourceSets") records.map(routing::sourceSet) else records
+            mergeNamed(resolved, "project structure $field in $name")
+        }
+        if (framework) {
+            val named = (merged.getValue("sourceSets") as List<*>).map { jsonObject(it).getValue("name") }.toSet()
+            for (variant in (merged.getValue("variants") as List<*>).map(::jsonObject)) {
+                check(named.containsAll(variant.getValue("sourceSet") as List<*>)) { "Framework variant ${variant["name"]} refers to unavailable shared metadata" }
+            }
+        }
+        return JsonOutput.toJson(mapOf("projectStructure" to merged)).toByteArray(Charsets.UTF_8)
+    }
+
+    private fun mergeMetadata(input: List<File>, presets: Map<String, String>, targets: Map<String, String>, archive: File, output: File, routing: PortDependencies, sources: File? = null) {
+        val documents = input.map { parse(it) }
+        val base = documents.first() - "variants"
+        check(documents.all { it - "variants" == base }) { "Host repositories disagree on the component for ${archive.name}" }
+        val allVariants = documents.flatMapIndexed { index, document ->
+            val items = variants(document)
+            if (sources == null || index == 0) items else items.filter { nativeTarget(it) == "ohos_arm64" }
+        }
+        val files = listOfNotNull(archive, sources).associate { artifact ->
+            val digests = mapOf("sha512" to "SHA-512", "sha256" to "SHA-256", "sha1" to "SHA-1", "md5" to "MD5")
+            artifact.name to (mapOf("name" to artifact.name, "url" to artifact.name, "size" to artifact.length()) +
+                digests.mapValues { (_, algorithm) -> artifact.inputStream().buffered().use { it.digest(algorithm) } })
+        }
+        val variants = mergeNamed(allVariants.map(routing::variant).map { variant ->
+            if (variant.containsKey("files")) variant + ("files" to variantsFiles(variant).map { (it["url"] as? String)?.let(files::get) ?: it })
+            else variant
+        }, "Gradle variant in ${archive.name}")
+        val archivedTargets = variants.filter { variant -> variantsFiles(variant).any { it["url"] == archive.name } }.mapNotNull(::nativeTarget).toSet()
+        check(archivedTargets.containsAll(targets.values)) { "Missing target metadata for ${targets.values.toSet() - archivedTargets} in ${archive.name}" }
+        check(archivedTargets.all { it in presets.values }) { "Gradle metadata advertises missing native payloads in ${archive.name}" }
+        output.writeText(JsonOutput.prettyPrint(JsonOutput.toJson(base + ("variants" to variants))) + "\n")
+    }
+
+    private fun nativeTarget(variant: JsonObject): String? = (variant["attributes"] as? Map<*, *>)?.get("org.jetbrains.kotlin.native.target") as? String
+
+    private fun mergeNamed(records: List<JsonObject>, description: String): List<JsonObject> =
+        records.groupBy { it.getValue("name").toString() }.toSortedMap().map { (name, candidates) ->
+            candidates.distinct().singleOrNull() ?: error("Conflicting $description: $name")
+        }
+
+    private fun File.isGeneratedMavenSidecar(): Boolean = name.startsWith("maven-metadata") || name == "verified-kar.properties" ||
+        extension in setOf("md5", "sha1", "sha256", "sha512", "asc")
+    private fun ZipFile.digest(entry: ZipEntry): String = getInputStream(entry).use { it.digest("SHA-256") }
+
+    private fun java.io.InputStream.digest(algorithm: String): String {
+        val digest = MessageDigest.getInstance(algorithm)
+        val buffer = ByteArray(64 * 1024)
+        while (true) {
+            val read = read(buffer)
+            if (read < 0) break
+            digest.update(buffer, 0, read)
+        }
+        return digest.digest().joinToString("") { "%02x".format(it) }
+    }
+
+    private fun parse(file: File): JsonObject = jsonObject(JsonSlurper().parse(file))
+
+    @Suppress("UNCHECKED_CAST")
+    private fun jsonObject(value: Any?): JsonObject = value as JsonObject
+
+    @Suppress("UNCHECKED_CAST")
+    private fun variants(document: JsonObject): List<JsonObject> = document.getValue("variants") as List<JsonObject>
+
+    @Suppress("UNCHECKED_CAST")
+    private fun variantsFiles(variant: JsonObject): List<JsonObject> = variant["files"] as? List<JsonObject> ?: emptyList()
+}

@@ -124,7 +124,7 @@ Native Compose 的维护者使用以下流程：
 | `adaptation/<group>_<artifact>/` | 适配源码、C++、CInterop 与测试 |
 | `upstream/*.json` | 上游仓库、工件与构建配置 |
 | `upstream/patches` | 上游差异补丁 |
-| `adaptation/provenance/` | 适配源码出处 |
+| `native-compose/upstream/` | 适配源码出处 |
 | `vendor/` | 忽略的上游源码、SDK 与构建输出 |
 | `verification/` | 独立 Maven 发布/消费验证 |
 

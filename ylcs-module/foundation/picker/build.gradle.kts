@@ -1,6 +1,5 @@
 import love.yinlin.gradle.ExportLib
-import love.yinlin.gradle.task.BuildDesktopNativeTask
-import love.yinlin.repository.PreparePickerSdlTask
+import love.yinlin.gradle.upstreamSource
 
 plugins {
     install(
@@ -14,23 +13,19 @@ plugins {
     )
 }
 
-val sdl = tasks.register<PreparePickerSdlTask>("preparePickerSdl") {
-    nativeDirectory.set(rootProject.layout.projectDirectory.dir("native-compose"))
-}
-tasks.withType<BuildDesktopNativeTask>().configureEach {
-    dependsOn(sdl)
-    additionalSourceDirs.from(sdl.flatMap { it.sourceDirectory })
-}
-
 rachel {
     multiplatform {
         nativeDesktopTarget = true
 
         interop {
+            val sdl = upstreamSource("sdl")
+            desktop {
+                cpp(sdl)
+            }
             native {
                 cpp("sdl3") {
                     dependencyFiles = files()
-                    includeDirs(nativeBridge.sdlSourceDirectory.get().dir("include").asFile.path)
+                    includeDirs(sdl.dir("include").asFile)
                 }
             }
         }

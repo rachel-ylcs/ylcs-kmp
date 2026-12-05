@@ -24,9 +24,14 @@ dependencyResolutionManagement {
 rootProject.name = "rachel-build-logic"
 
 apply(from = "../gradle/wrapper/check-version.settings.gradle.kts")
+apply(from = "gradle/adaptation-publications.settings.gradle.kts")
 
 include(
     "public-plugin",
     "repository-conventions",
-    "native-bridge"
+    "native-bridge",
+    "adaptation-registry",
+    "adaptation-plugin",
+    "harmony-bridge",
+    "kar-release"
 )

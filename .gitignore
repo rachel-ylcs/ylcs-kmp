@@ -43,6 +43,7 @@ ylcs-app/config/secret/
 **/config.json
 *.properties
 !**/gradle-wrapper.properties
+!/build-logic/verification/kar/gradle.properties
 
 # 文档
 ylcs-docs/docs/overrides/*

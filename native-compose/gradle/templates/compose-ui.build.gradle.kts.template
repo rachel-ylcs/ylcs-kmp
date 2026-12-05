@@ -1,6 +1,7 @@
 @file:Suppress("warnings")
 
 import groovy.json.JsonSlurper
+import love.yinlin.adaptation.loadAdaptation
 import org.gradle.api.artifacts.VersionCatalogsExtension
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
@@ -9,6 +10,7 @@ import org.gradle.jvm.tasks.Jar
 import org.jetbrains.dokka.gradle.DokkaExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+import org.jetbrains.kotlin.gradle.plugin.KotlinPublicationFormat
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 import org.jetbrains.kotlin.gradle.plugin.mpp.TestExecutable
 import org.jetbrains.kotlin.konan.target.Family
@@ -20,6 +22,7 @@ plugins {
     alias(libs.plugins.composeCompiler) apply false
     alias(libs.plugins.dokka) apply false
     id("love.yinlin.native-dokka") apply false
+    id("love.yinlin.adaptation") apply false
     id("love.yinlin.native-vendor-diagnostics") apply false
 }
 
@@ -31,7 +34,10 @@ val dokkaBuild = providers.gradleProperty("rachel.dokka").orNull == "true"
 val buildDirectory = generation.resolve(if (dokkaBuild) "build/dokka/compose-ui" else "build/compose-ui")
 val composeVersion = extensions.getByType<VersionCatalogsExtension>().named("libs").findVersion("cmp").get().requiredVersion
 val kotlinLanguage = KotlinVersion.fromVersion(libs.versions.kotlin.get().split('.').take(2).joinToString("."))
-val portVersion = extensions.getByType<VersionCatalogsExtension>().named("libs").findVersion("rachel").get().requiredVersion + "-cmp-" + composeVersion
+val publishKar = providers.gradleProperty("rachel.adaptation.publish").orNull == "true"
+val portVersion = if (publishKar) gradle.extensions.extraProperties.get("rachel.adaptation.native.version") as String
+else libs.versions.rachel.get() + "-cmp-" + composeVersion
+val repositoryDirectory = generation.resolve(if (publishKar) "build/kar-host/compose" else "build/compose-ui/repository")
 val hostTarget = when (HostManager.host.name) {
     "mingw_x64" -> "windows"
     "linux_x64" -> "linux"
@@ -47,6 +53,7 @@ subprojects {
     // KLIB module identities follow upstream; Maven publication coordinates remain independent.
     val module = modules[name] as Map<*, *>
     val upstreamGroup = (module["upstreamGroup"] ?: "org.jetbrains.compose.${module["family"] ?: "ui"}") as String
+    val adaptation = loadAdaptation(nativeDirectory.parentFile.resolve("ylcs-adaptation/$upstreamGroup.$name"), "$upstreamGroup:$name", "native")
     group = upstreamGroup
     version = portVersion
     layout.buildDirectory.set(buildDirectory.resolve(name))
@@ -55,13 +62,14 @@ subprojects {
         apply(plugin = "love.yinlin.native-dokka")
         extensions.configure<DokkaExtension> {
             modulePath.set("native-compose/${project.name}")
-            dokkaPublications.named("html") { moduleName.set("Native Compose / ${project.name}") }
+            dokkaPublications.named("html") { moduleName.set("Native Compose ${project.name}") }
         }
     }
 
     plugins.withId("org.jetbrains.kotlin.multiplatform") {
         apply(plugin = "love.yinlin.native-vendor-diagnostics")
         extensions.configure<KotlinMultiplatformExtension> {
+            if (publishKar) publishing.publicationFormat.set(KotlinPublicationFormat.KOTLIN_ARCHIVE)
             jvmToolchain(__JAVA_VERSION__)
             compilerOptions {
                 languageVersion.set(kotlinLanguage)
@@ -98,7 +106,6 @@ subprojects {
                     getByName("${target}Test").dependsOn(nativeTest)
                 }
                 if (selectedSources != null) {
-                    val adaptation = nativeDirectory.resolve("adaptation/${module["adaptation"] ?: "${upstreamGroup}_${project.name}"}")
                     val adaptationFragments = module["adaptationSourceSets"] as? Map<*, *> ?: emptyMap<String, String>()
                     configureEach {
                         val upstream = selectedSources[name] as? List<*> ?: emptyList<String>()
@@ -106,6 +113,7 @@ subprojects {
                         // Preserve upstream metadata boundaries without extra maintained directories.
                         val physical = adaptationFragments[name] as? String ?: name
                         if (name !in adaptationFragments.values || name in adaptationFragments) kotlin.srcDir(adaptation.resolve("src/$physical/kotlin"))
+                        if (name == "nativeMain") kotlin.srcDir(adaptation.resolve("src/nativeDesktopMain/kotlin"))
                     }
                 }
             }
@@ -117,11 +125,11 @@ subprojects {
             repositories {
                 maven {
                     name = "NativeVerification"
-                    url = uri(generation.resolve("build/compose-ui/repository"))
+                    url = uri(repositoryDirectory)
                 }
             }
             publications.withType<MavenPublication>().configureEach {
-                groupId = (module["group"] ?: sourceMetadata["group"]) as String
+                groupId = if (publishKar) "love.yinlin.adaptation.native.$upstreamGroup" else (module["group"] ?: sourceMetadata["group"]) as String
                 pom {
                     name.set("Rachel Native ${project.name}")
                     description.set("Native desktop adaptation of Compose ${project.name}; modified by Rachel")
@@ -154,7 +162,7 @@ subprojects {
             else if (module["sourceRepository"] == "resources") generation.resolve("resources/workspace/LICENSE.txt")
             else rootDir.resolve("../LICENSE.txt")
             from(sourceLicense) { into("META-INF/licenses") }
-            from(listOf(generation.resolve("metadata/compose.json"), nativeDirectory.resolve("adaptation/provenance/compose-origins.json"))) {
+            from(listOf(generation.resolve("metadata/compose.json"), nativeDirectory.parentFile.resolve("native-compose/upstream/compose-origins.json"))) {
                 into("META-INF/provenance")
             }
         }
@@ -165,7 +173,7 @@ tasks.register("publishHostToVerificationRepository") {
     group = "publishing"
     for (module in modules.keys) {
         dependsOn(":$module:publishKotlinMultiplatformPublicationToNativeVerificationRepository")
-        dependsOn(":$module:publish${hostTarget.replaceFirstChar(Char::uppercase)}PublicationToNativeVerificationRepository")
+        if (!publishKar) dependsOn(":$module:publish${hostTarget.replaceFirstChar(Char::uppercase)}PublicationToNativeVerificationRepository")
     }
 }
 

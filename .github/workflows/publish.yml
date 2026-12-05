@@ -1,6 +1,7 @@
 name: Publish
 
 on:
+  workflow_dispatch:
   push:
     tags:
       - 'maven*'
@@ -48,17 +49,19 @@ jobs:
           msvc: 'true'
           native-tools: 'true'
 
-      - name: Prepare owned host KLIB publications
+      - name: Stage owned host KAR fragments
         run: |
-          bash ./gradlew :native-compose:publishHost --no-configuration-cache --build-cache \
+          bash ./gradlew :native-compose:stageNativeRelease --no-configuration-cache --build-cache \
             --max-workers=${{ matrix.workers }} --stacktrace \
-            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process
+            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process \
+            -Prachel.adaptation.publish=true -Pkotlin.allowIncompleteKotlinArchivePublication=true \
+            -Pkotlin.native.enableKlibsCrossCompilation=false
 
       - name: Upload owned host publications
         uses: actions/upload-artifact@v7
         with:
-          name: native-compose-maven-${{ matrix.target }}
-          path: ${{ steps.setup.outputs.native-generation }}/build/repository/
+          name: adaptation-native-kar-${{ matrix.target }}
+          path: ${{ steps.setup.outputs.native-generation }}/build/kar-host/repository/
           if-no-files-found: error
 
       - name: Build Windows Native Libraries
@@ -79,9 +82,14 @@ jobs:
             ylcs-module/compose/components/webview/build/nativeCpp/windows/lib/librachel_webview.a
           if-no-files-found: error
 
+  harmony-libraries:
+    uses: ./.github/workflows/open-harmony.yml
+    with:
+      stage-release: true
+
   publish:
     name: Upload Libraries and Plugins to Maven Central for Manual Release
-    needs: native-libraries
+    needs: [native-libraries, harmony-libraries]
     runs-on: macos-26
     steps:
       - name: Checkout Code
@@ -108,17 +116,55 @@ jobs:
       - name: Download owned host publications
         uses: actions/download-artifact@v8
         with:
-          pattern: native-compose-maven-*
-          path: host-publications
+          pattern: adaptation-native-kar-*
+          path: vendor/release/hosts
 
-      - name: Assemble and verify the complete three-target Native repository
-        id: assemble
+      - name: Download verified OpenHarmony KARs
+        uses: actions/download-artifact@v8
+        with:
+          name: adaptation-harmony-kar
+          path: vendor/release/harmony
+
+      - name: Download the OpenHarmony Core archive fragment
+        uses: actions/download-artifact@v8
+        with:
+          name: framework-core-harmony-kar
+          path: vendor/release/framework-harmony
+
+      - name: Assemble and verify the complete three-target Native KARs
         run: |
-          bash ./gradlew -p build-logic :repository-conventions:assembleNativeRepository \
-            --no-configuration-cache --build-cache --max-workers=1 --stacktrace
-          printf 'generation=%s\n' "$(jq -er '.directory' vendor/native-compose/current.json)" >> "$GITHUB_OUTPUT"
+          bash ./gradlew -p build-logic :kar-release:mergeKarRepository \
+            --no-configuration-cache --build-cache --max-workers=1 --stacktrace \
+            "-Padaptation.kar.fragments=$PWD/vendor/release/hosts/adaptation-native-kar-mingw_x64,$PWD/vendor/release/hosts/adaptation-native-kar-linux_x64,$PWD/vendor/release/hosts/adaptation-native-kar-macos_arm64" \
+            -Padaptation.kar.targets=mingwX64:mingw_x64,linuxX64:linux_x64,macosArm64:macos_arm64 \
+            "-Padaptation.kar.destination=$PWD/vendor/release/native"
 
-      - name: Upload Native Compose and public Gradle plugins
+      - name: Verify the publication importer using a local Maven repository
+        run: |
+          bash ./gradlew -p build-logic :repository-conventions:publishAllPublicationsToReleaseVerificationRepository \
+            "-Padaptation.publishing.repositories=$PWD/vendor/release/native,$PWD/vendor/release/harmony" \
+            --no-configuration-cache --build-cache --max-workers=1
+
+      - name: Compile against the assembled Native Maven repository
+        run: |
+          bash ./gradlew -p build-logic/verification/kar :global-consumer:verifyReleaseKar \
+            -Pkar.platform=native -Pkar.role=release "-Pkar.run=publish-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            "-Pkar.releaseRepository=$PWD/vendor/release/native" --no-configuration-cache --build-cache --max-workers=1
+
+      - name: Stage Core and assemble its Apple and OpenHarmony variants
+        run: |
+          bash ./gradlew :ylcs-module:core:publishKotlinMultiplatformPublicationToFrameworkBaseRepository \
+            -Prachel.adaptation.publish=true "-Padaptation.framework.baseRepository=$PWD/vendor/release/framework-base" \
+            --no-configuration-cache --build-cache --max-workers=1
+          base=$(find vendor/release/framework-base -type f -name 'core-*.kar.xz')
+          harmony=$(find vendor/release/framework-harmony -type f -name 'core-*.kar.xz')
+          test -f "$base" && test -f "$harmony"
+          bash ./gradlew -p build-logic :kar-release:mergeFrameworkKar --no-daemon --max-workers=1 \
+            "-Padaptation.framework.base=$PWD/$base" "-Padaptation.framework.harmony=$PWD/$harmony" \
+            "-Padaptation.framework.output=$PWD/vendor/release/framework-complete"
+
+      - name: Upload Native Compose, OpenHarmony and public Gradle plugins
+        if: startsWith(github.ref, 'refs/tags/maven')
         env:
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
@@ -129,11 +175,15 @@ jobs:
           bash ./gradlew -p build-logic \
             :repository-conventions:publishToMavenCentral \
             :native-bridge:publishToMavenCentral \
+            :harmony-bridge:publishToMavenCentral \
+            :adaptation-registry:publishToMavenCentral \
+            :adaptation-plugin:publishToMavenCentral \
             :public-plugin:publishToMavenCentral \
-            -Pnative.publishing.repository=${{ steps.assemble.outputs.generation }}/build/assembled-repository \
+            "-Padaptation.publishing.repositories=$PWD/vendor/release/native,$PWD/vendor/release/harmony" \
             --no-configuration-cache --build-cache --max-workers=1 --stacktrace
 
       - name: Upload framework libraries
+        if: startsWith(github.ref, 'refs/tags/maven')
         env:
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
@@ -145,6 +195,7 @@ jobs:
         run: |
           test -s ylcs-module/compose/components/media/build/nativeCpp/windows/lib/librachel_audio.a
           test -s ylcs-module/compose/components/webview/build/nativeCpp/windows/lib/librachel_webview.a
-          bash ./gradlew publishToMavenCentral --no-configuration-cache \
+          bash ./gradlew publishToMavenCentral --no-configuration-cache -Prachel.adaptation.publish=true \
+            "-Padaptation.framework.complete=$PWD/vendor/release/framework-complete" \
             -x :ylcs-module:compose:components:media:buildWindowsNative \
             -x :ylcs-module:compose:components:webview:buildWindowsNative

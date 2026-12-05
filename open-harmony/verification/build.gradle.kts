@@ -3,12 +3,16 @@
 
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.configureOrCreate
+import org.jetbrains.kotlin.gradle.plugin.KotlinPublicationFormat
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
+import org.jetbrains.kotlin.gradle.plugin.mpp.archive.AssembleKotlinArchiveTask
 import org.jetbrains.kotlin.gradle.plugin.NATIVE_COMPILER_PLUGIN_CLASSPATH_CONFIGURATION_NAME
 import org.jetbrains.kotlin.gradle.targets.android.internal.InternalKotlinTargetPreset
 import org.jetbrains.kotlin.gradle.tasks.KotlinNativeCompile
 import org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink
 import org.gradle.api.artifacts.component.ModuleComponentSelector
+import love.yinlin.adaptation.loadAdaptation
+import love.yinlin.gradle.BuildDefaults
 
 buildscript {
     val kotlin = gradle.extensions.extraProperties.get("rachel.harmony.kotlin") as String
@@ -17,6 +21,7 @@ buildscript {
     val mirror = gradle.extensions.extraProperties.get("rachel.harmony.mirror") as? String
     repositories {
         mirror?.let { maven("$it/central") }
+        google()
         mavenCentral()
         gradlePluginPortal()
     }
@@ -29,9 +34,15 @@ buildscript {
         classpath("org.jetbrains.compose:compose-gradle-plugin:$compose")
         classpath(files(workspace.resolve("kotlin-native-utils.jar")))
     }
+    configurations.classpath { exclude(group = "org.jetbrains.kotlin", module = "kotlin-native-utils") }
 }
 
-plugins { idea }
+plugins {
+    idea
+    id("love.yinlin.adaptation") apply false
+    id("love.yinlin.harmony-bridge") apply false
+    id("love.yinlin.rachel") apply false
+}
 
 val workspace = gradle.extensions.extraProperties.get("rachel.harmony.workspace") as File
 val konanData = gradle.extensions.extraProperties.get("rachel.harmony.konanData") as File
@@ -95,6 +106,9 @@ val composeModules = setOf("compose-runtime", "runtime-saveable", "runtime-retai
     "savedstate-compose", "navigationevent-compose", "navigation3-runtime", "lifecycle-viewmodel-navigation3", "application")
 val composeRuntimeAliases = mapOf("runtime" to "compose-runtime", "runtime-saveable" to "runtime-saveable")
 val cmpVersion = gradle.extensions.extraProperties.get("rachel.harmony.cmp") as String
+val publishPorts = providers.gradleProperty("rachel.adaptation.publish").orNull == "true"
+val portVersion = gradle.extensions.extraProperties.get("rachel.adaptation.harmony.version") as String
+val portRepository = rootDir.resolve("../../vendor/open-harmony/release/$portVersion/repository").canonicalFile
 @Suppress("UNCHECKED_CAST")
 val composeMavenModules = gradle.extensions.extraProperties.get("rachel.harmony.composeMavenModules") as Map<String, Pair<String, String>>
 val sourceSetsByModule = mapOf(
@@ -170,6 +184,7 @@ val implementationDependencies = mapOf(
     "components-resources" to listOf("skiko")
 )
 val harmonyBuild = rootDir.parentFile.resolve("build/${rootDir.name}")
+val adaptationRoot = rootDir.parentFile.parentFile.resolve("ylcs-adaptation")
 val projectsByCoordinate = ports.entries.associate { (name, coordinate) -> coordinate to name } +
     composeRuntimeAliases.mapKeys { (artifact, _) -> "org.jetbrains.compose.runtime:$artifact" }
 layout.buildDirectory.set(harmonyBuild)
@@ -179,12 +194,50 @@ idea.module {
 
 subprojects {
     layout.buildDirectory.set(harmonyBuild.resolve(name))
-    if (name !in ports && name != "application") return@subprojects
     extra["kotlin.native.home"] = workspace.resolve("dist").absolutePath
+    pluginManager.withPlugin("love.yinlin.rachel") {
+        extensions.getByType<BuildDefaults>().apply {
+            namespace = "love.yinlin"
+            stripFirstPathSegment = true
+            languageFeatures = rootDir.resolve("../../gradle.properties").useLines { lines ->
+                lines.first { it.startsWith("rachel.kotlin.compilerArgs=") }.substringAfter('=').split(',')
+            }
+        }
+    }
+    if (name !in ports && name != "application") return@subprojects
     extra["kotlin.mpp.applyDefaultHierarchyTemplate"] = "false"
     apply(plugin = "org.jetbrains.kotlin.multiplatform")
     if (name in composeModules || name in sourceSetsByModule) apply(plugin = "org.jetbrains.kotlin.plugin.compose")
     val coordinate = ports[name]
+    if (coordinate != null && publishPorts) {
+        apply(plugin = "maven-publish")
+        extensions.configure<PublishingExtension> {
+            publications.withType<MavenPublication>().configureEach {
+                groupId = "love.yinlin.adaptation.harmony.${coordinate.substringBefore(':')}"
+                artifactId = coordinate.substringAfter(':')
+                version = portVersion
+                pom {
+                    name.set("Rachel OpenHarmony ${coordinate.substringAfter(':')}")
+                    description.set("OpenHarmony ARM64 adaptation of $coordinate")
+                    url.set("https://github.com/rachel-ylcs/ylcs-kmp")
+                    licenses {
+                        license {
+                            name.set("The Apache Software License, Version 2.0")
+                            url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
+                        }
+                    }
+                }
+            }
+            repositories.maven {
+                name = "AdaptationRelease"
+                url = uri(portRepository)
+            }
+        }
+    }
+    val adaptation = coordinate?.let { adaptationRoot.resolve(it.replace(':', '.')) }
+    if (coordinate != null && adaptation?.resolve("build.gradle.kts")?.isFile == true) {
+        loadAdaptation(adaptation, coordinate, "harmony")
+    }
     val androidxVersion = coordinate?.let(androidx::get)
     val ktor = coordinate?.startsWith("io.ktor:") == true
     if (ktor) {
@@ -215,6 +268,7 @@ subprojects {
     }
 
     extensions.configure<KotlinMultiplatformExtension> {
+        if (coordinate != null && publishPorts) publishing.publicationFormat.set(KotlinPublicationFormat.KOTLIN_ARCHIVE)
         // The patched Native utilities add the real OHOS preset to this isolated KGP.
         @Suppress("UNCHECKED_CAST")
         val preset = presetFunctions.presets.getByName("ohosArm64") as InternalKotlinTargetPreset<KotlinNativeTarget>
@@ -256,7 +310,7 @@ subprojects {
                 }
             }
             harmonyMain.dependsOn(parent)
-            harmonyMain.kotlin.srcDir(rootDir.parentFile.resolve("adaptation/io.ktor_$name/src/harmonyMain/kotlin"))
+            adaptation?.let { harmonyMain.kotlin.srcDir(it.resolve("src/harmonyMain/kotlin")) }
             ktorInterops[name]?.let { (interop, definition) ->
                 target.compilations.getByName("main").cinterops.create(interop) {
                     definitionFile.set(file(definition))
@@ -290,7 +344,7 @@ subprojects {
                 }
             }
             harmonyMain.dependsOn(parent)
-            harmonyMain.kotlin.srcDir(rootDir.parentFile.resolve("adaptation/${checkNotNull(coordinate).replace(':', '_')}/src/harmonyMain/kotlin"))
+            adaptation?.let { harmonyMain.kotlin.srcDir(it.resolve("src/harmonyMain/kotlin")) }
             if (name == "collection") harmonyMain.kotlin.srcDir(file("linuxMain"))
         }
         if (name in sourceSetsByModule) {
@@ -316,7 +370,7 @@ subprojects {
             }
             var upstream = sourceSets.getByName("commonMain") {
                 if (module == "animation-graphics") {
-                    kotlin.srcDir(rootDir.parentFile.resolve("adaptation/org.jetbrains.compose.animation_animation-graphics/src/commonMain/kotlin"))
+                    kotlin.srcDir(adaptationRoot.resolve("org.jetbrains.compose.animation.animation-graphics/src/commonMain/kotlin"))
                 }
                 dependencies {
                     val apiProjects = apiDependencies[module].orEmpty()
@@ -347,13 +401,13 @@ subprojects {
                     if (module == "components-resources" && name == "nativeMain") {
                         kotlin.exclude("org/jetbrains/compose/resources/ResourceLock.native.kt",
                             "org/jetbrains/compose/resources/vector/xmldom/DomXmlParser.kt")
-                        kotlin.srcDir(rootDir.parentFile.resolve("adaptation/org.jetbrains.compose.components_components-resources/src/nativeMain/kotlin"))
+                        kotlin.srcDir(adaptationRoot.resolve("org.jetbrains.compose.components.components-resources/src/harmonyNativeMain/kotlin"))
                     }
                 }
             }
             sourceSets.getByName("harmonyMain") {
                 dependsOn(upstream)
-                kotlin.srcDir(rootDir.parentFile.resolve("adaptation/${checkNotNull(coordinate).replace(':', '_')}/src/harmonyMain/kotlin"))
+                adaptation?.let { kotlin.srcDir(it.resolve("src/harmonyMain/kotlin")) }
             }
         }
         target.compilations.getByName("main").defaultSourceSet.dependsOn(harmonyMain)
@@ -371,6 +425,53 @@ subprojects {
         group = "love.yinlin.harmony.port"
         tasks.named<KotlinNativeCompile>("compileKotlinOhosArm64") {
             compilerOptions.moduleName.set(coordinate)
+        }
+    }
+}
+
+if (publishPorts) {
+    tasks.register<WriteProperties>("publishPortsToReleaseRepository") {
+        group = "publishing"
+        description = "Stage all OpenHarmony port KARs and their version identity"
+        @Suppress("UNCHECKED_CAST")
+        val ktorModules = gradle.extensions.extraProperties.get("rachel.harmony.ktorModules") as List<String>
+        check(ports.keys.containsAll(ktorModules.map { it.substringAfterLast('/') })) { "Prepare the full OpenHarmony source set before staging a release" }
+        dependsOn(ports.keys.map { ":$it:publishKotlinMultiplatformPublicationToAdaptationReleaseRepository" })
+        destinationFile.fileValue(portRepository.resolve("adaptation-release.properties"))
+        property("platform", "harmony")
+        property("version", portVersion)
+        property("sha256", gradle.extensions.extraProperties.get("rachel.adaptation.harmony.sha256") as String)
+        property("modules", ports.values.map { "love.yinlin.adaptation.harmony.$it" }.sorted().joinToString(","))
+    }
+}
+
+if (providers.gradleProperty("rachel.adaptation.framework.fragment").orNull == "true") {
+    val rachelVersion = libs.versions.rachel.get()
+    val fragmentRepository = rootDir.resolve("../../vendor/release/framework-harmony").canonicalFile
+    project(":ylcs-module:core") {
+        val core = this
+        gradle.projectsEvaluated {
+            core.tasks.named<AssembleKotlinArchiveTask>("assembleKotlinArchive") {
+                val owned = archiveContents.get().filter { entry ->
+                    val path = entry.pathPrefix.get()
+                    path == "platform/ohosArm64" || path.startsWith("cinterop/ohosArm64/") || path.startsWith("resources/ohosArm64")
+                }
+                check(owned.any { it.pathPrefix.get() == "platform/ohosArm64" }) { "Missing the OpenHarmony compiler output for $path" }
+                archiveContents.set(owned)
+                targetsCrossCompilationChecks.set(emptyList())
+                targetsNotPublishableOnCurrentHost.set(emptySet())
+            }
+            core.extensions.configure<PublishingExtension> {
+                publications.named<MavenPublication>("kotlinMultiplatform") {
+                    groupId = "love.yinlin"
+                    artifactId = "core"
+                    version = rachelVersion
+                }
+                repositories.maven {
+                    name = "HarmonyFrameworkFragment"
+                    url = uri(fragmentRepository)
+                }
+            }
         }
     }
 }

@@ -22,8 +22,8 @@ internal object SkikoApplicationDependencies {
         }
         else {
             val module = bridge.redirects.getByName("skiko-core").module.get().split(':')
-            for ((target, suffix) in NativeRuntimeAttributes.artifactSuffixes) application.runtime(target) {
-                artifacts.put("${module[0]}:${module[1]}-$suffix:${module[2]}:icudtl-text@dat", "icudtl.dat")
+            for (target in NativeRuntimeAttributes.artifactSuffixes.keys) application.runtime(target) {
+                artifacts.put("${module[0]}:${module[1]}:${module[2]}:icudtl-text@dat", "icudtl.dat")
             }
         }
     }

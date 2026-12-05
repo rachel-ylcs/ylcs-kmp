@@ -5,17 +5,22 @@ import java.io.File
 
 internal class SourcePatches(private val nativeDirectory: File) {
     private val configuration = nativeDirectory.resolve("upstream/patches/manifest.json").sourceJson()
-    val manifest = configuration.filterKeys { it != "schema" }.mapValues { (name, value) ->
-        if (name == "maven") value.sourceObject().mapValues { (_, patch) -> describe(patch.sourceObject()) }
-        else describe(value.sourceObject())
+    val manifest by lazy {
+        configuration.filterKeys { it != "schema" }.mapValues { (name, value) ->
+            if (name == "maven") value.sourceObject().mapValues { (_, patch) -> describe(patch.sourceObject()) }
+            else describe(value.sourceObject())
+        }
     }
+
+    fun entry(name: String): SourceObject = describe(configuration.getValue(name).sourceObject())
 
     private fun describe(specification: SourceObject): SourceObject = specification + ("sha256" to file(specification).sourceHash())
 
     fun file(specification: SourceObject): File {
         val name = specification["file"] as String
         sourceRelativePath(name)
-        val file = nativeDirectory.resolve("upstream/patches/$name")
+        val file = if (name.startsWith("ylcs-adaptation/")) checkedSourcePath(nativeDirectory.parentFile, nativeDirectory.parentFile.resolve(name))
+        else nativeDirectory.resolve("upstream/patches/$name")
         check(file.isFile) { "Missing source patch: $file" }
         check(specification["sha256"] == null || file.sourceHash() == specification["sha256"]) { "Source patch changed during preparation: $file" }
         return file

@@ -13,3 +13,4 @@
 
 native-compose/upstream/patches/*.patch text eol=lf whitespace=-blank-at-eol
 open-harmony/upstream/patches/*.patch text eol=lf whitespace=-blank-at-eol
+ylcs-adaptation/**/patch/**/*.patch text eol=lf whitespace=-blank-at-eol

@@ -1,5 +1,6 @@
 package love.yinlin.nativebridge
 
+import love.yinlin.adaptation.localAdaptation
 import love.yinlin.nativebinary.NativeReleaseSymbols
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -155,6 +156,27 @@ class NativeBridgePlugin : Plugin<Project> {
                 substitutions.all {
                     val dependency = this
                     val requested = dependency.requested as? ModuleComponentSelector ?: return@all
+                    val target = configuration.attributes.getAttribute(targetAttribute)
+                    val platform = configuration.attributes.getAttribute(KotlinPlatformType.attribute)
+                    val participants = when {
+                        target != null -> setOf(target)
+                        metadataTargets[configuration.name] != null -> metadataTargets.getValue(configuration.name)
+                        metadataSourceSets[configuration.name] != null -> {
+                            val source = metadataSourceSets.getValue(configuration.name)
+                            kotlin.targets.filter { it.platformType != KotlinPlatformType.common && it.compilations.any { compilation -> source in compilation.allKotlinSourceSets } }
+                                .map { (it as? KotlinNativeTarget)?.konanTarget?.name ?: it.platformType.name }.toSet()
+                        }
+                        platform == KotlinPlatformType.common -> kotlin.targets.filter { it.platformType != KotlinPlatformType.common }
+                            .map { (it as? KotlinNativeTarget)?.konanTarget?.name ?: it.platformType.name }.toSet()
+                        else -> emptySet()
+                    }
+                    val coordinate = "${requested.group}:${requested.module}"
+                    val local = if (participants.all { it in NativeRuntimeAttributes.artifactSuffixes }) project.gradle.localAdaptation(coordinate, participants) else null
+                    if (local != null) {
+                        NativeVersionSelection.validate(requested, local.version, coordinate)
+                        dependency.useTarget(local.selector(substitutions::project), "Local Native adaptation of $coordinate")
+                        return@all
+                    }
                     val portRules = bridge.redirects.filter { it.matchesPort(requested.group, requested.module) }
                     if (portRules.isNotEmpty()) {
                         require(portRules.size == 1) { "Ambiguous Native ports for ${requested.displayName}" }
@@ -162,32 +184,10 @@ class NativeBridgePlugin : Plugin<Project> {
                         NativeVersionSelection.validate(requested, rule.module.get().substringAfterLast(':'), "${rule.name} / published Native port")
                         return@all
                     }
-                    val target = configuration.attributes.getAttribute(targetAttribute)
-                    val platform = configuration.attributes.getAttribute(KotlinPlatformType.attribute)
                     val rules = bridge.redirects.filter { rule ->
-                        rule.matchesUpstream(requested.group, requested.module, target) && when {
-                            target != null -> target in rule.targets.get()
-                            metadataTargets[configuration.name] != null ->
-                                metadataTargets.getValue(configuration.name).all { it in rule.metadataTargets.get() }
-                            metadataSourceSets[configuration.name] != null -> {
-                                val sourceSet = metadataSourceSets.getValue(configuration.name)
-                                val participants = kotlin.targets.filter { target ->
-                                    target.platformType != KotlinPlatformType.common && target.compilations.any { sourceSet in it.allKotlinSourceSets }
-                                }
-                                participants.isNotEmpty() && participants.all {
-                                    it is KotlinNativeTarget && it.konanTarget.name in rule.metadataTargets.get()
-                                }
-                            }
-                            platform == KotlinPlatformType.common -> {
-                                // Shared metadata may be replaced only when the replacement covers
-                                // every participant. Mixed JVM/Android/common graphs stay official.
-                                val participants = kotlin.targets.filter { it.platformType != KotlinPlatformType.common }
-                                participants.isNotEmpty() && participants.all {
-                                    it is KotlinNativeTarget && it.konanTarget.name in rule.metadataTargets.get()
-                                }
-                            }
-                            else -> false
-                        }
+                        rule.matchesUpstream(requested.group, requested.module, target) &&
+                            if (target != null) target in rule.targets.get()
+                            else participants.isNotEmpty() && rule.metadataTargets.get().containsAll(participants)
                     }
                     if (rules.isEmpty()) return@all
                     require(rules.size == 1) { "Ambiguous Native redirects for ${requested.displayName} in ${configuration.name}" }

@@ -2,6 +2,7 @@ import java.util.Properties
 
 val directory = checkNotNull(buildscript.sourceFile).parentFile.parentFile
 apply(from = directory.resolve("gradle/workspace.settings.gradle.kts"))
+apply(from = directory.resolve("../build-logic/gradle/adaptation-publications.settings.gradle.kts"))
 
 val vendor = directory.parentFile.resolve("vendor/open-harmony")
 val catalog = directory.parentFile.resolve("libs.versions.toml").readText()
@@ -52,6 +53,20 @@ val ktorModules = listOf(
     "ktor-client/ktor-client-plugins/ktor-client-content-negotiation",
     "ktor-client/ktor-client-plugins/ktor-client-encoding", "ktor-client/ktor-client-plugins/ktor-client-websockets"
 )
+val composeModules = listOf("ui-util", "ui-geometry", "ui-unit", "ui-graphics", "ui-text", "ui-skiko", "ui-backhandler", "ui")
+    .associateWith { "ui" } + mapOf(
+        "foundation-layout" to "foundation",
+        "animation-core" to "animation",
+        "animation" to "animation",
+        "animation-graphics" to "animation",
+        "foundation" to "foundation"
+    )
+val mavenPorts = androidx.keys + listOf("atomicfu", "kotlinx-coroutines-core", "kotlinx-coroutines-test", "kotlinx-io-bytestring",
+    "kotlinx-io-core", "kotlinx-serialization-core", "kotlinx-serialization-json", "kotlinx-serialization-json-io", "kotlinx-datetime")
+    .map { "org.jetbrains.kotlinx:$it" } + ktorModules.map { "io.ktor:${it.substringAfterLast('/')}" } +
+    composeModules.map { (name, group) -> "org.jetbrains.compose.$group:$name" } +
+    composeMavenModules.map { (name, upstream) -> "${upstream.first}:$name" } +
+    listOf("org.jetbrains.skiko:skiko", "org.jetbrains.compose.components:components-resources")
 
 gradle.extensions.extraProperties.apply {
     set("rachel.harmony.directory", directory)
@@ -67,14 +82,11 @@ gradle.extensions.extraProperties.apply {
     set("rachel.harmony.mbedtls", version("mbedtls"))
     set("rachel.harmony.skiko", version("skiko"))
     set("rachel.harmony.cmp", version("cmp"))
-    set("rachel.harmony.composeModules", listOf("ui-util", "ui-geometry", "ui-unit", "ui-graphics", "ui-text", "ui-skiko", "ui-backhandler", "ui")
-        .associateWith { "ui" } + mapOf(
-            "foundation-layout" to "foundation",
-            "animation-core" to "animation",
-            "animation" to "animation",
-            "animation-graphics" to "animation",
-            "foundation" to "foundation"
-        ))
+    set("rachel.harmony.composeModules", composeModules)
+    set("rachel.harmony.mavenPorts", mavenPorts.associateWith { it } + mapOf(
+        "org.jetbrains.compose.runtime:runtime" to "androidx.compose.runtime:runtime",
+        "org.jetbrains.compose.runtime:runtime-saveable" to "androidx.compose.runtime:runtime-saveable",
+    ))
     set("rachel.harmony.composeMavenModules", composeMavenModules)
     set("rachel.harmony.ktorModules", ktorModules)
     set("rachel.harmony.mirror", localProperties.getProperty("mirror")?.trimEnd('/'))

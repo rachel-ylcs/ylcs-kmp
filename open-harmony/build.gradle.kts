@@ -34,6 +34,7 @@ val sdk = gradle.extensions.extraProperties.let {
 val workspace = gradle.extensions.extraProperties.get("rachel.harmony.workspace") as File
 val harmonyVendor = gradle.extensions.extraProperties.get("rachel.harmony.vendor") as File
 val repositoryRoot = rootDir.parentFile
+val adaptationRoot = repositoryRoot.resolve("ylcs-adaptation")
 val upstream = UpstreamSources.directory(repositoryRoot)
 val dist = workspace.resolve("dist")
 val windows = System.getProperty("os.name").startsWith("Windows", ignoreCase = true)
@@ -42,6 +43,7 @@ val konanData = gradle.extensions.extraProperties.get("rachel.harmony.konanData"
 val offline = gradle.startParameter.isOffline
 
 if (sdk != null) {
+    fun adaptationPatch(module: String, name: String) = adaptationRoot.resolve("$module/patch/harmony/$name.patch")
     val extras = gradle.extensions.extraProperties
     @Suppress("UNCHECKED_CAST")
     val androidx = extras.get("rachel.harmony.androidx") as Map<String, String>
@@ -50,22 +52,22 @@ if (sdk != null) {
         mirror?.let { maven("$it/google") }
         google()
     }
-    fun prepareKotlinx(key: String, repo: String, trees: List<String>, tagPrefix: String = "", patchName: String? = null) =
+    fun prepareKotlinx(key: String, repo: String, trees: List<String>, tagPrefix: String = "", sourcePatch: File? = null) =
         tasks.register<PrepareGitSources>("prepare${key.replaceFirstChar(Char::uppercaseChar)}") {
             val version = extras.get("rachel.harmony.$key") as String
             repository.set("Kotlin/$repo")
             tag.set("$tagPrefix$version")
             sourceTrees.set(trees)
-            patchName?.let { patch.set(layout.projectDirectory.file("upstream/patches/$it.patch")) }
+            sourcePatch?.let { patch.fileValue(it) }
             destination.fileValue(harmonyVendor.resolve("kotlinx-sources/$key-$version"))
             repositoryDirectory.fileValue(repositoryRoot)
             offlineMode.set(offline)
         }
-    val prepareAtomicfu = prepareKotlinx("atomicfu", "kotlinx-atomicfu", listOf("atomicfu"), patchName = "atomicfu-ohos-arm64")
-    val prepareCoroutines = prepareKotlinx("coroutines", "kotlinx.coroutines", listOf("kotlinx-coroutines-core", "kotlinx-coroutines-test"), patchName = "coroutines-kotlin")
-    val prepareIo = prepareKotlinx("io", "kotlinx-io", listOf("core", "bytestring"), patchName = "io-ohos-arm64")
+    val prepareAtomicfu = prepareKotlinx("atomicfu", "kotlinx-atomicfu", listOf("atomicfu"), sourcePatch = adaptationPatch("org.jetbrains.kotlinx.atomicfu", "atomicfu-ohos-arm64"))
+    val prepareCoroutines = prepareKotlinx("coroutines", "kotlinx.coroutines", listOf("kotlinx-coroutines-core", "kotlinx-coroutines-test"), sourcePatch = adaptationPatch("org.jetbrains.kotlinx.kotlinx-coroutines-core", "coroutines-kotlin"))
+    val prepareIo = prepareKotlinx("io", "kotlinx-io", listOf("core", "bytestring"), sourcePatch = adaptationPatch("org.jetbrains.kotlinx.kotlinx-io-core", "io-ohos-arm64"))
     val prepareSerialization = prepareKotlinx("serialization", "kotlinx.serialization", listOf("core", "formats/json", "formats/json-io"), "v")
-    val prepareDatetime = prepareKotlinx("datetime", "kotlinx-datetime", listOf("core"), "v", "datetime-ohos-arm64")
+    val prepareDatetime = prepareKotlinx("datetime", "kotlinx-datetime", listOf("core"), "v", adaptationPatch("org.jetbrains.kotlinx.kotlinx-datetime", "datetime-ohos-arm64"))
     val prepareKotlinxSources = tasks.register("prepareKotlinxSources") {
         group = "open harmony"
         description = "Prepare catalog-selected kotlinx libraries for ohosArm64"
@@ -80,7 +82,7 @@ if (sdk != null) {
         repository.set("ktorio/ktor")
         tag.set(ktorVersion)
         sourceTrees.set(ktorModules)
-        patch.set(layout.projectDirectory.file("upstream/patches/ktor-ohos-arm64.patch"))
+        patch.fileValue(adaptationPatch("io.ktor.ktor-utils", "ktor-ohos-arm64"))
         destination.fileValue(harmonyVendor.resolve("ktor-sources/$ktorVersion"))
         repositoryDirectory.fileValue(repositoryRoot)
         offlineMode.set(offline)
@@ -144,7 +146,7 @@ if (sdk != null) {
         tag.set("v$cmp")
         sparsePaths.set(composeTrees)
         sourceTrees.set(composeTrees + "LICENSE.txt")
-        patch.set(layout.projectDirectory.file("upstream/patches/compose-ui-ohos-arm64.patch"))
+        patch.fileValue(adaptationPatch("org.jetbrains.compose.ui.ui", "compose-ui-ohos-arm64"))
         destination.fileValue(harmonyVendor.resolve("compose-ui-sources/$cmp"))
         repositoryDirectory.fileValue(repositoryRoot)
         offlineMode.set(offline)
@@ -162,7 +164,7 @@ if (sdk != null) {
             upstreamGroup.set(groupId)
             module.set(name)
             version.set(release)
-            if (name == "adaptive-navigation3") patch.set(layout.projectDirectory.file("upstream/patches/adaptive-navigation3-ohos-arm64.patch"))
+            if (name == "adaptive-navigation3") patch.fileValue(adaptationPatch("org.jetbrains.compose.material3.adaptive.adaptive-navigation3", "adaptive-navigation3-ohos-arm64"))
             destination.fileValue(harmonyVendor.resolve("compose-maven-sources/$release/$name"))
         }
     }
@@ -178,12 +180,13 @@ if (sdk != null) {
         description = "Prepare the catalog-selected Skiko release for ohosArm64"
         version.set(skikoVersion)
         repositoryDirectory.fileValue(repositoryRoot)
-        patch.set(layout.projectDirectory.file("upstream/patches/skiko-ohos-arm64.patch"))
+        patch.fileValue(adaptationPatch("org.jetbrains.skiko.skiko", "skiko-ohos-arm64"))
         destination.fileValue(skikoSources)
         offlineMode.set(offline)
     }
-    val skikoAdaptation = file("adaptation/org.jetbrains.skiko_skiko")
-    val vulkanWindowSource = repositoryRoot.resolve("native-compose/adaptation/org.jetbrains.skiko_skiko/src/linuxMain/cpp/LinuxVulkanWindow.cc")
+    val skikoAdaptation = adaptationRoot.resolve("org.jetbrains.skiko.skiko")
+    val vulkanWindowSource = skikoAdaptation.resolve("src/linuxMain/cpp/LinuxVulkanWindow.cc")
+    val skiaBuilder = file("gradle/ports/build_skia.py")
     val skikoBuild = layout.buildDirectory.dir("skia/$skikoVersion").get().asFile
     val buildSkiko = tasks.register<Exec>("buildSkiko") {
         group = "open harmony"
@@ -194,12 +197,12 @@ if (sdk != null) {
         inputs.dir(skikoSources).withPathSensitivity(PathSensitivity.RELATIVE)
         inputs.dir(skikoAdaptation.resolve("src/harmonyMain/cpp")).withPathSensitivity(PathSensitivity.RELATIVE)
         inputs.file(vulkanWindowSource).withPathSensitivity(PathSensitivity.NONE)
-        inputs.file(skikoAdaptation.resolve("build_skia.py")).withPathSensitivity(PathSensitivity.NONE)
+        inputs.file(skiaBuilder).withPathSensitivity(PathSensitivity.NONE)
         inputs.file(sdk.resolve("oh-uni-package.json")).withPathSensitivity(PathSensitivity.NONE)
         outputs.file(skikoBuild.resolve("librachel_skiko.a"))
         outputs.cacheIf("Skia and Skiko sources are pinned and only the final ARM64 archive is cached") { true }
         val python = extras.get("rachel.harmony.python") as File
-        commandLine(python, skikoAdaptation.resolve("build_skia.py"), skikoSources.resolve("skiko"), skikoAdaptation,
+        commandLine(python, skiaBuilder, skikoSources.resolve("skiko"), skikoAdaptation,
             upstream.resolve("skia"), sdk, skikoBuild, vulkanWindowSource, gradle.startParameter.maxWorkerCount)
         if (offline) args("--offline")
     }
@@ -245,7 +248,7 @@ if (sdk != null) {
             }
         }
     }
-    val tlsSource = file("adaptation/org.jetbrains.kotlin_kotlin-native-platform/src/harmonyMain/tls")
+    val tlsSource = adaptationRoot.resolve("org.jetbrains.kotlin.kotlin-native-platform/src/harmonyMain/tls")
     val tlsBuild = layout.buildDirectory.dir("mbedtls-$mbedtlsVersion").get().asFile
     val tlsArchives = tlsBuild.resolve("mbedtls/library")
     val cmake = sdk.resolve("build-tools/cmake/bin/cmake$exe")
@@ -258,13 +261,17 @@ if (sdk != null) {
             tlsArchives.resolve("libmbedx509.a"), tlsArchives.resolve("libtfpsacrypto.a"))
         commandLine(cmake, "--build", tlsBuild, "--parallel", gradle.startParameter.maxWorkerCount.toString())
         doFirst {
-            providers.exec {
-                commandLine(cmake, "-S", tlsSource, "-B", tlsBuild, "-G", "Ninja",
+            val configure = providers.exec {
+                isIgnoreExitValue = true
+                commandLine(cmake, "--fresh", "-S", tlsSource, "-B", tlsBuild, "-G", "Ninja",
                     "-DCMAKE_TOOLCHAIN_FILE=${sdk.resolve("build/cmake/ohos.toolchain.cmake").invariantSeparatorsPath}",
                     "-DCMAKE_MAKE_PROGRAM=${sdk.resolve("build-tools/cmake/bin/ninja$exe").invariantSeparatorsPath}",
                     "-DMBEDTLS_SOURCE_DIR=${mbedtlsSources.resolve(mbedtlsTag).invariantSeparatorsPath}",
                     "-DCMAKE_C_FLAGS=-Qunused-arguments", "-DCMAKE_BUILD_TYPE=Release", "-DOHOS_ARCH=arm64-v8a")
-            }.result.get().assertNormalExitValue()
+            }
+            check(configure.result.get().exitValue == 0) {
+                "Mbed TLS CMake configuration failed:\n${configure.standardOutput.asText.get()}\n${configure.standardError.asText.get()}"
+            }
         }
     }
     @Suppress("UNCHECKED_CAST")
@@ -273,7 +280,7 @@ if (sdk != null) {
         val packageName = "platform.harmony.$binding"
         val libraryName = "org.jetbrains.kotlin.native.$packageName"
         val suffix = binding.replaceFirstChar(Char::uppercaseChar)
-        val definition = file("adaptation/org.jetbrains.kotlin_kotlin-native-platform/src/harmonyMain/cinterop/$binding.def")
+        val definition = adaptationRoot.resolve("org.jetbrains.kotlin.kotlin-native-platform/src/harmonyMain/cinterop/$binding.def")
         val stagedLibrary = layout.buildDirectory.dir("platform-libraries/$libraryName").get().asFile
         val generateBindings = tasks.register<JavaExec>("generate${suffix}Bindings") {
             group = "open harmony"
@@ -318,12 +325,22 @@ if (sdk != null) {
         val nativeWorkspace = if (extras.get("rachel.native.compose") as Boolean) UpstreamSources.nativeComposeDirectory(repositoryRoot) else null
         return UpstreamSources.report(repositoryRoot, nativeWorkspace, workspace)
     }
+    val prepareMaintenanceSources = tasks.register("prepareMaintenanceSources") {
+        group = "open harmony"
+        description = "Synchronize upstream sources and bindings for maintenance verification"
+        dependsOn(installPlatformLibraries.filterKeys { it != "tls" }.values, prepareKotlinxSources, prepareAndroidxSources,
+            prepareComposeUi, prepareComposeResources, prepareComposeMaterialSources, prepareSkikoSources)
+        doLast { logger.lifecycle(upstreamReport()) }
+    }
     val prepareLinkVerification = tasks.register("prepareLinkVerification") {
         group = "verification"
-        description = "Prepare the ARM64 Compose verification inputs and Skiko archive"
-        dependsOn(installPlatformLibraries.filterKeys { it != "tls" }.values, prepareKotlinxSources, prepareAndroidxSources,
-            prepareComposeUi, prepareComposeResources, prepareComposeMaterialSources, buildSkiko)
-        doLast { logger.lifecycle(upstreamReport()) }
+        description = "Prepare the ARM64 Compose application inputs and Skiko archive"
+        dependsOn(prepareMaintenanceSources, buildSkiko)
+    }
+    registerHarmonyGradle("verifyPortCompilation", repositoryRoot, file("verification"), ":kotlinx-io-core:compileKotlinOhosArm64") {
+        group = "verification"
+        description = "Compile a maintained upstream library through the isolated OpenHarmony build"
+        dependsOn(prepareMaintenanceSources)
     }
     val prepareVerification = tasks.register("prepareVerification") {
         group = "open harmony"
@@ -331,6 +348,20 @@ if (sdk != null) {
         dependsOn(preparePlatformLibraries, prepareKotlinxSources, prepareAndroidxSources, prepareKtor,
             prepareSkikoSources, prepareComposeUi, prepareComposeResources, prepareComposeMaterialSources)
         doLast { logger.lifecycle(upstreamReport()) }
+    }
+    registerHarmonyGradle("stageHarmonyRelease", repositoryRoot, file("verification"),
+        "-Prachel.adaptation.publish=true", "publishPortsToReleaseRepository") {
+        group = "publishing"
+        description = "Stage all OpenHarmony library KARs in the local release repository"
+        dependsOn(prepareVerification, buildSkiko)
+    }
+    registerHarmonyGradle("stageHarmonyFrameworkFragment", repositoryRoot, file("verification"),
+        "-Prachel.adaptation.publish=true", "-Prachel.adaptation.framework.fragment=true",
+        ":ylcs-module:core:publishKotlinMultiplatformPublicationToHarmonyFrameworkFragmentRepository",
+        "-x", ":ylcs-module:core:dokkaGeneratePublicationHtml") {
+        group = "publishing"
+        description = "Stage the OpenHarmony contribution to the framework Core KAR"
+        dependsOn(prepareMaintenanceSources)
     }
     val compileVerification = tasks.register<Exec>("compileVerification") {
         group = "verification"
@@ -379,7 +410,7 @@ if (sdk != null) {
         dependsOn(verifyArm64Link)
         nativeLibrary.set(library)
         nativeHeader.fileProvider(library.map { it.asFile.resolveSibling("librachel_ohos_probe_api.h") })
-        sources.set(layout.projectDirectory.dir("verification/hap"))
+        sources.set(layout.projectDirectory.dir("smoke/hap"))
         composeResources.set(layout.buildDirectory.dir("verification/application/hap-resources"))
         composeAbility.set(layout.projectDirectory.file("adaptation/arkui/ComposeAbility.ets"))
         outputHap.set(hap)
@@ -394,7 +425,7 @@ if (sdk != null) {
         target.set(providers.gradleProperty("harmony.target"))
         inputHap.set(hap)
         signedHap.set(layout.buildDirectory.file("hap/rachel-ohos-probe-arm64-emulator.hap"))
-        appManifest.set(layout.projectDirectory.file("verification/hap/AppScope/app.json5"))
+        appManifest.set(layout.projectDirectory.file("smoke/hap/AppScope/app.json5"))
         screenshotDirectory.fileValue(harmonyVendor.resolve("screenshots"))
     }
 

@@ -28,7 +28,8 @@ internal class ComposeSourceSync(private val sync: NativeUpstreamSync, private v
             check((module["group"] ?: metadata["group"]) == "love.yinlin.native.${upstream.removePrefix("org.jetbrains.")}") { "Native publication namespace mismatch: $name" }
             check(Regex("[a-z0-9.]+").matches(upstream))
             val adaptation = adaptation(name, module)
-            check(Regex("[a-z0-9.]+_[a-z0-9-]+").matches(adaptation) && nativeDirectory.resolve("adaptation/$adaptation/build.gradle.kts").isFile) { "Missing Compose adaptation: $name" }
+            check(sync.repository.resolve("ylcs-adaptation/$adaptation/build.gradle.kts").isFile &&
+                nativeDirectory.resolve("gradle/ports/$adaptation.gradle.kts").isFile) { "Missing Compose adaptation: $name" }
             val sourceSets = module["sourceSets"].sourceObject()
             for ((sourceSet, paths) in sourceSets) {
                 check(sourceSet in setOf("commonMain", "skikoMain", "nativeMain", "windowsMain", "linuxMain", "macosMain")) { "Invalid Compose source set: $sourceSet" }
@@ -46,7 +47,7 @@ internal class ComposeSourceSync(private val sync: NativeUpstreamSync, private v
         }
     }
 
-    private fun adaptation(name: String, module: SourceObject): String = module["adaptation"] as? String ?: "org.jetbrains.compose.${module["family"] ?: "ui"}_$name"
+    private fun adaptation(name: String, module: SourceObject): String = "${module["upstreamGroup"] ?: "org.jetbrains.compose.${module["family"] ?: "ui"}"}.$name"
     private fun sourceRoot(module: SourceObject): File = when (module["sourceRepository"]) {
         "maven" -> generation.resolve("maven/workspace")
         "resources" -> generation.resolve("resources/workspace")
@@ -70,7 +71,7 @@ internal class ComposeSourceSync(private val sync: NativeUpstreamSync, private v
         val source = module["sourceArchive"].sourceObject()
         val patch = sync.patches.manifest["maven"].sourceObject()[name]?.sourceObject()
         val replacements = (module["sourceReplacements"] as? Map<*, *>) ?: emptyMap<String, String>()
-        for (relative in replacements.values) check(nativeDirectory.resolve("adaptation/${adaptation(name, module)}/${sourceRelativePath(relative as String)}").isFile) { "Missing maintained replacement: $relative" }
+        for (relative in replacements.values) check(sync.repository.resolve("ylcs-adaptation/${adaptation(name, module)}/${sourceRelativePath(relative as String)}").isFile) { "Missing maintained replacement: $relative" }
         val destination = generation.resolve("maven/workspace/$name")
         val record = generation.resolve("maven/states/$name.json")
         val identity = mapOf("sha256" to archive.metadata["sha256"], "module" to module, "patch" to patch)
@@ -107,7 +108,7 @@ internal class ComposeSourceSync(private val sync: NativeUpstreamSync, private v
             val projectPath = directory.relativeTo(sync.repository).invariantSeparatorsPath
             projects.addAll(listOf("if (\"$name\" in selectedModules) {", "    include(\":$name\")", "    project(\":$name\").apply {",
                 "        projectDir = repositoryDirectory.resolve(\"$projectPath\").canonicalFile",
-                "        buildFileName = projectDir.toPath().relativize(repositoryDirectory.resolve(\"native-compose/adaptation/${adaptation(name, module)}/build.gradle.kts\").toPath()).toString()", "    }", "}"))
+                "        buildFileName = projectDir.toPath().relativize(repositoryDirectory.resolve(\"native-compose/gradle/ports/${adaptation(name, module)}.gradle.kts\").toPath()).toString()", "    }", "}"))
         }
         val build = core.resolve("native-desktop")
         val templates = nativeDirectory.resolve("gradle/templates")

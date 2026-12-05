@@ -4,7 +4,7 @@ import love.yinlin.repository.upstream.*
 import java.io.File
 
 internal class NativeCiInputs(private val repository: File) {
-    private val accessors: Set<String> = listOf("native-compose/adaptation", "native-compose/gradle", "native-compose/verification", "build-logic/native-bridge", "build-logic/repository-conventions/gradle/native-compose", "build-logic/public-plugin/build.gradle.kts").flatMap { relative ->
+    private val accessors: Set<String> = listOf("ylcs-adaptation", "native-compose/gradle", "native-compose/verification", "build-logic/native-bridge", "build-logic/repository-conventions/gradle/native-compose", "build-logic/public-plugin/build.gradle.kts").flatMap { relative ->
         repository.resolve(relative).walkTopDown().onEnter { it.name !in setOf("build", "vendor", ".gradle", ".kotlin") }.filter {
             it.isFile && (it.name.endsWith(".gradle.kts") || it.name.endsWith(".gradle.kts.template"))
         }.flatMap { Regex("\\blibs\\.([A-Za-z0-9_.]+)").findAll(it.readText()).map { match -> match.groupValues[1] } }.toList()

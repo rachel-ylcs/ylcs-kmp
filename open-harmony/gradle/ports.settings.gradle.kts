@@ -2,6 +2,7 @@ apply(from = "../gradle/toolchain.settings.gradle.kts")
 
 val extras = gradle.extensions.extraProperties
 val directory = extras.get("rachel.harmony.directory") as File
+val adaptationRoot = directory.parentFile.resolve("ylcs-adaptation")
 val vendor = extras.get("rachel.harmony.vendor") as File
 val workspace = extras.get("rachel.harmony.workspace") as File
 val harmony = extras.get("rachel.harmony.enabled") as Boolean
@@ -70,7 +71,10 @@ if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFil
     } &&
     stdlib.isFile && Regex("""(?m)^native_targets=.*\bohos_arm64\b""").containsMatchIn(stdlib.readText())) {
     include("skiko")
-    project(":skiko").projectDir = directory.resolve("adaptation/org.jetbrains.skiko_skiko")
+    project(":skiko").apply {
+        projectDir = adaptationRoot.resolve("org.jetbrains.skiko.skiko")
+        buildFileName = directory.resolve("gradle/ports/org.jetbrains.skiko.skiko.gradle.kts").relativeTo(projectDir).path
+    }
     composeSources.forEach { (name, source) ->
         include(name)
         project(":$name").apply {
@@ -81,7 +85,10 @@ if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFil
     modules.forEach { (module, upstream) ->
         val (key, tree) = upstream
         include(module)
-        project(":$module").projectDir = directory.resolve("adaptation/org.jetbrains.kotlinx_$module")
+        project(":$module").apply {
+            projectDir = adaptationRoot.resolve("org.jetbrains.kotlinx.$module")
+            buildFileName = directory.resolve("gradle/ports/org.jetbrains.kotlinx.$module.gradle.kts").relativeTo(projectDir).path
+        }
         extras.set("rachel.harmony.$module.sources", sources.resolve("$key-${extras.get("rachel.harmony.$key")}/$tree"))
     }
     androidxModules.forEach { (module, coordinate) ->

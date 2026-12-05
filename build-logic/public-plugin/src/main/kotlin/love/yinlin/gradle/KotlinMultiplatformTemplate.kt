@@ -46,6 +46,8 @@ class KotlinMultiplatformSourceSetsScope(
     val nativeTest = NativeSourceSetReference { set.maybeCreate("nativeTest") }
     val nativeDesktopMain = NativeSourceSetReference { set.maybeCreate("nativeDesktopMain") }
     val nativeDesktopTest = NativeSourceSetReference { set.maybeCreate("nativeDesktopTest") }
+    val harmonyMain = NativeSourceSetReference { set.getByName("harmonyMain") }
+    val harmonyTest = NativeSourceSetReference { set.getByName("harmonyTest") }
     val androidMain: KotlinSourceSet by lazy { with(extension) { set.androidMain.get() } }
     val androidTest: KotlinSourceSet by lazy { set.getByName("androidHostTest") }
     val appleMain: KotlinSourceSet by lazy { with(extension) { set.appleMain.get() } }
@@ -120,6 +122,10 @@ class KotlinMultiplatformSourceSetsScope(
                 if (shared.actions.isNotEmpty()) compilation.defaultSourceSet.dependsOn(shared.sourceSet)
                 if (source.actions.isNotEmpty()) source.sourceSet
             }
+        }
+        if (extension.targets.findByName("ohosArm64") != null) {
+            if (harmonyMain.actions.isNotEmpty()) harmonyMain.sourceSet
+            if (harmonyTest.actions.isNotEmpty()) harmonyTest.sourceSet
         }
     }
 
@@ -288,6 +294,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
     }
 
     var nativeDesktopTarget: Boolean = false
+    var harmonyTarget: Boolean = false
     private var windowsTargetOverride: Boolean? = null
     private var linuxTargetOverride: Boolean? = null
     private var macosTargetOverride: Boolean? = null
@@ -339,6 +346,8 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
 
     final override fun Project.build(extension: KotlinMultiplatformExtension) {
         val exportResources = hasKMPResources
+        val harmony = gradle.extensions.extraProperties
+        if (harmonyTarget && harmony.has("rachel.harmony.konanData") && harmony.get("rachel.harmony.enabled") == true) pluginManager.apply("love.yinlin.harmony-bridge")
 
         composeDesktopPackageBlock?.takeIf { nativeDesktopTargetsEnabled }?.let { block ->
             check(pluginManager.hasPlugin("love.yinlin.native-bridge")) { "composeDesktopPackage requires libs.plugins.nativeBridge in the module's plugins block" }

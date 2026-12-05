@@ -2,13 +2,15 @@
 
 本目录维护 Rachel 的鸿蒙 Kotlin/Native 移植。当前只维护 `ohosArm64`，编译器目标为 `ohos_arm64`，HAP ABI 为 `arm64-v8a`。
 
+鸿蒙和桌面共同遵循 [KMP 移植维护准则](../ADAPTATION.md)。本文其余部分描述目前的鸿蒙构建。
+
 本地移植进度表位于 `vendor/PROCESS.md`，和本机验证记录一起由 Git 忽略。
 
 ## 源码边界
 
-- `adaptation/<上游 group>_<artifact>/` 保存 Rachel 维护的工件配置和 `harmonyMain` 适配。平台工件提供 `platform.harmony.posix`、`platform.harmony.ability` 和 `platform.harmony.time`。I/O 通过 AbilityKit 获取应用临时目录。日期库从 TimeService 读取当前时区，按鸿蒙 `tzdata` 的 48 字节索引定位时区数据，再复用上游的 TZif 解析器。
-- `upstream/patches/` 保存上游差异，包括 Kotlin 编译目标、SDK、stdlib 和 runtime，AtomicFU 和 I/O 的 POSIX 绑定，协程的 Kotlin 2.5 兼容，以及日期库的系统时区数据库接入。
-- `verification/runtime/` 是验证 Worker 调度、异常捕获和显式 GC 的独立 KMP 库。`verification/application/` 从 `harmonyMain` 消费移植工件和平台绑定，构建供 HAP 调用的 Kotlin 共享库。`verification/hap/` 保存 N-API 入口和 ArkTS 宿主源码。
+- `ylcs-adaptation/<上游 group>.<artifact>/` 保存模块声明、`harmonyMain` 源码、cinterop 和模块补丁。`gradle/ports/` 保存鸿蒙构建配方。平台工件提供 `platform.harmony.posix`、`platform.harmony.ability` 和 `platform.harmony.time`。
+- 编译器和工具链的补丁位于 `upstream/patches/`，ArkUI 宿主位于 `adaptation/arkui/`。
+- `verification/` 包含 `local-producer`、`maven-producer`、`global-consumer` 和 `dokka-producer`。`smoke/` 保存已有的渲染、系统接口和 HAP 回归场景，按需用模拟器运行。
 - 根目录的 `vendor/upstream/` 保存共享的 Git 检出、发行归档、AndroidX 源码 JAR 和 Skia 源码。`vendor/open-harmony/` 保存鸿蒙的补丁工作区、SDK、工具缓存和 QEMU 镜像。`open-harmony/build/` 保存 KLIB、HAP、签名材料和验证输出。
 - 鸿蒙和桌面共用 Skiko 发布归档与 Compose Multiplatform Core 的 Git 检出。两边用到的同一 Material 工件也共用 Maven 源码归档。鸿蒙准备任务在 `vendor/open-harmony/` 下生成平台工作区。Skia 版本由 Skiko 声明的 tag 决定，第三方依赖来自该 Skia 提交的 `DEPS`。
 - `build-logic/repository-conventions` 的 `openharmony` 包维护 SDK 探测、安装、工具链构建和打包任务，供根工程和鸿蒙专用 Gradle 入口使用。
@@ -102,7 +104,7 @@ Compose 文本框通过 `platform.harmony.inputmethod` 接入系统输入法。`
 
 Gradle 构建验证模块并检查 ELF 架构、Kotlin 导出符号和 `getpid` 系统依赖。Hvigor 和 ohpm 将共享库、N-API 入口和 SDK 的 `libc++_shared.so` 打入 HAP。Windows 可复用 DevEco Studio 随附的工具，两种宿主都可用 `-Pharmony.commandLineTools=<解压后的 command-line-tools 目录>` 或 `DEVECO_COMMAND_LINE_TOOLS_HOME` 指定官方 DevEco 命令行工具。Linux 上将上述命令的 `./gradlew.bat` 换成 `bash ./gradlew`。生成的工程和 HAP 位于 `open-harmony/build/hap/`。
 
-GitHub Actions 的 [OpenHarmony Maintenance](../.github/workflows/open-harmony.yml) 在 Linux x64 上分别准备 SDK、Kotlin/Native 发行包和 Compose 构建输入，再用单个 Gradle worker 链接调试版 ARM64 探针。验证工程为链接进程配置独立的 3 GiB JVM 堆。SDK 和修补后的发行包在各自准备成功时保存缓存，链接失败时仍可在后续运行中复用。
+GitHub Actions 的 [OpenHarmony Maintenance](../.github/workflows/open-harmony.yml) 在 Linux x64 上准备 SDK 和 Kotlin/Native 发行包，同步上游并编译 Kotlinx IO，再以单个 Gradle worker 执行四工程探针。SDK 和修补后的发行包在各自准备成功时保存缓存。发布工作流另行构建完整移植工件，并核对每个工件的 ARM64 KAR。
 
 `prepareLinkVerification` 准备当前 Compose 探针用到的绑定和源码。`prepareVerification` 用于本地完整导入，还会准备 Ktor 和 TLS。`verifyArm64Link` 检查当前探针导出的符号、架构和系统动态依赖。模拟器上的 UI 和输入交互通过 `verifyEmulator` 验证。
 
@@ -110,7 +112,7 @@ GitHub Actions 的 [OpenHarmony Maintenance](../.github/workflows/open-harmony.y
 
 [`ylcs-app/harmony-app`](../ylcs-app/harmony-app/) 当前承载测试应用的 Kotlin、ArkTS 和 HAP 清单，后续可沿用该模块接入业务。根设置通过 `harmony { module("harmony-app") }` 接入该模块。模块任务在独立 Gradle 进程运行 [`verification`](verification/) 中的鸿蒙构建，并复用本目录准备的工具链和移植源码。
 
-应用依赖模块目录下的普通 KMP 库 `feature`。库在 `commonMain` 声明上游 Coroutines 坐标，通过 `love.yinlin.harmony-bridge` 添加 `ohosArm64` 和 `harmonyMain`。鸿蒙目标解析本地移植工程，JVM 继续使用上游 Maven 工件。应用显式声明的 ArkTS `EntryAbility` 继承 `ComposeAbility`，将窗口生命周期传给 XComponent，由 Kotlin 调用 `HarmonyComposeScene.setContent`。Compose 根布局使用 `safeDrawingPadding()` 避让系统栏和挖孔。
+应用依赖普通 KMP 库 `feature`。该库通过 `harmonyTarget = true` 接入 `ohosArm64`，在 `commonMain` 声明上游 Coroutines，在 `harmonyMain` 消费 `ylcs-module:core`。隔离构建装载鸿蒙桥插件，鸿蒙目标解析本地移植工程，JVM 使用上游 Maven 工件。应用显式声明的 ArkTS `EntryAbility` 继承 `ComposeAbility`，将窗口生命周期传给 XComponent，由 Kotlin 调用 `HarmonyComposeScene.setContent`。Compose 根布局使用 `safeDrawingPadding()` 避让系统栏和挖孔。
 
 独立构建中的应用脚本使用 `love.yinlin.harmony-application`，由它应用鸿蒙桥插件并接上 Kotlin/Native DSL 声明的 Debug 共享库。应用通过 `harmonyApplication.napiModule` 指定 N-API 模块名。插件从应用目录的 `hap/` 读取 ArkTS 工程，从 `hap/entry/src/main/cpp/<napiModule>.c` 编译 N-API 入口，并使用链接任务生成的头文件和共享库。
 
@@ -149,7 +151,7 @@ Adaptive 探针读取实际 XComponent 的像素和 dp 尺寸，并在同一场�
 
 ## 升级上游
 
-更新根版本目录后运行同一 Gradle 任务。Kotlin 工作区按版本和补丁内容隔离，移植库源码按各自的版本隔离。补丁或源集上下文变化时，修订 `upstream/patches/` 中对应的补丁或工件的 `adaptation/` 配置即可重跑。
+更新根版本目录后运行同一 Gradle 任务。Kotlin 工作区按版本和补丁内容隔离，移植库源码按各自的版本隔离。工件补丁和源码集在 `ylcs-adaptation` 下维护。
 
 已有 checkout 可以把原来的 `open-harmony/vendor/` 移到根目录的 `vendor/open-harmony/` 后再执行准备任务。若已存在 Kotlin Git worktree，移动后从新的上游检出运行 `git worktree repair <各工作区的 source 目录>`。系统安装的 DevEco Studio 和自定义 SDK 路径沿用本地配置。
 

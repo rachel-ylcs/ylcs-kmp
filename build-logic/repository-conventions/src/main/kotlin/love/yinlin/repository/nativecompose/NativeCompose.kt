@@ -1,7 +1,8 @@
 package love.yinlin.repository.nativecompose
 
 import groovy.json.JsonSlurper
-import love.yinlin.nativebridge.NativeBridgeSourcesExtension
+import love.yinlin.adaptation.AdaptationModules
+import love.yinlin.adaptation.IncludedAdaptation
 import love.yinlin.repository.RepositorySettings
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.initialization.Settings
@@ -22,12 +23,12 @@ private fun Settings.includeNativeComposeSources(directory: File): File {
     for (rule in listOf("skiko-core", "skiko-skottie")) {
         extras.set("love.yinlin.nativeBridge.version.$rule", skiko["version"] as String)
     }
-    extensions.getByType<NativeBridgeSourcesExtension>().include(generation.resolve("skiko/workspace/skiko"), "skiko", mapOf(
-        "skiko-core" to ("${skiko["group"]}:skiko" to ":"),
-        "skiko-skottie" to ("${skiko["group"]}:skiko-skottie" to ":skiko-skottie"),
-    ), mapOf(
-        "skiko-core" to directory.resolve("adaptation/org.jetbrains.skiko_skiko"),
-        "skiko-skottie" to directory.resolve("adaptation/org.jetbrains.skiko_skiko-skottie"),
+    val adaptationRoot = directory.parentFile.resolve("ylcs-adaptation")
+    val targets = setOf("mingw_x64", "linux_x64", "macos_arm64")
+    val skikoVersion = skiko["version"] as String
+    includePortSources(generation.resolve("skiko/workspace/skiko"), "skiko", adaptationRoot, mapOf(
+        "skiko-core" to IncludedAdaptation("org.jetbrains.skiko:skiko", skikoVersion, ":", targets, "love.yinlin.adaptation.native.org.jetbrains.skiko:skiko"),
+        "skiko-skottie" to IncludedAdaptation("org.jetbrains.skiko:skiko-skottie", skikoVersion, ":skiko-skottie", targets, "love.yinlin.adaptation.native.org.jetbrains.skiko:skiko-skottie"),
     ))
 
     val compose = JsonSlurper().parse(generation.resolve("metadata/compose.json")) as Map<*, *>
@@ -36,14 +37,23 @@ private fun Settings.includeNativeComposeSources(directory: File): File {
         val module = value as Map<*, *>
         val rule = "compose-$artifact"
         gradle.extensions.extraProperties.set("love.yinlin.nativeBridge.version.$rule", module["version"] as String)
-        rule to ("${module["group"] ?: compose["group"]}:$artifact" to ":$artifact")
+        val upstream = module["upstreamGroup"] ?: "org.jetbrains.compose.${module["family"] ?: "ui"}"
+        rule to IncludedAdaptation("$upstream:$artifact", module["version"] as String, ":$artifact", targets,
+            "love.yinlin.adaptation.native.$upstream:$artifact")
     }
-    val adaptations = modules.entries.associate { (artifact, value) ->
-        val module = value as Map<*, *>
-        "compose-$artifact" to directory.resolve("adaptation/${module["adaptation"] ?: "org.jetbrains.compose.${module["family"] ?: "ui"}_$artifact"}")
-    }
-    extensions.getByType<NativeBridgeSourcesExtension>().include(generation.resolve("compose/workspace/native-desktop"), "compose-ui", projects, adaptations)
+    includePortSources(generation.resolve("compose/workspace/native-desktop"), "compose-ui", adaptationRoot, projects)
     return generation
+}
+
+private fun Settings.includePortSources(directory: File, name: String, root: File, modules: Map<String, IncludedAdaptation>) {
+    val rules = modules.entries.associate { it.value.upstream to it.key }
+    extensions.getByType<AdaptationModules>().includeBuild(directory, name, modules.values.toList()) { module, selector ->
+        val rule = rules.getValue(module.upstream)
+        val extras = gradle.extensions.extraProperties
+        extras.set("love.yinlin.nativeBridge.source.$rule", selector)
+        extras.set("love.yinlin.nativeBridge.sourceInfo.$rule", mapOf("build" to name, "project" to module.projectPath,
+            "adaptation" to root.resolve("${module.upstream.replace(':', '.')}/build.gradle.kts").invariantSeparatorsPath))
+    }
 }
 
 internal fun Settings.nativeComposeMaintainer(configuration: RepositorySettings): File {

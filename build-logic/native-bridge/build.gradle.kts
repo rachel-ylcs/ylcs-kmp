@@ -26,15 +26,16 @@ dependencies {
     add(settingsSource.compileOnlyConfigurationName, gradleApi())
     add(settingsSource.compileOnlyConfigurationName, gradleKotlinDsl())
     implementation(libs.gradle.plugin.kotlin)
+    implementation(project(":adaptation-registry"))
     compileOnly(libs.gradle.plugin.compose)
 }
 
 val writeCompatibility = tasks.register<WriteProperties>("writeCompatibility") {
     destinationFile.set(layout.buildDirectory.file("generated/compatibility/rachel-native-bridge.properties"))
     property("skiko.upstream.version", libs.versions.skiko.get())
-    val portVersion = "${libs.versions.rachel.get()}-cmp-${libs.versions.cmp.get()}"
-    property("skiko.port.module", "love.yinlin.native.skiko:skiko:$portVersion")
-    property("skiko.skottie.module", "love.yinlin.native.skiko:skiko-skottie:$portVersion")
+    val portVersion = gradle.extensions.extraProperties.get("rachel.adaptation.native.version") as String
+    property("skiko.port.module", "love.yinlin.adaptation.native.org.jetbrains.skiko:skiko:$portVersion")
+    property("skiko.skottie.module", "love.yinlin.adaptation.native.org.jetbrains.skiko:skiko-skottie:$portVersion")
     property("sdl.version", libs.versions.sdl.get())
     val composeSpec = rootProject.file("../native-compose/upstream/compose.json")
     inputs.file(composeSpec)
@@ -48,7 +49,7 @@ val writeCompatibility = tasks.register<WriteProperties>("writeCompatibility") {
         val upstreamGroup = (module["upstreamGroup"] ?: "org.jetbrains.compose.${module["family"] ?: "ui"}") as String
         property("compose.$artifact.upstream", "$upstreamGroup:$artifact")
         property("compose.$artifact.upstream.version", catalog.findVersion((module["versionRef"] ?: "cmp") as String).get().requiredVersion)
-        property("compose.$artifact.module", "love.yinlin.native.${upstreamGroup.removePrefix("org.jetbrains.")}:$artifact:$portVersion")
+        property("compose.$artifact.module", "love.yinlin.adaptation.native.$upstreamGroup:$artifact:$portVersion")
         property("compose.$artifact.targets", (module["redirectTargets"] as List<*>).joinToString(","))
         property("compose.$artifact.metadata.targets", (module["metadataTargets"] as List<*>).joinToString(","))
     }

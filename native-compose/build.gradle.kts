@@ -40,7 +40,7 @@ if (sourceBuild != null && composeSource != null && hostTarget != null) {
         for ((artifact, value) in modules) {
             val module = value as Map<*, *>
             val group = module["upstreamGroup"] ?: "org.jetbrains.compose.${module["family"] ?: "ui"}"
-            val sources = nativeDirectory.dir("adaptation/${module["adaptation"] ?: "${group}_$artifact"}/src")
+            val sources = nativeDirectory.dir("../ylcs-adaptation/$group.$artifact/src")
             val tests = fileTree(sources) { include("nativeTest/**/*.kt", "${hostTarget}Test/**/*.kt") }
             if (!tests.isEmpty) dependsOn(composeSource.task(":$artifact:${hostTarget}Test"))
         }
@@ -76,6 +76,35 @@ tasks.register<Sync>("publishHost") {
     }
     into(generation.resolve("build/repository"))
     duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+
+if (providers.gradleProperty("rachel.adaptation.publish").orNull == "true" && sourceBuild != null && composeSource != null) {
+    val staging = generation.resolve("build/kar-host")
+    val karRepository = staging.resolve("repository")
+    val collect = tasks.register<Sync>("collectHostKarRepository") {
+        dependsOn(sourceBuild.task(":publishKotlinMultiplatformPublicationToAdaptationReleaseRepository"))
+        dependsOn(sourceBuild.task(":skiko-skottie:publishKotlinMultiplatformPublicationToAdaptationReleaseRepository"))
+        dependsOn(composeSource.task(":publishAllHostToVerificationRepository"))
+        from(staging.resolve("compose"), staging.resolve("skiko"))
+        into(karRepository)
+        duplicatesStrategy = DuplicatesStrategy.FAIL
+    }
+    tasks.register<WriteProperties>("stageNativeRelease") {
+        group = "publishing"
+        description = "Stage the host's Native KAR fragments for the release assembly"
+        dependsOn(collect)
+        destinationFile.fileValue(karRepository.resolve("adaptation-release.properties"))
+        property("platform", "native")
+        property("hostTarget", HostManager.host.name)
+        property("version", gradle.extensions.extraProperties.get("rachel.adaptation.native.version") as String)
+        property("sha256", gradle.extensions.extraProperties.get("rachel.adaptation.native.sha256") as String)
+        val coordinates = modules.entries.map { (artifact, value) ->
+            val module = value as Map<*, *>
+            val group = module["upstreamGroup"] ?: "org.jetbrains.compose.${module["family"] ?: "ui"}"
+            "love.yinlin.adaptation.native.$group:$artifact"
+        } + listOf("love.yinlin.adaptation.native.org.jetbrains.skiko:skiko", "love.yinlin.adaptation.native.org.jetbrains.skiko:skiko-skottie")
+        property("modules", coordinates.sorted().joinToString(","))
+    }
 }
 
 val repositoryBuildLogic = gradle.includedBuilds.single { it.projectDir.canonicalFile == nativeDirectory.dir("../build-logic").asFile.canonicalFile }

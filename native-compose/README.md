@@ -4,20 +4,22 @@
 
 本目录维护 Windows x64、Linux x64、macOS arm64 的 Kotlin/Native 桌面 Compose 移植，三个目标均使用 Rachel 移植工件。
 
+桌面和鸿蒙共同遵循 [KMP 移植维护准则](../ADAPTATION.md)。本文其余部分描述目前的桌面构建。
+
 共 27 个工件，包括 Skiko Core/Skottie、UI 八工件、Foundation 两工件、Animation 三工件、Resources、Navigation3 UI、Material 和 Material Ripple、Material3 主族四工件、Adaptive 四工件。Runtime 等已具备三个目标支持的依赖使用官方工件。
 
 在根 [libs.versions.toml](../libs.versions.toml) 选择上游版本。Material 和 Material3 主族跟随 `cmp`，四个 Adaptive 工件跟随 `material3-adaptive`，完整 ICU 数据由 `icu` 选择。Skia SDK 版本从所选 Skiko 发布源码读取。Native Compose 和 OpenHarmony 共用版本目录及根目录的 `vendor/upstream/` 原始缓存。移植库的 Maven 版本仍采用 Rachel 的发布格式。
 
 ## 目标与源码边界
 
-提供标准 Compose API、桌面 Native 窗口、资源读取与部署、Maven 发布/消费及应用目录分发。桥插件按 Native target 将官方请求重定向为 `love.yinlin.native.*` 工件；JVM、Android 等目标使用官方 Compose。KLIB 保留上游模块身份，以兼容官方 Runtime、AndroidX 等预编译依赖。
+提供标准 Compose API、桌面 Native 窗口、资源读取与部署、Maven 发布和应用目录分发。桥插件将桌面 Native 请求重定向到 `love.yinlin.adaptation.native.<完整上游 groupId>` 工件。JVM 和 Android 使用官方 Compose。归档保留上游 Kotlin/Native 库身份，以兼容官方 Runtime、AndroidX 等预编译依赖。
 
-- `adaptation/<上游 group>_<artifact>/`：维护的 Gradle buildFile、Kotlin/C++ 实现、cinterop 和单元测试。`src` 统一使用 `nativeMain`、`windowsMain`、`linuxMain`、`macosMain` 及对应 `Test`；cinterop 位于 `nativeMain/cinterop`。
+- `ylcs-adaptation/<上游 group>.<artifact>/` 保存模块声明、Kotlin/C++ 实现、cinterop、单元测试和模块补丁。`gradle/ports/` 保存桌面构建配方。实际源码直接进入编译和 IDE 模型。
 - `upstream/*.json`：上游仓库、工件和构建配置。`upstream/patches` 保存上游差异；同步器检查补丁能否应用，计算摘要并保留原始许可证和版权。
-- `adaptation/provenance/`：记录维护中适配源码的原始出处。只有替换适配源码来源时才需要更新，随移植工件发布供追溯。
+- `native-compose/upstream/` 记录适配源码的原始出处，随移植工件发布供追溯。
 - `gradle/templates`：Compose included build 模板。上游 `commonMain`、`skikoMain` 等编译片段由生成配置组织，保留元数据和 expect/actual 边界，不要求适配目录增加相同层次。
 - 根目录的 `vendor/native-compose/` 保存桌面专用的准备结果，`vendor/upstream/` 保存共用的原始输入。两者均由 Git 忽略。
-- `verification`：独立 Maven 发布/消费工程，验证脱离源码复合构建后的使用方式。
+- `verification/` 包含 `local-producer`、`maven-producer`、`global-consumer` 和 `dokka-producer`，覆盖项目依赖、独立 Maven 消费和文档生成。
 
 未修改的 macOS 实现直接从当前版本的上游源码目录加入 `macosMain`，与适配源码一起编译成 Rachel 工件。例如 `ui-util` 使用上游 `macosMain`，`ui-text` 使用上游 `nativeMain`、`darwinMain` 和 `macosMain`。适配目录没有同名文件，不代表使用官方 macOS 二进制工件。
 
@@ -43,8 +45,7 @@ Gradle 版本由根 `gradle/wrapper/gradle-wrapper.properties` 中的 `distribut
 ./gradlew -p build-logic :repository-conventions:prepareNativeSources
 ./gradlew -p build-logic --offline :repository-conventions:prepareNativeSources
 ./gradlew -p build-logic :native-bridge:validatePlugins :public-plugin:validatePlugins
-./gradlew :native-compose:testHost :native-compose:publishHost
-./gradlew :native-compose:verifyHost
+./gradlew :native-compose:testHost
 ```
 
 `prepareNativeSources` 按版本目录选择 Git 标签和发布归档，按需获取输入、校验 SHA-256、应用补丁并生成 included builds。同步时同时准备并校验已解压的宿主 Skia SDK，Skiko 构建直接读取其中的头文件和库。根 Gradle Sync 自动执行同一准备过程；准备源码本身不执行 CMake 或库编译。离线模式可复用当前版本已准备且通过校验的工作区。切换版本、修改补丁或补齐缺失文件时，若缺少所需原始输入，应联网重新准备。
@@ -69,11 +70,11 @@ Material、Material3、Adaptive、Navigation3 使用官方 macOS sources JAR 中
 
 裁剪版不包含完整的各语言日期、数字、货币等本地化资源。完整 ICU 数据仍以 `icudtl@dat` 发布，`nativeBridge { skikoTests() }` 和移植维护测试使用完整数据，以验证 Material3 日期及数字本地化能力；需要这些能力的应用必须自行选用完整数据。Linux/macOS 首次使用日期服务时注册只读内存映射，Windows 使用 Skia 的数据加载器。
 
-`testHost` 执行当前宿主库测试；`publishHost` 输出到当前代的 `build/repository`；`verifyHost` 校验 Maven 文件、校验和、目标、KLIB 身份、静态库、许可、依赖闭包及维护测试报告。缺失、失败或跳过的测试不能作为通过结果。
+`testHost` 执行当前宿主的库回归。日常维护验收使用[四工程探针](../ADAPTATION.md#本地运行-kar-探针)。正式发布由 `stageNativeRelease` 为各宿主生成 KAR 片段，再经 `:kar-release:mergeKarRepository` 校验目标、版本摘要、依赖元数据和产物集合，组装一个 Maven 根工件。
 
 日常 Build/Test 通过共享的 `setup-build`、`setup-native` 动作恢复来源记录、已准备的源码和 Skia SDK，以及 Kotlin/Native 工具链，再验证并准备当前代源码。桌面 Native 作业按当前代与宿主镜像恢复 SDL SDK。修改 `skikoMain`、`skikoTest` 也会触发三个桌面 Native 平台的框架测试。
 
-[native-compose.yml](../.github/workflows/native-compose.yml) 是独立的移植维护工作流，适配源码、上游配置及补丁、桥插件、同步器和相关构建配置变化时运行，普通 `ylcs-module` 或示例源码变化不触发它。仅修改版本目录时，先比较 Native 构建实际使用的版本、库和插件；框架自身版本号及无关业务依赖变化不会启动三个宿主的重型验证。维护流程保留移植回归测试、本地发布、独立 Maven 消费和三宿主工件汇总。
+[native-compose.yml](../.github/workflows/native-compose.yml) 在三个桌面宿主同步上游、编译实际 Compose 库并运行四工程探针。仅修改版本目录时，先比较 Native 构建实际使用的版本、库和插件。完整库归档及三宿主组装在发布工作流运行。
 
 GitHub Actions 的 macOS Gradle 作业通过共享 `setup-native` 动作设置 `kotlin.incremental.native=false`、一个 Gradle worker、一个 Native 后端线程及 3 GiB Gradle 堆，Kotlin 编译在 Gradle 进程内执行。这些用户级属性覆盖仓库的本地开发配置，同时作用于框架 Build/Test、发布、included build 和独立 Maven 消费验证，避免冷构建重复建立按文件项目缓存及多个编译进程争用 runner 内存；Gradle build cache 和 Native 外部依赖缓存继续启用。框架 Apple Native 单元测试及移植验证程序使用链接器 `-S` 省去调试映射，测试断言和编译优化模式保持原有配置。本地构建保留原有增量编译及调试配置。维护工作流保存宿主库阶段的完整日志、Gradle 耗时报告及 Kotlin 编译报告。
 

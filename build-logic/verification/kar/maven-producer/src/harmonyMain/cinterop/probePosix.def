@@ -1,0 +1,7 @@
+headers = unistd.h
+headerFilter = unistd.h
+package = love.yinlin.verification.kar.posix
+---
+static inline int probePosixPid(void) {
+    return getpid();
+}

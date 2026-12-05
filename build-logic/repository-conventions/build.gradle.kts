@@ -11,6 +11,7 @@ dependencies {
     implementation(localGroovy())
     implementation(project(path = ":public-plugin", configuration = "bootstrapElements"))
     implementation(project(path = ":native-bridge", configuration = "settingsElements"))
+    implementation(project(":adaptation-registry"))
     compileOnly(libs.gradle.plugin.dokka)
     compileOnly(libs.gradle.plugin.kotlin.api)
     compileOnly(libs.gradle.plugin.kotlin.compiler.embeddable)
@@ -88,11 +89,6 @@ gradlePlugin {
         create("openHarmonySettings") {
             id = "ylcs.open-harmony.settings"
             implementationClass = "love.yinlin.repository.openharmony.OpenHarmonySettingsPlugin"
-        }
-        create("harmonyBridge") {
-            id = "love.yinlin.harmony-bridge"
-            implementationClass = "love.yinlin.repository.openharmony.HarmonyBridgePlugin"
-            displayName = "Rachel OpenHarmony KMP bridge"
         }
         create("harmonyApplication") {
             id = "love.yinlin.harmony-application"

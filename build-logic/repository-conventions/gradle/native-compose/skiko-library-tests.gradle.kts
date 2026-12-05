@@ -6,7 +6,7 @@ import org.jetbrains.kotlin.konan.target.Family
 import org.jetbrains.kotlin.konan.target.HostManager
 
 // Maintained library regressions remain separate from upstream's larger test suites.
-val adaptationDirectory = project.buildFile.parentFile
+val adaptationDirectory = extra["love.yinlin.adaptation.directory"] as File
 val generation = rootDir.resolve("../../..").canonicalFile
 val kotlinExtension = extensions.getByType<KotlinMultiplatformExtension>()
 val regressionRoot = kotlinExtension.sourceSets.maybeCreate("commonRegression")

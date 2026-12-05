@@ -18,7 +18,7 @@ import urllib.error
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[2]
-CHANGE_SCOPES = ("ylcs-app", "ylcs-module", "build-logic", "ylcs-docs", "native-compose/adaptation", "open-harmony/adaptation")
+CHANGE_SCOPES = ("ylcs-app", "ylcs-module", "build-logic", "ylcs-docs", "ylcs-adaptation")
 SCOPES = (*CHANGE_SCOPES, "open-harmony/verification")
 EXCLUDED_DIRS = {"vendor", "vendors", "upstream", "upstreams", "third_party", "third-party"}
 TOOL_MODULES = {"build-tool", "lint", "dokka"}

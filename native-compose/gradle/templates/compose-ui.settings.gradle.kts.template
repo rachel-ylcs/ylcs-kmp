@@ -34,6 +34,7 @@ rootProject.name = "native-compose-ui"
 val repositoryDirectory = settingsDir.resolve("__REPOSITORY__").canonicalFile
 includeBuild(repositoryDirectory.resolve("build-logic"))
 val nativeDirectory = repositoryDirectory.resolve("native-compose")
+apply(from = repositoryDirectory.resolve("build-logic/gradle/adaptation-publications.settings.gradle.kts"))
 val generation = settingsDir.resolve("../../..").canonicalFile
 val ready = JsonSlurper().parse(generation.resolve("ready.json")) as Map<*, *>
 val catalogHash = MessageDigest.getInstance("SHA-256").digest(repositoryDirectory.resolve("libs.versions.toml").readBytes()).joinToString("") { "%02x".format(it) }
@@ -55,10 +56,10 @@ if (requiresSkiko) {
         gradle.extensions.extraProperties.set("love.yinlin.nativeBridge.version.$rule", lock["version"] as String)
     }
     extensions.getByType<NativeBridgeSourcesExtension>().include(skikoDirectory, "skiko", mapOf(
-        "skiko-core" to ("${lock["group"]}:skiko" to ":"),
-        "skiko-skottie" to ("${lock["group"]}:skiko-skottie" to ":skiko-skottie"),
+        "skiko-core" to ("love.yinlin.adaptation.native.org.jetbrains.skiko:skiko" to ":"),
+        "skiko-skottie" to ("love.yinlin.adaptation.native.org.jetbrains.skiko:skiko-skottie" to ":skiko-skottie"),
     ), mapOf(
-        "skiko-core" to nativeDirectory.resolve("adaptation/org.jetbrains.skiko_skiko"),
-        "skiko-skottie" to nativeDirectory.resolve("adaptation/org.jetbrains.skiko_skiko-skottie"),
+        "skiko-core" to repositoryDirectory.resolve("ylcs-adaptation/org.jetbrains.skiko.skiko"),
+        "skiko-skottie" to repositoryDirectory.resolve("ylcs-adaptation/org.jetbrains.skiko.skiko-skottie"),
     ))
 }

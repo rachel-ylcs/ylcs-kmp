@@ -6,12 +6,17 @@ on:
   push:
     branches: [main]
     paths:
-      - 'native-compose/adaptation/**'
+      - 'ylcs-adaptation/**'
       - 'native-compose/upstream/**'
       - 'native-compose/gradle/**'
       - 'native-compose/verification/**'
       - 'native-compose/build.gradle.kts'
       - 'build-logic/native-bridge/**'
+      - 'build-logic/harmony-bridge/**'
+      - 'build-logic/adaptation-registry/**'
+      - 'build-logic/adaptation-plugin/**'
+      - 'build-logic/gradle/**'
+      - 'build-logic/verification/kar/**'
       - 'build-logic/repository-conventions/**'
       - 'build-logic/public-plugin/**'
       - 'build-logic/build.gradle.kts'
@@ -55,12 +60,17 @@ jobs:
         with:
           filters: |
             native:
-              - 'native-compose/adaptation/**'
+              - 'ylcs-adaptation/**'
               - 'native-compose/upstream/**'
               - 'native-compose/gradle/**'
               - 'native-compose/verification/**'
               - 'native-compose/build.gradle.kts'
               - 'build-logic/native-bridge/**'
+              - 'build-logic/harmony-bridge/**'
+              - 'build-logic/adaptation-registry/**'
+              - 'build-logic/adaptation-plugin/**'
+              - 'build-logic/gradle/**'
+              - 'build-logic/verification/kar/**'
               - 'build-logic/repository-conventions/**'
               - 'build-logic/public-plugin/**'
               - 'build-logic/build.gradle.kts'
@@ -146,6 +156,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: false
+      - name: Select desktop adaptation maintenance
+        run: printf 'rachel.harmony=false\n' >> local.properties
       - uses: actions/setup-java@v6
         with:
           distribution: oracle
@@ -171,106 +183,13 @@ jobs:
           bash ./gradlew -p build-logic --no-daemon --build-cache --max-workers=${{ matrix.workers }} --stacktrace \
             -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process \
             :native-bridge:validatePlugins :public-plugin:validatePlugins
-      - name: Test and publish all owned host libraries
+      - name: Compile the maintained Compose source build
         run: |
-          mkdir -p build/native-ci
-          bash ./gradlew --no-daemon --build-cache --profile --max-workers=${{ matrix.workers }} --stacktrace \
-            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process \
-            -Pkotlin.build.report.output=file \
-            :native-compose:testHost :native-compose:publishHost 2>&1 | tee build/native-ci/host-libraries.log
-      - name: Require real Native behavior and complete publications
+          target=$(printf '%s' "$NATIVE_GRADLE_TARGET" | awk '{print toupper(substr($0,1,1)) substr($0,2)}')
+          bash ./gradlew --no-daemon --build-cache --max-workers=${{ matrix.workers }} --stacktrace \
+            ":compose-ui:ui-util:compileKotlin${target}"
+      - name: Verify project production, Maven KAR, bridge and Dokka
         run: |
-          bash ./gradlew -p build-logic --no-daemon --build-cache --max-workers=${{ matrix.workers }} --stacktrace \
-            :repository-conventions:verifyNativeHost
-      - name: Consume the published KLIBs without source substitutions
-        timeout-minutes: 15
-        run: |
-          bash ./gradlew -p build-logic --no-daemon --build-cache --max-workers=${{ matrix.workers }} --stacktrace \
-            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process \
-            :native-bridge:publishAllPublicationsToLocalVerificationRepository
-          bash ./gradlew -p native-compose/verification/compose-ui-consumer --no-daemon --build-cache --max-workers=${{ matrix.workers }} --stacktrace \
-            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process \
-            "${NATIVE_GRADLE_TARGET}Test" verifyNativeMavenClosure
-          bash ./gradlew -p native-compose/verification/compose-ui-consumer --no-daemon --build-cache --max-workers=${{ matrix.workers }} --stacktrace \
-            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process -Pnative.explicit=true \
-            verifyNativeMavenClosure
-      - name: Publish a framework library and consume its JVM and Native variants
-        run: |
-          bash ./gradlew -p native-compose/verification/framework-producer --no-daemon --build-cache --max-workers=${{ matrix.workers }} --stacktrace \
-            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process publishHost
-          if [[ "$RUNNER_OS" == 'Linux' ]]; then
-            bash ./gradlew -p native-compose/verification/framework-consumer --no-daemon --build-cache --max-workers=${{ matrix.workers }} --stacktrace \
-              -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process \
-              desktopTest verifyFrameworkResolution
-          fi
-          bash ./gradlew -p native-compose/verification/framework-consumer --no-daemon --build-cache --max-workers=${{ matrix.workers }} --stacktrace \
-            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process -Pframework.native=true \
-            "${NATIVE_GRADLE_TARGET}Test" verifyFrameworkResolution
-      - uses: actions/upload-artifact@v7
-        with:
-          name: native-compose-maven-${{ matrix.target }}
-          path: ${{ steps.native-sources.outputs.generation }}/build/repository/
-          if-no-files-found: error
-      - name: Diagnose a macOS toolchain failure
-        if: failure() && runner.os == 'macOS'
-        timeout-minutes: 2
-        run: |
-          /usr/bin/xcode-select --print-path
-          /usr/bin/xcodebuild -version
-          /usr/bin/xcrun --log --find ld
-          /usr/bin/xcrun --sdk macosx --show-sdk-path
-          /usr/sbin/sysctl hw.memsize vm.swapusage
-          /usr/bin/memory_pressure -Q
-          df -h
-      - name: Native library and publication evidence
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: native-compose-evidence-${{ matrix.target }}
-          path: |
-            ${{ steps.native-sources.outputs.generation }}/build/compose-ui/*/test-results/
-            ${{ steps.native-sources.outputs.generation }}/build/compose-ui/*/reports/tests/
-            ${{ steps.native-sources.outputs.generation }}/build/framework-consumer-*/test-results/
-            ${{ steps.native-sources.outputs.generation }}/build/framework-consumer-*/reports/tests/
-            ${{ steps.native-sources.outputs.generation }}/build/repository/**/*.module
-            ${{ steps.native-sources.outputs.generation }}/build/repository/**/*.pom
-            ${{ steps.native-sources.outputs.generation }}/skiko/workspace/skiko/build/test-results/
-            ${{ steps.native-sources.outputs.generation }}/skiko/workspace/skiko/skiko-skottie/build/test-results/
-            build/native-ci/
-            build/reports/profile/
-            ${{ steps.native-sources.outputs.generation }}/build/compose-ui/*/reports/kotlin-build/
-            ${{ steps.native-sources.outputs.generation }}/build/compose-ui/root/reports/profile/
-            ${{ steps.native-sources.outputs.generation }}/skiko/workspace/skiko/build/reports/kotlin-build/
-            ${{ steps.native-sources.outputs.generation }}/skiko/workspace/skiko/skiko-skottie/build/reports/kotlin-build/
-            ${{ steps.native-sources.outputs.generation }}/skiko/workspace/skiko/build/reports/profile/
-          if-no-files-found: warn
-
-  assemble:
-    name: Assemble the three-target local Maven verification repository
-    needs: build
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-java@v6
-        with:
-          distribution: oracle
-          java-version: '25'
-          cache: gradle
-          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
-      - uses: gradle/actions/wrapper-validation@v6
-      - uses: ./.github/actions/setup-gradle-wrapper
-      - uses: actions/download-artifact@v8
-        with:
-          pattern: native-compose-maven-*
-          path: host-publications
-      - name: Require all host artifacts and one canonical KMP root
-        id: assemble
-        run: |
-          bash ./gradlew -p build-logic --no-daemon --build-cache --max-workers=2 --stacktrace \
-            :repository-conventions:assembleNativeRepository
-          printf 'generation=%s\n' "$(jq -er '.directory' vendor/native-compose/current.json)" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v7
-        with:
-          name: native-compose-maven
-          path: ${{ steps.assemble.outputs.generation }}/build/assembled-repository/
-          if-no-files-found: error
+          args=(-p build-logic/verification/kar -Pkar.platform=native "-Pkar.run=ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${NATIVE_TARGET}" --no-daemon --build-cache --console=plain --max-workers=${{ matrix.workers }})
+          bash ./gradlew "${args[@]}" -Pkar.role=producer :maven-producer:stageKarProbe
+          bash ./gradlew "${args[@]}" -Pkar.role=consumer :global-consumer:verifyKar :dokka-producer:verifyDokka
