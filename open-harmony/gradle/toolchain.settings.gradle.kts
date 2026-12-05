@@ -61,12 +61,10 @@ val composeModules = listOf("ui-util", "ui-geometry", "ui-unit", "ui-graphics", 
         "animation-graphics" to "animation",
         "foundation" to "foundation"
     )
-val mavenPorts = androidx.keys + listOf("atomicfu", "kotlinx-coroutines-core", "kotlinx-coroutines-test", "kotlinx-io-bytestring",
-    "kotlinx-io-core", "kotlinx-serialization-core", "kotlinx-serialization-json", "kotlinx-serialization-json-io", "kotlinx-datetime")
-    .map { "org.jetbrains.kotlinx:$it" } + ktorModules.map { "io.ktor:${it.substringAfterLast('/')}" } +
-    composeModules.map { (name, group) -> "org.jetbrains.compose.$group:$name" } +
-    composeMavenModules.map { (name, upstream) -> "${upstream.first}:$name" } +
-    listOf("org.jetbrains.skiko:skiko", "org.jetbrains.compose.components:components-resources")
+val mavenPorts = directory.resolve("upstream/maven-ports.txt").useLines { lines ->
+    lines.map(String::trim).filter { it.isNotEmpty() && !it.startsWith('#') }
+        .associate { it.substringBefore('=') to it.substringAfter('=') }
+}
 
 gradle.extensions.extraProperties.apply {
     set("rachel.harmony.directory", directory)
@@ -83,10 +81,7 @@ gradle.extensions.extraProperties.apply {
     set("rachel.harmony.skiko", version("skiko"))
     set("rachel.harmony.cmp", version("cmp"))
     set("rachel.harmony.composeModules", composeModules)
-    set("rachel.harmony.mavenPorts", mavenPorts.associateWith { it } + mapOf(
-        "org.jetbrains.compose.runtime:runtime" to "androidx.compose.runtime:runtime",
-        "org.jetbrains.compose.runtime:runtime-saveable" to "androidx.compose.runtime:runtime-saveable",
-    ))
+    set("rachel.harmony.mavenPorts", mavenPorts)
     set("rachel.harmony.composeMavenModules", composeMavenModules)
     set("rachel.harmony.ktorModules", ktorModules)
     set("rachel.harmony.mirror", localProperties.getProperty("mirror")?.trimEnd('/'))

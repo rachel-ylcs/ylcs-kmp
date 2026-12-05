@@ -77,7 +77,7 @@ class AdaptationModules(private val settings: Settings) {
         settings.include(path)
         settings.project(path).apply {
             projectDir = root
-            if (!root.resolve("build.gradle.kts").isFile) buildFileName = defaultBuildScript().relativeTo(root).path
+            if (!root.resolve("build.gradle.kts").isFile) buildFileName = defaultBuildScript(selected).relativeTo(root).path
         }
         settings.gradle.extensions.extraProperties.set("rachel.adaptation.project.$path", mapOf("upstream" to upstream, "version" to version,
             "targets" to selected, "output" to outputRoot.resolve(path.removePrefix(":")).canonicalFile))
@@ -86,7 +86,7 @@ class AdaptationModules(private val settings: Settings) {
 
     private fun activeTargets(targets: List<String>): List<String> {
         val extra = settings.gradle.extensions.extraProperties
-        val harmony = extra.has("rachel.harmony.konanData")
+        val harmony = extra.has("rachel.harmony.konanData") || extra.properties["rachel.harmony.isolated"] == true
         return targets.filter { target ->
             if (target == "ohos_arm64") harmony && extra.get("rachel.harmony.enabled") == true
             else !harmony && !localProperties.getProperty("rachel.native.compose").equals("false", ignoreCase = true)
@@ -138,10 +138,12 @@ class AdaptationModules(private val settings: Settings) {
 
     fun generatedDirectory(path: String) { outputRoot = settings.settingsDir.resolve(path).canonicalFile }
 
-    private fun defaultBuildScript(): File {
+    private fun defaultBuildScript(targets: List<String>): File {
         val script = outputRoot.resolve("project.gradle.kts").canonicalFile
+        val bridge = if ("ohos_arm64" in targets) "harmony-bridge" else "native-bridge"
         val contents = """
             plugins {
+                id("love.yinlin.$bridge") apply false
                 id("love.yinlin.adaptation")
                 id("org.jetbrains.kotlin.multiplatform")
             }

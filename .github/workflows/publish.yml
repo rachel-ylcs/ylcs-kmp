@@ -2,6 +2,11 @@ name: Publish
 
 on:
   workflow_dispatch:
+    inputs:
+      core-only:
+        description: Stage only the framework Core archive on macOS
+        type: boolean
+        default: false
   push:
     tags:
       - 'maven*'
@@ -10,11 +15,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: workflow-publish
+  group: ${{ github.event_name == 'workflow_dispatch' && format('workflow-publish-validation-{0}-{1}', github.ref, inputs.core-only == true) || 'workflow-publish' }}
   cancel-in-progress: true
 
 jobs:
   native-libraries:
+    if: inputs.core-only != true
     name: Prepare Native Publications / ${{ matrix.target }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 120
@@ -83,13 +89,39 @@ jobs:
           if-no-files-found: error
 
   harmony-libraries:
+    if: inputs.core-only != true
     uses: ./.github/workflows/open-harmony.yml
     with:
       stage-release: true
 
+  framework-base:
+    name: Stage the framework Core archive on macOS
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/setup-build
+        with:
+          android: 'true'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 'lts/*'
+      - name: Stage the framework Core archive
+        run: |
+          bash ./gradlew :ylcs-module:core:publishKotlinMultiplatformPublicationToFrameworkBaseRepository \
+            -Prachel.adaptation.publish=true "-Padaptation.framework.baseRepository=$PWD/vendor/release/framework-base" \
+            --no-configuration-cache --build-cache --max-workers=1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: framework-core-base-kar
+          path: vendor/release/framework-base/
+          if-no-files-found: error
+
   publish:
+    if: inputs.core-only != true
     name: Upload Libraries and Plugins to Maven Central for Manual Release
-    needs: [native-libraries, harmony-libraries]
+    needs: [native-libraries, harmony-libraries, framework-base]
     runs-on: macos-26
     steps:
       - name: Checkout Code
@@ -131,6 +163,12 @@ jobs:
           name: framework-core-harmony-kar
           path: vendor/release/framework-harmony
 
+      - name: Download the framework Core base archive
+        uses: actions/download-artifact@v8
+        with:
+          name: framework-core-base-kar
+          path: vendor/release/framework-base
+
       - name: Assemble and verify the complete three-target Native KARs
         run: |
           bash ./gradlew -p build-logic :kar-release:mergeKarRepository \
@@ -151,11 +189,8 @@ jobs:
             -Pkar.platform=native -Pkar.role=release "-Pkar.run=publish-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
             "-Pkar.releaseRepository=$PWD/vendor/release/native" --no-configuration-cache --build-cache --max-workers=1
 
-      - name: Stage Core and assemble its Apple and OpenHarmony variants
+      - name: Assemble the Apple and OpenHarmony Core variants
         run: |
-          bash ./gradlew :ylcs-module:core:publishKotlinMultiplatformPublicationToFrameworkBaseRepository \
-            -Prachel.adaptation.publish=true "-Padaptation.framework.baseRepository=$PWD/vendor/release/framework-base" \
-            --no-configuration-cache --build-cache --max-workers=1
           base=$(find vendor/release/framework-base -type f -name 'core-*.kar.xz')
           harmony=$(find vendor/release/framework-harmony -type f -name 'core-*.kar.xz')
           test -f "$base" && test -f "$harmony"

@@ -1,10 +1,25 @@
 # KMP 移植维护准则
 
-本文记录 Native Compose 与 OpenHarmony 的维护入口、发布约定和阶段验收条件。两套隔离构建直接读取此目录中各模块的声明、源码和补丁。上游及构建输出由 `vendor/` 管理。
+本文记录 Native Compose 与 OpenHarmony 的维护入口、发布约定和验收条件。两套隔离构建从 `ylcs-adaptation/` 读取外部依赖的适配声明、源码和补丁。上游及构建输出由 `vendor/` 管理。
 
 ## 维护入口
 
-日常适配从 `ylcs-adaptation/<上游 groupId>.<上游 artifactId>/` 开始。每个模块通过简短的 Gradle DSL 声明上游依赖和适用的平台。平台源码、模块级补丁、必要的 C/C++ 和 cinterop 定义随模块进入 Git。
+### 先区分项目依赖和上游 Maven 依赖
+
+按消费方能否把依赖的源码和构建纳入当前工程一起维护，决定平台代码放在哪里。Rachel 插件的作者和插件使用者都遵循同一规则。
+
+| 依赖如何进入构建 | 如何增加平台 |
+| --- | --- |
+| 可直接维护、通过 `project(...)` 消费的 KMP 模块，例如 `ylcs-module:core` | 在原模块增加目标和源集。可以同时修改 `commonMain` 的公共实现和 `expect`，再实现对应的 `actual`。公共代码与平台代码随原模块一起编译、调试和发布。 |
+| 通过 Maven 坐标消费其既有发行工件的上游模块，例如 `io.ktor:ktor-client-core` | 有上游工件的平台继续使用上游发行物。缺少所需平台时，在独立适配目录准备所选版本的上游源码，补齐相应源集，必要时给构建工作区中的源码应用补丁，再共同编译出该平台的工件。消费者保留原 Maven 依赖声明，桥插件在该目标上选用适配项目或适配发布物。 |
+
+已发布的 Maven 工件无法由消费方增添目标、源码集或 `actual`。补丁和平台实现需要随该版本的上游源码一同编译。模块作者是谁、源码是否开源、平台实现是否写成 `actual`，都无法改变消费方手中这份依赖的构建方式。自有项目即使也发布到 Maven，在本仓库经 `project(...)` 消费时仍在原项目内增加平台。
+
+已登记的桌面 Compose 与 Skiko 移植把 Windows、Linux 和 macOS 作为同一套发行目标。该规则在 macOS 上也选择 Rachel 的工件，并把仍然适用的上游 macOS 源码编进去。规则覆盖的范围由桥插件声明。Android、JVM、iOS 等未被规则覆盖的目标照常解析上游工件。
+
+### 维护外部依赖的适配
+
+外部依赖的日常适配从 `ylcs-adaptation/<上游 groupId>.<上游 artifactId>/` 开始。每个模块通过 Gradle DSL 声明上游依赖和适用的平台。平台源码、模块级补丁、必要的 C/C++ 和 cinterop 定义随模块进入 Git。
 
 以 Skiko 为例，目录可以这样组织。
 
@@ -29,7 +44,7 @@ ylcs-adaptation/org.jetbrains.skiko.skiko/
 
 上游已经声明 `expect` 时，优先在适配源码集中补上 `actual`。上游已经有同签名实现时，优先通过源码集选取当前目标所需的实现，避免把两份 `actual` 编入同一目标。需要修改共享实现、增加平台扩展点或在混合文件中移除旧实现时，使用最小的模块补丁。升级时随对应上游文件复核补丁。
 
-由真实的 Kotlin 编译模型连接上游 `expect`、仓库内的 `actual` 及各级中间源码集。IDEA 验收包含编辑自有适配、跳转到精确版本的上游声明，以及解析 `platform.harmony.*` 和 cinterop。Dokka 读取同一套源码关系，并对适配源码和上游源码使用各自的源链接。
+由真实的 Kotlin 编译模型连接上游 `expect`、仓库内的 `actual` 及各级中间源码集。IDEA 导入会先准备上游源码和应用补丁。导入后可以从消费方跳转到上游声明，并沿 `expect` 定位仓库内的 `actual`。鸿蒙源集的 `platform.harmony.*` 和 cinterop 随同 Kotlin 模型导入。Dokka 读取同一套源码关系，并对适配源码和上游源码使用各自的源链接。
 
 ### 桥插件自适应适配
 
@@ -52,6 +67,10 @@ adaptations {
     directory("ylcs-adaptation")
 }
 ```
+
+独立鸿蒙构建用 `love.yinlin.harmony-bridge.settings` 代替上例的 Settings 插件，并指定 Rachel 插件版本，例如 `id("love.yinlin.harmony-bridge.settings") version "3.7.3"`。继续用 `adaptations { directory("ylcs-adaptation") }` 登记本地适配。消费模块在 `plugins` 中声明 `org.jetbrains.kotlin.multiplatform` 和 `love.yinlin.harmony-bridge`，版本由 Settings 插件提供。插件解析和依赖解析仓库都需包含 Maven Central。
+
+工具链可先在对应版本的 Rachel 仓库执行 `./gradlew -p open-harmony prepareToolchain`。Settings 插件默认从消费工程的 `vendor/open-harmony/` 查找已准备的编译器及 Native SDK 数据。复用现有安装时，在消费工程的 `local.properties` 中用 `harmony.toolchain.dir` 指向包含 `dist/` 的工具链工作区，用 `harmony.konan.data.dir` 指向 Konan 数据目录。`rachel.harmony=false` 跳过鸿蒙工具链检查和目标接入。
 
 ## 构建与消费边界
 
@@ -100,6 +119,8 @@ Gradle Sync 在配置声明了上游源码的模块时准备目录，开启 Nati
 
 Kotlin 2.5.0 的新 KMP Native、JS 和 Wasm 发布使用 KGP 生成的 `.kar.xz`。JVM 和 Gradle 插件使用 JAR，Android 使用 AAR。按发布规则提供 POM、Gradle Module Metadata、源码、文档和签名。切换时以新坐标和新移植格式为发行基线。正式发布要求归档和元数据覆盖声明的全部目标。
 
+桌面三宿主各提供本机目标的二进制和 cinterop。共享 CInterop 元数据从 `native_targets` 覆盖其完整 `commonizer_native_targets` 的 KLIB 取得。合并器统一源码归档的文本换行，保留各宿主的 Skia 来源记录，并为最终 KAR 和源码包重算 Gradle Module Metadata 的校验和。
+
 ## 验证和 CI
 
 桌面和鸿蒙各自在 `verification/` 中保留四个维护验证工程。
@@ -130,7 +151,7 @@ Maven 探针使用独立仓库和解析配置，明确区分项目替换与 Mave
 
 1. 桌面和鸿蒙均生成 `.kar.xz` 和指向该工件的 Gradle Module Metadata。消费方的命中组件是实际 Maven 模块。
 2. 选中的平台分别是 `mingw_x64` 和 `ohos_arm64`。用最小公共接口验证 `expect/actual`。鸿蒙生产者自己的 cinterop 可在归档内找到，消费方可以链接调用它。
-3. 检查上游请求、映射后坐标、解析到的文件和目标属性。现有桌面桥具有显式 Maven 重定向入口。鸿蒙桥需要增加这一条隔离的发布消费路径，现有本地项目替换继续服务源码构建。
+3. 检查上游请求、映射后坐标、解析到的文件和目标属性。两套桥都要分别验证本地项目替换和独立的 Maven 发布消费。
 4. 用不含源码 composite 替换的消费工程验证。以正确的目标和源码附件导入 IDEA，并检查可定位到生产者的公共源码。IDE 检查与发布、编译结果分别记录。
 5. 单目标验证结果与完整三目标、多宿主发布结果分别记录。后两项需要在各自工件完整时验收。
 
@@ -152,13 +173,4 @@ foreach ($platform in 'native', 'harmony') {
 
 桌面探针运行当前宿主的可执行文件，鸿蒙探针链接 ARM64 共享库。两边都检查独立 Maven 组件、目标变体、归档引用、KGP 提取的 KLIB 和 IDE 依赖报告。鸿蒙还检查生产者的 POSIX cinterop KLIB。
 
-### 第一阶段结果
-
-2026-12-05，使用 Kotlin 2.5.0 和 Gradle 9.9.3，在 Windows x64 宿主完成以下验证。构建记录位于忽略的 `vendor/kar-verification/20261205-002117/`。
-
-| 目标 | 验收结果 |
-| --- | --- |
-| `mingw_x64` | 独立消费方通过桌面桥解析到 `love.yinlin.adaptation.native.org.example.karprobe:probe:3.7.3-kprobe`。KGP 从 KAR 提取 Windows KLIB，链接并运行可执行文件，返回 `42`。`hostMain` 的 IDE 依赖报告包含 Maven 源码附件。 |
-| `ohos_arm64` | 独立消费方通过鸿蒙桥解析到 `love.yinlin.adaptation.harmony.org.example.karprobe:probe:3.7.3-kprobe`。KGP 提取主 KLIB 和 `probePosix` cinterop KLIB，链接出 AArch64 ELF 共享库，导出 `rachel_kar_probe_value` 并引用 `getpid`。`ohosArm64Main` 的 IDE 依赖报告包含 Maven 源码附件。 |
-
-`kprobe` 是探针专用的固定版本后缀。完整桌面三目标归档，以及同时包含 Apple 和鸿蒙 cinterop 的业务库，仍需正式发布阶段专项验收。对需要多个宿主的工件，按同一个版本输入收集各宿主的 KLIB、cinterop 和资源，再组装唯一的根归档及变体元数据。最终验收覆盖缺目标、重复变体和版本输入不一致时拒绝发布。
+构建和发行验证结果记在本地 `vendor/PROCESS.md`。对需要多个宿主的工件，按同一个版本输入收集各宿主的 KLIB、cinterop 和资源，再组装唯一的根归档及变体元数据。最终验收覆盖缺目标、重复变体和版本输入不一致时拒绝发布。

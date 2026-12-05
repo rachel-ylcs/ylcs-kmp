@@ -17,6 +17,9 @@ import java.util.zip.ZipOutputStream
 
 private typealias JsonObject = Map<String, Any?>
 private const val ProjectStructurePath = "metadata/kotlin-project-structure-metadata.json"
+private const val UpstreamSourcesPath = "META-INF/licenses/upstream-sources.json"
+private const val IcuProvenancePath = "META-INF/provenance/icu.json"
+private val SourceTextExtensions = setOf("c", "cc", "cpp", "cxx", "def", "gitattributes", "h", "hpp", "java", "js", "json", "kt", "kts", "m", "md", "mm", "properties", "s", "swift", "txt", "xml")
 
 object KarRepository {
     @JvmStatic
@@ -83,8 +86,15 @@ object KarRepository {
             for ((name, fragments) in archives.toSortedMap()) {
                 val targetArchive = staging.resolve(name)
                 targetArchive.parentFile.mkdirs()
-                val modulePath = name.removeSuffix(".kar.xz") + ".module"
+                val prefix = name.removeSuffix(".kar.xz")
+                val modulePath = "$prefix.module"
                 val modules = allFiles[modulePath] ?: error("Missing Gradle metadata for $name")
+                val sourcePath = "$prefix-sources.jar"
+                val sources = allFiles[sourcePath].orEmpty()
+                check(sources.size == fragments.size) { "A host repository is missing $sourcePath" }
+                val targetSources = staging.resolve(sourcePath)
+                if (sources.size == 1) sources.single().copyTo(targetSources)
+                else mergeSources(sources, targetSources)
                 val ownedPresets = fragments.map { fragment ->
                     val repository = repositories.single { fragment.toPath().startsWith(it.toPath()) }
                     targets.entries.singleOrNull { it.value == hostTargets[repository] }?.key
@@ -93,10 +103,13 @@ object KarRepository {
                 check(targets.all { (preset, konan) -> manifests[preset] == konan }) {
                     "Incomplete Kotlin archive $name. Expected $targets, found $manifests"
                 }
-                mergeMetadata(modules, manifests, targets, targetArchive, staging.resolve(modulePath), routing)
-                check(allFiles.containsKey(name.removeSuffix(".kar.xz") + ".pom")) { "Missing POM for $name" }
+                mergeMetadata(modules, manifests, targets, targetArchive, staging.resolve(modulePath), routing, targetSources)
+                check(allFiles.containsKey("$prefix.pom")) { "Missing POM for $name" }
             }
-            val merged = archives.keys.flatMap { listOf(it, it.removeSuffix(".kar.xz") + ".module") }.toSet()
+            val merged = archives.keys.flatMap { name ->
+                val prefix = name.removeSuffix(".kar.xz")
+                listOf(name, "$prefix.module", "$prefix-sources.jar")
+            }.toSet()
             for ((name, fragments) in allFiles) {
                 if (name !in merged) {
                     val original = fragments.first()
@@ -104,10 +117,14 @@ object KarRepository {
                     if (name == "adaptation-release.properties") {
                         target.writeText(canonicalIdentities.first().entries.sortedBy { it.key.toString() }.joinToString("\n", postfix = "\n") { "${it.key}=${it.value}" })
                     }
+                    else if (name.endsWith(".pom")) {
+                        val pom = original.readText().replace("\r\n", "\n")
+                        check(fragments.all { it.readText().replace("\r\n", "\n") == pom }) { "Host repositories disagree on $name" }
+                        routing.copyPom(original, target)
+                    }
                     else {
                         check(fragments.all { Files.mismatch(original.toPath(), it.toPath()) == -1L }) { "Host repositories disagree on $name" }
-                        if (name.endsWith(".pom")) routing.copyPom(original, target)
-                        else original.copyTo(target)
+                        original.copyTo(target)
                     }
                 }
             }
@@ -138,7 +155,7 @@ object KarRepository {
             val sourceName = "$prefix-sources.jar"
             val sources = staging.resolve(sourceName)
             mergeSources(listOf(base.resolveSibling(sourceName), harmony.resolveSibling(sourceName)), sources)
-            mergeMetadata(metadata, presets, targets, archive, staging.resolve("$prefix.module"), routing, sources)
+            mergeMetadata(metadata, presets, targets, archive, staging.resolve("$prefix.module"), routing, sources, framework = true)
             Files.move(staging.toPath(), output.toPath(), StandardCopyOption.ATOMIC_MOVE)
             println("Combined the framework KAR and source attachments for ${presets.values.joinToString()} in $output")
         } finally {
@@ -147,23 +164,71 @@ object KarRepository {
     }
 
     private fun mergeSources(inputs: List<File>, output: File) {
-        val archives = inputs.map(::ZipFile)
-        try {
-            val entries = sortedMapOf<String, Pair<ZipFile, ZipEntry>>()
-            for (zip in archives) for (entry in zip.entries()) {
-                val old = entries.putIfAbsent(entry.name, zip to entry)
-                check(old == null || entry.isDirectory || zip.digest(entry) == old.first.digest(old.second)) { "Conflicting framework source ${entry.name}" }
-            }
-            ZipOutputStream(output.outputStream().buffered()).use { stream ->
-                for ((path, source) in entries) {
-                    stream.putNextEntry(ZipEntry(path).apply { time = 0 })
-                    if (!source.second.isDirectory) source.first.getInputStream(source.second).use { it.copyTo(stream) }
-                    stream.closeEntry()
+        val entries = sortedMapOf<String, ByteArray>()
+        for (input in inputs) {
+            ZipFile(input).use { zip ->
+                val occurrences = mutableMapOf<String, Int>()
+                for (entry in zip.entries()) {
+                    val occurrence = occurrences.getOrDefault(entry.name, 0) + 1
+                    occurrences[entry.name] = occurrence
+                    val name = entry.name.substringAfterLast('/')
+                    val suffix = name.substringAfterLast('.', "")
+                    // KGP can flatten multiple source roots into one source-set directory.
+                    val path = when {
+                        occurrence == 1 || entry.isDirectory -> entry.name
+                        suffix.isEmpty() -> "${entry.name}.$occurrence"
+                        else -> "${entry.name.removeSuffix(".$suffix")}.$occurrence.$suffix"
+                    }
+                    val raw = zip.getInputStream(entry).use { it.readBytes() }
+                    val text = suffix.lowercase() in SourceTextExtensions || name in setOf("LICENSE", "NOTICE", "COPYING")
+                    val source = if (text) raw.decodeToString(throwOnInvalidSequence = true).replace("\r\n", "\n").encodeToByteArray() else raw
+                    val previous = entries.putIfAbsent(path, source)
+                    if (previous != null && !previous.contentEquals(source)) {
+                        check(path in setOf(UpstreamSourcesPath, IcuProvenancePath)) { "Conflicting source $path in ${output.name}" }
+                        entries[path] = mergeSourceProvenance(path, previous, source)
+                    }
                 }
             }
-        } finally {
-            archives.forEach(ZipFile::close)
         }
+        ZipOutputStream(output.outputStream().buffered()).use { stream ->
+            for ((path, source) in entries) {
+                stream.putNextEntry(ZipEntry(path).apply { time = 0 })
+                stream.write(source)
+                stream.closeEntry()
+            }
+        }
+    }
+
+    private fun mergeSourceProvenance(path: String, previous: ByteArray, source: ByteArray): ByteArray {
+        val first = jsonObject(JsonSlurper().parse(previous))
+        val second = jsonObject(JsonSlurper().parse(source))
+        val merged = if (path == IcuProvenancePath) {
+            check(first - "source" == second - "source") { "Conflicting ICU provenance" }
+            first + ("source" to mergeArchiveReceipt(jsonObject(first["source"]), jsonObject(second["source"])))
+        }
+        else {
+            check(first - "skiko" == second - "skiko") { "Conflicting upstream source provenance" }
+            val firstSkiko = jsonObject(first["skiko"])
+            val secondSkiko = jsonObject(second["skiko"])
+            check(firstSkiko - "skiaAssets" == secondSkiko - "skiaAssets") { "Conflicting Skiko provenance" }
+            val firstAssets = jsonObject(firstSkiko["skiaAssets"])
+            val secondAssets = jsonObject(secondSkiko["skiaAssets"])
+            val assets = (firstAssets.keys + secondAssets.keys).sorted().associateWith { host ->
+                val left = firstAssets[host]
+                val right = secondAssets[host]
+                if (left != null && right != null) mergeArchiveReceipt(jsonObject(left), jsonObject(right)) else left ?: right
+            }
+            first + ("skiko" to (firstSkiko + ("skiaAssets" to assets)))
+        }
+        return (JsonOutput.toJson(merged) + "\n").encodeToByteArray()
+    }
+
+    private fun mergeArchiveReceipt(first: JsonObject, second: JsonObject): JsonObject {
+        val publishedDigests = listOfNotNull(first["publishedSha256"], second["publishedSha256"])
+        check(first - "publishedSha256" == second - "publishedSha256" && publishedDigests.all { it == first["sha256"] }) {
+            "Conflicting source archive provenance for ${first["url"]}"
+        }
+        return first + second
     }
 
     private fun mergeArchive(fragments: List<File>, ownedPresets: List<String?>, output: File, scratch: File, routing: PortDependencies, framework: Boolean = false): Map<String, String> {
@@ -178,6 +243,8 @@ object KarRepository {
         try {
             val entries = sortedMapOf<String, Pair<ZipFile, ZipEntry>>(compareBy<String> { it.trimEnd('/').substringAfterLast('/') }.thenBy { it })
             val structures = mutableListOf<JsonObject>()
+            val metadataSources = if (framework) sources.take(1) else sources
+            val commonized = completeCommonizedLibraries(metadataSources, output.name)
             for ((zip, ownedPreset) in sources.zip(ownedPresets)) {
                 for (entry in zip.entries()) {
                     val path = entry.name
@@ -187,6 +254,11 @@ object KarRepository {
                     }
                     if (ownedPreset != null && parts.size >= 2 && parts.first() in setOf("platform", "cinterop", "resources") && parts[1] != ownedPreset) continue
                     if (framework && ownedPreset != null && path != ProjectStructurePath && parts.first() !in setOf("platform", "cinterop", "resources")) continue
+                    if (parts.size >= 3 && parts[0] == "metadata" && parts[1].endsWith("-cinterop")) {
+                        val library = parts.take(3).joinToString("/")
+                        check(library in commonized) { "Missing commonized CInterop manifest for $library in ${output.name}" }
+                        if (zip !in commonized.getValue(library)) continue
+                    }
                     val previous = entries.putIfAbsent(path, zip to entry)
                     if (path == ProjectStructurePath) {
                         zip.getInputStream(entry).bufferedReader(Charsets.UTF_8).use { reader ->
@@ -227,6 +299,26 @@ object KarRepository {
         }
     }
 
+    private fun completeCommonizedLibraries(sources: List<ZipFile>, artifact: String): Map<String, Set<ZipFile>> {
+        val expectedTargets = mutableMapOf<String, Set<String>>()
+        val complete = mutableMapOf<String, MutableSet<ZipFile>>()
+        for (zip in sources) for (entry in zip.entries()) {
+            val path = entry.name.split('/')
+            if (path.size != 5 || path[0] != "metadata" || !path[1].endsWith("-cinterop") || path[3] != "default" || path[4] != "manifest") continue
+            val library = path.take(3).joinToString("/")
+            val manifest = Properties().apply { zip.getInputStream(entry).use(::load) }
+            val expected = manifest.getProperty("commonizer_native_targets").orEmpty().split(Regex("\\s+")).filter(String::isNotEmpty).toSet()
+            val actual = manifest.getProperty("native_targets").orEmpty().split(Regex("\\s+")).filter(String::isNotEmpty).toSet()
+            val previous = expectedTargets.putIfAbsent(library, expected)
+            check(expected.isNotEmpty() && expected.containsAll(actual) && (previous == null || previous == expected)) {
+                "Incompatible commonized CInterop targets for $library in $artifact: $actual of $expected"
+            }
+            if (actual == expected) complete.getOrPut(library, ::mutableSetOf).add(zip)
+        }
+        check(complete.keys == expectedTargets.keys) { "Incomplete commonized CInterop libraries in $artifact: ${expectedTargets.keys - complete.keys}" }
+        return complete
+    }
+
     private fun mergeProjectStructures(documents: List<JsonObject>, name: String, routing: PortDependencies, framework: Boolean): ByteArray {
         val structures = documents.map { jsonObject(it.getValue("projectStructure")) }
         val immutableFields = structures.first() - listOf("variants", "sourceSets")
@@ -250,15 +342,15 @@ object KarRepository {
         return JsonOutput.toJson(mapOf("projectStructure" to merged)).toByteArray(Charsets.UTF_8)
     }
 
-    private fun mergeMetadata(input: List<File>, presets: Map<String, String>, targets: Map<String, String>, archive: File, output: File, routing: PortDependencies, sources: File? = null) {
+    private fun mergeMetadata(input: List<File>, presets: Map<String, String>, targets: Map<String, String>, archive: File, output: File, routing: PortDependencies, sources: File, framework: Boolean = false) {
         val documents = input.map { parse(it) }
         val base = documents.first() - "variants"
         check(documents.all { it - "variants" == base }) { "Host repositories disagree on the component for ${archive.name}" }
         val allVariants = documents.flatMapIndexed { index, document ->
             val items = variants(document)
-            if (sources == null || index == 0) items else items.filter { nativeTarget(it) == "ohos_arm64" }
+            if (!framework || index == 0) items else items.filter { nativeTarget(it) == "ohos_arm64" }
         }
-        val files = listOfNotNull(archive, sources).associate { artifact ->
+        val files = listOf(archive, sources).associate { artifact ->
             val digests = mapOf("sha512" to "SHA-512", "sha256" to "SHA-256", "sha1" to "SHA-1", "md5" to "MD5")
             artifact.name to (mapOf("name" to artifact.name, "url" to artifact.name, "size" to artifact.length()) +
                 digests.mapValues { (_, algorithm) -> artifact.inputStream().buffered().use { it.digest(algorithm) } })

@@ -25,13 +25,14 @@ internal fun Project.configureSourceAdaptation(adaptation: Adaptation, coordinat
         defaultDependencies { add(project.dependencies.create(adaptation.sourcesArtifact ?: "$coordinate:$upstreamVersion:sources@jar")) }
     }
     val patchSets = if ("ohos_arm64" in targets) listOf("common", "harmony") else listOf("common", "native")
+    val generatedUpstream = layout.buildDirectory.dir("upstream")
     val prepare = tasks.register<PrepareAdaptationSources>("prepareAdaptationSources") {
         upstream.from(upstreamSources)
         upstreamModule.set(coordinate)
         this.upstreamVersion.set(upstreamVersion)
         patches.from(patchSets.map { platform -> fileTree(adaptation.directory.resolve("patch/$platform")) { include("*.patch") } })
         patchOrder.set(patchSets)
-        outputDirectory.set(layout.buildDirectory.dir("upstream"))
+        outputDirectory.set(generatedUpstream)
         provenance.set(layout.buildDirectory.file("provenance.properties"))
     }
 
@@ -54,11 +55,10 @@ internal fun Project.configureSourceAdaptation(adaptation: Adaptation, coordinat
         kotlin.sourceSets.configureEach {
             val source = name
             if (source.endsWith("Main")) {
-                this.kotlin.srcDirs(prepare.flatMap { task ->
-                    task.outputDirectory.map { directory ->
-                        (adaptation.sourceFolders[source] ?: listOf(source)).map { directory.dir(it).asFile }
-                    }
-                })
+                val upstreamFolders = generatedUpstream.map { directory ->
+                    (adaptation.sourceFolders[source] ?: listOf(source)).map { directory.dir(it).asFile }
+                }
+                this.kotlin.srcDirs(files(upstreamFolders).builtBy(prepare))
             }
         }
         kotlin.targets.withType(KotlinNativeTarget::class.java).configureEach {

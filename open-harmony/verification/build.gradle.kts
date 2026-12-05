@@ -436,6 +436,8 @@ if (publishPorts) {
         @Suppress("UNCHECKED_CAST")
         val ktorModules = gradle.extensions.extraProperties.get("rachel.harmony.ktorModules") as List<String>
         check(ports.keys.containsAll(ktorModules.map { it.substringAfterLast('/') })) { "Prepare the full OpenHarmony source set before staging a release" }
+        val mavenPorts = gradle.extensions.extraProperties.get("rachel.harmony.mavenPorts") as Map<*, *>
+        check(mavenPorts.values.toSet() == ports.values.toSet()) { "Published OpenHarmony coordinates do not match the bridge Maven catalog" }
         dependsOn(ports.keys.map { ":$it:publishKotlinMultiplatformPublicationToAdaptationReleaseRepository" })
         destinationFile.fileValue(portRepository.resolve("adaptation-release.properties"))
         property("platform", "harmony")
