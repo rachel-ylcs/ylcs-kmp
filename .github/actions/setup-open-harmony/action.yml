@@ -1,10 +1,5 @@
 name: Set up OpenHarmony
 description: Install and cache the pinned SDK and Kotlin/Native compiler
-inputs:
-  commandline-tools:
-    description: Install the pinned DevEco command-line tools required to package HAPs
-    type: boolean
-    default: false
 runs:
   using: composite
   steps:
@@ -74,51 +69,3 @@ runs:
         vendor/open-harmony/g/*/kotlin-native-utils.jar
         vendor/open-harmony/konan-data-linux-x64
       key: ${{ steps.toolchain-cache.outputs.cache-primary-key }}
-  - name: Read the command-line tools specification
-    if: inputs.commandline-tools
-    id: commandline
-    shell: bash
-    run: |
-      spec=open-harmony/upstream/commandline-tools.properties
-      url=$(sed -n 's/^url=//p' "$spec")
-      sha=$(sed -n 's/^sha256=//p' "$spec")
-      test -n "$url" && test -n "$sha"
-      echo "url=$url" >> "$GITHUB_OUTPUT"
-      echo "sha256=$sha" >> "$GITHUB_OUTPUT"
-  - uses: actions/cache/restore@v6
-    if: inputs.commandline-tools
-    id: commandline-cache
-    with:
-      path: vendor/deveco/command-line-tools
-      key: deveco-commandline-linux-x64-${{ steps.commandline.outputs.sha256 }}
-  - name: Install the DevEco command-line tools
-    if: inputs.commandline-tools && steps.commandline-cache.outputs.cache-hit != 'true'
-    shell: bash
-    env:
-      TOOLS_URL: ${{ steps.commandline.outputs.url }}
-      TOOLS_SHA256: ${{ steps.commandline.outputs.sha256 }}
-    run: |
-      archive="$RUNNER_TEMP/command-line-tools.tar"
-      curl --fail --silent --show-error --location --proto '=https' "$TOOLS_URL" -o "$archive"
-      printf '%s  %s\n' "$TOOLS_SHA256" "$archive" | sha256sum --check --status
-      stage="$RUNNER_TEMP/commandline-tools"
-      mkdir -p "$stage"
-      tar -xf "$archive" -C "$stage"
-      test -x "$stage/bin/hvigorw" && test -x "$stage/bin/ohpm"
-      mkdir -p vendor/deveco
-      rm -rf vendor/deveco/command-line-tools
-      mv "$stage" vendor/deveco/command-line-tools
-  - uses: actions/cache/save@v6
-    if: inputs.commandline-tools && steps.commandline-cache.outputs.cache-hit != 'true'
-    with:
-      path: vendor/deveco/command-line-tools
-      key: ${{ steps.commandline-cache.outputs.cache-primary-key }}
-  - name: Expose the DevEco command-line tools
-    if: inputs.commandline-tools
-    shell: bash
-    run: |
-      tools="$GITHUB_WORKSPACE/vendor/deveco/command-line-tools"
-      test -x "$tools/bin/hvigorw" && test -x "$tools/bin/ohpm"
-      echo "DEVECO_COMMAND_LINE_TOOLS_HOME=$tools" >> "$GITHUB_ENV"
-      # The pinned archive ships hvigor and ohpm only; hvigor runs on the runner's Node.js.
-      echo "PATH=$tools/bin:$PATH" >> "$GITHUB_ENV"
