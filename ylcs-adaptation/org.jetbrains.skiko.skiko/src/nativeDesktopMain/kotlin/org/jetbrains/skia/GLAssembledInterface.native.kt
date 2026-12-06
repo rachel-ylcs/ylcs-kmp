@@ -19,6 +19,7 @@ actual class GLAssembledInterface internal actual constructor(ptr: NativePointer
     }
 }
 
+@Suppress("FunctionName")
 @ExternalSymbolName("org_jetbrains_skia_GLAssembledInterface__1nCreateFromNativePointers")
 private external fun _nCreateFromNativePointers(ctxPtr: NativePointer, fPtr: NativePointer): NativePointer
 
@@ -31,5 +32,6 @@ actual fun DirectContext.Companion.makeGLWithInterface(assembledInterface: GLAss
     return DirectContext(ptr)
 }
 
+@Suppress("FunctionName")
 @ExternalSymbolName("org_jetbrains_skia_DirectContext__1nMakeGLWithInterface")
 private external fun _nMakeGLWithInterface(interfacePtr: NativePointer): NativePointer

@@ -128,7 +128,7 @@ class ScreenDouyinUser(private val userId: String) : Screen() {
                         onClick = { onFollowClick(!isFollowed) }
                     )
                 }
-                
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween

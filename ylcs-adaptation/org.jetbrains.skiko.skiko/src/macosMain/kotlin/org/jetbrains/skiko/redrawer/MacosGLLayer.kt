@@ -17,16 +17,16 @@ internal class MacosGLLayer : CAOpenGLLayer {
     private lateinit var redrawer: MacOsOpenGLRedrawer
 
     @OverrideInit
-    constructor(): super()
+    constructor() : super()
     @OverrideInit
-    constructor(layer: Any): super(layer)
+    constructor(layer: Any) : super(layer)
 
     fun init(layer: SkiaLayer, redrawer: MacOsOpenGLRedrawer) {
         skiaLayer = layer
         this.redrawer = redrawer
         this.setNeedsDisplayOnBoundsChange(true)
         this.removeAllAnimations()
-        this.setAutoresizingMask(kCALayerWidthSizable or kCALayerHeightSizable )
+        this.setAutoresizingMask(kCALayerWidthSizable or kCALayerHeightSizable)
         skiaLayer.nsView.layer = this
         skiaLayer.nsView.wantsLayer = true
         this.contentsGravity = kCAGravityTopLeft

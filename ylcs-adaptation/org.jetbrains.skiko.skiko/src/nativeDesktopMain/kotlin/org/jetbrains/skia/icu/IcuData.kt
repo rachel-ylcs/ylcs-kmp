@@ -24,5 +24,6 @@ internal object IcuData {
     }
 }
 
+@Suppress("FunctionName")
 @ExternalSymbolName("org_jetbrains_skia_icu_IcuData__1nLoad")
 private external fun _nLoadIcuData(path: InteropPointer): Int

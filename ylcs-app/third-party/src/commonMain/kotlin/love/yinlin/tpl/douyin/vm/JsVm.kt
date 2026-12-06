@@ -21,8 +21,8 @@ class JsVm private constructor(private val bc: ByteArrayIO, private val env: Hos
 
     // 头部字段
     private var rKey = 0
-    private var E = 0       // 主段起始（hex 字符偏移）
-    private var Olen = 0    // 主段长度（z）
+    private var E = 0 // 主段起始（hex 字符偏移）
+    private var Olen = 0 // 主段长度（z）
 
     // opcode 缓存（第二遍）
     private val B = mutableMapOf<Int, Int>()
@@ -105,7 +105,7 @@ class JsVm private constructor(private val bc: ByteArrayIO, private val env: Hos
 
     /** 变长整数（l 函数）。返回 (长度, 值)，长度单位是字节。 */
     private fun readVarInt(b: ByteArrayIO, e: Int): Pair<Int, Int> {
-        var d = readUnsignedByte(b, e)  // 读 1 字节（2 hex 字符）
+        var d = readUnsignedByte(b, e) // 读 1 字节（2 hex 字符）
         if ((d shr 7) == 0) return 1 to d
         if ((d shr 6) == 2) {
             val c = readUnsignedByte(b, e + 2)

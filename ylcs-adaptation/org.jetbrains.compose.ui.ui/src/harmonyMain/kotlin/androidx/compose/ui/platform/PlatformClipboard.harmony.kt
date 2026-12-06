@@ -8,7 +8,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
 
-private const val PlainText = "text/plain"
+private const val PLAIN_TEXT = "text/plain"
 
 actual class ClipMetadata internal constructor(val mimeTypes: Set<String>) {
     fun hasMimeType(mimeType: String): Boolean = mimeTypes.any {
@@ -17,7 +17,7 @@ actual class ClipMetadata internal constructor(val mimeTypes: Set<String>) {
 }
 
 actual class ClipEntry private constructor(private val readText: () -> String?) {
-    actual val clipMetadata: ClipMetadata = ClipMetadata([PlainText])
+    actual val clipMetadata: ClipMetadata = ClipMetadata([PLAIN_TEXT])
 
     fun getPlainText(): String? = readText()
 

@@ -324,10 +324,10 @@ actual open class SkiaLayer(
             GraphicsApi.SOFTWARE_COMPAT -> LinuxSoftwareRenderer(component, api)
             else -> error("Kotlin/Native Linux does not support $api rendering")
         }
-        val nextRendererAnalytics = analytics.renderer(LinuxNativeSkikoVersion, hostOs, api)
+        val nextRendererAnalytics = analytics.renderer(LINUX_NATIVE_SKIKO_VERSION, hostOs, api)
         nextRendererAnalytics.init()
         nextRendererAnalytics.deviceChosen()
-        val nextDeviceAnalytics = analytics.device(LinuxNativeSkikoVersion, hostOs, api, nextRenderer.deviceName)
+        val nextDeviceAnalytics = analytics.device(LINUX_NATIVE_SKIKO_VERSION, hostOs, api, nextRenderer.deviceName)
         nextDeviceAnalytics.init()
         nextDeviceAnalytics.contextInit()
 
@@ -355,7 +355,7 @@ actual open class SkiaLayer(
 
 private var linuxCurrentSystemTheme: SystemTheme = SystemTheme.UNKNOWN
 
-private const val LinuxNativeSkikoVersion = "Kotlin/Native"
+private const val LINUX_NATIVE_SKIKO_VERSION = "Kotlin/Native"
 
 /** Updates Skiko's synchronous theme value from the platform host's existing theme observer. */
 @InternalSkikoApi

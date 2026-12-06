@@ -1,6 +1,6 @@
 package org.jetbrains.skiko
 
-private const val Direct3DRenderTargetGrowthAlignment = 64L
+private const val DIRECT3D_RENDER_TARGET_GROWTH_ALIGNMENT = 64L
 
 internal data class Direct3DRenderTargetSize(val width: Int, val height: Int)
 
@@ -21,6 +21,6 @@ private fun expandedRenderTargetDimension(current: Int, requested: Int): Int {
     if (current >= requested) return current
     val currentLong = current.toLong()
     val requestedLong = requested.toLong()
-    val expanded = if (current <= 0) requestedLong + maxOf(requestedLong / 2L, Direct3DRenderTargetGrowthAlignment) else maxOf(requestedLong, currentLong + maxOf(currentLong / 2L, Direct3DRenderTargetGrowthAlignment))
-    return ((expanded + Direct3DRenderTargetGrowthAlignment - 1L) / Direct3DRenderTargetGrowthAlignment * Direct3DRenderTargetGrowthAlignment).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+    val expanded = if (current <= 0) requestedLong + maxOf(requestedLong / 2L, DIRECT3D_RENDER_TARGET_GROWTH_ALIGNMENT) else maxOf(requestedLong, currentLong + maxOf(currentLong / 2L, DIRECT3D_RENDER_TARGET_GROWTH_ALIGNMENT))
+    return ((expanded + DIRECT3D_RENDER_TARGET_GROWTH_ALIGNMENT - 1L) / DIRECT3D_RENDER_TARGET_GROWTH_ALIGNMENT * DIRECT3D_RENDER_TARGET_GROWTH_ALIGNMENT).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
 }

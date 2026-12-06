@@ -295,7 +295,7 @@ class BrowserEnv(
         if (fn === dateObj) {
             val inst = JsObject()
             inst["getTime"] = dateObj["getTime"]
-            inst["getTimezoneOffset"] = HostFn("Date.getTimezoneOffset") { _, _ -> -480.0 }  // UTC+8
+            inst["getTimezoneOffset"] = HostFn("Date.getTimezoneOffset") { _, _ -> -480.0 } // UTC+8
             return inst
         }
         return JsObject()

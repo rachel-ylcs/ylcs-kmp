@@ -453,10 +453,10 @@ actual open class SkiaLayer(
         val nextRendererAnalytics: SkiaLayerAnalytics.RendererAnalytics
         val nextDeviceAnalytics: SkiaLayerAnalytics.DeviceAnalytics
         try {
-            nextRendererAnalytics = analytics.renderer(WindowsNativeSkikoVersion, hostOs, api)
+            nextRendererAnalytics = analytics.renderer(WINDOWS_NATIVE_SKIKO_VERSION, hostOs, api)
             nextRendererAnalytics.init()
             nextRendererAnalytics.deviceChosen()
-            nextDeviceAnalytics = analytics.device(WindowsNativeSkikoVersion, hostOs, api, nextRenderer.deviceName)
+            nextDeviceAnalytics = analytics.device(WINDOWS_NATIVE_SKIKO_VERSION, hostOs, api, nextRenderer.deviceName)
             nextDeviceAnalytics.init()
             nextDeviceAnalytics.contextInit()
         }
@@ -537,7 +537,7 @@ actual open class SkiaLayer(
 private const val RENDER_REQUEST_PENDING = 1
 private const val RENDER_REQUEST_UNTHROTTLED = 1 shl 1
 
-private const val WindowsNativeSkikoVersion = "Kotlin/Native"
+private const val WINDOWS_NATIVE_SKIKO_VERSION = "Kotlin/Native"
 
 actual val currentSystemTheme: SystemTheme get() {
     val themeValue = IntArray(1)

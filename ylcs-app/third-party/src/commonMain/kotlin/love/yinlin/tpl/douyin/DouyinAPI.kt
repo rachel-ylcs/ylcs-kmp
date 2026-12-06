@@ -11,7 +11,6 @@ import love.yinlin.extension.*
 import love.yinlin.foundation.NetClient
 import love.yinlin.foundation.http.NetCookie
 import love.yinlin.foundation.http.NetHeader
-import kotlin.collections.listOf
 import kotlin.time.Duration.Companion.milliseconds
 
 @Stable

@@ -132,7 +132,7 @@ class ScreenConcertEditor : Screen() {
         val index = parts.getOrNull(1)?.toIntOrNull() ?: return null
 
         return albums.firstOrNull { (val name, val picNum) ->
-            name == parts[0] && index in 0 ..<picNum
+            name == parts[0] && index in 0 ..< picNum
         }?.thumbPath(index)?.url
     }
 

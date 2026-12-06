@@ -7,14 +7,14 @@ import kotlinx.atomicfu.locks.synchronized
 import kotlinx.cinterop.*
 import platform.harmony.pasteboard.*
 
-private const val PlainTextMimeType = "text/plain"
+private const val PLAIN_TEXT_MIME_TYPE = "text/plain"
 private val clipboardWriteLock = SynchronizedObject()
 
 actual class NativeClipboard internal constructor() {
-    fun hasText(): Boolean = withPasteboard { OH_Pasteboard_HasType(it, PlainTextMimeType) } ?: false
+    fun hasText(): Boolean = withPasteboard { OH_Pasteboard_HasType(it, PLAIN_TEXT_MIME_TYPE) } ?: false
 
     fun getText(): String? = withPasteboard { pasteboard ->
-        if (!OH_Pasteboard_HasType(pasteboard, PlainTextMimeType)) return@withPasteboard null
+        if (!OH_Pasteboard_HasType(pasteboard, PLAIN_TEXT_MIME_TYPE)) return@withPasteboard null
         memScoped {
             val status = alloc<IntVar>()
             val data = OH_Pasteboard_GetData(pasteboard, status.ptr) ?: return@memScoped null

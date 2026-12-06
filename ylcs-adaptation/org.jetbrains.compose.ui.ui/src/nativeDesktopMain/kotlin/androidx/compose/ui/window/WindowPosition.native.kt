@@ -20,8 +20,10 @@ import androidx.compose.runtime.Stable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.Dp
 
+@Suppress("FunctionName")
 fun WindowPosition(x: Dp, y: Dp) = WindowPosition.Absolute(x, y)
 
+@Suppress("FunctionName")
 fun WindowPosition(alignment: Alignment) = WindowPosition.Aligned(alignment)
 
 /** Desktop position in Compose dp. Wayland compositors control window positions themselves. */
