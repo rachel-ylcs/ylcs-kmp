@@ -2,22 +2,10 @@ package io.ktor.network.tls
 
 import io.ktor.network.sockets.InetSocketAddress
 import io.ktor.network.sockets.Socket
-import io.ktor.utils.io.ByteChannel
-import io.ktor.utils.io.ByteReadChannel
-import io.ktor.utils.io.ByteWriteChannel
-import io.ktor.utils.io.ReaderJob
-import io.ktor.utils.io.WriterJob
-import io.ktor.utils.io.reader
-import io.ktor.utils.io.writeFully
-import io.ktor.utils.io.writer
+import io.ktor.utils.io.*
 import kotlinx.atomicfu.atomic
-import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.CoroutineStart
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.*
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.launch
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
 
@@ -28,8 +16,7 @@ internal actual suspend fun openTLSSession(
     config: TLSConfig,
     context: CoroutineContext
 ): Socket {
-    val hostname = config.serverName ?: (socket.remoteAddress as? InetSocketAddress)?.hostname
-        ?: throw TlsException("TLS requires a peer hostname or IP address")
+    val hostname = config.serverName ?: (socket.remoteAddress as? InetSocketAddress)?.hostname ?: throw TlsException("TLS requires a peer hostname or IP address")
     if (hostname.isBlank() || '\u0000' in hostname) throw TlsException("Invalid TLS peer hostname")
     if (config.trustedCertificatesPem?.contains('\u0000') == true) throw TlsException("Invalid TLS trust bundle")
     val session = HarmonyTlsSession(hostname, config.trustedCertificatesPem)
@@ -50,9 +37,8 @@ private class HarmonyTlsSocket(
     input: ByteReadChannel,
     output: ByteWriteChannel
 ) : Socket by socket {
-    private val lifetime = SupervisorJob(context[Job])
-    override val socketContext: Job get() = lifetime
-    override val coroutineContext: CoroutineContext = context + lifetime
+    override val socketContext: Job field = SupervisorJob(context[Job])
+    override val coroutineContext: CoroutineContext = context + socketContext
 
     private val applicationInput = Channel<ByteArray>(1)
     private val applicationOutput = Channel<ByteArray>(1)
@@ -97,7 +83,7 @@ private class HarmonyTlsSocket(
                 applicationInput.cancel()
                 session.close()
                 socket.close()
-                lifetime.complete()
+                socketContext.complete()
             }
         }
     }

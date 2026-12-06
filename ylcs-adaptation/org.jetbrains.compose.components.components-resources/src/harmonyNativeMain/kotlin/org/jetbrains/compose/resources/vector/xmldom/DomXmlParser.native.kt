@@ -1,8 +1,3 @@
-/*
- * Derived from brahmkshatriya/compose-native, under the Apache License, Version 2.0.
- * The original source and local changes are recorded in native-compose/upstream/compose-origins.json.
- * Changes: bounded parsing, DTD rejection, Unicode references and namespace handling.
- */
 package org.jetbrains.compose.resources.vector.xmldom
 
 internal fun parse(xml: String): Element = SimpleXmlParser(xml).parse()

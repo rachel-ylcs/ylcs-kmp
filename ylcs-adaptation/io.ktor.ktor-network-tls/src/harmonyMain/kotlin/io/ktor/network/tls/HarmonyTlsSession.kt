@@ -1,53 +1,22 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
-
 package io.ktor.network.tls
 
-import cnames.structs.rachel_tls
 import io.ktor.utils.io.ByteReadChannel
 import io.ktor.utils.io.ByteWriteChannel
 import io.ktor.utils.io.readAvailable
 import io.ktor.utils.io.writeFully
-import kotlinx.cinterop.ByteVar
-import kotlinx.cinterop.CPointer
-import kotlinx.cinterop.CValue
-import kotlinx.cinterop.IntVar
-import kotlinx.cinterop.addressOf
-import kotlinx.cinterop.alloc
-import kotlinx.cinterop.allocArray
-import kotlinx.cinterop.memScoped
-import kotlinx.cinterop.ptr
-import kotlinx.cinterop.reinterpret
-import kotlinx.cinterop.toKString
-import kotlinx.cinterop.useContents
-import kotlinx.cinterop.usePinned
-import kotlinx.cinterop.value
+import kotlinx.cinterop.*
 import kotlinx.coroutines.channels.ReceiveChannel
 import kotlinx.coroutines.channels.SendChannel
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.selects.select
-import platform.harmony.tls.RACHEL_TLS_CLOSE
-import platform.harmony.tls.RACHEL_TLS_FAILURE
-import platform.harmony.tls.RACHEL_TLS_HANDSHAKE
-import platform.harmony.tls.RACHEL_TLS_NEED_INPUT
-import platform.harmony.tls.RACHEL_TLS_NEED_OUTPUT
-import platform.harmony.tls.RACHEL_TLS_PEER_CLOSED
-import platform.harmony.tls.RACHEL_TLS_READ
-import platform.harmony.tls.RACHEL_TLS_WRITE
-import platform.harmony.tls.rachel_tls_create
-import platform.harmony.tls.rachel_tls_destroy
-import platform.harmony.tls.rachel_tls_error_message
-import platform.harmony.tls.rachel_tls_last_error
-import platform.harmony.tls.rachel_tls_result
-import platform.harmony.tls.rachel_tls_step
-import platform.harmony.tls.rachel_tls_verify_flags
+import platform.harmony.tls.*
 
 internal class HarmonyTlsSession(hostname: String, trustedCertificatesPem: String?) : AutoCloseable {
-    private val handle: CPointer<rachel_tls> = memScoped {
+    private val handle = memScoped {
         val error = alloc<IntVar>()
-        rachel_tls_create(hostname, trustedCertificatesPem, error.ptr)
-            ?: throw TlsException("Cannot initialize TLS for $hostname: ${tlsError(error.value)}")
+        rachel_tls_create(hostname, trustedCertificatesPem, error.ptr) ?: throw TlsException("Cannot initialize TLS for $hostname: ${tlsError(error.value)}")
     }
 
     private val wireOutput = ByteArray(18432)
@@ -152,13 +121,17 @@ internal class HarmonyTlsSession(hostname: String, trustedCertificatesPem: Strin
                 continue
             }
 
-            select<Unit> {
+            select {
                 if (!socketClosing) socketClose.onAwait {
                     socketClosing = true
                     pendingPlain = null
                 }
-                pendingWire?.let { bytes -> encryptedOutput.onSend(bytes) { pendingWire = null } }
-                pendingPlain?.let { bytes -> applicationOutput.onSend(bytes) { pendingPlain = null } }
+                pendingWire?.let { bytes ->
+                    encryptedOutput.onSend(bytes) { pendingWire = null }
+                }
+                pendingPlain?.let { bytes ->
+                    applicationOutput.onSend(bytes) { pendingPlain = null }
+                }
                 if (!peerClosed && !hasWireInput && !cipherEof) encryptedInput.onReceiveCatching { value ->
                     value.exceptionOrNull()?.let { throw it }
                     val bytes = value.getOrNull()
@@ -187,10 +160,15 @@ internal class HarmonyTlsSession(hostname: String, trustedCertificatesPem: Strin
         val result = wireInput.usePinned { input ->
             wireOutput.usePinned { output ->
                 clear.usePinned { app ->
-                    rachel_tls_step(handle, operation,
+                    rachel_tls_step(
+                        handle,
+                        operation,
                         if (hasWireInput) input.addressOf(wireOffset).reinterpret() else null,
-                        (wireInput.size - wireOffset).toULong(), output.addressOf(0).reinterpret(), wireOutput.size.toULong(),
-                        if (length > 0) app.addressOf(offset).reinterpret() else null, length.toULong())
+                        (wireInput.size - wireOffset).toULong(), output.addressOf(0).reinterpret(),
+                        wireOutput.size.toULong(),
+                        if (length > 0) app.addressOf(offset).reinterpret() else null,
+                        length.toULong()
+                    )
                 }
             }
         }

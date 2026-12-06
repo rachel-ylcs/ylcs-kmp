@@ -62,4 +62,3 @@ class DateTimeFormat private constructor(pointer: NativePointer) : Managed(point
         val pointer = _nDateTimeFormatFinalizer()
     }
 }
-

@@ -19,8 +19,7 @@ import platform.harmony.resources.OH_ResourceManager_SeekRawFile64
 
 /** Installs the Ability's resource manager for the application's Compose resources. */
 @InternalResourceApi
-fun initializeHarmonyResources(env: napi_env, resourceManager: napi_value): Boolean =
-    HarmonyResourceReader.initialize(env, resourceManager)
+fun initializeHarmonyResources(env: napi_env, resourceManager: napi_value): Boolean = HarmonyResourceReader.initialize(env, resourceManager)
 
 internal actual fun getPlatformResourceReader(): ResourceReader = HarmonyResourceReader
 
@@ -84,8 +83,9 @@ private object HarmonyResourceReader : ResourceReader {
     }
 
     private fun <T> withRawFile(path: String, block: (CPointer<RawFile64>) -> T): T = synchronized(lock) {
-        require(path.none { it == '\u0000' || it == '\\' } &&
-            path.split('/').none { it.isEmpty() || it == "." || it == ".." }) { "Expected a relative HAP resource path" }
+        require(path.none { it == '\u0000' || it == '\\' } && path.split('/').none { it.isEmpty() || it == "." || it == ".." }) {
+            "Expected a relative HAP resource path"
+        }
         val resourceManager = checkNotNull(manager) { "The Harmony resource manager has not been initialized" }
         val file = OH_ResourceManager_OpenRawFile64(resourceManager, path) ?: throw MissingResourceException(path)
         try {

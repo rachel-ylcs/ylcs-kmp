@@ -12,8 +12,7 @@ private const val PlainText = "text/plain"
 
 actual class ClipMetadata internal constructor(val mimeTypes: Set<String>) {
     fun hasMimeType(mimeType: String): Boolean = mimeTypes.any {
-        it.equals(mimeType, ignoreCase = true) || mimeType == "*/*" ||
-            (mimeType.endsWith("/*") && it.substringBefore('/').equals(mimeType.substringBefore('/'), ignoreCase = true))
+        it.equals(mimeType, ignoreCase = true) || mimeType == "*/*" || (mimeType.endsWith("/*") && it.substringBefore('/').equals(mimeType.substringBefore('/'), ignoreCase = true))
     }
 }
 

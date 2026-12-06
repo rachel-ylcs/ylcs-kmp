@@ -1,8 +1,9 @@
-@file:OptIn(androidx.compose.ui.InternalComposeUiApi::class)
+@file:OptIn(InternalComposeUiApi::class)
 
 package androidx.compose.animation.graphics.vector
 
 import androidx.compose.animation.core.*
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.graphics.vector.PathNode
 import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import kotlin.test.*

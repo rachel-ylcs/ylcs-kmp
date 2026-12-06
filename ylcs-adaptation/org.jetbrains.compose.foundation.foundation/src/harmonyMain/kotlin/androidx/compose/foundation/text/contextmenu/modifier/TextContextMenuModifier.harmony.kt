@@ -33,8 +33,7 @@ internal fun Modifier.addTextContextMenuComponentsWithLocalization(
 private class AddTextContextMenuDataComponentsWithLocalizationElement(
     private val builder: TextContextMenuBuilderScope.(NativeTextMenuLocalization) -> Unit,
 ) : ModifierNodeElement<AddTextContextMenuDataComponentsWithLocalizationNode>() {
-    override fun create(): AddTextContextMenuDataComponentsWithLocalizationNode =
-        AddTextContextMenuDataComponentsWithLocalizationNode(builder)
+    override fun create(): AddTextContextMenuDataComponentsWithLocalizationNode = AddTextContextMenuDataComponentsWithLocalizationNode(builder)
 
     override fun update(node: AddTextContextMenuDataComponentsWithLocalizationNode) {
         node.builder = builder

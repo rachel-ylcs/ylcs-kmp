@@ -28,8 +28,7 @@ import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.isCtrlPressed
 import androidx.compose.ui.input.key.key
 
-internal actual fun isCopyKeyEvent(keyEvent: KeyEvent): Boolean =
-    keyEvent.key == Key.Copy || (keyEvent.key == Key.C && keyEvent.isCtrlPressed)
+internal actual fun isCopyKeyEvent(keyEvent: KeyEvent): Boolean = keyEvent.key == Key.Copy || (keyEvent.key == Key.C && keyEvent.isCtrlPressed)
 
 /**
  * The Harmony host currently supplies no platform magnifier.

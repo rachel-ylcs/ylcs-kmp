@@ -28,8 +28,7 @@ internal class ComposeSourceSync(private val sync: NativeUpstreamSync, private v
             check((module["group"] ?: metadata["group"]) == "love.yinlin.native.${upstream.removePrefix("org.jetbrains.")}") { "Native publication namespace mismatch: $name" }
             check(Regex("[a-z0-9.]+").matches(upstream))
             val adaptation = adaptation(name, module)
-            check(sync.repository.resolve("ylcs-adaptation/$adaptation/build.gradle.kts").isFile &&
-                nativeDirectory.resolve("gradle/ports/$adaptation.gradle.kts").isFile) { "Missing Compose adaptation: $name" }
+            check(nativeDirectory.resolve("gradle/ports/$adaptation.gradle.kts").isFile) { "Missing Compose adaptation: $name" }
             val sourceSets = module["sourceSets"].sourceObject()
             for ((sourceSet, paths) in sourceSets) {
                 check(sourceSet in setOf("commonMain", "skikoMain", "nativeMain", "windowsMain", "linuxMain", "macosMain")) { "Invalid Compose source set: $sourceSet" }

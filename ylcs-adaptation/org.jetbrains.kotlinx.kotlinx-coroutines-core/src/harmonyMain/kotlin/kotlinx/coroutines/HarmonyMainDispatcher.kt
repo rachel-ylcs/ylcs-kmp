@@ -7,8 +7,7 @@ internal actual fun createMainDispatcher(default: CoroutineDispatcher): MainCoro
 internal class HarmonyMainDispatcher(private val invokeImmediately: Boolean) : MainCoroutineDispatcher() {
     override val immediate: MainCoroutineDispatcher = if (invokeImmediately) this else HarmonyMainDispatcher(true)
 
-    override fun isDispatchNeeded(context: CoroutineContext): Boolean =
-        !invokeImmediately || !HarmonyMainQueue.isCurrentThread()
+    override fun isDispatchNeeded(context: CoroutineContext): Boolean = !invokeImmediately || !HarmonyMainQueue.isCurrentThread()
 
     override fun dispatch(context: CoroutineContext, block: Runnable) {
         HarmonyMainQueue.dispatch(context, block)

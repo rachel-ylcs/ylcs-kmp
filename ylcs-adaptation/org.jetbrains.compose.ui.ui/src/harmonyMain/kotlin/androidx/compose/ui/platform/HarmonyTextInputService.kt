@@ -1,4 +1,4 @@
-@file:OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, kotlinx.cinterop.ExperimentalForeignApi::class)
+@file:OptIn(ExperimentalForeignApi::class)
 @file:Suppress("DEPRECATION")
 
 package androidx.compose.ui.platform
@@ -271,7 +271,7 @@ private fun registerEditorCallbacks(editor: CPointer<InputMethod_TextEditorProxy
         OH_TextEditorProxy_SetInsertTextFunc(editor, staticCFunction { proxy, text, length ->
             withEditor(proxy) {
                 val inserted = readImeText(text, length)
-                if (inserted != null && inserted.isNotEmpty()) edit([CommitTextCommand(inserted, 1)])
+                if (!inserted.isNullOrEmpty()) edit([CommitTextCommand(inserted, 1)])
             }
         }),
         OH_TextEditorProxy_SetDeleteForwardFunc(editor, staticCFunction { proxy, length ->
@@ -325,8 +325,7 @@ private fun registerEditorCallbacks(editor: CPointer<InputMethod_TextEditorProxy
     return statuses.all { reportImeStatus("register editor callback", it) }
 }
 
-private fun String.splitsSurrogatePair(index: Int): Boolean =
-    index > 0 && index < length && this[index - 1].isHighSurrogate() && this[index].isLowSurrogate()
+private fun String.splitsSurrogatePair(index: Int): Boolean = index in 1 ..< length && this[index - 1].isHighSurrogate() && this[index].isLowSurrogate()
 
 private fun readImeText(text: CPointer<UShortVar>?, length: ULong): String? {
     if (length == 0uL) return ""

@@ -55,8 +55,7 @@ fun NativeWindow(
             host.attach(it)
             onOpen(it)
             application?.attach(it)
-            val window = it
-            host.setContent { content(window) }
+            host.setContent { content(it) }
         }, onEvent = {
             host.onEvent(it)
             onEvent(it)

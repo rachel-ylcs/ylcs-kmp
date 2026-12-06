@@ -18,7 +18,6 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.toDpSize
 import androidx.compose.ui.unit.toSize
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.enableSavedStateHandles
@@ -90,13 +89,11 @@ class HarmonyComposeScene(
     init {
         owner.enableSavedStateHandles()
         navigationOwner.navigationEventDispatcher.addInput(backInput)
-        layer.renderDelegate = object : SkikoRenderDelegate {
-            override fun onRender(canvas: Canvas, width: Int, height: Int, nanoTime: Long) {
-                with(rendering) {
-                    canvasHolder.drawInto(canvas) { scene.render(recomposer, this@drawInto, nanoTime) }
-                }
-                onDrawn?.invoke(canvas)
+        layer.renderDelegate = SkikoRenderDelegate { canvas, _, _, nanoTime ->
+            with(rendering) {
+                canvasHolder.drawInto(canvas) { scene.render(recomposer, this@drawInto, nanoTime) }
             }
+            onDrawn?.invoke(canvas)
         }
         layer.onFramePresented = onFramePresented
         layer.attachTo(surface)

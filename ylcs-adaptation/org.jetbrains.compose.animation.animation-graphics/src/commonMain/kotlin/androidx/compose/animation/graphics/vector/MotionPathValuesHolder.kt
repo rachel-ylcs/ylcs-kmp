@@ -15,7 +15,9 @@ internal class MotionPathValuesHolder(
     fun endpoint(atEnd: Boolean): Float = path.coordinate(if (atEnd) 1f else 0f, xAxis)
 
     fun asAnimationSpec(duration: Int): DurationBasedAnimationSpec<Float> = object : DurationBasedAnimationSpec<Float> {
-        init { require(duration >= 0) { "Motion path duration must not be negative" } }
+        init {
+            require(duration >= 0) { "Motion path duration must not be negative" }
+        }
 
         override fun <V : AnimationVector> vectorize(converter: TwoWayConverter<Float, V>): VectorizedDurationBasedAnimationSpec<V> = object : VectorizedDurationBasedAnimationSpec<V> {
             override val durationMillis = duration

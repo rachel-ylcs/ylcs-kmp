@@ -329,7 +329,7 @@ private fun resolveWindowsOpenGlProc(
 
 private fun validWglFunctionPointer(pointer: CPointer<out CPointed>?): CPointer<out CPointed>? {
     val address = pointer?.rawValue?.toLong() ?: 0L
-    return pointer.takeIf { address !in INVALID_WGL_ADDRESSES }
+    return pointer.takeIf {
+        address != 0L && address != 1L && address != 2L && address != 3L && address != -1L
+    }
 }
-
-private val INVALID_WGL_ADDRESSES: Set<Long> = [0L, 1L, 2L, 3L, -1L]

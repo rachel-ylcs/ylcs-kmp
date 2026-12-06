@@ -15,8 +15,7 @@ actual abstract class Native actual constructor(ptr: NativePointer) {
     internal actual var _ptr: NativePointer
 
     @InternalSkikoApi
-    actual val nativePtr: NativePointer
-        get() = _ptr
+    actual val nativePtr: NativePointer get() = _ptr
 
     override fun equals(other: Any?): Boolean {
         if (this === other) return true

@@ -16,7 +16,6 @@
 
 package androidx.compose.ui.text.platform
 
-import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 
@@ -28,7 +27,6 @@ internal actual class SynchronizedObject : kotlinx.atomicfu.locks.SynchronizedOb
 internal actual inline fun makeSynchronizedObject(ref: Any?) = SynchronizedObject()
 
 @PublishedApi
-@OptIn(ExperimentalContracts::class)
 internal actual inline fun <R> synchronized(lock: SynchronizedObject, block: () -> R): R {
     contract { callsInPlace(block, InvocationKind.EXACTLY_ONCE) }
     lock.lock()

@@ -2,27 +2,8 @@ package kotlinx.coroutines
 
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
-import kotlinx.cinterop.COpaquePointer
-import kotlinx.cinterop.CPointerVar
-import kotlinx.cinterop.alloc
-import kotlinx.cinterop.memScoped
-import kotlinx.cinterop.ptr
-import kotlinx.cinterop.reinterpret
-import kotlinx.cinterop.staticCFunction
-import kotlinx.cinterop.value
-import platform.harmony.napi.napiIsMainThread
-import platform.harmony.napi.napi_add_env_cleanup_hook
-import platform.harmony.napi.napi_call_threadsafe_function
-import platform.harmony.napi.napi_create_string_utf8
-import platform.harmony.napi.napi_create_threadsafe_function
-import platform.harmony.napi.napi_env
-import platform.harmony.napi.napi_ok
-import platform.harmony.napi.napi_release_threadsafe_function
-import platform.harmony.napi.napi_threadsafe_function
-import platform.harmony.napi.napi_tsfn_abort
-import platform.harmony.napi.napi_tsfn_nonblocking
-import platform.harmony.napi.napi_unref_threadsafe_function
-import platform.harmony.napi.napi_value
+import kotlinx.cinterop.*
+import platform.harmony.napi.*
 import kotlin.coroutines.CoroutineContext
 
 /** Installs the process main dispatcher from a native module's main-thread Node-API initializer. */

@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalForeignApi::class, InternalSkikoApi::class)
+@file:OptIn(ExperimentalForeignApi::class)
 
 package org.jetbrains.skiko
 
@@ -19,7 +19,7 @@ internal class WindowsDirect3DRenderer(
     private val transparencyRequested: Boolean,
 ) : WindowsLayerRenderer {
     override val renderApi: GraphicsApi = GraphicsApi.DIRECT3D
-    override val effectiveFrameBufferCount: Int = properties.frameBuffering.numberOfBuffers() ?: DefaultBufferCount
+    override val effectiveFrameBufferCount: Int = properties.frameBuffering.numberOfBuffers() ?: DEFAULT_BUFFER_COUNT
 
     private var nativeDevice: NativePointer = NativePtr.NULL
     private var directContext: DirectContext? = null
@@ -41,7 +41,7 @@ internal class WindowsDirect3DRenderer(
     override val description: String get() = buildString {
         append("Skia Ganesh/Direct3D 12")
         deviceName?.takeIf { it.isNotBlank() }?.let { append(" ($it)") }
-        if (adapterMemory > 0) append(" [${adapterMemory / BytesPerMiB} MiB]")
+        if (adapterMemory > 0) append(" [${adapterMemory / BYTES_PER_MIB} MiB]")
     }
 
     override val transparencySupported: Boolean get() = nativeDevice != NativePtr.NULL && windowsDirect3DTransparencySupported(nativeDevice)
@@ -91,13 +91,13 @@ internal class WindowsDirect3DRenderer(
         block: (Canvas) -> Unit,
     ) {
         checkRendererOpen()
-        val targetSize = direct3DRenderTargetSize(
+        val [targetWidth, targetHeight] = direct3DRenderTargetSize(
             currentWidth = this.width,
             currentHeight = this.height,
             requestedWidth = width,
             requestedHeight = height,
         )
-        val bufferIndex = acquireSurface(targetSize.width, targetSize.height)
+        val bufferIndex = acquireSurface(targetWidth, targetHeight)
         val surface = checkNotNull(surfaces[bufferIndex])
         val canvas = surface.canvas
         // Clear the full capacity so newly exposed spare pixels never contain an older layout.
@@ -136,13 +136,13 @@ internal class WindowsDirect3DRenderer(
             lastRenderedBufferIndex
         }
         else {
-            val targetSize = direct3DRenderTargetSize(
+            val [targetWidth, targetHeight] = direct3DRenderTargetSize(
                 currentWidth = this.width,
                 currentHeight = this.height,
                 requestedWidth = width,
                 requestedHeight = height,
             )
-            acquireSurface(targetSize.width, targetSize.height).also {
+            acquireSurface(targetWidth, targetHeight).also {
                 setSourceSize(width, height)
             }
         }
@@ -174,7 +174,7 @@ internal class WindowsDirect3DRenderer(
                 width = width,
                 height = height,
                 texturePtr = resource,
-                format = DxgiFormatR8G8B8A8Unorm,
+                format = DXGI_FORMAT_R8G8B8A8_UNORM,
                 sampleCnt = 1,
                 levelCnt = 1,
             )
@@ -198,13 +198,13 @@ internal class WindowsDirect3DRenderer(
 
     private fun setSourceSize(newWidth: Int, newHeight: Int) {
         if (sourceWidth == newWidth && sourceHeight == newHeight) return
-        val scale = direct3DCompositionScale(newWidth, newHeight, width, height)
+        val [x, y] = direct3DCompositionScale(newWidth, newHeight, width, height)
         val result = windowsDirect3DSetSourceSize(
             handle = nativeDevice,
             width = newWidth,
             height = newHeight,
-            scaleX = scale.x,
-            scaleY = scale.y,
+            scaleX = x,
+            scaleY = y,
         )
         if (result < 0) {
             contextFailed = windowsDirect3DIsDeviceLost(nativeDevice)
@@ -297,9 +297,9 @@ internal class WindowsDirect3DRenderer(
     }
 
     private companion object {
-        const val DefaultBufferCount = 2
-        const val DxgiFormatR8G8B8A8Unorm = 28
-        const val BytesPerMiB = 1024L * 1024L
+        const val DEFAULT_BUFFER_COUNT = 2
+        const val DXGI_FORMAT_R8G8B8A8_UNORM = 28
+        const val BYTES_PER_MIB = 1024L * 1024L
     }
 }
 

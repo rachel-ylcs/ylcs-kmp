@@ -1,61 +1,31 @@
 package io.ktor.util
 
-import io.ktor.utils.io.ByteReadChannel
-import io.ktor.utils.io.ByteWriteChannel
-import io.ktor.utils.io.InternalAPI
-import io.ktor.utils.io.attachWriterJob
-import io.ktor.utils.io.peek
-import io.ktor.utils.io.readAvailable
-import io.ktor.utils.io.reader
-import io.ktor.utils.io.writeFully
-import io.ktor.utils.io.writer
-import kotlinx.cinterop.addressOf
-import kotlinx.cinterop.alloc
-import kotlinx.cinterop.memScoped
-import kotlinx.cinterop.ptr
-import kotlinx.cinterop.reinterpret
-import kotlinx.cinterop.toKString
-import kotlinx.cinterop.usePinned
+import io.ktor.utils.io.*
+import kotlinx.cinterop.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.io.EOFException
 import kotlinx.io.IOException
-import platform.harmony.zlib.Z_BUF_ERROR
-import platform.harmony.zlib.Z_FINISH
-import platform.harmony.zlib.Z_NO_FLUSH
-import platform.harmony.zlib.Z_OK
-import platform.harmony.zlib.Z_STREAM_END
-import platform.harmony.zlib.Z_SYNC_FLUSH
-import platform.harmony.zlib.deflate
-import platform.harmony.zlib.deflateEnd
-import platform.harmony.zlib.inflate
-import platform.harmony.zlib.inflateEnd
-import platform.harmony.zlib.inflateReset
-import platform.harmony.zlib.z_stream
-import platform.harmony.zlib.zlibDeflateInit
-import platform.harmony.zlib.zlibInflateInit
+import platform.harmony.zlib.*
 import kotlin.coroutines.CoroutineContext
 
 @OptIn(InternalAPI::class)
 internal class ZlibEncoder(private val gzip: Boolean) : Encoder {
-    override fun encode(source: ByteReadChannel, coroutineContext: CoroutineContext): ByteReadChannel =
-        transform(source, coroutineContext, compress = true)
+    override fun encode(source: ByteReadChannel, coroutineContext: CoroutineContext): ByteReadChannel = transform(source, coroutineContext, compress = true)
 
-    override fun decode(source: ByteReadChannel, coroutineContext: CoroutineContext): ByteReadChannel =
-        transform(source, coroutineContext, compress = false)
+    override fun decode(source: ByteReadChannel, coroutineContext: CoroutineContext): ByteReadChannel = transform(source, coroutineContext, compress = false)
 
-    override fun encode(source: ByteWriteChannel, coroutineContext: CoroutineContext): ByteWriteChannel =
-        CoroutineScope(coroutineContext).reader(autoFlush = true) {
-            try {
-                transform(channel, source, compress = true)
-                source.flush()
-            }
-            catch (cause: Throwable) {
-                source.cancel(cause)
-                throw cause
-            }
-        }.channel
+    override fun encode(source: ByteWriteChannel, coroutineContext: CoroutineContext): ByteWriteChannel = CoroutineScope(coroutineContext).reader(autoFlush = true) {
+        try {
+            transform(channel, source, compress = true)
+            source.flush()
+        }
+        catch (cause: Throwable) {
+            source.cancel(cause)
+            throw cause
+        }
+    }.channel
 
     private fun transform(source: ByteReadChannel, context: CoroutineContext, compress: Boolean): ByteReadChannel {
         val worker = CoroutineScope(context).writer(autoFlush = true) { transform(source, channel, compress) }

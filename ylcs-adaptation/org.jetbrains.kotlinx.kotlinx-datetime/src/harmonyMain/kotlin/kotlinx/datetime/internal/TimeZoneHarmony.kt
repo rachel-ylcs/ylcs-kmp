@@ -16,11 +16,9 @@ private val tzdb = runCatching {
     }
 }
 
-internal actual fun timeZoneById(zoneId: String): TimeZone =
-    RegionTimeZone(tzdb.getOrThrow().rulesForId(zoneId), zoneId)
+internal actual fun timeZoneById(zoneId: String): TimeZone = RegionTimeZone(tzdb.getOrThrow().rulesForId(zoneId), zoneId)
 
-internal actual fun getAvailableZoneIds(): Set<String> =
-    tzdb.getOrThrow().availableTimeZoneIds()
+internal actual fun getAvailableZoneIds(): Set<String> = tzdb.getOrThrow().availableTimeZoneIds()
 
 @OptIn(ExperimentalForeignApi::class)
 internal actual fun currentSystemDefaultZone(): Pair<String, TimeZone?> = memScoped {

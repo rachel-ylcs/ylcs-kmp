@@ -1,18 +1,7 @@
 package org.jetbrains.skiko
 
-import kotlinx.cinterop.CPointer
-import kotlinx.cinterop.IntVar
-import kotlinx.cinterop.alloc
-import kotlinx.cinterop.memScoped
-import kotlinx.cinterop.ptr
-import kotlinx.cinterop.toCValues
-import kotlinx.cinterop.value
-import org.jetbrains.skia.BackendRenderTarget
-import org.jetbrains.skia.Canvas
-import org.jetbrains.skia.DirectContext
-import org.jetbrains.skia.Surface
-import org.jetbrains.skia.SurfaceColorFormat
-import org.jetbrains.skia.SurfaceOrigin
+import kotlinx.cinterop.*
+import org.jetbrains.skia.*
 import platform.harmony.graphics.*
 
 internal class HarmonyEglSurface(window: CPointer<OHNativeWindow>) : AutoCloseable {

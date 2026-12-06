@@ -1,4 +1,4 @@
-@file:OptIn(androidx.compose.ui.InternalComposeUiApi::class, kotlinx.cinterop.ExperimentalForeignApi::class)
+@file:OptIn(ExperimentalForeignApi::class)
 
 package androidx.compose.ui.platform
 
@@ -8,18 +8,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.unit.IntRect
-import kotlinx.cinterop.alloc
-import kotlinx.cinterop.memScoped
-import kotlinx.cinterop.ptr
-import platform.harmony.window.OH_WindowManager_GetWindowAvoidArea
-import platform.harmony.window.WINDOW_MANAGER_AVOID_AREA_TYPE_CUTOUT
-import platform.harmony.window.WINDOW_MANAGER_AVOID_AREA_TYPE_KEYBOARD
-import platform.harmony.window.WINDOW_MANAGER_AVOID_AREA_TYPE_NAVIGATION_INDICATOR
-import platform.harmony.window.WINDOW_MANAGER_AVOID_AREA_TYPE_SYSTEM
-import platform.harmony.window.WINDOW_MANAGER_AVOID_AREA_TYPE_SYSTEM_GESTURE
-import platform.harmony.window.WindowManager_AvoidArea
-import platform.harmony.window.WindowManager_AvoidAreaType
-import platform.harmony.window.WindowManager_Rect
+import kotlinx.cinterop.*
+import platform.harmony.window.*
 
 internal class HarmonyWindowInsets : PlatformWindowInsets {
     private var system by mutableStateOf(PlatformInsets.Zero)
@@ -118,8 +108,8 @@ internal class HarmonyWindowInsets : PlatformWindowInsets {
 
         fun bounds(): List<Rect> {
             val rectangles: List<IntRect> = [left, top, right, bottom]
-            return rectangles.filterNot { it.isEmpty }.map {
-                Rect(it.left.toFloat(), it.top.toFloat(), it.right.toFloat(), it.bottom.toFloat())
+            return rectangles.filterNot { it.isEmpty }.map { (val left, val top, val right, val bottom) ->
+                Rect(left.toFloat(), top.toFloat(), right.toFloat(), bottom.toFloat())
             }
         }
 

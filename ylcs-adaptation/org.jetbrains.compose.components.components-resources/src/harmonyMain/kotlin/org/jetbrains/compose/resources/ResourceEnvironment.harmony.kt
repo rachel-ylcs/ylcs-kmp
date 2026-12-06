@@ -16,8 +16,7 @@ internal actual fun getSystemEnvironment(): ResourceEnvironment {
     val locale = Locale.current
     val density = memScoped {
         val scale = alloc<FloatVar>()
-        if (OH_NativeDisplayManager_GetDefaultDisplayVirtualPixelRatio(scale.ptr) == DISPLAY_MANAGER_OK &&
-            scale.value.isFinite() && scale.value > 0f) scale.value else 1f
+        if (OH_NativeDisplayManager_GetDefaultDisplayVirtualPixelRatio(scale.ptr) == DISPLAY_MANAGER_OK && scale.value.isFinite() && scale.value > 0f) scale.value else 1f
     }
     return ResourceEnvironment(
         language = LanguageQualifier(locale.language),
