@@ -23,11 +23,13 @@ fun Settings.useHarmonyWorkspace(repository: File) {
         val ports = harmony.get("rachel.harmony.modules") as Map<String, String>
         @Suppress("UNCHECKED_CAST")
         val maven = harmony.get("rachel.harmony.mavenPorts") as Map<String, Pair<String, String>>
+        @Suppress("UNCHECKED_CAST")
+        val portPaths = harmony.get("rachel.harmony.portPaths") as Map<String, String>
         val sources = extensions.getByType(AdaptationModules::class.java)
         for ((name, upstream) in ports) {
-            sources.project(upstream, maven.getValue(upstream).first, ":$name", "ohos_arm64")
+            sources.project(upstream, maven.getValue(upstream).first, portPaths.getValue(name), "ohos_arm64")
         }
-        val paths = ports.entries.associate { (name, coordinate) -> coordinate to ":$name" }
+        val paths = ports.entries.associate { (name, coordinate) -> coordinate to portPaths.getValue(name) }
         for ((upstream, route) in maven) {
             val (version, canonical) = route
             if (upstream != canonical) paths[canonical]?.let { sources.project(upstream, version, it, "ohos_arm64") }

@@ -2,6 +2,7 @@ name: Build
 
 on:
   workflow_call:
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -133,7 +134,11 @@ jobs:
               - *common
               - 'ylcs-app/modern-screen/**'
             harmony:
-              - *common
+              - *client
+              - 'ylcs-module/**/src/{clientMain,nativeMain,skikoMain,posixMain,nativeInterop,commonTest}/**'
+              - 'ylcs-app/app/**/src/{clientMain,nativeMain,skikoMain,posixMain,nativeInterop}/**'
+              - 'gradlew'
+              - 'gradlew.bat'
               - 'ylcs-module/**/harmonyMain/**'
               - 'ylcs-module/**/src/harmonyMain/**'
               - 'ylcs-module/**/harmonyTest/**'
@@ -257,7 +262,7 @@ jobs:
   build-harmony:
     name: Build HarmonyOS ARM64
     needs: changes
-    if: ${{ needs.changes.outputs.harmony == 'true' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || needs.changes.outputs.harmony == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -273,5 +278,5 @@ jobs:
       - name: Compile Core and the application for OpenHarmony ARM64
         run: |
           bash ./gradlew -p gradle/harmony \
-            :ylcs-module:core:compileKotlinOhosArm64 :ylcs-app:harmony-app:compileKotlinOhosArm64 \
+            :ylcs-module:core:compileKotlinOhosArm64 :ylcs-app:harmony-app:linkDebugSharedOhosArm64 \
             --no-daemon --build-cache --console=plain --max-workers=1

@@ -19,6 +19,11 @@ internal fun Project.configureRepositoryHarmonyApplication(repository: File) {
         description = "Prepare the Kotlin/Native compiler and OpenHarmony dependencies"
     }
     val workspace = repository.resolve("gradle/harmony")
+    registerHarmonyGradle("harmonyBuild", repository, workspace, "$path:compileKotlinOhosArm64", "$path:linkDebugSharedOhosArm64") {
+        group = "build"
+        description = "Compile and link the OpenHarmony debug shared library without packaging a HAP"
+        dependsOn(prepare)
+    }
     val operations = mapOf(
         HarmonyApplicationTasks.AssembleDebug to "Assemble the OpenHarmony debug HAP",
         HarmonyApplicationTasks.AssembleRelease to "Assemble the OpenHarmony release HAP",

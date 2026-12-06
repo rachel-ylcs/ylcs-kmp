@@ -47,6 +47,8 @@ class HarmonyBridgePlugin : Plugin<Project> {
         val ports = shared.properties["rachel.harmony.modules"] as? Map<String, String> ?: emptyMap()
         @Suppress("UNCHECKED_CAST")
         val mavenPorts = shared.get("rachel.harmony.mavenPorts") as Map<String, Pair<String, String>>
+        @Suppress("UNCHECKED_CAST")
+        val portPaths = shared.properties["rachel.harmony.portPaths"] as? Map<String, String> ?: emptyMap()
         val useMavenPorts = ports.isEmpty()
         val portVersion = shared.get("rachel.adaptation.harmony.version") as String
         val projectsByCoordinate = ports.entries.associate { (name, coordinate) -> coordinate to name } + mapOf(
@@ -107,7 +109,7 @@ class HarmonyBridgePlugin : Plugin<Project> {
                         if (publication != null) useTarget(module(publication), "OpenHarmony ARM64 Maven port")
                         else {
                             val local = projectsByCoordinate[coordinate] ?: return@all
-                            useTarget(project(":$local"), "OpenHarmony ARM64 port")
+                            useTarget(project(portPaths.getValue(local)), "OpenHarmony ARM64 port")
                         }
                     }
                 }

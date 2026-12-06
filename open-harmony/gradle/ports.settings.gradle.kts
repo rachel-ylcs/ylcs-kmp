@@ -62,39 +62,45 @@ if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFil
         root.resolve(".prepared").isFile && root.resolve(tree).isDirectory
     } &&
     stdlib.isFile && Regex("""(?m)^native_targets=.*\bohos_arm64\b""").containsMatchIn(stdlib.readText())) {
-    include("skiko")
-    project(":skiko").apply {
+    val portPaths = mutableMapOf<String, String>()
+    fun registerPort(module: String, projectName: String = module) {
+        include(projectName)
+        portPaths[module] = ":$projectName"
+    }
+    registerPort("skiko", "org.jetbrains.skiko.skiko")
+    project(portPaths.getValue("skiko")).apply {
         projectDir = adaptationRoot.resolve("org.jetbrains.skiko.skiko")
         buildFileName = directory.resolve("gradle/ports/org.jetbrains.skiko.skiko.gradle.kts").relativeTo(projectDir).path
     }
     composeSources.forEach { (name, source) ->
-        include(name)
-        project(":$name").apply {
+        registerPort(name)
+        project(portPaths.getValue(name)).apply {
             projectDir = source
             buildFileName = "harmony.gradle.kts"
         }
     }
     modules.forEach { (module, upstream) ->
         val (key, tree) = upstream
-        include(module)
-        project(":$module").apply {
+        registerPort(module, "org.jetbrains.kotlinx.$module")
+        project(portPaths.getValue(module)).apply {
             projectDir = adaptationRoot.resolve("org.jetbrains.kotlinx.$module")
             buildFileName = directory.resolve("gradle/ports/org.jetbrains.kotlinx.$module.gradle.kts").relativeTo(projectDir).path
         }
-        extras.set("rachel.harmony.$module.sources", sources.resolve("$key-${extras.get("rachel.harmony.$key")}/$tree"))
+        extras.set("rachel.harmony.org.jetbrains.kotlinx.$module.sources", sources.resolve("$key-${extras.get("rachel.harmony.$key")}/$tree"))
     }
     androidxModules.forEach { (module, coordinate) ->
-        include(module)
-        project(":$module").projectDir = androidxSources.getValue(coordinate)
+        registerPort(module)
+        project(portPaths.getValue(module)).projectDir = androidxSources.getValue(coordinate)
     }
     val availableKtor = if (ktorPrepared) ktorSources else emptyMap()
     availableKtor.forEach { (module, source) ->
-        include(module)
-        project(":$module").apply {
+        registerPort(module)
+        project(portPaths.getValue(module)).apply {
             projectDir = source
             buildFileName = "harmony.gradle.kts"
         }
     }
+    extras.set("rachel.harmony.portPaths", portPaths.toMap())
     extras.set("rachel.harmony.modules", modules.keys.associateWith { "org.jetbrains.kotlinx:$it" } +
             androidxModules + availableKtor.keys.associateWith { "io.ktor:$it" } + ("skiko" to "org.jetbrains.skiko:skiko") +
             composeModules.mapValues { (name, family) -> "org.jetbrains.compose.$family:$name" } +

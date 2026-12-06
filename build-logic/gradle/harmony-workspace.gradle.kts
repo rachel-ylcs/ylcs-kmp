@@ -197,7 +197,10 @@ val adaptationRoot = repository.resolve("ylcs-adaptation")
 @Suppress("UNCHECKED_CAST")
 val genericPorts = (gradle.extensions.extraProperties.get("rachel.harmony.genericMavenPorts") as Map<String, Pair<String, String>>)
     .map { (coordinate, route) -> ":adaptation-${coordinate.replace(':', '.')}" to (coordinate to route.first) }.toMap()
-val allPorts = ports.mapKeys { ":${it.key}" } + genericPorts.mapValues { it.value.first }
+@Suppress("UNCHECKED_CAST")
+val portPaths = gradle.extensions.extraProperties.get("rachel.harmony.portPaths") as Map<String, String>
+val portNames = portPaths.entries.associate { (name, path) -> path to name }
+val allPorts = ports.mapKeys { portPaths.getValue(it.key) } + genericPorts.mapValues { it.value.first }
 val projectsByCoordinate = ports.entries.associate { (name, coordinate) -> coordinate to name } +
     composeRuntimeAliases.mapKeys { (artifact, _) -> "org.jetbrains.compose.runtime:$artifact" }
 layout.buildDirectory.set(harmonyBuild)
@@ -307,11 +310,12 @@ subprojects {
         }
     }
     genericPorts[path]?.let { (coordinate, version) -> configurePortPublication(coordinate, version) }
-    if (parent != rootProject || name !in ports) return@subprojects
+    if (parent != rootProject) return@subprojects
+    val portName = portNames[path] ?: return@subprojects
     extra["kotlin.mpp.applyDefaultHierarchyTemplate"] = "false"
     apply(plugin = "org.jetbrains.kotlin.multiplatform")
-    if (name in composeModules || name in sourceSetsByModule) apply(plugin = "org.jetbrains.kotlin.plugin.compose")
-    val coordinate = ports[name]
+    if (portName in composeModules || portName in sourceSetsByModule) apply(plugin = "org.jetbrains.kotlin.plugin.compose")
+    val coordinate = ports.getValue(portName)
     if (coordinate != null) {
         configurePortPublication(coordinate)
         if (publishPorts) apply(plugin = "maven-publish")
@@ -328,8 +332,8 @@ subprojects {
     }
     if (androidxVersion != null) {
         version = androidxVersion
-        if (name in setOf("savedstate", "lifecycle-viewmodel-savedstate", "navigation3-runtime")) apply(plugin = "org.jetbrains.kotlin.plugin.serialization")
-        if (name == "lifecycle-common") {
+        if (portName in setOf("savedstate", "lifecycle-viewmodel-savedstate", "navigation3-runtime")) apply(plugin = "org.jetbrains.kotlin.plugin.serialization")
+        if (portName == "lifecycle-common") {
             dependencies.add(NATIVE_COMPILER_PLUGIN_CLASSPATH_CONFIGURATION_NAME,
                 "org.jetbrains.kotlin:kotlin-atomicfu-compiler-plugin-embeddable:$kotlinVersion")
         }
@@ -345,7 +349,7 @@ subprojects {
             all {
                 val module = requested as? ModuleComponentSelector ?: return@all
                 val local = projectsByCoordinate["${module.group}:${module.module}"] ?: return@all
-                useTarget(project(":$local"))
+                useTarget(project(portPaths.getValue(local)))
             }
         }
     }
@@ -370,9 +374,9 @@ subprojects {
             val commonMain = sourceSets.getByName("commonMain") {
                 kotlin.srcDir(file("common/src"))
                 dependencies {
-                    api(project(":kotlinx-coroutines-core"))
-                    implementation(project(":atomicfu"))
-                    ktorDependencies.getValue(project.name).forEach { api(project(":$it")) }
+                    api(project(portPaths.getValue("kotlinx-coroutines-core")))
+                    implementation(project(portPaths.getValue("atomicfu")))
+                    ktorDependencies.getValue(portName).forEach { api(project(portPaths.getValue(it))) }
                 }
             }
             var parent = commonMain
@@ -382,10 +386,10 @@ subprojects {
                     parent = sourceSets.create("${sourceSet}Main") {
                         dependsOn(parent)
                         kotlin.srcDir(source)
-                        if (project.name == "ktor-utils" && sourceSet == "posix") {
+                        if (portName == "ktor-utils" && sourceSet == "posix") {
                             kotlin.exclude("io/ktor/util/ContentEncodersNative.kt")
                         }
-                        if (project.name == "ktor-network-tls" && sourceSet == "nonJvm") {
+                        if (portName == "ktor-network-tls" && sourceSet == "nonJvm") {
                             kotlin.exclude("io/ktor/network/tls/TLSClientSession.nonJvm.kt", "io/ktor/network/tls/TLSConfig.nonJvm.kt",
                                 "io/ktor/network/tls/TLSConfigBuilder.nonJvm.kt")
                         }
@@ -394,7 +398,7 @@ subprojects {
             }
             harmonyMain.dependsOn(parent)
             adaptation?.let { harmonyMain.kotlin.srcDir(it.resolve("src/harmonyMain/kotlin")) }
-            ktorInterops[name]?.let { (interop, definition) ->
+            ktorInterops[portName]?.let { (interop, definition) ->
                 target.compilations.getByName("main").cinterops.create(interop) {
                     definitionFile.set(file(definition))
                 }
@@ -404,13 +408,13 @@ subprojects {
             compilerOptions {
                 freeCompilerArgs.add("-Xexpect-actual-classes")
                 optIn.add("kotlin.contracts.ExperimentalContracts")
-                if (name == "collection") optIn.add("kotlinx.cinterop.ExperimentalForeignApi")
-                if (name == "lifecycle-runtime") optIn.add("kotlin.experimental.ExperimentalNativeApi")
+                if (portName == "collection") optIn.add("kotlinx.cinterop.ExperimentalForeignApi")
+                if (portName == "lifecycle-runtime") optIn.add("kotlin.experimental.ExperimentalNativeApi")
             }
             val commonMain = sourceSets.getByName("commonMain") {
                 kotlin.srcDir(file("commonMain"))
                 dependencies {
-                    androidxDependencies[project.name].orEmpty().forEach { api(project(":$it")) }
+                    androidxDependencies[portName].orEmpty().forEach { api(project(portPaths.getValue(it))) }
                 }
             }
             var parent = commonMain
@@ -420,24 +424,20 @@ subprojects {
                     parent = sourceSets.create(sourceSet) {
                         dependsOn(parent)
                         kotlin.srcDir(source)
-                        if (project.name == "lifecycle-runtime" && sourceSet == "nativeMain") {
-                            kotlin.exclude("androidx/lifecycle/LifecycleRegistry.native.kt", "androidx/lifecycle/MainDispatcherChecker.native.kt")
-                        }
-                        if (project.name == "collection" && sourceSet == "unixMain") {
-                            kotlin.exclude("androidx/collection/internal/LockImpl.unix.kt")
-                        }
                     }
                 }
             }
             harmonyMain.dependsOn(parent)
             adaptation?.let { harmonyMain.kotlin.srcDir(it.resolve("src/harmonyMain/kotlin")) }
-            if (name == "collection") {
+            if (portName == "collection") {
                 harmonyMain.kotlin.srcDir(file("linuxMain"))
-                harmonyMain.kotlin.exclude("androidx/collection/internal/Lock.linux.kt")
+                check(!file("linuxMain/androidx/collection/internal/Lock.linux.kt").exists()) {
+                    "Refresh the filtered OHOS sources with prepareComposeRuntime"
+                }
             }
         }
-        if (name in sourceSetsByModule) {
-            val module = project.name
+        if (portName in sourceSetsByModule) {
+            val module = portName
             version = composeMavenModules[module]?.second ?: cmpVersion
             compilerOptions {
                 freeCompilerArgs.addAll("-Xexpect-actual-classes", "-Xcollection-literals")
@@ -463,10 +463,10 @@ subprojects {
                 }
                 dependencies {
                     val apiProjects = apiDependencies[module].orEmpty()
-                    for (name in apiProjects) api(project(":$name"))
+                    for (name in apiProjects) api(project(portPaths.getValue(name)))
                     val implementationProjects = listOf("compose-runtime", "annotation", "collection", "atomicfu", "kotlinx-coroutines-core") +
                         implementationDependencies[module].orEmpty()
-                    for (name in implementationProjects - apiProjects.toSet()) implementation(project(":$name"))
+                    for (name in implementationProjects - apiProjects.toSet()) implementation(project(portPaths.getValue(name)))
                 }
             }
             for (name in sourceSetsByModule.getValue(module)) {

@@ -1,5 +1,15 @@
 name: Set up OpenHarmony
 description: Install and cache the pinned SDK and Kotlin/Native compiler
+inputs:
+  commandline-tools:
+    description: Install the pinned DevEco command-line tools for HAP assembly.
+    default: "false"
+  commandline-tools-url:
+    description: HTTPS URL of the Linux DevEco CLI archive.
+    default: ""
+  commandline-tools-sha256:
+    description: SHA-256 of the DevEco CLI archive.
+    default: ""
 runs:
   using: composite
   steps:
@@ -69,3 +79,36 @@ runs:
         vendor/open-harmony/g/*/kotlin-native-utils.jar
         vendor/open-harmony/konan-data-linux-x64
       key: ${{ steps.toolchain-cache.outputs.cache-primary-key }}
+  - name: Install verified DevEco command-line tools
+    if: inputs.commandline-tools == 'true'
+    shell: bash
+    env:
+      CLI_URL: ${{ inputs.commandline-tools-url }}
+      CLI_SHA256: ${{ inputs.commandline-tools-sha256 }}
+    run: |
+      set -euo pipefail
+      if [[ -n "${DEVECO_COMMAND_LINE_TOOLS_HOME:-}" ]]; then
+        test -x "$DEVECO_COMMAND_LINE_TOOLS_HOME/bin/hvigorw"
+        test -x "$DEVECO_COMMAND_LINE_TOOLS_HOME/bin/ohpm"
+        exit 0
+      fi
+      [[ "$CLI_URL" == https://* && "$CLI_SHA256" =~ ^[0-9a-fA-F]{64}$ ]] || {
+        echo "::error::Configure DEVECO_CLI_URL and DEVECO_CLI_SHA256 repository variables for the pinned Linux DevEco CLI archive."
+        exit 1
+      }
+      archive="$RUNNER_TEMP/deveco-cli.archive"
+      curl --fail --location --retry 3 --proto '=https' "$CLI_URL" -o "$archive"
+      printf '%s  %s\n' "$CLI_SHA256" "$archive" | sha256sum --check
+      destination="$RUNNER_TEMP/deveco-cli"
+      mkdir -p "$destination"
+      if unzip -tq "$archive" >/dev/null 2>&1; then
+        unzip -q "$archive" -d "$destination"
+      else
+        tar -xf "$archive" -C "$destination"
+      fi
+      mapfile -t tools < <(find "$destination" -type f -path '*/bin/hvigorw')
+      test "${#tools[@]}" -eq 1
+      home=$(dirname "$(dirname "${tools[0]}")")
+      chmod +x "$home/bin/hvigorw" "$home/bin/ohpm"
+      test -d "$home/sdk"
+      echo "DEVECO_COMMAND_LINE_TOOLS_HOME=$home" >> "$GITHUB_ENV"

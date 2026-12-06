@@ -27,6 +27,8 @@ jobs:
         uses: ./.github/actions/setup-open-harmony
         with:
           commandline-tools: true
+          commandline-tools-url: ${{ vars.DEVECO_CLI_URL }}
+          commandline-tools-sha256: ${{ vars.DEVECO_CLI_SHA256 }}
 
       - name: Prepare the application's OpenHarmony dependencies
         run: bash ./gradlew -p open-harmony prepareComposeRuntime --no-daemon --build-cache --console=plain --max-workers=2

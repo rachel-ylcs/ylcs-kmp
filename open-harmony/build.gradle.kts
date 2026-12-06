@@ -95,7 +95,13 @@ if (sdk != null) {
         tasks.register<Sync>("prepareAndroidx$suffix") {
             dependsOn(cache)
             inputs.file(sourceJar)
-            from({ zipTree(sourceJar) })
+            from({ zipTree(sourceJar) }) {
+                // Filter the actual source tree before IDE/Dokka import, not just compiler inputs.
+                when (coordinate) {
+                    "androidx.collection:collection" -> exclude("**/Lock.linux.kt", "**/LockImpl.unix.kt")
+                    "androidx.lifecycle:lifecycle-runtime" -> exclude("**/LifecycleRegistry.native.kt", "**/MainDispatcherChecker.native.kt")
+                }
+            }
             into(output)
             doLast {
                 check(output.dir("commonMain").asFile.isDirectory) { "Missing Kotlin sources in $coordinate:$version" }
