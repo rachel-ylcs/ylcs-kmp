@@ -37,6 +37,7 @@ jobs:
       windows: ${{ steps.filter.outputs.windows }}
       linux: ${{ steps.filter.outputs.linux }}
       macos: ${{ steps.filter.outputs.macos }}
+      harmony: ${{ steps.filter.outputs.harmony }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
@@ -115,6 +116,12 @@ jobs:
               - *nativeDesktop
               - *skiko
               - 'ylcs-module/**/src/{macosMain,macosTest}/**'
+            harmony:
+              - *native
+              - *skiko
+              - 'ylcs-module/**/src/{harmonyMain,harmonyTest,ohosArm64Main,ohosArm64Test,posixMain,posixTest}/**'
+              - 'ylcs-adaptation/**'
+              - 'open-harmony/**'
 
       - name: Prepare Gradle before the test jobs start
         if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || steps.filter.outputs.changes != '[]') }}
@@ -199,9 +206,64 @@ jobs:
       runner: macos-26
       task: macosTest
 
+  test-harmony-compile:
+    name: Compile and link HarmonyOS unit tests
+    needs: changes
+    if: ${{ github.event_name == 'workflow_dispatch' || needs.changes.outputs.harmony == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-open-harmony
+      - run: bash ./gradlew -p open-harmony prepareComposeRuntime --no-daemon --build-cache --max-workers=2
+      - run: bash ./gradlew -p gradle/harmony stageHarmonyTests --no-daemon --build-cache --max-workers=1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: harmony-test-binaries
+          path: gradle/harmony/build/harmony-test-binaries/
+          if-no-files-found: error
+
+  test-harmony:
+    name: Run HarmonyOS ARM64 unit tests
+    needs: test-harmony-compile
+    # A trusted main-branch runner must have HDC and an ARM64 OHOS device.
+    if: ${{ vars.HARMONY_DEVICE_TESTS == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: [self-hosted, harmony-arm64]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: harmony-test-binaries
+          path: build/harmony-test-binaries
+      - name: Run native tests over HDC
+        id: device-tests
+        shell: bash
+        env:
+          HARMONY_TEST_TARGET: ${{ vars.HARMONY_TEST_TARGET }}
+        run: |
+          mkdir -p build/test-report
+          set -o pipefail
+          python .github/scripts/harmony_test.py --binaries build/harmony-test-binaries --root . --target "$HARMONY_TEST_TARGET" 2>&1 | tee build/test-report/gradle-harmonyTest.log
+      - name: Summarize tests
+        if: always()
+        env:
+          TEST_PLATFORM: harmonyTest
+          TEST_OUTCOME: ${{ steps.device-tests.outcome }}
+        run: python .github/scripts/test_report.py collect
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: tests-harmonyTest
+          path: |
+            build/test-report/results-harmonyTest.json
+            build/test-report/gradle-harmonyTest.log
+            ylcs-module/**/build/test-results/harmonyTest/TEST-*.xml
+          if-no-files-found: warn
+
   test-report:
     name: Test Summary
-    needs: [changes, test-android, test-ios, test-desktop, test-js, test-wasmJs, test-windows, test-linux, test-macos]
+    needs: [changes, test-android, test-ios, test-desktop, test-js, test-wasmJs, test-windows, test-linux, test-macos, test-harmony-compile, test-harmony]
     if: ${{ always() && needs.changes.result == 'success' }}
     runs-on: ubuntu-latest
     steps:

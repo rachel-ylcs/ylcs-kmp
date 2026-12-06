@@ -26,6 +26,7 @@ PLATFORMS = {
     "windowsTest": ("Native · Windows", "test-windows"),
     "linuxTest": ("Native · Linux", "test-linux"),
     "macosTest": ("Native · macOS", "test-macos"),
+    "harmonyTest": ("HarmonyOS ARM64", "test-harmony"),
 }
 STATUS = {
     "passed": "通过", "failed": "测试失败", "error": "执行或报告失败",
@@ -39,7 +40,7 @@ TEST_TASKS = {
     "androidTest": {"testAndroidHostTest"}, "iosTest": {"iosSimulatorArm64Test"},
     "desktopTest": {"desktopTest", "test"}, "jsTest": {"jsBrowserTest", "jsNodeTest"},
     "wasmJsTest": {"wasmJsBrowserTest", "wasmJsNodeTest"},
-    "windowsTest": {"windowsTest"}, "linuxTest": {"linuxTest"}, "macosTest": {"macosTest"},
+    "windowsTest": {"windowsTest"}, "linuxTest": {"linuxTest"}, "macosTest": {"macosTest"}, "harmonyTest": {"harmonyTest"},
 }
 
 

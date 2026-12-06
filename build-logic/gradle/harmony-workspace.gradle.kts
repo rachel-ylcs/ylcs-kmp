@@ -579,3 +579,57 @@ if (providers.gradleProperty("rachel.adaptation.framework.fragment").orNull == "
         }
     }
 }
+
+
+// Only opted-in first-party libraries participate. The ARM64 binaries run on OHOS, not Linux.
+if (gradle.extensions.extraProperties.has("rachel.harmony.projects")) {
+    val paths = (gradle.extensions.extraProperties.get("rachel.harmony.projects") as List<*>)
+        .filterIsInstance<String>().filter { it.startsWith(":ylcs-module:") }
+    val testModules = paths.filter { path ->
+        val src = project(path).projectDir.resolve("src")
+        src.walkTopDown().any { it.isFile && it.extension == "kt" &&
+            it.relativeTo(src).invariantSeparatorsPath.substringBefore('/') in
+                setOf("commonTest", "clientTest", "nativeTest", "harmonyTest", "ohosArm64Test", "posixTest")
+        }
+    }
+    val compileTests = tasks.register("harmonyTestCompile") {
+        group = "verification"
+        description = "Compile and link OHOS ARM64 unit tests (does not execute tests)"
+        dependsOn(testModules.map { "$it:linkDebugTestOhosArm64" })
+        doLast { check(testModules.isNotEmpty()) { "No opted-in OpenHarmony test modules found" } }
+    }
+    val stageTests = tasks.register<Sync>("stageHarmonyTests") {
+        group = "verification"
+        dependsOn(compileTests)
+        into(layout.buildDirectory.dir("harmony-test-binaries"))
+        testModules.forEach { path ->
+            val module = project(path)
+            val relative = path.removePrefix(":").replace(':', '/')
+            from(module.layout.buildDirectory.dir("bin/ohosArm64/debugTest")) {
+                include("*.kexe")
+                into(relative)
+            }
+        }
+        doLast {
+            for (path in testModules) {
+                val directory = destinationDir.resolve(path.removePrefix(":").replace(':', '/'))
+                check(directory.listFiles().orEmpty().count { it.extension == "kexe" } == 1) {
+                    "Missing or ambiguous OHOS test executable for $path"
+                }
+            }
+        }
+    }
+    tasks.register<Exec>("harmonyTest") {
+        group = "verification"
+        description = "Run OHOS ARM64 tests on an HDC device and write JUnit XML"
+        dependsOn(stageTests)
+        workingDir(repository)
+        val hdc = providers.environmentVariable("HDC").orElse("hdc")
+        val target = providers.gradleProperty("harmony.target").orElse(providers.environmentVariable("HARMONY_TEST_TARGET"))
+        doFirst {
+            commandLine("python", repository.resolve(".github/scripts/harmony_test.py").absolutePath,
+                "--binaries", stageTests.get().destinationDir.absolutePath,
+                "--root", repository.absolutePath, "--hdc", hdc.get(), "--target", target.get())
+        }
+    }
+}

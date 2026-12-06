@@ -13,6 +13,18 @@ internal fun harmonyApplicationSource(repository: File, path: String): File? {
 }
 
 internal fun Project.configureRepositoryHarmonyApplication(repository: File) {
+    if (path == ":ylcs-module:build-tool") {
+        val prepare = registerHarmonyGradle("prepareHarmonyTests", repository, repository.resolve("open-harmony"), "prepareComposeRuntime") {
+            group = "verification"
+        }
+        for (task in listOf("harmonyTestCompile", "harmonyTest")) {
+            registerHarmonyGradle(task, repository, repository.resolve("gradle/harmony"), task) {
+                group = "verification"
+                dependsOn(prepare)
+            }
+        }
+        return
+    }
     if (harmonyApplicationSource(repository, path) == null) return
     val prepare = registerHarmonyGradle("prepareHarmonyApp", repository, repository.resolve("open-harmony"), "prepareComposeRuntime") {
         group = "build"

@@ -115,6 +115,16 @@ adaptations {
 
 SDK 通过 `repository.rachel.harmony` 配置，当前共享配置位于 [SDK 设置](open-harmony/gradle/sdk.settings.gradle.kts)，使用 API 26 编译并作为目标，最低声明 API 23。模拟器验收使用 API 26 ARM64。
 
+日常开发验证（根目录执行，Windows 使用 `gradlew.bat`）：
+
+```bash
+./gradlew :ylcs-app:harmony-app:harmonyBuild
+./gradlew :ylcs-module:build-tool:harmonyTestCompile
+./gradlew :ylcs-module:build-tool:harmonyTest -Pharmony.target=<HDC设备>
+```
+
+`harmonyBuild` 准备依赖、编译并链接 Debug ARM64 共享库，不打包 HAP；`harmonyTestCompile` 只交叉编译和链接测试，`harmonyTest` 通过 HDC 在 ARM64 OHOS 设备执行并生成 JUnit XML。运行测试需 Python 3 和 PATH 中的 hdc（也可设置 HDC 环境变量）。CI 的 Test 工作流始终按变更执行测试编译；真实设备测试需可信的自托管 runner（标签 `harmony-arm64`）及仓库变量 `HARMONY_DEVICE_TESTS=true`、`HARMONY_TEST_TARGET`，未配置时明确跳过设备测试。ReleaseHarmony 的 Linux HAP 构建要求仓库变量 `DEVECO_CLI_URL` 和 `DEVECO_CLI_SHA256` 指定与 SDK 匹配的官方 DevEco CLI 归档及校验值；输出无签名 HAP。
+
 模板提供 `harmonyRunDebug`、`harmonyRunRelease` 和 `harmonyPublish`。前两项使用 `-Pharmony.target=<HDC 设备>` 启动设备上的应用。发布任务将 Release 无签名 HAP 写到 `outputs/`。
 
 IDEA 从根工程导入自有模块。启用鸿蒙的模块在同一个 Kotlin 项目中提供 `harmonyMain`、`harmonyTest`、继承的库元数据和已准备的 OHOS 平台绑定。第三方适配源码通过仅包含移植库的 `open-harmony/workspace` 导入。自有模块的 ARM64 编译和 HAP 打包通过独立的 `gradle/harmony` 工作区执行。
