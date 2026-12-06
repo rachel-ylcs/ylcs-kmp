@@ -67,7 +67,7 @@ class HarmonyBridgeSettingsPlugin : Plugin<Settings> {
     private fun resource(path: String) = javaClass.getResourceAsStream(path)
 }
 
-private class ConfigureOpenHarmonyCompiler(private val distribution: File, private val nativeUtils: File) : IsolatedAction<Project> {
+internal class ConfigureOpenHarmonyCompiler(private val distribution: File, private val nativeUtils: File) : IsolatedAction<Project> {
     override fun execute(target: Project) {
         target.extensions.extraProperties.set("kotlin.native.home", distribution.absolutePath)
         val script = target.buildscript

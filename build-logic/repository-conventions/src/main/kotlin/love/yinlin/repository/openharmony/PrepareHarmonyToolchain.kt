@@ -77,15 +77,22 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
         val runtime = dist.resolve("konan/targets/ohos_arm64/native/runtime.bc")
         val stdlib = dist.resolve("klib/common/stdlib/default/manifest")
         val ready = workspace.resolve(".toolchain-ready")
+        val unifiedReady = workspace.resolve(".unified-ready")
         val sdk = nativeSdk.get().asFile
         val identity = listOf(sdk.invariantSeparatorsPath, sdk.resolve("oh-uni-package.json").sourceHash(), officialNative.orNull?.asFile?.invariantSeparatorsPath.orEmpty())
             .joinToString("\n")
         val targets = if (stdlib.isFile) stdlib.harmonyProperties().getProperty("native_targets", "").split(' ') else emptyList()
         if (ready.isFile && ready.readText() == identity && runtime.isFile && nativeUtils.isFile && "ohos_arm64" in targets) {
+            if (!unifiedReady.isFile || !hasStockPlatformLibraries(dist)) {
+                val stock = officialNative.orNull?.asFile ?: resolveOfficial(UpstreamSources.directory(root.parentFile), version)
+                installStockPlatformLibraries(stock, dist)
+                unifiedReady.writeText(identity)
+            }
             logger.lifecycle("Using Kotlin/Native OpenHarmony distribution at $dist")
             return
         }
         Files.deleteIfExists(ready.toPath())
+        Files.deleteIfExists(unifiedReady.toPath())
         val checkout = UpstreamSources.checkout(root.parentFile, "JetBrains/kotlin", tag, offlineMode.get())
         val source = workspace.resolve("source")
         val patch = root.resolve("upstream/patches/kotlin-ohos-arm64.patch").absolutePath
@@ -128,6 +135,8 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
             "org.jetbrains.kotlin.cli.utilities.MainKt", "konanc", "-list-targets"), workspace, environment, capture = true)
         check(supported.lines().any { it.trim() == "ohos_arm64" } && runtime.isFile &&
             "ohos_arm64" in stdlib.harmonyProperties().getProperty("native_targets").split(' ')) { "The prepared compiler does not contain the OpenHarmony ARM64 target and runtime" }
+        installStockPlatformLibraries(stock, dist)
+        unifiedReady.writeText(identity)
         ready.writeText(identity)
         logger.lifecycle("Verified ${nativeLibraries.size} official Kotlin $version $harmonyHost host libraries by SHA-256")
         logger.lifecycle("Prepared Kotlin/Native OpenHarmony distribution at $dist")
@@ -149,6 +158,23 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
         check(target.resolve(compilerPath).isFile) { "Missing compiler in $archive" }
         marker.writeText("$version\n")
         return target
+    }
+
+    private fun hasStockPlatformLibraries(dist: File): Boolean {
+        val hostTarget = if (harmonyWindows) "mingw_x64" else "linux_x64"
+        return dist.resolve("klib/platform/$hostTarget").listFiles().orEmpty().isNotEmpty()
+    }
+
+    private fun installStockPlatformLibraries(stock: File, dist: File) {
+        for (source in stock.resolve("klib/platform").listFiles().orEmpty().filter { it.isDirectory && it.name != "ohos_arm64" }) {
+            val destination = dist.resolve("klib/platform/${source.name}").apply { mkdirs() }
+            if (harmonyWindows) source.copyRecursively(destination, overwrite = true)
+            else process.harmonyCommand(listOf("cp", "-a", "${source.absolutePath}/.", destination.absolutePath), stock)
+        }
+        check(hasStockPlatformLibraries(dist)) { "The unified Kotlin/Native distribution is missing its official host platform libraries" }
+        val hostTarget = if (harmonyWindows) "mingw_x64" else "linux_x64"
+        val targets = dist.resolve("klib/common/stdlib/default/manifest").harmonyProperties().getProperty("native_targets", "").split(' ')
+        check(hostTarget in targets && "ohos_arm64" in targets) { "The unified stdlib must support $hostTarget and ohos_arm64: $targets" }
     }
 
     private fun installCompiler(stock: File, dist: File, source: File, overlay: File, sdk: File) {

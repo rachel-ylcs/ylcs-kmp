@@ -4,9 +4,9 @@ import love.yinlin.gradle.GeneratedBuildSources
 import love.yinlin.adaptation.AdaptationSettingsPlugin
 import love.yinlin.adaptation.AdaptationModules
 import love.yinlin.adaptation.declaresHarmonyTarget
+import love.yinlin.adaptation.useHarmonyInRoot
 import love.yinlin.repository.environment.RepositoryEnvironmentCheck
 import love.yinlin.repository.nativecompose.nativeComposeMaintainer
-import love.yinlin.repository.openharmony.configureRepositoryHarmonyApplication
 import love.yinlin.repository.upstream.UpstreamSources
 import love.yinlin.repository.upstream.registerUpstreamSources
 import org.gradle.api.IsolatedAction
@@ -36,6 +36,7 @@ class RepositoryPlugin @Inject constructor(private val objects: ObjectFactory) :
         val extras = target.gradle.extensions.extraProperties
         extras.set("rachel.native.compose", nativeCompose)
         extras.set("rachel.harmony", harmony)
+        extras.set("rachel.adaptation.typeSafeProjectNames", configuration.typeSafeProjectAccessors)
         target.extensions.add("repository", configuration)
         target.extensions.add("localProperties", localProperties)
         RepositoryEnvironmentCheck(target, localProperties).check()
@@ -44,11 +45,9 @@ class RepositoryPlugin @Inject constructor(private val objects: ObjectFactory) :
         if (target.providers.gradleProperty("rachel.adaptation.publish").orNull == "true") {
             target.apply(mapOf("from" to target.settingsDir.resolve("build-logic/gradle/adaptation-publications.settings.gradle.kts")))
         }
-        if (harmony) {
-            target.apply(mapOf("from" to target.settingsDir.resolve("open-harmony/gradle/workspace.settings.gradle.kts")))
-            target.includeBuild("open-harmony/workspace") {
-                name = "rachel-harmony-ports"
-            }
+        if (harmony) target.useHarmonyInRoot(target.settingsDir)
+        else check(target.providers.gradleProperty("rachel.harmony.requirePrepared").orNull != "true") {
+            "OpenHarmony is disabled or not supported by this host"
         }
         val harmonyWorkspace = if (harmony) extras.get("rachel.harmony.workspace") as File else null
         println(UpstreamSources.report(target.settingsDir, nativeWorkspace, harmonyWorkspace))
@@ -134,7 +133,7 @@ internal class ConfigureRepository(
         }
         target.extensions.add("rachelDefaults", defaults)
         target.configureFrameworkPublication(defaults, root)
-        if (localProperties.harmony) {
+        if (localProperties.harmony && target.gradle.extensions.extraProperties.properties["rachel.harmony.enabled"] != true) {
             val script = target.providers.fileContents(target.layout.projectDirectory.file("build.gradle.kts")).asText.orNull
             if (script != null && declaresHarmonyTarget(script)) {
                 // KGP captures its diagnostic options before configuring the Kotlin DSL.
@@ -142,7 +141,6 @@ internal class ConfigureRepository(
                 val warnings = target.findProperty(property)?.toString().orEmpty().split(',').filter(String::isNotBlank)
                 target.extensions.extraProperties.set(property, (warnings + "UnusedSourceSetsWarning").distinct().joinToString(","))
             }
-            target.configureRepositoryHarmonyApplication(root)
         }
         val directory = target.objects.directoryProperty().fileValue(root).get()
         target.extensions.add("repositoryConfiguration", Constants(target, directory, configuration, defaults))

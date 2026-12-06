@@ -4,6 +4,8 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
 
 plugins {
     idea
+    id("love.yinlin.harmony-bridge") apply false
+    id("love.yinlin.harmony-application") apply false
     install(
         libs.plugins.rachel,
         libs.plugins.nativeBridge,

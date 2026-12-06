@@ -17,7 +17,7 @@ import java.util.Properties
 
 private const val Routes = "rachel.adaptation.localRoutes"
 
-/** Gradle type-safe project accessors reject dots; only the business build needs them. */
+/** Gradle type-safe project accessors reject dots; isolated ports retain their directory identity. */
 fun adaptationProjectPath(coordinate: String, typeSafe: Boolean): String {
     val directory = coordinate.replace(':', '.')
     return ":adaptation-" + if (typeSafe) directory.replace('.', '-') else directory
@@ -81,7 +81,7 @@ class AdaptationModules(private val settings: Settings) {
         if (selected.isEmpty()) return
         val root = settings.settingsDir.resolve(directory).canonicalFile
         validateDirectory(root, upstream)
-        val typeSafe = settings.gradle.extensions.extraProperties.properties["rachel.harmony.businessBuild"] == true
+        val typeSafe = settings.gradle.extensions.extraProperties.properties["rachel.adaptation.typeSafeProjectNames"] == true
         val path = adaptationProjectPath(upstream, typeSafe)
         check(settings.findProject(path) == null) { "Duplicate adaptation project path $path for $upstream" }
         settings.include(path)
@@ -99,7 +99,8 @@ class AdaptationModules(private val settings: Settings) {
 
     private fun activeTargets(targets: List<String>): List<String> {
         val extra = settings.gradle.extensions.extraProperties
-        val harmony = extra.has("rachel.harmony.konanData") || extra.properties["rachel.harmony.isolated"] == true
+        val harmony = extra.properties["rachel.harmony.rootConsumer"] != true &&
+            (extra.has("rachel.harmony.konanData") || extra.properties["rachel.harmony.isolated"] == true)
         return targets.filter { target ->
             if (target == "ohos_arm64") harmony && extra.get("rachel.harmony.enabled") == true
             else !harmony && !localProperties.getProperty("rachel.native.compose").equals("false", ignoreCase = true)
@@ -183,8 +184,8 @@ class AdaptationModules(private val settings: Settings) {
         register(upstream, version, targets.toSet(), path)
     }
 
-    fun includeBuild(directory: File, name: String, modules: List<IncludedAdaptation>, registered: (IncludedAdaptation, ComponentSelector) -> Unit = { _, _ -> }) {
-        modules.forEach { supplied(it.upstream) }
+    fun includeBuild(directory: File, name: String, modules: List<IncludedAdaptation>, markSupplied: Boolean = true, registered: (IncludedAdaptation, ComponentSelector) -> Unit = { _, _ -> }) {
+        if (markSupplied) modules.forEach { supplied(it.upstream) }
         settings.includeBuild(directory) {
             this.name = name
             dependencySubstitution {

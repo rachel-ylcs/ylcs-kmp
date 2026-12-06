@@ -101,7 +101,16 @@ internal class UpstreamSourceInputs(
         check(!offline) { "Offline upstream archive is missing: $uri" }
         val temporary = staging().resolve("$key.zip")
         val releaseHash = releaseDigest(uri)
-        val response = client.send(HttpRequest.newBuilder(uri).timeout(Duration.ofMinutes(5)).GET().build(), HttpResponse.BodyHandlers.ofInputStream())
+        val request = HttpRequest.newBuilder(uri).timeout(Duration.ofMinutes(5)).GET().build()
+        var response = client.send(request, HttpResponse.BodyHandlers.ofInputStream())
+        for (attempt in 0 until 3) {
+            if (response.statusCode() !in setOf(429, 502, 503, 504)) break
+            val seconds = response.headers().firstValue("Retry-After").orElse("").toLongOrNull()
+                ?.coerceIn(1, 60) ?: (2L shl attempt)
+            response.body().close()
+            Thread.sleep(seconds * 1000)
+            response = client.send(request, HttpResponse.BodyHandlers.ofInputStream())
+        }
         val advertised = releaseHash ?: response.headers().firstValue("X-Checksum-Sha256").orElse(null)
         val digest = MessageDigest.getInstance("SHA-256")
         response.body().use { body ->

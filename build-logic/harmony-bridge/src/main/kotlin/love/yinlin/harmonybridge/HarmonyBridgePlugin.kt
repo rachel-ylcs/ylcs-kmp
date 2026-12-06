@@ -61,6 +61,7 @@ class HarmonyBridgePlugin : Plugin<Project> {
             val kotlin = project.extensions.getByType(KotlinMultiplatformExtension::class.java)
             project.configurations.named(KLIB_COMMONIZER_CLASSPATH_CONFIGURATION_NAME).configure {
                 // The JVM commonizer reads KonanTarget independently of the patched Native compiler.
+                exclude(mapOf("group" to "org.jetbrains.kotlin", "module" to "kotlin-native-utils"))
                 val kotlinVersion = shared.get("rachel.harmony.kotlin") as String
                 dependencies.add(project.dependencies.create(project.files(workspace.resolve("kotlin-native-utils.jar"))))
                 dependencies.add(project.dependencies.create("org.jetbrains.kotlin:kotlin-klib-commonizer-embeddable:$kotlinVersion"))
@@ -108,6 +109,7 @@ class HarmonyBridgePlugin : Plugin<Project> {
                         else null
                         if (publication != null) useTarget(module(publication), "OpenHarmony ARM64 Maven port")
                         else {
+                            if (shared.properties["rachel.harmony.rootConsumer"] == true) return@all
                             val local = projectsByCoordinate[coordinate] ?: return@all
                             useTarget(project(portPaths.getValue(local)), "OpenHarmony ARM64 port")
                         }

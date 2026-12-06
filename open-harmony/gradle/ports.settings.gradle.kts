@@ -7,6 +7,7 @@ val adaptationRoot = directory.parentFile.resolve("ylcs-adaptation")
 val vendor = extras.get("rachel.harmony.vendor") as File
 val workspace = extras.get("rachel.harmony.workspace") as File
 val harmony = extras.get("rachel.harmony.enabled") as Boolean
+val rootConsumer = extras.properties["rachel.harmony.rootConsumer"] == true
 @Suppress("UNCHECKED_CAST")
 val androidx = extras.get("rachel.harmony.androidx") as Map<String, String>
 val androidxSources = androidx.mapValues { (coordinate, version) ->
@@ -46,7 +47,7 @@ val composeSources = composeModules.mapValues { (name, family) -> composeRoot.re
 @Suppress("UNCHECKED_CAST")
 val modules = extras.get("rachel.harmony.kotlinxModules") as Map<String, Pair<String, String>>
 
-dependencyResolutionManagement.versionCatalogs.create("libs") {
+if (!rootConsumer) dependencyResolutionManagement.versionCatalogs.create("libs") {
     from(files(directory.parentFile.resolve("libs.versions.toml")))
 }
 
@@ -63,23 +64,18 @@ if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFil
     } &&
     stdlib.isFile && Regex("""(?m)^native_targets=.*\bohos_arm64\b""").containsMatchIn(stdlib.readText())) {
     val portPaths = mutableMapOf<String, String>()
-    val businessBuild = extras.properties["rachel.harmony.businessBuild"] == true
     fun registerPort(module: String, projectName: String = module) {
-        val registeredName = if (businessBuild) module else projectName
-        if (businessBuild) require(registeredName.matches(Regex("[a-zA-Z][a-zA-Z0-9_-]*"))) {
-            "Invalid type-safe project accessor name: $registeredName"
-        }
-        include(registeredName)
-        portPaths[module] = ":$registeredName"
+        if (!rootConsumer) include(projectName)
+        portPaths[module] = ":$projectName"
     }
     registerPort("skiko", "org.jetbrains.skiko.skiko")
-    project(portPaths.getValue("skiko")).apply {
+    if (!rootConsumer) project(portPaths.getValue("skiko")).apply {
         projectDir = adaptationRoot.resolve("org.jetbrains.skiko.skiko")
         buildFileName = directory.resolve("gradle/ports/org.jetbrains.skiko.skiko.gradle.kts").relativeTo(projectDir).path
     }
     composeSources.forEach { (name, source) ->
         registerPort(name)
-        project(portPaths.getValue(name)).apply {
+        if (!rootConsumer) project(portPaths.getValue(name)).apply {
             projectDir = source
             buildFileName = "harmony.gradle.kts"
         }
@@ -87,7 +83,7 @@ if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFil
     modules.forEach { (module, upstream) ->
         val (key, tree) = upstream
         registerPort(module, "org.jetbrains.kotlinx.$module")
-        project(portPaths.getValue(module)).apply {
+        if (!rootConsumer) project(portPaths.getValue(module)).apply {
             projectDir = adaptationRoot.resolve("org.jetbrains.kotlinx.$module")
             buildFileName = directory.resolve("gradle/ports/org.jetbrains.kotlinx.$module.gradle.kts").relativeTo(projectDir).path
         }
@@ -95,12 +91,12 @@ if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFil
     }
     androidxModules.forEach { (module, coordinate) ->
         registerPort(module)
-        project(portPaths.getValue(module)).projectDir = androidxSources.getValue(coordinate)
+        if (!rootConsumer) project(portPaths.getValue(module)).projectDir = androidxSources.getValue(coordinate)
     }
     val availableKtor = if (ktorPrepared) ktorSources else emptyMap()
     availableKtor.forEach { (module, source) ->
         registerPort(module)
-        project(portPaths.getValue(module)).apply {
+        if (!rootConsumer) project(portPaths.getValue(module)).apply {
             projectDir = source
             buildFileName = "harmony.gradle.kts"
         }
@@ -113,5 +109,5 @@ if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFil
             ("components-resources" to "org.jetbrains.compose.components:components-resources"))
 }
 else {
-    rootProject.buildFileName = directory.resolve("workspace/unprepared.gradle.kts").relativeTo(rootDir).path
+    if (!rootConsumer) rootProject.buildFileName = directory.resolve("workspace/unprepared.gradle.kts").relativeTo(rootDir).path
 }
