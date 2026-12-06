@@ -1,6 +1,5 @@
-import org.gradle.kotlin.dsl.withGroovyBuilder
+import love.yinlin.adaptation.adaptation
 
-extensions.getByName("adaptation").withGroovyBuilder {
-    "upstream"("androidx.lifecycle:lifecycle-runtime")
-    "harmony"()
+adaptation {
+    harmony()
 }

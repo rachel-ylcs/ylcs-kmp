@@ -44,6 +44,10 @@ val writeCompatibility = tasks.register<WriteProperties>("writeCompatibility") {
     val catalog = project.extensions.getByType<org.gradle.api.artifacts.VersionCatalogsExtension>().named("libs")
     property("compose.upstream.version", catalog.findVersion("cmp").get().requiredVersion)
     property("compose.ui.modules", composeModules.keys.joinToString(","))
+    @Suppress("UNCHECKED_CAST")
+    val genericPorts = gradle.extensions.extraProperties.get("rachel.native.genericMavenPorts") as Map<String, List<String>>
+    property("generic.port.version", portVersion)
+    genericPorts.forEach { (coordinate, route) -> property("generic.$coordinate", route.joinToString(",")) }
     for ((artifact, value) in composeModules) {
         val module = value as Map<*, *>
         val upstreamGroup = (module["upstreamGroup"] ?: "org.jetbrains.compose.${module["family"] ?: "ui"}") as String

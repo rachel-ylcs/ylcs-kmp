@@ -2,6 +2,6 @@
     "name": "entry",
     "version": "1.0.0",
     "dependencies": {
-        "librachel_example_napi.so": "file:./src/main/cpp/types/librachel_example_napi"
+        "libharmony_app_napi.so": "file:./src/main/cpp/types/libharmony_app_napi"
     }
 }

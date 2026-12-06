@@ -5,6 +5,7 @@ import org.gradle.api.publish.maven.tasks.PublishToMavenRepository
 import org.w3c.dom.Element
 import javax.xml.parsers.DocumentBuilderFactory
 import java.util.Properties
+import java.util.zip.ZipFile
 
 val repositoryDirectory = rootDir.parentFile
 val inputRepositories = providers.gradleProperty("adaptation.publishing.repositories").orNull.orEmpty().split(',')
@@ -55,16 +56,10 @@ for (inputRepository in inputRepositories) {
             it.isFile && it.name.startsWith(prefix) && (it == archive || it.extension in setOf("jar", "module", "json", "dat", "txt"))
         }
         require(files.any { it.name == "$prefix-sources.jar" }) { "Missing Native sources: $directory" }
+        val docs = files.singleOrNull { it.name == "$prefix-javadoc.jar" }
+        require(docs != null && ZipFile(docs).use { it.getEntry("index.html") != null }) { "Missing $platform Dokka HTML in $directory" }
         val publicationName = "$platform$index"
 
-        // Each publication needs a distinct Javadoc archive so its signature task
-        // cannot overlap another publication's .jar.asc output.
-        val emptyJavadoc = if (files.none { it.name == "${prefix}-javadoc.jar" }) {
-            tasks.register<Jar>("${publicationName}EmptyJavadocJar") {
-                archiveBaseName.set("${project.name}-${publicationName}")
-                archiveClassifier.set("javadoc")
-            }
-        } else null
         extensions.getByType<PublishingExtension>().publications.create<MavenPublication>(publicationName) {
             groupId = groupName
             artifactId = artifact
@@ -73,7 +68,6 @@ for (inputRepository in inputRepositories) {
                 extension = if (file == archive) "kar.xz" else file.extension
                 classifier = file.name.removePrefix(prefix).removeSuffix(".$extension").removePrefix("-").ifEmpty { null }
             }
-            emptyJavadoc?.let { artifact(it) }
             pom.withXml {
                 val destination = asElement()
                 while (destination.hasChildNodes()) destination.removeChild(destination.firstChild)

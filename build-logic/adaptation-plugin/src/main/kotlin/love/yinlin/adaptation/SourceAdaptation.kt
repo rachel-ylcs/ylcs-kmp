@@ -9,7 +9,11 @@ import org.gradle.kotlin.dsl.register
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinPublicationFormat
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
+import org.jetbrains.kotlin.konan.target.HostManager
+import org.jetbrains.dokka.gradle.DokkaExtension
 import java.io.File
+import javax.xml.XMLConstants
+import javax.xml.parsers.DocumentBuilderFactory
 
 internal fun Project.configureSourceAdaptation(adaptation: Adaptation, coordinate: String, upstreamVersion: String, targets: Set<String>, output: File) {
     val (upstreamGroup, artifact) = coordinate.split(':')
@@ -17,7 +21,9 @@ internal fun Project.configureSourceAdaptation(adaptation: Adaptation, coordinat
     require(targets.all { it in supported }) { "Unsupported adaptation targets for $coordinate: ${targets - supported}" }
     require("ohos_arm64" !in targets || targets.size == 1) { "Build the OpenHarmony adaptation in its isolated Kotlin toolchain" }
     group = "love.yinlin.adaptation.${if ("ohos_arm64" in targets) "harmony" else "native"}.$upstreamGroup"
-    version = upstreamVersion
+    val nativeRelease = "ohos_arm64" !in targets && providers.gradleProperty("rachel.adaptation.publish").orNull == "true"
+    val releaseVersion = if (nativeRelease) gradle.extensions.extraProperties.get("rachel.adaptation.native.version") as String else upstreamVersion
+    version = releaseVersion
     layout.buildDirectory.fileValue(output)
     val upstreamSources = configurations.create("adaptationUpstreamSources") {
         isCanBeConsumed = false
@@ -48,13 +54,19 @@ internal fun Project.configureSourceAdaptation(adaptation: Adaptation, coordinat
         if ("ohos_arm64" in targets) kotlin.sourceSets.getByName("harmonyMain").dependsOn(native)
         else {
             val desktop = kotlin.sourceSets.maybeCreate("nativeDesktopMain").apply { dependsOn(native) }
-            if ("mingw_x64" in targets) kotlin.mingwX64("windows").compilations.getByName("main").defaultSourceSet.dependsOn(desktop)
-            if ("linux_x64" in targets) kotlin.linuxX64("linux").compilations.getByName("main").defaultSourceSet.dependsOn(desktop)
-            if ("macos_arm64" in targets) kotlin.macosArm64("macos").compilations.getByName("main").defaultSourceSet.dependsOn(desktop)
+            if ("mingw_x64" in targets) kotlin.mingwX64(if (nativeRelease) "mingwX64" else "windows").compilations.getByName("main").defaultSourceSet.dependsOn(desktop)
+            if ("linux_x64" in targets) kotlin.linuxX64(if (nativeRelease) "linuxX64" else "linux").compilations.getByName("main").defaultSourceSet.dependsOn(desktop)
+            if ("macos_arm64" in targets) kotlin.macosArm64(if (nativeRelease) "macosArm64" else "macos").compilations.getByName("main").defaultSourceSet.dependsOn(desktop)
         }
         kotlin.sourceSets.configureEach {
-            val source = name
+            val source = if (nativeRelease) when (name) {
+                "mingwX64Main" -> "windowsMain"
+                "linuxX64Main" -> "linuxMain"
+                "macosArm64Main" -> "macosMain"
+                else -> name
+            } else name
             if (source.endsWith("Main")) {
+                if (source != name) this.kotlin.srcDir(adaptation.directory.resolve("src/$source/kotlin"))
                 val upstreamFolders = generatedUpstream.map { directory ->
                     (adaptation.sourceFolders[source] ?: listOf(source)).map { directory.dir(it).asFile }
                 }
@@ -62,7 +74,27 @@ internal fun Project.configureSourceAdaptation(adaptation: Adaptation, coordinat
             }
         }
         kotlin.targets.withType(KotlinNativeTarget::class.java).configureEach {
-            compilations.getByName("main").compileTaskProvider.configure { compilerOptions.moduleName.set(coordinate) }
+            val platformSource = when (konanTarget.name) {
+                "mingw_x64" -> "windowsMain"
+                "linux_x64" -> "linuxMain"
+                "macos_arm64" -> "macosMain"
+                else -> "harmonyMain"
+            }
+            val layers = if (platformSource == "harmonyMain") listOf("nativeMain", platformSource)
+            else listOf("nativeMain", "nativeDesktopMain", platformSource)
+            val definitions = layers.flatMap { source ->
+                adaptation.directory.resolve("src/$source/cinterop").listFiles().orEmpty()
+                    .filter { it.isFile && it.extension == "def" }.sortedBy(File::getName)
+            }.associateBy { it.nameWithoutExtension }
+            compilations.getByName("main").apply {
+                compileTaskProvider.configure { compilerOptions.moduleName.set(coordinate) }
+                for ((name, definition) in definitions) {
+                    cinterops.maybeCreate(name).apply {
+                        definitionFile.fileValue(definition)
+                        includeDirs(definition.parentFile)
+                    }
+                }
+            }
         }
         kotlin.publishing.publicationFormat.set(KotlinPublicationFormat.KOTLIN_ARCHIVE)
         tasks.withType(Jar::class.java).matching { it.name.endsWith("SourcesJar", ignoreCase = true) }.configureEach {
@@ -75,11 +107,61 @@ internal fun Project.configureSourceAdaptation(adaptation: Adaptation, coordinat
         extensions.getByType<PublishingExtension>().publications.withType(MavenPublication::class.java).configureEach {
             if (name == "kotlinMultiplatform") artifactId = artifact
         }
+        if (nativeRelease && HostManager.host.name in targets) {
+            configureNativeRelease(coordinate, upstreamVersion, targets, releaseVersion)
+        }
     }
     afterEvaluate {
         val platform = if ("ohos_arm64" in targets) "harmony" else "native"
         check(adaptation.coordinate == coordinate && platform in adaptation.platforms) {
             "Expected $coordinate for $platform in ${adaptation.directory.resolve("build.gradle.kts")}"
+        }
+        check(adaptation.declaredVersion == null || adaptation.declaredVersion == upstreamVersion) {
+            "The upstream library alias for $coordinate must select $upstreamVersion, found ${adaptation.declaredVersion}"
+        }
+    }
+}
+
+private fun Project.configureNativeRelease(coordinate: String, upstreamVersion: String, targets: Set<String>, releaseVersion: String) {
+    val docsHost = if ("macos_arm64" in targets) "macos_arm64" else targets.sorted().first()
+    val docs = if (HostManager.host.name == docsHost) {
+        pluginManager.apply("org.jetbrains.dokka")
+        val html = extensions.getByType<DokkaExtension>().dokkaPublications.named("html")
+        tasks.register<Jar>("nativeJavadocJar") {
+            archiveClassifier.set("javadoc")
+            dependsOn("dokkaGeneratePublicationHtml")
+            from(html.flatMap { it.outputDirectory })
+        }
+    } else null
+    val upstreamPom = configurations.detachedConfiguration(dependencies.create("$coordinate:$upstreamVersion@pom")).apply {
+        isTransitive = false
+        resolutionStrategy.useGlobalDependencySubstitutionRules.set(false)
+    }
+    val publishing = extensions.getByType<PublishingExtension>()
+    val generation = gradle.extensions.extraProperties.get("love.yinlin.nativeCompose.generation") as File
+    publishing.repositories.maven {
+        name = "AdaptationRelease"
+        url = uri(generation.resolve("build/kar-host/generic"))
+    }
+    publishing.publications.withType(MavenPublication::class.java).matching { it.name == "kotlinMultiplatform" }.configureEach {
+        version = releaseVersion
+        docs?.let { artifact(it) }
+        pom {
+            name.set("Rachel Native ${coordinate.substringAfter(':')}")
+            description.set("Kotlin/Native desktop adaptation of $coordinate")
+            url.set("https://github.com/rachel-ylcs/ylcs-kmp")
+            withXml {
+                val parser = DocumentBuilderFactory.newInstance().apply {
+                    setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
+                    setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "")
+                    setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "")
+                }
+                val original = parser.newDocumentBuilder().parse(upstreamPom.singleFile)
+                original.getElementsByTagName("licenses").item(0)?.let { licenses ->
+                    val destination = asElement()
+                    destination.appendChild(destination.ownerDocument.importNode(licenses, true))
+                }
+            }
         }
     }
 }

@@ -62,7 +62,7 @@ if (publishKar) {
     }
 }
 
-if (dokkaBuild) {
+if (dokkaBuild || (publishKar && HostManager.host.name == "macos_arm64")) {
     apply(plugin = "love.yinlin.native-dokka")
     extensions.configure<DokkaExtension> {
         modulePath.set("native-compose/skiko")

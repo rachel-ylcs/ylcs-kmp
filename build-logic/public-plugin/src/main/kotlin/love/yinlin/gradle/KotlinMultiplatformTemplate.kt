@@ -123,7 +123,7 @@ class KotlinMultiplatformSourceSetsScope(
                 if (source.actions.isNotEmpty()) source.sourceSet
             }
         }
-        if (extension.targets.findByName("ohosArm64") != null) {
+        if (set.findByName("harmonyMain") != null) {
             if (harmonyMain.actions.isNotEmpty()) harmonyMain.sourceSet
             if (harmonyTest.actions.isNotEmpty()) harmonyTest.sourceSet
         }
@@ -295,6 +295,15 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
 
     var nativeDesktopTarget: Boolean = false
     var harmonyTarget: Boolean = false
+    private val harmonyBlocks = mutableListOf<KotlinNativeTarget.() -> Unit>()
+    private var harmonyApplicationOptions: HarmonyApplicationTemplate? = null
+
+    fun harmony(block: KotlinNativeTarget.() -> Unit) { harmonyBlocks.add(block) }
+
+    fun harmonyApplication(block: HarmonyApplicationTemplate.() -> Unit) {
+        val options = harmonyApplicationOptions ?: HarmonyApplicationTemplate().also { harmonyApplicationOptions = it }
+        options.block()
+    }
     private var windowsTargetOverride: Boolean? = null
     private var linuxTargetOverride: Boolean? = null
     private var macosTargetOverride: Boolean? = null
@@ -347,7 +356,29 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
     final override fun Project.build(extension: KotlinMultiplatformExtension) {
         val exportResources = hasKMPResources
         val harmony = gradle.extensions.extraProperties
-        if (harmonyTarget && harmony.has("rachel.harmony.konanData") && harmony.get("rachel.harmony.enabled") == true) pluginManager.apply("love.yinlin.harmony-bridge")
+        val hasHarmonyApplication = file("hap/entry").isDirectory
+        if ((windowsTarget || linuxTarget || macosTarget) && harmony.properties["rachel.native.compose"] == true) {
+            pluginManager.apply("love.yinlin.native-bridge")
+        }
+        if (harmonyTarget && harmony.has("rachel.harmony.konanData") && harmony.get("rachel.harmony.enabled") == true) {
+            pluginManager.apply("love.yinlin.harmony-bridge")
+            val target = extension.targets.getByName("ohosArm64") as KotlinNativeTarget
+            harmonyBlocks.forEach { it(target) }
+            (harmonyApplicationOptions ?: if (hasHarmonyApplication) HarmonyApplicationTemplate() else null)?.let { options ->
+                val napi = options.napiModule.ifBlank { "${uniqueSafeName}_napi" }
+                require(napi.matches(Regex("[A-Za-z_][A-Za-z0-9_]*"))) { "Set a valid harmonyApplication.napiModule" }
+                pluginManager.apply("love.yinlin.harmony-application")
+                val application = extensions.getByType<HarmonyApplication>()
+                application.napiModule.set(napi)
+                options.sources?.let(application.sources::fileValue)
+                target.binaries.sharedLib(org.jetbrains.kotlin.gradle.plugin.mpp.NativeBuildType.entries.toSet()) {
+                    baseName = options.libraryName ?: uniqueSafeName
+                }
+            }
+        }
+        else if (harmonyTarget && harmony.properties["rachel.harmony"] == true) {
+            configureHarmonySourceModel(extension, harmony.get("rachel.harmony.workspace") as java.io.File)
+        }
 
         composeDesktopPackageBlock?.takeIf { nativeDesktopTargetsEnabled }?.let { block ->
             check(pluginManager.hasPlugin("love.yinlin.native-bridge")) { "composeDesktopPackage requires libs.plugins.nativeBridge in the module's plugins block" }
@@ -543,6 +574,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
             }
 
             // SourceSet
+            if (harmonyTarget && hasHarmonyApplication && targets.none { it.name != "metadata" }) jvm("harmonyTooling")
             KotlinMultiplatformSourceSetsScope(this@build, extension, sourceSets).apply {
                 source()
                 configureNativeSources()

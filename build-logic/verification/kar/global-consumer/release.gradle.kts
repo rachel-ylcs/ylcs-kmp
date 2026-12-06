@@ -2,6 +2,7 @@ import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 import org.gradle.api.artifacts.component.ModuleComponentSelector
 import org.gradle.api.artifacts.component.ProjectComponentIdentifier
 import org.gradle.api.artifacts.result.ResolvedDependencyResult
+import org.gradle.api.artifacts.result.UnresolvedDependencyResult
 import org.gradle.api.attributes.Attribute
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
@@ -18,6 +19,12 @@ main.defaultSourceSet.dependencies { implementation("$material:$cmpVersion") }
 configurations.configureEach { resolutionStrategy.useGlobalDependencySubstitutionRules.set(false) }
 
 val classpath = configurations.named(main.compileDependencyConfigurationName)
+val mismatchedVersion = if (platform == "harmony") configurations.create("mismatchedOpenHarmonyMavenVersion") {
+    isCanBeConsumed = false
+    attributes.attribute(Attribute.of("org.jetbrains.kotlin.native.target", String::class.java), target.konanTarget.name)
+    resolutionStrategy.useGlobalDependencySubstitutionRules.set(false)
+    dependencies.add(project.dependencies.create("$material:9999.0"))
+} else null
 tasks.register("verifyReleaseKar") {
     group = "verification"
     description = "Compile a Compose consumer against the assembled Maven repository"
@@ -43,6 +50,12 @@ tasks.register("verifyReleaseKar") {
         }
         val library = configuration.incoming.artifactView { componentFilter { it == module } }.files.files
         check(library.isNotEmpty() && library.all { it.isFile && it.extension == "klib" }) { "KGP did not extract KLIBs for $expected" }
+        if (mismatchedVersion != null) {
+            val failure = mismatchedVersion.incoming.resolutionResult.rootComponent.get().dependencies.single() as UnresolvedDependencyResult
+            val diagnostics = generateSequence(failure.failure as Throwable?) { it.cause }.joinToString("\n") { it.message.orEmpty() }
+            check("conflicts with the published port for upstream $cmpVersion" in diagnostics) { diagnostics }
+            logger.lifecycle("Rejected the incompatible OpenHarmony Maven request $material:9999.0")
+        }
         logger.lifecycle("Assembled Maven repository: $expected -> ${dependency.resolvedVariant.displayName} (${target.konanTarget.name})")
     }
 }

@@ -44,6 +44,8 @@ ylcs-app/config/secret/
 *.properties
 !**/gradle-wrapper.properties
 !/build-logic/verification/kar/gradle.properties
+!/open-harmony/workspace/gradle.properties
+!/gradle/harmony/gradle.properties
 
 # 文档
 ylcs-docs/docs/overrides/*

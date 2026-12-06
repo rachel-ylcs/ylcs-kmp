@@ -25,13 +25,21 @@ import java.nio.file.Files
 import java.security.DigestInputStream
 import java.security.MessageDigest
 import java.util.HexFormat
+import java.util.Properties
 import java.util.zip.ZipFile
 import javax.inject.Inject
 
 internal fun Project.configureHarmonyHapDefaults(harmony: BuildDefaults.Harmony) {
     val extras = gradle.extensions.extraProperties.properties
     val sdk = (extras["rachel.harmony.nativeSdk"] as? String)?.let(::File)
-    val nativeSdk = if (sdk == null) providers.environmentVariable("OHOS_NATIVE_SDK").map(::File) else provider { sdk }
+    val workspace = extras["rachel.harmony.workspace"] as? File
+    val preparedSdk = provider {
+        val path = workspace?.resolve("dist/konan/konan.properties")
+        val compiler = Properties()
+        if (path?.isFile == true) path.inputStream().use(compiler::load)
+        compiler.getProperty("ohosSdkRoot.ohos_arm64")?.let(::File)
+    }
+    val nativeSdk = if (sdk == null) providers.environmentVariable("OHOS_NATIVE_SDK").map(::File).orElse(preparedSdk) else provider { sdk }
     val vendor = extras["rachel.harmony.vendor"] as? File
     val repository = (extras["rachel.harmony.directory"] as? File)?.parentFile ?: rootDir
     val tools = providers.gradleProperty("harmony.commandLineTools")
@@ -54,6 +62,9 @@ abstract class BuildHarmonyHap @Inject constructor(
     private val process: ExecOperations,
     private val files: FileSystemOperations,
 ) : DefaultTask() {
+    @get:Input abstract val buildMode: Property<String>
+
+    init { buildMode.convention("debug") }
     @get:InputDirectory abstract val sources: DirectoryProperty
     @get:Optional @get:InputDirectory abstract val composeResources: DirectoryProperty
     @get:InputFile abstract val composeAbility: RegularFileProperty
@@ -100,6 +111,8 @@ abstract class BuildHarmonyHap @Inject constructor(
         }
         val sdkHome = if (tools == null) platform.parentFile else tools.resolve("sdk")
         val minApi = minSdk.get()
+        val mode = buildMode.get()
+        check(mode in setOf("debug", "release")) { "Unknown OpenHarmony build mode: $mode" }
         val compileApi = compileSdk.get()
         val targetApi = targetSdk.get()
         check(minApi in 1 .. targetApi && targetApi <= compileApi) {
@@ -141,7 +154,7 @@ abstract class BuildHarmonyHap @Inject constructor(
             "app" to mapOf(
                 "products" to listOf(mapOf("name" to "default", "runtimeOS" to "OpenHarmony", "compileSdkVersion" to version,
                     "compatibleSdkVersion" to profileVersion(minApi), "targetSdkVersion" to if (targetApi == compileApi) version else profileVersion(targetApi))),
-                "buildModeSet" to listOf(mapOf("name" to "debug")),
+                "buildModeSet" to listOf(mapOf("name" to mode)),
             ),
             "modules" to listOf(mapOf("name" to "entry", "srcPath" to "./entry",
                 "targets" to listOf(mapOf("name" to "default", "applyToProducts" to listOf("default"))))),
@@ -176,7 +189,7 @@ abstract class BuildHarmonyHap @Inject constructor(
             writeText(JsonOutput.toJson(json(this) + ("modelVersion" to hvigorVersion)))
         }
         process.harmonyCommand(listOf(ohpm.absolutePath, "install", "--all"), project, environment)
-        process.harmonyCommand(hvigor + listOf("--mode", "module", "-p", "module=entry@default", "-p", "buildMode=debug", "assembleHap", "--no-daemon"), project, environment)
+        process.harmonyCommand(hvigor + listOf("--mode", "module", "-p", "module=entry@default", "-p", "buildMode=$mode", "assembleHap", "--no-daemon"), project, environment)
 
         val hap = project.resolve("entry/build/default/outputs/default/entry-default-unsigned.hap")
         ZipFile(hap).use { zip ->

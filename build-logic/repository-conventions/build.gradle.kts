@@ -36,17 +36,6 @@ tasks.register<JavaExec>("prepareNativeSources") {
     if (gradle.startParameter.isOffline) args("offline")
 }
 
-for ((taskName, command) in mapOf("checkNativeSources" to "sources", "verifyNativeHost" to "host", "assembleNativeRepository" to "assemble")) {
-    tasks.register<JavaExec>(taskName) {
-        group = "verification"
-        description = "Verify Native Compose $command using maintained Kotlin checks"
-        classpath = sourceSets.main.get().runtimeClasspath
-        mainClass.set("love.yinlin.repository.nativecompose.verification.NativeVerification")
-        args(command, nativeSourcesDirectory.asFile.absolutePath)
-        if (command != "sources") dependsOn("prepareNativeSources")
-    }
-}
-
 apply(from = "gradle/native-compose/publications.gradle.kts")
 
 kotlin {

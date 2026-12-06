@@ -183,11 +183,6 @@ jobs:
           bash ./gradlew -p build-logic --no-daemon --build-cache --max-workers=${{ matrix.workers }} --stacktrace \
             -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process \
             :native-bridge:validatePlugins :public-plugin:validatePlugins
-      - name: Compile the maintained Compose source build
-        run: |
-          target=$(printf '%s' "$NATIVE_GRADLE_TARGET" | awk '{print toupper(substr($0,1,1)) substr($0,2)}')
-          bash ./gradlew --no-daemon --build-cache --max-workers=${{ matrix.workers }} --stacktrace \
-            ":compose-ui:ui-util:compileKotlin${target}"
       - name: Verify project production, Maven KAR, bridge and Dokka
         run: |
           args=(-p build-logic/verification/kar -Pkar.platform=native "-Pkar.run=ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${NATIVE_TARGET}" --no-daemon --build-cache --console=plain --max-workers=${{ matrix.workers }})

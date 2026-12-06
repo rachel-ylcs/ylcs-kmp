@@ -3,6 +3,7 @@ import java.math.BigInteger
 import java.security.MessageDigest
 
 val repository = checkNotNull(buildscript.sourceFile).parentFile.parentFile.parentFile
+apply(from = repository.resolve("build-logic/gradle/harmony-release-inputs.settings.gradle.kts"))
 val catalog = repository.resolve("libs.versions.toml")
 val versions = Regex("""(?m)^([a-zA-Z0-9_.-]+)\s*=\s*"([^"]+)"\s*$""")
     .findAll(catalog.readText().substringAfter("[versions]").substringBefore("[libraries]"))
@@ -17,7 +18,14 @@ val harmonyKeys = listOf("annotation", "collection", "graphics-shapes", "window-
 val space = BigInteger.valueOf(26)
 
 for ((platform, keys) in mapOf("native" to commonKeys, "harmony" to commonKeys + harmonyKeys)) {
-    val input = keys.distinct().sorted().associateWith(versions::getValue)
+    @Suppress("UNCHECKED_CAST")
+    val generic = if (platform == "harmony") {
+        (gradle.extensions.extraProperties.get("rachel.harmony.genericMavenPorts") as Map<String, Pair<String, String>>).mapValues { it.value.first }
+    }
+    else {
+        (gradle.extensions.extraProperties.get("rachel.native.genericMavenPorts") as Map<String, List<String>>).mapValues { it.value.first() }
+    }
+    val input = (keys.distinct().associateWith(versions::getValue) + generic.mapKeys { "module.${it.key}" }).toSortedMap()
     val canonical = input.entries.joinToString("\n", postfix = "\n") { "${it.key}=${it.value}" }
     val digest = MessageDigest.getInstance("SHA-256").digest(canonical.toByteArray(Charsets.UTF_8))
     var residue = BigInteger(1, digest).mod(space.pow(6))

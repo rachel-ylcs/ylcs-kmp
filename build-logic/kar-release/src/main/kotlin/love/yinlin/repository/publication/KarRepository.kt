@@ -24,6 +24,11 @@ private val SourceTextExtensions = setOf("c", "cc", "cpp", "cxx", "def", "gitatt
 object KarRepository {
     @JvmStatic
     fun main(arguments: Array<String>) {
+        if (arguments.firstOrNull() == "--framework-repositories") {
+            require(arguments.size == 4) { "Expected base, OpenHarmony and complete framework repositories" }
+            overlayFrameworkRepositories(File(arguments[1]).canonicalFile, File(arguments[2]).canonicalFile, File(arguments[3]).canonicalFile)
+            return
+        }
         if (arguments.firstOrNull() == "--framework") {
             require(arguments.size == 4) { "Expected a framework KAR, its OpenHarmony slice and an output directory" }
             overlayFramework(File(arguments[1]).canonicalFile, File(arguments[2]).canonicalFile, File(arguments[3]).canonicalFile)
@@ -54,6 +59,7 @@ object KarRepository {
         }
         val identity = identities.first()
         val hostTargets = repositories.zip(identities.map { it.getProperty("hostTarget") }).toMap()
+        val documentationHost = hostTargets.entries.singleOrNull { it.value == "macos_arm64" }?.key
         val declaredHosts = hostTargets.values.filterNotNull()
         if (declaredHosts.isNotEmpty()) {
             check(declaredHosts.size == repositories.size && declaredHosts.size == targets.size && declaredHosts.toSet() == targets.values.toSet()) {
@@ -64,11 +70,11 @@ object KarRepository {
         require(version.matches(Regex("[A-Za-z0-9.]+-[a-z]{6}"))) { "Invalid port version $version" }
         val coordinates = identity.getProperty("modules").split(',')
         val routing = PortDependencies(identity.getProperty("platform"), version, coordinates)
-        val expectedArchives = coordinates.map { coordinate ->
+        val expectedArchives = coordinates.associateBy { coordinate ->
             val (group, artifact) = coordinate.split(':')
             require(group.matches(Regex("[A-Za-z0-9.-]+")) && artifact.matches(Regex("[A-Za-z0-9_.-]+"))) { "Invalid port coordinate $coordinate" }
             "${group.replace('.', '/')}/$artifact/$version/$artifact-$version.kar.xz"
-        }.toSet()
+        }
         output.parentFile.mkdirs()
         val temporary = Files.createTempDirectory(output.parentFile.toPath(), ".kar-release-").toFile()
         try {
@@ -79,11 +85,14 @@ object KarRepository {
                     .map { it.relativeTo(repository).invariantSeparatorsPath to it }.toList()
             }.groupBy({ it.first }, { it.second })
             val archives = allFiles.filterKeys { it.endsWith(".kar.xz") }
-            check(archives.keys == expectedArchives) {
-                "Unexpected Kotlin archive set. Missing ${expectedArchives - archives.keys}; unexpected ${archives.keys - expectedArchives}"
+            check(archives.keys == expectedArchives.keys) {
+                "Unexpected Kotlin archive set. Missing ${expectedArchives.keys - archives.keys}; unexpected ${archives.keys - expectedArchives.keys}"
             }
 
             for ((name, fragments) in archives.toSortedMap()) {
+                val declared = identity.getProperty("targets.${expectedArchives.getValue(name)}")?.split(',')?.toSet()
+                val moduleTargets = if (declared == null) targets else targets.filterValues(declared::contains)
+                check(declared == null || declared == moduleTargets.values.toSet()) { "Invalid targets $declared for $name" }
                 val targetArchive = staging.resolve(name)
                 targetArchive.parentFile.mkdirs()
                 val prefix = name.removeSuffix(".kar.xz")
@@ -97,13 +106,13 @@ object KarRepository {
                 else mergeSources(sources, targetSources)
                 val ownedPresets = fragments.map { fragment ->
                     val repository = repositories.single { fragment.toPath().startsWith(it.toPath()) }
-                    targets.entries.singleOrNull { it.value == hostTargets[repository] }?.key
+                    moduleTargets.entries.singleOrNull { it.value == hostTargets[repository] }?.key
                 }
                 val manifests = mergeArchive(fragments, ownedPresets, targetArchive, scratch, routing)
-                check(targets.all { (preset, konan) -> manifests[preset] == konan }) {
-                    "Incomplete Kotlin archive $name. Expected $targets, found $manifests"
+                check(manifests == moduleTargets) {
+                    "Incomplete Kotlin archive $name. Expected $moduleTargets, found $manifests"
                 }
-                mergeMetadata(modules, manifests, targets, targetArchive, staging.resolve(modulePath), routing, targetSources)
+                mergeMetadata(modules, manifests, moduleTargets, targetArchive, staging.resolve(modulePath), routing, targetSources)
                 check(allFiles.containsKey("$prefix.pom")) { "Missing POM for $name" }
             }
             val merged = archives.keys.flatMap { name ->
@@ -122,6 +131,15 @@ object KarRepository {
                         check(fragments.all { it.readText().replace("\r\n", "\n") == pom }) { "Host repositories disagree on $name" }
                         routing.copyPom(original, target)
                     }
+                    else if (name.endsWith("-javadoc.jar") && documentationHost != null) {
+                        val coordinate = expectedArchives.getValue(name.removeSuffix("-javadoc.jar") + ".kar.xz")
+                        val targets = identity.getProperty("targets.$coordinate")?.split(',')
+                        val owner = if (targets == null || "macos_arm64" in targets) documentationHost
+                        else hostTargets.entries.single { it.value == targets.sorted().first() }.key
+                        val documentation = fragments.singleOrNull { it.toPath().startsWith(owner.toPath()) }
+                            ?: error("No Dokka artifact from the documentation host for $name")
+                        documentation.copyTo(target)
+                    }
                     else {
                         check(fragments.all { Files.mismatch(original.toPath(), it.toPath()) == -1L }) { "Host repositories disagree on $name" }
                         original.copyTo(target)
@@ -133,6 +151,28 @@ object KarRepository {
             println("Merged ${archives.size} Kotlin archives covering ${targets.keys.joinToString()} in $output")
         } finally {
             temporary.deleteRecursively()
+        }
+    }
+
+    private fun overlayFrameworkRepositories(base: File, harmony: File, output: File) {
+        require(base.isDirectory && harmony.isDirectory && !output.exists()) { "Expected separate framework repositories and a new destination" }
+        val fragments = harmony.walkTopDown().filter { it.isFile && it.name.endsWith(".kar.xz") }.toList()
+        val baseArchives = base.walkTopDown().filter { it.isFile && it.name.endsWith(".kar.xz") }.map { it.relativeTo(base).path }.toSet()
+        val harmonyArchives = fragments.map { it.relativeTo(harmony).path }.toSet()
+        check(baseArchives.isNotEmpty() && baseArchives == harmonyArchives) {
+            "Framework archive sets disagree. Missing OpenHarmony ${baseArchives - harmonyArchives}; missing base ${harmonyArchives - baseArchives}"
+        }
+        output.parentFile.mkdirs()
+        val staging = Files.createTempDirectory(output.parentFile.toPath(), ".framework-repository-").toFile()
+        try {
+            for (fragment in fragments.sortedBy(File::getPath)) {
+                val relative = fragment.relativeTo(harmony)
+                overlayFramework(base.resolve(relative), fragment, staging.resolve(relative).parentFile)
+            }
+            Files.move(staging.toPath(), output.toPath(), StandardCopyOption.ATOMIC_MOVE)
+            println("Merged OpenHarmony variants for ${fragments.size} framework publications in $output")
+        } finally {
+            staging.deleteRecursively()
         }
     }
 
@@ -150,8 +190,12 @@ object KarRepository {
             val archive = staging.resolve(base.name)
             val routing = PortDependencies("framework", "", emptyList())
             val presets = mergeArchive(listOf(base, harmony), listOf(null, "ohosArm64"), archive, temporary, routing, true)
-            val targets = mapOf("iosArm64" to "ios_arm64", "ohosArm64" to "ohos_arm64")
-            check(targets.all { (preset, target) -> presets[preset] == target }) { "Framework KAR must contain iOS and OpenHarmony: $presets" }
+            val targets = mapOf("ohosArm64" to "ohos_arm64")
+            check(presets["ohosArm64"] == "ohos_arm64") { "Framework KAR must contain OpenHarmony: $presets" }
+            val baseTargets = (records.first()["variants"] as List<*>).mapNotNull { variant ->
+                (jsonObject(variant)["attributes"] as? Map<*, *>)?.get("org.jetbrains.kotlin.native.target") as? String
+            }.toSet()
+            check(presets.values.containsAll(baseTargets)) { "Missing framework variants ${baseTargets - presets.values} in ${base.name}" }
             val sourceName = "$prefix-sources.jar"
             val sources = staging.resolve(sourceName)
             mergeSources(listOf(base.resolveSibling(sourceName), harmony.resolveSibling(sourceName)), sources)

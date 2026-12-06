@@ -6,7 +6,8 @@ val extras = gradle.extensions.extraProperties
 val skiko = extras.get("rachel.harmony.skiko") as String
 val vendor = extras.get("rachel.harmony.vendor") as File
 val upstream = vendor.resolve("skiko-sources/$skiko/skiko/src")
-val archive = rootDir.parentFile.resolve("build/skia/$skiko/librachel_skiko.a")
+val directory = extras.get("rachel.harmony.directory") as File
+val archive = directory.resolve("build/skia/$skiko/librachel_skiko.a")
 
 version = skiko
 

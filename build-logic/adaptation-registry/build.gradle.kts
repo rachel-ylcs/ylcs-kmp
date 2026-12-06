@@ -20,6 +20,9 @@ val compatibility = tasks.register<WriteProperties>("writeHarmonyCompatibility")
     property("rachel", libs.versions.rachel.get())
     property("kotlin", libs.versions.kotlin.get())
     property("release", gradle.extensions.extraProperties.get("rachel.adaptation.harmony.version") as String)
+    @Suppress("UNCHECKED_CAST")
+    val ports = gradle.extensions.extraProperties.get("rachel.harmony.mavenPorts") as Map<String, Pair<String, String>>
+    ports.forEach { (coordinate, route) -> property("maven.$coordinate", "${route.first} ${route.second}") }
     val patchHash = providers.fileContents(nativePatch).asBytes.map { bytes ->
         MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
     }
@@ -27,7 +30,6 @@ val compatibility = tasks.register<WriteProperties>("writeHarmonyCompatibility")
 }
 tasks.processResources {
     from(compatibility)
-    from(upstream.file("maven-ports.txt"))
 }
 
 gradlePlugin {

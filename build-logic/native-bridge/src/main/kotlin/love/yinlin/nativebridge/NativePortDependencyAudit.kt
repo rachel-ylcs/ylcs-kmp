@@ -1,5 +1,6 @@
 package love.yinlin.nativebridge
 
+import love.yinlin.adaptation.localAdaptation
 import org.gradle.api.Project
 import org.gradle.api.artifacts.component.ComponentSelector
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
@@ -30,7 +31,13 @@ internal object NativePortDependencyAudit {
                             requested != null && matches(it, requested.group, requested.module, target.konanTarget.name) ||
                                 selected != null && matches(it, selected.group, selected.name, target.konanTarget.name)
                         } ?: continue
-                        verify(rule, target.konanTarget.name, dependency.selected, source(rule.name))
+                        val local = project.gradle.localAdaptation(rule.upstream.get(), setOf(target.konanTarget.name))
+                        if (local != null) {
+                            check(local.matches(dependency.selected.id)) {
+                                "${rule.name}/${target.konanTarget.name} did not select the registered local adaptation"
+                            }
+                        }
+                        else verify(rule, target.konanTarget.name, dependency.selected, source(rule.name))
                         verified.add(rule.name)
                     }
                     project.logger.lifecycle("PASS Native port dependencies ${target.name} (${target.konanTarget.name}): ${verified.size} owned ports; ${verified.sorted().joinToString()}")

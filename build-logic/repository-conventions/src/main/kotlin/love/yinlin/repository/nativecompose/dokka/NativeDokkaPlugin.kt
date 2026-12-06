@@ -5,6 +5,9 @@ import org.gradle.api.Project
 import org.gradle.api.file.DuplicatesStrategy
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.Sync
+import org.gradle.api.publish.PublishingExtension
+import org.gradle.api.publish.maven.MavenPublication
+import org.gradle.jvm.tasks.Jar
 import org.gradle.kotlin.dsl.getByType
 import org.gradle.kotlin.dsl.register
 import org.gradle.kotlin.dsl.withType
@@ -16,6 +19,24 @@ import java.net.URI
 class NativeDokkaPlugin : Plugin<Project> {
     override fun apply(project: Project) {
         project.pluginManager.apply("org.jetbrains.dokka")
+        val publishDocs = project.providers.gradleProperty("rachel.adaptation.publish").orNull == "true" &&
+            System.getProperty("os.name").startsWith("Mac", ignoreCase = true)
+        if (publishDocs) {
+            val html = project.extensions.getByType<DokkaExtension>().dokkaPublications.named("html")
+            val docs = project.tasks.register<Jar>("nativeJavadocJar") {
+                archiveClassifier.set("javadoc")
+                dependsOn("dokkaGeneratePublicationHtml")
+                from(html.flatMap { it.outputDirectory })
+            }
+            project.pluginManager.withPlugin("maven-publish") {
+                project.extensions.getByType<PublishingExtension>().publications.withType(MavenPublication::class.java).configureEach {
+                    if (name == "kotlinMultiplatform") {
+                        artifacts.removeIf { it.classifier == "javadoc" }
+                        artifact(docs)
+                    }
+                }
+            }
+        }
         project.afterEvaluate {
             val adaptationDirectory = (project.extensions.extraProperties.get("love.yinlin.adaptation.directory") as File).toPath()
             val repository = adaptationDirectory.parent.parent
@@ -45,9 +66,11 @@ class NativeDokkaPlugin : Plugin<Project> {
                     remoteUrl.set(revision.map { URI("https://github.com/rachel-ylcs/ylcs-kmp/tree/$it/ylcs-adaptation") })
                     remoteLineSuffix.set("#L")
                 }
-                suppressedFiles.setFrom(sources.map { task ->
-                    project.fileTree(task.destinationDir.resolve("upstream")) { include("**/*.kt", "**/*.java") }
-                })
+                if (!publishDocs) {
+                    suppressedFiles.setFrom(sources.map { task ->
+                        project.fileTree(task.destinationDir.resolve("upstream")) { include("**/*.kt", "**/*.java") }
+                    })
+                }
             }
             project.tasks.withType<DokkaGenerateTask>().configureEach {
                 inputs.files(project.provider { dokka.dokkaSourceSets.filter { !it.suppress.get() }.map { it.sourceRoots } })

@@ -31,7 +31,8 @@ nav:
         - 导航与页面: ui/navigation.md
         - 浮层与窗口: ui/floating.md
         - 自适应与平台视图: ui/adaptive.md
-    - Native Compose:
+    - KMP 平台移植:
+        - Native Compose 与 OpenHarmony: native/adaptation.md
         - 原生桌面: native/index.md
         - 桥接与窗口: native/bridge.md
         - 分发与维护: native/distribution.md
@@ -48,6 +49,7 @@ nav:
         - UI Gallery: https://rachel-ylcs.github.io/ylcs-kmp/overrides/gallery/
         - 导航示例: https://rachel-ylcs.github.io/ylcs-kmp/overrides/modern-screen/
         - API 参考: https://rachel-ylcs.github.io/ylcs-kmp/overrides/dokka/
+        - 鸿蒙移植 API: https://rachel-ylcs.github.io/ylcs-kmp/overrides/dokka/harmony/
 
 site_name: Rachel 开发向导
 site_url: https://rachel-ylcs.github.io/ylcs-kmp/

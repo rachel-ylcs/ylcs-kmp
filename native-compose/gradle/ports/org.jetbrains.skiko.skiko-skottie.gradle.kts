@@ -3,6 +3,7 @@ import org.jetbrains.dokka.gradle.DokkaExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 import org.jetbrains.kotlin.gradle.plugin.KotlinPublicationFormat
+import org.jetbrains.kotlin.konan.target.HostManager
 import org.jetbrains.skiko.build.configuration.configureNativeTarget
 import org.jetbrains.skiko.build.configuration.nativeSymbolSourcesFor
 import org.jetbrains.skiko.build.context.SkikoProjectContext
@@ -52,7 +53,7 @@ if (publishKar) {
     }
 }
 
-if (dokkaBuild) {
+if (dokkaBuild || (publishKar && HostManager.host.name == "macos_arm64")) {
     apply(plugin = "love.yinlin.native-dokka")
     extensions.configure<DokkaExtension> {
         modulePath.set("native-compose/skottie")

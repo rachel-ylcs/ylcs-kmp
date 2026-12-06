@@ -2,6 +2,19 @@
 
 本文记录 Native Compose 与 OpenHarmony 的维护入口、发布约定和验收条件。两套隔离构建从 `ylcs-adaptation/` 读取外部依赖的适配声明、源码和补丁。上游及构建输出由 `vendor/` 管理。
 
+## 长期准则
+
+1. 统一准备上游、解析依赖、编译和桥接。根版本目录提供版本，内部实现集中在构建逻辑与两套移植工程。
+2. 每套 `verification` 只保留 `local-producer`、`maven-producer`、`global-consumer`、`dokka-producer`。
+3. 外部库的 `actual`、补丁和 cinterop 在 `ylcs-adaptation` 维护，参与编译、IDEA 导入、Dokka 和 Maven。
+4. 用 `local.properties` 中的 `rachel.native.compose` 和 `rachel.harmony` 控制各自的环境检查和构建接入。
+5. 自有模块在自身的构建脚本声明目标，在 `commonMain` 沿用正常依赖声明。
+6. 移植维护 CI 检查上游、桥接和四工程。业务应用的 CI 验收 HAP 和交互。依赖方向从业务工程指向移植工程。
+7. 适配发布保留完整上游 groupId 和 artifactId，版本为 Rachel 版本加六个小写字母。自有模块跟随 Rachel 版本。
+8. 使用支持的 Kotlin KAR 归档和新发布坐标。JVM 插件按 Gradle 插件机制提供标记和 JAR，Android 提供 AAR。
+9. 第三方可登记自己的适配目录，补齐上游缺失目标，消费方继续使用原 Maven 坐标。
+10. 普通库与应用统一使用 `KotlinMultiplatformTemplate`。自有模块以 `harmonyTarget = true` 接入，应用沿用同一写法。模板根据 HAP 项目结构提供 `harmonyRunDebug`、`harmonyRunRelease` 和 `harmonyPublish`，业务脚本仍可增加自己的任务。
+
 ## 维护入口
 
 ### 先区分项目依赖和上游 Maven 依赖
@@ -38,7 +51,19 @@ ylcs-adaptation/org.jetbrains.skiko.skiko/
     └── harmonyMain/kotlin/
 ```
 
-模块用完整的 `groupId:artifactId` 声明上游。两套构建用同一声明检查工件与平台，版本从根目录读取。现有模块补丁放在对应的 `patch/native/` 或 `patch/harmony/` 中，以 LF 保存。构建配方记录补丁对应的上游目录和源码集。
+目录名符合 `<group>.<artifact>` 时，Settings 按目录和根版本目录识别上游。普通模块可以省略构建脚本。可选的 `adaptation { ... }` 使用类型安全的 DSL。
+
+```kotlin
+import love.yinlin.adaptation.adaptation
+
+adaptation {
+    harmony()
+}
+```
+
+显式 `upstream` 接受 `"group:artifact"` 或版本目录的库别名。在正常的项目脚本里可以直接使用 `upstream(libs.compose.material3.windowSizeClass)`。坐标由目录名确定时，也可以用 `upstream(libs.versions.cmp)` 核对版本。作为适配声明加载的短脚本可以用 `upstream(libs.findLibrary("compose-material3-windowSizeClass").get())`。模块补丁放在 `patch/native/`、`patch/harmony/` 或 `patch/common/`，以 LF 保存。
+
+通用适配会加载 `src/<源集>/cinterop/*.def` 及相邻头文件。同名定义优先使用最具体的源集。额外的本地库编译或特殊源码布局可以在该适配模块的 Gradle 脚本内声明。
 
 `native-compose/upstream/` 下的两份 `*-origins.json` 保存现有 Skiko 和 Compose 适配中借用源码的历史出处。新增原创 `actual` 或模块补丁只需按模块目录规范提交。通用适配任务从所选源码归档和实际应用的补丁生成上游坐标及 SHA-256，并随 sources JAR 打包。借用其他项目的代码时，在对应源文件或模块的许可说明中保留原始出处和版权。
 
@@ -78,7 +103,27 @@ adaptations {
 - `vendor/` 保存共享的原始源码和归档、工具链、生成的源码工作区、本地 Maven 仓库和验证输出，并由 Git 忽略。桌面、鸿蒙各自的内部源码准备、编译器补丁和工具链规则由 [native-compose](native-compose/README.md)、[open-harmony](open-harmony/README.md) 及 [build-logic](build-logic/) 管理。
 - `public-plugin` 提供稳定的项目 DSL。仓库接入和环境检查由 `repository-conventions` 维护。两套重定向分别由 `native-bridge` 和独立的 `harmony-bridge` 管理。工件清单、源码接线、依赖替换和发布元数据由构建工具生成。
 - Settings 统一读取 `local.properties` 的 `rachel.native.compose` 和 `rachel.harmony`，控制环境检查、隔离构建和 `nativeCompose { ... }`、`harmony { ... }` 下的模块加载。桥插件按开关和模块意图处理依赖。验收覆盖关闭桥接时的常规 JVM、Android、iOS 与独立 Native 目标。
-- 消费模块通过 `nativeDesktopTarget = true` 或 `harmonyTarget = true` 选择目标，并在 `commonMain` 声明上游坐标。鸿蒙目标由隔离的补丁 KGP 注册，源码使用 `harmonyMain`，系统接口从 `platform.harmony.*` 引入。`ylcs-app/harmony-app` 通过 `feature` 消费 `ylcs-module:core`。
+- 消费模块通过 `nativeDesktopTarget = true` 或 `harmonyTarget = true` 选择目标，并在 `commonMain` 声明上游坐标。鸿蒙目标由隔离的补丁 KGP 注册，源码使用 `harmonyMain`，系统接口从 `platform.harmony.*` 引入。`ylcs-app/harmony-app` 直接消费 `ylcs-module:core`。
+- 自有模块的鸿蒙接入由 `gradle/harmony` 自动发现。它消费 `open-harmony` 的移植工作区，并保留 `project(...)` 的原路径。移植工作区及四工程验证独立于自有模块和业务应用。
+- OpenHarmony 的桥接规则和 Maven 发布清单从现有构建配方、根版本目录及可发现的适配模块生成。内置 Maven 规则校验请求的上游版本，拒绝将较新的版本请求降级到旧移植工件。
+
+### 自有模块与鸿蒙应用
+
+在普通 `rachel.multiplatform` 中设置 `harmonyTarget = true`，在原模块的 `src/harmonyMain/kotlin` 实现平台代码。项目依赖沿用 `projects.*` 或 `project(...)`，实际在鸿蒙使用的自有依赖也需要启用鸿蒙目标。使用原有的 `commonMain` 声明第三方 Maven 依赖。
+
+鸿蒙应用沿用同一模板，在自己的 `hap/` 下维护清单、ArkTS 页面和显式的 Ability 入口。模板打包时提供 `ComposeAbility`，应用的 `EntryAbility.ets` 继承它，并在 `module.json5` 中声明。Compose 内容在 Kotlin 中通过场景的 `setContent` 接入，应用可继续声明自己的 Ability。应用入口可参考 [harmony-app](ylcs-app/harmony-app/)。
+
+SDK 通过 `repository.rachel.harmony` 配置，当前共享配置位于 [SDK 设置](open-harmony/gradle/sdk.settings.gradle.kts)，使用 API 26 编译并作为目标，最低声明 API 23。模拟器验收使用 API 26 ARM64。
+
+模板提供 `harmonyRunDebug`、`harmonyRunRelease` 和 `harmonyPublish`。前两项使用 `-Pharmony.target=<HDC 设备>` 启动设备上的应用。发布任务将 Release 无签名 HAP 写到 `outputs/`。
+
+IDEA 从根工程导入自有模块。启用鸿蒙的模块在同一个 Kotlin 项目中提供 `harmonyMain`、`harmonyTest`、继承的库元数据和已准备的 OHOS 平台绑定。第三方适配源码通过仅包含移植库的 `open-harmony/workspace` 导入。自有模块的 ARM64 编译和 HAP 打包通过独立的 `gradle/harmony` 工作区执行。
+
+主工程模板自动给鸿蒙源集导入整条 `dependsOn` 层次的库元数据。仓库约定在启用鸿蒙的主工程模块内抑制 KGP 的 `UnusedSourceSetsWarning`。KGP 按项目和诊断编号过滤该警告。
+
+### 使用上游实现的 AndroidX 工件
+
+适配目录只收录需要本仓库维护的源码或补丁。Harmony 构建会从版本目录选定的 AndroidX Native 源码重新编译 Annotation、Graphics Shapes、Window Core、Runtime、Lifecycle、SavedState、Navigation Event 和 Navigation 3 Runtime。Collection 的互斥锁和 Lifecycle Runtime 的生命周期接线由 `ylcs-adaptation/` 提供。Navigation 3 UI 使用 JetBrains Compose 上游坐标，其鸿蒙实现也在适配目录中维护。
 
 ### 模块直接引用上游源码
 
@@ -132,34 +177,15 @@ Kotlin 2.5.0 的新 KMP Native、JS 和 Wasm 发布使用 KGP 生成的 `.kar.xz
 | `global-consumer` | 调用本地和 Maven 的接口，分别核对组件身份、Maven 归档和目标变体 |
 | `dokka-producer` | 生成可定位到实际适配源码的文档，并核对平台源码集 |
 
-Maven 探针使用独立仓库和解析配置，明确区分项目替换与 Maven 工件。Native Compose Maintenance 和 OpenHarmony Maintenance 负责上游同步、依赖构建、桥接和这四个工程。产物完整性由发布清单检查。渲染、触摸和系统交互由对应应用工作流验收，重复的 HAP 和 UI 探针在应用工作流覆盖后收敛。
+Maven 验证使用独立仓库和解析配置，分别核对项目替换与 Maven 工件。Native Compose Maintenance 和 OpenHarmony Maintenance 检查上游同步、桥接和四个工程。自有鸿蒙模块接线在 `ylcs-module:core` 验证，HAP、渲染和运行入口在 `ylcs-app:harmony-app` 验证。
 
 发布工作流还用独立的 `global-consumer:verifyReleaseKar` 编译真实 Compose Material API。该工程从已验证的完整 Maven 仓库解析 Gradle Module Metadata，检查桥插件选中的发布坐标、目标变体及提取出的 KLIB。签名上传在这项验收通过后执行。
 
-## 实施顺序
+OpenHarmony 发布暂存先生成真实的 Dokka HTML 文档 JAR。正式 Maven 导入会检查其索引。文档流水线也从相同的源集模型生成独立的鸿蒙 API 参考。
 
-1. 两套移植分别完成一个最小 KAR 发布与独立消费闭环。分别确认桌面完整三目标归档，以及包含 Apple 和鸿蒙 cinterop 的业务库如何完成多宿主归档。
-2. 先迁一个横跨桌面和鸿蒙的适配工件，验收 IDEA、补丁和 Dokka，然后迁移其余维护源码。
-3. 接通 `harmonyTarget` 和四个验证工程，验证真实框架依赖链、两个开关以及混合平台依赖解析，并收敛两条维护工作流。
-4. 切换正式 Maven 坐标、版本、归档、签名及文档发布。在完整本地仓库独立消费通过后开放远端发布。
+### 本地运行四工程验证
 
-每阶段先完成约定范围内的实现和静态审查，再集中进行该阶段的编译、构建及测试。
-
-## 第一阶段准备与验收
-
-先使用本机 Windows x64 对应的 `mingwX64` 和补丁工具链的 `ohosArm64`。两边各准备一个最小生产者和一个独立消费方，发布目标为生成目录下的新建本地仓库。可以用 `org.example.karprobe:probe` 作为探针的上游坐标，由桥插件映射到 `love.yinlin.adaptation.<平台>.org.example.karprobe:probe`。生产者只声明本次验证的目标并生成 KAR。消费方通过桥插件请求原坐标，从本地 Maven 解析目标变体。首阶段以以下结果为准。
-
-1. 桌面和鸿蒙均生成 `.kar.xz` 和指向该工件的 Gradle Module Metadata。消费方的命中组件是实际 Maven 模块。
-2. 选中的平台分别是 `mingw_x64` 和 `ohos_arm64`。用最小公共接口验证 `expect/actual`。鸿蒙生产者自己的 cinterop 可在归档内找到，消费方可以链接调用它。
-3. 检查上游请求、映射后坐标、解析到的文件和目标属性。两套桥都要分别验证本地项目替换和独立的 Maven 发布消费。
-4. 用不含源码 composite 替换的消费工程验证。以正确的目标和源码附件导入 IDEA，并检查可定位到生产者的公共源码。IDE 检查与发布、编译结果分别记录。
-5. 单目标验证结果与完整三目标、多宿主发布结果分别记录。后两项需要在各自工件完整时验收。
-
-上述准备以当前版本目录、现有桌面桥和已准备的鸿蒙工具链为起点。首个闭环使用独立的验证目录和临时 Maven 仓库。完整发布验收通过后才切换正式发布入口。
-
-### 本地运行 KAR 探针
-
-探针由 [build-logic/verification/kar](build-logic/verification/kar/) 编排，平台源码位于各自的 `verification/`。每次选择一个新的运行标识。生产者和消费方分别启动 Gradle，消费侧只包含 `local-producer`、`global-consumer` 和 `dokka-producer`。本地仓库和构建结果位于 `vendor/kar-verification/<运行标识>/<平台>/`。
+四工程验证由 [build-logic/verification/kar](build-logic/verification/kar/) 编排，平台源码位于各自的 `verification/`。每次选择一个新的运行标识。生产者和消费方分别启动 Gradle，消费侧只包含 `local-producer`、`global-consumer` 和 `dokka-producer`。本地仓库和构建结果位于 `vendor/kar-verification/<运行标识>/<平台>/`。
 
 ```powershell
 $karRun = Get-Date -Format 'yyyyMMdd-HHmmss'

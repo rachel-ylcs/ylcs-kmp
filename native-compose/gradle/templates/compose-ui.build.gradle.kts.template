@@ -58,7 +58,7 @@ subprojects {
     version = portVersion
     layout.buildDirectory.set(buildDirectory.resolve(name))
 
-    if (dokkaBuild) {
+    if (dokkaBuild || (publishKar && hostTarget == "macos")) {
         apply(plugin = "love.yinlin.native-dokka")
         extensions.configure<DokkaExtension> {
             modulePath.set("native-compose/${project.name}")
@@ -124,7 +124,7 @@ subprojects {
         extensions.configure<PublishingExtension> {
             repositories {
                 maven {
-                    name = "NativeVerification"
+                    name = "AdaptationRelease"
                     url = uri(repositoryDirectory)
                 }
             }
@@ -169,15 +169,9 @@ subprojects {
     }
 }
 
-tasks.register("publishHostToVerificationRepository") {
-    group = "publishing"
-    for (module in modules.keys) {
-        dependsOn(":$module:publishKotlinMultiplatformPublicationToNativeVerificationRepository")
-        if (!publishKar) dependsOn(":$module:publish${hostTarget.replaceFirstChar(Char::uppercase)}PublicationToNativeVerificationRepository")
+if (publishKar) {
+    tasks.register("publishNativeRelease") {
+        group = "publishing"
+        for (module in modules.keys) dependsOn(":$module:publishKotlinMultiplatformPublicationToAdaptationReleaseRepository")
     }
-}
-
-tasks.register("publishAllHostToVerificationRepository") {
-    group = "publishing"
-    dependsOn("publishHostToVerificationRepository")
 }

@@ -1,11 +1,33 @@
-import love.yinlin.repository.openharmony.registerHarmonyGradle
-
-val harmony = rootDir.resolve("open-harmony")
-registerHarmonyGradle("assembleHarmonyHap", rootDir, harmony, ":assembleHarmonyApp") {
-    group = "build"
-    description = "Build the ARM64 HAP"
+plugins {
+    install(
+        libs.plugins.rachel,
+        libs.plugins.kotlinMultiplatform,
+        libs.plugins.composeCompiler,
+    )
 }
-registerHarmonyGradle("verifyHarmonyHap", rootDir, harmony, ":verifyHarmonyApp") {
-    group = "verification"
-    description = "Install and verify the HAP on the selected OpenHarmony emulator"
+
+rachel {
+    multiplatform {
+        iosTarget = false
+        desktopTarget = false
+        webTarget = false
+        harmonyTarget = true
+
+        sources {
+            harmonyMain {
+                lib(
+                    projects.ylcsModule.core,
+                    libs.compose.foundation,
+                    libs.compose.foundation.layout,
+                    libs.compose.runtime,
+                    libs.compose.ui,
+                    libs.compose.ui.graphics,
+                    libs.compose.ui.text,
+                    libs.compose.ui.unit,
+                    libs.compose.ui.geometry,
+                    libs.skiko,
+                )
+            }
+        }
+    }
 }

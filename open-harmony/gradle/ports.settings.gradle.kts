@@ -1,4 +1,5 @@
-apply(from = "../gradle/toolchain.settings.gradle.kts")
+val settingsScript = checkNotNull(buildscript.sourceFile)
+apply(from = settingsScript.resolveSibling("toolchain.settings.gradle.kts"))
 
 val extras = gradle.extensions.extraProperties
 val directory = extras.get("rachel.harmony.directory") as File
@@ -42,17 +43,8 @@ val composeMavenSources = composeMavenModules.mapValues { (name, upstream) ->
 }
 val composeSources = composeModules.mapValues { (name, family) -> composeRoot.resolve("compose/$family/$name") } +
         composeMavenSources + ("components-resources" to composeResourcesRoot.resolve("components/resources/library"))
-val modules = mapOf(
-    "atomicfu" to ("atomicfu" to "atomicfu"),
-    "kotlinx-coroutines-core" to ("coroutines" to "kotlinx-coroutines-core"),
-    "kotlinx-coroutines-test" to ("coroutines" to "kotlinx-coroutines-test"),
-    "kotlinx-io-bytestring" to ("io" to "bytestring"),
-    "kotlinx-io-core" to ("io" to "core"),
-    "kotlinx-serialization-core" to ("serialization" to "core"),
-    "kotlinx-serialization-json" to ("serialization" to "formats/json"),
-    "kotlinx-serialization-json-io" to ("serialization" to "formats/json-io"),
-    "kotlinx-datetime" to ("datetime" to "core")
-)
+@Suppress("UNCHECKED_CAST")
+val modules = extras.get("rachel.harmony.kotlinxModules") as Map<String, Pair<String, String>>
 
 dependencyResolutionManagement.versionCatalogs.create("libs") {
     from(files(directory.parentFile.resolve("libs.versions.toml")))
@@ -110,5 +102,5 @@ if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFil
             ("components-resources" to "org.jetbrains.compose.components:components-resources"))
 }
 else {
-    rootProject.buildFileName = "../verification/unprepared.gradle.kts"
+    rootProject.buildFileName = directory.resolve("workspace/unprepared.gradle.kts").relativeTo(rootDir).path
 }

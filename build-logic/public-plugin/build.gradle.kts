@@ -20,6 +20,7 @@ dependencies {
     add(bootstrap.compileOnlyConfigurationName, gradleApi())
     add(bootstrap.compileOnlyConfigurationName, gradleKotlinDsl())
     implementation(libs.gradle.plugin.kotlin)
+    compileOnly("org.jetbrains.kotlin:kotlin-gradle-plugin-idea:${libs.versions.kotlin.get()}")
     implementation(libs.gradle.plugin.android)
     implementation(libs.gradle.plugin.compose)
     implementation(libs.gradle.plugin.composeCompiler)

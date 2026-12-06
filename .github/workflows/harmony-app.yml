@@ -1,0 +1,111 @@
+name: Harmony App
+
+on:
+  workflow_dispatch:
+    inputs:
+      emulator:
+        description: Run the packaged app on the API 26 ARM64 emulator
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths: &app-paths
+      - 'ylcs-app/harmony-app/**'
+      - 'ylcs-module/**/build.gradle.kts'
+      - 'ylcs-module/**/src/**'
+      - 'ylcs-adaptation/**'
+      - 'open-harmony/**'
+      - 'build-logic/**'
+      - 'libs.versions.toml'
+      - 'gradle/**'
+      - 'gradlew'
+      - '.github/actions/setup-open-harmony/**'
+      - '.github/workflows/harmony-app.yml'
+  pull_request:
+    paths: *app-paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: harmony-app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hap:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - name: Obtain the DevEco API 26 command-line tools
+        env:
+          TOOLS_URL: ${{ vars.HARMONY_COMMAND_LINE_TOOLS_URL }}
+          TOOLS_SHA256: ${{ vars.HARMONY_COMMAND_LINE_TOOLS_SHA256 }}
+        run: |
+          [[ "$TOOLS_URL" == https://* && "$TOOLS_SHA256" =~ ^[0-9a-fA-F]{64}$ ]] || {
+            echo 'Set HARMONY_COMMAND_LINE_TOOLS_URL and HARMONY_COMMAND_LINE_TOOLS_SHA256 to the official DevEco API 26 Linux x64 package.' >&2
+            exit 1
+          }
+          directory="$RUNNER_TEMP/deveco"
+          mkdir -p "$directory"
+          curl --fail --silent --show-error --location --proto '=https' "$TOOLS_URL" -o "$directory/tools.zip"
+          printf '%s  %s\n' "${TOOLS_SHA256,,}" "$directory/tools.zip" | sha256sum --check --status
+          unzip -q "$directory/tools.zip" -d "$directory"
+          tools="$directory/command-line-tools"
+          test -f "$tools/bin/hvigorw" && test -f "$tools/bin/ohpm"
+          chmod +x "$tools/bin/hvigorw" "$tools/bin/ohpm"
+          echo "DEVECO_COMMAND_LINE_TOOLS_HOME=$tools" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/setup-open-harmony
+      - name: Prepare the application's OpenHarmony dependencies
+        run: bash ./gradlew -p open-harmony prepareComposeRuntime --no-daemon --build-cache --console=plain --max-workers=2
+      - name: Compile Core and package the ARM64 application
+        run: |
+          bash ./gradlew -p gradle/harmony \
+            :ylcs-module:core:compileKotlinOhosArm64 :ylcs-app:harmony-app:assembleHarmonyHap \
+            --no-daemon --build-cache --console=plain --max-workers=1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rachel-harmony-arm64-hap
+          path: gradle/harmony/build/ylcs-app/harmony-app/hap/harmony-app-unsigned.hap
+          if-no-files-found: error
+      - name: Run the HAP on the API 26 ARM64 emulator
+        if: inputs.emulator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-arm
+          asset=openharmony-qemu-arm64-arm64_virt-phone
+          emulator="$RUNNER_TEMP/openharmony-emulator"
+          mkdir -p "$emulator"
+          curl --fail --silent --show-error --location \
+            "https://github.com/harmony-contrib/ohos-qemu/releases/download/v20261117/$asset.tar.gz" -o "$emulator/$asset.tar.gz"
+          printf '%s  %s\n' 15fc2ce08fd2a8f1fc370de9c6e916f003f8db2e9a5346ddc882be5c74e5664c "$emulator/$asset.tar.gz" | sha256sum --check --status
+          tar -xzf "$emulator/$asset.tar.gz" -C "$emulator"
+          (cd "$emulator/$asset" && exec bash launch/linux.sh --headless --accel tcg --audio none --hdc-port 15555) \
+            > "$emulator/console.log" 2>&1 &
+          emulator_pid=$!
+          trap 'kill "$emulator_pid" 2>/dev/null || true' EXIT
+          hdc="$DEVECO_COMMAND_LINE_TOOLS_HOME/sdk/default/openharmony/toolchains/hdc"
+          device=127.0.0.1:15555
+          for attempt in $(seq 1 60); do
+            "$hdc" tconn "$device" >/dev/null 2>&1 || true
+            if "$hdc" -t "$device" shell 'param get bootevent.boot.completed' 2>/dev/null | grep -Eq '^true[[:space:]]*$'; then break; fi
+            sleep 5
+          done
+          "$hdc" -t "$device" shell 'param get bootevent.boot.completed' | grep -Eq '^true[[:space:]]*$'
+          "$hdc" -t "$device" shell 'uitest uiInput swipe 430 440 430 115 600'
+          bash ./gradlew -p gradle/harmony :ylcs-app:harmony-app:harmonyRunDebug \
+            "-Pharmony.target=$device" --no-daemon --build-cache --console=plain --max-workers=1
+          bundle="$(sed -n 's/.*"bundleName": *"\([^"]*\)".*/\1/p' ylcs-app/harmony-app/hap/AppScope/app.json5)"
+          test -n "$bundle"
+          sleep 3
+          "$hdc" -t "$device" shell "pidof $bundle" | grep -Eq '[0-9]+'
+          "$hdc" -t "$device" shell 'snapshot_display -t png -f /data/local/tmp/rachel-harmony-app.png'
+          mkdir -p vendor/open-harmony/screenshots
+          "$hdc" -t "$device" file recv /data/local/tmp/rachel-harmony-app.png vendor/open-harmony/screenshots/rachel-harmony-app.png
+      - name: Upload the emulator screenshot
+        if: inputs.emulator
+        uses: actions/upload-artifact@v7
+        with:
+          name: rachel-harmony-emulator
+          path: vendor/open-harmony/screenshots/rachel-harmony-app.png
+          if-no-files-found: error

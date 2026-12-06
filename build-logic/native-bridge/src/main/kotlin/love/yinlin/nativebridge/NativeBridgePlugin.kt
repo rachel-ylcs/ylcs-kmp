@@ -63,6 +63,16 @@ class NativeBridgePlugin : Plugin<Project> {
                 module.set(compatibility.getProperty("compose.$artifact.module"))
             }
         }
+        for (key in compatibility.stringPropertyNames().filter { it.startsWith("generic.") && ':' in it }.sorted()) {
+            val coordinate = key.removePrefix("generic.")
+            val (version, targets) = compatibility.getProperty(key).split(',').let { it.first() to it.drop(1).toSet() }
+            bridge.redirect("generic-$coordinate") {
+                upstream.set(coordinate)
+                upstreamVersion.set(version)
+                this.targets.set(targets)
+                module.set("love.yinlin.adaptation.native.$coordinate:${compatibility.getProperty("generic.port.version")}")
+            }
+        }
         project.pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") {
             val kotlin = project.extensions.getByType(KotlinMultiplatformExtension::class.java)
             kotlin.targets.withType(KotlinNativeTarget::class.java).configureEach {

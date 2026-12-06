@@ -1,6 +1,5 @@
-import org.gradle.kotlin.dsl.withGroovyBuilder
+import love.yinlin.adaptation.adaptation
 
-extensions.getByName("adaptation").withGroovyBuilder {
-    "upstream"("org.jetbrains.kotlinx:kotlinx-coroutines-test")
-    "harmony"()
+adaptation {
+    harmony()
 }

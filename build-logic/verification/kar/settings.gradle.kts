@@ -68,6 +68,7 @@ if (platform == "harmony") {
 }
 
 dependencyResolutionManagement {
+    if (role == "consumer") versionCatalogs.create("libs") { from(files("upstream-probe/libs.versions.toml")) }
     repositories {
         if (releaseRepository != null) {
             exclusiveContent {

@@ -1,7 +1,0 @@
-{
-    "name": "entry",
-    "version": "1.0.0",
-    "dependencies": {
-        "librachel_probe_napi.so": "file:./src/main/cpp/types/librachel_probe_napi"
-    }
-}

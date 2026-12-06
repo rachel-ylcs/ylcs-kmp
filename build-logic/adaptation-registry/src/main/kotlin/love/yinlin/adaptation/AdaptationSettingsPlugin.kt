@@ -3,7 +3,9 @@ package love.yinlin.adaptation
 import org.gradle.api.Plugin
 import org.gradle.api.IsolatedAction
 import org.gradle.api.Project
+import org.gradle.api.artifacts.component.ComponentIdentifier
 import org.gradle.api.artifacts.component.ComponentSelector
+import org.gradle.api.artifacts.component.ProjectComponentIdentifier
 import org.gradle.api.initialization.Settings
 import org.gradle.api.invocation.Gradle
 import org.tomlj.Toml
@@ -77,7 +79,10 @@ class AdaptationModules(private val settings: Settings) {
         settings.include(path)
         settings.project(path).apply {
             projectDir = root
-            if (!root.resolve("build.gradle.kts").isFile) buildFileName = defaultBuildScript(selected).relativeTo(root).path
+            val script = root.resolve("build.gradle.kts")
+            if (!script.isFile || !Regex("(?m)^\\s*plugins\\s*\\{").containsMatchIn(script.readText())) {
+                buildFileName = defaultBuildScript(selected).relativeTo(root).path
+            }
         }
         settings.gradle.extensions.extraProperties.set("rachel.adaptation.project.$path", mapOf("upstream" to upstream, "version" to version,
             "targets" to selected, "output" to outputRoot.resolve(path.removePrefix(":")).canonicalFile))
@@ -142,11 +147,15 @@ class AdaptationModules(private val settings: Settings) {
         val script = outputRoot.resolve("project.gradle.kts").canonicalFile
         val bridge = if ("ohos_arm64" in targets) "harmony-bridge" else "native-bridge"
         val contents = """
+            import love.yinlin.adaptation.configureAdaptationScript
+
             plugins {
                 id("love.yinlin.$bridge") apply false
                 id("love.yinlin.adaptation")
                 id("org.jetbrains.kotlin.multiplatform")
             }
+
+            configureAdaptationScript(projectDir.resolve("build.gradle.kts"))
         """.trimIndent() + '\n'
         if (script.isFile && script.readText() == contents) return script
         script.parentFile.mkdirs()
@@ -204,7 +213,11 @@ class AdaptationModules(private val settings: Settings) {
 data class IncludedAdaptation(val upstream: String, val version: String, val projectPath: String, val targets: Set<String>, val publication: String? = null)
 
 class LocalAdaptation internal constructor(val version: String, private val replacement: Any) {
+    val projectPath: String? get() = replacement as? String
     fun selector(project: (String) -> ComponentSelector): ComponentSelector = if (replacement is String) project(replacement) else replacement as ComponentSelector
+    fun matches(id: ComponentIdentifier): Boolean =
+        if (replacement is String) id is ProjectComponentIdentifier && id.projectPath == replacement
+        else (replacement as ComponentSelector).matchesStrictly(id)
 }
 
 fun Gradle.localAdaptation(coordinate: String, targets: Set<String>): LocalAdaptation? {

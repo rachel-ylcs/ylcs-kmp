@@ -98,37 +98,7 @@ Linux 使用 `objcopy`，Windows 使用 Kotlin/Native 下载的 MinGW `objcopy`�
 
 ## 上游同步与验证
 
-Native Compose 的维护者使用以下流程：
-
-```bash title="准备与验证"
-./gradlew -p build-logic :repository-conventions:prepareNativeSources
-./gradlew -p build-logic :native-bridge:validatePlugins :public-plugin:validatePlugins
-./gradlew :native-compose:testHost
-./gradlew :native-compose:publishHost
-./gradlew :native-compose:verifyHost
-```
-
-| 任务 | 作用 |
-| --- | --- |
-| `prepareNativeSources` | 按版本目录选择上游源码、校验摘要、应用补丁 |
-| `testHost` | 执行当前宿主库测试 |
-| `publishHost` | 输出到当前代的本地仓库 |
-| `verifyHost` | 校验 Maven 文件、目标、KLIB 身份、静态库与依赖闭包 |
-
-`verifyHost` 会检查缺失、失败或跳过的测试，不能把跳过的测试当作通过。
-
-### 上游目录
-
-| 目录 | 内容 |
-| --- | --- |
-| `adaptation/<group>_<artifact>/` | 适配源码、C++、CInterop 与测试 |
-| `upstream/*.json` | 上游仓库、工件与构建配置 |
-| `upstream/patches` | 上游差异补丁 |
-| `native-compose/upstream/` | 适配源码出处 |
-| `vendor/` | 忽略的上游源码、SDK 与构建输出 |
-| `verification/` | 独立 Maven 发布/消费验证 |
-
-`vendor/` 由同步器管理，不应直接修改生成源码。维护差异放入适配源码或补丁。
+两套移植共用维护入口。上游同步、适配目录和四个验收工程见 [Native Compose 与 OpenHarmony](adaptation.md)。
 
 ## CI 与宿主
 
@@ -146,7 +116,7 @@ Native Compose 的维护者使用以下流程：
 - [ ] 符号已单独归档并记录摘要；
 - [ ] 透明、无边框、焦点、缩放与穿透按平台验证；
 - [ ] 托盘、文件选择、输入法与系统主题在目标桌面验证；
-- [ ] 独立 Maven 消费与 `verifyHost` 通过。
+- [ ] 四工程验证和独立 Maven 消费通过。
 
 ## 下一步
 

@@ -2,8 +2,11 @@ package love.yinlin.repository
 
 import love.yinlin.gradle.GeneratedBuildSources
 import love.yinlin.adaptation.AdaptationSettingsPlugin
+import love.yinlin.adaptation.AdaptationModules
+import love.yinlin.adaptation.declaresHarmonyTarget
 import love.yinlin.repository.environment.RepositoryEnvironmentCheck
 import love.yinlin.repository.nativecompose.nativeComposeMaintainer
+import love.yinlin.repository.openharmony.configureRepositoryHarmonyApplication
 import love.yinlin.repository.upstream.UpstreamSources
 import love.yinlin.repository.upstream.registerUpstreamSources
 import org.gradle.api.IsolatedAction
@@ -37,13 +40,14 @@ class RepositoryPlugin @Inject constructor(private val objects: ObjectFactory) :
         target.extensions.add("localProperties", localProperties)
         RepositoryEnvironmentCheck(target, localProperties).check()
         val nativeWorkspace = if (nativeCompose) target.nativeComposeMaintainer(configuration) else null
+        nativeWorkspace?.let { target.extensions.getByType(AdaptationModules::class.java).generatedDirectory(it.resolve("adaptations").path) }
         if (target.providers.gradleProperty("rachel.adaptation.publish").orNull == "true") {
             target.apply(mapOf("from" to target.settingsDir.resolve("build-logic/gradle/adaptation-publications.settings.gradle.kts")))
         }
         if (harmony) {
             target.apply(mapOf("from" to target.settingsDir.resolve("open-harmony/gradle/workspace.settings.gradle.kts")))
-            target.includeBuild("open-harmony/verification") {
-                name = "harmony-verification"
+            target.includeBuild("open-harmony/workspace") {
+                name = "rachel-harmony-ports"
             }
         }
         val harmonyWorkspace = if (harmony) extras.get("rachel.harmony.workspace") as File else null
@@ -70,7 +74,6 @@ class RepositoryPlugin @Inject constructor(private val objects: ObjectFactory) :
         configuration.name?.let { target.rootProject.name = it }
         if (configuration.typeSafeProjectAccessors) target.enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
         target.include(*configuration.modulePaths.toTypedArray())
-
         val properties = target.localProperties
         configureRepositories(target.pluginManagement.repositories, properties, plugins = true)
         target.dependencyResolutionManagement {
@@ -131,6 +134,16 @@ internal class ConfigureRepository(
         }
         target.extensions.add("rachelDefaults", defaults)
         target.configureFrameworkPublication(defaults, root)
+        if (localProperties.harmony) {
+            val script = target.providers.fileContents(target.layout.projectDirectory.file("build.gradle.kts")).asText.orNull
+            if (script != null && declaresHarmonyTarget(script)) {
+                // KGP captures its diagnostic options before configuring the Kotlin DSL.
+                val property = "kotlin.suppressGradlePluginWarnings"
+                val warnings = target.findProperty(property)?.toString().orEmpty().split(',').filter(String::isNotBlank)
+                target.extensions.extraProperties.set(property, (warnings + "UnusedSourceSetsWarning").distinct().joinToString(","))
+            }
+            target.configureRepositoryHarmonyApplication(root)
+        }
         val directory = target.objects.directoryProperty().fileValue(root).get()
         target.extensions.add("repositoryConfiguration", Constants(target, directory, configuration, defaults))
         target.extensions.add("localProperties", localProperties)

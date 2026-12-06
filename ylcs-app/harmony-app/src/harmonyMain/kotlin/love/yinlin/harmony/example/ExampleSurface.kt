@@ -1,3 +1,12 @@
+@file:OptIn(
+    androidx.compose.ui.InternalComposeUiApi::class,
+    androidx.compose.ui.ExperimentalComposeUiApi::class,
+    kotlin.experimental.ExperimentalNativeApi::class,
+    kotlinx.cinterop.ExperimentalForeignApi::class,
+    kotlinx.coroutines.InternalCoroutinesApi::class,
+    org.jetbrains.skiko.InternalSkikoApi::class,
+)
+
 package love.yinlin.harmony.example
 
 import androidx.compose.ui.geometry.Offset
@@ -74,25 +83,8 @@ private fun createSurface(component: CPointer<OH_NativeXComponent>?, window: COp
                 value.value.isFinite() && value.value > 0f) value.value else 1f
         }
         val surface = HarmonySkiaSurface.attach(checkNotNull(window).reinterpret(), density)
-        val counter = Counter()
-        var drawnCount = -1
-        var button = IntOffset.Zero
-        var lastFrame: String? = null
         val scene = try {
-            HarmonyComposeScene(
-                surface,
-                onFramePresented = {
-                    if (drawnCount >= 0 && button != IntOffset.Zero) {
-                        val position = button + viewport
-                        val frame = "PASS pid=${getpid()} count=$drawnCount backend=${surface.renderApi.name} button=${position.x},${position.y}"
-                        if (frame != lastFrame) {
-                            log(LOG_INFO, frame)
-                            lastFrame = frame
-                        }
-                    }
-                },
-                initiallyForeground = foreground,
-            )
+            HarmonyComposeScene(surface, initiallyForeground = foreground)
         }
         catch (failure: Throwable) {
             surface.close()
@@ -100,7 +92,7 @@ private fun createSurface(component: CPointer<OH_NativeXComponent>?, window: COp
         }
         try {
             scene.setWindowViewport(windowId, viewport)
-            scene.setContent { CounterContent(counter, { drawnCount = it }, { button = it }) }
+            scene.setContent { CounterContent() }
             resizeSurface(scene, key, window)
             scene.bindHardwareKeyboard(key)
             surfaces[key] = scene

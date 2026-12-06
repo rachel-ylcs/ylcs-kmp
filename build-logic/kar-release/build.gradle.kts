@@ -32,3 +32,15 @@ tasks.register<JavaExec>("mergeFrameworkKar") {
         args(inputs.map { rootProject.file(it.get()).absolutePath })
     }
 }
+
+tasks.register<JavaExec>("mergeFrameworkKarRepository") {
+    group = "publishing"
+    description = "Attach OpenHarmony variants to the published framework archive set"
+    classpath = sourceSets.main.get().runtimeClasspath
+    mainClass.set("love.yinlin.repository.publication.KarRepository")
+    val inputs = listOf("adaptation.framework.base", "adaptation.framework.harmony", "adaptation.framework.output").map(providers::gradleProperty)
+    doFirst {
+        args("--framework-repositories")
+        args(inputs.map { rootProject.file(it.get()).absolutePath })
+    }
+}

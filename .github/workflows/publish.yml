@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       core-only:
-        description: Stage only the framework Core archive on macOS
+        description: Stage only the framework archive on macOS
         type: boolean
         default: false
   push:
@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.event_name == 'workflow_dispatch' && format('workflow-publish-validation-{0}-{1}', github.ref, inputs.core-only == true) || 'workflow-publish' }}
+  group: ${{ github.event_name == 'workflow_dispatch' && format('workflow-publish-validation-{0}', github.ref) || 'workflow-publish' }}
   cancel-in-progress: true
 
 jobs:
@@ -95,7 +95,7 @@ jobs:
       stage-release: true
 
   framework-base:
-    name: Stage the framework Core archive on macOS
+    name: Stage the framework archive on macOS
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
@@ -107,21 +107,41 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 'lts/*'
-      - name: Stage the framework Core archive
+      - name: Stage the framework archive
         run: |
-          bash ./gradlew :ylcs-module:core:publishKotlinMultiplatformPublicationToFrameworkBaseRepository \
+          bash ./gradlew publishKotlinMultiplatformPublicationToFrameworkBaseRepository \
             -Prachel.adaptation.publish=true "-Padaptation.framework.baseRepository=$PWD/vendor/release/framework-base" \
             --no-configuration-cache --build-cache --max-workers=1
       - uses: actions/upload-artifact@v7
         with:
-          name: framework-core-base-kar
+          name: framework-base-kar
           path: vendor/release/framework-base/
+          if-no-files-found: error
+
+  framework-harmony:
+    name: Stage framework OpenHarmony variants
+    needs: harmony-libraries
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-open-harmony
+      - name: Prepare the framework's OpenHarmony dependencies
+        run: bash ./gradlew -p open-harmony syncUpstream --no-daemon --build-cache --max-workers=2
+      - name: Stage the OpenHarmony pieces
+        run: |
+          bash ./gradlew -p gradle/harmony publishHarmonyFrameworkFragments \
+            -Prachel.adaptation.publish=true -Prachel.adaptation.framework.fragment=true -x dokkaGeneratePublicationHtml \
+            --no-daemon --build-cache --console=plain --max-workers=1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: framework-harmony-kar
+          path: vendor/release/framework-harmony/
           if-no-files-found: error
 
   publish:
     if: inputs.core-only != true
     name: Upload Libraries and Plugins to Maven Central for Manual Release
-    needs: [native-libraries, harmony-libraries, framework-base]
+    needs: [native-libraries, harmony-libraries, framework-base, framework-harmony]
     runs-on: macos-26
     steps:
       - name: Checkout Code
@@ -157,16 +177,16 @@ jobs:
           name: adaptation-harmony-kar
           path: vendor/release/harmony
 
-      - name: Download the OpenHarmony Core archive fragment
+      - name: Download the OpenHarmony framework archive fragment
         uses: actions/download-artifact@v8
         with:
-          name: framework-core-harmony-kar
+          name: framework-harmony-kar
           path: vendor/release/framework-harmony
 
-      - name: Download the framework Core base archive
+      - name: Download the framework base archive
         uses: actions/download-artifact@v8
         with:
-          name: framework-core-base-kar
+          name: framework-base-kar
           path: vendor/release/framework-base
 
       - name: Assemble and verify the complete three-target Native KARs
@@ -189,13 +209,11 @@ jobs:
             -Pkar.platform=native -Pkar.role=release "-Pkar.run=publish-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
             "-Pkar.releaseRepository=$PWD/vendor/release/native" --no-configuration-cache --build-cache --max-workers=1
 
-      - name: Assemble the Apple and OpenHarmony Core variants
+      - name: Assemble framework archives with their OpenHarmony variants
         run: |
-          base=$(find vendor/release/framework-base -type f -name 'core-*.kar.xz')
-          harmony=$(find vendor/release/framework-harmony -type f -name 'core-*.kar.xz')
-          test -f "$base" && test -f "$harmony"
-          bash ./gradlew -p build-logic :kar-release:mergeFrameworkKar --no-daemon --max-workers=1 \
-            "-Padaptation.framework.base=$PWD/$base" "-Padaptation.framework.harmony=$PWD/$harmony" \
+          bash ./gradlew -p build-logic :kar-release:mergeFrameworkKarRepository --no-daemon --max-workers=1 \
+            "-Padaptation.framework.base=$PWD/vendor/release/framework-base" \
+            "-Padaptation.framework.harmony=$PWD/vendor/release/framework-harmony" \
             "-Padaptation.framework.output=$PWD/vendor/release/framework-complete"
 
       - name: Upload Native Compose, OpenHarmony and public Gradle plugins

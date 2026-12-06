@@ -68,8 +68,13 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
+  api-harmony:
+    uses: ./.github/workflows/open-harmony.yml
+    with:
+      stage-docs: true
+
   deploy:
-    needs: [examples, api]
+    needs: [examples, api, api-harmony]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -97,6 +102,12 @@ jobs:
         with:
           name: docs-api
           path: ylcs-docs/docs/overrides/dokka
+
+      - name: Download OpenHarmony API Documentation
+        uses: actions/download-artifact@v8
+        with:
+          name: docs-open-harmony-api
+          path: ylcs-docs/docs/overrides/dokka/harmony
 
       - uses: actions/cache@v6
         with:

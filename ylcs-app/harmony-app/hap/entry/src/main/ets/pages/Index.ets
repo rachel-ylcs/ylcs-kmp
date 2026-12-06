@@ -1,5 +1,5 @@
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { dispatchBack, setForeground, setViewport } from 'librachel_example_napi.so';
+import { dispatchBack, setForeground, setViewport } from 'libharmony_app_napi.so';
 
 @Entry({ useSharedStorage: true })
 @Component
@@ -37,7 +37,7 @@ struct Index {
 
     build() {
         Column() {
-            XComponent({ id: 'compose-counter', type: XComponentType.SURFACE, libraryname: 'rachel_example_napi' })
+            XComponent({ id: 'compose-counter', type: XComponentType.SURFACE, libraryname: 'harmony_app_napi' })
                 .id('compose-counter')
                 .width('100%')
                 .layoutWeight(1)

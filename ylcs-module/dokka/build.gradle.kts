@@ -1,3 +1,4 @@
+import love.yinlin.adaptation.localAdaptation
 import love.yinlin.repository.C
 import org.jetbrains.dokka.gradle.DokkaPlugin
 
@@ -19,7 +20,11 @@ parent!!.subprojects.forEach { p ->
 
 if (providers.gradleProperty("rachel.dokka").orNull == "true") {
     dependencies {
-        for (port in nativeBridge.publishedPorts()) dokka(port)
+        for (port in nativeBridge.redirects) {
+            val local = gradle.localAdaptation(port.upstream.get(), port.targets.get())?.projectPath
+            if (local == null) port.module.orNull?.let { dokka(it) }
+            else dokka(project(mapOf("path" to local)))
+        }
     }
 }
 

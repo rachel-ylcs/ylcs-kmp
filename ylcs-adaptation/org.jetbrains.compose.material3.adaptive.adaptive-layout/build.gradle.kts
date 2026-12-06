@@ -1,7 +1,6 @@
-import org.gradle.kotlin.dsl.withGroovyBuilder
+import love.yinlin.adaptation.adaptation
 
-extensions.getByName("adaptation").withGroovyBuilder {
-    "upstream"("org.jetbrains.compose.material3.adaptive:adaptive-layout")
-    "native"()
-    "harmony"()
+adaptation {
+    native()
+    harmony()
 }

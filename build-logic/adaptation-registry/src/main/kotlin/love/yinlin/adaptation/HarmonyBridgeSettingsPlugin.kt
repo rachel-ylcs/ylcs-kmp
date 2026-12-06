@@ -52,9 +52,9 @@ class HarmonyBridgeSettingsPlugin : Plugin<Settings> {
         }
         val compiler = Properties().apply { distribution.resolve("konan/konan.properties").inputStream().use(::load) }
         check(compiler.getProperty("compilerVersion") == kotlin) { "Expected Rachel's Kotlin $kotlin OpenHarmony compiler at $workspace" }
-        val ports = checkNotNull(resource("/maven-ports.txt")) { "Missing OpenHarmony Maven coordinates" }.bufferedReader().useLines { lines ->
-            lines.map(String::trim).filter { it.isNotEmpty() && !it.startsWith('#') }
-                .associate { it.substringBefore('=') to it.substringAfter('=') }
+        val ports = compatibility.stringPropertyNames().filter { it.startsWith("maven.") }.associate { key ->
+            val (version, coordinate) = compatibility.getProperty(key).split(' ', limit = 2)
+            key.removePrefix("maven.") to (version to coordinate)
         }
         extras.set("rachel.harmony.kotlin", kotlin)
         extras.set("rachel.harmony.workspace", workspace)

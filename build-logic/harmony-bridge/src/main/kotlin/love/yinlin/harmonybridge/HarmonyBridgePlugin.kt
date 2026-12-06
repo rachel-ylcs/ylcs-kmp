@@ -4,6 +4,7 @@
 package love.yinlin.harmonybridge
 
 import love.yinlin.adaptation.localAdaptation
+import love.yinlin.adaptation.requireHarmonyMavenVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.artifacts.component.ModuleComponentSelector
@@ -45,7 +46,7 @@ class HarmonyBridgePlugin : Plugin<Project> {
         @Suppress("UNCHECKED_CAST")
         val ports = shared.properties["rachel.harmony.modules"] as? Map<String, String> ?: emptyMap()
         @Suppress("UNCHECKED_CAST")
-        val mavenPorts = shared.get("rachel.harmony.mavenPorts") as Map<String, String>
+        val mavenPorts = shared.get("rachel.harmony.mavenPorts") as Map<String, Pair<String, String>>
         val useMavenPorts = ports.isEmpty()
         val portVersion = shared.get("rachel.adaptation.harmony.version") as String
         val projectsByCoordinate = ports.entries.associate { (name, coordinate) -> coordinate to name } + mapOf(
@@ -97,7 +98,10 @@ class HarmonyBridgePlugin : Plugin<Project> {
                             return@all
                         }
                         val publication = bridge.mavenRedirects.get()["$coordinate:${upstream.version}"] ?: if (useMavenPorts) {
-                            mavenPorts[coordinate]?.let { "love.yinlin.adaptation.harmony.$it:$portVersion" }
+                            mavenPorts[coordinate]?.let { (version, canonical) ->
+                                upstream.requireHarmonyMavenVersion(version)
+                                "love.yinlin.adaptation.harmony.$canonical:$portVersion"
+                            }
                         }
                         else null
                         if (publication != null) useTarget(module(publication), "OpenHarmony ARM64 Maven port")

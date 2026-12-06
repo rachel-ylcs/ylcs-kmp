@@ -1,7 +1,6 @@
-import org.gradle.kotlin.dsl.withGroovyBuilder
+import love.yinlin.adaptation.adaptation
 
-extensions.getByName("adaptation").withGroovyBuilder {
-    "upstream"("org.jetbrains.androidx.navigation3:navigation3-ui")
-    "native"()
-    "harmony"()
+adaptation {
+    native()
+    harmony()
 }
