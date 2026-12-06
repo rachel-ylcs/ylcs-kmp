@@ -127,7 +127,7 @@ SDK 通过 `repository.rachel.harmony` 配置，当前共享配置位于 [SDK �
 
 模板提供 `harmonyRunDebug`、`harmonyRunRelease` 和 `harmonyPublish`。前两项使用 `-Pharmony.target=<HDC 设备>` 启动设备上的应用。发布任务将 Release 无签名 HAP 写到 `outputs/`。
 
-IDEA 从根工程导入自有模块。启用鸿蒙的模块在同一个 Kotlin 项目中提供 `harmonyMain`、`harmonyTest`、继承的库元数据和已准备的 OHOS 平台绑定。第三方适配源码通过仅包含移植库的 `open-harmony/workspace` 导入。自有模块的 ARM64 编译和 HAP 打包通过独立的 `gradle/harmony` 工作区执行。
+IDEA 从根工程导入自有模块。启用鸿蒙的模块在同一个 Kotlin 项目中提供 `harmonyMain`、`harmonyTest`、继承的库元数据和已准备的 OHOS 平台绑定。第三方适配源码通过仅包含移植库的 `open-harmony/workspace` 导入，其中 Kotlinx/Skiko 保留完整目录名；业务隔离构建使用符合 Gradle type-safe project accessors 约束的项目名称（不含句点），通过独立的工件名到项目路径映射保持依赖替换一致。自有模块的 ARM64 编译和 HAP 打包通过独立的 `gradle/harmony` 工作区执行。
 
 主工程模板自动给鸿蒙源集导入整条 `dependsOn` 层次的库元数据。仓库约定在启用鸿蒙的主工程模块内抑制 KGP 的 `UnusedSourceSetsWarning`。KGP 按项目和诊断编号过滤该警告。
 

@@ -12,6 +12,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinNativeCompile
 import org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink
 import org.gradle.api.artifacts.component.ModuleComponentSelector
 import love.yinlin.adaptation.loadAdaptation
+import love.yinlin.adaptation.adaptationProjectPath
 import love.yinlin.gradle.BuildDefaults
 import org.jetbrains.dokka.gradle.DokkaExtension
 import org.jetbrains.dokka.gradle.engine.parameters.VisibilityModifier
@@ -196,7 +197,9 @@ else repository.resolve("open-harmony/build/workspace")
 val adaptationRoot = repository.resolve("ylcs-adaptation")
 @Suppress("UNCHECKED_CAST")
 val genericPorts = (gradle.extensions.extraProperties.get("rachel.harmony.genericMavenPorts") as Map<String, Pair<String, String>>)
-    .map { (coordinate, route) -> ":adaptation-${coordinate.replace(':', '.')}" to (coordinate to route.first) }.toMap()
+    .map { (coordinate, route) ->
+        adaptationProjectPath(coordinate, gradle.extensions.extraProperties.properties["rachel.harmony.businessBuild"] == true) to (coordinate to route.first)
+    }.toMap()
 @Suppress("UNCHECKED_CAST")
 val portPaths = gradle.extensions.extraProperties.get("rachel.harmony.portPaths") as Map<String, String>
 val portNames = portPaths.entries.associate { (name, path) -> path to name }

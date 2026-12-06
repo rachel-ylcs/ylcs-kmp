@@ -17,6 +17,12 @@ import java.util.Properties
 
 private const val Routes = "rachel.adaptation.localRoutes"
 
+/** Gradle type-safe project accessors reject dots; only the business build needs them. */
+fun adaptationProjectPath(coordinate: String, typeSafe: Boolean): String {
+    val directory = coordinate.replace(':', '.')
+    return ":adaptation-" + if (typeSafe) directory.replace('.', '-') else directory
+}
+
 @Suppress("UnstableApiUsage")
 class AdaptationSettingsPlugin : Plugin<Settings> {
     override fun apply(settings: Settings) {
@@ -75,7 +81,9 @@ class AdaptationModules(private val settings: Settings) {
         if (selected.isEmpty()) return
         val root = settings.settingsDir.resolve(directory).canonicalFile
         validateDirectory(root, upstream)
-        val path = ":adaptation-${root.name}"
+        val typeSafe = settings.gradle.extensions.extraProperties.properties["rachel.harmony.businessBuild"] == true
+        val path = adaptationProjectPath(upstream, typeSafe)
+        check(settings.findProject(path) == null) { "Duplicate adaptation project path $path for $upstream" }
         settings.include(path)
         settings.project(path).apply {
             projectDir = root

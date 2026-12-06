@@ -63,9 +63,14 @@ if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFil
     } &&
     stdlib.isFile && Regex("""(?m)^native_targets=.*\bohos_arm64\b""").containsMatchIn(stdlib.readText())) {
     val portPaths = mutableMapOf<String, String>()
+    val businessBuild = extras.properties["rachel.harmony.businessBuild"] == true
     fun registerPort(module: String, projectName: String = module) {
-        include(projectName)
-        portPaths[module] = ":$projectName"
+        val registeredName = if (businessBuild) module else projectName
+        if (businessBuild) require(registeredName.matches(Regex("[a-zA-Z][a-zA-Z0-9_-]*"))) {
+            "Invalid type-safe project accessor name: $registeredName"
+        }
+        include(registeredName)
+        portPaths[module] = ":$registeredName"
     }
     registerPort("skiko", "org.jetbrains.skiko.skiko")
     project(portPaths.getValue("skiko")).apply {
@@ -86,7 +91,7 @@ if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFil
             projectDir = adaptationRoot.resolve("org.jetbrains.kotlinx.$module")
             buildFileName = directory.resolve("gradle/ports/org.jetbrains.kotlinx.$module.gradle.kts").relativeTo(projectDir).path
         }
-        extras.set("rachel.harmony.org.jetbrains.kotlinx.$module.sources", sources.resolve("$key-${extras.get("rachel.harmony.$key")}/$tree"))
+        extras.set("rachel.harmony.${portPaths.getValue(module).removePrefix(":")}.sources", sources.resolve("$key-${extras.get("rachel.harmony.$key")}/$tree"))
     }
     androidxModules.forEach { (module, coordinate) ->
         registerPort(module)
