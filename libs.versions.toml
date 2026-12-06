@@ -19,13 +19,12 @@ mavenPublish = "0.37.0"
 dokka = "2.3.0"
 ktlint = "2.0.0-ALPHA-5"
 xz = "1.10"
-tomlj = "1.0.0"
 
 # ----- [Common] ----- #
 
 skiko = "0.157.0"
-lifecycle = "2.12.0-alpha06"
-savedstate = "1.6.0-alpha06"
+lifecycle = "2.12.0-alpha07"
+savedstate = "1.6.0-alpha07"
 material3-adaptive = "1.4.0-alpha01"
 navigation3 = "1.2.0"
 coroutines = "1.11.0"
@@ -39,8 +38,9 @@ graphics-shapes = "1.1.0"
 window-core = "1.5.1"
 navigation-event = "1.2.0"
 ktor = "3.6.2"
-mbedtls = "4.1.2"
 mmkv = "2.4.3"
+#noinspection UnusedVersionCatalogEntry
+mbedtls = "4.1.2"
 
 # ----- [Android] ----- #
 
@@ -95,7 +95,7 @@ gradle-plugin-serialization = { module = "org.jetbrains.kotlin.plugin.serializat
 gradle-plugin-mavenPublish = { module = "com.vanniktech:gradle-maven-publish-plugin", version.ref = "mavenPublish" }
 gradle-plugin-dokka = { module = "org.jetbrains.dokka:dokka-gradle-plugin", version.ref = "dokka" }
 gradle-xz = { module = "org.tukaani:xz", version.ref = "xz" }
-gradle-tomlj = { module = "org.tomlj:tomlj", version.ref = "tomlj" }
+gradle-tomlj = { module = "org.tomlj:tomlj", version = "2.2.0" }
 ktlint-engine = { module = "io.github.ktlint.core:ktlint-rule-engine", version.ref = "ktlint" }
 ktlint-standard = { module = "io.github.ktlint.core:ktlint-ruleset-standard", version.ref = "ktlint" }
 
@@ -127,7 +127,7 @@ androidx-lifecycle = { module = "androidx.lifecycle:lifecycle-runtime-compose", 
 androidx-viewmodel-savedstate = { module = "androidx.lifecycle:lifecycle-viewmodel-savedstate", version.ref = "lifecycle" }
 
 # compose
-compose-runtime-retain = { module = "androidx.compose.runtime:runtime-retain", version.ref = "cmp" }
+compose-runtime-retain = { module = "androidx.compose.runtime:runtime-retain", version = "1.13.1" }
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "cmp" }
 compose-runtime-saveable = { module = "org.jetbrains.compose.runtime:runtime-saveable", version.ref = "cmp" }
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "cmp" }
@@ -224,7 +224,7 @@ skiko-lottie-awt = { module = "org.jetbrains.skiko:skiko-skottie-awt-runtime-all
 npm-jsqr = { module = "npm:jsqr", version = "1.4.0" }
 
 # kotlinx
-kotlinx-broswer = { module = "org.jetbrains.kotlinx:kotlinx-browser", version = "0.5.0" }
+kotlinx-broswer = { module = "org.jetbrains.kotlinx:kotlinx-browser", version = "0.6.1" }
 
 # ktor
 ktor-js = { module = "io.ktor:ktor-client-js", version.ref = "ktor" }
