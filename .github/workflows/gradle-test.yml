@@ -51,6 +51,11 @@ jobs:
           gtk: ${{ inputs.gtk }}
           native-tools: ${{ inputs.task == 'windowsTest' || inputs.task == 'linuxTest' || inputs.task == 'macosTest' }}
 
+      - name: Select JVM-only Harmony tests
+        if: ${{ inputs.task == 'harmonyHostTest' }}
+        shell: bash
+        run: printf 'rachel.harmony=false\n' >> local.properties
+
       - name: Setup Python
         uses: actions/setup-python@v7
         with:

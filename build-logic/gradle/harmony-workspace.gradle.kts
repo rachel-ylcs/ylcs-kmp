@@ -196,7 +196,10 @@ else repository.resolve("open-harmony/build/workspace")
 val adaptationRoot = repository.resolve("ylcs-adaptation")
 @Suppress("UNCHECKED_CAST")
 val genericPorts = (gradle.extensions.extraProperties.get("rachel.harmony.genericMavenPorts") as Map<String, Pair<String, String>>)
-    .map { (coordinate, route) -> ":adaptation-${coordinate.replace(':', '.')}" to (coordinate to route.first) }.toMap()
+    .map { (coordinate, route) ->
+        val projectPath = gradle.extensions.extraProperties.get("rachel.adaptation.path.$coordinate") as String
+        projectPath to (coordinate to route.first)
+    }.toMap()
 val allPorts = ports.mapKeys { ":${it.key}" } + genericPorts.mapValues { it.value.first }
 val projectsByCoordinate = ports.entries.associate { (name, coordinate) -> coordinate to name } +
     composeRuntimeAliases.mapKeys { (artifact, _) -> "org.jetbrains.compose.runtime:$artifact" }
@@ -361,6 +364,9 @@ subprojects {
         }
         val harmonyMain = sourceSets.create("harmonyMain") {
             dependsOn(sourceSets.getByName("commonMain"))
+            if (coordinate?.startsWith("org.jetbrains.kotlinx:") == true) {
+                adaptation?.let { kotlin.srcDir(it.resolve("src/harmonyMain/kotlin")) }
+            }
         }
         if (ktor) {
             compilerOptions {
@@ -415,6 +421,8 @@ subprojects {
             }
             var parent = commonMain
             for (sourceSet in listOf("nonJvmMain", "nonAndroidMain", "nativeMain", "unixMain")) {
+                // Collection's two platform lock implementations are replaced together on OHOS.
+                if (project.name == "collection" && sourceSet == "unixMain") continue
                 val source = file(sourceSet)
                 if (source.isDirectory) {
                     parent = sourceSets.create(sourceSet) {
@@ -423,18 +431,11 @@ subprojects {
                         if (project.name == "lifecycle-runtime" && sourceSet == "nativeMain") {
                             kotlin.exclude("androidx/lifecycle/LifecycleRegistry.native.kt", "androidx/lifecycle/MainDispatcherChecker.native.kt")
                         }
-                        if (project.name == "collection" && sourceSet == "unixMain") {
-                            kotlin.exclude("androidx/collection/internal/LockImpl.unix.kt")
-                        }
                     }
                 }
             }
             harmonyMain.dependsOn(parent)
             adaptation?.let { harmonyMain.kotlin.srcDir(it.resolve("src/harmonyMain/kotlin")) }
-            if (name == "collection") {
-                harmonyMain.kotlin.srcDir(file("linuxMain"))
-                harmonyMain.kotlin.exclude("androidx/collection/internal/Lock.linux.kt")
-            }
         }
         if (name in sourceSetsByModule) {
             val module = project.name

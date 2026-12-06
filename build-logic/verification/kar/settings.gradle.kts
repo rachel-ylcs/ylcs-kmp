@@ -1,3 +1,4 @@
+import love.yinlin.adaptation.adaptationProjectPath
 import java.util.Properties
 
 pluginManagement {
@@ -27,7 +28,7 @@ fun version(key: String): String = checkNotNull(Regex("""(?m)^$key\s*=\s*"([^"]+
 
 val upstream = "org.example.karprobe:probe:1.0"
 val localUpstream = "org.example.karprobe:local-probe"
-val localProject = ":adaptation-${localUpstream.replace(':', '.')}"
+val localProject = adaptationProjectPath(localUpstream)
 val group = "love.yinlin.adaptation.$platform.org.example.karprobe"
 apply(from = repositoryRoot.resolve("build-logic/gradle/adaptation-publications.settings.gradle.kts"))
 val publication = "$group:probe:${gradle.extensions.extraProperties.get("rachel.adaptation.$platform.version")}"

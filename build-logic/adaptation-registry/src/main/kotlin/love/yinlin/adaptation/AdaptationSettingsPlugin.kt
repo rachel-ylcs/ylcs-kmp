@@ -13,9 +13,17 @@ import org.tomlj.TomlTable
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
+import java.security.MessageDigest
 import java.util.Properties
 
 private const val Routes = "rachel.adaptation.localRoutes"
+
+fun adaptationProjectPath(coordinate: String): String {
+    val name = coordinate.replace(Regex("[^a-zA-Z0-9]+"), "-").trim('-')
+    val hash = MessageDigest.getInstance("SHA-256").digest(coordinate.toByteArray(Charsets.UTF_8))
+        .take(5).joinToString("") { "%02x".format(it) }
+    return ":adaptation-$name-$hash"
+}
 
 @Suppress("UnstableApiUsage")
 class AdaptationSettingsPlugin : Plugin<Settings> {
@@ -75,7 +83,7 @@ class AdaptationModules(private val settings: Settings) {
         if (selected.isEmpty()) return
         val root = settings.settingsDir.resolve(directory).canonicalFile
         validateDirectory(root, upstream)
-        val path = ":adaptation-${root.name}"
+        val path = adaptationProjectPath(upstream)
         settings.include(path)
         settings.project(path).apply {
             projectDir = root
@@ -86,6 +94,7 @@ class AdaptationModules(private val settings: Settings) {
         }
         settings.gradle.extensions.extraProperties.set("rachel.adaptation.project.$path", mapOf("upstream" to upstream, "version" to version,
             "targets" to selected, "output" to outputRoot.resolve(path.removePrefix(":")).canonicalFile))
+        settings.gradle.extensions.extraProperties.set("rachel.adaptation.path.$upstream", path)
         project(upstream, version, path, *selected.toTypedArray())
     }
 

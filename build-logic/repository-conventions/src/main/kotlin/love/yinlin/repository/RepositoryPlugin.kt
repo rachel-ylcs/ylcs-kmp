@@ -6,7 +6,9 @@ import love.yinlin.adaptation.AdaptationModules
 import love.yinlin.adaptation.declaresHarmonyTarget
 import love.yinlin.repository.environment.RepositoryEnvironmentCheck
 import love.yinlin.repository.nativecompose.nativeComposeMaintainer
-import love.yinlin.repository.openharmony.configureRepositoryHarmonyApplication
+import love.yinlin.repository.openharmony.configureRepositoryHarmonyDistribution
+import love.yinlin.repository.openharmony.configureRepositoryHarmonyTasks
+import love.yinlin.repository.openharmony.harmonyApplicationSource
 import love.yinlin.repository.upstream.UpstreamSources
 import love.yinlin.repository.upstream.registerUpstreamSources
 import org.gradle.api.IsolatedAction
@@ -136,13 +138,17 @@ internal class ConfigureRepository(
         target.configureFrameworkPublication(defaults, root)
         if (localProperties.harmony) {
             val script = target.providers.fileContents(target.layout.projectDirectory.file("build.gradle.kts")).asText.orNull
-            if (script != null && declaresHarmonyTarget(script)) {
+            val harmonyModule = script != null && declaresHarmonyTarget(script)
+            if (harmonyModule) {
                 // KGP captures its diagnostic options before configuring the Kotlin DSL.
                 val property = "kotlin.suppressGradlePluginWarnings"
                 val warnings = target.findProperty(property)?.toString().orEmpty().split(',').filter(String::isNotBlank)
                 target.extensions.extraProperties.set(property, (warnings + "UnusedSourceSetsWarning").distinct().joinToString(","))
             }
-            target.configureRepositoryHarmonyApplication(root)
+            target.configureRepositoryHarmonyTasks(root, harmonyModule)
+            if (harmonyModule && harmonyApplicationSource(root, target.path) != null) {
+                target.configureRepositoryHarmonyDistribution(root)
+            }
         }
         val directory = target.objects.directoryProperty().fileValue(root).get()
         target.extensions.add("repositoryConfiguration", Constants(target, directory, configuration, defaults))

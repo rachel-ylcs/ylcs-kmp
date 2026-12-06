@@ -26,6 +26,7 @@ PLATFORMS = {
     "windowsTest": ("Native · Windows", "test-windows"),
     "linuxTest": ("Native · Linux", "test-linux"),
     "macosTest": ("Native · macOS", "test-macos"),
+    "harmonyHostTest": ("Harmony · Host JVM", "test-harmony-host"),
 }
 STATUS = {
     "passed": "通过", "failed": "测试失败", "error": "执行或报告失败",
@@ -40,6 +41,7 @@ TEST_TASKS = {
     "desktopTest": {"desktopTest", "test"}, "jsTest": {"jsBrowserTest", "jsNodeTest"},
     "wasmJsTest": {"wasmJsBrowserTest", "wasmJsNodeTest"},
     "windowsTest": {"windowsTest"}, "linuxTest": {"linuxTest"}, "macosTest": {"macosTest"},
+    "harmonyHostTest": {"desktopTest"},
 }
 
 

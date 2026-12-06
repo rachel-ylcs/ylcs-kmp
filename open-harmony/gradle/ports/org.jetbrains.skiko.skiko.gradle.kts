@@ -7,6 +7,7 @@ val skiko = extras.get("rachel.harmony.skiko") as String
 val vendor = extras.get("rachel.harmony.vendor") as File
 val upstream = vendor.resolve("skiko-sources/$skiko/skiko/src")
 val directory = extras.get("rachel.harmony.directory") as File
+val adaptation = directory.parentFile.resolve("ylcs-adaptation/org.jetbrains.skiko.skiko/src/harmonyMain")
 val archive = directory.resolve("build/skia/$skiko/librachel_skiko.a")
 
 version = skiko
@@ -22,11 +23,12 @@ extensions.configure<KotlinMultiplatformExtension> {
         dependencies { implementation(libs.kotlinx.coroutines) }
     }
     sourceSets.getByName("harmonyMain").kotlin.srcDirs(
+        adaptation.resolve("kotlin"),
         upstream.resolve("nativeMain/kotlin"),
         upstream.resolve("nativeJsMain/kotlin")
     )
     (targets.getByName("ohosArm64") as KotlinNativeTarget).compilations.getByName("main").cinterops.create("skiko") {
-        definitionFile.set(layout.projectDirectory.file("src/harmonyMain/cinterop/skiko.def"))
+        definitionFile.set(adaptation.resolve("cinterop/skiko.def"))
         extraOpts("-libraryPath", archive.parentFile.invariantSeparatorsPath)
     }
 }

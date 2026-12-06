@@ -29,7 +29,8 @@ if (providers.gradleProperty("rachel.adaptation.publish").orNull == "true" && so
         for ((coordinate, route) in generic) {
             if (HostManager.host.name !in route.drop(1)) continue
             val (group, artifact) = coordinate.split(':')
-            dependsOn(":adaptation-$group.$artifact:publishKotlinMultiplatformPublicationToAdaptationReleaseRepository")
+            val projectPath = gradle.extensions.extraProperties.get("rachel.adaptation.path.$coordinate") as String
+            dependsOn("$projectPath:publishKotlinMultiplatformPublicationToAdaptationReleaseRepository")
             from(staging.resolve("generic")) {
                 include("love/yinlin/adaptation/native/${group.replace('.', '/')}/$artifact/$releaseVersion/**")
             }

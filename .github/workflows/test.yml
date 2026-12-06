@@ -37,6 +37,7 @@ jobs:
       windows: ${{ steps.filter.outputs.windows }}
       linux: ${{ steps.filter.outputs.linux }}
       macos: ${{ steps.filter.outputs.macos }}
+      harmony-host: ${{ steps.filter.outputs.harmony-host }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
@@ -115,6 +116,9 @@ jobs:
               - *nativeDesktop
               - *skiko
               - 'ylcs-module/**/src/{macosMain,macosTest}/**'
+            harmony-host:
+              - *jvm
+              - 'ylcs-module/**/src/{harmonyMain,harmonyHostTest}/**'
 
       - name: Prepare Gradle before the test jobs start
         if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || steps.filter.outputs.changes != '[]') }}
@@ -199,9 +203,18 @@ jobs:
       runner: macos-26
       task: macosTest
 
+  test-harmony-host:
+    name: Test Harmony shared code on JVM
+    needs: changes
+    if: ${{ github.event_name == 'workflow_dispatch' || needs.changes.outputs.harmony-host == 'true' }}
+    uses: ./.github/workflows/gradle-test.yml
+    with:
+      runner: ubuntu-latest
+      task: harmonyHostTest
+
   test-report:
     name: Test Summary
-    needs: [changes, test-android, test-ios, test-desktop, test-js, test-wasmJs, test-windows, test-linux, test-macos]
+    needs: [changes, test-android, test-ios, test-desktop, test-js, test-wasmJs, test-windows, test-linux, test-macos, test-harmony-host]
     if: ${{ always() && needs.changes.result == 'success' }}
     runs-on: ubuntu-latest
     steps:

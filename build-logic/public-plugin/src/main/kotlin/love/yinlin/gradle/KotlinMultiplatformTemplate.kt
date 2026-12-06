@@ -378,6 +378,22 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
         }
         else if (harmonyTarget && harmony.properties["rachel.harmony"] == true) {
             configureHarmonySourceModel(extension, harmony.get("rachel.harmony.workspace") as java.io.File)
+            extensions.findByType<HarmonyDistribution>()?.let { distribution ->
+                tasks.register(HarmonyApplicationTasks.RunDebug) {
+                    group = "application"
+                    dependsOn(HarmonyApplicationTasks.InstallRunDebug)
+                }
+                tasks.register(HarmonyApplicationTasks.RunRelease) {
+                    group = "application"
+                    dependsOn(HarmonyApplicationTasks.InstallRunRelease)
+                }
+                tasks.register(HarmonyApplicationTasks.Publish, org.gradle.api.tasks.Copy::class.java) {
+                    group = "distribution"
+                    dependsOn(distribution.releaseTask)
+                    from(distribution.releaseHap)
+                    into(distribution.outputDirectory)
+                }
+            }
         }
 
         composeDesktopPackageBlock?.takeIf { nativeDesktopTargetsEnabled }?.let { block ->
@@ -501,6 +517,16 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
                     }
 
                     desktop()
+                    if (harmonyTarget) {
+                        compilations.named("test") {
+                            defaultSourceSet.kotlin.srcDir("src/harmonyHostTest/kotlin")
+                        }
+                        tasks.register("harmonyHostTest") {
+                            group = "verification"
+                            description = "Run shared and Harmony host tests on the desktop JVM"
+                            dependsOn("desktopTest")
+                        }
+                    }
                 }
             }
 

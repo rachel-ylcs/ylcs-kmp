@@ -213,16 +213,17 @@ if (sdk != null) {
                     }
             }
             val saved = mbedtlsDigest.takeIf(File::isFile)?.readText()?.trim()?.split(' ')
+            val release = "https://github.com/Mbed-TLS/mbedtls/releases/download/$mbedtlsTag"
             val digest = if (saved?.size == 2 && saved[0] == mbedtlsVersion) saved[1] else {
-                val release = groovy.json.JsonSlurper().parseText(download("https://api.github.com/repos/Mbed-TLS/mbedtls/releases/tags/$mbedtlsTag").decodeToString()) as Map<*, *>
-                val asset = (release["assets"] as List<*>).filterIsInstance<Map<*, *>>().single { it["name"] == mbedtlsAsset }
-                (asset["digest"] as? String).orEmpty().removePrefix("sha256:")
+                download("$release/$mbedtlsTag-sha256sum.txt").decodeToString().lineSequence()
+                    .map { it.trim().split(Regex("\\s+"), limit = 2) }
+                    .single { it.size == 2 && it[1].removePrefix("*") == mbedtlsAsset }[0]
             }
             check(digest.matches(Regex("[a-fA-F0-9]{64}"))) { "Missing Mbed TLS SHA-256 for $mbedtlsTag" }
             fun verified(bytes: ByteArray) = MessageDigest.getInstance("SHA-256").digest(bytes)
                 .joinToString("") { "%02x".format(it) }.equals(digest, ignoreCase = true)
             if (!mbedtlsArchive.isFile || !verified(mbedtlsArchive.readBytes())) {
-                val bytes = download("https://github.com/Mbed-TLS/mbedtls/releases/download/$mbedtlsTag/$mbedtlsAsset")
+                val bytes = download("$release/$mbedtlsAsset")
                 check(verified(bytes)) { "SHA-256 mismatch for $mbedtlsAsset" }
                 mbedtlsArchive.parentFile.mkdirs()
                 mbedtlsArchive.writeBytes(bytes)

@@ -27,20 +27,17 @@ jobs:
         uses: ./.github/actions/setup-open-harmony
         with:
           commandline-tools: true
-
-      - name: Prepare the application's OpenHarmony dependencies
-        run: bash ./gradlew -p open-harmony prepareComposeRuntime --no-daemon --build-cache --console=plain --max-workers=2
+          tools-url: ${{ vars.HARMONY_COMMAND_LINE_TOOLS_URL }}
+          tools-sha256: ${{ vars.HARMONY_COMMAND_LINE_TOOLS_SHA256 }}
 
       - name: Assemble the release HAP
         run: |
-          bash ./gradlew -p gradle/harmony :ylcs-app:harmony-app:harmonyPublish \
-            --no-daemon --build-cache --console=plain --max-workers=1
+          bash ./gradlew :ylcs-app:harmony-app:harmonyPublish \
+            -Pharmony.signRelease=false --no-daemon --build-cache --console=plain --max-workers=1
 
       - name: Collect the HAP
         run: |
-          hap=$(find outputs -maxdepth 1 -name '*.hap' -print -quit)
-          test -n "$hap"
-          mv "$hap" outputs/ylcs-harmony-unsigned.hap
+          mv outputs/harmony-app-unsigned.hap outputs/ylcs-harmony-unsigned.hap
 
       - name: Upload
         uses: actions/upload-artifact@v7

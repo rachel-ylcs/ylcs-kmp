@@ -1,6 +1,7 @@
 package love.yinlin.repository.openharmony
 
 import groovy.json.JsonOutput
+import groovy.json.JsonParserType
 import groovy.json.JsonSlurper
 import love.yinlin.gradle.BuildDefaults
 import love.yinlin.repository.upstream.sourceHash
@@ -8,11 +9,13 @@ import org.gradle.api.DefaultTask
 import org.gradle.api.Project
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.FileSystemOperations
+import org.gradle.api.file.FileTree
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputDirectory
 import org.gradle.api.tasks.InputFile
+import org.gradle.api.tasks.InputFiles
 import org.gradle.api.tasks.Internal
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.OutputFile
@@ -20,6 +23,7 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.process.ExecOperations
 import org.gradle.work.DisableCachingByDefault
 import java.io.File
+import java.io.ByteArrayOutputStream
 import java.io.OutputStream
 import java.nio.file.Files
 import java.security.DigestInputStream
@@ -53,7 +57,9 @@ internal fun Project.configureHarmonyHapDefaults(harmony: BuildDefaults.Harmony)
         if (vendor != null) hvigorHome.convention(owner.layout.dir(owner.provider {
             vendor.resolve(if (harmonyWindows) "hvigor-home" else "hvigor-home-linux-x64")
         }))
+        if (vendor != null) devEcoSdkDirectory.fileValue(vendor.resolve("deveco-sdk"))
         commandLineTools.convention(owner.layout.dir(tools))
+        runtimeOS.convention(owner.providers.gradleProperty("harmony.runtimeOS").orElse("OpenHarmony"))
     }
 }
 
@@ -63,9 +69,16 @@ abstract class BuildHarmonyHap @Inject constructor(
     private val files: FileSystemOperations,
 ) : DefaultTask() {
     @get:Input abstract val buildMode: Property<String>
+    @get:Input abstract val runtimeOS: Property<String>
 
-    init { buildMode.convention("debug") }
-    @get:InputDirectory abstract val sources: DirectoryProperty
+    init {
+        buildMode.convention("debug")
+        runtimeOS.convention("OpenHarmony")
+    }
+    @get:Internal abstract val sources: DirectoryProperty
+    @get:InputFiles
+    val projectSources: FileTree get() = sources.asFileTree.matching { exclude(projectExclusions()) }
+    @get:Input abstract val prepareDevEco: Property<Boolean>
     @get:Optional @get:InputDirectory abstract val composeResources: DirectoryProperty
     @get:InputFile abstract val composeAbility: RegularFileProperty
     @get:InputFile abstract val nativeLibrary: RegularFileProperty
@@ -77,10 +90,12 @@ abstract class BuildHarmonyHap @Inject constructor(
     @get:Input abstract val napiModule: Property<String>
     @get:Input abstract val napiSource: Property<String>
     @get:Optional @get:InputDirectory abstract val commandLineTools: DirectoryProperty
-    @get:OutputFile abstract val outputHap: RegularFileProperty
+    @get:Optional @get:OutputFile abstract val outputHap: RegularFileProperty
     @get:Internal abstract val hvigorHome: DirectoryProperty
+    @get:Internal abstract val devEcoSdkDirectory: DirectoryProperty
 
     init {
+        prepareDevEco.convention(false)
         napiModule.convention("rachel_probe_napi")
         napiSource.convention("entry/src/main/cpp/probe_napi.c")
     }
@@ -89,14 +104,43 @@ abstract class BuildHarmonyHap @Inject constructor(
 
     private fun profileVersion(api: Int): Any = if (api >= 26) "$api.0.0" else api
 
+    private val generatedFiles = listOf("**/.idea/**", "**/.hvigor/**", "**/oh_modules/**", "**/build/**", "**/local.properties", "**/oh-package-lock.json5",
+        "entry/libs/arm64-v8a/libc++_shared.so", "entry/src/main/ets/rachel/ComposeAbility.ets",
+        "entry/src/main/resources/rawfile/composeResources/**")
+
+    private fun projectExclusions(): List<String> = generatedFiles + listOf(
+        "entry/libs/arm64-v8a/${nativeLibrary.get().asFile.name}",
+        "entry/libs/arm64-v8a/lib${napiModule.get()}.so",
+    )
+
     @TaskAction
     fun assemble() {
-        val artifact = outputHap.get().asFile
-        val output = artifact.parentFile
-        val project = output.resolve("project").apply { mkdirs() }
-        val kotlinLibrary = nativeLibrary.get().asFile
         val manifest = sdkManifest.get().asFile
         val sdk = manifest.parentFile
+        val nativeManifest = requireHarmonyCompileSdk(manifest, compileSdk.get())
+        val sourceProject = sources.get().asFile
+        if (prepareDevEco.get()) {
+            val components = sdk.parentFile
+            val bundled = components.parentFile.resolve("sdk-pkg.json")
+            val version = if (bundled.isFile) (json(bundled)["data"] as Map<*, *>)["platformVersion"]
+                else nativeManifest["platformVersion"] ?: nativeManifest["apiVersion"]
+            val sdkRoot = devEcoSdkDirectory.get().asFile
+            projectSdk(sdkRoot, version.toString(), components)
+            val local = sourceProject.resolve("local.properties")
+            val configured = Properties().apply { if (local.isFile) local.inputStream().use(::load) }
+            if (configured.getProperty("sdk.dir").isNullOrBlank()) {
+                val properties = Properties().apply { setProperty("sdk.dir", sdkRoot.invariantSeparatorsPath) }
+                val output = ByteArrayOutputStream().also { properties.store(it, null) }
+                local.appendText("\n" + output.toString(Charsets.ISO_8859_1), Charsets.ISO_8859_1)
+            }
+            prepareRuntime(sourceProject, sdk)
+            logger.lifecycle("Prepared DevEco Studio project at $sourceProject")
+            return
+        }
+        val artifact = outputHap.get().asFile
+        val output = artifact.parentFile
+        val project = output.resolve("project")
+        val kotlinLibrary = nativeLibrary.get().asFile
         val components = sdk.parentFile
         val platform = components.parentFile
         val tools = commandLineTools.orNull?.asFile?.canonicalFile
@@ -110,6 +154,8 @@ abstract class BuildHarmonyHap @Inject constructor(
             "HAP assembly needs DevEco tools for this host. Set -Pharmony.commandLineTools or DEVECO_COMMAND_LINE_TOOLS_HOME."
         }
         val sdkHome = if (tools == null) platform.parentFile else tools.resolve("sdk")
+        val productRuntime = runtimeOS.get()
+        check(productRuntime in setOf("OpenHarmony", "HarmonyOS")) { "Set harmony.runtimeOS to OpenHarmony or HarmonyOS" }
         val minApi = minSdk.get()
         val mode = buildMode.get()
         check(mode in setOf("debug", "release")) { "Unknown OpenHarmony build mode: $mode" }
@@ -118,65 +164,49 @@ abstract class BuildHarmonyHap @Inject constructor(
         check(minApi in 1 .. targetApi && targetApi <= compileApi) {
             "Expected 1 <= harmony.minSdk ($minApi) <= harmony.targetSdk ($targetApi) <= harmony.compileSdk ($compileApi)"
         }
-        val nativeManifest = requireHarmonyCompileSdk(manifest, compileApi)
         val version = if (tools == null) (json(platform.resolve("sdk-pkg.json"))["data"] as Map<*, *>)["platformVersion"]
         else nativeManifest["platformVersion"] ?: nativeManifest["apiVersion"]
         check(version != null && version.toString().matches(Regex("[0-9]+(?:\\.[0-9]+)*"))) { "Invalid OpenHarmony SDK platform version" }
 
-        files.copy {
-            from(sources)
+        files.sync {
+            from(sources) { exclude(projectExclusions()) }
             into(project)
         }
-        files.copy {
-            from(composeAbility)
-            into(project.resolve("entry/src/main/ets/rachel"))
-        }
-        val rawfile = "entry/src/main/resources/rawfile"
+        prepareRuntime(project, sdk)
         val resourceSource = composeResources.orNull?.asFile
-        if (resourceSource != null) {
-            check(resourceSource.resolve("composeResources").isDirectory) { "No assembled Compose resources at $resourceSource" }
-        }
-        files.sync {
-            from(sources.dir(rawfile))
-            if (resourceSource != null) from(resourceSource)
-            into(project.resolve(rawfile))
-            duplicatesStrategy = org.gradle.api.file.DuplicatesStrategy.FAIL
-        }
-        val sdkProjection = output.resolve("openharmony-sdk").apply { mkdirs() }
-        val link = sdkProjection.resolve(version.toString())
-        val componentPath = components.canonicalFile
-        if (!Files.exists(link.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
-            if (harmonyWindows) process.harmonyCommand(listOf("cmd", "/d", "/c", "mklink", "/j", link.absolutePath, componentPath.absolutePath), output)
-            else Files.createSymbolicLink(link.toPath(), componentPath.toPath())
-        }
-        check(link.canonicalFile == componentPath) { "Expected $link to reference $componentPath" }
-        val profile = mapOf(
+        val sdkProjection = output.resolve("openharmony-sdk")
+        projectSdk(sdkProjection, version.toString(), components)
+        val profileFile = project.resolve("build-profile.json5")
+        val profile = if (profileFile.isFile) {
+            val config = JsonSlurper().setType(JsonParserType.LAX).parse(profileFile) as Map<*, *>
+            val app = config["app"] as Map<*, *>
+            val products = (app["products"] as List<*>).map { product ->
+                val entry = product as Map<*, *>
+                (entry - "signingConfig") + mapOf("runtimeOS" to productRuntime, "compileSdkVersion" to version,
+                    "compatibleSdkVersion" to profileVersion(minApi), "targetSdkVersion" to if (targetApi == compileApi) version else profileVersion(targetApi))
+            }
+            (config - "app") + ("app" to ((app - "signingConfigs") + ("products" to products)))
+        } else mapOf(
             "app" to mapOf(
-                "products" to listOf(mapOf("name" to "default", "runtimeOS" to "OpenHarmony", "compileSdkVersion" to version,
+                "products" to listOf(mapOf("name" to "default", "runtimeOS" to productRuntime, "compileSdkVersion" to version,
                     "compatibleSdkVersion" to profileVersion(minApi), "targetSdkVersion" to if (targetApi == compileApi) version else profileVersion(targetApi))),
                 "buildModeSet" to listOf(mapOf("name" to mode)),
             ),
             "modules" to listOf(mapOf("name" to "entry", "srcPath" to "./entry",
                 "targets" to listOf(mapOf("name" to "default", "applyToProducts" to listOf("default"))))),
         )
-        project.resolve("build-profile.json5").writeText(JsonOutput.toJson(profile))
+        profileFile.writeText(JsonOutput.toJson(profile))
         val abi = "arm64-v8a"
-        val libraries = project.resolve("entry/libs/$abi").apply { mkdirs() }
+        val libraries = project.resolve("entry/libs/$abi")
         val libraryName = kotlinLibrary.name
-        check(libraryName.matches(Regex("lib[\\w-]+\\.so"))) { "Expected a named Kotlin shared library at $kotlinLibrary" }
         val napi = "lib${napiModule.get()}.so"
         val cpp = "libc++_shared.so"
-        kotlinLibrary.copyTo(libraries.resolve(libraryName), overwrite = true)
-        sdk.resolve("llvm/lib/aarch64-linux-ohos/$cpp").copyTo(libraries.resolve(cpp), overwrite = true)
-        process.harmonyCommand(listOf(sdk.resolve("llvm/bin/clang$harmonyExe").absolutePath, "--target=aarch64-linux-ohos", "--sysroot=${sdk.resolve("sysroot")}",
-            "-fPIC", "-shared", "-O2", "-Wall", "-Wextra", "-Werror", "-I${nativeHeader.get().asFile.parentFile}", "-L$libraries",
-            "-Wl,--no-undefined", "-Wl,-soname,$napi", napiSource.get(), "-l:$libraryName", "-lace_napi.z", "-o",
-            libraries.resolve(napi).absolutePath), project)
 
         val environment = mapOf(
             "DEVECO_SDK_HOME" to sdkHome.absolutePath,
             "OHOS_BASE_SDK_HOME" to sdkProjection.absolutePath,
             "HVIGOR_USER_HOME" to hvigorHome.get().asFile.absolutePath,
+            "RACHEL_HARMONY_PREPARED" to "true",
             "PATH" to listOf(node.absolutePath, File(System.getProperty("java.home"), "bin").absolutePath, System.getenv("PATH")).joinToString(File.pathSeparator),
         )
         val hvigorVersion = checkNotNull(Regex("""(?m)^\s*(\d+\.\d+\.\d+(?:[-+][\w.-]+)?)\s*$""")
@@ -212,5 +242,42 @@ abstract class BuildHarmonyHap @Inject constructor(
         }
         hap.copyTo(artifact, overwrite = true)
         logger.lifecycle("Verified HAP at $artifact")
+    }
+
+    private fun projectSdk(root: File, version: String, components: File) {
+        check(version.matches(Regex("[0-9]+(?:\\.[0-9]+)*"))) { "Invalid OpenHarmony SDK platform version" }
+        root.mkdirs()
+        val link = root.resolve(version)
+        val target = components.canonicalFile
+        if (!Files.exists(link.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+            if (harmonyWindows) process.harmonyCommand(listOf("cmd", "/d", "/c", "mklink", "/j", link.absolutePath, target.absolutePath), root)
+            else Files.createSymbolicLink(link.toPath(), target.toPath())
+        }
+        check(link.canonicalFile == target) { "Expected $link to reference $target" }
+    }
+
+    private fun prepareRuntime(project: File, sdk: File) {
+        files.copy {
+            from(composeAbility)
+            into(project.resolve("entry/src/main/ets/rachel"))
+        }
+        val resourceSource = composeResources.orNull?.asFile?.resolve("composeResources")
+        if (resourceSource != null) check(resourceSource.isDirectory) { "No assembled Compose resources at $resourceSource" }
+        files.sync {
+            if (resourceSource != null) from(resourceSource)
+            into(project.resolve("entry/src/main/resources/rawfile/composeResources"))
+        }
+        val libraries = project.resolve("entry/libs/arm64-v8a").apply { mkdirs() }
+        val kotlinLibrary = nativeLibrary.get().asFile
+        val libraryName = kotlinLibrary.name
+        check(libraryName.matches(Regex("lib[\\w-]+\\.so"))) { "Expected a named Kotlin shared library at $kotlinLibrary" }
+        val napi = "lib${napiModule.get()}.so"
+        val cpp = "libc++_shared.so"
+        kotlinLibrary.copyTo(libraries.resolve(libraryName), overwrite = true)
+        sdk.resolve("llvm/lib/aarch64-linux-ohos/$cpp").copyTo(libraries.resolve(cpp), overwrite = true)
+        process.harmonyCommand(listOf(sdk.resolve("llvm/bin/clang$harmonyExe").absolutePath, "--target=aarch64-linux-ohos", "--sysroot=${sdk.resolve("sysroot")}",
+            "-fPIC", "-shared", "-O2", "-Wall", "-Wextra", "-Werror", "-I${nativeHeader.get().asFile.parentFile}", "-L$libraries",
+            "-Wl,--no-undefined", "-Wl,-soname,$napi", napiSource.get(), "-l:$libraryName", "-lace_napi.z", "-o",
+            libraries.resolve(napi).absolutePath), project)
     }
 }

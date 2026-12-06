@@ -1,5 +1,15 @@
 name: Set up OpenHarmony
 description: Install and cache the pinned SDK and Kotlin/Native compiler
+inputs:
+  commandline-tools:
+    description: Install DevEco tools for HAP packaging
+    default: 'false'
+  tools-url:
+    description: Official DevEco Linux command-line tools archive URL
+    default: ''
+  tools-sha256:
+    description: SHA-256 of the DevEco tools archive
+    default: ''
 runs:
   using: composite
   steps:
@@ -20,6 +30,26 @@ runs:
     run: |
       free -h
       df -h "$GITHUB_WORKSPACE"
+  - name: Install DevEco command-line tools
+    if: inputs.commandline-tools == 'true'
+    shell: bash
+    env:
+      TOOLS_URL: ${{ inputs.tools-url }}
+      TOOLS_SHA256: ${{ inputs.tools-sha256 }}
+    run: |
+      [[ "$TOOLS_URL" == https://* && "$TOOLS_SHA256" =~ ^[0-9a-fA-F]{64}$ ]] || {
+        echo 'Configure HARMONY_COMMAND_LINE_TOOLS_URL and HARMONY_COMMAND_LINE_TOOLS_SHA256.' >&2
+        exit 1
+      }
+      directory="$RUNNER_TEMP/deveco"
+      mkdir -p "$directory"
+      curl --fail --silent --show-error --location --proto '=https' "$TOOLS_URL" -o "$directory/tools.zip"
+      printf '%s  %s\n' "${TOOLS_SHA256,,}" "$directory/tools.zip" | sha256sum --check --status
+      unzip -q "$directory/tools.zip" -d "$directory"
+      tools="$directory/command-line-tools"
+      test -f "$tools/bin/hvigorw" && test -f "$tools/bin/ohpm"
+      chmod +x "$tools/bin/hvigorw" "$tools/bin/ohpm"
+      echo "DEVECO_COMMAND_LINE_TOOLS_HOME=$tools" >> "$GITHUB_ENV"
   - uses: actions/cache/restore@v6
     id: sdk-cache
     with:

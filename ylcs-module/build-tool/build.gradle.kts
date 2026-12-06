@@ -78,6 +78,12 @@ afterEvaluate {
         })
     }
 
+    tasks.register("harmonyHostTest") {
+        group = "verification"
+        description = "在宿主 JVM 上运行已启用鸿蒙的模块测试"
+        dependsOn(modules.map { module -> module.tasks.matching { it.name == "harmonyHostTest" } })
+    }
+
     tasks.register("jsTest") {
         group = "verification"
         description = "运行所有库模块的Web JS单元测试"

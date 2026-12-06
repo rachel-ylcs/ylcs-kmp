@@ -1,10 +1,14 @@
 package love.yinlin.repository.openharmony
 
 import org.gradle.api.Project
+import org.gradle.api.services.BuildService
+import org.gradle.api.services.BuildServiceParameters
 import org.gradle.api.tasks.Exec
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.kotlin.dsl.register
 import java.io.File
+
+internal abstract class HarmonyWorkspaceAccess : BuildService<BuildServiceParameters.None>
 
 fun Project.registerHarmonyGradle(
     name: String,
@@ -14,8 +18,11 @@ fun Project.registerHarmonyGradle(
     configure: Exec.() -> Unit,
 ): TaskProvider<Exec> {
     val parameters = gradle.startParameter
+    val workspaceAccess = gradle.sharedServices.registerIfAbsent("harmonyWorkspaceAccess", HarmonyWorkspaceAccess::class.java) {
+        maxParallelUsages.set(1)
+    }
     val wrapper = repository.resolve(if (harmonyWindows) "gradlew.bat" else "gradlew")
-    val forwardedProperties = setOf("harmony.target", "harmony.sdk.dir", "harmony.sdk.archive",
+    val forwardedProperties = setOf("harmony.target", "harmony.emulatorLauncher", "harmony.runtimeOS", "harmony.devEcoBuildMode", "harmony.sdk.dir", "harmony.sdk.archive",
         "harmony.commandLineTools", "harmony.python", "harmony.jdk17", "harmony.officialNative")
     val args = buildList {
         if (!harmonyWindows) add("bash")
@@ -32,6 +39,7 @@ fun Project.registerHarmonyGradle(
     return tasks.register<Exec>(name) {
         commandLine(args)
         workingDir(wrapper.parentFile)
+        usesService(workspaceAccess)
         configure()
     }
 }

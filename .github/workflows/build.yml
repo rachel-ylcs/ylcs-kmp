@@ -136,6 +136,7 @@ jobs:
               - *common
               - 'ylcs-module/**/harmonyMain/**'
               - 'ylcs-module/**/src/harmonyMain/**'
+              - 'ylcs-module/**/src/nativeMain/**'
               - 'ylcs-module/**/harmonyTest/**'
               - 'ylcs-module/**/src/harmonyTest/**'
               - 'ylcs-adaptation/**'
@@ -267,11 +268,7 @@ jobs:
       - name: Setup OpenHarmony Kotlin/Native Toolchain
         uses: ./.github/actions/setup-open-harmony
 
-      - name: Prepare the application's OpenHarmony dependencies
-        run: bash ./gradlew -p open-harmony prepareComposeRuntime --no-daemon --build-cache --console=plain --max-workers=2
-
-      - name: Compile Core and the application for OpenHarmony ARM64
+      - name: Compile and link the OpenHarmony ARM64 debug application
         run: |
-          bash ./gradlew -p gradle/harmony \
-            :ylcs-module:core:compileKotlinOhosArm64 :ylcs-app:harmony-app:compileKotlinOhosArm64 \
+          bash ./gradlew :ylcs-app:harmony-app:linkDebugSharedOhosArm64 \
             --no-daemon --build-cache --console=plain --max-workers=1

@@ -1,0 +1,24 @@
+{
+    "app": {
+        "products": [
+            {
+                "name": "default",
+                "runtimeOS": "OpenHarmony",
+                "compileSdkVersion": "26.0.1",
+                "compatibleSdkVersion": 23,
+                "targetSdkVersion": "26.0.1"
+            }
+        ],
+        "buildModeSet": [
+            { "name": "debug" },
+            { "name": "release" }
+        ]
+    },
+    "modules": [
+        {
+            "name": "entry",
+            "srcPath": "./entry",
+            "targets": [{ "name": "default", "applyToProducts": ["default"] }]
+        }
+    ]
+}
