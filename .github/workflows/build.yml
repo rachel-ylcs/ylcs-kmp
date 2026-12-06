@@ -37,6 +37,7 @@ jobs:
       modManager: ${{ steps.filter.outputs.modManager }}
       gallery: ${{ steps.filter.outputs.gallery }}
       modernScreen: ${{ steps.filter.outputs.modernScreen }}
+      harmony: ${{ steps.filter.outputs.harmony }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
@@ -131,6 +132,16 @@ jobs:
             modernScreen:
               - *common
               - 'ylcs-app/modern-screen/**'
+            harmony:
+              - *common
+              - 'ylcs-module/**/harmonyMain/**'
+              - 'ylcs-module/**/src/harmonyMain/**'
+              - 'ylcs-module/**/harmonyTest/**'
+              - 'ylcs-module/**/src/harmonyTest/**'
+              - 'ylcs-adaptation/**'
+              - 'open-harmony/**'
+              - 'ylcs-app/app/**/harmonyMain/**'
+              - 'ylcs-app/harmony-app/**'
 
       - name: Prepare Gradle before the build jobs start
         if: ${{ github.ref == 'refs/heads/main' && steps.filter.outputs.changes != '[]' }}
@@ -242,3 +253,25 @@ jobs:
     with:
       runner: windows-latest
       task: ylcs-app:modern-screen:desktopJar
+
+  build-harmony:
+    name: Build HarmonyOS ARM64
+    needs: changes
+    if: ${{ needs.changes.outputs.harmony == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Setup OpenHarmony Kotlin/Native Toolchain
+        uses: ./.github/actions/setup-open-harmony
+
+      - name: Prepare the application's OpenHarmony dependencies
+        run: bash ./gradlew -p open-harmony prepareComposeRuntime --no-daemon --build-cache --console=plain --max-workers=2
+
+      - name: Compile Core and the application for OpenHarmony ARM64
+        run: |
+          bash ./gradlew -p gradle/harmony \
+            :ylcs-module:core:compileKotlinOhosArm64 :ylcs-app:harmony-app:compileKotlinOhosArm64 \
+            --no-daemon --build-cache --console=plain --max-workers=1

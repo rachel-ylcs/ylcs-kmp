@@ -1,0 +1,51 @@
+name: ReleaseHarmony
+
+on:
+  push:
+    tags:
+      - 'harmony*'
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workflow-release_harmony
+  cancel-in-progress: true
+
+jobs:
+  package-harmony:
+    name: Package HarmonyOS HAP
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Setup OpenHarmony Kotlin/Native and DevEco tools
+        uses: ./.github/actions/setup-open-harmony
+        with:
+          commandline-tools: true
+
+      - name: Prepare the application's OpenHarmony dependencies
+        run: bash ./gradlew -p open-harmony prepareComposeRuntime --no-daemon --build-cache --console=plain --max-workers=2
+
+      - name: Assemble the release HAP
+        run: |
+          bash ./gradlew -p gradle/harmony :ylcs-app:harmony-app:harmonyPublish \
+            --no-daemon --build-cache --console=plain --max-workers=1
+
+      - name: Collect the HAP
+        run: |
+          hap=$(find outputs -maxdepth 1 -name '*.hap' -print -quit)
+          test -n "$hap"
+          mv "$hap" outputs/ylcs-harmony-unsigned.hap
+
+      - name: Upload
+        uses: actions/upload-artifact@v7
+        with:
+          name: ylcs-harmony
+          path: outputs/ylcs-harmony-unsigned.hap
+          archive: false
+          if-no-files-found: error

@@ -18,16 +18,16 @@ import urllib.error
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[2]
+# Only the product sources feed the totals: build tooling, vendored ports and upstream workspaces are out.
+SCOPES = ("ylcs-app", "ylcs-module", "ylcs-docs", "ylcs-adaptation")
 CHANGE_SCOPES = ("ylcs-app", "ylcs-module", "build-logic", "ylcs-docs", "ylcs-adaptation")
-SCOPES = (*CHANGE_SCOPES, "open-harmony/verification")
 EXCLUDED_DIRS = {"vendor", "vendors", "upstream", "upstreams", "third_party", "third-party"}
 TOOL_MODULES = {"build-tool", "lint", "dokka"}
 PLACEHOLDERS = {".gitkeep", ".keep", ".placeholder", "placeholder", ".empty"}
 LONG_FILE_THRESHOLD = 1000
-UNREPORTED_LANGUAGE_CATEGORIES = {"JSON", "Other text"}
-NON_PROGRAMMING_LANGUAGE_CATEGORIES = {"CMake", "Config", "Markdown"}
-# The existing JavaScript and C++ report categories also include these non-source formats.
-NON_PROGRAMMING_EXTENSIONS = {".css", ".def", ".htm", ".html", ".scss"}
+# Documentation, configuration, markup and other non-compiled text share one report category.
+DOCUMENT_LANGUAGE = "Document"
+DOCUMENT_LANGUAGES = {"Markdown", "Config", "JSON", "Other text"}
 TODO_RE = re.compile(r"\b(TODO|FIXME|XXX|HACK)\b")
 SEMVER_RE = re.compile(r"^(?:v|m|release[-_]?|rel[-_]?)?(?P<major>\d+)\.(?P<minor>\d+)\.(?P<patch>\d+)(?P<suffix>[-+][0-9A-Za-z.-]+)?$", re.IGNORECASE)
 
@@ -139,6 +139,14 @@ def is_text_file(path: Path) -> bool:
         return b"\0" not in path.read_bytes()[:8192]
     except OSError:
         return False
+
+
+def report_language(language: str | None, suffix: str) -> str | None:
+    if language is None:
+        return None
+    if language in DOCUMENT_LANGUAGES:
+        return DOCUMENT_LANGUAGE
+    return language
 
 
 def comment_rules_for(language: str, suffix: str):
@@ -590,8 +598,9 @@ def collect_statistics() -> dict:
         file_rows.append(row)
         scope_rows[scope].append(row)
         module_rows[module].append(row)
-        if language and language not in UNREPORTED_LANGUAGE_CATEGORIES:
-            language_rows[language].append(row)
+        category = report_language(language, path.suffix.lower())
+        if category:
+            language_rows[category].append(row)
             if line_counts["code"] > LONG_FILE_THRESHOLD:
                 large_files.append({"path": relative, "code_lines": line_counts["code"], "total_lines": line_counts["total"]})
         asset_rows[classify_asset(path)].append(row)
@@ -599,11 +608,6 @@ def collect_statistics() -> dict:
             duplicate_groups[digest].append({"path": relative, "bytes": size})
 
     languages = language_statistics(language_rows)
-    programming_languages = language_statistics({
-        name: [row for row in items if row["extension"] not in NON_PROGRAMMING_EXTENSIONS]
-        for name, items in language_rows.items()
-        if name not in NON_PROGRAMMING_LANGUAGE_CATEGORIES
-    })
     scopes = [{"scope": name, **aggregate(items)} for name, items in sorted(scope_rows.items())]
     modules = [{"module": name, **aggregate(items)} for name, items in sorted(module_rows.items(), key=lambda item: sum(row["lines"]["code"] for row in item[1]), reverse=True)]
     assets = []
@@ -674,7 +678,7 @@ def collect_statistics() -> dict:
             "gradle_modules": len(gradle_modules), "ylcs_module_modules": len(kmp_modules),
             "kmp_modules": kmp_count, "native_modules": native_count,
         },
-        "languages": languages, "programming_languages": programming_languages,
+        "languages": languages,
         "scopes": scopes, "modules": modules, "assets": assets,
         "quality": {
             "todo_counts": dict(Counter(item["marker"] for item in todo_entries)), "todo_total": len(todo_entries),
@@ -727,6 +731,7 @@ def markdown_report(data: dict) -> str:
     for item in data["languages"]:
         row = item["lines"]
         lines.append(f"| {item['language']} | {item['files']:,} | {row['code']:,} | {row['comment']:,} | {row['blank']:,} | {row['total']:,} | {fmt_bytes(item['bytes'])} |")
+    lines.extend(["", f"_`{DOCUMENT_LANGUAGE}` groups Markdown, configuration, JSON, markup and other non-compiled text; the code column of this table sums to the overview total._"])
     lines.extend(["", "## Scope breakdown", "", "| Scope | Files | Code lines | Total lines | Size |", "|---|---:|---:|---:|---:|"])
     for item in data["scopes"]:
         lines.append(f"| {item['scope']} | {item['files']:,} | {item['lines']['code']:,} | {item['lines']['total']:,} | {fmt_bytes(item['bytes'])} |")

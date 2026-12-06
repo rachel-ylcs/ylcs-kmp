@@ -34,7 +34,7 @@ WORKFLOWS = (
     ("Docs", "docs", "main"),
     ("Publish", "publish", None),
 )
-PLATFORMS = ("Android", "iOS", "HarmonyOS", "JVM", "Windows", "Linux", "macOS", "JS", "Wasm", "Server", "Compose", "Kotlin")
+PLATFORMS = ("Android", "iOS", "HarmonyOS", "JVM", "Windows", "Linux", "macOS", "JS", "Wasm", "Server", "Kotlin", "Compose")
 MODULE_GROUPS = ("core", "foundation", "compose", "cs", "platform")
 LANGUAGE_COLORS = ("#bca0ff", "#f4ad99", "#8fb0ff", "#79dbc9", "#f2ce81", "#ee9acb", "#8e819e")
 ICONS = {
@@ -305,6 +305,10 @@ def links():
     return "".join(cards)
 
 
+def is_automation(person):
+    return person.get("type", "").lower() == "bot" or "bot" in person["login"].lower()
+
+
 def repository_fields(repository):
     repo_path = f"/repos/{repository}"
     with ThreadPoolExecutor(max_workers=8) as executor:
@@ -317,7 +321,7 @@ def repository_fields(repository):
         commit = executor.submit(github, f"{repo_path}/commits/main")
         release = executor.submit(latest_release, repo_path)
         workflows = list(executor.map(lambda item: workflow_tile(repo_path, item), WORKFLOWS))
-        contributors = sorted(people.result(), key=lambda person: person["contributions"], reverse=True)
+        contributors = sorted((person for person in people.result() if not is_automation(person)), key=lambda person: person["contributions"], reverse=True)
         profiles = list(executor.map(contributor, contributors))
         counts = metadata.result()
         activity = (
@@ -354,7 +358,7 @@ def render_card(stats, repository, output, html_output=None, browser_path=None, 
         credits = "".join(executor.map(credit, entries))
     fields = {
         **repository_fields(repository),
-        **language_fields(stats.get("programming_languages", [])),
+        **language_fields(stats.get("languages", [])),
         "banner": image_file(ROOT / "ylcs-docs/docs/assets/title.png", "image/png"),
         "platforms": image_file(ASSETS / "platforms.webp", "image/webp"),
         "platform_items": "".join(
