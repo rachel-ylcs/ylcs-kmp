@@ -13,7 +13,7 @@ dependencies {
 
 val repositoryDirectory = layout.settingsDirectory
 val kotlinSources = fileTree(repositoryDirectory) {
-    include("ylcs-module/**/*.kt", "ylcs-app/**/*.kt")
+    include("ylcs-module/**/*.kt", "ylcs-app/**/*.kt", "ylcs-adaptation/**/*.kt")
     exclude("**/build/**", "**/.gradle/**", "**/cpp/**")
 }
 val ktlintReports = layout.buildDirectory.dir("reports/ktlint")

@@ -51,11 +51,6 @@ jobs:
           gtk: ${{ inputs.gtk }}
           native-tools: ${{ inputs.task == 'windowsTest' || inputs.task == 'linuxTest' || inputs.task == 'macosTest' }}
 
-      - name: Select JVM-only Harmony tests
-        if: ${{ inputs.task == 'harmonyHostTest' }}
-        shell: bash
-        run: printf 'rachel.harmony=false\n' >> local.properties
-
       - name: Setup Python
         uses: actions/setup-python@v7
         with:
@@ -70,7 +65,7 @@ jobs:
           TEST_LOG: build/test-report/gradle-${{ inputs.task }}.log
         run: |
           New-Item -ItemType Directory -Force build/test-report | Out-Null
-          ./gradlew "$env:GRADLE_TASK" --continue --console=plain --stacktrace 2>&1 | Tee-Object -FilePath $env:TEST_LOG
+          ./gradlew "$env:GRADLE_TASK" '-Prachel.native.compose=${{ inputs.task == 'windowsTest' || inputs.task == 'linuxTest' || inputs.task == 'macosTest' }}' '-Prachel.harmony=false' --continue --console=plain --stacktrace 2>&1 | Tee-Object -FilePath $env:TEST_LOG
           exit $LASTEXITCODE
 
       - name: Test
@@ -83,7 +78,7 @@ jobs:
         run: |
           mkdir -p build/test-report
           set -o pipefail
-          ./gradlew "$GRADLE_TASK" --continue --console=plain --stacktrace 2>&1 | tee "$TEST_LOG"
+          ./gradlew "$GRADLE_TASK" '-Prachel.native.compose=${{ inputs.task == 'windowsTest' || inputs.task == 'linuxTest' || inputs.task == 'macosTest' }}' '-Prachel.harmony=false' --continue --console=plain --stacktrace 2>&1 | tee "$TEST_LOG"
 
       - name: Test in Chrome
         id: browser-tests
@@ -97,7 +92,7 @@ jobs:
           mkdir -p build/test-report
           set -o pipefail
           export CHROME_BIN="$(command -v google-chrome)"
-          xvfb-run --auto-servernum ./gradlew "$GRADLE_TASK" --continue --console=plain --stacktrace 2>&1 | tee "$TEST_LOG"
+          xvfb-run --auto-servernum ./gradlew "$GRADLE_TASK" -Prachel.native.compose=false -Prachel.harmony=false --continue --console=plain --stacktrace 2>&1 | tee "$TEST_LOG"
 
       - name: Summarize Tests
         if: ${{ always() }}

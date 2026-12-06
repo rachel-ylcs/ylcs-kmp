@@ -38,12 +38,12 @@
 
 ```text
 ylcs-adaptation/org.jetbrains.skiko.skiko/
-├── build.gradle.kts
 ├── patch/
 │   ├── common/
 │   ├── native/
 │   └── harmony/
 └── src/
+    ├── adaptationMain/kotlin/
     ├── nativeDesktopMain/kotlin/
     ├── windowsMain/kotlin/
     ├── linuxMain/kotlin/
@@ -51,7 +51,9 @@ ylcs-adaptation/org.jetbrains.skiko.skiko/
     └── harmonyMain/kotlin/
 ```
 
-目录名符合 `<group>.<artifact>` 时，Settings 按目录和根版本目录识别上游。普通模块可以省略构建脚本。可选的 `adaptation { ... }` 使用类型安全的 DSL。
+目录名符合 `<group>.<artifact>` 时，Settings 按目录和根版本目录识别上游。普通模块可以省略构建脚本。只在需要声明额外配置时写 `adaptation { ... }`。已有移植规则可直接重编译上游库。只有模块文档需要维护时，可以保留 `MODULE.md` 供 Dokka 使用。
+
+`nativeDesktopMain` 由 Windows、Linux 和 macOS 共用。桌面 Native 与鸿蒙共同维护的实现放在 `adaptationMain`。桌面 Compose 将上游 Native 代码和对应适配一起接入 `nativeDesktopMain`。鸿蒙将共享实现接入 `adaptationMain`，上游直接调用的 XML 解析器接入调用方所在的 `nativeMain`。Animation Graphics 的补充 API 在两套构建中都接入 `commonMain`。
 
 ```kotlin
 import love.yinlin.adaptation.adaptation
@@ -81,7 +83,7 @@ Native 与 Harmony 桥插件应支持第三方工程维护自己的适配库。�
 
 独立项目和 Rachel 仓库都在 `settings.gradle.kts` 中登记适配目录，约定目录的直接子目录均为 `<group>.<artifact>` 模块。`love.yinlin.adaptation.settings` 提供 `adaptations` 设置 DSL。插件从版本目录查找上游库及其固定版本，根据 `src/` 和 `patch/` 中的平台目录识别目标。通常在模块目录中放入 `actual` 和补丁即可，插件自动生成 Kotlin 项目。库有额外构建需求时，模块可添加自己的 `build.gradle.kts` 并应用 `love.yinlin.adaptation`。鸿蒙设置入口使用补丁 KGP。已有上游准备配方也通过这个注册表绑定 Gradle 项目。
 
-单个平台源码集只启用相应目标。`nativeDesktopMain` 启用三个桌面目标。目录仅有共享 Native 源码或公共补丁时，当前构建的平台可以接入这个适配。保留过渡构建声明的目录由已登记的上游配方管理。
+单个平台源码集只启用相应目标。`nativeDesktopMain` 启用三个桌面目标。`adaptationMain` 可以用于桌面 Native 和鸿蒙。已登记的上游构建配方可在没有自有源码和补丁时直接重编译上游。只有模块文档的目录由已有配方接入 Dokka，文档本身不会在其他平台创建新的替换路由。
 
 ```kotlin
 plugins {
@@ -102,7 +104,7 @@ adaptations {
 - 根 [版本目录](libs.versions.toml) 是上游版本的唯一来源。升级时更新版本目录，并在需要时修订少量模块补丁和适配，再通过同一套入口同步、构建及验证。
 - `vendor/` 保存共享的原始源码和归档、工具链、生成的源码工作区、本地 Maven 仓库和验证输出，并由 Git 忽略。桌面、鸿蒙各自的内部源码准备、编译器补丁和工具链规则由 [native-compose](native-compose/README.md)、[open-harmony](open-harmony/README.md) 及 [build-logic](build-logic/) 管理。
 - `public-plugin` 提供稳定的项目 DSL。仓库接入和环境检查由 `repository-conventions` 维护。两套重定向分别由 `native-bridge` 和独立的 `harmony-bridge` 管理。工件清单、源码接线、依赖替换和发布元数据由构建工具生成。
-- Settings 统一读取 `local.properties` 的 `rachel.native.compose` 和 `rachel.harmony`，控制环境检查、隔离构建和 `nativeCompose { ... }`、`harmony { ... }` 下的模块加载。桥插件按开关和模块意图处理依赖。验收覆盖关闭桥接时的常规 JVM、Android、iOS 与独立 Native 目标。
+- Settings 统一读取 `local.properties` 的 `rachel.native.compose` 和 `rachel.harmony`，控制环境检查、隔离构建和 `nativeCompose { ... }`、`harmony { ... }` 下的模块加载。Gradle 的同名 `-P` 属性覆盖本地文件。只构建普通目标时可以同时传入 `-Prachel.native.compose=false` 和 `-Prachel.harmony=false`。桥插件按开关和模块意图处理依赖。
 - 消费模块通过 `nativeDesktopTarget = true` 或 `harmonyTarget = true` 选择目标，并在 `commonMain` 声明上游坐标。鸿蒙目标由隔离的补丁 KGP 注册，源码使用 `harmonyMain`，系统接口从 `platform.harmony.*` 引入。`ylcs-app/harmony-app` 直接消费 `ylcs-module:core`。
 - 自有模块的鸿蒙接入由 `gradle/harmony` 自动发现。它消费 `open-harmony` 的移植工作区，并保留 `project(...)` 的原路径。移植工作区及四工程验证独立于自有模块和业务应用。
 - OpenHarmony 的桥接规则和 Maven 发布清单从现有构建配方、根版本目录及可发现的适配模块生成。内置 Maven 规则校验请求的上游版本，拒绝将较新的版本请求降级到旧移植工件。

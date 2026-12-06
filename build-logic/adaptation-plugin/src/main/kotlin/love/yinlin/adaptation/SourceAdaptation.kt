@@ -51,9 +51,12 @@ internal fun Project.configureSourceAdaptation(adaptation: Adaptation, coordinat
         val common = kotlin.sourceSets.getByName("commonMain")
         configureUpstreamDependencies(common.apiConfigurationName, "$coordinate:$upstreamVersion")
         val native = kotlin.sourceSets.maybeCreate("nativeMain").apply { dependsOn(kotlin.sourceSets.getByName("commonMain")) }
-        if ("ohos_arm64" in targets) kotlin.sourceSets.getByName("harmonyMain").dependsOn(native)
+        val shared = if (adaptation.directory.resolve("src/adaptationMain").isDirectory) {
+            kotlin.sourceSets.maybeCreate("adaptationMain").apply { dependsOn(native) }
+        } else native
+        if ("ohos_arm64" in targets) kotlin.sourceSets.getByName("harmonyMain").dependsOn(shared)
         else {
-            val desktop = kotlin.sourceSets.maybeCreate("nativeDesktopMain").apply { dependsOn(native) }
+            val desktop = kotlin.sourceSets.maybeCreate("nativeDesktopMain").apply { dependsOn(shared) }
             if ("mingw_x64" in targets) kotlin.mingwX64(if (nativeRelease) "mingwX64" else "windows").compilations.getByName("main").defaultSourceSet.dependsOn(desktop)
             if ("linux_x64" in targets) kotlin.linuxX64(if (nativeRelease) "linuxX64" else "linux").compilations.getByName("main").defaultSourceSet.dependsOn(desktop)
             if ("macos_arm64" in targets) kotlin.macosArm64(if (nativeRelease) "macosArm64" else "macos").compilations.getByName("main").defaultSourceSet.dependsOn(desktop)
@@ -80,8 +83,8 @@ internal fun Project.configureSourceAdaptation(adaptation: Adaptation, coordinat
                 "macos_arm64" -> "macosMain"
                 else -> "harmonyMain"
             }
-            val layers = if (platformSource == "harmonyMain") listOf("nativeMain", platformSource)
-            else listOf("nativeMain", "nativeDesktopMain", platformSource)
+            val layers = if (platformSource == "harmonyMain") listOf("nativeMain", "adaptationMain", platformSource)
+            else listOf("nativeMain", "adaptationMain", "nativeDesktopMain", platformSource)
             val definitions = layers.flatMap { source ->
                 adaptation.directory.resolve("src/$source/cinterop").listFiles().orEmpty()
                     .filter { it.isFile && it.extension == "def" }.sortedBy(File::getName)

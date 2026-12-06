@@ -70,8 +70,8 @@ internal object HarmonyMainQueue {
     }
 
     private fun createFunction(env: napi_env): napi_threadsafe_function? = memScoped {
-        val name = alloc<CPointerVar<cnames.structs.napi_value__>>()
-        val result = alloc<CPointerVar<cnames.structs.napi_threadsafe_function__>>()
+        val name = alloc<napi_valueVar>()
+        val result = alloc<napi_threadsafe_functionVar>()
         val label = "kotlinx.coroutines.Dispatchers.Main"
         if (napi_create_string_utf8(env, label, label.length.toULong(), name.ptr) != napi_ok) return@memScoped null
         val status = napi_create_threadsafe_function(env, null, null, name.value, 0uL, 1uL,

@@ -39,7 +39,7 @@ internal class ComposeSourceSync(private val sync: NativeUpstreamSync, private v
                 }
             }
             val fragments = module["adaptationSourceSets"] as? Map<*, *> ?: emptyMap<String, String>()
-            check(fragments.isEmpty() || (name == "animation-graphics" && fragments == mapOf("commonMain" to "nativeMain"))) { "Unreviewed adaptation metadata fragment: $name" }
+            check(fragments.isEmpty() || (name == "animation-graphics" && fragments == mapOf("commonMain" to "adaptationMain"))) { "Unreviewed adaptation metadata fragment: $name" }
             check(module["sourceRepository"] in setOf(null, "resources", "maven")) { "Unreviewed source repository: $name" }
             if (module["sourceRepository"] == "resources") check(name == "components-resources" && module["sourcePath"] == "components/resources/library")
             if (module["sourceRepository"] == "maven") check(module["sourcePath"] == name)

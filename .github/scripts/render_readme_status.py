@@ -34,7 +34,8 @@ WORKFLOWS = (
     ("Docs", "docs", "main"),
     ("Publish", "publish", None),
 )
-PLATFORMS = ("Android", "iOS", "HarmonyOS", "JVM", "Windows", "Linux", "macOS", "JS", "Wasm", "Server", "Kotlin", "Compose")
+PLATFORM_SPRITES = ("Android", "iOS", "HarmonyOS", "JVM", "Windows", "Linux", "macOS", "JS", "Wasm", "Server", "Compose", "Kotlin")
+PLATFORMS = PLATFORM_SPRITES[:-2] + ("Kotlin", "Compose")
 MODULE_GROUPS = ("core", "foundation", "compose", "cs", "platform")
 LANGUAGE_COLORS = ("#bca0ff", "#f4ad99", "#8fb0ff", "#79dbc9", "#f2ce81", "#ee9acb", "#8e819e")
 ICONS = {
@@ -209,7 +210,7 @@ def credit(entry):
 
 def language_fields(languages):
     entries = sorted(
-        ((row["language"], row["lines"]["code"]) for row in languages if row["lines"]["code"]),
+        ((row["language"], row["lines"]["code"]) for row in languages if row["language"] != "Document" and row["lines"]["code"]),
         key=lambda entry: entry[1],
         reverse=True,
     )
@@ -362,12 +363,12 @@ def render_card(stats, repository, output, html_output=None, browser_path=None, 
         "banner": image_file(ROOT / "ylcs-docs/docs/assets/title.png", "image/png"),
         "platforms": image_file(ASSETS / "platforms.webp", "image/webp"),
         "platform_items": "".join(
-            f'<li class="platform-logo" style="--platform:{index}" aria-label="{name}" title="{name}"></li>'
-            for index, name in enumerate(PLATFORMS)
+            f'<li class="platform-logo" style="--platform:{PLATFORM_SPRITES.index(name)}" aria-label="{name}" title="{name}"></li>'
+            for name in PLATFORMS
         ),
         "version": escape(catalog["versions"]["rachel"]),
         "files": f"{summary['files']:,}",
-        "code_lines": f"{summary['code_lines']:,}",
+        "code_lines": f"{sum(row['lines']['code'] for row in stats.get('languages', []) if row['language'] != 'Document'):,}",
         "modules": f"{summary['gradle_modules']:,}",
         "size": format_size(summary["bytes"]),
         "license_url": f"https://github.com/{quote(repository, safe='/')}/blob/main/LICENSE",
@@ -392,7 +393,7 @@ def render_card(stats, repository, output, html_output=None, browser_path=None, 
     output.parent.mkdir(parents=True, exist_ok=True)
     if output.suffix.lower() == ".webp":
         with Image.open(BytesIO(png)) as image:
-            image.convert("RGB").save(output, format="WEBP", quality=90, method=6)
+            image.convert("RGB").save(output, format="WEBP", quality=76, method=6, sharp_yuv=True)
     else:
         output.write_bytes(png)
     if html_output:

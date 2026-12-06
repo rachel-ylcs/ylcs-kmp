@@ -1,6 +1,7 @@
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 import org.jetbrains.kotlin.gradle.tasks.CInteropProcess
+import java.util.Properties
 
 val extras = gradle.extensions.extraProperties
 val skiko = extras.get("rachel.harmony.skiko") as String
@@ -13,8 +14,9 @@ val archive = directory.resolve("build/skia/$skiko/librachel_skiko.a")
 version = skiko
 
 extensions.configure<KotlinMultiplatformExtension> {
+    val compilerProfile = Properties().apply { directory.parentFile.resolve("gradle.properties").inputStream().use(::load) }
     compilerOptions {
-        freeCompilerArgs.add("-Xexpect-actual-classes")
+        freeCompilerArgs.addAll(compilerProfile.getProperty("rachel.kotlin.compilerArgs").split(','))
         optIn.addAll("kotlinx.cinterop.ExperimentalForeignApi", "kotlin.experimental.ExperimentalNativeApi",
             "kotlin.native.SymbolNameIsInternal", "org.jetbrains.skiko.InternalSkikoApi")
     }

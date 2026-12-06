@@ -62,7 +62,7 @@ jobs:
         run: |
           mkdir -p build/gallery-preview
           set -o pipefail
-          ./gradlew :ylcs-app:gallery:compileKotlinDesktop --no-daemon --build-cache --max-workers=2 --console=plain \
+          ./gradlew -Prachel.native.compose=false -Prachel.harmony=false :ylcs-app:gallery:compileKotlinDesktop --no-daemon --build-cache --max-workers=2 --console=plain \
             2>&1 | tee build/gallery-preview/compile.log
 
       - name: Setup Python
@@ -106,7 +106,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          setsid ./gradlew :ylcs-app:gallery:galleryRun --no-daemon --build-cache --max-workers=2 --console=plain \
+          setsid ./gradlew -Prachel.native.compose=false -Prachel.harmony=false :ylcs-app:gallery:galleryRun --no-daemon --build-cache --max-workers=2 --console=plain \
             > build/gallery-preview/gallery.log 2>&1 &
           echo $! > build/gallery-preview/gallery.pid
           pid="$(cat build/gallery-preview/gallery.pid)"

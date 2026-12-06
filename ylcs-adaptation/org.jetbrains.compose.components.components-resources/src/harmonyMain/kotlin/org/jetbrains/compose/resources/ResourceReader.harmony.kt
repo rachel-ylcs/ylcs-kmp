@@ -1,14 +1,14 @@
 package org.jetbrains.compose.resources
 
-import cnames.structs.RawFile64
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
-import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.usePinned
 import platform.harmony.napi.napi_env
 import platform.harmony.napi.napi_value
 import platform.harmony.posix.SEEK_SET
+import platform.harmony.resources.HarmonyRawFileHandle
+import platform.harmony.resources.HarmonyResourceManagerHandle
 import platform.harmony.resources.OH_ResourceManager_CloseRawFile64
 import platform.harmony.resources.OH_ResourceManager_GetRawFileSize64
 import platform.harmony.resources.OH_ResourceManager_InitNativeResourceManager
@@ -25,7 +25,7 @@ internal actual fun getPlatformResourceReader(): ResourceReader = HarmonyResourc
 
 private object HarmonyResourceReader : ResourceReader {
     private val lock = SynchronizedObject()
-    private var manager: CPointer<cnames.structs.NativeResourceManager>? = null
+    private var manager: HarmonyResourceManagerHandle? = null
 
     fun initialize(env: napi_env, resourceManager: napi_value): Boolean {
         val next = OH_ResourceManager_InitNativeResourceManager(env, resourceManager) ?: return false
@@ -82,7 +82,7 @@ private object HarmonyResourceReader : ResourceReader {
         bytes
     }
 
-    private fun <T> withRawFile(path: String, block: (CPointer<RawFile64>) -> T): T = synchronized(lock) {
+    private fun <T> withRawFile(path: String, block: (HarmonyRawFileHandle) -> T): T = synchronized(lock) {
         require(path.none { it == '\u0000' || it == '\\' } && path.split('/').none { it.isEmpty() || it == "." || it == ".." }) {
             "Expected a relative HAP resource path"
         }

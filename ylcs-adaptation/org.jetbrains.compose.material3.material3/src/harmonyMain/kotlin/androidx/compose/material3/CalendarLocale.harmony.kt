@@ -11,4 +11,4 @@ actual typealias CalendarLocale = Locale
 @ReadOnlyComposable
 internal actual fun defaultLocale(): CalendarLocale = LocalLocaleList.current.firstOrNull() ?: Locale.current
 
-internal fun calendarLocaleLanguageTag(locale: CalendarLocale): String = locale.toLanguageTag()
+internal actual fun calendarLocaleLanguageTag(locale: CalendarLocale): String = locale.toLanguageTag()

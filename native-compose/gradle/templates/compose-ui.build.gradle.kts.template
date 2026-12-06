@@ -100,20 +100,27 @@ subprojects {
                 val sharedMain = if (selectedSources?.containsKey("skikoMain") == true) create("skikoMain") { dependsOn(commonMain.get()) }
                 else commonMain.get()
                 val nativeMain = create("nativeMain") { dependsOn(sharedMain) }
+                val adaptationFragments = module?.get("adaptationSourceSets") as? Map<*, *> ?: emptyMap<String, String>()
+                val nativeDesktopMain = create("nativeDesktopMain") { dependsOn(nativeMain) }
                 val nativeTest = create("nativeTest") { dependsOn(commonTest.get()) }
                 for (target in listOf("windows", "linux", "macos")) {
-                    getByName("${target}Main").dependsOn(nativeMain)
+                    getByName("${target}Main").dependsOn(nativeDesktopMain)
                     getByName("${target}Test").dependsOn(nativeTest)
                 }
                 if (selectedSources != null) {
-                    val adaptationFragments = module["adaptationSourceSets"] as? Map<*, *> ?: emptyMap<String, String>()
                     configureEach {
-                        val upstream = selectedSources[name] as? List<*> ?: emptyList<String>()
+                        // Upstream Native code and its actual declarations must share one desktop fragment.
+                        val upstream = when (name) {
+                            "nativeMain" -> emptyList<String>()
+                            "nativeDesktopMain" -> selectedSources["nativeMain"] as? List<*> ?: emptyList<String>()
+                            else -> selectedSources[name] as? List<*> ?: emptyList<String>()
+                        }
                         kotlin.setSrcDirs(upstream.map { project.file(it as String) })
-                        // Preserve upstream metadata boundaries without extra maintained directories.
                         val physical = adaptationFragments[name] as? String ?: name
-                        if (name !in adaptationFragments.values || name in adaptationFragments) kotlin.srcDir(adaptation.resolve("src/$physical/kotlin"))
-                        if (name == "nativeMain") kotlin.srcDir(adaptation.resolve("src/nativeDesktopMain/kotlin"))
+                        kotlin.srcDir(adaptation.resolve("src/$physical/kotlin"))
+                        if (name == "nativeDesktopMain" && "commonMain" !in adaptationFragments) {
+                            kotlin.srcDir(adaptation.resolve("src/adaptationMain/kotlin"))
+                        }
                     }
                 }
             }

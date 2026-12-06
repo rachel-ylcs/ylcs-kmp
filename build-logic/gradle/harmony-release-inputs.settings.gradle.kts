@@ -105,7 +105,8 @@ for (folder in repository.resolve("ylcs-adaptation").listFiles().orEmpty().filte
         else -> emptyList()
     }
     val harmony = folder.resolve("src/harmonyMain").isDirectory || folder.resolve("patch/harmony").isDirectory
-    val shared = native.isEmpty() && !harmony && (folder.resolve("src/nativeMain").isDirectory || folder.resolve("patch/common").isDirectory)
+    val sharedSource = folder.resolve("src/adaptationMain").isDirectory
+    val shared = sharedSource || (native.isEmpty() && !harmony && (folder.resolve("src/nativeMain").isDirectory || folder.resolve("patch/common").isDirectory))
     if ((harmony || shared) && coordinate !in builtIn && coordinate !in aliases && coordinate != "org.jetbrains.kotlin:kotlin-native-platform") {
         genericPorts[coordinate] = pinnedVersion(coordinate) to coordinate
     }

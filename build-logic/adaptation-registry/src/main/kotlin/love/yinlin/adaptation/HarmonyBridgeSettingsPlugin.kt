@@ -29,7 +29,8 @@ class HarmonyBridgeSettingsPlugin : Plugin<Settings> {
         val host = if (platform.startsWith("windows")) "windows-x64" else "linux-x64"
         val architecture = System.getProperty("os.arch").lowercase()
         val supported = (platform.startsWith("windows") || platform.startsWith("linux")) && architecture in setOf("amd64", "x86_64")
-        val enabled = supported && !local.getProperty("rachel.harmony")?.trim().equals("false", ignoreCase = true)
+        val flag = settings.providers.gradleProperty("rachel.harmony").orNull ?: local.getProperty("rachel.harmony")
+        val enabled = supported && !flag?.trim().equals("false", ignoreCase = true)
         val extras = settings.gradle.extensions.extraProperties
         extras.set("rachel.harmony.isolated", true)
         extras.set("rachel.harmony.enabled", enabled)

@@ -22,7 +22,7 @@ fun Project.registerHarmonyGradle(
         maxParallelUsages.set(1)
     }
     val wrapper = repository.resolve(if (harmonyWindows) "gradlew.bat" else "gradlew")
-    val forwardedProperties = setOf("harmony.target", "harmony.emulatorLauncher", "harmony.runtimeOS", "harmony.devEcoBuildMode", "harmony.sdk.dir", "harmony.sdk.archive",
+    val forwardedProperties = setOf("rachel.harmony", "rachel.native.compose", "harmony.target", "harmony.emulatorLauncher", "harmony.runtimeOS", "harmony.devEcoBuildMode", "harmony.sdk.dir", "harmony.sdk.archive",
         "harmony.commandLineTools", "harmony.python", "harmony.jdk17", "harmony.officialNative")
     val args = buildList {
         if (!harmonyWindows) add("bash")

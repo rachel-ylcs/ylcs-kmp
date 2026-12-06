@@ -101,9 +101,10 @@ class AdaptationModules(private val settings: Settings) {
     private fun activeTargets(targets: List<String>): List<String> {
         val extra = settings.gradle.extensions.extraProperties
         val harmony = extra.has("rachel.harmony.konanData") || extra.properties["rachel.harmony.isolated"] == true
+        val nativeFlag = settings.providers.gradleProperty("rachel.native.compose").orNull ?: localProperties.getProperty("rachel.native.compose")
         return targets.filter { target ->
             if (target == "ohos_arm64") harmony && extra.get("rachel.harmony.enabled") == true
-            else !harmony && !localProperties.getProperty("rachel.native.compose").equals("false", ignoreCase = true)
+            else !harmony && !nativeFlag?.trim().equals("false", ignoreCase = true)
         }
     }
 
@@ -133,6 +134,7 @@ class AdaptationModules(private val settings: Settings) {
 
     private fun sourceTargets(folder: File): List<String> {
         val desktop = mapOf("windowsMain" to "mingw_x64", "linuxMain" to "linux_x64", "macosMain" to "macos_arm64")
+        if (folder.resolve("src/adaptationMain").isDirectory) return desktop.values.toList() + "ohos_arm64"
         val leaves = desktop.filterKeys { folder.resolve("src/$it").isDirectory }.values.toList()
         val native = when {
             folder.resolve("src/nativeDesktopMain").isDirectory -> desktop.values.toList()

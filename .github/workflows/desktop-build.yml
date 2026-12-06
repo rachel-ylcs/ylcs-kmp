@@ -83,7 +83,7 @@ jobs:
       - name: Build
         if: ${{ inputs.native || runner.os != 'Linux' }}
         run: >-
-          bash ./gradlew "$GRADLE_TASK"
+          bash ./gradlew -Prachel.native.compose=${{ inputs.native }} -Prachel.harmony=false "$GRADLE_TASK"
           --no-daemon --build-cache --max-workers=${{ matrix.workers }} --console=plain
 
       - name: Build with Virtual Display
@@ -92,7 +92,7 @@ jobs:
           SKIKO_RENDER_API: SOFTWARE_FAST
         run: >-
           xvfb-run --auto-servernum --server-args="-screen 0 1280x800x24"
-          bash ./gradlew "$GRADLE_TASK"
+          bash ./gradlew -Prachel.native.compose=${{ inputs.native }} -Prachel.harmony=false "$GRADLE_TASK"
           --no-daemon --build-cache --max-workers=${{ matrix.workers }} --console=plain
 
       - name: Upload Application

@@ -29,7 +29,8 @@ gradle.extensions.extraProperties.apply {
     set("rachel.harmony.cmp", version("cmp"))
     set("rachel.harmony.mirror", localProperties.getProperty("mirror")?.trimEnd('/'))
     if (!has("rachel.harmony.enabled")) {
-        set("rachel.harmony.enabled", !localProperties.getProperty("rachel.harmony")?.trim().equals("false", ignoreCase = true))
+        val flag = providers.gradleProperty("rachel.harmony").orNull ?: localProperties.getProperty("rachel.harmony")
+        set("rachel.harmony.enabled", !flag?.trim().equals("false", ignoreCase = true))
     }
     set("rachel.harmony.platformLibraries", listOf("posix", "ability", "time", "zlib", "tls", "napi", "graphics", "ui", "resources", "window", "pasteboard", "inputmethod"))
 }

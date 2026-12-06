@@ -1,6 +1,9 @@
 name: Set up OpenHarmony
 description: Install and cache the pinned SDK and Kotlin/Native compiler
 inputs:
+  application-cache:
+    description: Cache the cross-compiled Skiko archive and other application preparation outputs
+    default: 'false'
   commandline-tools:
     description: Install DevEco tools for HAP packaging
     default: 'false'
@@ -13,9 +16,6 @@ inputs:
 runs:
   using: composite
   steps:
-  - name: Select the OpenHarmony build
-    shell: bash
-    run: printf 'rachel.native.compose=false\n' >> local.properties
   - uses: actions/setup-java@v6
     with:
       distribution: temurin
@@ -25,6 +25,17 @@ runs:
         25
   - uses: gradle/actions/wrapper-validation@v6
   - uses: gradle/actions/setup-gradle@v6
+  - uses: actions/cache@v6
+    with:
+      path: vendor/upstream/maven
+      key: ohos-maven-sources-v1-${{ hashFiles('libs.versions.toml', 'open-harmony/upstream/sdk.properties') }}
+      restore-keys: ohos-maven-sources-v1-
+  - uses: actions/cache@v6
+    if: inputs.application-cache == 'true'
+    with:
+      path: vendor/open-harmony/gradle-build-cache
+      key: ohos-app-native-v1-linux-x64-${{ hashFiles('libs.versions.toml', 'open-harmony/build.gradle.kts', 'open-harmony/upstream/sdk.properties', 'open-harmony/gradle/ports/build_skia.py', 'ylcs-adaptation/org.jetbrains.skiko.skiko/patch/harmony/**', 'ylcs-adaptation/org.jetbrains.skiko.skiko/src/harmonyMain/cpp/**', 'ylcs-adaptation/org.jetbrains.skiko.skiko/src/linuxMain/cpp/LinuxVulkanWindow.cc') }}
+      restore-keys: ohos-app-native-v1-linux-x64-
   - name: Report runner capacity
     shell: bash
     run: |
@@ -57,7 +68,7 @@ runs:
       key: ohos-sdk-v2-linux-x64-${{ hashFiles('open-harmony/upstream/sdk.properties', 'build-logic/repository-conventions/src/main/kotlin/love/yinlin/repository/openharmony/InstallHarmonySdk.kt') }}
   - name: Install the pinned Native SDK
     shell: bash
-    run: bash ./gradlew -p open-harmony installNativeSdk --no-daemon --console=plain --max-workers=1
+    run: bash ./gradlew -p open-harmony installNativeSdk -Prachel.native.compose=false -Prachel.harmony=true --no-daemon --console=plain --max-workers=1
   - uses: actions/cache/save@v6
     if: steps.sdk-cache.outputs.cache-hit != 'true'
     with:
@@ -89,7 +100,7 @@ runs:
       restore-keys: ohos-upstream-gradle-v1-linux-x64-
   - name: Prepare the Kotlin/Native distribution
     shell: bash
-    run: bash ./gradlew -p open-harmony prepareToolchain --no-daemon --console=plain --max-workers=2
+    run: bash ./gradlew -p open-harmony prepareToolchain -Prachel.native.compose=false -Prachel.harmony=true --no-daemon --console=plain --max-workers=2
   - uses: actions/cache/save@v6
     if: steps.toolchain-cache.outputs.cache-hit != 'true'
     with:

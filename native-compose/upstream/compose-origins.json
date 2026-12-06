@@ -1,28 +1,28 @@
 {
     "schema": 1,
     "files": {
-        "ylcs-adaptation/org.jetbrains.androidx.navigation3.navigation3-ui/src/nativeMain/kotlin/androidx/navigation3/ui/NavDisplay.native.kt": {
+        "ylcs-adaptation/org.jetbrains.androidx.navigation3.navigation3-ui/src/nativeDesktopMain/kotlin/androidx/navigation3/ui/NavDisplay.native.kt": {
             "artifact": "org.jetbrains.androidx.navigation3:navigation3-ui-macosarm64:1.2.0:sources",
             "source": "macosMain/androidx/navigation3/ui/NavDisplay.macos.kt",
             "description": "Preserves the three desktop default transition actuals for all owned Native targets; the official macOS and JVM desktop defaults intentionally use no transition, while NavDisplay supports caller-provided animations."
         },
-        "ylcs-adaptation/org.jetbrains.compose.ui.ui/src/nativeMain/kotlin/androidx/compose/ui/input/key/Key.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.ui.ui/src/adaptationMain/kotlin/androidx/compose/ui/input/key/Key.native.kt": {
             "source": "compose/ui/ui/src/commonMain/kotlin/androidx/compose/ui/input/key/Key.kt",
             "description": "Implements the complete common key contract with SDL USB scan codes, keypad navigation variants and distinct unsupported-key identities."
         },
-        "ylcs-adaptation/org.jetbrains.compose.ui.ui/src/nativeMain/kotlin/androidx/compose/ui/platform/Synchronization.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.ui.ui/src/adaptationMain/kotlin/androidx/compose/ui/platform/Synchronization.native.kt": {
             "source": "compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/Synchronization.skiko.kt",
             "description": "Replaces the shared implementation with a Native atomicfu lock and an exactly-once contract; the prepared source shadow is removed for Gradle and IDEA."
         },
-        "ylcs-adaptation/org.jetbrains.compose.ui.ui-skiko/src/nativeMain/kotlin/androidx/compose/ui/text/platform/LoadNativeTypeface.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.ui.ui-skiko/src/nativeDesktopMain/kotlin/androidx/compose/ui/text/platform/LoadNativeTypeface.kt": {
             "source": "compose/ui/ui-skiko/src/nativeMain/kotlin/androidx/compose/ui/text/platform/NativeFont.native.kt",
             "description": "Reuses the Native font-loading contract with scoped Data and base-typeface ownership."
         },
-        "ylcs-adaptation/org.jetbrains.compose.ui.ui-skiko/src/nativeMain/kotlin/androidx/compose/ui/graphics/CopySkikoPixelBytes.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.ui.ui-skiko/src/nativeDesktopMain/kotlin/androidx/compose/ui/graphics/CopySkikoPixelBytes.kt": {
             "source": "compose/ui/ui-skiko/src/nativeMain/kotlin/androidx/compose/ui/graphics/NativeImageAsset.native.kt",
             "description": "Validates source and destination sizes, handles empty copies and avoids byte-count overflow before entering memcpy."
         },
-        "ylcs-adaptation/org.jetbrains.compose.ui.ui-text/src/nativeMain/kotlin/androidx/compose/ui/text/platform/Synchronization.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.ui.ui-text/src/adaptationMain/kotlin/androidx/compose/ui/text/platform/Synchronization.native.kt": {
             "source": "compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/platform/Synchronization.nonAndroid.kt",
             "description": "Preserves the atomicfu lock with PublishedApi visibility and an explicit try/finally block that satisfies the exactly-once contract on Native."
         },
@@ -34,188 +34,188 @@
             "source": "compose/ui/ui-util/src/macosMain/kotlin/androidx/compose/ui/util/Trace.macos.kt",
             "description": "Preserves the upstream desktop tracing contract: execute the block once without collecting profiling events."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/Clickable.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/Clickable.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/Clickable.macos.kt",
             "description": "Preserves the platform-neutral desktop policy and delegates layout, drawing, focus or selection to the shared Skiko implementation."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/gestures/Scrollable.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/gestures/Scrollable.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/gestures/Scrollable.macos.kt",
             "description": "Preserves the platform-neutral desktop policy and delegates layout, drawing, focus or selection to the shared Skiko implementation."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/lazy/LazyList.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/lazy/LazyList.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/lazy/LazyList.macos.kt",
             "description": "Preserves the platform-neutral desktop policy and delegates layout, drawing, focus or selection to the shared Skiko implementation."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/Overscroll.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/Overscroll.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/Overscroll.macos.kt",
             "description": "Preserves the platform-neutral desktop policy and delegates layout, drawing, focus or selection to the shared Skiko implementation."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/RequestFocusOnClick.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/RequestFocusOnClick.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/RequestFocusOnClick.macos.kt",
             "description": "Preserves the platform-neutral desktop policy and delegates layout, drawing, focus or selection to the shared Skiko implementation."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/BasicTextField.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/BasicTextField.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/text/BasicTextField.macos.kt",
             "description": "Preserves the platform-neutral desktop policy and delegates layout, drawing, focus or selection to the shared Skiko implementation."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/ContextMenu.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/ContextMenu.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/text/ContextMenu.macos.kt",
             "description": "Preserves the platform-neutral desktop policy and delegates layout, drawing, focus or selection to the shared Skiko implementation."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/CoreTextField.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/CoreTextField.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/text/CoreTextField.macos.kt",
             "description": "Preserves the platform-neutral desktop policy and delegates layout, drawing, focus or selection to the shared Skiko implementation."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/input/internal/selection/TextFieldMagnifierNode.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/input/internal/selection/TextFieldMagnifierNode.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/text/input/internal/selection/TextFieldMagnifierNode.macos.kt",
             "description": "Preserves the platform-neutral desktop policy and delegates layout, drawing, focus or selection to the shared Skiko implementation."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/input/internal/TextFieldCoreModifier.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/input/internal/TextFieldCoreModifier.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/text/input/internal/TextFieldCoreModifier.macos.kt",
             "description": "Preserves the platform-neutral desktop policy and delegates layout, drawing, focus or selection to the shared Skiko implementation."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/input/internal/TextFieldKeyEventHandler.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/input/internal/TextFieldKeyEventHandler.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/text/input/internal/TextFieldKeyEventHandler.macos.kt",
             "description": "Preserves the platform-neutral desktop policy and delegates layout, drawing, focus or selection to the shared Skiko implementation."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/modifiers/SelectionController.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/modifiers/SelectionController.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/text/modifiers/SelectionController.macos.kt",
             "description": "Preserves the platform-neutral desktop policy and delegates layout, drawing, focus or selection to the shared Skiko implementation."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/selection/DefaultTextSelectionColors.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/selection/DefaultTextSelectionColors.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/text/selection/DefaultTextSelectionColors.macos.kt",
             "description": "Preserves the platform-neutral desktop policy and delegates layout, drawing, focus or selection to the shared Skiko implementation."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/selection/SelectionGestures.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/selection/SelectionGestures.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/text/selection/SelectionGestures.macos.kt",
             "description": "Preserves the platform-neutral desktop policy and delegates layout, drawing, focus or selection to the shared Skiko implementation."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/selection/SelectionHandles.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/selection/SelectionHandles.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/text/selection/SelectionHandles.macos.kt",
             "description": "Preserves the platform-neutral desktop policy and delegates layout, drawing, focus or selection to the shared Skiko implementation."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/TextFieldPointerModifier.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/TextFieldPointerModifier.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/text/TextFieldPointerModifier.macos.kt",
             "description": "Preserves the platform-neutral desktop policy and delegates layout, drawing, focus or selection to the shared Skiko implementation."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/TextFieldScroll.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/TextFieldScroll.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/text/TextFieldScroll.macos.kt",
             "description": "Preserves shared Skiko scrolling and the desktop no-overscroll policy."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/TouchMode.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/TouchMode.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/text/TouchMode.macos.kt",
             "description": "Preserves the platform-neutral desktop policy and delegates layout, drawing, focus or selection to the shared Skiko implementation."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/selection/SelectionManager.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/selection/SelectionManager.native.kt": {
             "source": "compose/foundation/foundation/src/desktopMain/kotlin/androidx/compose/foundation/text/selection/SelectionManager.desktop.kt",
             "description": "Preserves functional desktop context-menu actions and selection; clipboard availability uses the SDL clipboard instead of AWT."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/selection/TextFieldSelectionManager.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/selection/TextFieldSelectionManager.native.kt": {
             "source": "compose/foundation/foundation/src/desktopMain/kotlin/androidx/compose/foundation/text/selection/TextFieldSelectionManager.desktop.kt",
             "description": "Preserves functional desktop context-menu actions and selection; clipboard availability uses the SDL clipboard instead of AWT."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/input/internal/selection/TextFieldSelectionState.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/input/internal/selection/TextFieldSelectionState.native.kt": {
             "source": "compose/foundation/foundation/src/desktopMain/kotlin/androidx/compose/foundation/text/input/internal/selection/TextFieldSelectionState.desktop.kt",
             "description": "Preserves functional desktop context-menu actions and selection; clipboard availability uses the SDL clipboard instead of AWT."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/contextmenu/modifier/TextContextMenuModifier.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/contextmenu/modifier/TextContextMenuModifier.native.kt": {
             "source": "compose/foundation/foundation/src/desktopMain/kotlin/androidx/compose/foundation/text/contextmenu/modifier/TextContextMenuModifier.desktop.kt",
             "description": "Preserves functional desktop context-menu actions and selection; clipboard availability uses the SDL clipboard instead of AWT."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/contextmenu/internal/PlatformDefaultTextContextMenuProviders.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/contextmenu/internal/PlatformDefaultTextContextMenuProviders.native.kt": {
             "source": "compose/foundation/foundation/src/desktopMain/kotlin/androidx/compose/foundation/text/contextmenu/internal/PlatformDefaultTextContextMenuProviders.desktop.kt",
             "description": "Preserves functional desktop context-menu actions and selection; clipboard availability uses the SDL clipboard instead of AWT."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/internal/ClipboardUtils.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/internal/ClipboardUtils.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/internal/ClipboardUtils.macos.kt",
             "description": "Uses the Native UI text clipboard entry contract and removes the direct AppKit pasteboard dependency."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/KeyMapping.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/KeyMapping.native.kt": {
             "source": "compose/foundation/foundation/src/desktopMain/kotlin/androidx/compose/foundation/text/KeyMapping.desktop.kt",
             "description": "Preserves separate macOS, Windows and Linux shortcuts through Native operating-system detection."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/DesktopTextContextMenuItems.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/DesktopTextContextMenuItems.kt": {
             "source": "compose/foundation/foundation/src/desktopMain/kotlin/androidx/compose/foundation/text/ContextMenu.desktop.kt",
             "description": "Retains localized cut, copy, paste and select-all keys without Swing menu classes."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/platform/Synchronization.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/platform/Synchronization.native.kt": {
             "source": "compose/foundation/foundation/src/skikoMain/kotlin/androidx/compose/foundation/platform/Synchronization.skiko.kt",
             "description": "Uses a Native atomicfu lock with PublishedApi visibility and an exactly-once contract, sharing the verified UI synchronization pattern."
         },
-        "ylcs-adaptation/org.jetbrains.compose.animation.animation-core/src/nativeMain/kotlin/androidx/compose/animation/core/ThreadIdentity.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.animation.animation-core/src/adaptationMain/kotlin/androidx/compose/animation/core/ThreadIdentity.native.kt": {
             "source": "compose/animation/animation-core/src/appleMain/kotlin/androidx/compose/animation/core/Expect.apple.kt",
             "description": "Preserves stable thread identity for Transition reference comparisons using one Native thread-local token, without Apple framework dependencies."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/content/internal/ReceiveContentDragAndDropNode.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/content/internal/ReceiveContentDragAndDropNode.native.kt": {
             "source": "compose/foundation/foundation/src/androidMain/kotlin/androidx/compose/foundation/content/internal/ReceiveContentDragAndDropNode.android.kt",
             "description": "Preserves receive-content lifecycle and consumption routing, replacing Android clip/permission data with owned SDL text and file-path entries."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/KeyEventHelpers.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/KeyEventHelpers.native.kt": {
             "source": "compose/foundation/foundation/src/desktopMain/kotlin/androidx/compose/foundation/text/KeyEventHelpers.desktop.kt",
             "description": "Preserves desktop key selection policy without Java key-event dependencies."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/TextFieldKeyInput.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/text/TextFieldKeyInput.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/text/TextFieldKeyInput.macos.kt",
             "description": "Committed input is supplied by SDL_TEXT_INPUT; keydown events only handle commands and never insert a second copy of IME or AltGr text."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/gestures/NativeScrollable.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/gestures/NativeScrollable.native.kt": {
             "source": "compose/foundation/foundation/src/macosMain/kotlin/androidx/compose/foundation/gestures/MacosScrollable.macos.kt",
             "description": "Uses owned SDL wheel deltas instead of NSEvent, with desktop logical scroll distances and fractional precise-scroll detection."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/content/MediaType.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/content/MediaType.native.kt": {
             "source": "compose/foundation/foundation/src/commonMain/kotlin/androidx/compose/foundation/content/MediaType.kt",
             "description": "Implements the common media-type contract with MIME representations and value equality."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/content/PlatformTransferableContent.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/content/PlatformTransferableContent.native.kt": {
             "source": "compose/foundation/foundation/src/commonMain/kotlin/androidx/compose/foundation/content/TransferableContent.kt",
             "description": "Exposes copied native drop file paths without retaining platform resources or opening dropped files."
         },
-        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeMain/kotlin/androidx/compose/foundation/content/TransferableContent.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.foundation.foundation/src/nativeDesktopMain/kotlin/androidx/compose/foundation/content/TransferableContent.native.kt": {
             "source": "compose/foundation/foundation/src/skikoMain/kotlin/androidx/compose/foundation/content/TransferableContent.skiko.kt",
             "description": "Replaces the upstream throwing/false receive-content placeholders with MIME-aware clipboard metadata and owned plain text."
         },
-        "ylcs-adaptation/org.jetbrains.compose.components.components-resources/src/nativeMain/kotlin/org/jetbrains/compose/resources/vector/xmldom/DomXmlParser.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.components.components-resources/src/adaptationMain/kotlin/org/jetbrains/compose/resources/vector/xmldom/DomXmlParser.native.kt": {
             "repository": "brahmkshatriya/compose-native",
             "commit": "660fda7cbad94ba05870aee4f7be9b8e5e224972",
             "source": "compose/components/components-resources/src/desktopNativeMain/kotlin/org/jetbrains/compose/resources/vector/xmldom/DomXmlParser.desktopNative.kt",
             "description": "Portable VectorDrawable XML DOM derived from the community Native implementation; bounds nesting, rejects DTD, preserves supplementary Unicode references and unprefixed attribute namespaces."
         },
-        "ylcs-adaptation/org.jetbrains.compose.components.components-resources/src/nativeMain/kotlin/org/jetbrains/compose/resources/ResourceLock.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.components.components-resources/src/nativeDesktopMain/kotlin/org/jetbrains/compose/resources/ResourceLock.native.kt": {
             "repository": "JetBrains/compose-multiplatform",
             "commit": "926b833de872721337612d7ac4629636e9db4d1e",
             "source": "components/resources/library/src/nativeMain/kotlin/org/jetbrains/compose/resources/ResourceLock.native.kt",
             "description": "Replaces the deprecated atomic spin-lock actual with the same atomicfu synchronization primitive used by Native UI."
         },
-        "ylcs-adaptation/org.jetbrains.compose.components.components-resources/src/nativeMain/kotlin/org/jetbrains/compose/resources/ResourceReader.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.components.components-resources/src/nativeDesktopMain/kotlin/org/jetbrains/compose/resources/ResourceReader.native.kt": {
             "repository": "JetBrains/compose-multiplatform",
             "commit": "926b833de872721337612d7ac4629636e9db4d1e",
             "source": "components/resources/library/src/macosMain/kotlin/org/jetbrains/compose/resources/ResourceReader.macos.kt",
             "description": "Implements the shared ResourceReader contract against an executable-relative deployed tree, with MIME-independent owned bytes, bounded range reads, path validation and percent-encoded file URIs."
         },
-        "ylcs-adaptation/org.jetbrains.compose.components.components-resources/src/nativeMain/kotlin/org/jetbrains/compose/resources/ResourceEnvironment.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.components.components-resources/src/nativeDesktopMain/kotlin/org/jetbrains/compose/resources/ResourceEnvironment.native.kt": {
             "repository": "JetBrains/compose-multiplatform",
             "commit": "926b833de872721337612d7ac4629636e9db4d1e",
             "source": "components/resources/library/src/macosMain/kotlin/org/jetbrains/compose/resources/ResourceEnvironment.macos.kt",
             "description": "Uses the host's SDL locale preferences and system theme cache with initialized SDL display scale; the common resource environment reads observable LocalLocale."
         },
-        "ylcs-adaptation/org.jetbrains.compose.animation.animation-graphics/src/nativeMain/kotlin/androidx/compose/animation/graphics/vector/MotionPathValuesHolder.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.animation.animation-graphics/src/adaptationMain/kotlin/androidx/compose/animation/graphics/vector/MotionPathValuesHolder.kt": {
             "source": "compose/animation/animation-graphics/src/commonMain/kotlin/androidx/compose/animation/graphics/vector/Animator.kt",
             "description": "Completes the upstream 2D motion holder branch with axis projections, whole-path easing and duration-based specs compatible with repeats, reversal and sequential animators."
         },
-        "ylcs-adaptation/org.jetbrains.compose.animation.animation-graphics/src/nativeMain/kotlin/androidx/compose/animation/graphics/vector/MotionPath.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.animation.animation-graphics/src/adaptationMain/kotlin/androidx/compose/animation/graphics/vector/MotionPath.kt": {
             "source": "compose/ui/ui-graphics/src/commonMain/kotlin/androidx/compose/ui/graphics/PathMeasure.kt",
             "description": "Samples individual path contours into bounded immutable distance tables so active animations neither share mutable native measures nor join discontinuous contours."
         },
-        "ylcs-adaptation/org.jetbrains.compose.animation.animation-graphics/src/nativeMain/kotlin/androidx/compose/animation/graphics/vector/PathAnimatorFraction.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.animation.animation-graphics/src/adaptationMain/kotlin/androidx/compose/animation/graphics/vector/PathAnimatorFraction.kt": {
             "source": "compose/animation/animation-graphics/src/commonMain/kotlin/androidx/compose/animation/graphics/vector/Animator.kt",
             "description": "Calculates clamped path morph progress in constant time, including zero duration, exact repeat endpoints and reverse repeats."
         },
-        "ylcs-adaptation/org.jetbrains.compose.material3.material3/src/nativeMain/kotlin/androidx/compose/material3/CalendarLocaleNumbers.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.material3.material3/src/adaptationMain/kotlin/androidx/compose/material3/CalendarLocaleNumbers.native.kt": {
             "artifact": "org.jetbrains.compose.material3:material3-macosarm64:1.13.0-beta01:sources",
             "source": "darwinMain/androidx/compose/material3/internal/PlatformDateFormat.darwin.kt",
             "description": "Rachel desktop Native calendar binding: shared ICU date parsing/formatting and numeric localization; Cocoa CalendarLocale identity is retained on macOS."
         },
-        "ylcs-adaptation/org.jetbrains.compose.material3.material3/src/nativeMain/kotlin/androidx/compose/material3/internal/PlatformDateFormat.native.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.material3.material3/src/adaptationMain/kotlin/androidx/compose/material3/internal/PlatformDateFormat.native.kt": {
             "artifact": "org.jetbrains.compose.material3:material3-macosarm64:1.13.0-beta01:sources",
             "source": "darwinMain/androidx/compose/material3/internal/PlatformDateFormat.darwin.kt",
             "description": "Rachel desktop Native calendar binding: shared ICU date parsing/formatting and numeric localization; Cocoa CalendarLocale identity is retained on macOS."
@@ -225,42 +225,42 @@
             "source": "darwinMain/androidx/compose/material3/internal/PlatformDateFormat.darwin.kt",
             "description": "Rachel desktop Native calendar binding: shared ICU date parsing/formatting and numeric localization; Cocoa CalendarLocale identity is retained on macOS."
         },
-        "ylcs-adaptation/org.jetbrains.compose.material3.material3/src/nativeMain/kotlin/androidx/compose/material3/CalendarLocaleTag.kt": {
+        "ylcs-adaptation/org.jetbrains.compose.material3.material3/src/adaptationMain/kotlin/androidx/compose/material3/CalendarLocaleTag.kt": {
             "artifact": "org.jetbrains.compose.material3:material3-macosarm64:1.13.0-beta01:sources",
             "source": "darwinMain/androidx/compose/material3/internal/PlatformDateFormat.darwin.kt",
             "description": "Rachel desktop Native calendar binding: shared ICU date parsing/formatting and numeric localization; Cocoa CalendarLocale identity is retained on macOS."
         },
-        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeMain/kotlin/org/jetbrains/skia/icu/DateTimeInfo.kt": {
+        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeDesktopMain/kotlin/org/jetbrains/skia/icu/DateTimeInfo.kt": {
             "repository": "unicode-org/icu",
             "source": "icu4c/source/i18n/unicode/udat.h",
             "description": "Original Rachel binding to the stable ICU C ABI already linked by Skia; bounded buffers, UTC/proleptic Gregorian calendars, strict parsing, managed date handles and bounded per-thread locale caches."
         },
-        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeMain/kotlin/org/jetbrains/skia/icu/DateTimeUtils.kt": {
+        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeDesktopMain/kotlin/org/jetbrains/skia/icu/DateTimeUtils.kt": {
             "repository": "unicode-org/icu",
             "source": "icu4c/source/i18n/unicode/udat.h",
             "description": "Original Rachel binding to the stable ICU C ABI already linked by Skia; bounded buffers, UTC/proleptic Gregorian calendars, strict parsing, managed date handles and bounded per-thread locale caches."
         },
-        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeMain/kotlin/org/jetbrains/skia/icu/DateTimeFormat.kt": {
+        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeDesktopMain/kotlin/org/jetbrains/skia/icu/DateTimeFormat.kt": {
             "repository": "unicode-org/icu",
             "source": "icu4c/source/i18n/unicode/udat.h",
             "description": "Original Rachel binding to the stable ICU C ABI already linked by Skia; bounded buffers, UTC/proleptic Gregorian calendars, strict parsing, managed date handles and bounded per-thread locale caches."
         },
-        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeMain/kotlin/org/jetbrains/skia/icu/DateTimeUtils.native.kt": {
+        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeDesktopMain/kotlin/org/jetbrains/skia/icu/DateTimeUtils.native.kt": {
             "repository": "unicode-org/icu",
             "source": "icu4c/source/i18n/unicode/udat.h",
             "description": "Original Rachel binding to the stable ICU C ABI already linked by Skia; bounded buffers, UTC/proleptic Gregorian calendars, strict parsing, managed date handles and bounded per-thread locale caches."
         },
-        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeMain/kotlin/org/jetbrains/skia/icu/DateTimeFormat.native.kt": {
+        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeDesktopMain/kotlin/org/jetbrains/skia/icu/DateTimeFormat.native.kt": {
             "repository": "unicode-org/icu",
             "source": "icu4c/source/i18n/unicode/udat.h",
             "description": "Original Rachel binding to the stable ICU C ABI already linked by Skia; bounded buffers, UTC/proleptic Gregorian calendars, strict parsing, managed date handles and bounded per-thread locale caches."
         },
-        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeMain/cpp/icu/IcuFormatApi.h": {
+        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeDesktopMain/cpp/icu/IcuFormatApi.h": {
             "repository": "unicode-org/icu",
             "source": "icu4c/source/i18n/unicode/udat.h",
             "description": "Original Rachel binding to the stable ICU C ABI already linked by Skia; bounded buffers, UTC/proleptic Gregorian calendars, strict parsing, managed date handles and bounded per-thread locale caches."
         },
-        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeMain/cpp/icu/DateTimeFormat.cc": {
+        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeDesktopMain/cpp/icu/DateTimeFormat.cc": {
             "repository": "unicode-org/icu",
             "source": "icu4c/source/i18n/unicode/udat.h",
             "description": "Original Rachel binding to the stable ICU C ABI already linked by Skia; bounded buffers, UTC/proleptic Gregorian calendars, strict parsing, managed date handles and bounded per-thread locale caches."

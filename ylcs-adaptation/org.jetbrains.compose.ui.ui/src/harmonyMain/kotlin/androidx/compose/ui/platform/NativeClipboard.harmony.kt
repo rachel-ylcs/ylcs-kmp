@@ -2,7 +2,6 @@
 
 package androidx.compose.ui.platform
 
-import cnames.structs.OH_Pasteboard
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
 import kotlinx.cinterop.*
@@ -69,7 +68,7 @@ actual class NativeClipboard internal constructor() {
         }
     }
 
-    private inline fun <T> withPasteboard(block: (CPointer<OH_Pasteboard>) -> T): T? {
+    private inline fun <T> withPasteboard(block: (HarmonyPasteboardHandle) -> T): T? {
         val pasteboard = OH_Pasteboard_Create() ?: return null
         try {
             return block(pasteboard)

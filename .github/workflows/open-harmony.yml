@@ -53,18 +53,18 @@ jobs:
       - uses: ./.github/actions/setup-open-harmony
       - name: Synchronize upstream sources and toolchain
         if: inputs.stage-docs != true
-        run: bash ./gradlew -p open-harmony syncUpstream --no-daemon --build-cache --console=plain --max-workers=1
+        run: bash ./gradlew -Prachel.native.compose=false -Prachel.harmony=true -p open-harmony syncUpstream --no-daemon --build-cache --console=plain --max-workers=1
       - name: Verify project production, Maven KAR, bridge and Dokka
         if: inputs.stage-docs != true
         run: |
-          args=(-p build-logic/verification/kar -Pkar.platform=harmony "-Pkar.run=ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" --no-daemon --build-cache --console=plain --max-workers=1)
+          args=(-p build-logic/verification/kar -Prachel.native.compose=false -Prachel.harmony=true -Pkar.platform=harmony "-Pkar.run=ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" --no-daemon --build-cache --console=plain --max-workers=1)
           bash ./gradlew "${args[@]}" -Pkar.role=producer :maven-producer:stageKarProbe
           bash ./gradlew "${args[@]}" -Pkar.role=consumer :global-consumer:verifyKar :dokka-producer:verifyDokka
       - name: Stage the complete OpenHarmony KAR repository
         if: inputs.stage-release
         shell: bash
         run: |
-          bash ./gradlew -p open-harmony stageHarmonyRelease --no-daemon --build-cache --console=plain --max-workers=1
+          bash ./gradlew -Prachel.native.compose=false -Prachel.harmony=true -p open-harmony stageHarmonyRelease --no-daemon --build-cache --console=plain --max-workers=1
           mapfile -t repositories < <(find vendor/open-harmony/release -name adaptation-release.properties)
           test "${#repositories[@]}" -eq 1
           bash ./gradlew -p build-logic :kar-release:mergeKarRepository --no-daemon --max-workers=1 \
@@ -74,7 +74,7 @@ jobs:
       - name: Compile against the assembled OpenHarmony Maven repository
         if: inputs.stage-release
         run: |
-          bash ./gradlew -p build-logic/verification/kar :global-consumer:verifyReleaseKar \
+          bash ./gradlew -Prachel.native.compose=false -Prachel.harmony=true -p build-logic/verification/kar :global-consumer:verifyReleaseKar \
             -Pkar.platform=harmony -Pkar.role=release "-Pkar.run=publish-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
             "-Pkar.releaseRepository=$PWD/vendor/release/harmony" --no-configuration-cache --build-cache --max-workers=1
       - name: Upload verified OpenHarmony KARs
@@ -86,7 +86,7 @@ jobs:
           if-no-files-found: error
       - name: Generate OpenHarmony API documentation
         if: inputs.stage-docs
-        run: bash ./gradlew -p open-harmony generateHarmonyDokka --no-daemon --build-cache --console=plain --max-workers=1
+        run: bash ./gradlew -Prachel.native.compose=false -Prachel.harmony=true -p open-harmony generateHarmonyDokka --no-daemon --build-cache --console=plain --max-workers=1
       - name: Upload OpenHarmony API documentation
         if: inputs.stage-docs
         uses: actions/upload-artifact@v7

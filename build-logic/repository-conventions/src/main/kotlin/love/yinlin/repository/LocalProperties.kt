@@ -29,13 +29,17 @@ class LocalProperties private constructor(private val values: Map<String, String
             catch (_: Exception) {
                 emptyMap()
             }
+            val effective = values.toMutableMap()
+            for (flag in listOf("rachel.native.compose", "rachel.harmony")) {
+                providers.gradleProperty(flag).orNull?.let { effective[flag] = it }
+            }
             val os = providers.systemProperty("os.name").get()
             val arch = providers.systemProperty("os.arch").get().lowercase()
             val windows = os.startsWith("Windows", ignoreCase = true)
             val linux = os.startsWith("Linux", ignoreCase = true)
             val supported = (windows || linux) && arch in setOf("amd64", "x86_64")
-            val enabled = !values["rachel.harmony"]?.trim().equals("false", ignoreCase = true)
-            return LocalProperties(values, supported && enabled)
+            val enabled = !effective["rachel.harmony"]?.trim().equals("false", ignoreCase = true)
+            return LocalProperties(effective, supported && enabled)
         }
     }
 }

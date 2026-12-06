@@ -26,13 +26,14 @@ jobs:
       - name: Setup OpenHarmony Kotlin/Native and DevEco tools
         uses: ./.github/actions/setup-open-harmony
         with:
+          application-cache: 'true'
           commandline-tools: true
           tools-url: ${{ vars.HARMONY_COMMAND_LINE_TOOLS_URL }}
           tools-sha256: ${{ vars.HARMONY_COMMAND_LINE_TOOLS_SHA256 }}
 
       - name: Assemble the release HAP
         run: |
-          bash ./gradlew :ylcs-app:harmony-app:harmonyPublish \
+          bash ./gradlew -Prachel.native.compose=false -Prachel.harmony=true :ylcs-app:harmony-app:harmonyPublish \
             -Pharmony.signRelease=false --no-daemon --build-cache --console=plain --max-workers=1
 
       - name: Collect the HAP

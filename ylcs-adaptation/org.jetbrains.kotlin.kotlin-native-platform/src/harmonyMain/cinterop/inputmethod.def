@@ -3,3 +3,8 @@ headerFilter = inputmethod/*_capi.h
 package = platform.harmony.inputmethod
 nonStrictEnums = InputMethod_ErrorCode InputMethod_TextInputType InputMethod_EnterKeyType InputMethod_KeyboardStatus InputMethod_Direction InputMethod_ExtendAction
 linkerOpts = -lohinputmethod
+---
+typedef struct InputMethod_AttachOptions *HarmonyInputAttachOptionsHandle;
+typedef struct InputMethod_InputMethodProxy *HarmonyInputMethodHandle;
+typedef struct InputMethod_TextConfig *HarmonyInputTextConfigHandle;
+typedef struct InputMethod_TextEditorProxy *HarmonyInputTextEditorHandle;

@@ -41,7 +41,7 @@ jobs:
         run: python -m pip install -r ylcs-module/lint/requirements.txt
 
       - name: Run ktlint
-        run: bash ./gradlew :ylcs-module:lint:ktlintCheck
+        run: bash ./gradlew -Prachel.native.compose=false -Prachel.harmony=false :ylcs-module:lint:ktlintCheck
 
       - name: Upload ktlint report
         id: ktlint-report

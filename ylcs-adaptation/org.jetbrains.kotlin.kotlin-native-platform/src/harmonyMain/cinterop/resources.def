@@ -3,3 +3,6 @@ headerFilter = rawfile/raw_file_manager.h rawfile/raw_file.h rawfile/raw_dir.h r
 package = platform.harmony.resources
 nonStrictEnums = ResourceManager_ColorMode ResourceManager_ErrorCode
 linkerOpts = -lrawfile.z -lohresmgr
+---
+typedef struct NativeResourceManager *HarmonyResourceManagerHandle;
+typedef struct RawFile64 *HarmonyRawFileHandle;

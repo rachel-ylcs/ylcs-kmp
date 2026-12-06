@@ -1,6 +1,5 @@
 package org.jetbrains.skiko
 
-import cnames.structs.OH_NativeBuffer
 import kotlinx.cinterop.*
 import org.jetbrains.skia.Canvas
 import org.jetbrains.skia.ColorAlphaType
@@ -85,7 +84,7 @@ class HarmonySkiaSurface private constructor(
         var submitted = false
         try {
             checkNative("WaitForBuffer", harmonyWaitForBuffer(fence.value))
-            val buffer = alloc<CPointerVar<OH_NativeBuffer>>()
+            val buffer = alloc<HarmonyNativeBufferHandleVar>()
             checkNative("FromNativeWindowBuffer", OH_NativeBuffer_FromNativeWindowBuffer(windowBuffer, buffer.ptr))
             val nativeBuffer = checkNotNull(buffer.value)
             val config = alloc<OH_NativeBuffer_Config>()

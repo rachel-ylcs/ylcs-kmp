@@ -27,12 +27,12 @@
         "ylcs-adaptation/org.jetbrains.skiko.skiko/src/macosMain/kotlin/org/jetbrains/skiko/MacosSkiaLayerComponent.kt": "skiko/src/macosMain/kotlin/org/jetbrains/skiko/MacosSkiaLayerComponent.kt",
         "ylcs-adaptation/org.jetbrains.skiko.skiko/src/macosMain/kotlin/org/jetbrains/skiko/NativeLibraries.macos.kt": "skiko/src/macosMain/kotlin/org/jetbrains/skiko/NativeLibraries.macos.kt",
         "ylcs-adaptation/org.jetbrains.skiko.skiko/src/macosMain/kotlin/org/jetbrains/skiko/SkiaLayer.macos.kt": "skiko/src/macosMain/kotlin/org/jetbrains/skiko/SkiaLayer.macos.kt",
-        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeMain/cpp/GLAssembledInterface.cc": "skiko/src/nativeJsMain/cpp/GLAssembledInterface.cc",
-        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeMain/cpp/Image.cc": "skiko/src/nativeJsMain/cpp/Image.cc",
+        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeDesktopMain/cpp/GLAssembledInterface.cc": "skiko/src/nativeJsMain/cpp/GLAssembledInterface.cc",
+        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeDesktopMain/cpp/Image.cc": "skiko/src/nativeJsMain/cpp/Image.cc",
         "ylcs-adaptation/org.jetbrains.skiko.skiko/src/linuxMain/cpp/LinuxCxxAbi.cpp": "skiko/src/nativeJsMain/cpp/LinuxCxxAbi.cpp",
-        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeMain/kotlin/org/jetbrains/skia/GLAssembledInterface.native.kt": "skiko/src/nativeMain/kotlin/org/jetbrains/skia/GLAssembledInterface.native.kt",
-        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeMain/kotlin/org/jetbrains/skiko/Actuals.native.kt": "skiko/src/nativeMain/kotlin/org/jetbrains/skiko/Actuals.native.kt",
-        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeMain/kotlin/org/jetbrains/skiko/Resources.native.kt": "skiko/src/nativeMain/kotlin/org/jetbrains/skiko/Resources.native.kt",
+        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeDesktopMain/kotlin/org/jetbrains/skia/GLAssembledInterface.native.kt": "skiko/src/nativeMain/kotlin/org/jetbrains/skia/GLAssembledInterface.native.kt",
+        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeDesktopMain/kotlin/org/jetbrains/skiko/Actuals.native.kt": "skiko/src/nativeMain/kotlin/org/jetbrains/skiko/Actuals.native.kt",
+        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeDesktopMain/kotlin/org/jetbrains/skiko/Resources.native.kt": "skiko/src/nativeMain/kotlin/org/jetbrains/skiko/Resources.native.kt",
         "ylcs-adaptation/org.jetbrains.skiko.skiko/src/windowsMain/cpp/WindowsDirect3DBridge.cc": "skiko/src/windowsMain/cpp/WindowsDirect3DBridge.cc",
         "ylcs-adaptation/org.jetbrains.skiko.skiko/src/windowsMain/kotlin/org/jetbrains/skiko/NativeLibraries.windows.kt": "skiko/src/windowsMain/kotlin/org/jetbrains/skiko/NativeLibraries.windows.kt",
         "ylcs-adaptation/org.jetbrains.skiko.skiko/src/windowsMain/kotlin/org/jetbrains/skiko/ResourceFilePosition.windows.kt": "skiko/src/windowsMain/kotlin/org/jetbrains/skiko/ResourceFilePosition.windows.kt",
@@ -50,10 +50,10 @@
         "ylcs-adaptation/org.jetbrains.skiko.skiko/src/windowsMain/kotlin/org/jetbrains/skiko/WindowsSkiaLayerDiagnostics.kt": "skiko/src/windowsMain/kotlin/org/jetbrains/skiko/SkiaLayer.windows.kt",
         "ylcs-adaptation/org.jetbrains.skiko.skiko/src/windowsMain/kotlin/org/jetbrains/skiko/WindowRect.kt": "skiko/src/windowsMain/kotlin/org/jetbrains/skiko/SkiaLayer.windows.kt",
         "ylcs-adaptation/org.jetbrains.skiko.skiko/src/windowsMain/kotlin/org/jetbrains/skiko/RendererUserOperationFailure.kt": "skiko/src/windowsMain/kotlin/org/jetbrains/skiko/SkiaLayer.windows.kt",
-        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeMain/kotlin/org/jetbrains/skiko/RenderDelegateFailure.kt": "skiko/src/windowsMain/kotlin/org/jetbrains/skiko/SkiaLayer.windows.kt",
+        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeDesktopMain/kotlin/org/jetbrains/skiko/RenderDelegateFailure.kt": "skiko/src/windowsMain/kotlin/org/jetbrains/skiko/SkiaLayer.windows.kt",
         "ylcs-adaptation/org.jetbrains.skiko.skiko/src/windowsMain/kotlin/org/jetbrains/skiko/Direct3DRenderTargetSize.kt": "skiko/src/windowsMain/kotlin/org/jetbrains/skiko/WindowsDirect3DRenderer.kt",
         "ylcs-adaptation/org.jetbrains.skiko.skiko/src/windowsMain/kotlin/org/jetbrains/skiko/Direct3DCompositionScale.kt": "skiko/src/windowsMain/kotlin/org/jetbrains/skiko/WindowsDirect3DRenderer.kt",
         "ylcs-adaptation/org.jetbrains.skiko.skiko/src/windowsMain/kotlin/org/jetbrains/skiko/WglDevice.kt": "skiko/src/windowsMain/kotlin/org/jetbrains/skiko/WindowsOpenGLRenderer.kt",
-        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeMain/kotlin/org/jetbrains/skia/impl/Native.native.kt": "skiko/src/nativeMain/kotlin/org/jetbrains/skia/impl/Native.native.kt"
+        "ylcs-adaptation/org.jetbrains.skiko.skiko/src/nativeDesktopMain/kotlin/org/jetbrains/skia/impl/Native.native.kt": "skiko/src/nativeMain/kotlin/org/jetbrains/skia/impl/Native.native.kt"
     }
 }

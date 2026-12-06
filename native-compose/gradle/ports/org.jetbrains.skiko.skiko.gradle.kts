@@ -12,6 +12,7 @@ import org.jetbrains.skiko.build.cpp.CompileSkikoCppTask
 import org.jetbrains.skiko.build.cpp.StripCoffDirectivesTask
 import org.jetbrains.skiko.build.utils.Arch
 import org.jetbrains.skiko.build.utils.OS
+import java.util.Properties
 
 buildscript {
     repositories { mavenCentral() }
@@ -72,6 +73,18 @@ if (dokkaBuild || (publishKar && HostManager.host.name == "macos_arm64")) {
 
 // Configure source roots after upstream has registered every platform task.
 extensions.configure<KotlinMultiplatformExtension> {
+    val compilerProfile = Properties().apply {
+        nativeComposeDirectory.parentFile.resolve("gradle.properties").inputStream().use(::load)
+    }
+    compilerOptions.freeCompilerArgs.addAll(compilerProfile.getProperty("rachel.kotlin.compilerArgs").split(','))
+    val upstreamNative = sourceSets.getByName("nativeMain")
+    val upstreamNativeSources = upstreamNative.kotlin.srcDirs
+    upstreamNative.kotlin.setSrcDirs(emptyList<File>())
+    val desktop = sourceSets.maybeCreate("nativeDesktopMain").apply {
+        dependsOn(upstreamNative)
+        // NativePointer and its upstream callers must be compiled in the same fragment.
+        kotlin.srcDirs(upstreamNativeSources)
+    }
     sourceSets.configureEach {
         // Cocoa forward declarations belong to the macOS platform fragment.
         // macosArm64 is the only supported macOS target; use its leaf as the source root.
@@ -80,7 +93,7 @@ extensions.configure<KotlinMultiplatformExtension> {
             val directory = adaptationDirectory.resolve("src/${if (name == "macosArm64Main") "macosMain" else name}/kotlin")
             if (name == "macosArm64Main") kotlin.srcDir(project.file("src/macosMain/kotlin"))
             if (directory.isDirectory) kotlin.srcDir(directory)
-            if (name == "nativeMain") kotlin.srcDir(adaptationDirectory.resolve("src/nativeDesktopMain/kotlin"))
+            if (name in setOf("windowsMain", "linuxMain", "macosArm64Main")) dependsOn(desktop)
         }
     }
 }
@@ -91,7 +104,7 @@ tasks.withType<CompileSkikoCppTask>().configureEach {
         name.contains("Linux") -> "linuxMain"
         else -> "macosMain"
     }
-    for (sourceSet in listOf("nativeMain", platformSourceSet)) {
+    for (sourceSet in listOf("nativeDesktopMain", platformSourceSet)) {
         val directory = adaptationDirectory.resolve("src/$sourceSet/cpp")
         if (directory.isDirectory) {
             sourceRoots.add(layout.dir(provider { directory }))
@@ -152,7 +165,7 @@ kotlin.targets.withType<KotlinNativeTarget>().configureEach {
     }
     val sdlLibraryDirectory = if (sdlHost == "mingw_x64") layout.buildDirectory.dir("nativeBridges/strippedCoff/windows-x64").get().asFile else sdlSdk.resolve("lib")
     val output = layout.buildDirectory.file("cinterop/sdl-$name.def")
-    val definition = adaptationDirectory.resolve("src/nativeMain/cinterop/sdl.def")
+    val definition = adaptationDirectory.resolve("src/nativeDesktopMain/cinterop/sdl.def")
     val writeDefinition = tasks.register("writeSdlDef${name.replaceFirstChar(Char::uppercase)}") {
         if (!dokkaBuild) dependsOn(prepareSdl)
         inputs.file(definition)
@@ -188,7 +201,7 @@ kotlin.targets.withType<KotlinNativeTarget>().configureEach {
 tasks.withType<AbstractArchiveTask>().configureEach {
     if (name == "sourcesJar" || name.endsWith("SourcesJar")) {
         dependsOn(prepareSdl)
-        from(adaptationDirectory.resolve("src/nativeMain/cinterop")) { into("nativeInterop/cinterop") }
+        from(adaptationDirectory.resolve("src/nativeDesktopMain/cinterop")) { into("nativeInterop/cinterop") }
         from(generation.resolve("sdl/source/LICENSE.txt")) {
             into("META-INF/licenses")
             rename { "SDL.txt" }

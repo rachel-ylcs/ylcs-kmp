@@ -175,12 +175,9 @@ jobs:
     name: Build Desktop
     needs: changes
     if: ${{ needs.changes.outputs.desktop == 'true' }}
-    strategy:
-      matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
     uses: ./.github/workflows/gradle-build.yml
     with:
-      runner: ${{ matrix.os }}
+      runner: ubuntu-latest
       task: ylcs-app:desktop-app:desktopJar
       submodules: recursive
       gtk: true
@@ -267,8 +264,10 @@ jobs:
 
       - name: Setup OpenHarmony Kotlin/Native Toolchain
         uses: ./.github/actions/setup-open-harmony
+        with:
+          application-cache: 'true'
 
       - name: Compile and link the OpenHarmony ARM64 debug application
         run: |
-          bash ./gradlew :ylcs-app:harmony-app:linkDebugSharedOhosArm64 \
-            --no-daemon --build-cache --console=plain --max-workers=1
+          bash ./gradlew -Prachel.native.compose=false -Prachel.harmony=true :ylcs-app:harmony-app:linkDebugSharedOhosArm64 \
+            --no-daemon --build-cache --console=plain --max-workers=2

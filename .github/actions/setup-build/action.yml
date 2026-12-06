@@ -17,6 +17,9 @@ inputs:
   native-tools:
     description: Install desktop Native development tools and restore the compiled SDL SDK.
     default: 'false'
+  native-compose:
+    description: Prepare Native Compose sources for documentation or publishing
+    default: 'false'
 
 outputs:
   native-generation:
@@ -86,6 +89,7 @@ runs:
         export-path-to-vs: VS_PATH
 
     - name: Restore Native Compose Dependencies
+      if: inputs.native-tools == 'true' || inputs.native-compose == 'true'
       id: native-sources
       uses: ./.github/actions/setup-native
       with:

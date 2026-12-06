@@ -26,7 +26,7 @@ jobs:
           android: 'true'
 
       - name: Build
-        run: ./gradlew ylcs-app:android-app:androidPublish
+        run: ./gradlew -Prachel.native.compose=false -Prachel.harmony=false ylcs-app:android-app:androidPublish
 
       - name: Upload
         uses: actions/upload-artifact@v7
@@ -53,7 +53,7 @@ jobs:
       - name: Get Release Version
         id: version
         run: |
-          ./gradlew :ylcs-app:app:portal:appGenVersionConfig
+          ./gradlew -Prachel.native.compose=false -Prachel.harmony=false :ylcs-app:app:portal:appGenVersionConfig
           cat ylcs-app/app/portal/build/app-version.properties >> "$GITHUB_OUTPUT"
 
       - name: Build
@@ -84,7 +84,7 @@ jobs:
         uses: ./.github/actions/setup-build
 
       - name: Build
-        run: ./gradlew :ylcs-app:web-app:webPublish
+        run: ./gradlew -Prachel.native.compose=false -Prachel.harmony=false :ylcs-app:web-app:webPublish
 
       - name: Upload
         uses: actions/upload-artifact@v7
@@ -107,7 +107,7 @@ jobs:
         uses: ./.github/actions/setup-build
 
       - name: Build
-        run: ./gradlew ylcs-app:server:serverPublish
+        run: ./gradlew -Prachel.native.compose=false -Prachel.harmony=false ylcs-app:server:serverPublish
 
       - name: Upload
         uses: actions/upload-artifact@v7

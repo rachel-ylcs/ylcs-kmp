@@ -21,7 +21,7 @@ jobs:
         uses: ./.github/actions/setup-build
 
       - name: Build
-        run: ./gradlew :ylcs-app:web-app:webArtifact
+        run: ./gradlew -Prachel.native.compose=false -Prachel.harmony=false :ylcs-app:web-app:webArtifact
 
       - name: Upload Web Application
         uses: actions/upload-artifact@v7

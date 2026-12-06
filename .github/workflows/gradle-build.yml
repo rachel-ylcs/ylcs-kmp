@@ -75,7 +75,7 @@ jobs:
         if: ${{ runner.os != 'Linux' || !inputs.virtual-display }}
         env:
           GRADLE_TASK: ${{ inputs.task }}
-        run: ./gradlew "${{ runner.os == 'Windows' && '$env:GRADLE_TASK' || '$GRADLE_TASK' }}"
+        run: ./gradlew "${{ runner.os == 'Windows' && '$env:GRADLE_TASK' || '$GRADLE_TASK' }}" '-Prachel.native.compose=${{ inputs.native-tools }}' '-Prachel.harmony=false'
 
       - name: Build with Virtual Display
         if: ${{ runner.os == 'Linux' && inputs.virtual-display }}
@@ -84,7 +84,7 @@ jobs:
           GRADLE_TASK: ${{ inputs.task }}
           SKIKO_RENDER_API: SOFTWARE_FAST
         # AOT training launches the desktop app and needs an X11 display.
-        run: xvfb-run --auto-servernum --server-args="-screen 0 1280x800x24" ./gradlew "$GRADLE_TASK"
+        run: xvfb-run --auto-servernum --server-args="-screen 0 1280x800x24" ./gradlew "$GRADLE_TASK" '-Prachel.native.compose=${{ inputs.native-tools }}' '-Prachel.harmony=false'
 
       - name: Upload Application
         if: ${{ inputs.artifact-path != '' }}

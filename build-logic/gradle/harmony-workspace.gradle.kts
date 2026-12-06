@@ -388,13 +388,6 @@ subprojects {
                     parent = sourceSets.create("${sourceSet}Main") {
                         dependsOn(parent)
                         kotlin.srcDir(source)
-                        if (project.name == "ktor-utils" && sourceSet == "posix") {
-                            kotlin.exclude("io/ktor/util/ContentEncodersNative.kt")
-                        }
-                        if (project.name == "ktor-network-tls" && sourceSet == "nonJvm") {
-                            kotlin.exclude("io/ktor/network/tls/TLSClientSession.nonJvm.kt", "io/ktor/network/tls/TLSConfig.nonJvm.kt",
-                                "io/ktor/network/tls/TLSConfigBuilder.nonJvm.kt")
-                        }
                     }
                 }
             }
@@ -460,7 +453,7 @@ subprojects {
             }
             var upstream = sourceSets.getByName("commonMain") {
                 if (module == "animation-graphics") {
-                    kotlin.srcDir(adaptationRoot.resolve("org.jetbrains.compose.animation.animation-graphics/src/commonMain/kotlin"))
+                    kotlin.srcDir(adaptationRoot.resolve("org.jetbrains.compose.animation.animation-graphics/src/adaptationMain/kotlin"))
                 }
                 dependencies {
                     val apiProjects = apiDependencies[module].orEmpty()
@@ -489,10 +482,16 @@ subprojects {
                         kotlin.exclude("androidx/compose/material3/CalendarLocale.nonJvm.kt")
                     }
                     if (module == "components-resources" && name == "nativeMain") {
-                        kotlin.exclude("org/jetbrains/compose/resources/ResourceLock.native.kt",
-                            "org/jetbrains/compose/resources/vector/xmldom/DomXmlParser.kt")
-                        kotlin.srcDir(adaptationRoot.resolve("org.jetbrains.compose.components.components-resources/src/harmonyNativeMain/kotlin"))
+                        adaptation?.let { kotlin.srcDir(it.resolve("src/adaptationMain/kotlin")) }
                     }
+                }
+            }
+            val shared = adaptation?.resolve("src/adaptationMain/kotlin")
+            if (module !in setOf("animation-graphics", "components-resources") && shared?.isDirectory == true) {
+                val parent = upstream
+                upstream = sourceSets.create("adaptationMain") {
+                    dependsOn(parent)
+                    kotlin.srcDir(shared)
                 }
             }
             sourceSets.getByName("harmonyMain") {

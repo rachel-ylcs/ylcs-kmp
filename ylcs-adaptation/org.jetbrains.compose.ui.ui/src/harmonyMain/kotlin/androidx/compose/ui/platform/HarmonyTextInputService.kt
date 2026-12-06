@@ -5,10 +5,6 @@ package androidx.compose.ui.platform
 
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.text.input.*
-import cnames.structs.InputMethod_AttachOptions
-import cnames.structs.InputMethod_InputMethodProxy
-import cnames.structs.InputMethod_TextConfig
-import cnames.structs.InputMethod_TextEditorProxy
 import kotlinx.cinterop.*
 import kotlinx.coroutines.awaitCancellation
 import platform.harmony.inputmethod.*
@@ -114,7 +110,7 @@ internal class HarmonyTextInputService : PlatformTextInputService {
             active.onKeyboardStatus = { keyboardRequested = it }
             editors[nativeEditor] = active
             val input = memScoped {
-                val out = alloc<CPointerVar<InputMethod_InputMethodProxy>>()
+                val out = alloc<HarmonyInputMethodHandleVar>()
                 out.value = null
                 val status = OH_InputMethodController_Attach(nativeEditor, options, out.ptr)
                 if (reportImeStatus("attach editor", status)) out.value else null
@@ -151,9 +147,9 @@ internal class HarmonyTextInputService : PlatformTextInputService {
     }
 
     private class Attachment(
-        val editor: CPointer<InputMethod_TextEditorProxy>,
-        val input: CPointer<InputMethod_InputMethodProxy>,
-        val options: CPointer<InputMethod_AttachOptions>,
+        val editor: HarmonyInputTextEditorHandle,
+        val input: HarmonyInputMethodHandle,
+        val options: HarmonyInputAttachOptionsHandle,
     )
 }
 
@@ -167,7 +163,7 @@ private class HarmonyTextEditor(
     var onKeyboardStatus: (Boolean) -> Unit = {}
     val isPassword = options.keyboardType == KeyboardType.Password || options.keyboardType == KeyboardType.NumberPassword
 
-    fun configure(config: CPointer<InputMethod_TextConfig>) {
+    fun configure(config: HarmonyInputTextConfigHandle) {
         val selection = value().selection
         OH_TextConfig_SetInputType(config, when (options.keyboardType) {
             KeyboardType.Number -> IME_TEXT_INPUT_TYPE_NUMBER
@@ -254,15 +250,15 @@ private class HarmonyTextEditor(
 }
 
 // The SDK runs all registered callbacks on the thread that owns the Compose scene.
-private val editors = mutableMapOf<CPointer<InputMethod_TextEditorProxy>, HarmonyTextEditor>()
+private val editors = mutableMapOf<HarmonyInputTextEditorHandle, HarmonyTextEditor>()
 
-private fun releaseEditor(editor: CPointer<InputMethod_TextEditorProxy>, options: CPointer<InputMethod_AttachOptions>) {
+private fun releaseEditor(editor: HarmonyInputTextEditorHandle, options: HarmonyInputAttachOptionsHandle) {
     editors.remove(editor)
     OH_TextEditorProxy_Destroy(editor)
     OH_AttachOptions_Destroy(options)
 }
 
-private fun registerEditorCallbacks(editor: CPointer<InputMethod_TextEditorProxy>): Boolean {
+private fun registerEditorCallbacks(editor: HarmonyInputTextEditorHandle): Boolean {
     val statuses: List<InputMethod_ErrorCode> = [
         OH_TextEditorProxy_SetCallbackInMainThread(editor, true),
         OH_TextEditorProxy_SetGetTextConfigFunc(editor, staticCFunction { proxy, config ->
@@ -333,13 +329,13 @@ private fun readImeText(text: CPointer<UShortVar>?, length: ULong): String? {
     return CharArray(length.toInt()) { text[it].toInt().toChar() }.concatToString()
 }
 
-private fun copyEditorText(proxy: CPointer<InputMethod_TextEditorProxy>?, before: Boolean, count: Int, buffer: CPointer<UShortVar>?, length: CPointer<ULongVar>?) {
+private fun copyEditorText(proxy: HarmonyInputTextEditorHandle?, before: Boolean, count: Int, buffer: CPointer<UShortVar>?, length: CPointer<ULongVar>?) {
     if (length == null) return
     length.pointed.value = 0uL
     if (buffer != null) withEditor(proxy) { length.pointed.value = copySurroundingText(before, count, buffer) }
 }
 
-private inline fun withEditor(proxy: CPointer<InputMethod_TextEditorProxy>?, action: HarmonyTextEditor.() -> Unit) {
+private inline fun withEditor(proxy: HarmonyInputTextEditorHandle?, action: HarmonyTextEditor.() -> Unit) {
     val editor = editors[proxy] ?: return
     try {
         action(editor)

@@ -26,7 +26,7 @@ jobs:
       - name: Build Web Examples
         run: |
           mkdir -p ylcs-docs/docs/overrides
-          ./gradlew :ylcs-app:gallery:galleryPublish :ylcs-app:modern-screen:modernScreenPublish \
+          ./gradlew -Prachel.native.compose=false -Prachel.harmony=false :ylcs-app:gallery:galleryPublish :ylcs-app:modern-screen:modernScreenPublish \
             --max-workers=2 --console=plain --stacktrace \
             '-Dorg.gradle.jvmargs=-Xmx3g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED' \
             -Pkotlin.compiler.execution.strategy=in-process
@@ -53,11 +53,12 @@ jobs:
         uses: ./.github/actions/setup-build
         with:
           android: 'true'
+          native-compose: 'true'
 
       - name: Build Dokka
         run: |
           mkdir -p ylcs-docs/docs/overrides
-          ./gradlew :ylcs-module:dokka:dokkaGeneratePublicationHtml \
+          ./gradlew -Prachel.native.compose=true -Prachel.harmony=false :ylcs-module:dokka:dokkaGeneratePublicationHtml \
             -Prachel.dokka=true --max-workers=1 --console=plain --stacktrace
 
       - name: Upload API Documentation

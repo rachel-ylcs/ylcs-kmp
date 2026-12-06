@@ -7,6 +7,7 @@ linkerOpts = -lnative_window -lnative_buffer -lnative_vsync -lEGL -lGLESv3
 ---
 #include <errno.h>
 #include <poll.h>
+typedef struct OH_NativeBuffer *HarmonyNativeBufferHandle;
 static inline int harmonyWaitForBuffer(int fd) {
     if (fd < 0) return 0;
     struct pollfd fence = {fd, POLLIN, 0};

@@ -5,17 +5,15 @@ package androidx.compose.ui.platform
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
-import cnames.structs.OH_NativeXComponent
-import cnames.structs.OH_NativeXComponent_KeyEvent
 import kotlinx.cinterop.*
 import platform.harmony.ui.*
 
 internal class HarmonyHardwareKeyboard(private val dispatch: (KeyEvent) -> Boolean) : AutoCloseable {
-    private var component: CPointer<OH_NativeXComponent>? = null
+    private var component: HarmonyXComponentHandle? = null
     private var leftMeta = false
     private var rightMeta = false
 
-    fun attach(component: CPointer<OH_NativeXComponent>) {
+    fun attach(component: HarmonyXComponentHandle) {
         if (this.component == component) return
         check(component !in keyboards) { "The XComponent already has a Compose keyboard handler" }
         check(OH_NativeXComponent_RegisterKeyEventCallbackWithResult(component, staticCFunction(::onHardwareKey)) == 0) {
@@ -40,8 +38,8 @@ internal class HarmonyHardwareKeyboard(private val dispatch: (KeyEvent) -> Boole
         rightMeta = false
     }
 
-    fun dispatchNativeEvent(component: CPointer<OH_NativeXComponent>): Boolean = memScoped {
-        val event = alloc<CPointerVar<OH_NativeXComponent_KeyEvent>>()
+    fun dispatchNativeEvent(component: HarmonyXComponentHandle): Boolean = memScoped {
+        val event = alloc<HarmonyXComponentKeyEventHandleVar>()
         val action = alloc<OH_NativeXComponent_KeyActionVar>()
         val code = alloc<OH_NativeXComponent_KeyCodeVar>()
         if (OH_NativeXComponent_GetKeyEvent(component, event.ptr) != 0 ||
@@ -71,14 +69,14 @@ internal class HarmonyHardwareKeyboard(private val dispatch: (KeyEvent) -> Boole
 }
 
 // XComponent callbacks and scene lifetime operations run on the UI thread.
-private val keyboards = mutableMapOf<CPointer<OH_NativeXComponent>, HarmonyHardwareKeyboard>()
+private val keyboards = mutableMapOf<HarmonyXComponentHandle, HarmonyHardwareKeyboard>()
 
 @Suppress("UNUSED_PARAMETER")
-private fun onHardwareKey(component: CPointer<OH_NativeXComponent>?, window: COpaquePointer?): Boolean =
+private fun onHardwareKey(component: HarmonyXComponentHandle?, window: COpaquePointer?): Boolean =
     component?.let { keyboards[it]?.dispatchNativeEvent(it) } == true
 
 @Suppress("UNUSED_PARAMETER")
-private fun onHardwareBlur(component: CPointer<OH_NativeXComponent>?, window: COpaquePointer?) {
+private fun onHardwareBlur(component: HarmonyXComponentHandle?, window: COpaquePointer?) {
     keyboards[component]?.resetModifiers()
 }
 

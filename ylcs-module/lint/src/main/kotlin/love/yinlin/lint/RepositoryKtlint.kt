@@ -21,7 +21,7 @@ internal object RepositoryKtlint {
         val root = File(repositoryPath)
         val reports = File(reportsPath)
         val sources = File(sourceListPath).readLines()
-        check(sources.isNotEmpty()) { "No Kotlin sources found in ylcs-module or ylcs-app" }
+        check(sources.isNotEmpty()) { "No Kotlin sources found in ylcs-module, ylcs-app or ylcs-adaptation" }
 
         val providers = StandardRuleSetProvider().getRuleProviders() + RepositoryKtlintRules.custom
         val ruleIds = providers.map { it.ruleId.value }.toSet() + SUPPRESSION_RULE

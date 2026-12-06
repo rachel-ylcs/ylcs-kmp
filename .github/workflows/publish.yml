@@ -57,7 +57,7 @@ jobs:
 
       - name: Stage owned host KAR fragments
         run: |
-          bash ./gradlew :native-compose:stageNativeRelease --no-configuration-cache --build-cache \
+          bash ./gradlew -Prachel.native.compose=true -Prachel.harmony=false :native-compose:stageNativeRelease --no-configuration-cache --build-cache \
             --max-workers=${{ matrix.workers }} --stacktrace \
             -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process \
             -Prachel.adaptation.publish=true -Pkotlin.allowIncompleteKotlinArchivePublication=true \
@@ -73,7 +73,7 @@ jobs:
       - name: Build Windows Native Libraries
         if: runner.os == 'Windows'
         run: |
-          bash ./gradlew \
+          bash ./gradlew -Prachel.native.compose=false -Prachel.harmony=false \
             :ylcs-module:compose:components:media:buildWindowsNative \
             :ylcs-module:compose:components:webview:buildWindowsNative \
             --no-configuration-cache --build-cache --max-workers=${{ matrix.workers }}
@@ -104,12 +104,13 @@ jobs:
       - uses: ./.github/actions/setup-build
         with:
           android: 'true'
+          native-compose: 'true'
       - uses: actions/setup-node@v7
         with:
           node-version: 'lts/*'
       - name: Stage the framework archive
         run: |
-          bash ./gradlew publishKotlinMultiplatformPublicationToFrameworkBaseRepository \
+          bash ./gradlew -Prachel.native.compose=true -Prachel.harmony=false publishKotlinMultiplatformPublicationToFrameworkBaseRepository \
             -Prachel.adaptation.publish=true "-Padaptation.framework.baseRepository=$PWD/vendor/release/framework-base" \
             --no-configuration-cache --build-cache --max-workers=1
       - uses: actions/upload-artifact@v7
@@ -126,10 +127,10 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-open-harmony
       - name: Prepare the framework's OpenHarmony dependencies
-        run: bash ./gradlew -p open-harmony syncUpstream --no-daemon --build-cache --max-workers=2
+        run: bash ./gradlew -Prachel.native.compose=false -Prachel.harmony=true -p open-harmony syncUpstream --no-daemon --build-cache --max-workers=2
       - name: Stage the OpenHarmony pieces
         run: |
-          bash ./gradlew -p gradle/harmony publishHarmonyFrameworkFragments \
+          bash ./gradlew -Prachel.native.compose=false -Prachel.harmony=true -p gradle/harmony publishHarmonyFrameworkFragments \
             -Prachel.adaptation.publish=true -Prachel.adaptation.framework.fragment=true -x dokkaGeneratePublicationHtml \
             --no-daemon --build-cache --console=plain --max-workers=1
       - uses: actions/upload-artifact@v7
@@ -153,6 +154,7 @@ jobs:
         uses: ./.github/actions/setup-build
         with:
           android: 'true'
+          native-compose: 'true'
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -205,7 +207,7 @@ jobs:
 
       - name: Compile against the assembled Native Maven repository
         run: |
-          bash ./gradlew -p build-logic/verification/kar :global-consumer:verifyReleaseKar \
+          bash ./gradlew -p build-logic/verification/kar -Prachel.native.compose=true -Prachel.harmony=false :global-consumer:verifyReleaseKar \
             -Pkar.platform=native -Pkar.role=release "-Pkar.run=publish-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
             "-Pkar.releaseRepository=$PWD/vendor/release/native" --no-configuration-cache --build-cache --max-workers=1
 
@@ -248,7 +250,7 @@ jobs:
         run: |
           test -s ylcs-module/compose/components/media/build/nativeCpp/windows/lib/librachel_audio.a
           test -s ylcs-module/compose/components/webview/build/nativeCpp/windows/lib/librachel_webview.a
-          bash ./gradlew publishToMavenCentral --no-configuration-cache -Prachel.adaptation.publish=true \
+          bash ./gradlew -Prachel.native.compose=true -Prachel.harmony=false publishToMavenCentral --no-configuration-cache -Prachel.adaptation.publish=true \
             "-Padaptation.framework.complete=$PWD/vendor/release/framework-complete" \
             -x :ylcs-module:compose:components:media:buildWindowsNative \
             -x :ylcs-module:compose:components:webview:buildWindowsNative
