@@ -235,6 +235,10 @@ def merge(directory, jobs, meta):
             if job_result in {"failure", "cancelled"}:
                 item["outcome"] = job_result
             item["status"] = status(item)
+        if key == "harmonyTest" and jobs.get("test-harmony-compile", {}).get("result") == "failure":
+            item["outcome"] = "failure"
+            item["status"] = "error"
+            item["diagnostics"].append("鸿蒙测试交叉编译或链接失败；设备测试无法执行。")
         platforms.append(item)
     return {
         "meta": meta, "platforms": platforms, "diagnostics": diagnostics,

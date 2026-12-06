@@ -35,6 +35,7 @@ abstract class PrepareHarmonyComposeMavenSources @Inject constructor(
                 val sourceSet = path.substringBefore('/')
                 when {
                     path == license -> "LICENSE.txt"
+                    name == "material3" && path == "nonJvmMain/androidx/compose/material3/CalendarLocale.nonJvm.kt" -> null
                     sourceSet.endsWith("Main") && path.endsWith(".kt") -> "src/$sourceSet/kotlin/${path.substringAfter('/')}"
                     else -> null
                 }

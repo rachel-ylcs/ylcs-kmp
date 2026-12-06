@@ -123,7 +123,7 @@ SDK 通过 `repository.rachel.harmony` 配置，当前共享配置位于 [SDK �
 ./gradlew :ylcs-module:build-tool:harmonyTest -Pharmony.target=<HDC设备>
 ```
 
-`harmonyBuild` 准备依赖、编译并链接 Debug ARM64 共享库，不打包 HAP；`harmonyTestCompile` 只交叉编译和链接测试，`harmonyTest` 通过 HDC 在 ARM64 OHOS 设备执行并生成 JUnit XML。运行测试需 Python 3 和 PATH 中的 hdc（也可设置 HDC 环境变量）。CI 的 Test 工作流始终按变更执行测试编译；真实设备测试需可信的自托管 runner（标签 `harmony-arm64`）及仓库变量 `HARMONY_DEVICE_TESTS=true`、`HARMONY_TEST_TARGET`，未配置时明确跳过设备测试。ReleaseHarmony 的 Linux HAP 构建要求仓库变量 `DEVECO_CLI_URL` 和 `DEVECO_CLI_SHA256` 指定与 SDK 匹配的官方 DevEco CLI 归档及校验值；输出无签名 HAP。
+`harmonyBuild` 准备依赖、编译并链接 Debug ARM64 共享库，不打包 HAP；`harmonyTestCompile` 只交叉编译和链接测试，`harmonyTest` 通过 HDC 在 ARM64 OHOS 设备执行并生成 JUnit XML。运行测试需 Python 3 和 PATH 中的 hdc（也可设置 HDC 环境变量）。CI 的 Test 工作流始终按变更执行测试编译；真实设备测试需可信的自托管 runner（标签 `harmony-arm64`）及仓库变量 `HARMONY_DEVICE_TESTS=true`、`HARMONY_TEST_TARGET`，未配置时明确跳过设备测试。ReleaseHarmony 的 Linux HAP 构建要求仓库变量 `DEVECO_CLI_URL` 和 `DEVECO_CLI_SHA256` 指定与 SDK 匹配的官方 DevEco CLI 归档及校验值；输出无签名 HAP。当前 `harmony-app` 仍是 `CounterContent` 渲染示例，尚未连接完整业务 Portal；构建或发布此 HAP 不等于完整业务应用已移植。更新适配源码过滤规则后，先执行 `./gradlew -p open-harmony syncUpstream`（需要 HAP 或 Compose 链接时执行 `prepareComposeRuntime`），再重新同步 IDEA 的 Gradle 模型。
 
 模板提供 `harmonyRunDebug`、`harmonyRunRelease` 和 `harmonyPublish`。前两项使用 `-Pharmony.target=<HDC 设备>` 启动设备上的应用。发布任务将 Release 无签名 HAP 写到 `outputs/`。
 

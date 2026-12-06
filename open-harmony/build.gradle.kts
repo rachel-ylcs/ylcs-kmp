@@ -76,6 +76,12 @@ if (sdk != null) {
         repository.set("ktorio/ktor")
         tag.set(ktorVersion)
         sourceTrees.set(ktorModules)
+        excludedSources.set(listOf(
+            "**/ktor-utils/posix/src/io/ktor/util/ContentEncodersNative.kt",
+            "**/ktor-network-tls/nonJvm/src/io/ktor/network/tls/TLSClientSession.nonJvm.kt",
+            "**/ktor-network-tls/nonJvm/src/io/ktor/network/tls/TLSConfig.nonJvm.kt",
+            "**/ktor-network-tls/nonJvm/src/io/ktor/network/tls/TLSConfigBuilder.nonJvm.kt",
+        ))
         patch.fileValue(adaptationPatch("io.ktor.ktor-utils", "ktor-ohos-arm64"))
         destination.fileValue(harmonyVendor.resolve("ktor-sources/$ktorVersion"))
         repositoryDirectory.fileValue(repositoryRoot)
@@ -124,6 +130,10 @@ if (sdk != null) {
         tag.set("v$cmp")
         sparsePaths.set(listOf(composeResourcesTree))
         sourceTrees.set(listOf(composeResourcesTree, "LICENSE.txt"))
+        excludedSources.set(listOf(
+            "$composeResourcesTree/src/nativeMain/kotlin/org/jetbrains/compose/resources/ResourceLock.native.kt",
+            "$composeResourcesTree/src/nativeMain/kotlin/org/jetbrains/compose/resources/vector/xmldom/DomXmlParser.kt",
+        ))
         destination.fileValue(harmonyVendor.resolve("compose-resources-sources/$cmp"))
         repositoryDirectory.fileValue(repositoryRoot)
         offlineMode.set(offline)
@@ -138,6 +148,13 @@ if (sdk != null) {
         tag.set("v$cmp")
         sparsePaths.set(composeTrees)
         sourceTrees.set(composeTrees + "LICENSE.txt")
+        excludedSources.set(listOf(
+            "**/foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/KeyEventHelpers.native.kt",
+            "**/foundation/src/nativeMain/kotlin/androidx/compose/foundation/text/contextmenu/internal/ProvideDefaultPlatformTextContextMenuProviders.native.kt",
+            "**/foundation/src/skikoMain/kotlin/androidx/compose/foundation/content/MediaType.skiko.kt",
+            "**/foundation/src/skikoMain/kotlin/androidx/compose/foundation/content/TransferableContent.skiko.kt",
+            "**/foundation/src/skikoMain/kotlin/androidx/compose/foundation/content/internal/ReceiveContentDragAndDropNode.skiko.kt",
+        ))
         patch.fileValue(adaptationPatch("org.jetbrains.compose.ui.ui", "compose-ui-ohos-arm64"))
         destination.fileValue(harmonyVendor.resolve("compose-ui-sources/$cmp"))
         repositoryDirectory.fileValue(repositoryRoot)
@@ -358,6 +375,7 @@ abstract class PrepareGitSources @Inject constructor(
     @get:Input abstract val tag: Property<String>
     @get:Input abstract val sourceTrees: ListProperty<String>
     @get:Input abstract val sparsePaths: ListProperty<String>
+    @get:Input abstract val excludedSources: ListProperty<String>
     @get:InputFile @get:Optional @get:PathSensitive(PathSensitivity.NONE) abstract val patch: RegularFileProperty
     @get:Internal abstract val repositoryDirectory: DirectoryProperty
     @get:Internal abstract val offlineMode: Property<Boolean>
@@ -365,6 +383,7 @@ abstract class PrepareGitSources @Inject constructor(
 
     init {
         sparsePaths.convention(emptyList())
+        excludedSources.convention(emptyList())
     }
 
     @TaskAction
@@ -381,7 +400,7 @@ abstract class PrepareGitSources @Inject constructor(
         if (!patch.isPresent) {
             Files.deleteIfExists(marker.toPath())
             files.sync {
-                from(archives.zipTree(archive))
+                from(archives.zipTree(archive)) { exclude(excludedSources.get()) }
                 into(destination)
             }
             marker.writeText("$commit\n")
@@ -397,7 +416,7 @@ abstract class PrepareGitSources @Inject constructor(
         }
         Files.deleteIfExists(marker.toPath())
         files.sync {
-            from(source)
+            from(source) { exclude(excludedSources.get()) }
             into(destination)
         }
         marker.writeText("$commit\n")
