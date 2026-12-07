@@ -1,8 +1,15 @@
-import { Configuration, UIAbility } from '@kit.AbilityKit';
+import { common, Configuration, UIAbility, Want, AbilityConstant } from '@kit.AbilityKit';
 import { window } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
+export interface ComposeApplicationBridge {
+    createApplication(context: common.UIAbilityContext): void;
+    destroyApplication(): void;
+    notifyMemoryPressure(): void;
+}
+
 export abstract class ComposeAbility extends UIAbility {
+    protected abstract readonly composeApplication: ComposeApplicationBridge;
     private readonly composeStorage: LocalStorage = new LocalStorage();
     private mainWindow?: window.Window;
     private avoidAreaRevision: number = 0;
@@ -16,6 +23,18 @@ export abstract class ComposeAbility extends UIAbility {
     }
 
     protected onContentLoaded(_window: window.Window): void {}
+
+    onCreate(_want: Want, _launchParam: AbilityConstant.LaunchParam): void {
+        this.composeApplication.createApplication(this.context);
+    }
+
+    onDestroy(): void {
+        this.composeApplication.destroyApplication();
+    }
+
+    onMemoryLevel(_level: AbilityConstant.MemoryLevel): void {
+        this.composeApplication.notifyMemoryPressure();
+    }
 
     onWindowStageCreate(windowStage: window.WindowStage): void {
         const page = this.getContentPage();

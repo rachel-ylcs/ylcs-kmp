@@ -6,6 +6,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.LocalSystemTheme
 import androidx.compose.ui.asComposeSystemTheme
+import androidx.compose.ui.draganddrop.DragAndDropEvent
+import androidx.compose.ui.draganddrop.DragAndDropTransferData
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.isFinite
 import androidx.compose.ui.graphics.SkiaCanvasHolder
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.scene.CanvasLayersComposeScene
@@ -163,6 +167,26 @@ class HarmonyComposeScene(
 
     fun sendTouch(event: PointerEventType, pointers: List<ComposeScenePointer>, timeMillis: Long) {
         if (!closed) scene.sendPointerEvent(event, pointers, timeMillis = timeMillis)
+    }
+
+    /** Dispatches a drop at surface-local pixel coordinates. Files must be readable local paths. */
+    fun dispatchDrop(position: Offset, data: DragAndDropTransferData): Boolean {
+        if (closed || (!data.hasText && !data.hasFiles)) return false
+        val size = info.containerSize
+        if (!position.isFinite || position.x < 0 || position.y < 0 || position.x >= size.width || position.y >= size.height) return false
+        scene.measureAndLayout()
+        val event = DragAndDropEvent(data, position)
+        val target = scene.rootDragAndDropNode
+        if (!target.acceptDragAndDropTransfer(event)) return false
+        try {
+            target.onStarted(event)
+            target.onEntered(event)
+            target.onMoved(event)
+            return target.onDrop(event)
+        }
+        finally {
+            target.onEnded(event)
+        }
     }
 
     @OptIn(ExperimentalForeignApi::class)

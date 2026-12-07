@@ -17,6 +17,7 @@ plugins {
 rachel {
     multiplatform {
         nativeDesktopTarget = true
+        harmonyTarget = true
 
         sources {
             commonMain {
@@ -62,6 +63,8 @@ rachel {
             }
 
             iosMain(skikoMain)
+
+            harmonyMain(skikoMain)
 
             desktopMain(skikoMain)
 

@@ -1,18 +1,19 @@
 @file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
 
-package love.yinlin.foundation.picker
+package love.yinlin.foundation
 
 import kotlinx.cinterop.*
 import kotlinx.io.IOException
 import platform.harmony.napi.*
 
-internal class PickerNapi(val env: napi_env) {
+@ExperimentalForeignApi
+class HarmonyNapi(val env: napi_env) {
     fun checkStatus(status: napi_status) {
         if (status == napi_ok) return
         if (status == napi_pending_exception) memScoped {
             napi_get_and_clear_last_exception(env, alloc<napi_valueVar>().ptr)
         }
-        throw IOException("OpenHarmony Picker Node-API operation failed: $status")
+        throw IOException("OpenHarmony Node-API operation failed: $status")
     }
 
     inline fun value(action: (CPointer<napi_valueVar>) -> napi_status): napi_value = memScoped {

@@ -12,8 +12,10 @@ import kotlinx.io.Source
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.extension.catchingError
 import love.yinlin.extension.catchingNull
+import love.yinlin.foundation.HarmonyNapi
 import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.io.Sources
+import love.yinlin.uri.HarmonyFileUri
 import love.yinlin.uri.ImplicitUri
 import platform.harmony.napi.*
 import kotlin.concurrent.Volatile
@@ -38,7 +40,7 @@ actual class Picker actual constructor(private val context: PlatformContextProvi
                 catchingError {
                     if (count.value == 0UL) request.complete(null)
                     else {
-                        val js = PickerNapi(env)
+                        val js = HarmonyNapi(env)
                         val result = checkNotNull(argument.value)
                         val array = if (pictures) js.property(result, "photoUris") else result
                         request.complete(js.readStrings(array).takeIf { it.isNotEmpty() })
@@ -59,7 +61,7 @@ actual class Picker actual constructor(private val context: PlatformContextProvi
         Coroutines.dispatchUI { pending?.let { requests.remove(it)?.cancel() } }
     }
 
-    private suspend fun select(limit: Int, extensions: List<String> = [], filename: String? = null, pictures: Boolean = false): List<HarmonyPickerUri>? = mutex.withLock {
+    private suspend fun select(limit: Int, extensions: List<String> = [], filename: String? = null, pictures: Boolean = false): List<HarmonyFileUri>? = mutex.withLock {
         Coroutines.main {
             check(!closed) { "Picker is closed" }
             val ability = context.ability ?: return@main null
@@ -69,7 +71,7 @@ actual class Picker actual constructor(private val context: PlatformContextProvi
             pending = id
             try {
                 ability.withContext { env, abilityContext ->
-                    val js = PickerNapi(env)
+                    val js = HarmonyNapi(env)
                     val module = js.module(if (pictures) "@ohos.file.photoAccessHelper" else "@ohos.file.picker")
                     val picker = js.construct(js.property(module, if (pictures) "PhotoViewPicker" else "DocumentViewPicker"), abilityContext)
                     val options = js.objectValue()
@@ -98,7 +100,7 @@ actual class Picker actual constructor(private val context: PlatformContextProvi
                 val paths = request.await() ?: return@main null
                 if (context.ability !== ability) return@main null
                 check(paths.size <= limit) { "Too many selected files" }
-                paths.map { HarmonyPickerUri(ability, it) }
+                paths.map { HarmonyFileUri(ability, it) }
             }
             finally {
                 requests.remove(id)
@@ -151,7 +153,7 @@ actual class Picker actual constructor(private val context: PlatformContextProvi
         select(1, filters([mimeType], [filter]), filename)?.firstOrNull()
 
     private suspend fun prepareSave(filename: String, mimeType: String): Pair<Any, Sink>? {
-        val target = savePath(filename, mimeType, "*.*") as? HarmonyPickerUri ?: return null
+        val target = savePath(filename, mimeType, "*.*") as? HarmonyFileUri ?: return null
         return target to target.sink()
     }
 
@@ -160,6 +162,6 @@ actual class Picker actual constructor(private val context: PlatformContextProvi
     actual suspend fun actualSave(filename: String, origin: Any, sink: Sink) = sink.flush()
 
     actual suspend fun cleanSave(origin: Any, result: Boolean) {
-        if (!result) (origin as HarmonyPickerUri).delete()
+        if (!result) (origin as HarmonyFileUri).delete()
     }
 }

@@ -134,6 +134,8 @@ class AdaptationModules(private val settings: Settings) {
 
     private fun sourceTargets(folder: File): List<String> {
         val desktop = mapOf("windowsMain" to "mingw_x64", "linuxMain" to "linux_x64", "macosMain" to "macos_arm64")
+        val declaration = folder.resolve("build.gradle.kts").takeIf(File::isFile)?.readText().orEmpty()
+        val declaresHarmony = Regex("""(?m)^\s*harmony\(\)\s*$""").containsMatchIn(declaration)
         if (folder.resolve("src/adaptationMain").isDirectory) return desktop.values.toList() + "ohos_arm64"
         val leaves = desktop.filterKeys { folder.resolve("src/$it").isDirectory }.values.toList()
         val native = when {
@@ -142,7 +144,7 @@ class AdaptationModules(private val settings: Settings) {
             folder.resolve("patch/native").isDirectory -> desktop.values.toList()
             else -> emptyList()
         }
-        val harmony = if (folder.resolve("src/harmonyMain").isDirectory || folder.resolve("patch/harmony").isDirectory) listOf("ohos_arm64") else emptyList()
+        val harmony = if (declaresHarmony || folder.resolve("src/harmonyMain").isDirectory || folder.resolve("patch/harmony").isDirectory) listOf("ohos_arm64") else emptyList()
         if (native.isNotEmpty() || harmony.isNotEmpty()) return native + harmony
         return if (folder.resolve("src/nativeMain").isDirectory || folder.resolve("patch/common").isDirectory) {
             desktop.values.toList() + "ohos_arm64"

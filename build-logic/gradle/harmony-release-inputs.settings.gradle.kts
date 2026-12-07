@@ -4,6 +4,16 @@ fun version(key: String) = checkNotNull(Regex("""(?m)^$key\s*=\s*"([^"]+)"\s*$""
     "Cannot read the $key version from libs.versions.toml"
 }.groupValues[1]
 
+val libraries = catalog.substringAfter("[libraries]").substringBefore("[bundles]")
+fun pinnedVersion(coordinate: String): String {
+    val artifact = Regex.escape(coordinate)
+    val entry = checkNotNull(Regex("""(?m)^\s*[^#\r\n=]+\s*=\s*\{[^\r\n]*\bmodule\s*=\s*"$artifact"[^\r\n]*\}""").find(libraries)) {
+        "Declare the pinned upstream coordinate $coordinate in libs.versions.toml"
+    }.value
+    return Regex("""\bversion\.ref\s*=\s*"([^"]+)"""").find(entry)?.groupValues?.get(1)?.let(::version)
+        ?: checkNotNull(Regex("""\bversion\s*=\s*"([^"]+)"""").find(entry)) { "Pin $coordinate to an upstream version" }.groupValues[1]
+}
+
 val androidx = mapOf(
     "androidx.annotation:annotation" to version("annotation"),
     "androidx.collection:collection" to version("collection"),
@@ -12,7 +22,7 @@ val androidx = mapOf(
     "androidx.compose.runtime:runtime-annotation" to version("cmp"),
     "androidx.compose.runtime:runtime" to version("cmp"),
     "androidx.compose.runtime:runtime-saveable" to version("cmp"),
-    "androidx.compose.runtime:runtime-retain" to version("cmp"),
+    "androidx.compose.runtime:runtime-retain" to pinnedVersion("androidx.compose.runtime:runtime-retain"),
     "androidx.lifecycle:lifecycle-common" to version("lifecycle"),
     "androidx.lifecycle:lifecycle-runtime" to version("lifecycle"),
     "androidx.lifecycle:lifecycle-viewmodel" to version("lifecycle"),
@@ -77,16 +87,6 @@ val builtIn = androidx +
 val aliases = listOf("runtime", "runtime-saveable").associate { artifact ->
     "org.jetbrains.compose.runtime:$artifact" to (version("cmp") to "androidx.compose.runtime:$artifact")
 }
-val libraries = catalog.substringAfter("[libraries]").substringBefore("[bundles]")
-fun pinnedVersion(coordinate: String): String {
-    val artifact = Regex.escape(coordinate)
-    val entry = checkNotNull(Regex("""(?m)^\s*[^#\r\n=]+\s*=\s*\{[^\r\n]*\bmodule\s*=\s*"$artifact"[^\r\n]*\}""").find(libraries)) {
-        "Declare the pinned upstream coordinate $coordinate in libs.versions.toml"
-    }.value
-    return Regex("""\bversion\.ref\s*=\s*"([^"]+)"""").find(entry)?.groupValues?.get(1)?.let(::version)
-        ?: checkNotNull(Regex("""\bversion\s*=\s*"([^"]+)"""").find(entry)) { "Pin $coordinate to an upstream version" }.groupValues[1]
-}
-
 val desktopSources = mapOf("windowsMain" to "mingw_x64", "linuxMain" to "linux_x64", "macosMain" to "macos_arm64")
 val nativeSpec = groovy.json.JsonSlurper().parse(repository.resolve("native-compose/upstream/compose.json")) as Map<*, *>
 val nativeBuiltIn = (nativeSpec["modules"] as Map<*, *>).map { (artifact, value) ->
@@ -105,7 +105,9 @@ for (folder in repository.resolve("ylcs-adaptation").listFiles().orEmpty().filte
         folder.resolve("patch/native").isDirectory -> desktopSources.values.toList()
         else -> emptyList()
     }
-    val harmony = folder.resolve("src/harmonyMain").isDirectory || folder.resolve("patch/harmony").isDirectory
+    val declaration = folder.resolve("build.gradle.kts").takeIf(File::isFile)?.readText().orEmpty()
+    val harmony = Regex("""(?m)^\s*harmony\(\)\s*$""").containsMatchIn(declaration) ||
+        folder.resolve("src/harmonyMain").isDirectory || folder.resolve("patch/harmony").isDirectory
     val sharedSource = folder.resolve("src/adaptationMain").isDirectory
     val shared = sharedSource || (native.isEmpty() && !harmony && (folder.resolve("src/nativeMain").isDirectory || folder.resolve("patch/common").isDirectory))
     if ((harmony || shared) && coordinate !in builtIn && coordinate !in aliases && coordinate != "org.jetbrains.kotlin:kotlin-native-platform") {

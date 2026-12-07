@@ -40,8 +40,10 @@ open class Adaptation {
     internal var sourcesArtifact: String? = null
         private set
     internal val sourceFolders = mutableMapOf<String, List<String>>()
+    internal val optIns = linkedSetOf<String>()
 
     fun sourcesArtifact(notation: String) { sourcesArtifact = notation }
+    fun optIn(vararg annotations: String) { optIns += annotations }
     fun upstreamSources(sourceSet: String, vararg directories: String) {
         require(directories.all { path -> path.split('/').all { it.isNotBlank() && it != "." && it != ".." && ':' !in it && '\\' !in it } }) {
             "Expected paths inside the upstream sources archive: ${directories.joinToString()}"
@@ -59,6 +61,7 @@ fun Project.adaptation(configure: Adaptation.() -> Unit) {
         extensions.extraProperties.set(ScriptDefinition, mapOf(
             "coordinate" to declaration.coordinate, "version" to declaration.declaredVersion, "platforms" to declaration.platforms.toList(),
             "sourcesArtifact" to declaration.sourcesArtifact, "sourceFolders" to declaration.sourceFolders.toMap(),
+            "optIns" to declaration.optIns.toList(),
         ))
     }
 }
@@ -119,6 +122,7 @@ fun Project.configureAdaptationScript(script: File) {
         adaptation.declaredVersion = declaration["version"] as? String
         adaptation.platforms.addAll((declaration["platforms"] as Iterable<*>).filterIsInstance<String>())
         (declaration["sourcesArtifact"] as? String)?.let(adaptation::sourcesArtifact)
+        adaptation.optIns.addAll((declaration["optIns"] as Iterable<*>).filterIsInstance<String>())
         for ((name, sourceRoots) in declaration["sourceFolders"] as Map<*, *>) {
             adaptation.upstreamSources(name as String, *(sourceRoots as List<*>).filterIsInstance<String>().toTypedArray())
         }

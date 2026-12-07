@@ -48,6 +48,7 @@ internal fun Project.configureSourceAdaptation(adaptation: Adaptation, coordinat
         tasks.maybeCreate("prepareKotlinIdeaImport").dependsOn(prepare)
         pluginManager.apply("maven-publish")
         val kotlin = extensions.getByType<KotlinMultiplatformExtension>()
+        kotlin.compilerOptions.optIn.addAll(providers.provider { adaptation.optIns.toList() })
         val common = kotlin.sourceSets.getByName("commonMain")
         configureUpstreamDependencies(common.apiConfigurationName, "$coordinate:$upstreamVersion")
         val native = kotlin.sourceSets.maybeCreate("nativeMain").apply { dependsOn(kotlin.sourceSets.getByName("commonMain")) }

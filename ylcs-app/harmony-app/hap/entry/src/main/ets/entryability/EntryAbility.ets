@@ -1,9 +1,12 @@
 import { window } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { ComposeAbility } from '../rachel/ComposeAbility';
+import { ComposeAbility, ComposeApplicationBridge } from '../rachel/ComposeAbility';
+import { createApplication, destroyApplication, notifyMemoryPressure } from 'libharmony_app_napi.so';
 
 export default class EntryAbility extends ComposeAbility {
+    protected readonly composeApplication: ComposeApplicationBridge = { createApplication, destroyApplication, notifyMemoryPressure };
+
     protected onContentLoaded(mainWindow: window.Window): void {
         try {
             mainWindow.setWindowDecorVisible(false);

@@ -5,6 +5,7 @@ import love.yinlin.gradle.HarmonyApplication
 import love.yinlin.gradle.HarmonyApplicationTasks
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.artifacts.ProjectDependency
 import org.gradle.kotlin.dsl.register
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
@@ -29,7 +30,13 @@ class HarmonyApplicationPlugin : Plugin<Project> {
         project.tasks.withType(BuildHarmonyHap::class.java).configureEach {
             sources.set(application.sources)
             composeResources.set(application.composeResources)
-            composeAbility.fileValue(directory.resolve("adaptation/arkui/ComposeAbility.ets"))
+            composeAbility.fileProvider(project.providers.provider {
+                val appModule = ":ylcs-module:compose:app"
+                val usesComposeApp = project.configurations.findByName("harmonyMainImplementation")
+                    ?.allDependencies?.withType(ProjectDependency::class.java)?.any { it.path == appModule } == true
+                if (usesComposeApp) directory.parentFile.resolve("ylcs-module/compose/app/src/harmonyMain/arkts/ComposeAbility.ets")
+                else null
+            })
             napiModule.set(application.napiModule)
             napiSource.set(application.napiModule.map { "entry/src/main/cpp/$it.c" })
         }

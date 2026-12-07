@@ -80,7 +80,7 @@ abstract class BuildHarmonyHap @Inject constructor(
     val projectSources: FileTree get() = sources.asFileTree.matching { exclude(projectExclusions()) }
     @get:Input abstract val prepareDevEco: Property<Boolean>
     @get:Optional @get:InputDirectory abstract val composeResources: DirectoryProperty
-    @get:InputFile abstract val composeAbility: RegularFileProperty
+    @get:Optional @get:InputFile abstract val composeAbility: RegularFileProperty
     @get:InputFile abstract val nativeLibrary: RegularFileProperty
     @get:InputFile abstract val nativeHeader: RegularFileProperty
     @get:InputFile abstract val sdkManifest: RegularFileProperty
@@ -171,6 +171,8 @@ abstract class BuildHarmonyHap @Inject constructor(
         files.sync {
             from(sources) { exclude(projectExclusions()) }
             into(project)
+            // OHPM links local packages back into this tree. Keep its links out of Sync's deletion pass.
+            preserve { include("**/oh_modules", "**/oh_modules/**") }
         }
         prepareRuntime(project, sdk)
         val resourceSource = composeResources.orNull?.asFile
@@ -257,9 +259,12 @@ abstract class BuildHarmonyHap @Inject constructor(
     }
 
     private fun prepareRuntime(project: File, sdk: File) {
-        files.copy {
-            from(composeAbility)
-            into(project.resolve("entry/src/main/ets/rachel"))
+        val abilityDirectory = project.resolve("entry/src/main/ets/rachel")
+        if (composeAbility.isPresent) {
+            files.copy {
+                from(composeAbility)
+                into(abilityDirectory)
+            }
         }
         val resourceSource = composeResources.orNull?.asFile?.resolve("composeResources")
         if (resourceSource != null) check(resourceSource.isDirectory) { "No assembled Compose resources at $resourceSource" }

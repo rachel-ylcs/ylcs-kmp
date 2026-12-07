@@ -17,6 +17,7 @@ plugins {
 rachel {
     multiplatform {
         nativeDesktopTarget = true
+        harmonyTarget = true
 
         sources {
             commonMain {
@@ -29,7 +30,11 @@ rachel {
 
             iosMain(commonMain)
 
-            nativeDesktopMain(commonMain)
+            val nativeDropMain by create(commonMain)
+
+            nativeDesktopMain(nativeDropMain)
+
+            harmonyMain(nativeDropMain)
 
             webMain(commonMain)
 

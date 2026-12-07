@@ -83,7 +83,7 @@ Native 与 Harmony 桥插件应支持第三方工程维护自己的适配库。�
 
 独立项目和 Rachel 仓库都在 `settings.gradle.kts` 中登记适配目录，约定目录的直接子目录均为 `<group>.<artifact>` 模块。`love.yinlin.adaptation.settings` 提供 `adaptations` 设置 DSL。插件从版本目录查找上游库及其固定版本，根据 `src/` 和 `patch/` 中的平台目录识别目标。通常在模块目录中放入 `actual` 和补丁即可，插件自动生成 Kotlin 项目。库有额外构建需求时，模块可添加自己的 `build.gradle.kts` 并应用 `love.yinlin.adaptation`。鸿蒙设置入口使用补丁 KGP。已有上游准备配方也通过这个注册表绑定 Gradle 项目。
 
-单个平台源码集只启用相应目标。`nativeDesktopMain` 启用三个桌面目标。`adaptationMain` 可以用于桌面 Native 和鸿蒙。已登记的上游构建配方可在没有自有源码和补丁时直接重编译上游。只有模块文档的目录由已有配方接入 Dokka，文档本身不会在其他平台创建新的替换路由。
+单个平台源码集只启用相应目标。`nativeDesktopMain` 启用三个桌面目标。`adaptationMain` 可以用于桌面 Native 和鸿蒙。上游已有可复用的跨平台实现时，可以在模块的 `adaptation { ... }` 中单独一行声明 `harmony()`，并按需用 `sourcesArtifact` 和 `upstreamSources` 指定源码工件及源集，无需新增占位源码。已登记的上游构建配方也可以直接重编译上游。只有模块文档的目录由已有配方接入 Dokka，文档本身不会在其他平台创建新的替换路由。
 
 ```kotlin
 plugins {
@@ -137,6 +137,13 @@ SDK 通过 `repository.rachel.harmony` 配置，当前共享配置位于 [SDK �
 | 在宿主机上运行共享逻辑的单元测试 | `:ylcs-module:core:harmonyHostTest` |
 
 DevEco Studio 直接打开 [`ylcs-app/harmony-app/hap`](ylcs-app/harmony-app/hap/)，项目级 `build-profile.json5` 和 `entry` 都在这里。DevEco 构建前自动调用 `prepareDevEcoProject`，按当前构建模式准备 Kotlin 原生库和 Compose 资源。ArkTS 和 Ability 修改直接保存在该目录。Gradle 和 CI 从同一份工程配置准备隔离的打包目录，并根据 Gradle DSL 应用 SDK 设置。DevEco 工程里的 SDK/Hvigor 默认值用于直接导入，升级本地 DevEco 工具链时可相应更新。请把签名凭据保存在仓库外，提交工程配置前清除 IDE 写入的本地签名设置。
+
+#### 鸿蒙 Compose 入口
+
+- **由 Rachel 管理应用。** 依赖 `compose:app`，在 Kotlin 实现 `PlatformApplication.Content()`，由 `ComposeApplicationHost(::MyApplication)` 启动。应用自己的 ArkTS `EntryAbility` 显式继承 [`ComposeAbility`](ylcs-module/compose/app/src/harmonyMain/arkts/ComposeAbility.ets)，把 Kotlin 原生模块的 `createApplication` 和 `destroyApplication` 交给它。`ComposeApplicationHost.install(env, exports)` 提供这些 Node-API 导出和窗口事件接口。框架绑定 Ability 上下文、执行启动服务、提供应用主题，并在 Ability 销毁时释放组合、服务和上下文。仓库内的 HAP 工程直接依赖 `compose:app` 时，打包和 DevEco 准备任务会复制这份 ArkTS 基类。
+- **嵌入现有 ArkTS 页面。** 依赖 `compose:core`，在现有 ArkTS 页面创建 `XComponentType.SURFACE`，通过 `libraryname` 指向工程自己的 Node-API 模块。在该模块初始化时调用 `HarmonyComposeSurface.register(env, exports)`。构造渲染宿主时传入 `PlatformContextProvider(PlatformContext.Instance)` 和 Compose 内容。页面自行转发前后台、窗口 ID 和表面在窗口中的像素偏移，需要时调用 `dispatchBack()` 并在宿主释放时调用 `close()`。表面层会把 Provider 安装到 `LocalPlatformContext`。
+
+两种入口都可以通过 `PlatformContext` 访问应用沙箱。独立入口如果需要系统 Picker 等依赖 UIAbility 的服务，在 ArkTS 主线程把 `this.context` 通过 Node-API 传给 `provider.bindAbility(env, context)`，并在对应 Ability 销毁时调用 `provider.unbindAbility(binding)`。复合页面的 ArkTS 控件和生命周期由其原有 Ability 维护，也可以从 `onMemoryLevel` 调用 `surface.notifyMemoryPressure()`，让 Blur 释放缓存。
 
 运行 QEMU 时传入 `-Pharmony.target=127.0.0.1:15555`，也可以用 `-Pharmony.emulatorLauncher=<绝对路径>` 在设备未上线时执行本机启动器。打包使用 DevEco Command Line Tools，可通过 `DEVECO_COMMAND_LINE_TOOLS_HOME` 指向安装目录。已启用 Desktop 和 Harmony 的模块可以在 `src/harmonyHostTest/kotlin` 添加宿主 JVM 测试，任务也运行原有 Desktop 的公共测试集。鸿蒙专用 `actual`、cinterop 和 ARM64 运行时行为需要在鸿蒙环境验证。
 

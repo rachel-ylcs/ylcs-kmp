@@ -36,6 +36,9 @@ internal actual fun createPlatformClipboardManager(): ClipboardManager = Harmony
 @InternalComposeUiApi
 fun Clipboard.harmonyHasPlainText(): Boolean? = if (this === HarmonyClipboard) nativeClipboard.hasText() else null
 
+@InternalComposeUiApi
+suspend fun writeHarmonyClipboardText(text: String) = HarmonyClipboard.setClipEntry(ClipEntry.withPlainText(text))
+
 private object HarmonyClipboard : Clipboard, ClipboardManager {
     override val nativeClipboard = NativeClipboard()
 

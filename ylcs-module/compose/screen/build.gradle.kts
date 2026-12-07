@@ -17,6 +17,7 @@ plugins {
 rachel {
     multiplatform {
         nativeDesktopTarget = true
+        harmonyTarget = true
 
         sources {
             commonMain {
@@ -40,6 +41,8 @@ rachel {
             desktopMain(clientMain)
 
             iosMain(clientMain)
+
+            harmonyMain(clientMain)
 
             windowsMain(clientMain)
 

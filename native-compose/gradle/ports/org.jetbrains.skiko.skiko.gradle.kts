@@ -1,6 +1,9 @@
+@file:OptIn(ExperimentalKotlinGradlePluginApi::class)
+
 import groovy.json.JsonSlurper
 import love.yinlin.adaptation.loadAdaptation
 import org.jetbrains.dokka.gradle.DokkaExtension
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 import org.jetbrains.kotlin.gradle.plugin.KotlinPublicationFormat
@@ -33,6 +36,7 @@ val nativeComposeDirectory = buildFile.canonicalFile.parentFile.parentFile.paren
 val adaptationDirectory = loadAdaptation(nativeComposeDirectory.parentFile.resolve("ylcs-adaptation/org.jetbrains.skiko.skiko"), "org.jetbrains.skiko:skiko", "native")
 val generation = rootDir.resolve("../../..").canonicalFile
 val publishKar = providers.gradleProperty("rachel.adaptation.publish").orNull == "true"
+
 if (publishKar) kotlin.publishing.publicationFormat.set(KotlinPublicationFormat.KOTLIN_ARCHIVE)
 val dokkaBuild = providers.gradleProperty("rachel.dokka").orNull == "true"
 if (dokkaBuild) layout.buildDirectory.set(generation.resolve("build/dokka/skiko"))
