@@ -366,7 +366,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
             val target = extension.targets.getByName("ohosArm64") as KotlinNativeTarget
             interopSettings.harmonySettings.configure(target)
             harmonyBlocks.forEach { it(target) }
-            registerHarmonyCpp(target)
+            registerHarmonyCpp(target, interopSettings.harmonySettings.sources)
             (harmonyApplicationOptions ?: if (hasHarmonyApplication) HarmonyApplicationTemplate() else null)?.let { options ->
                 val napi = options.napiModule.ifBlank { "${uniqueSafeName}_napi" }
                 require(napi.matches(Regex("[A-Za-z_][A-Za-z0-9_]*"))) { "Set a valid harmonyApplication.napiModule" }
@@ -713,10 +713,15 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
         }
 
         configureActions()
-        registerDesktopNative(desktopNativeKMPSourceDir, "desktopJar", interopSettings.desktopSettings.sources.toList())
-        if (nativeDesktopTargetsEnabled) {
-            interopSettings.configureNative(extension)
-            registerNativeCpp(extension)
+        extension.targets.withType(KotlinNativeTarget::class.java).configureEach {
+            if (!harmony.has("rachel.harmony.konanData") || name == "ohosArm64") configureSourceSetCInterops(this)
+        }
+        if (!harmony.has("rachel.harmony.konanData")) {
+            registerDesktopNative(desktopNativeKMPSourceDir, "desktopJar", interopSettings.desktopSources())
+            if (nativeDesktopTargetsEnabled) {
+                interopSettings.configureNative(extension)
+                registerNativeCpp(extension)
+            }
         }
     }
 }

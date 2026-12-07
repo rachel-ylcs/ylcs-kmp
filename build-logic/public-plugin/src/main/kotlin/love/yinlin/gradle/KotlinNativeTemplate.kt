@@ -133,6 +133,9 @@ open class KotlinNativeTemplate : KotlinTemplate<KotlinMultiplatformExtension>()
         }
 
         configureActions()
+        extension.targets.withType(KotlinNativeTarget::class.java).configureEach {
+            configureSourceSetCInterops(this)
+        }
         interopSettings.configureNative(extension)
         registerNativeCpp(extension)
     }

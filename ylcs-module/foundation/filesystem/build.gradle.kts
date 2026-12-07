@@ -16,14 +16,6 @@ rachel {
         nativeDesktopTarget = true
         harmonyTarget = true
 
-        interop {
-            native {
-                windows {
-                    cpp("win32")
-                }
-            }
-        }
-
         sources {
             commonMain {
                 lib(

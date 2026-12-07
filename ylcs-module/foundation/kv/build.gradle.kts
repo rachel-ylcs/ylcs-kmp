@@ -14,13 +14,14 @@ plugins {
 rachel {
     multiplatform {
         nativeDesktopTarget = true
+        harmonyTarget = true
 
         interop {
             desktop {
                 cpp("src/nativeMain/cpp")
             }
-            native {
-                cpp("kv")
+            harmony {
+                sources("src/nativeMain/cpp")
             }
         }
 
@@ -56,7 +57,11 @@ rachel {
 
             wasmJsMain(webMain)
 
-            nativeDesktopMain(commonMain)
+            nativeMain(commonMain)
+
+            nativeDesktopMain(nativeMain)
+
+            harmonyMain(nativeMain)
         }
     }
 }

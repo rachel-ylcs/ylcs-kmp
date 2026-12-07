@@ -16,7 +16,7 @@ internal fun Project.configureDokkaCInterops(extension: KotlinMultiplatformExten
         val targetName = name.replaceFirstChar(Char::uppercase)
         compilations.getByName("main").cinterops.configureEach {
             val interopName = name
-            val original = definitionFile.orNull ?: layout.projectDirectory.file("src/nativeInterop/cinterop/$interopName.def")
+            val original = definitionFile.orNull ?: return@configureEach
             val source = original.asFile.canonicalFile
             if (!source.isFile || source.toPath().startsWith(layout.buildDirectory.get().asFile.canonicalFile.toPath())) return@configureEach
             val prepare = tasks.register<PrepareDokkaCInteropTask>("prepare${targetName}${interopName.replaceFirstChar(Char::uppercase)}DokkaInterop") {

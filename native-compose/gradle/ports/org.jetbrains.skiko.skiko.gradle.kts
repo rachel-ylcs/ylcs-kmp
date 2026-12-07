@@ -201,7 +201,7 @@ kotlin.targets.withType<KotlinNativeTarget>().configureEach {
 tasks.withType<AbstractArchiveTask>().configureEach {
     if (name == "sourcesJar" || name.endsWith("SourcesJar")) {
         dependsOn(prepareSdl)
-        from(adaptationDirectory.resolve("src/nativeDesktopMain/cinterop")) { into("nativeInterop/cinterop") }
+        from(adaptationDirectory.resolve("src/nativeDesktopMain/cinterop")) { into("nativeDesktopMain/cinterop") }
         from(generation.resolve("sdl/source/LICENSE.txt")) {
             into("META-INF/licenses")
             rename { "SDL.txt" }

@@ -26,11 +26,8 @@ rachel {
             desktop {
                 cpp("src/nativeMain/cpp")
             }
-            native {
-                cpp("audio")
-            }
             ios {
-                cpp("audio", "src/nativeMain/cpp")
+                sources("src/nativeMain/cpp")
             }
         }
 

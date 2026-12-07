@@ -1,19 +1,21 @@
 package love.yinlin.gradle
 
 class KotlinMultiplatformInterop internal constructor() : KotlinNativeInterop() {
-    internal val desktopSettings = DesktopInterop()
+    private val desktopBlocks = mutableListOf<DesktopInterop.() -> Unit>()
     internal val iosSettings = IosInterop()
-    internal val harmonySettings = NativeInterop("src/harmonyMain/cinterop")
+    internal val harmonySettings = HarmonyInterop()
 
     fun desktop(block: DesktopInterop.() -> Unit) {
-        desktopSettings.block()
+        desktopBlocks.add(block)
     }
+
+    internal fun desktopSources(): List<String> = DesktopInterop().apply { desktopBlocks.forEach { it(this) } }.sources.toList()
 
     fun ios(block: IosInterop.() -> Unit) {
         iosSettings.block()
     }
 
-    fun harmony(block: NativeInterop.() -> Unit) {
+    fun harmony(block: HarmonyInterop.() -> Unit) {
         harmonySettings.block()
     }
 }

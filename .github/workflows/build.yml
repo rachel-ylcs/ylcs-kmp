@@ -77,12 +77,11 @@ jobs:
               - *client
               - 'ylcs-module/**/appleMain/**'
               - 'ylcs-module/**/iosMain/**'
-              - 'ylcs-module/**/src/nativeMain/{kotlin,resources,composeResources}/**'
-              - 'ylcs-module/compose/components/media/src/{audioMain,nativeAudioMain,nativeInterop,nativeMain/cpp}/**'
-              - 'ylcs-app/app/**/nativeInterop/**'
+              - 'ylcs-module/**/src/nativeMain/{kotlin,resources,composeResources,cinterop}/**'
+              - 'ylcs-module/compose/components/media/src/{audioMain,nativeAudioMain,nativeMain/cpp}/**'
               - 'ylcs-app/app/**/appleMain/**'
               - 'ylcs-app/app/**/iosMain/**'
-              - 'ylcs-app/app/**/src/nativeMain/{kotlin,resources,composeResources}/**'
+              - 'ylcs-app/app/**/src/nativeMain/{kotlin,resources,composeResources,cinterop}/**'
               - 'ylcs-app/ios-app/**'
             desktop:
               - *client
@@ -95,9 +94,9 @@ jobs:
             nativeDesktop:
               - *client
               - 'ylcs-module/compose/components/media/src/{audioMain,nativeAudioMain}/**'
-              - 'ylcs-module/**/src/{nativeMain,nativeDesktopMain,nativeInterop,pcMain,skikoMain,posixMain,appleMain,nativeExceptionMain,windowsMain,linuxMain,macosMain}/**'
+              - 'ylcs-module/**/src/{nativeMain,nativeDesktopMain,pcMain,skikoMain,posixMain,appleMain,nativeExceptionMain,windowsMain,linuxMain,macosMain}/**'
               - 'ylcs-module/foundation/network/src/cioMain/**'
-              - 'ylcs-app/app/**/src/{nativeMain,nativeDesktopMain,nativeInterop,pcMain,skikoMain,posixMain,appleMain,windowsMain,linuxMain,macosMain}/**'
+              - 'ylcs-app/app/**/src/{nativeMain,nativeDesktopMain,pcMain,skikoMain,posixMain,appleMain,windowsMain,linuxMain,macosMain}/**'
               - 'ylcs-adaptation/**'
               - 'native-compose/upstream/**'
               - 'native-compose/gradle/**'

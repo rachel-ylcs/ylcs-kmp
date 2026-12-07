@@ -16,16 +16,16 @@ plugins {
 rachel {
     multiplatform {
         nativeDesktopTarget = true
+        harmonyTarget = true
 
         interop {
-            val sdl = upstreamSource("sdl")
             desktop {
-                cpp(sdl)
+                cpp(upstreamSource("sdl"))
             }
             native {
                 cpp("sdl3") {
                     dependencyFiles = files()
-                    includeDirs(sdl.dir("include").asFile)
+                    includeDirs(upstreamSource("sdl").dir("include").asFile)
                 }
             }
         }

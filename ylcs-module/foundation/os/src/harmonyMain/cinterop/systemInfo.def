@@ -1,0 +1,5 @@
+headers = deviceinfo.h BasicServicesKit/ohbattery_info.h
+headerFilter = deviceinfo.h BasicServicesKit/ohbattery_info.h
+package = platform.harmony.systeminfo
+nonStrictEnums = BatteryInfo_BatteryPluggedType
+linkerOpts = -ldeviceinfo_ndk.z -lohbattery_info

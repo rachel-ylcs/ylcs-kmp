@@ -20,17 +20,6 @@ rachel {
     multiplatform {
         nativeDesktopTarget = true
 
-        interop {
-            native {
-                windows {
-                    cpp("webview")
-                }
-                macos {
-                    cpp("webviewObservation")
-                }
-            }
-        }
-
         sources {
             commonMain {
                 lib(

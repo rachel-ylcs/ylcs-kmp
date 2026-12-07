@@ -3,29 +3,22 @@ package love.yinlin.gradle
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 import org.jetbrains.kotlin.gradle.plugin.mpp.DefaultCInteropSettings
 
-class NativeInterop internal constructor(private val definitions: String? = null) {
+class NativeInterop internal constructor() {
     private val actions = mutableListOf<KotlinNativeTarget.() -> Unit>()
     internal val names = linkedSetOf<String>()
 
     /**
      * 注册 main compilation 的 CInterop，
      *
-     * 默认读取 src/nativeInterop/cinterop/<name>.def
+     * 所属源集中的定义会自动注册。此处可补充编译选项或指定外部定义文件。
      *
      * 同名配置按声明顺序合并
      */
     fun cpp(name: String, block: DefaultCInteropSettings.() -> Unit = {}) {
         names.add(name)
         actions += {
-            val projectDirectory = project.layout.projectDirectory
             val interops = compilations.getByName("main").cinterops
-            val interop = interops.findByName(name) ?: interops.create(name) {
-                definitions?.let {
-                    val directory = projectDirectory.dir(it)
-                    definitionFile.set(directory.file("$name.def"))
-                    includeDirs(directory.asFile)
-                }
-            }
+            val interop = interops.maybeCreate(name)
             interop.block()
         }
     }

@@ -70,7 +70,7 @@ jobs:
               - 'ylcs-module/**/src/{jvmMain,jvmTest}/**'
             native: &native
               - *common
-              - 'ylcs-module/**/src/{nativeMain,nativeTest,nativeInterop}/**'
+              - 'ylcs-module/**/src/{nativeMain,nativeTest}/**'
               - 'ylcs-module/compose/components/media/src/{audioMain,nativeAudioMain}/**'
             nativeDesktop: &nativeDesktop
               - 'ylcs-module/**/src/{nativeDesktopMain,nativeDesktopTest}/**'

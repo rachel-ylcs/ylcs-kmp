@@ -12,13 +12,15 @@ class IosInterop internal constructor() {
     internal val sources = linkedSetOf<String>()
 
     /**
-     * 注册 iOS CInterop，默认读取 `src/nativeInterop/cinterop/<name>.def`。
+     * 补充 iOS CInterop 配置。所属源集中的定义会自动注册。
      * 静态库由 `src/iosMain/cpp` 构建，可通过 [sources] 传入额外的 `RACHEL_CPP_SOURCE_DIRS`。
      */
     fun cpp(name: String, vararg sources: String, block: DefaultCInteropSettings.() -> Unit = {}) {
         interops.cpp(name, block)
-        this.sources += sources
+        sources(*sources)
     }
+
+    fun sources(vararg paths: String) { sources += paths }
 
     internal fun configureCpp(target: KotlinNativeTarget) = interops.configure(target)
 

@@ -13,12 +13,6 @@ rachel {
         nativeDesktopTarget = true
         harmonyTarget = true
 
-        interop {
-            harmony {
-                cpp("dlfcn")
-            }
-        }
-
         sources {
             posixMain(commonMain)
 

@@ -113,7 +113,9 @@ adaptations {
 
 在普通 `rachel.multiplatform` 中设置 `harmonyTarget = true`，在原模块的 `src/harmonyMain/kotlin` 实现平台代码。项目依赖沿用 `projects.*` 或 `project(...)`，实际在鸿蒙使用的自有依赖也需要启用鸿蒙目标。使用原有的 `commonMain` 声明第三方 Maven 依赖。
 
-自有模块可以在 `interop { harmony { cpp("example") } }` 声明绑定。默认定义文件为 `src/harmonyMain/cinterop/example.def`。如果 `src/harmonyMain/cpp` 有 `CMakeLists.txt`，模板使用 OpenHarmony SDK 交叉编译 ARM64 静态库，并在生成 cinterop 前准备归档。通过 `.def` 的 `staticLibraries` 声明需要加入 KLIB 的归档。编译模块后，根工程的 IDEA 导入会读取生成的鸿蒙绑定。
+自有模块把 `.def` 放在 `src/<源集>/cinterop/`。模板沿 Native 目标主编译的源集关系自动注册绑定，使用文件名作为绑定名称，并加入相邻的 `cpp/` 头文件目录。只供鸿蒙使用的定义放在 `harmonyMain`。多个目标共用的定义放在它们都继承的父源集，各平台链接参数可写在同一个 `.def` 中。同一目标编译范围内的定义文件名必须唯一。
+
+需要补充头文件路径或编译选项时，继续用 `interop` 中的 `cpp("example") { ... }` 配置已有绑定。若 `src/harmonyMain/cpp` 包含 `CMakeLists.txt`，模板会用 OpenHarmony SDK 构建 ARM64 静态库。用 `interop { harmony { sources("src/nativeMain/cpp") } }` 声明共享 C/C++ 目录，模板会将其作为构建输入并通过 `RACHEL_CPP_SOURCE_DIRS` 提供给 CMake。通过 `.def` 的 `staticLibraries` 声明需要加入 KLIB 的归档。编译模块后，根工程的 IDEA 导入会读取生成的鸿蒙绑定。
 
 正式鸿蒙 Dokka 汇总包含已开启鸿蒙且应用 Dokka 的自有库和上游适配库。自有库按 `ohosArm64` 主编译的源集关系生成文档，包含 `harmonyMain` 及其父源集。
 
@@ -168,12 +170,11 @@ import love.yinlin.gradle.upstreamSource
 rachel {
     multiplatform {
         interop {
-            val sdl = upstreamSource("sdl")
-            desktop { cpp(sdl) }
+            desktop { cpp(upstreamSource("sdl")) }
             native {
                 cpp("sdl3") {
                     dependencyFiles = files()
-                    includeDirs(sdl.dir("include").asFile)
+                    includeDirs(upstreamSource("sdl").dir("include").asFile)
                 }
             }
         }

@@ -27,7 +27,8 @@ internal fun Project.configureHarmonySourceModel(kotlin: KotlinMultiplatformExte
     val platformDependencies by lazy {
         val projectDirectory = path.removePrefix(":").replace(':', '/')
         val builtInterops = rootDir.resolve("gradle/harmony/build/$projectDirectory/classes/kotlin/ohosArm64/main/cinterop")
-        val local = cinteropNames.map { builtInterops.resolve("$name-cinterop-$it") }
+        val localNames = cinteropNames + sourceSetCInteropNames(kotlin.sourceSets.getByName("harmonyMain"))
+        val local = localNames.map { builtInterops.resolve("$name-cinterop-$it") }
             .filter { it.resolve("default/manifest").isFile }
         resolveCInteropDependencies(IdeMultiplatformImportLogger(logger), platform.listFiles().orEmpty().toList() + local)
     }

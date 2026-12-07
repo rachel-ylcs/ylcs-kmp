@@ -34,10 +34,10 @@ internal fun Project.registerIosCpp(target: KotlinNativeTarget, sources: Set<Str
     }
 }
 
-internal fun Project.registerHarmonyCpp(target: KotlinNativeTarget) {
+internal fun Project.registerHarmonyCpp(target: KotlinNativeTarget, sources: Set<String>) {
     val source = file("src/harmonyMain/cpp")
     if (!source.resolve("CMakeLists.txt").isFile || source.resolve("native.ignore").exists()) return
-    registerCmakeCpp(target, source)
+    registerCmakeCpp(target, source, sources.map(::file))
 }
 
 private fun Project.registerCmakeCpp(target: KotlinNativeTarget, source: File, sharedSources: List<File> = emptyList(), configure: BuildNativeCppTask.() -> Unit = {}) {
