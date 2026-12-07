@@ -537,6 +537,9 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
 
             // Web
             if (webTarget) {
+                val useWebTestGradleProperty = providers.gradleProperty("rachel.web.test").orNull == "true"
+                val enableWebExecutable = (webExecutable ?: defaults.web.executableByDefault) || (useWebTestGradleProperty && pluginManager.hasPlugin("org.jetbrains.compose"))
+
                 wasmJs {
                     compilerOptions {
                         target.set(buildDefaults.web.jsTarget)
@@ -559,7 +562,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
                             webpack()
                         }
                     }
-                    if (webExecutable ?: defaults.web.executableByDefault) binaries.executable()
+                    if (enableWebExecutable) binaries.executable()
 
                     js()
                     wasmJs()
@@ -587,7 +590,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
                             webpack()
                         }
                     }
-                    if (webExecutable ?: defaults.web.executableByDefault) binaries.executable()
+                    if (enableWebExecutable) binaries.executable()
 
                     js()
                 }
