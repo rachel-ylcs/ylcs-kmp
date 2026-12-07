@@ -540,6 +540,26 @@ if (publishPorts) {
 if (buildDocs) {
     apply(plugin = "org.jetbrains.dokka")
     for (path in allPorts.keys) dependencies.add("dokka", dependencies.project(mapOf("path" to path)))
+    @Suppress("UNCHECKED_CAST")
+    val libraries = (gradle.extensions.extraProperties.properties["rachel.harmony.projects"] as? List<String>).orEmpty()
+    for (path in libraries.filter { it.startsWith(":ylcs-module:") }) {
+        val library = project(path)
+        library.pluginManager.withPlugin("org.jetbrains.dokka") {
+            library.afterEvaluate {
+                val kotlin = extensions.getByType<KotlinMultiplatformExtension>()
+                val harmonyMain = kotlin.targets.getByName("ohosArm64").compilations.getByName("main")
+                val documented = harmonyMain.allKotlinSourceSets.map { it.name }.toSet()
+                extensions.getByType<DokkaExtension>().dokkaSourceSets.configureEach {
+                    if (name in documented) {
+                        // Use the same dependency variants as the OHOS compiler for shared source sets.
+                        classpath.setFrom(harmonyMain.compileDependencyFiles)
+                    }
+                    else suppress.set(true)
+                }
+            }
+            dependencies.add("dokka", dependencies.project(mapOf("path" to path)))
+        }
+    }
     extensions.configure<DokkaExtension> {
         dokkaPublications.named("html") {
             moduleName.set("Rachel OpenHarmony")

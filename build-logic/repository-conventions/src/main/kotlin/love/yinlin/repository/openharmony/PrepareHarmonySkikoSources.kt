@@ -28,7 +28,9 @@ abstract class PrepareHarmonySkikoSources @Inject constructor(
         try {
             val selected = SourceArchive.extract(archive.file, staging, stripRoot = true) {
                 it.takeIf { path -> path == "skiko/gradle.properties" || path == "LICENSE" ||
-                    listOf("commonMain", "nativeMain", "nativeJsMain").any { set -> path.startsWith("skiko/src/$set/") } }
+                    listOf("commonMain", "nativeMain", "nativeJsMain").any { set ->
+                        path.startsWith("skiko/src/$set/") || path.startsWith("skiko/skiko-skottie/src/$set/")
+                    } }
             }
             check("skiko/gradle.properties" in selected)
             sourceCommand(staging, listOf("git", "-c", "core.autocrlf=false", "apply", patch.get().asFile.absolutePath),

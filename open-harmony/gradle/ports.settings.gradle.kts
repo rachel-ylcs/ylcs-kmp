@@ -52,7 +52,7 @@ dependencyResolutionManagement.versionCatalogs.create("libs") {
 if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFile &&
     platformLibraries.filter { it != "tls" }.all(::hasPlatformLibrary) &&
     androidxSources.values.all { it.resolve(".prepared").isFile && it.resolve("commonMain").isDirectory } &&
-    skikoSources.resolve(".prepared").isFile &&
+    skikoSources.resolve(".prepared").isFile && skikoSources.resolve("skiko/skiko-skottie/src/nativeMain").isDirectory &&
     composeRoot.resolve(".prepared").isFile && composeSources.values.all { it.resolve("src").isDirectory } &&
     composeResourcesRoot.resolve(".prepared").isFile &&
     composeMavenSources.values.all { it.resolve(".prepared").isFile } &&
@@ -65,6 +65,11 @@ if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFil
     project(":skiko").apply {
         projectDir = workspace.resolve("port-projects/skiko").apply { mkdirs() }
         buildFileName = directory.resolve("gradle/ports/org.jetbrains.skiko.skiko.gradle.kts").relativeTo(projectDir).path
+    }
+    include("skiko-skottie")
+    project(":skiko-skottie").apply {
+        projectDir = workspace.resolve("port-projects/skiko-skottie").apply { mkdirs() }
+        buildFileName = directory.resolve("gradle/ports/org.jetbrains.skiko.skiko-skottie.gradle.kts").relativeTo(projectDir).path
     }
     composeSources.forEach { (name, source) ->
         include(name)
@@ -95,7 +100,8 @@ if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFil
         }
     }
     extras.set("rachel.harmony.modules", modules.keys.associateWith { "org.jetbrains.kotlinx:$it" } +
-            androidxModules + availableKtor.keys.associateWith { "io.ktor:$it" } + ("skiko" to "org.jetbrains.skiko:skiko") +
+            androidxModules + availableKtor.keys.associateWith { "io.ktor:$it" } +
+            mapOf("skiko" to "org.jetbrains.skiko:skiko", "skiko-skottie" to "org.jetbrains.skiko:skiko-skottie") +
             composeModules.mapValues { (name, family) -> "org.jetbrains.compose.$family:$name" } +
             composeMavenModules.mapValues { (name, upstream) -> "${upstream.first}:$name" } +
             ("components-resources" to "org.jetbrains.compose.components:components-resources"))

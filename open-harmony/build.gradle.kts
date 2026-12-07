@@ -196,6 +196,7 @@ if (sdk != null) {
         inputs.file(skiaBuilder).withPathSensitivity(PathSensitivity.NONE)
         inputs.file(sdk.resolve("oh-uni-package.json")).withPathSensitivity(PathSensitivity.NONE)
         outputs.file(skikoBuild.resolve("librachel_skiko.a"))
+        outputs.file(skikoBuild.resolve("librachel_skottie.a"))
         outputs.cacheIf("Skia and Skiko sources are pinned and only the final ARM64 archive is cached") { true }
         val python = extras.get("rachel.harmony.python") as File
         commandLine(python, skiaBuilder, skikoSources.resolve("skiko"), skikoAdaptation,
@@ -347,8 +348,8 @@ if (sdk != null) {
         description = "Stage all OpenHarmony library KARs in the local release repository"
         dependsOn(syncUpstream, buildSkiko)
     }
-    registerHarmonyGradle("generateHarmonyDokka", repositoryRoot, file("workspace"),
-        "-Prachel.dokka=true", "dokkaGeneratePublicationHtml") {
+    registerHarmonyGradle("generateHarmonyDokka", repositoryRoot, repositoryRoot.resolve("gradle/harmony"),
+        "-Prachel.dokka=true", ":dokkaGeneratePublicationHtml") {
         group = "documentation"
         description = "Generate the OpenHarmony sections of the Rachel API reference"
         dependsOn(syncUpstream, buildSkiko)

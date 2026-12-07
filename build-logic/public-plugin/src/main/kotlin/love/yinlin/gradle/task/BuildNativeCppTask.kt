@@ -53,6 +53,12 @@ abstract class BuildNativeCppTask : DefaultTask() {
     @get:PathSensitive(PathSensitivity.NONE)
     val compilerProperties: File get() = nativeHome.file("konan/konan.properties").get().asFile
 
+    @get:Optional
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    val harmonySdkManifest: File?
+        get() = if (nativeTarget.get() == "ohos_arm64") resolveHarmonySdk(readCompilerProperties()).resolve("oh-uni-package.json") else null
+
     @get:OutputDirectory
     abstract val libraryDirectory: DirectoryProperty
 
@@ -108,12 +114,20 @@ abstract class BuildNativeCppTask : DefaultTask() {
         execute(if (windows) listOf("cmd", "/d", "/c") + arguments else arguments)
     }
 
+    private fun readCompilerProperties() = Properties().apply { compilerProperties.inputStream().use(::load) }
+
+    private fun resolveHarmonySdk(properties: Properties): File = File(
+        properties.getProperty("ohosSdkRoot.ohos_arm64")?.takeIf(String::isNotBlank)
+            ?: System.getenv("OHOS_NATIVE_SDK")?.takeIf(String::isNotBlank)
+            ?: error("Prepare the OpenHarmony Native SDK first")
+    )
+
     @TaskAction
     fun buildNative() {
         val target = nativeTarget.get()
         val work = cmakeBuildDirectory.get().asFile.apply { mkdirs() }
         val output = libraryDirectory.get().asFile.apply { mkdirs() }
-        val properties = Properties().apply { compilerProperties.inputStream().use(::load) }
+        val properties = readCompilerProperties()
         val cmake = work.resolve("cmake-${properties.getProperty("compilerVersion")}")
         val options = mutableListOf("-S", inputDir.get().asFile.path, "-B", cmake.path, "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release",
             "-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=${output.invariantSeparatorsPath}", "-DCMAKE_POSITION_INDEPENDENT_CODE=ON", "-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY", "-DRACHEL_NATIVE_TARGET=$target")
@@ -126,7 +140,17 @@ abstract class BuildNativeCppTask : DefaultTask() {
         val compiler = llvm.resolve("bin/clang$executableSuffix")
         val cppCompiler = llvm.resolve("bin/clang++$executableSuffix")
         val archiver = llvm.resolve("bin/llvm-ar$executableSuffix")
-        if (target == "mingw_x64") {
+        var executable = cmakeExecutable.get()
+        if (target == "ohos_arm64") {
+            val sdk = resolveHarmonySdk(properties)
+            val sdkTools = sdk.resolve("build-tools/cmake/bin")
+            val toolchain = sdk.resolve("build/cmake/ohos.toolchain.cmake")
+            require(toolchain.isFile) { "Missing OpenHarmony SDK toolchain: $toolchain" }
+            executable = sdkTools.resolve("cmake$executableSuffix").path
+            options += listOf("-DCMAKE_TOOLCHAIN_FILE=${toolchain.invariantSeparatorsPath}", "-DOHOS_ARCH=arm64-v8a",
+                "-DCMAKE_MAKE_PROGRAM=${sdkTools.resolve("ninja$executableSuffix").invariantSeparatorsPath}")
+        }
+        else if (target == "mingw_x64") {
             val mingw = KonanMingwToolchain(properties, dependencies, compilerHost.get())
             if (!mingw.ready) bootstrapToolchain(work)
             options += mingw.options()
@@ -149,7 +173,6 @@ abstract class BuildNativeCppTask : DefaultTask() {
         }
         else throw GradleException("Unsupported Native C++ target: $target")
         options += cmakeOptions.get().map { (key, value) -> "-D$key=$value" }
-        val executable = cmakeExecutable.get()
         if (cmakeCacheNeedsReset(cmake, inputDir.get().asFile, executable, options)) options += "--fresh"
         execute(listOf(executable) + options, environment)
         execute(listOf(executable, "--build", cmake.path, "--config", "Release", "--parallel", parallelism.get().toString()), environment)

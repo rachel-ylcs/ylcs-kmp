@@ -16,7 +16,7 @@ import org.jetbrains.kotlin.gradle.plugin.sources.internal
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 
-internal fun Project.configureHarmonySourceModel(kotlin: KotlinMultiplatformExtension, workspace: File) {
+internal fun Project.configureHarmonySourceModel(kotlin: KotlinMultiplatformExtension, workspace: File, cinteropNames: Set<String>) {
     for (suffix in listOf("Main", "Test")) {
         kotlin.sourceSets.maybeCreate("harmony$suffix").dependsOn(kotlin.sourceSets.getByName("common$suffix"))
     }
@@ -25,7 +25,11 @@ internal fun Project.configureHarmonySourceModel(kotlin: KotlinMultiplatformExte
     val platform = workspace.resolve("dist/klib/platform/ohos_arm64")
     val ide = IdeMultiplatformImport.instance(this)
     val platformDependencies by lazy {
-        resolveCInteropDependencies(IdeMultiplatformImportLogger(logger), platform.listFiles().orEmpty().asIterable())
+        val projectDirectory = path.removePrefix(":").replace(':', '/')
+        val builtInterops = rootDir.resolve("gradle/harmony/build/$projectDirectory/classes/kotlin/ohosArm64/main/cinterop")
+        val local = cinteropNames.map { builtInterops.resolve("$name-cinterop-$it") }
+            .filter { it.resolve("default/manifest").isFile }
+        resolveCInteropDependencies(IdeMultiplatformImportLogger(logger), platform.listFiles().orEmpty().toList() + local)
     }
     val parentDependencies = ConcurrentHashMap<KotlinSourceSet, List<IdeaKotlinResolvedBinaryDependency>>()
     ide.registerDependencyResolver(

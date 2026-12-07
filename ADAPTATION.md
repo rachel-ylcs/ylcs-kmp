@@ -113,6 +113,10 @@ adaptations {
 
 在普通 `rachel.multiplatform` 中设置 `harmonyTarget = true`，在原模块的 `src/harmonyMain/kotlin` 实现平台代码。项目依赖沿用 `projects.*` 或 `project(...)`，实际在鸿蒙使用的自有依赖也需要启用鸿蒙目标。使用原有的 `commonMain` 声明第三方 Maven 依赖。
 
+自有模块可以在 `interop { harmony { cpp("example") } }` 声明绑定。默认定义文件为 `src/harmonyMain/cinterop/example.def`。如果 `src/harmonyMain/cpp` 有 `CMakeLists.txt`，模板使用 OpenHarmony SDK 交叉编译 ARM64 静态库，并在生成 cinterop 前准备归档。通过 `.def` 的 `staticLibraries` 声明需要加入 KLIB 的归档。编译模块后，根工程的 IDEA 导入会读取生成的鸿蒙绑定。
+
+正式鸿蒙 Dokka 汇总包含已开启鸿蒙且应用 Dokka 的自有库和上游适配库。自有库按 `ohosArm64` 主编译的源集关系生成文档，包含 `harmonyMain` 及其父源集。
+
 鸿蒙应用沿用同一模板，在自己的 `hap/` 下维护清单、ArkTS 页面和显式的 Ability 入口。模板打包时提供 `ComposeAbility`，应用的 `EntryAbility.ets` 继承它，并在 `module.json5` 中声明。Compose 内容在 Kotlin 中通过场景的 `setContent` 接入，应用可继续声明自己的 Ability。应用入口可参考 [harmony-app](ylcs-app/harmony-app/)。
 
 SDK 通过 `repository.rachel.harmony` 配置，当前共享配置位于 [SDK 设置](open-harmony/gradle/sdk.settings.gradle.kts)，使用 API 26 编译并作为目标，最低声明 API 23。模拟器验收使用 API 26 ARM64。
@@ -122,6 +126,7 @@ SDK 通过 `repository.rachel.harmony` 配置，当前共享配置位于 [SDK �
 | 用途 | Gradle 任务 |
 | --- | --- |
 | 编译单个库 | `:ylcs-module:core:compileKotlinOhosArm64` |
+| 汇总鸿蒙 API 文档 | `-p open-harmony generateHarmonyDokka`，输出到 `ylcs-docs/docs/overrides/dokka/harmony/` |
 | 编译并链接应用的 ARM64 共享库 | `:ylcs-app:harmony-app:linkDebugSharedOhosArm64` 或 `:ylcs-app:harmony-app:linkReleaseSharedOhosArm64` |
 | 手动准备 DevEco 工程的原生库、桥接源码和资源 | `:ylcs-app:harmony-app:prepareDevEcoProject` |
 | 生成无签名 HAP | `:ylcs-app:harmony-app:assembleOhosArm64Debug` 或 `:ylcs-app:harmony-app:assembleOhosArm64Release` |

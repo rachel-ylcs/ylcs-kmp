@@ -364,7 +364,9 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
         if (harmonyTarget && harmony.has("rachel.harmony.konanData") && harmony.get("rachel.harmony.enabled") == true) {
             pluginManager.apply("love.yinlin.harmony-bridge")
             val target = extension.targets.getByName("ohosArm64") as KotlinNativeTarget
+            interopSettings.harmonySettings.configure(target)
             harmonyBlocks.forEach { it(target) }
+            registerHarmonyCpp(target)
             (harmonyApplicationOptions ?: if (hasHarmonyApplication) HarmonyApplicationTemplate() else null)?.let { options ->
                 val napi = options.napiModule.ifBlank { "${uniqueSafeName}_napi" }
                 require(napi.matches(Regex("[A-Za-z_][A-Za-z0-9_]*"))) { "Set a valid harmonyApplication.napiModule" }
@@ -378,7 +380,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
             }
         }
         else if (harmonyTarget && harmony.properties["rachel.harmony"] == true) {
-            configureHarmonySourceModel(extension, harmony.get("rachel.harmony.workspace") as java.io.File)
+            configureHarmonySourceModel(extension, harmony.get("rachel.harmony.workspace") as java.io.File, interopSettings.harmonySettings.names)
             extensions.findByType<HarmonyDistribution>()?.let { distribution ->
                 tasks.register(HarmonyApplicationTasks.RunDebug) {
                     group = "application"

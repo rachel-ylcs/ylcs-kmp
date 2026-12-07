@@ -123,12 +123,19 @@ skia_gl_standard = "gles"
     run([gn, f"--script-executable={sys.executable}", "gen", output, "--fail-on-unused-args"], skia, env)
     ninja = sdk / f"build-tools/cmake/bin/ninja{suffix}"
     targets = ["skia", "skparagraph", "skshaper", "svg"]
-    run([ninja, "-j", str(workers), *targets], output, env)
-    graph = run([ninja, "-t", "graph", *targets], output, env, capture_output=True).stdout
-    archives = sorted(set(re.findall(r'label="([^"]+\.a)"', graph)))
+    run([ninja, "-j", str(workers), *targets, "skottie"], output, env)
+
+    def archives_for(selected):
+        graph = run([ninja, "-t", "graph", *selected], output, env, capture_output=True).stdout
+        return set(re.findall(r'label="([^"]+\.a)"', graph))
+
+    archives = archives_for(targets)
+    skottie = archives_for(["skottie"]) - archives
     if not {"libskia.a", "libskparagraph.a", "libsvg.a"}.issubset(archives):
         raise RuntimeError(f"Missing Skia libraries in Ninja graph: {archives}")
-    return archives
+    if not {"libskottie.a", "libsksg.a"}.issubset(skottie):
+        raise RuntimeError(f"Missing Skottie libraries in Ninja graph: {skottie}")
+    return sorted(archives), sorted(skottie)
 
 
 def skiko_objects(skia, skiko, adaptation, sdk, output, vulkan_window_source, workers):
@@ -156,15 +163,22 @@ def skiko_objects(skia, skiko, adaptation, sdk, output, vulkan_window_source, wo
     bridge = output / "bridges"
     bridge.mkdir(exist_ok=True)
     clang = sdk / "llvm/bin" / ("clang++.exe" if os.name == "nt" else "clang++")
+    skottie_includes = [f"-I{skia / f'modules/{name}/include'}" for name in ("skottie", "sksg")]
 
     def compile_source(job):
-        index, source = job
-        obj = bridge / f"{index}-{source.stem}.o"
-        run([clang, *flags, "-c", source, "-o", obj])
+        group, index, source = job
+        obj = bridge / f"{group}-{index}-{source.stem}.o"
+        extra_includes = skottie_includes if group == "skottie" else []
+        run([clang, *flags, *extra_includes, "-c", source, "-o", obj])
         return obj.relative_to(output).as_posix()
 
+    skottie_sources = sorted((skiko / "skiko-skottie/src/nativeJsMain/cpp").rglob("*.cc"))
+    if not skottie_sources:
+        raise RuntimeError("Missing upstream Skottie C++ bridges")
     with ThreadPoolExecutor(max_workers=workers) as executor:
-        return list(executor.map(compile_source, enumerate(sources)))
+        core = list(executor.map(compile_source, (("skiko", index, source) for index, source in enumerate(sources))))
+        skottie = list(executor.map(compile_source, (("skottie", index, source) for index, source in enumerate(skottie_sources))))
+        return core, skottie
 
 
 def main():
@@ -176,14 +190,16 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     skia, gn = prepare_skia(args.skiko, args.cache, args.offline, args.output)
-    archives = skia_archives(skia, gn, args.sdk, args.output, args.workers)
-    objects = skiko_objects(skia, args.skiko, args.adaptation, args.sdk, args.output, args.vulkan_window_source, args.workers)
+    archives, skottie_archives = skia_archives(skia, gn, args.sdk, args.output, args.workers)
+    objects, skottie_objects = skiko_objects(skia, args.skiko, args.adaptation, args.sdk, args.output, args.vulkan_window_source, args.workers)
     archiver = args.sdk / "llvm/bin" / ("llvm-ar.exe" if os.name == "nt" else "llvm-ar")
-    temporary = "librachel_skiko.tmp.a"
-    mri = [f"CREATE {temporary}", *(f"ADDLIB {lib}" for lib in archives),
-           *(f"ADDMOD {obj}" for obj in objects), "SAVE", "END", ""]
-    run([archiver, "-M"], args.output, input="\n".join(mri))
-    (args.output / temporary).replace(args.output / "librachel_skiko.a")
+
+    for name, libraries, bridges in (("skiko", archives, objects), ("skottie", skottie_archives, skottie_objects)):
+        temporary = f"librachel_{name}.tmp.a"
+        mri = [f"CREATE {temporary}", *(f"ADDLIB {lib}" for lib in libraries),
+               *(f"ADDMOD {obj}" for obj in bridges), "SAVE", "END", ""]
+        run([archiver, "-M"], args.output, input="\n".join(mri))
+        (args.output / temporary).replace(args.output / f"librachel_{name}.a")
 
 
 if __name__ == "__main__":

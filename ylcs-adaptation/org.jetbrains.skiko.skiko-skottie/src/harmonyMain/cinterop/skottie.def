@@ -1,0 +1,2 @@
+package = org.jetbrains.skia.skottie.internal
+staticLibraries = librachel_skottie.a
