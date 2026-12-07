@@ -6,7 +6,9 @@
 # Rachel 快速开发框架
 
 > [!NOTE]
-> `Rachel`是基于`Kotlin Multiplatform`与`Compose Multiplatform`集成逻辑、服务、UI的跨平台快速开发框架。
+> `Rachel`是基于`Kotlin Multiplatform`与`Compose Multiplatform`集成逻辑、服务、UI的跨平台快速开发框架, 
+> 
+> 支持平台： `Android`, `iOS`, `HarmonyOS`, `Jvm Desktop (windows, linux, macOS)`, `Web (js, wasm)`, `Native Desktop (windows, linux, macOS)`, `Server (Native Ktor)` 
 >
 > 由银临茶舍项目组完成开发。
 

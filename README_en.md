@@ -6,7 +6,9 @@
 # Rachel Rapid Development Framework
 
 > [!NOTE]
->  `Rachel` is cross-platform rapid development framework that integrates logic, services, and UI based on `Kotlin Multiplatform` and `Compose Multiplatform`.
+>  `Rachel` is cross-platform rapid development framework that integrates logic, services, and UI based on `Kotlin Multiplatform` and `Compose Multiplatform`,
+> 
+> Support Platform: `Android`, `iOS`, `HarmonyOS`, `Jvm Desktop (windows, linux, macOS)`, `Web (js, wasm)`, `Native Desktop (windows, linux, macOS)`, `Server (Native Ktor)`
 >
 > Developed by the 银临茶舍 project team.
 
