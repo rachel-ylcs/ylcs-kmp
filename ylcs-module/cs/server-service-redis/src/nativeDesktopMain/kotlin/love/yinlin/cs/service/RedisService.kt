@@ -34,6 +34,7 @@ class RedisService(scope: APIScope) : ServerService(scope) {
             loggerFactory = LoggerFactory { logger }
             maxConnections = redisConfig.maxConnection
             connectionAcquireTimeout = redisConfig.timeoutMillis.milliseconds
+            commandTimeout = redisConfig.commandTimeoutMillis.milliseconds
             usePooling = true
             pool {
                 maxPendingConnections = redisConfig.maxPending
