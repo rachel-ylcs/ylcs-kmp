@@ -14,12 +14,12 @@ class AppNode(val root: RootProjectNode, c: Constants) : Directory by root.dir("
         val secret: Directory = dir("secret")
         val androidKey: RegularFile = secret.file("androidKey.jks")
     }
-    val config = ConfigNode(this, c)
+    val config by lazy { ConfigNode(this, c) }
 
     class IosAppNode(parent: AppNode) : Directory by parent.dir("ios-app") {
         val configurationFile: RegularFile = dir("Configuration").file("Version.xcconfig")
     }
-    val iosApp = IosAppNode(this)
+    val iosApp by lazy { IosAppNode(this) }
 }
 
 class DocsNode(root: RootProjectNode) : Directory by root.dir("ylcs-docs") {
@@ -49,9 +49,9 @@ class RootProjectNode(root: Directory, c: Constants) : Directory by root {
     val license: RegularFile = file("LICENSE")
     val localProperties: RegularFile = file("local.properties")
     val readme: RegularFile = file("README.md")
-    val docs = DocsNode(this)
-    val artifacts = ArtifactsNode(this)
-    val work = WorkNode(this)
-    val outputs = OutputsNode(this)
-    val app = AppNode(this, c)
+    val docs by lazy { DocsNode(this) }
+    val artifacts by lazy { ArtifactsNode(this) }
+    val work by lazy { WorkNode(this) }
+    val outputs by lazy { OutputsNode(this) }
+    val app by lazy { AppNode(this, c) }
 }

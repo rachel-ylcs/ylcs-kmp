@@ -21,7 +21,7 @@ class Constants(
     val app = Application(configuration.ylcs.app)
     val cs = CS(configuration.ylcs.cs)
 
-    val root = RootProjectNode(directory, this)
+    val root by lazy { RootProjectNode(directory, this) }
 
     val jvm = defaults.jvm
     val android = defaults.android

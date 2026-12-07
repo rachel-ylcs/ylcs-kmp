@@ -8,7 +8,6 @@ import love.yinlin.repository.environment.RepositoryEnvironmentCheck
 import love.yinlin.repository.nativecompose.nativeComposeMaintainer
 import love.yinlin.repository.openharmony.configureRepositoryHarmonyDistribution
 import love.yinlin.repository.openharmony.configureRepositoryHarmonyTasks
-import love.yinlin.repository.openharmony.harmonyApplicationSource
 import love.yinlin.repository.upstream.UpstreamSources
 import love.yinlin.repository.upstream.registerUpstreamSources
 import org.gradle.api.IsolatedAction
@@ -60,14 +59,7 @@ class RepositoryPlugin @Inject constructor(private val objects: ObjectFactory) :
                 ObjectOutputStream(buffer).use { it.writeObject(configuration) }
                 buffer.toByteArray()
             }
-            val descriptors = ArrayDeque(target.rootProject.children)
-            val modulePaths = mutableListOf<String>()
-            while (descriptors.isNotEmpty()) {
-                val descriptor = descriptors.removeFirst()
-                modulePaths.add(descriptor.path)
-                descriptors.addAll(descriptor.children)
-            }
-            target.gradle.lifecycle.beforeProject(ConfigureRepository(bytes, target.settingsDir.absolutePath, modulePaths, localProperties, nativeWorkspace))
+            target.gradle.lifecycle.beforeProject(ConfigureRepository(bytes, target.settingsDir.absolutePath, localProperties, nativeWorkspace))
             target.gradle.lifecycle.afterProject(ConfigureCommonizerDiagnostics())
         }
     }
@@ -110,7 +102,6 @@ class RepositoryPlugin @Inject constructor(private val objects: ObjectFactory) :
 internal class ConfigureRepository(
     private val data: ByteArray,
     private val rootDirectory: String,
-    private val modulePaths: List<String>,
     private val localProperties: LocalProperties,
     private val nativeWorkspace: File?,
 ) : IsolatedAction<Project> {
@@ -145,8 +136,9 @@ internal class ConfigureRepository(
                 val warnings = target.findProperty(property)?.toString().orEmpty().split(',').filter(String::isNotBlank)
                 target.extensions.extraProperties.set(property, (warnings + "UnusedSourceSetsWarning").distinct().joinToString(","))
             }
-            target.configureRepositoryHarmonyTasks(root, harmonyModule)
-            if (harmonyModule && harmonyApplicationSource(root, target.path) != null) {
+            val harmonyApplication = harmonyModule && target.layout.projectDirectory.dir("hap/entry").asFile.isDirectory
+            target.configureRepositoryHarmonyTasks(root, harmonyModule, harmonyApplication)
+            if (harmonyApplication) {
                 target.configureRepositoryHarmonyDistribution(root)
             }
         }
@@ -154,7 +146,7 @@ internal class ConfigureRepository(
         target.extensions.add("repositoryConfiguration", Constants(target, directory, configuration, defaults))
         target.extensions.add("localProperties", localProperties)
         target.registerUpstreamSources(root, nativeWorkspace)
-        GeneratedBuildSources.elements(target)
-        if (target.path == ":") GeneratedBuildSources.aggregate(target, modulePaths)
+        target.configureRepositoryTests()
+        if (target.path == ":") GeneratedBuildSources.aggregate(target)
     }
 }

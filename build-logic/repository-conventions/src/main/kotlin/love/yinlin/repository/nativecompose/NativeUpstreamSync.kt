@@ -3,6 +3,9 @@ package love.yinlin.repository.nativecompose
 import love.yinlin.repository.upstream.*
 import java.io.File
 import java.nio.file.Files
+import java.nio.file.LinkOption
+import java.nio.file.NoSuchFileException
+import java.nio.file.attribute.BasicFileAttributes
 import java.util.Properties
 import java.util.zip.ZipFile
 
@@ -35,7 +38,7 @@ class NativeUpstreamSync(directory: File) {
 
     private fun inputHashes(): Map<String, String> {
         val files = mutableListOf<File>()
-        for (relative in listOf("native-compose/upstream", "native-compose/gradle", "native-compose/upstream",
+        for (relative in listOf("native-compose/upstream", "native-compose/gradle",
             "build-logic/repository-conventions/src/main/kotlin/love/yinlin/repository/nativecompose",
             "build-logic/repository-conventions/src/main/kotlin/love/yinlin/repository/upstream",
             "build-logic/repository-conventions/gradle/native-compose")) {
@@ -59,6 +62,60 @@ class NativeUpstreamSync(directory: File) {
 
     /** Returns the exact generation prepared for this Gradle invocation. */
     fun prepare(offline: Boolean = false): File = withInputs(offline, ::prepare)
+
+    internal fun prepareForSettings(offline: Boolean): File = workspace.locked(vendor) {
+        generationOwner()
+        val ready = checkedSourcePath(vendor, generation.resolve("ready.json"))
+        val prepared = ready.takeIf(File::isFile)?.sourceJson()
+        val inventory = checkedSourcePath(vendor, generation.resolve("settings-files.json"))
+        if (prepared?.get("sha256") == hash && prepared["catalogSha256"] == catalog.sha256 &&
+            prepared["host"] == skiaHostKey() &&
+            prepared["inputs"] == inputHashes() && inventory.isFile &&
+            inventory.sourceJson().let { files ->
+                files.isNotEmpty() && files.all { (relative, stamp) -> fileStamp(generation.resolve(sourceRelativePath(relative))) == stamp }
+            }) {
+            writeSource(vendor, vendor.resolve("current.json"), ready.readBytes())
+            generation
+        } else {
+            UpstreamSources.withInputs(repository, offline, ::prepare)
+        }
+    }
+
+    private fun fileStamp(file: File): String? {
+        val attributes = try {
+            Files.readAttributes(file.toPath(), BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
+        } catch (_: NoSuchFileException) {
+            return null
+        }
+        return if (attributes.isRegularFile) "${attributes.size()}:${attributes.lastModifiedTime()}" else null
+    }
+
+    private fun recordSettingsFiles(host: String, skiaDirectory: File, modules: SourceObject) {
+        val workspaces = linkedMapOf(
+            "compose/files.json" to "compose/workspace",
+            "resources/files.json" to "resources/workspace",
+            "skiko/files.json" to "skiko/workspace",
+            "sdl/files.json" to "sdl/source",
+            "icu/files.json" to "icu/workspace",
+            "skia/$host/files.json" to skiaDirectory.relativeTo(generation).invariantSeparatorsPath,
+        )
+        for ((name, module) in modules) {
+            if (module.sourceObject()["sourceRepository"] == "maven") workspaces["maven/states/$name.json"] = "maven/workspace/$name"
+        }
+        val files = linkedSetOf("metadata/skiko.json", "metadata/compose.json", "metadata/sdl.json", "metadata/icu.json")
+        for ((record, directory) in workspaces) {
+            files.add(record)
+            for (relative in generation.resolve(record).sourceJson()["fileHashes"].sourceObject().keys) {
+                files.add("$directory/${sourceRelativePath(relative)}")
+            }
+        }
+        for (file in listOf("settings.gradle.kts", "build.gradle.kts", "gradle.properties", "gradle/wrapper/gradle-wrapper.properties",
+            "gradle/wrapper/gradle-wrapper.jar", "gradlew", "gradlew.bat")) {
+            files.add("compose/workspace/native-desktop/$file")
+        }
+        val stamps = files.associateWith { checkNotNull(fileStamp(generation.resolve(it))) { "Missing prepared source: $it" } }
+        writeSource(vendor, generation.resolve("settings-files.json"), sourceBytes(stamps))
+    }
 
     internal fun generationDirectory(): File = generation
 
@@ -142,14 +199,17 @@ class NativeUpstreamSync(directory: File) {
         prepareSdl(generation, sdlArchive, sdl)
         prepareIcu(generation, icuVersion, icuArchive, sdk.getValue(runtime.getValue("archive") as String), runtime, skia)
         val hostArchive = sdk.getValue(host)
-        prepareSkia(generation, host, hostSdk.resolveSibling(hostSdk.nameWithoutExtension), hostArchive)
+        val skiaDirectory = hostSdk.resolveSibling(hostSdk.nameWithoutExtension)
+        prepareSkia(generation, host, skiaDirectory, hostArchive)
         prepareSkiko(generation, skikoArchive, skiko, sdl, refreshSkiko)
         ComposeSourceSync(this, generation, compose).prepare(core, resources, maven)
         check(catalog.file.sourceHash() == catalogHash && inputHashes() == inputs) { "Native synchronization inputs changed during preparation; retry synchronization." }
         if (hostSdk.isFile && hostSdk.sourceHash() == hostArchive.metadata["sha256"]) {
             check(hostSdk.delete()) { "Cannot remove superseded Skia archive: $hostSdk" }
         }
-        val current = mapOf("directory" to generation.relativeTo(repository).invariantSeparatorsPath, "sha256" to hash, "catalogSha256" to catalogHash, "inputs" to inputs)
+        val current = mapOf("directory" to generation.relativeTo(repository).invariantSeparatorsPath, "sha256" to hash,
+            "catalogSha256" to catalogHash, "inputs" to inputs, "host" to host)
+        recordSettingsFiles(host, skiaDirectory, modules)
         writeSource(vendor, generation.resolve("ready.json"), sourceBytes(current))
         writeSource(vendor, vendor.resolve("current.json"), sourceBytes(current))
         return generation

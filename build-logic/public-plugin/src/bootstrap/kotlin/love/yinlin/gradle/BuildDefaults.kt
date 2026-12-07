@@ -92,6 +92,7 @@ class BuildDefaults : Serializable {
     class Ios : Serializable {
         var target: String = "13.0"
         var linkUIKit: Boolean = false
+        var frameworkByDefault: Boolean = true
     }
 
     class Desktop : Serializable {
@@ -101,6 +102,7 @@ class BuildDefaults : Serializable {
     }
 
     class Web : Serializable {
+        var executableByDefault: Boolean = true
         var webServerPort: Int = 8000
         var jsTarget: String = "es2020"
     }

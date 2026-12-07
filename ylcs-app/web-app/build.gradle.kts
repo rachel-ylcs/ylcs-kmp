@@ -14,6 +14,7 @@ plugins {
 rachel {
     multiplatform {
         iosTarget = false
+        webExecutable = true
         desktopTarget = false
 
         sources {

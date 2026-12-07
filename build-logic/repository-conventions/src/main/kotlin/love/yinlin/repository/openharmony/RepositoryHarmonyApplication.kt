@@ -1,19 +1,11 @@
 package love.yinlin.repository.openharmony
 
-import love.yinlin.adaptation.declaresHarmonyTarget
 import love.yinlin.gradle.HarmonyApplicationTasks
 import love.yinlin.gradle.HarmonyDistribution
 import org.gradle.api.Project
 import java.io.File
 
-internal fun harmonyApplicationSource(repository: File, path: String): File? {
-    val directory = repository.resolve(path.removePrefix(":").replace(':', '/'))
-    val script = directory.resolve("build.gradle.kts")
-    if (!directory.resolve("hap/entry").isDirectory || !script.isFile || !declaresHarmonyTarget(script.readText())) return null
-    return directory
-}
-
-internal fun Project.configureRepositoryHarmonyTasks(repository: File, enabled: Boolean) {
+internal fun Project.configureRepositoryHarmonyTasks(repository: File, enabled: Boolean, application: Boolean) {
     if (path == ":") {
         registerHarmonyGradle("prepareHarmonySources", repository, repository.resolve("open-harmony"), "syncUpstream") {
             group = "build"
@@ -27,7 +19,6 @@ internal fun Project.configureRepositoryHarmonyTasks(repository: File, enabled: 
         return
     }
     if (!enabled) return
-    val application = harmonyApplicationSource(repository, path) != null
     val prepare = if (application) ":prepareHarmonyApp" else ":prepareHarmonySources"
     val workspace = repository.resolve("gradle/harmony")
     val operations = linkedMapOf("compileKotlinOhosArm64" to "Compile the main Kotlin sources for OpenHarmony ARM64")

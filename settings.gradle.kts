@@ -57,6 +57,7 @@ repository {
         }
 
         ios {
+            frameworkByDefault = false
             target = "26.0"
             linkUIKit = true
         }
@@ -66,6 +67,7 @@ repository {
         }
 
         web {
+            executableByDefault = false
             webServerPort = 8000
             jsTarget = "es2020"
         }

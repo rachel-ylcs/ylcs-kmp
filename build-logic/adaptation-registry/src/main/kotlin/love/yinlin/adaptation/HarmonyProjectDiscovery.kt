@@ -18,15 +18,18 @@ fun Settings.includeHarmonyProjects(repository: File): List<String> {
         val relative = script.relativeTo(repository).invariantSeparatorsPath
         ":${relative.substringBeforeLast('/').replace('/', ':')}" to relative
     }
-    val modules = scriptsByProject.filterValues { relative ->
-        declaresHarmonyTarget(providers.fileContents(base.file(relative)).asText.get())
-    }.keys
-    val enabledScripts = modules.joinToString("\n") { providers.fileContents(base.file(scriptsByProject.getValue(it))).asText.get() }
+    val enabled = scriptsByProject.mapNotNull { (path, relative) ->
+        val source = providers.fileContents(base.file(relative)).asText.get()
+        if (declaresHarmonyTarget(source)) path to source else null
+    }.toMap()
+    val modules = enabled.keys
+    val enabledScripts = enabled.values.joinToString("\n")
     val projectsAccessor = Regex("""\bprojects\.([a-zA-Z0-9_.]+)""").findAll(enabledScripts).map { it.groupValues[1] }.toSet()
     val literalPaths = Regex("""\bproject\(\s*"([^"]+)"\s*\)""").findAll(enabledScripts).map { it.groupValues[1] }.toSet()
+    val segmentSeparator = Regex("[-_](.)")
     val referenced = scriptsByProject.keys.filter { path ->
         val accessor = path.removePrefix(":").split(':').joinToString(".") { segment ->
-            Regex("[-_](.)").replace(segment) { it.groupValues[1].uppercase() }
+            segmentSeparator.replace(segment) { it.groupValues[1].uppercase() }
         }
         path in literalPaths || projectsAccessor.any { it == accessor || it.startsWith("$accessor.") }
     }

@@ -11,8 +11,10 @@ import org.jetbrains.kotlin.gradle.plugin.ide.IdeDependencyResolver
 import org.jetbrains.kotlin.gradle.plugin.ide.IdeMultiplatformImport
 import org.jetbrains.kotlin.gradle.plugin.ide.IdeMultiplatformImportLogger
 import org.jetbrains.kotlin.gradle.plugin.ide.dependencyResolvers.resolveCInteropDependencies
+import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
 import org.jetbrains.kotlin.gradle.plugin.sources.internal
 import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 
 internal fun Project.configureHarmonySourceModel(kotlin: KotlinMultiplatformExtension, workspace: File) {
     for (suffix in listOf("Main", "Test")) {
@@ -22,16 +24,22 @@ internal fun Project.configureHarmonySourceModel(kotlin: KotlinMultiplatformExte
     // Use the OHOS libraries in the IDE without attaching these sources to a stock compiler target.
     val platform = workspace.resolve("dist/klib/platform/ohos_arm64")
     val ide = IdeMultiplatformImport.instance(this)
+    val platformDependencies by lazy {
+        resolveCInteropDependencies(IdeMultiplatformImportLogger(logger), platform.listFiles().orEmpty().asIterable())
+    }
+    val parentDependencies = ConcurrentHashMap<KotlinSourceSet, List<IdeaKotlinResolvedBinaryDependency>>()
     ide.registerDependencyResolver(
         IdeDependencyResolver { sourceSet ->
             val inherited = sourceSet.internal.dependsOnClosure.flatMap { parent ->
-                ide.resolveDependencies(parent).filterIsInstance<IdeaKotlinResolvedBinaryDependency>()
-                    .filter { library ->
-                        library.binaryType == IdeaKotlinBinaryDependency.KOTLIN_COMPILE_BINARY_TYPE &&
-                            library.coordinates?.group != "org.jetbrains.kotlin.native"
-                    }
+                parentDependencies.computeIfAbsent(parent) {
+                    ide.resolveDependencies(it).filterIsInstance<IdeaKotlinResolvedBinaryDependency>()
+                        .filter { library ->
+                            library.binaryType == IdeaKotlinBinaryDependency.KOTLIN_COMPILE_BINARY_TYPE &&
+                                library.coordinates?.group != "org.jetbrains.kotlin.native"
+                        }
+                }
             }
-            resolveCInteropDependencies(IdeMultiplatformImportLogger(logger), platform.listFiles().orEmpty().asIterable()) + inherited
+            platformDependencies + inherited
         },
         IdeMultiplatformImport.SourceSetConstraint { it.name == "harmonyMain" || it.name == "harmonyTest" },
         IdeMultiplatformImport.DependencyResolutionPhase.PostDependencyResolution,

@@ -7,6 +7,7 @@ import java.io.File
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
+import java.util.HexFormat
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
@@ -30,10 +31,10 @@ internal fun File.sourceHash(): String = inputStream().use { input ->
         if (count < 0) break
         digest.update(buffer, 0, count)
     }
-    digest.digest().joinToString("") { "%02x".format(it) }
+    HexFormat.of().formatHex(digest.digest())
 }
 
-internal fun bytesHash(bytes: ByteArray): String = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+internal fun bytesHash(bytes: ByteArray): String = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes))
 
 internal fun sourceBytes(value: Any?): ByteArray = (JsonOutput.prettyPrint(JsonOutput.toJson(value)) + "\n").toByteArray(Charsets.UTF_8)
 

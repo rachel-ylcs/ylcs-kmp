@@ -16,6 +16,7 @@ private fun Settings.includeNativeComposeSources(directory: File): File {
     val generation = providers.of(NativeComposeWorkspace::class.java) {
         parameters.directory.fileValue(directory)
         parameters.offline.set(gradle.startParameter.isOffline)
+        parameters.ideaSync.set(providers.systemProperty("idea.sync.active").map(String::toBoolean).orElse(false))
     }.get()
     val extras = gradle.extensions.extraProperties
     extras.set("love.yinlin.nativeCompose.generation", generation)
@@ -72,8 +73,13 @@ internal abstract class NativeComposeWorkspace : ValueSource<File, NativeCompose
     interface Parameters : ValueSourceParameters {
         val directory: DirectoryProperty
         val offline: Property<Boolean>
+        val ideaSync: Property<Boolean>
     }
 
     // Include builds need prepared sources during settings evaluation.
-    override fun obtain(): File = NativeUpstreamSync(parameters.directory.get().asFile).prepare(parameters.offline.get())
+    override fun obtain(): File {
+        val sync = NativeUpstreamSync(parameters.directory.get().asFile)
+        val offline = parameters.offline.get()
+        return if (parameters.ideaSync.get()) sync.prepareForSettings(offline) else sync.prepare(offline)
+    }
 }

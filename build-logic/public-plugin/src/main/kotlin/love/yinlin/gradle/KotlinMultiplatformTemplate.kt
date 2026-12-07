@@ -226,6 +226,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
     fun browserDistribution(target: BrowserArtifactTarget): Provider<Directory> = owner.browserDistribution(target)
 
     var webTarget: Boolean = true
+    var webExecutable: Boolean? = null
     var webTestHeadless: Boolean = true
     private var wasmJsBlock: KotlinWasmJsTargetDsl.() -> Unit = {}
     fun wasmJs(block: KotlinWasmJsTargetDsl.() -> Unit) {
@@ -479,7 +480,8 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
                     registerIosCpp(target, interopSettings.iosSettings.sources)
 
                     // https://youtrack.jetbrains.com/issue/KT-80715
-                    if (buildDefaults.platform == BuildPlatform.Mac) {
+                    if (buildDefaults.platform == BuildPlatform.Mac &&
+                        (defaults.ios.frameworkByDefault || iosFrameworkBaseName != null || iosFrameworkIsStatic != null)) {
                         target.binaries.framework {
                             iosFrameworkBaseName?.let { baseName = it }
                             iosFrameworkIsStatic?.let { isStatic = it }
@@ -554,7 +556,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
                             webpack()
                         }
                     }
-                    binaries.executable()
+                    if (webExecutable ?: defaults.web.executableByDefault) binaries.executable()
 
                     js()
                     wasmJs()
@@ -582,7 +584,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
                             webpack()
                         }
                     }
-                    binaries.executable()
+                    if (webExecutable ?: defaults.web.executableByDefault) binaries.executable()
 
                     js()
                 }

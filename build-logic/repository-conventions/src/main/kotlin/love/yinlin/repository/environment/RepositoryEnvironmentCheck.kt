@@ -29,12 +29,12 @@ internal class RepositoryEnvironmentCheck(private val settings: Settings, privat
 
     private fun quick(vararg args: String): String? = quickOutput(*args)?.lineSequence()?.firstOrNull()?.trim()
 
-    private fun pathDirectories(): List<File> = System.getenv("PATH").orEmpty().split(File.pathSeparator)
+    private val pathDirectories = env["PATH"].orEmpty().split(File.pathSeparator)
         .map { it.trim().trim('"') }.filter(String::isNotEmpty).map(::File)
 
     private fun locate(name: String, extra: List<File> = emptyList()): File? {
         val names = if (win) listOf("$name.exe", "$name.cmd", "$name.bat") else listOf(name)
-        val fromPath = pathDirectories().flatMap { dir -> names.map(dir::resolve) }
+        val fromPath = pathDirectories.asSequence().flatMap { dir -> names.asSequence().map(dir::resolve) }
         return (fromPath + extra).firstOrNull { it.isFile && (win || it.canExecute()) }
     }
 
@@ -56,9 +56,11 @@ internal class RepositoryEnvironmentCheck(private val settings: Settings, privat
         }.map { it.resolve("Common7/IDE/CommonExtensions/Microsoft/CMake") }.distinct()
     }
 
-    private fun nativeTool(name: String, hints: List<File>, versionPrefix: String = ""): Pair<File, String>? {
-        val candidates = (pathDirectories().map { it.resolve("$name$exe") } + hints).filter(File::isFile).distinct()
-        for (candidate in candidates) {
+    private fun nativeTool(name: String, versionPrefix: String = "", hints: () -> List<File>): Pair<File, String>? {
+        val candidates = mutableListOf<File>()
+        val paths = pathDirectories.asSequence().map { it.resolve("$name$exe") } + sequence { yieldAll(hints()) }
+        for (candidate in paths.filter(File::isFile).distinct()) {
+            candidates.add(candidate)
             val executable = candidate.canonicalFile
             val output = quickOutput(executable.path, "--version") ?: continue
             val version = output.lineSequence().map(String::trim).firstOrNull { it.isNotEmpty() && it.startsWith(versionPrefix) } ?: continue
@@ -113,17 +115,18 @@ internal class RepositoryEnvironmentCheck(private val settings: Settings, privat
         } else null
 
         // # 5 : cmake
-        val windowsCmake = windowsCmakeRoots()
-        val androidCmake = File(android, "cmake").listFiles().orEmpty().filter(File::isDirectory).sortedByDescending { it.name }
-        val cmakeHints = buildList {
-            if (mac) {
-                add(File("/opt/homebrew/bin/cmake"))
-                add(File("/Applications/CMake.app/Contents/bin/cmake"))
+        val windowsCmake by lazy { windowsCmakeRoots() }
+        val androidCmake by lazy { File(android, "cmake").listFiles().orEmpty().filter(File::isDirectory).sortedByDescending { it.name } }
+        val cmake = nativeTool("cmake", versionPrefix = "cmake version ") {
+            buildList {
+                if (mac) {
+                    add(File("/opt/homebrew/bin/cmake"))
+                    add(File("/Applications/CMake.app/Contents/bin/cmake"))
+                }
+                windowsCmake.mapTo(this) { it.resolve("CMake/bin/cmake.exe") }
+                androidCmake.mapTo(this) { it.resolve("bin/cmake$exe") }
             }
-            windowsCmake.mapTo(this) { it.resolve("CMake/bin/cmake.exe") }
-            androidCmake.mapTo(this) { it.resolve("bin/cmake$exe") }
         }
-        val cmake = nativeTool("cmake", cmakeHints, versionPrefix = "cmake version ")
         if (cmake != null) {
             val cmakeVersion = cmake.second
             val version = Regex("cmake version (\\d+)\\.(\\d+)").find(cmakeVersion)?.groupValues
@@ -133,7 +136,9 @@ internal class RepositoryEnvironmentCheck(private val settings: Settings, privat
         }
 
         // # 6 : ninja
-        val ninja = nativeTool("ninja", windowsCmake.map { it.resolve("Ninja/ninja.exe") } + androidCmake.map { it.resolve("bin/ninja$exe") })
+        val ninja = nativeTool("ninja") {
+            windowsCmake.map { it.resolve("Ninja/ninja.exe") } + androidCmake.map { it.resolve("bin/ninja$exe") }
+        }
 
         // # 7 : Submodules
         for ((name, relative) in listOf(
