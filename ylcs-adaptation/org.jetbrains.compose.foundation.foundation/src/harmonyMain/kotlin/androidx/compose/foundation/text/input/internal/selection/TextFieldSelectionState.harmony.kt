@@ -29,7 +29,6 @@ import androidx.compose.foundation.text.contextmenu.builder.item
 import androidx.compose.foundation.text.contextmenu.modifier.addTextContextMenuComponentsWithLocalization
 import androidx.compose.foundation.text.selection.MouseSelectionObserver
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.platform.Clipboard
 import androidx.compose.ui.platform.harmonyHasPlainText
@@ -99,7 +98,6 @@ internal actual class ClipboardPasteState actual constructor(private val clipboa
     actual val hasText: Boolean get() = _hasText
     actual val hasClip: Boolean get() = _hasClip
 
-    @OptIn(InternalComposeUiApi::class)
     actual suspend fun update() {
         clipboard.harmonyHasPlainText()?.let {
             _hasClip = it

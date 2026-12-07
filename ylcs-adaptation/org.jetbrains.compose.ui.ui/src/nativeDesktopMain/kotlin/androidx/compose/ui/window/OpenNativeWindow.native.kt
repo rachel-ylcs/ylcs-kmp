@@ -40,8 +40,7 @@ fun openNativeWindow(
             if (scale != 1f) it.setSize((options.width * scale).roundToInt(), (options.height * scale).roundToInt())
             host.attach(it)
             onOpen(it)
-            val window = it
-            host.setContent { content(window) }
+            host.setContent { content(it) }
         }, onEvent = {
             host.onEvent(it)
             onEvent(it)

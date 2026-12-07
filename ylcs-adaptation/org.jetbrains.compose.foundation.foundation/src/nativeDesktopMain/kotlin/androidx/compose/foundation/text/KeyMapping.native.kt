@@ -18,13 +18,13 @@ package androidx.compose.foundation.text
 
 import androidx.compose.foundation.DesktopPlatform
 
-internal actual val platformDefaultKeyMapping: KeyMapping get() = keyMappingOverride ?: _platformDefaultKeyMapping
-
 /**
  * Used for testing purposes only
  */
 internal var keyMappingOverride: KeyMapping? = null
-private val _platformDefaultKeyMapping: KeyMapping = createPlatformDefaultKeyMapping(DesktopPlatform.Current)
+private val ActualPlatformDefaultKeyMapping: KeyMapping = createPlatformDefaultKeyMapping(DesktopPlatform.Current)
+
+internal actual val platformDefaultKeyMapping: KeyMapping get() = keyMappingOverride ?: ActualPlatformDefaultKeyMapping
 
 internal fun createPlatformDefaultKeyMapping(platform: DesktopPlatform): KeyMapping = when (platform) {
     DesktopPlatform.MacOS -> createMacOsDefaultKeyMapping()

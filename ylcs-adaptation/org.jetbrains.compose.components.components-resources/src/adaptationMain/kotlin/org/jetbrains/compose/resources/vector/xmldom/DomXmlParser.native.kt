@@ -209,16 +209,13 @@ private class SimpleXmlParser(private val source: String) {
 
     private fun peek(c: Char): Boolean = index < source.length && source[index] == c
 
-    private fun malformed(message: String): Nothing =
-        throw MalformedXMLException("$message at character $index")
-
+    private fun malformed(message: String): Nothing = throw MalformedXMLException("$message at character $index")
 }
 
 private class SimpleNodeList(private val nodes: List<Node>) : NodeList {
     override fun item(i: Int): Node = nodes[i]
 
-    override val length: Int
-        get() = nodes.size
+    override val length: Int get() = nodes.size
 }
 
 private class SimpleText(value: String) : Node {
@@ -237,36 +234,25 @@ private class SimpleElement(
     private val namespaces: Map<String, String>,
     children: List<Node>,
 ) : Element {
-    override val nodeName: String
-        get() = qualifiedName
+    override val nodeName: String get() = qualifiedName
 
-    override val localName: String
-        get() = qualifiedName.substringAfter(':', qualifiedName)
+    override val localName: String get() = qualifiedName.substringAfter(':', qualifiedName)
 
-    override val namespaceURI: String
-        get() = namespaces[qualifiedName.substringBefore(':', "")].orEmpty()
+    override val namespaceURI: String get() = namespaces[qualifiedName.substringBefore(':', "")].orEmpty()
 
     override val childNodes: NodeList = SimpleNodeList(children)
-    override val textContent: String?
-        get() = buildString { appendDescendantText(childNodes) }.ifEmpty { null }
+    override val textContent: String? get() = buildString { appendDescendantText(childNodes) }.ifEmpty { null }
 
-    override fun lookupPrefix(namespaceURI: String): String =
-        namespaces.entries.firstOrNull { it.value == namespaceURI }?.key.orEmpty()
+    override fun lookupPrefix(namespaceURI: String): String = namespaces.entries.firstOrNull { it.value == namespaceURI }?.key.orEmpty()
 
     override fun getAttribute(name: String): String = attributes[name].orEmpty()
 
-    override fun getAttributeNS(nameSpaceURI: String, localName: String): String {
-        return attributes.entries
-            .firstOrNull { [qualifiedName, _] ->
-                if (qualifiedName == "xmlns" || qualifiedName.startsWith("xmlns:"))
-                    return@firstOrNull false
-                val prefix = qualifiedName.substringBefore(':', "")
-                val attributeLocalName = qualifiedName.substringAfter(':', qualifiedName)
-                attributeLocalName == localName && (if (prefix.isEmpty()) "" else namespaces[prefix].orEmpty()) == nameSpaceURI
-            }
-            ?.value
-            .orEmpty()
-    }
+    override fun getAttributeNS(nameSpaceURI: String, localName: String): String = attributes.entries.firstOrNull { [qualifiedName, _] ->
+        if (qualifiedName == "xmlns" || qualifiedName.startsWith("xmlns:")) return@firstOrNull false
+        val prefix = qualifiedName.substringBefore(':', "")
+        val attributeLocalName = qualifiedName.substringAfter(':', qualifiedName)
+        attributeLocalName == localName && (if (prefix.isEmpty()) "" else namespaces[prefix].orEmpty()) == nameSpaceURI
+    }?.value.orEmpty()
 }
 
 private fun StringBuilder.appendDescendantText(nodes: NodeList) {
