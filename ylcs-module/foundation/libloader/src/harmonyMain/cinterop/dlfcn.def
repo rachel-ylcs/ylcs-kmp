@@ -1,0 +1,4 @@
+headers = dlfcn.h
+headerFilter = dlfcn.h
+package = platform.harmony.dlfcn
+linkerOpts = -ldl

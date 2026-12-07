@@ -14,6 +14,7 @@ plugins {
 rachel {
     multiplatform {
         nativeDesktopTarget = true
+        harmonyTarget = true
 
         sources {
             commonMain {
@@ -39,11 +40,13 @@ rachel {
 
             wasmJsMain(webMain)
 
-            val windowsLinuxMain by create(commonMain)
+            val nativeExceptionMain by create(commonMain)
 
-            windowsMain(windowsLinuxMain)
+            windowsMain(nativeExceptionMain)
 
-            linuxMain(windowsLinuxMain)
+            linuxMain(nativeExceptionMain)
+
+            harmonyMain(nativeExceptionMain)
 
             macosMain(appleMain)
         }

@@ -14,6 +14,7 @@ plugins {
 rachel {
     multiplatform {
         nativeDesktopTarget = true
+        harmonyTarget = true
 
         interop {
             native {
@@ -49,6 +50,8 @@ rachel {
             androidMain(jvmMain)
 
             iosMain(appleMain)
+
+            harmonyMain(nativeMain)
 
             desktopMain(jvmMain)
 

@@ -95,7 +95,8 @@ jobs:
             nativeDesktop:
               - *client
               - 'ylcs-module/compose/components/media/src/{audioMain,nativeAudioMain}/**'
-              - 'ylcs-module/**/src/{nativeMain,nativeDesktopMain,nativeInterop,pcMain,skikoMain,posixMain,appleMain,windowsLinuxMain,windowsMain,linuxMain,macosMain}/**'
+              - 'ylcs-module/**/src/{nativeMain,nativeDesktopMain,nativeInterop,pcMain,skikoMain,posixMain,appleMain,nativeExceptionMain,windowsMain,linuxMain,macosMain}/**'
+              - 'ylcs-module/foundation/network/src/cioMain/**'
               - 'ylcs-app/app/**/src/{nativeMain,nativeDesktopMain,nativeInterop,pcMain,skikoMain,posixMain,appleMain,windowsMain,linuxMain,macosMain}/**'
               - 'ylcs-adaptation/**'
               - 'native-compose/upstream/**'
@@ -113,12 +114,12 @@ jobs:
             server:
               - *common
               - 'ylcs-module/cs/**/src/nativeDesktopMain/**'
-              - 'ylcs-module/foundation/exception/src/windowsLinuxMain/**'
+              - 'ylcs-module/foundation/exception/src/nativeExceptionMain/**'
               - 'ylcs-app/server/**'
             modManager:
               - *common
               - 'ylcs-module/**/nativeMain/**'
-              - 'ylcs-module/**/src/{nativeDesktopMain,windowsLinuxMain}/**'
+              - 'ylcs-module/**/src/{nativeDesktopMain,nativeExceptionMain}/**'
               - 'ylcs-module/**/pcMain/**'
               - 'ylcs-module/**/skikoMain/**'
               - 'ylcs-module/**/windowsMain/**'
@@ -137,6 +138,8 @@ jobs:
               - 'ylcs-module/**/harmonyMain/**'
               - 'ylcs-module/**/src/harmonyMain/**'
               - 'ylcs-module/**/src/nativeMain/**'
+              - 'ylcs-module/foundation/exception/src/nativeExceptionMain/**'
+              - 'ylcs-module/foundation/network/src/cioMain/**'
               - 'ylcs-module/**/harmonyTest/**'
               - 'ylcs-module/**/src/harmonyTest/**'
               - 'ylcs-adaptation/**'

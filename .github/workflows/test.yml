@@ -105,12 +105,13 @@ jobs:
               - *native
               - *nativeDesktop
               - *skiko
-              - 'ylcs-module/**/src/{windowsMain,windowsTest,windowsLinuxMain}/**'
+              - 'ylcs-module/**/src/{windowsMain,windowsTest,nativeExceptionMain}/**'
             linux:
               - *native
               - *nativeDesktop
               - *skiko
-              - 'ylcs-module/**/src/{linuxMain,linuxTest,posixMain,posixTest,windowsLinuxMain}/**'
+              - 'ylcs-module/**/src/{linuxMain,linuxTest,posixMain,posixTest,nativeExceptionMain}/**'
+              - 'ylcs-module/foundation/network/src/cioMain/**'
             macos:
               - *apple
               - *nativeDesktop

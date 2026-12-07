@@ -14,6 +14,7 @@ plugins {
 rachel {
     multiplatform {
         nativeDesktopTarget = true
+        harmonyTarget = true
 
         sources {
             commonMain {
@@ -48,9 +49,13 @@ rachel {
                 lib(libs.ktor.windows)
             }
 
-            linuxMain {
+            val cioMain by create(commonMain) {
                 lib(libs.ktor.cio)
             }
+
+            linuxMain(cioMain)
+
+            harmonyMain(cioMain)
 
             macosMain(appleMain)
 
