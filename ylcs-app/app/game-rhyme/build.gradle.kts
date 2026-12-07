@@ -15,6 +15,7 @@ plugins {
 rachel {
     multiplatform {
         nativeDesktopTarget = true
+        harmonyTarget = true
 
         sources {
             commonMain {
