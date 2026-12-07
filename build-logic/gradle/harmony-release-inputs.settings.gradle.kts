@@ -82,7 +82,8 @@ val builtIn = androidx +
     } +
     composeModules.map { (name, family) -> "org.jetbrains.compose.$family:$name" to version("cmp") } +
     composeMavenModules.map { (name, upstream) -> "${upstream.first}:$name" to upstream.second } +
-    mapOf("org.jetbrains.compose.components:components-resources" to version("cmp"),
+    mapOf("org.jetbrains:annotations" to pinnedVersion("org.jetbrains:annotations"),
+        "org.jetbrains.compose.components:components-resources" to version("cmp"),
         "org.jetbrains.skiko:skiko" to version("skiko"), "org.jetbrains.skiko:skiko-skottie" to version("skiko"))
 val aliases = listOf("runtime", "runtime-saveable").associate { artifact ->
     "org.jetbrains.compose.runtime:$artifact" to (version("cmp") to "androidx.compose.runtime:$artifact")

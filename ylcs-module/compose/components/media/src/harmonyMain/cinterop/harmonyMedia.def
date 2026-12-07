@@ -1,0 +1,5 @@
+headers = rachel_harmony_media.h
+headerFilter = rachel_harmony_media.h multimedia/player_framework/avplayer.h multimedia/player_framework/avplayer_base.h multimedia/player_framework/native_averrors.h ohaudio/native_audiostream_base.h
+package = platform.harmony.media
+nonStrictEnums = AVPlayerState AVPlayerSeekMode OH_AVErrCode OH_AudioStream_Usage OH_AudioInterrupt_Mode
+linkerOpts = -lavplayer -lnative_image -lnative_window -lnative_buffer

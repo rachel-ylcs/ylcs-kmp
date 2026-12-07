@@ -73,6 +73,8 @@ adaptation {
 
 由真实的 Kotlin 编译模型连接上游 `expect`、仓库内的 `actual` 及各级中间源码集。IDEA 导入会先准备上游源码和应用补丁。导入后可以从消费方跳转到上游声明，并沿 `expect` 定位仓库内的 `actual`。鸿蒙源集的 `platform.harmony.*` 和 cinterop 随同 Kotlin 模型导入。Dokka 读取同一套源码关系，并对适配源码和上游源码使用各自的源链接。
 
+鸿蒙 Node-API 的原始 C 接口由 Kotlin/Native 工具链从 SDK 的公开头文件生成，统一使用 `platform.harmony.napi`。框架模块 `ylcs-module:platform:harmony` 在同一包下提供通用的值转换、句柄作用域、强引用和 Promise 桥接。Context 持有 UIAbility 上下文并管理解绑，具体的 ArkTS 组件和宿主注册由使用它们的功能模块负责。Node-API 句柄应在对应 ArkTS 线程和有效作用域内使用，挂起函数应在回调中将结果转换为 Kotlin 值。
+
 ### 桥插件自适应适配
 
 Native 与 Harmony 桥插件应支持第三方工程维护自己的适配库。以 Room 为例，使用者可以在自己的仓库中创建 `ylcs-adaptation/androidx.room.room-runtime/`，声明上游坐标 `androidx.room:room-runtime`、所用版本和适用平台，并按同一规范提供平台源码、cinterop 定义及所需补丁。适配模块的登记、构建和消费均可在使用者的工程内完成。
@@ -144,6 +146,18 @@ DevEco Studio 直接打开 [`ylcs-app/harmony-app/hap`](ylcs-app/harmony-app/hap
 - **嵌入现有 ArkTS 页面。** 依赖 `compose:core`，在现有 ArkTS 页面创建 `XComponentType.SURFACE`，通过 `libraryname` 指向工程自己的 Node-API 模块。在该模块初始化时调用 `HarmonyComposeSurface.register(env, exports)`。构造渲染宿主时传入 `PlatformContextProvider(PlatformContext.Instance)` 和 Compose 内容。页面自行转发前后台、窗口 ID 和表面在窗口中的像素偏移，需要时调用 `dispatchBack()` 并在宿主释放时调用 `close()`。表面层会把 Provider 安装到 `LocalPlatformContext`。
 
 两种入口都可以通过 `PlatformContext` 访问应用沙箱。独立入口如果需要系统 Picker 等依赖 UIAbility 的服务，在 ArkTS 主线程把 `this.context` 通过 Node-API 传给 `provider.bindAbility(env, context)`，并在对应 Ability 销毁时调用 `provider.unbindAbility(binding)`。复合页面的 ArkTS 控件和生命周期由其原有 Ability 维护，也可以从 `onMemoryLevel` 调用 `surface.notifyMemoryPressure()`，让 Blur 释放缓存。
+
+#### 鸿蒙 Lottie、扫码和 WebView
+
+- **Lottie** 直接使用公共的 Compose API。鸿蒙和其他 Skiko 平台共用动画渲染实现。
+- **扫码** 使用具备 Scan Kit 的 HarmonyOS 设备。在应用的 Node-API 初始化函数调用 `installHarmonyQrcodeScanner(env, exports)`。在 ArkTS 入口导入 `HarmonyQrcodeScanKit`，调用原生导出的 `bindQrcodeScanKit(new HarmonyQrcodeScanKit())`。`QrcodeScanner` 使用系统扫码页面，传入的 `onData` 仍用于从图片识别。扫码需要当前 UIAbility 的 Context。OpenHarmony 构建仍可使用二维码生成 API。
+- **WebView** 在应用的 Node-API 初始化函数调用 `installHarmonyWebViewHost(env, exports)`。页面拿到 `UIContext` 后，创建 `new HarmonyWebViewOverlay(uiContext, surfaceOffset)`，传给原生导出的 `bindWebViewHost(overlay)`。`surfaceOffset` 返回 XComponent 左上角在窗口中的 VP 坐标。页面退出时调用 `unbindWebViewHost(overlay)`。在这个窗口内，公共 `WebView` 与 `HeadlessWebView` 共用 ArkWeb 后端。加载网络页面时，在应用的 `module.json5` 声明 `ohos.permission.INTERNET`。
+
+仓库内的 HAP 工程直接依赖对应模块时，打包和 DevEco 准备任务会把 ArkTS 文件放到 `entry/src/main/ets/rachel`。Scan Kit 文件仅随 `-Pharmony.runtimeOS=HarmonyOS` 准备。应用的原生模块类型声明需要为使用的绑定函数添加 `(binding: object): void` 签名。WebView 使用当前窗口上的原生叠层，宿主一次绑定一个窗口。
+
+#### 鸿蒙媒体播放
+
+音效、音频、音乐和视频走系统原生 AVPlayer，业务模块可以直接使用现有的 `SoundPlayer`、`buildAudioPlayer`、`buildMusicPlayer` 和 `buildVideoController`。音乐队列、切歌和播放模式复用 `CommonMusicPlayer`。视频解码后的画面进入 Compose 画布，并使用现有播放器控件。播放网络媒体时，在 HAP 的 `module.json5` 声明 `ohos.permission.INTERNET`。前台播放无需添加 ArkTS 媒体宿主。后台长时任务和系统媒体中心由应用的 AVSession 集成管理。
 
 运行 QEMU 时传入 `-Pharmony.target=127.0.0.1:15555`，也可以用 `-Pharmony.emulatorLauncher=<绝对路径>` 在设备未上线时执行本机启动器。打包使用 DevEco Command Line Tools，可通过 `DEVECO_COMMAND_LINE_TOOLS_HOME` 指向安装目录。已启用 Desktop 和 Harmony 的模块可以在 `src/harmonyHostTest/kotlin` 添加宿主 JVM 测试，任务也运行原有 Desktop 的公共测试集。鸿蒙专用 `actual`、cinterop 和 ARM64 运行时行为需要在鸿蒙环境验证。
 

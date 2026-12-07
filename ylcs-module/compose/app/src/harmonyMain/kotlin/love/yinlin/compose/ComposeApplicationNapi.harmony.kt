@@ -4,7 +4,6 @@ package love.yinlin.compose
 
 import androidx.compose.ui.unit.IntOffset
 import kotlinx.cinterop.*
-import love.yinlin.foundation.HarmonyNapi
 import platform.harmony.napi.*
 
 /** Installs the ArkTS lifecycle and viewport functions on a native module's exports. */

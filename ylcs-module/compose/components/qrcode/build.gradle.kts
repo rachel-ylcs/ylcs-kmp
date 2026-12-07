@@ -17,6 +17,7 @@ plugins {
 rachel {
     multiplatform {
         nativeDesktopTarget = true
+        harmonyTarget = true
 
         sources {
             commonMain {
@@ -39,6 +40,10 @@ rachel {
             }
 
             iosMain(commonMain)
+
+            harmonyMain(commonMain) {
+                lib(projects.ylcsModule.foundation.filesystem)
+            }
 
             nativeDesktopMain(commonMain)
 

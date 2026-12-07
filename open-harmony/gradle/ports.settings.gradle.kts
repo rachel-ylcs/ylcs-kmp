@@ -71,6 +71,11 @@ if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFil
         projectDir = workspace.resolve("port-projects/skiko-skottie").apply { mkdirs() }
         buildFileName = directory.resolve("gradle/ports/org.jetbrains.skiko.skiko-skottie.gradle.kts").relativeTo(projectDir).path
     }
+    include("jetbrains-annotations")
+    project(":jetbrains-annotations").apply {
+        projectDir = workspace.resolve("port-projects/jetbrains-annotations").apply { mkdirs() }
+        buildFileName = directory.resolve("gradle/ports/org.jetbrains.annotations.gradle.kts").relativeTo(projectDir).path
+    }
     composeSources.forEach { (name, source) ->
         include(name)
         project(":$name").apply {
@@ -101,7 +106,8 @@ if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFil
     }
     extras.set("rachel.harmony.modules", modules.keys.associateWith { "org.jetbrains.kotlinx:$it" } +
             androidxModules + availableKtor.keys.associateWith { "io.ktor:$it" } +
-            mapOf("skiko" to "org.jetbrains.skiko:skiko", "skiko-skottie" to "org.jetbrains.skiko:skiko-skottie") +
+            mapOf("skiko" to "org.jetbrains.skiko:skiko", "skiko-skottie" to "org.jetbrains.skiko:skiko-skottie",
+                "jetbrains-annotations" to "org.jetbrains:annotations") +
             composeModules.mapValues { (name, family) -> "org.jetbrains.compose.$family:$name" } +
             composeMavenModules.mapValues { (name, upstream) -> "${upstream.first}:$name" } +
             ("components-resources" to "org.jetbrains.compose.components:components-resources"))

@@ -8,7 +8,7 @@
 #include <mbedtls/x509_crt.h>
 #include <psa/crypto.h>
 
-struct rachel_tls {
+typedef struct {
     mbedtls_ssl_context ssl;
     mbedtls_ssl_config config;
     mbedtls_x509_crt trust;
@@ -19,7 +19,7 @@ struct rachel_tls {
     size_t output_size;
     size_t output_used;
     int last_error;
-};
+} rachel_tls;
 
 static pthread_once_t crypto_once = PTHREAD_ONCE_INIT;
 static psa_status_t crypto_result;
@@ -61,7 +61,7 @@ static int send_bytes(void *state, const unsigned char *source, size_t length) {
     return (int)count;
 }
 
-rachel_tls *rachel_tls_create(const char *hostname, const char *trusted_pem, int *error) {
+void *rachel_tls_create(const char *hostname, const char *trusted_pem, int *error) {
     *error = MBEDTLS_ERR_SSL_BAD_INPUT_DATA;
     if (hostname == NULL || hostname[0] == '\0') return NULL;
     if (pthread_once(&crypto_once, init_crypto) != 0 || crypto_result != PSA_SUCCESS) return NULL;
@@ -111,16 +111,18 @@ failure:
     return NULL;
 }
 
-void rachel_tls_destroy(rachel_tls *session) {
+void rachel_tls_destroy(void *handle) {
+    rachel_tls *session = handle;
     mbedtls_ssl_free(&session->ssl);
     mbedtls_ssl_config_free(&session->config);
     mbedtls_x509_crt_free(&session->trust);
     free(session);
 }
 
-rachel_tls_result rachel_tls_step(rachel_tls *session, int operation,
+rachel_tls_result rachel_tls_step(void *handle, int operation,
     const uint8_t *input, size_t input_size, uint8_t *output, size_t output_size,
     uint8_t *plaintext, size_t plaintext_size) {
+    rachel_tls *session = handle;
     session->input = input;
     session->input_size = input_size;
     session->input_used = 0;
@@ -151,11 +153,13 @@ rachel_tls_result rachel_tls_step(rachel_tls *session, int operation,
     return (rachel_tls_result){status, session->input_used, session->output_used};
 }
 
-uint32_t rachel_tls_verify_flags(const rachel_tls *session) {
+uint32_t rachel_tls_verify_flags(const void *handle) {
+    const rachel_tls *session = handle;
     return mbedtls_ssl_get_verify_result(&session->ssl);
 }
 
-int rachel_tls_last_error(const rachel_tls *session) {
+int rachel_tls_last_error(const void *handle) {
+    const rachel_tls *session = handle;
     return session->last_error;
 }
 

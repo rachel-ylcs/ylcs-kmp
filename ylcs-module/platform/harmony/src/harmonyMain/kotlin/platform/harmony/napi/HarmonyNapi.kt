@@ -1,10 +1,9 @@
 @file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
 
-package love.yinlin.foundation
+package platform.harmony.napi
 
 import kotlinx.cinterop.*
 import kotlinx.io.IOException
-import platform.harmony.napi.*
 
 @ExperimentalForeignApi
 class HarmonyNapi(val env: napi_env) {
@@ -22,11 +21,36 @@ class HarmonyNapi(val env: napi_env) {
         checkNotNull(result.value)
     }
 
+    /** Values created in this scope are valid only until the block returns. */
+    fun <T> withHandleScope(block: HarmonyNapi.() -> T): T = memScoped {
+        val result = alloc<napi_handle_scopeVar>()
+        checkStatus(napi_open_handle_scope(env, result.ptr))
+        val scope = checkNotNull(result.value)
+        try {
+            block()
+        }
+        finally {
+            checkStatus(napi_close_handle_scope(env, scope))
+        }
+    }
+
+    fun retain(value: napi_value): napi_ref = memScoped {
+        val reference = alloc<napi_refVar>()
+        checkStatus(napi_create_reference(env, value, 1U, reference.ptr))
+        checkNotNull(reference.value)
+    }
+
+    fun resolve(reference: napi_ref): napi_value = value { napi_get_reference_value(env, reference, it) }
+
+    fun release(reference: napi_ref) = checkStatus(napi_delete_reference(env, reference))
+
     fun module(name: String): napi_value = value { napi_load_module(env, name, it) }
     fun property(owner: napi_value, name: String): napi_value = value { napi_get_named_property(env, owner, name, it) }
     fun put(owner: napi_value, name: String, value: napi_value) = checkStatus(napi_set_named_property(env, owner, name, value))
     fun string(text: String): napi_value = value { napi_create_string_utf8(env, text, text.encodeToByteArray().size.toULong(), it) }
     fun number(number: Int): napi_value = value { napi_create_int32(env, number, it) }
+    fun number(number: Double): napi_value = value { napi_create_double(env, number, it) }
+    fun boolean(flag: Boolean): napi_value = value { napi_get_boolean(env, flag, it) }
     fun objectValue(): napi_value = value { napi_create_object(env, it) }
 
     fun strings(values: List<String>): napi_value {
@@ -41,16 +65,26 @@ class HarmonyNapi(val env: napi_env) {
         result.value
     }
 
+    fun readBoolean(value: napi_value): Boolean = memScoped {
+        val result = alloc<BooleanVar>()
+        checkStatus(napi_get_value_bool(env, value, result.ptr))
+        result.value
+    }
+
+    fun readString(value: napi_value): String = memScoped {
+        val size = alloc<ULongVar>()
+        checkStatus(napi_get_value_string_utf8(env, value, null, 0UL, size.ptr))
+        val bytes = allocArray<ByteVar>(size.value.toLong() + 1L)
+        checkStatus(napi_get_value_string_utf8(env, value, bytes, size.value + 1UL, size.ptr))
+        bytes.readBytes(size.value.toInt()).decodeToString()
+    }
+
     fun readStrings(array: napi_value): List<String> = memScoped {
         val length = alloc<UIntVar>()
         checkStatus(napi_get_array_length(env, array, length.ptr))
         List(length.value.toInt()) { index ->
             val text = value { napi_get_element(env, array, index.toUInt(), it) }
-            val size = alloc<ULongVar>()
-            checkStatus(napi_get_value_string_utf8(env, text, null, 0UL, size.ptr))
-            val bytes = allocArray<ByteVar>(size.value.toLong() + 1L)
-            checkStatus(napi_get_value_string_utf8(env, text, bytes, size.value + 1UL, size.ptr))
-            bytes.readBytes(size.value.toInt()).decodeToString()
+            readString(text)
         }
     }
 

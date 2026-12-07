@@ -4,6 +4,7 @@
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.configureOrCreate
 import org.jetbrains.kotlin.gradle.plugin.KotlinPublicationFormat
+import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 import org.jetbrains.kotlin.gradle.plugin.mpp.archive.AssembleKotlinArchiveTask
 import org.jetbrains.kotlin.gradle.plugin.NATIVE_COMPILER_PLUGIN_CLASSPATH_CONFIGURATION_NAME
@@ -344,10 +345,16 @@ subprojects {
 
     configurations.configureEach {
         if (name.startsWith("dokka", ignoreCase = true)) return@configureEach
+        val consumerAttributes = attributes
         resolutionStrategy.dependencySubstitution {
             all {
                 val module = requested as? ModuleComponentSelector ?: return@all
-                val local = projectsByCoordinate["${module.group}:${module.module}"] ?: return@all
+                val coordinate = "${module.group}:${module.module}"
+                if (coordinate == "org.jetbrains:annotations") {
+                    val platform = consumerAttributes.getAttribute(KotlinPlatformType.attribute)
+                    if (platform != KotlinPlatformType.native && platform != KotlinPlatformType.common) return@all
+                }
+                val local = projectsByCoordinate[coordinate] ?: return@all
                 useTarget(project(":$local"))
             }
         }

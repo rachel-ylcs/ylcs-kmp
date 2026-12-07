@@ -8,7 +8,7 @@ import kotlinx.io.*
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.extension.catching
 import love.yinlin.foundation.HarmonyAbilityContext
-import love.yinlin.foundation.HarmonyNapi
+import platform.harmony.napi.HarmonyNapi
 import platform.harmony.posix.*
 
 /** A system URI opened with the permissions of the supplied UIAbility. */

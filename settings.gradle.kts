@@ -165,6 +165,8 @@ repository {
             }
 
             module("platform") {
+                module("harmony")
+
                 module("ffi") {
                     module("core")
                     module("posix", "win32", "macos")

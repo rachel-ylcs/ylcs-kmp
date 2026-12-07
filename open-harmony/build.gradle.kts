@@ -295,6 +295,7 @@ if (sdk != null) {
             if (binding == "tls") {
                 dependsOn(buildMbedTls)
                 inputs.files(buildMbedTls)
+                inputs.file(tlsSource.resolve("rachel_tls.h"))
                 args("-compiler-option", "-I${tlsSource.invariantSeparatorsPath}", "-libraryPath", tlsBuild, "-libraryPath", tlsArchives)
             }
             inputs.file(definition)

@@ -14,7 +14,7 @@ import kotlinx.coroutines.selects.select
 import platform.harmony.tls.*
 
 internal class HarmonyTlsSession(hostname: String, trustedCertificatesPem: String?) : AutoCloseable {
-    private val handle = memScoped {
+    private val handle: COpaquePointer = memScoped {
         val error = alloc<IntVar>()
         rachel_tls_create(hostname, trustedCertificatesPem, error.ptr) ?: throw TlsException("Cannot initialize TLS for $hostname: ${tlsError(error.value)}")
     }

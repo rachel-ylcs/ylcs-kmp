@@ -12,7 +12,6 @@ import kotlinx.io.Source
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.extension.catchingError
 import love.yinlin.extension.catchingNull
-import love.yinlin.foundation.HarmonyNapi
 import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.io.Sources
 import love.yinlin.uri.HarmonyFileUri

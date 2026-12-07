@@ -18,7 +18,6 @@ import androidx.compose.ui.platform.HarmonyComposeScene
 import androidx.compose.ui.scene.ComposeScenePointer
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.draganddrop.DragAndDropTransferData
-import cnames.structs.OH_NativeXComponent
 import kotlinx.cinterop.*
 import kotlinx.coroutines.initializeHarmonyMainDispatcher
 import kotlinx.coroutines.DisposableHandle
@@ -32,7 +31,7 @@ class HarmonyComposeSurface(
     private val context: () -> PlatformContextProvider,
     private val content: @Composable () -> Unit,
 ) : AutoCloseable {
-    private val scenes = mutableMapOf<CPointer<OH_NativeXComponent>, HarmonyComposeScene>()
+    private val scenes = mutableMapOf<HarmonyXComponentHandle, HarmonyComposeScene>()
     private val memoryCallbacks = mutableSetOf<() -> Unit>()
     private var foreground = false
     private var windowId = 0
@@ -50,7 +49,7 @@ class HarmonyComposeSurface(
             val pointer = alloc<COpaquePointerVar>()
             check(napi_get_named_property(env, exports, OH_NATIVE_XCOMPONENT_OBJ, value.ptr) == napi_ok)
             check(napi_unwrap(env, value.value, pointer.ptr) == napi_ok)
-            val component = checkNotNull(pointer.value).reinterpret<OH_NativeXComponent>()
+            val component: HarmonyXComponentHandle = checkNotNull(pointer.value).reinterpret()
             val previous = hosts[component]
             check(previous == null || previous === this@HarmonyComposeSurface) { "The XComponent already has a Compose host" }
             check(OH_NativeXComponent_RegisterCallback(component, callbacks.ptr) == 0)
@@ -99,7 +98,7 @@ class HarmonyComposeSurface(
         clearContent()
     }
 
-    private fun attach(component: CPointer<OH_NativeXComponent>, window: COpaquePointer?) {
+    private fun attach(component: HarmonyXComponentHandle, window: COpaquePointer?) {
         scenes.remove(component)?.close()
         val provider = context()
         val density = memScoped {
@@ -135,7 +134,7 @@ class HarmonyComposeSurface(
     }
 
     private companion object {
-        val hosts = mutableMapOf<CPointer<OH_NativeXComponent>, HarmonyComposeSurface>()
+        val hosts = mutableMapOf<HarmonyXComponentHandle, HarmonyComposeSurface>()
         val callbacks by lazy {
             nativeHeap.alloc<OH_NativeXComponent_Callback>().apply {
                 OnSurfaceCreated = staticCFunction { component, window -> HarmonyComposeSurface.createSurface(component, window) }
@@ -145,22 +144,22 @@ class HarmonyComposeSurface(
             }
         }
 
-        fun createSurface(component: CPointer<OH_NativeXComponent>?, window: COpaquePointer?) {
+        fun createSurface(component: HarmonyXComponentHandle?, window: COpaquePointer?) {
             guarded { if (component != null) hosts[component]?.attach(component, window) }
         }
 
-        fun changeSurface(component: CPointer<OH_NativeXComponent>?, window: COpaquePointer?) {
+        fun changeSurface(component: HarmonyXComponentHandle?, window: COpaquePointer?) {
             guarded {
                 if (component != null) hosts[component]?.scenes?.get(component)?.let { resize(it, component, window) }
             }
         }
 
         @Suppress("UNUSED_PARAMETER")
-        fun destroySurface(component: CPointer<OH_NativeXComponent>?, window: COpaquePointer?) {
+        fun destroySurface(component: HarmonyXComponentHandle?, window: COpaquePointer?) {
             guarded { hosts.remove(component)?.scenes?.remove(component)?.close() }
         }
 
-        fun resize(scene: HarmonyComposeScene, component: CPointer<OH_NativeXComponent>, window: COpaquePointer?) = memScoped {
+        fun resize(scene: HarmonyComposeScene, component: HarmonyXComponentHandle, window: COpaquePointer?) = memScoped {
             val width = alloc<ULongVar>()
             val height = alloc<ULongVar>()
             check(OH_NativeXComponent_GetXComponentSize(component, window, width.ptr, height.ptr) == 0)
@@ -168,7 +167,7 @@ class HarmonyComposeSurface(
             scene.resize(width.value.toInt(), height.value.toInt())
         }
 
-        private fun touchSurface(component: CPointer<OH_NativeXComponent>?, window: COpaquePointer?) {
+        private fun touchSurface(component: HarmonyXComponentHandle?, window: COpaquePointer?) {
             guarded {
                 val scene = hosts[component]?.scenes?.get(component) ?: return@guarded
                 memScoped {

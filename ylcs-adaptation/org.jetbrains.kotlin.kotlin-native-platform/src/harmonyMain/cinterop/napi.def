@@ -1,5 +1,5 @@
 headers = napi/native_api.h unistd.h
-headerFilter = napi/native_api.h node_api.h node_api_types.h js_native_api.h js_native_api_types.h
+headerFilter = napi/native_api.h napi/common.h node_api.h node_api_types.h js_native_api.h js_native_api_types.h
 compilerOpts = -D_GNU_SOURCE
 package = platform.harmony.napi
 nonStrictEnums = napi_status napi_threadsafe_function_call_mode napi_threadsafe_function_release_mode

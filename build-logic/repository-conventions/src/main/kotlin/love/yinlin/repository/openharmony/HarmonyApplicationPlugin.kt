@@ -27,15 +27,21 @@ class HarmonyApplicationPlugin : Plugin<Project> {
         val application = project.extensions.create("harmonyApplication", HarmonyApplication::class.java)
         application.sources.convention(project.layout.projectDirectory.dir("hap"))
         project.configureHarmonyHapDefaults(sdkVersions)
+        fun arktsSource(module: String, path: String) = project.providers.provider {
+            val sources = listOf("commonMainImplementation", "commonMainApi", "harmonyMainImplementation", "harmonyMainApi")
+            val usesModule = sources.any { source ->
+                project.configurations.findByName(source)?.allDependencies?.withType(ProjectDependency::class.java)
+                    ?.any { it.path == module } == true
+            }
+            if (usesModule) directory.parentFile.resolve(path) else null
+        }
         project.tasks.withType(BuildHarmonyHap::class.java).configureEach {
             sources.set(application.sources)
             composeResources.set(application.composeResources)
-            composeAbility.fileProvider(project.providers.provider {
-                val appModule = ":ylcs-module:compose:app"
-                val usesComposeApp = project.configurations.findByName("harmonyMainImplementation")
-                    ?.allDependencies?.withType(ProjectDependency::class.java)?.any { it.path == appModule } == true
-                if (usesComposeApp) directory.parentFile.resolve("ylcs-module/compose/app/src/harmonyMain/arkts/ComposeAbility.ets")
-                else null
+            composeAbility.fileProvider(arktsSource(":ylcs-module:compose:app", "ylcs-module/compose/app/src/harmonyMain/arkts/ComposeAbility.ets"))
+            webViewOverlay.fileProvider(arktsSource(":ylcs-module:compose:components:webview", "ylcs-module/compose/components/webview/src/harmonyMain/arkts/HarmonyWebViewOverlay.ets"))
+            qrcodeScanKit.fileProvider(runtimeOS.filter { it == "HarmonyOS" }.flatMap {
+                arktsSource(":ylcs-module:compose:components:qrcode", "ylcs-module/compose/components/qrcode/src/harmonyMain/arkts/HarmonyQrcodeScanKit.ets")
             })
             napiModule.set(application.napiModule)
             napiSource.set(application.napiModule.map { "entry/src/main/cpp/$it.c" })

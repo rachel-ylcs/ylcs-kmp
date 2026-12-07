@@ -24,6 +24,7 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport.SwiftPMImportExt
 import org.jetbrains.kotlin.gradle.plugin.mpp.DisableCacheInKotlinVersion
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeCacheApi
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
+import org.jetbrains.kotlin.gradle.plugin.mpp.TestExecutable
 import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinJsTargetDsl
 import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinWasmJsTargetDsl
 import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
@@ -604,7 +605,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
             }
 
             // SourceSet
-            if (harmonyTarget && hasHarmonyApplication && targets.none { it.name != "metadata" }) jvm("harmonyTooling")
+            if (harmonyTarget && targets.none { it.name != "metadata" }) jvm("harmonyTooling")
             KotlinMultiplatformSourceSetsScope(this@build, extension, sourceSets).apply {
                 source()
                 configureNativeSources()
@@ -713,8 +714,16 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
         }
 
         configureActions()
+        val lightweightNativeTests = findProperty("rachel.repository.lightweightNativeTests") == true
         extension.targets.withType(KotlinNativeTarget::class.java).configureEach {
             if (!harmony.has("rachel.harmony.konanData") || name == "ohosArm64") configureSourceSetCInterops(this)
+            if (lightweightNativeTests && konanTarget.name in setOf("mingw_x64", "linux_x64", "macos_arm64", "macos_x64")) {
+                binaries.withType(TestExecutable::class.java).configureEach {
+                    debuggable = false
+                    optimized = false
+                    freeCompilerArgs += "-enable-assertions"
+                }
+            }
         }
         if (!harmony.has("rachel.harmony.konanData")) {
             registerDesktopNative(desktopNativeKMPSourceDir, "desktopJar", interopSettings.desktopSources())
