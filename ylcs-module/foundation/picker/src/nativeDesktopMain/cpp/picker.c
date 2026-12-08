@@ -1,5 +1,7 @@
+#define SDL_MAIN_HANDLED
 #include "rachel_picker.h"
 #include <SDL3/SDL.h>
+#include <SDL3/SDL_main.h>
 
 #ifdef SDL_PLATFORM_MACOS
 #import <Cocoa/Cocoa.h>

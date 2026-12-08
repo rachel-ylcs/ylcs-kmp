@@ -104,13 +104,13 @@ abstract class BuildNativeCppTask : DefaultTask() {
         }
     }
 
-    private fun bootstrapToolchain(work: File) {
+    private fun bootstrapToolchain(work: File, target: String = nativeTarget.get()) {
         val bootstrap = work.resolve("bootstrap").apply { mkdirs() }
         val definition = bootstrap.resolve("toolchain.def")
         definition.writeText("headers = stdint.h\npackage = love.yinlin.nativecpp.toolchain\n")
         val windows = compilerHost.get() == "mingw_x64"
         val executable = nativeHome.get().asFile.resolve(if (windows) "bin/cinterop.bat" else "bin/cinterop")
-        val arguments = listOf(executable.absolutePath, "-def", definition.absolutePath, "-target", nativeTarget.get(), "-o", bootstrap.resolve("toolchain.klib").absolutePath)
+        val arguments = listOf(executable.absolutePath, "-def", definition.absolutePath, "-target", target, "-o", bootstrap.resolve("toolchain.klib").absolutePath)
         execute(if (windows) listOf("cmd", "/d", "/c") + arguments else arguments)
     }
 
@@ -165,6 +165,12 @@ abstract class BuildNativeCppTask : DefaultTask() {
                 "-DCMAKE_C_COMPILER=${compiler.invariantSeparatorsPath}", "-DCMAKE_CXX_COMPILER=${cppCompiler.invariantSeparatorsPath}", "-DCMAKE_AR=${archiver.invariantSeparatorsPath}",
                 "-DCMAKE_C_COMPILER_TARGET=x86_64-unknown-linux-gnu", "-DCMAKE_CXX_COMPILER_TARGET=x86_64-unknown-linux-gnu",
                 "-DCMAKE_C_COMPILER_EXTERNAL_TOOLCHAIN=${toolchain.invariantSeparatorsPath}", "-DCMAKE_CXX_COMPILER_EXTERNAL_TOOLCHAIN=${toolchain.invariantSeparatorsPath}", "-DCMAKE_SYSROOT=${sysroot.invariantSeparatorsPath}")
+            if (windowsHost) {
+                val objcopy = dependencies.resolve(properties.getProperty("toolchainDependency.mingw_x64")).resolve("bin/objcopy.exe")
+                if (!objcopy.isFile) bootstrapToolchain(work, "mingw_x64")
+                check(objcopy.isFile) { "Missing Kotlin/Native host objcopy: $objcopy" }
+                options += "-DRACHEL_HOST_OBJCOPY=${objcopy.invariantSeparatorsPath}"
+            }
         }
         else if (target == "macos_arm64") options += listOf("-DCMAKE_OSX_ARCHITECTURES=arm64", "-DCMAKE_OSX_DEPLOYMENT_TARGET=12.0")
         else if (target == "ios_arm64" || target == "ios_simulator_arm64") {
