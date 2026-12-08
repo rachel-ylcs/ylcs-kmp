@@ -169,7 +169,7 @@ abstract class BuildNativeCppTask : DefaultTask() {
                 val objcopy = dependencies.resolve(properties.getProperty("toolchainDependency.mingw_x64")).resolve("bin/objcopy.exe")
                 if (!objcopy.isFile) bootstrapToolchain(work, "mingw_x64")
                 check(objcopy.isFile) { "Missing Kotlin/Native host objcopy: $objcopy" }
-                options += "-DRACHEL_HOST_OBJCOPY=${objcopy.invariantSeparatorsPath}"
+                environment["RACHEL_HOST_OBJCOPY"] = objcopy.invariantSeparatorsPath
             }
         }
         else if (target == "macos_arm64") options += listOf("-DCMAKE_OSX_ARCHITECTURES=arm64", "-DCMAKE_OSX_DEPLOYMENT_TARGET=12.0")
