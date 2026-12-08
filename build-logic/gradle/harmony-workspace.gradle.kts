@@ -11,6 +11,7 @@ import org.jetbrains.kotlin.gradle.targets.android.internal.InternalKotlinTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinNativeCompile
 import org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink
 import org.gradle.api.artifacts.component.ModuleComponentSelector
+import org.gradle.plugins.ide.idea.model.IdeaModel
 import love.yinlin.adaptation.loadAdaptation
 import love.yinlin.gradle.BuildDefaults
 import love.yinlin.harmonybridge.configureHarmonyPlatformIde
@@ -199,6 +200,8 @@ val implementationDependencies = mapOf(
 )
 val harmonyBuild = if (gradle.extensions.extraProperties.has("rachel.harmony.projects")) rootDir.resolve("build")
 else repository.resolve("open-harmony/build/workspace")
+val separateIdeaContentRoots = gradle.parent != null && providers.systemProperty("idea.sync.active").orNull == "true"
+val ideaContentRoots = rootDir.resolve(".gradle/idea-content-roots")
 val adaptationRoot = repository.resolve("ylcs-adaptation")
 @Suppress("UNCHECKED_CAST")
 val genericPorts = (gradle.extensions.extraProperties.get("rachel.harmony.genericMavenPorts") as Map<String, Pair<String, String>>)
@@ -305,6 +308,17 @@ fun Project.configurePortPublication(coordinate: String, upstreamVersion: String
 subprojects {
     layout.buildDirectory.set(harmonyBuild.resolve(path.removePrefix(":").replace(':', '/')))
     extra["kotlin.native.home"] = workspace.resolve("dist").absolutePath
+    if (separateIdeaContentRoots && projectDir.toPath().startsWith(repository.toPath()) &&
+        (path.startsWith(":ylcs-module:") || path.startsWith(":ylcs-app:")) && buildFile.isFile) {
+        pluginManager.withPlugin("idea") {
+            val moduleRoot = ideaContentRoots.resolve(path.removePrefix(":").replace(':', '/')).apply { mkdirs() }
+            extensions.configure<IdeaModel> {
+                // IDEA imports Kotlin source-set roots separately. Move only the Gradle module's umbrella root.
+                module.contentRoot = moduleRoot
+                module.excludeDirs = module.excludeDirs.filterTo(linkedSetOf()) { it.toPath().startsWith(moduleRoot.toPath()) }
+            }
+        }
+    }
     pluginManager.withPlugin("love.yinlin.rachel") {
         val defaults = extensions.getByType<BuildDefaults>().apply {
             namespace = "love.yinlin"

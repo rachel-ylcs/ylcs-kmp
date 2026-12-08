@@ -8,6 +8,7 @@ private val scriptCommentsAndStrings = Regex("/\\*[\\s\\S]*?\\*/|\"\"\"[\\s\\S]*
 
 fun declaresHarmonyTarget(source: String): Boolean = harmonyOptIn.containsMatchIn(scriptCommentsAndStrings.replace(source, ""))
 
+@Suppress("UnstableApiUsage")
 fun Settings.includeHarmonyProjects(repository: File): List<String> {
     val base = layout.settingsDirectory.dir(repository.relativeTo(settingsDir).path)
     val scripts = base.asFileTree.matching {
@@ -16,24 +17,32 @@ fun Settings.includeHarmonyProjects(repository: File): List<String> {
     }
     val scriptsByProject = scripts.files.sortedBy(File::getPath).associate { script ->
         val relative = script.relativeTo(repository).invariantSeparatorsPath
-        ":${relative.substringBeforeLast('/').replace('/', ':')}" to relative
+        ":${relative.substringBeforeLast('/').replace('/', ':')}" to providers.fileContents(base.file(relative)).asText.get()
     }
-    val enabled = scriptsByProject.mapNotNull { (path, relative) ->
-        val source = providers.fileContents(base.file(relative)).asText.get()
-        if (declaresHarmonyTarget(source)) path to source else null
-    }.toMap()
-    val modules = enabled.keys
-    val enabledScripts = enabled.values.joinToString("\n")
-    val projectsAccessor = Regex("""\bprojects\.([a-zA-Z0-9_.]+)""").findAll(enabledScripts).map { it.groupValues[1] }.toSet()
-    val literalPaths = Regex("""\bproject\(\s*"([^"]+)"\s*\)""").findAll(enabledScripts).map { it.groupValues[1] }.toSet()
+    val harmonyModules = scriptsByProject.filterValues(::declaresHarmonyTarget).keys
+    val projectAccessor = Regex("""\bprojects\.([a-zA-Z0-9_.]+)""")
+    val literalProject = Regex("""\bproject\(\s*(?:path\s*=\s*)?"([^"]+)"\s*[,)]""")
     val segmentSeparator = Regex("[-_](.)")
-    val referenced = scriptsByProject.keys.filter { path ->
-        val accessor = path.removePrefix(":").split(':').joinToString(".") { segment ->
+    val pathsByAccessor = scriptsByProject.keys.associateBy { path ->
+        path.removePrefix(":").split(':').joinToString(".") { segment ->
             segmentSeparator.replace(segment) { it.groupValues[1].uppercase() }
         }
-        path in literalPaths || projectsAccessor.any { it == accessor || it.startsWith("$accessor.") }
     }
-    val descriptors = (modules + referenced).flatMap { path ->
+
+    // Every declared target needs real variants for its entire project dependency graph.
+    val modules = harmonyModules.toMutableSet()
+    val pending = ArrayDeque(harmonyModules)
+    while (pending.isNotEmpty()) {
+        val script = scriptsByProject.getValue(pending.removeFirst())
+        val accessors = projectAccessor.findAll(scriptCommentsAndStrings.replace(script, ""))
+            .mapNotNull { pathsByAccessor[it.groupValues[1].removeSuffix(".dependencyProject")] }
+        val literals = literalProject.findAll(script).map { it.groupValues[1] }.filter { it in scriptsByProject }
+        for (path in accessors + literals) {
+            if (modules.add(path)) pending.addLast(path)
+        }
+    }
+
+    val descriptors = modules.flatMap { path ->
         val segments = path.removePrefix(":").split(':')
         segments.indices.map { ":${segments.take(it + 1).joinToString(":")}" }
     }.distinct()
@@ -42,13 +51,12 @@ fun Settings.includeHarmonyProjects(repository: File): List<String> {
         include(path)
         val relative = path.removePrefix(":").replace(':', '/')
         project(path).apply {
-            if (path in modules) projectDir = repository.resolve(relative)
+            projectDir = if (path in modules) repository.resolve(relative)
             else {
-                // Gradle still needs descriptors for accessors in platform blocks that are
-                // not compiled for OHOS. Do not attach their regular IDEA content roots.
-                projectDir = workspace.resolve("project-paths/$relative").apply { mkdirs() }
+                // Keep grouping descriptors outside regular source and content roots.
+                workspace.resolve("project-paths/$relative").apply { mkdirs() }
             }
         }
     }
-    return modules.toList()
+    return harmonyModules.toList()
 }

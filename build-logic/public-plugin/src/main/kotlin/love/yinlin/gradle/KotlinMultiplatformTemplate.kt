@@ -3,6 +3,7 @@ package love.yinlin.gradle
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
 import love.yinlin.nativebridge.NativeApplicationExtension
 import love.yinlin.nativebridge.NativeDesktopDistribution
+import love.yinlin.nativeide.configureNativeForwardDeclarationsIde
 import org.gradle.api.NamedDomainObjectContainer
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.gradle.api.Project
@@ -143,11 +144,14 @@ class KotlinMultiplatformSourceSetsScope(
 }
 
 open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExtension>() {
+    private val inHarmonyWorkspace: Boolean
+        get() = owner.gradle.extensions.extraProperties.has("rachel.harmony.projects")
+
     /** Whether this module may register its requested desktop Kotlin/Native targets. */
     private val nativeDesktopTargetsEnabled: Boolean
-        get() = defaults.native.composeEnabled ||
+        get() = !inHarmonyWorkspace && (defaults.native.composeEnabled ||
             (!owner.pluginManager.hasPlugin("love.yinlin.native-bridge") &&
-                !owner.pluginManager.hasPlugin("org.jetbrains.kotlin.plugin.compose"))
+                !owner.pluginManager.hasPlugin("org.jetbrains.kotlin.plugin.compose")))
 
     internal val interopSettings = KotlinMultiplatformInterop()
     fun interop(block: KotlinMultiplatformInterop.() -> Unit) { interopSettings.block() }
@@ -362,7 +366,8 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
         val exportResources = hasKMPResources
         val harmony = gradle.extensions.extraProperties
         val hasHarmonyApplication = file("hap/entry").isDirectory
-        if ((windowsTarget || linuxTarget || macosTarget) && harmony.properties["rachel.native.compose"] == true) {
+        if (harmony.properties["rachel.harmony"] == true) configureNativeForwardDeclarationsIde()
+        if (!inHarmonyWorkspace && (windowsTarget || linuxTarget || macosTarget) && harmony.properties["rachel.native.compose"] == true) {
             pluginManager.apply("love.yinlin.native-bridge")
         }
         if (harmonyTarget && harmony.has("rachel.harmony.konanData") && harmony.get("rachel.harmony.enabled") == true) {
@@ -384,7 +389,9 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
             }
         }
         else if (harmonyTarget && harmony.properties["rachel.harmony"] == true) {
-            configureHarmonySourceModel(extension, harmony.get("rachel.harmony.workspace") as java.io.File, interopSettings.harmonySettings.names)
+            if (harmony.properties["rachel.harmony.ideaProjects"] != true) {
+                configureHarmonySourceModel(extension, harmony.get("rachel.harmony.workspace") as java.io.File, interopSettings.harmonySettings.names)
+            }
             extensions.findByType<HarmonyDistribution>()?.let { distribution ->
                 tasks.register(HarmonyApplicationTasks.RunDebug) {
                     group = "application"

@@ -13,7 +13,7 @@ version = libs.versions.rachel.get()
 kotlin {
     jvmToolchain(25)
     // Both public plugins embed the same binary tooling and remain independently usable.
-    sourceSets.main { kotlin.srcDir("../public-plugin/src/nativeBinary/kotlin") }
+    sourceSets.main { kotlin.srcDirs("../public-plugin/src/nativeBinary/kotlin", "../public-plugin/src/nativeForwardDeclarationsIde/kotlin") }
 }
 
 val settingsSource = sourceSets.create("settings")
@@ -26,6 +26,7 @@ dependencies {
     add(settingsSource.compileOnlyConfigurationName, gradleApi())
     add(settingsSource.compileOnlyConfigurationName, gradleKotlinDsl())
     implementation(libs.gradle.plugin.kotlin)
+    compileOnly("org.jetbrains.kotlin:kotlin-gradle-plugin-idea:${libs.versions.kotlin.get()}")
     implementation(project(":adaptation-registry"))
     compileOnly(libs.gradle.plugin.compose)
 }
@@ -78,6 +79,10 @@ tasks.jar { from(settingsSource.output) }
 
 gradlePlugin {
     plugins {
+        create("nativeForwardDeclarationsIde") {
+            id = "love.yinlin.native-forward-declarations-ide"
+            implementationClass = "love.yinlin.nativebridge.NativeForwardDeclarationsIdePlugin"
+        }
         create("nativeBridge") {
             id = libs.plugins.nativeBridge.get().pluginId
             implementationClass = "love.yinlin.nativebridge.NativeBridgePlugin"

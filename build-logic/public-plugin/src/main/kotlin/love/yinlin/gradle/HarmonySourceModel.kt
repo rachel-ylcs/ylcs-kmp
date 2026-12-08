@@ -1,20 +1,17 @@
-@file:Suppress("INVISIBLE_MEMBER", "INVISIBLE_REFERENCE")
+@file:Suppress("INVISIBLE_MEMBER")
 @file:OptIn(org.jetbrains.kotlin.gradle.ExternalKotlinTargetApi::class)
 
 package love.yinlin.gradle
 
+import love.yinlin.nativeide.HarmonyIdeDistribution
 import org.gradle.api.Project
 import org.gradle.api.artifacts.ProjectDependency
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
-import org.jetbrains.kotlin.gradle.idea.tcs.IdeaKotlinBinaryCoordinates
 import org.jetbrains.kotlin.gradle.idea.tcs.IdeaKotlinBinaryDependency
-import org.jetbrains.kotlin.gradle.idea.tcs.IdeaKotlinClasspath
 import org.jetbrains.kotlin.gradle.idea.tcs.IdeaKotlinResolvedBinaryDependency
 import org.jetbrains.kotlin.gradle.idea.tcs.IdeaKotlinSourceDependency
 import org.jetbrains.kotlin.gradle.idea.tcs.extras.isNativeDistribution
-import org.jetbrains.kotlin.gradle.idea.tcs.extras.isNativeStdlib
 import org.jetbrains.kotlin.gradle.idea.tcs.extras.klibExtra
-import org.jetbrains.kotlin.gradle.plugin.ide.IdeDependencyResolver
 import org.jetbrains.kotlin.gradle.plugin.ide.IdeMultiplatformImport
 import org.jetbrains.kotlin.gradle.plugin.ide.IdeMultiplatformImportLogger
 import org.jetbrains.kotlin.gradle.plugin.ide.IdeaKotlinSourceCoordinates as sourceCoordinates
@@ -30,13 +27,10 @@ internal fun Project.configureHarmonySourceModel(kotlin: KotlinMultiplatformExte
     }
 
     // Use the OHOS libraries in the IDE without attaching these sources to a stock compiler target.
-    val distribution = workspace.resolve("dist/klib")
-    val platform = distribution.resolve("platform/ohos_arm64")
+    val distribution = HarmonyIdeDistribution(this, workspace)
     val ide = IdeMultiplatformImport.instance(this)
     val importLogger = IdeMultiplatformImportLogger(logger)
-    val platformDependencies by lazy {
-        resolveCInteropDependencies(importLogger, platform.listFiles().orEmpty().toList()) + harmonyStdlib(distribution, importLogger)
-    }
+    val platformDependencies by lazy { distribution.platformLibraries + listOfNotNull(distribution.stdlib) }
     val localDependencies by lazy {
         val localNames = cinteropNames + sourceSetCInteropNames(kotlin.sourceSets.getByName("harmonyMain"))
         val local = harmonyInterops().filter { it.nameWithoutExtension.removePrefix("$name-cinterop-") in localNames }
@@ -44,13 +38,15 @@ internal fun Project.configureHarmonySourceModel(kotlin: KotlinMultiplatformExte
     }
     val parentDependencies = ConcurrentHashMap<KotlinSourceSet, List<IdeaKotlinResolvedBinaryDependency>>()
     ide.registerDependencyResolver(
-        IdeDependencyResolver { sourceSet ->
+        { sourceSet ->
             val inherited = sourceSet.internal.dependsOnClosure.flatMap { parent ->
                 parentDependencies.computeIfAbsent(parent) {
                     ide.resolveDependencies(it).filterIsInstance<IdeaKotlinResolvedBinaryDependency>()
                         .filter { library ->
+                            val klib = library.klibExtra
+                            val targets = klib?.commonizerNativeTargets.orEmpty().ifEmpty { klib?.nativeTargets.orEmpty() }
                             library.binaryType == IdeaKotlinBinaryDependency.KOTLIN_COMPILE_BINARY_TYPE &&
-                                library.coordinates?.group != "org.jetbrains.kotlin.native"
+                                !library.isNativeDistribution && (targets.isEmpty() || "ohos_arm64" in targets)
                         }
                 }
             }
@@ -61,10 +57,15 @@ internal fun Project.configureHarmonySourceModel(kotlin: KotlinMultiplatformExte
             val dependencyInterops = projectSources.flatMap { coordinates ->
                 rootProject.findProject(coordinates.project.projectPath)?.harmonyInterops().orEmpty()
             }
-            platformDependencies + localDependencies + inherited + sourceDependencies +
-                resolveCInteropDependencies(importLogger, dependencyInterops)
+            buildSet {
+                addAll(platformDependencies)
+                addAll(localDependencies)
+                addAll(inherited)
+                addAll(sourceDependencies)
+                addAll(resolveCInteropDependencies(importLogger, dependencyInterops))
+            }
         },
-        IdeMultiplatformImport.SourceSetConstraint { it.name == "harmonyMain" || it.name == "harmonyTest" },
+        { it.name == "harmonyMain" || it.name == "harmonyTest" },
         IdeMultiplatformImport.DependencyResolutionPhase.PostDependencyResolution,
     )
 }
@@ -75,25 +76,6 @@ private fun Project.harmonyInterops(): List<File> {
     return output.listFiles().orEmpty().filter {
         it.name.startsWith("$name-cinterop-") && (it.extension == "klib" && it.isFile || it.resolve("default/manifest").isFile)
     }
-}
-
-private fun Project.harmonyStdlib(distribution: File, importLogger: IdeMultiplatformImportLogger): Set<IdeaKotlinResolvedBinaryDependency> {
-    val stdlib = distribution.resolve("common/stdlib")
-    if (!stdlib.resolve("default/manifest").isFile) return emptySet()
-    val kotlinVersion = gradle.extensions.extraProperties.get("rachel.harmony.kotlin") as String
-    val metadata = resolveCInteropDependencies(importLogger, listOf(stdlib))
-        .filterIsInstance<IdeaKotlinResolvedBinaryDependency>().singleOrNull()?.klibExtra
-    return setOf(
-        IdeaKotlinResolvedBinaryDependency(
-            binaryType = IdeaKotlinBinaryDependency.KOTLIN_COMPILE_BINARY_TYPE,
-            classpath = IdeaKotlinClasspath(stdlib),
-            coordinates = IdeaKotlinBinaryCoordinates(group = "org.jetbrains.kotlin.native", module = "stdlib", version = kotlinVersion),
-        ).apply {
-            isNativeDistribution = true
-            isNativeStdlib = true
-            klibExtra = metadata
-        }
-    )
 }
 
 private fun Project.harmonyProjectSources(sourceSet: KotlinSourceSet): Set<KotlinSourceSet> {

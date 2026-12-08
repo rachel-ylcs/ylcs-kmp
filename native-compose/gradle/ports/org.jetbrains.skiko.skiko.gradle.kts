@@ -29,6 +29,7 @@ plugins {
     id("org.gradle.crypto.checksum")
     id("love.yinlin.native-dokka") apply false
     id("love.yinlin.adaptation") apply false
+    id("love.yinlin.native-forward-declarations-ide") apply false
     id("love.yinlin.native-vendor-diagnostics") apply false
 }
 
@@ -43,6 +44,7 @@ if (dokkaBuild) layout.buildDirectory.set(generation.resolve("build/dokka/skiko"
 allprojects {
     tasks.configureEach { inputs.property("rachel.native.generation", generation.name) }
     plugins.withId("org.jetbrains.kotlin.multiplatform") {
+        apply(plugin = "love.yinlin.native-forward-declarations-ide")
         apply(plugin = "love.yinlin.native-vendor-diagnostics")
     }
 }

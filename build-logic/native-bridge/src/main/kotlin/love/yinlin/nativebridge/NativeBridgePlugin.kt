@@ -2,6 +2,7 @@ package love.yinlin.nativebridge
 
 import love.yinlin.adaptation.localAdaptation
 import love.yinlin.nativebinary.NativeReleaseSymbols
+import love.yinlin.nativeide.configureNativeForwardDeclarationsIde
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.artifacts.component.ModuleComponentSelector
@@ -65,7 +66,7 @@ class NativeBridgePlugin : Plugin<Project> {
         }
         for (key in compatibility.stringPropertyNames().filter { it.startsWith("generic.") && ':' in it }.sorted()) {
             val coordinate = key.removePrefix("generic.")
-            val (version, targets) = compatibility.getProperty(key).split(',').let { it.first() to it.drop(1).toSet() }
+            val [version, targets] = compatibility.getProperty(key).split(',').let { it.first() to it.drop(1).toSet() }
             bridge.redirect("generic-$coordinate") {
                 upstream.set(coordinate)
                 upstreamVersion.set(version)
@@ -74,6 +75,7 @@ class NativeBridgePlugin : Plugin<Project> {
             }
         }
         project.pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") {
+            project.configureNativeForwardDeclarationsIde()
             val kotlin = project.extensions.getByType(KotlinMultiplatformExtension::class.java)
             kotlin.targets.withType(KotlinNativeTarget::class.java).configureEach {
                 if (konanTarget.name == "mingw_x64" && System.getProperty("os.name").startsWith("Windows")) {
@@ -255,7 +257,7 @@ class NativeBridgePlugin : Plugin<Project> {
                 }
             }
             val runtime = application.runtimes.maybeCreate(target.konanTarget.name)
-            val renamedArtifacts = runtime.artifacts.get().map { (coordinate, filename) ->
+            val renamedArtifacts = runtime.artifacts.get().map { [coordinate, filename] ->
                 require(filename.isNotBlank() && filename !in setOf(".", "..") && filename.none { it in "/\\:" }) {
                     "Runtime artifact filename must be a simple filename: $filename"
                 }
@@ -297,7 +299,7 @@ class NativeBridgePlugin : Plugin<Project> {
                     }
                     from(runtimeConfiguration) { into(executableDirectory) }
                     from(runtime.files) { into(executableDirectory) }
-                    renamedArtifacts.forEach { (configuration, filename) ->
+                    renamedArtifacts.forEach { [configuration, filename] ->
                         from(configuration) {
                             into(executableDirectory)
                             rename { filename }

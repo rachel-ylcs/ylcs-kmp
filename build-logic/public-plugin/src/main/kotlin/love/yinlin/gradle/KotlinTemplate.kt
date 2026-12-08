@@ -13,6 +13,7 @@ import org.gradle.kotlin.dsl.findByType
 import org.gradle.kotlin.dsl.register
 import org.gradle.kotlin.dsl.withType
 import org.jetbrains.dokka.gradle.DokkaExtension
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.KotlinBaseExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinCommonCompilerOptions
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
@@ -208,6 +209,7 @@ open class KotlinTemplate<T : KotlinBaseExtension> {
     }
 }
 
+@OptIn(ExperimentalKotlinGradlePluginApi::class)
 internal inline fun <reified T : KotlinBaseExtension> Project.configureTemplate(t: KotlinTemplate<T>) {
     group = t.uniqueGroupName
     buildDefaults.versionCode?.let { version = it }

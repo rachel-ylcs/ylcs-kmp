@@ -175,9 +175,17 @@ DevEco Studio 直接打开 [`ylcs-app/harmony-app/hap`](ylcs-app/harmony-app/hap
 
 GitHub 的 `build.yml` 只需要鸿蒙 Native SDK 来链接 Debug 共享库。`release_harmony.yml` 打包需要另外设置仓库变量 `HARMONY_COMMAND_LINE_TOOLS_URL` 和 `HARMONY_COMMAND_LINE_TOOLS_SHA256`，指向同版本的官方 DevEco Linux Command Line Tools 归档及散列。
 
-IDEA 从根工程导入自有模块。启用鸿蒙的模块在同一个 Kotlin 项目中提供 `harmonyMain`、`harmonyTest`、继承的库元数据和已准备的 OHOS 平台绑定。第三方适配源码通过仅包含移植库的 `open-harmony/workspace` 导入。自有模块的 ARM64 编译和 HAP 打包通过独立的 `gradle/harmony` 工作区执行。
+工具链准备完成后，根工程的 IDEA Sync 会把 `gradle/harmony` 作为 included build 导入。该构建用真实 `ohosArm64` 编译模型提供自有模块的 `harmonyMain`、`harmonyTest` 和第三方适配源码。也可以在独立窗口导入 `gradle/harmony`。只查看第三方适配时可以使用 `open-harmony/workspace`。ARM64 编译和 HAP 打包使用 `gradle/harmony`。
 
-主工程模板自动给鸿蒙源集导入整条 `dependsOn` 层次的库元数据。仓库约定在启用鸿蒙的主工程模块内抑制 KGP 的 `UnusedSourceSetsWarning`。KGP 按项目和诊断编号过滤该警告。
+Windows、Linux 和 macOS 的桌面 Native 目标由根工程配置，根工程的 Native Compose 桥为它们选择移植工件。`gradle/harmony` 中的自有模块跳过这三个目标的注册和桌面 Native 打包配置。
+
+`gradle/harmony` 从声明 `harmonyTarget` 的模块出发，递归纳入构建脚本引用的自有项目。JVM 等其他已注册目标使用这些项目的真实变体。鸿蒙编译和发布任务仍以声明 `harmonyTarget` 的模块为入口。
+
+作为 included build 同步时，鸿蒙工作区自有项目的 IDEA 模块级内容根放在 `gradle/harmony/.gradle/idea-content-roots/`。根工程保留原模块目录，IDEA 仍从原路径导入各 Kotlin 源集，包括 `harmonyMain` 和 `harmonyTest`。
+
+自有模块中的 Android Gradle Plugin 从当前构建查找 Android SDK。`gradle/harmony` 未配置 SDK 时，会从根 `local.properties` 读取 `sdk.dir`，写入本工作区忽略提交的 `local.properties`。已有的工作区 SDK 配置优先。
+
+Windows 上，IDEA 导入模型把包含前置声明的 Native `.klib` 归档和相关的 OHOS 平台库指向各构建 `.gradle/rachel/ide-klibs-v2` 中的副本。导入前从 KLIB manifest 生成 `cnames.structs` 声明，供 IDEA 索引。编译和发布继续使用原工件。
 
 ### 使用上游实现的 AndroidX 工件
 

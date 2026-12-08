@@ -21,6 +21,7 @@ dependencies {
     add(bootstrap.compileOnlyConfigurationName, gradleKotlinDsl())
     implementation(libs.gradle.plugin.kotlin)
     compileOnly("org.jetbrains.kotlin:kotlin-gradle-plugin-idea:${libs.versions.kotlin.get()}")
+    compileOnly("org.jetbrains.kotlin:kotlin-klib-commonizer-api:${libs.versions.kotlin.get()}")
     implementation(libs.gradle.plugin.android)
     implementation(libs.gradle.plugin.compose)
     implementation(libs.gradle.plugin.composeCompiler)
@@ -32,7 +33,7 @@ dependencies {
 
 kotlin {
     jvmToolchain(25)
-    sourceSets.main { kotlin.srcDir("src/nativeBinary/kotlin") }
+    sourceSets.main { kotlin.srcDirs("src/nativeBinary/kotlin", "src/nativeIde/kotlin", "src/nativeForwardDeclarationsIde/kotlin") }
 }
 
 val bootstrapJar = tasks.register<Jar>("bootstrapJar") {
