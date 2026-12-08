@@ -1,4 +1,4 @@
-@file:Suppress("INVISIBLE_MEMBER")
+@file:Suppress("INVISIBLE_MEMBER", "INVISIBLE_REFERENCE")
 @file:OptIn(org.jetbrains.kotlin.gradle.ExternalKotlinTargetApi::class)
 
 package love.yinlin.harmonybridge
