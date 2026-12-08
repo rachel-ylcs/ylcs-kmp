@@ -94,8 +94,38 @@ jobs:
     with:
       stage-release: true
 
+  picker-native:
+    name: Build Picker Native Archive / ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      matrix:
+        include:
+          - runner: windows-2025
+            target: Windows
+          - runner: ubuntu-24.04
+            target: Linux
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/setup-build
+        with:
+          android: 'true'
+      - name: Compile Picker and its private SDL library
+        shell: bash
+        run: |
+          bash ./gradlew -Prachel.native.compose=false -Prachel.harmony=false \
+            :ylcs-module:foundation:picker:build${{ matrix.target }}Native \
+            --no-configuration-cache --max-workers=2
+      - uses: actions/upload-artifact@v7
+        with:
+          name: picker-native-${{ matrix.target }}
+          path: ylcs-module/foundation/picker/build/nativeCpp/*/lib/librachel_picker_sdl.a
+          if-no-files-found: error
+
   framework-base:
     name: Stage the framework archive on macOS
+    needs: picker-native
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
@@ -108,11 +138,19 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 'lts/*'
+      - name: Download Picker Native Archives
+        uses: actions/download-artifact@v8
+        with:
+          pattern: picker-native-*
+          merge-multiple: true
+          path: ylcs-module/foundation/picker/build/nativeCpp
       - name: Stage the framework archive
         run: |
           bash ./gradlew -Prachel.native.compose=true -Prachel.harmony=false publishKotlinMultiplatformPublicationToFrameworkBaseRepository \
             -Prachel.adaptation.publish=true "-Padaptation.framework.baseRepository=$PWD/vendor/release/framework-base" \
-            --no-configuration-cache --build-cache --max-workers=1
+            --no-configuration-cache --build-cache --max-workers=1 \
+            -x :ylcs-module:foundation:picker:buildWindowsNative \
+            -x :ylcs-module:foundation:picker:buildLinuxNative
       - uses: actions/upload-artifact@v7
         with:
           name: framework-base-kar
@@ -166,6 +204,13 @@ jobs:
         with:
           name: maven-windows-native
           path: ylcs-module/compose/components
+
+      - name: Download Picker Native Archives
+        uses: actions/download-artifact@v8
+        with:
+          pattern: picker-native-*
+          merge-multiple: true
+          path: ylcs-module/foundation/picker/build/nativeCpp
 
       - name: Download owned host publications
         uses: actions/download-artifact@v8
@@ -245,12 +290,13 @@ jobs:
           ORG_GRADLE_PROJECT_signingInMemoryKeyId: ${{ secrets.SIGNING_KEY_ID }}
           ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.GPG_KEY_CONTENTS }}
-        # CInterop embeds the Windows archives built with the Windows and Visual C++ SDKs.
-        # Only their CMake producers are excluded on macOS; Windows publications still run.
+        # CInterop embeds host-built archives for Media, WebView and Picker.
         run: |
           test -s ylcs-module/compose/components/media/build/nativeCpp/windows/lib/librachel_audio.a
           test -s ylcs-module/compose/components/webview/build/nativeCpp/windows/lib/librachel_webview.a
           bash ./gradlew -Prachel.native.compose=true -Prachel.harmony=false publishToMavenCentral --no-configuration-cache -Prachel.adaptation.publish=true \
             "-Padaptation.framework.complete=$PWD/vendor/release/framework-complete" \
             -x :ylcs-module:compose:components:media:buildWindowsNative \
-            -x :ylcs-module:compose:components:webview:buildWindowsNative
+            -x :ylcs-module:compose:components:webview:buildWindowsNative \
+            -x :ylcs-module:foundation:picker:buildWindowsNative \
+            -x :ylcs-module:foundation:picker:buildLinuxNative

@@ -2,27 +2,40 @@
 package love.yinlin.foundation.picker
 
 import kotlinx.cinterop.*
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.DelicateCoroutinesApi
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.newSingleThreadContext
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.io.Sink
 import kotlinx.io.Source
 import love.yinlin.concurrent.Lock
-import love.yinlin.coroutines.Coroutines
 import love.yinlin.extension.catchingError
-import love.yinlin.extension.cleaning
 import love.yinlin.foundation.PlatformContextProvider
+import love.yinlin.foundation.picker.interop.rachel_picker_error
+import love.yinlin.foundation.picker.interop.rachel_picker_show_dialog
 import love.yinlin.fs.File
 import love.yinlin.fs.safeSources
 import love.yinlin.io.Sources
 import love.yinlin.uri.ImplicitUri
 import love.yinlin.uri.RegularUri
-import sdl3.interop.*
-import sdl3.interop.SDL_FileDialogType.*
+import kotlin.experimental.ExperimentalNativeApi
+import kotlin.native.OsFamily
+import kotlin.native.Platform
 
-actual class Picker actual constructor(private val context: PlatformContextProvider) : AutoCloseable {
+actual class Picker actual constructor(@Suppress("UNUSED_PARAMETER") context: PlatformContextProvider) : AutoCloseable {
     companion object {
+        @OptIn(DelicateCoroutinesApi::class, ExperimentalCoroutinesApi::class, ExperimentalNativeApi::class)
+        private val dialogScope: CoroutineScope by lazy {
+            val dispatcher = if (Platform.osFamily == OsFamily.MACOSX) Dispatchers.Main else newSingleThreadContext("Rachel Picker")
+            CoroutineScope(dispatcher)
+        }
+
         private val pickerCallback = staticCFunction { data: COpaquePointer?, list: CPointer<CPointerVar<ByteVar>>?, _: Int ->
             data?.asStableRef<NativePickerRequest>()?.get()?.complete(list) ?: Unit
         }
@@ -33,43 +46,30 @@ actual class Picker actual constructor(private val context: PlatformContextProvi
     private val pending: MutableSet<NativePickerRequest> = []
     private var closed = false
 
-    private fun window(): COpaquePointer? = context.windowHandle?.let { if (it == 0L) null else RachelPicker_FindWindow(it.toULong()) }
-
     private fun filterPattern(filter: List<String>): String {
         val extensions = filter.flatMap { it.split(';', ',') }.map { it.trim() }.filter { it.isNotEmpty() }
         return extensions.joinToString(";") { if (it == "*.*") "*" else it.removePrefix("*.").removePrefix(".") }.ifEmpty { "*" }
     }
 
     private suspend fun paths(filter: List<String>, many: Boolean = false, filename: String? = null): List<String>? = dialogMutex.withLock {
-        Coroutines.main {
-            suspendCancellableCoroutine { continuation ->
-                val request = NativePickerRequest(continuation, filterPattern(filter)) { completed ->
-                    lock.synchronized { pending.remove(completed) }
-                }
-                val active = lock.synchronized { if (closed) false else pending.add(request) }
-                if (!active) {
-                    request.fail(IllegalStateException("Picker is closed"))
-                    return@suspendCancellableCoroutine
-                }
+        suspendCancellableCoroutine { continuation ->
+            val request = NativePickerRequest(continuation) { completed ->
+                lock.synchronized { pending.remove(completed) }
+            }
+            val active = lock.synchronized { if (closed) false else pending.add(request) }
+            if (!active) {
+                request.fail(IllegalStateException("Picker is closed"))
+                return@suspendCancellableCoroutine
+            }
 
+            dialogScope.launch {
                 catchingError {
                     if (!continuation.isActive) {
                         request.fail(CancellationException("Picker request was cancelled"))
-                        return@suspendCancellableCoroutine
+                        return@launch
                     }
-                    val owner = window()
-                    val properties = SDL_CreateProperties()
-                    check(properties != 0U) { "Cannot create file dialog properties" }
-
-                    cleaning({
-                        SDL_SetPointerProperty(properties, SDL_PROP_FILE_DIALOG_WINDOW_POINTER, owner)
-                        SDL_SetPointerProperty(properties, SDL_PROP_FILE_DIALOG_FILTERS_POINTER, request.filters)
-                        SDL_SetNumberProperty(properties, SDL_PROP_FILE_DIALOG_NFILTERS_NUMBER, 1L)
-                        SDL_SetBooleanProperty(properties, SDL_PROP_FILE_DIALOG_MANY_BOOLEAN, many)
-                        if (filename != null) SDL_SetStringProperty(properties, SDL_PROP_FILE_DIALOG_LOCATION_STRING, filename)
-                        SDL_ShowFileDialogWithProperties(if (filename == null) SDL_FILEDIALOG_OPENFILE else SDL_FILEDIALOG_SAVEFILE, pickerCallback, request.userdata, properties)
-                    }) {
-                        SDL_DestroyProperties(properties)
+                    check(rachel_picker_show_dialog(pickerCallback, request.userdata, filterPattern(filter), filename, many)) {
+                        rachel_picker_error()?.toKString() ?: "Cannot open the file dialog"
                     }
                 }?.let(request::fail)
             }

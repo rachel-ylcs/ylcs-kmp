@@ -121,7 +121,7 @@ Android 产物由 Android 插件与 Rachel 模板共同生成。打包前确认�
 
 ## iOS
 
-iOS 需要 macOS 与 Xcode。打开 `ylcs-app/ios-app/iosApp.xcodeproj`，选择 `iosApp` scheme 后归档。Xcode 会在编译 Swift 宿主前调用 Gradle 构建并嵌入对应架构的 Kotlin framework。
+iOS 需要 macOS 与 Xcode。应用的 Kotlin 入口在 `ylcs-app/ios-app/src/iosMain`。打开 `ylcs-app/ios-app/xcode/iosApp.xcodeproj`，选择 `iosApp` scheme 后归档。Xcode 会在编译 Swift 宿主前调用 `:ylcs-app:ios-app` 的 Gradle 任务，构建并嵌入对应架构的 Kotlin framework。
 
 ## Web
 

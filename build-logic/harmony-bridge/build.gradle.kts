@@ -13,6 +13,7 @@ kotlin {
 
 dependencies {
     compileOnly(libs.gradle.plugin.kotlin)
+    compileOnly("org.jetbrains.kotlin:kotlin-gradle-plugin-idea:${libs.versions.kotlin.get()}")
     implementation(project(":adaptation-registry"))
 }
 

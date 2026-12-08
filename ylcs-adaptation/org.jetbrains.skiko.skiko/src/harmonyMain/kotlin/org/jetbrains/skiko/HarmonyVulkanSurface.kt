@@ -8,8 +8,8 @@ import org.jetbrains.skia.impl.NativePointer
 import org.jetbrains.skia.impl.Native.Companion.NullPointer
 import platform.harmony.graphics.OHNativeWindow
 
-internal class HarmonyVulkanSurface(window: CPointer<OHNativeWindow>) : AutoCloseable {
-    private val handle = createWindow(window.rawValue)
+internal class HarmonyVulkanSurface(window: CPointer<OHNativeWindow>, transparent: Boolean) : AutoCloseable {
+    private val handle = createWindow(window.rawValue, transparent)
 
     init { check(handle != NullPointer) { lastVulkanError() } }
 
@@ -28,7 +28,7 @@ internal fun lastVulkanError(): String =
 
 @ExternalSymbolName("RachelOhosVulkanWindow_Create")
 @ForceNativeThreadState
-private external fun createWindow(window: NativePointer): NativePointer
+private external fun createWindow(window: NativePointer, transparent: Boolean): NativePointer
 
 @ExternalSymbolName("RachelVulkanWindow_Destroy")
 @ForceNativeThreadState

@@ -1,11 +1,20 @@
 package love.yinlin.gradle
 
+import org.gradle.api.file.Directory
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 import org.jetbrains.kotlin.gradle.plugin.mpp.DefaultCInteropSettings
 
 class NativeInterop internal constructor() {
     private val actions = mutableListOf<KotlinNativeTarget.() -> Unit>()
     internal val names = linkedSetOf<String>()
+    private val sourceDirectories = mutableListOf<() -> Directory>()
+
+    /** 为桌面 Kotlin/Native 的 CMake 构建提供额外源码目录。 */
+    fun sources(directory: () -> Directory) {
+        sourceDirectories.add(directory)
+    }
+
+    internal fun resolveSources(): List<Directory> = sourceDirectories.map { it() }.distinct()
 
     /**
      * 注册 main compilation 的 CInterop，

@@ -15,11 +15,6 @@ class AppNode(val root: RootProjectNode, c: Constants) : Directory by root.dir("
         val androidKey: RegularFile = secret.file("androidKey.jks")
     }
     val config by lazy { ConfigNode(this, c) }
-
-    class IosAppNode(parent: AppNode) : Directory by parent.dir("ios-app") {
-        val configurationFile: RegularFile = dir("Configuration").file("Version.xcconfig")
-    }
-    val iosApp by lazy { IosAppNode(this) }
 }
 
 class DocsNode(root: RootProjectNode) : Directory by root.dir("ylcs-docs") {

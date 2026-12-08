@@ -46,6 +46,7 @@ class HarmonyComposeScene(
     private val onDrawn: ((Canvas) -> Unit)? = null,
     private val onFramePresented: (() -> Unit)? = null,
     initiallyForeground: Boolean = true,
+    transparent: Boolean = false,
 ) : AutoCloseable {
     init { registerSkikoComposeImplementation() }
 
@@ -95,6 +96,7 @@ class HarmonyComposeScene(
         owner.enableSavedStateHandles()
         navigationOwner.navigationEventDispatcher.addInput(backInput)
         layer.renderDelegate = SkikoRenderDelegate { canvas, _, _, nanoTime ->
+            if (transparent) canvas.clear(org.jetbrains.skia.Color.TRANSPARENT)
             with(rendering) {
                 canvasHolder.drawInto(canvas) { scene.render(recomposer, this@drawInto, nanoTime) }
             }

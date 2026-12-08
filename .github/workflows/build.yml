@@ -170,7 +170,7 @@ jobs:
     uses: ./.github/workflows/gradle-build.yml
     with:
       runner: macos-26
-      task: ylcs-app:app:portal:linkDebugFrameworkIosArm64
+      task: ylcs-app:ios-app:linkDebugFrameworkIosArm64
       submodules: recursive
 
   build-desktop:

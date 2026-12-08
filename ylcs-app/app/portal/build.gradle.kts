@@ -8,7 +8,6 @@ plugins {
         libs.plugins.kotlinSerialization,
         libs.plugins.composeMultiplatform,
         libs.plugins.composeCompiler,
-        libs.plugins.nativeBridge,
         libs.plugins.androidLibrary,
     )
 }
@@ -16,9 +15,7 @@ plugins {
 rachel {
     multiplatform {
         nativeDesktopTarget = true
-
-        iosFrameworkBaseName = C.app.projectName
-        iosFrameworkIsStatic = true
+        harmonyTarget = true
 
         sources {
             commonMain {
@@ -51,6 +48,8 @@ rachel {
 
             iosMain(clientMain)
 
+            harmonyMain(clientMain)
+
             windowsMain(clientMain)
 
             linuxMain(clientMain)
@@ -69,23 +68,6 @@ rachel {
                 description = "生成应用版本号配置"
                 destinationFile = layout.buildDirectory.file("app-version.properties")
                 property("version", C.versionName)
-            }
-
-            tasks.register("appleGenVersionConfig") {
-                description = "生成苹果版本号配置"
-                val content = """
-                    BUNDLE_VERSION=${C.version}
-                    BUNDLE_SHORT_VERSION_STRING=${C.versionName}
-                """.trimIndent()
-
-                val configFile = C.root.app.iosApp.configurationFile.asFile
-                outputs.file(configFile)
-                outputs.upToDateWhen {
-                    configFile.takeIf { it.exists() }?.readText() == content
-                }
-                doLast {
-                    configFile.writeText(content)
-                }
             }
         }
     }

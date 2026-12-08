@@ -24,6 +24,9 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
     constructor(self: BaseLazyReference<A>) : this(self, PlatformContext.Instance)
 
     internal var abilityScope: CoroutineScope? = null
+    internal val windows = ApplicationWindowManager(this)
+
+    fun openWindow(window: ApplicationWindow) = windows.open(window)
 
     @Composable
     open fun BeginContent() {}

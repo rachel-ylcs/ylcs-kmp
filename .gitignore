@@ -32,6 +32,8 @@ xcuserdata/
 /ylcs-app/harmony-app/hap/entry/libs/arm64-v8a/libharmony_app.so
 /ylcs-app/harmony-app/hap/entry/libs/arm64-v8a/libharmony_app_napi.so
 /ylcs-app/harmony-app/hap/entry/src/main/ets/rachel/ComposeAbility.ets
+/ylcs-app/harmony-app/hap/entry/src/main/ets/rachel/HarmonyWindowHost.ets
+/ylcs-app/harmony-app/hap/entry/src/main/ets/rachel/HarmonyWebViewOverlay.ets
 /ylcs-app/harmony-app/hap/entry/src/main/resources/rawfile/composeResources/
 
 # native
@@ -56,6 +58,7 @@ ylcs-app/config/secret/
 !/build-logic/verification/kar/gradle.properties
 !/open-harmony/workspace/gradle.properties
 !/gradle/harmony/gradle.properties
+!/gradle/application.properties
 
 # 文档
 ylcs-docs/docs/overrides/*

@@ -2,6 +2,7 @@ plugins {
     install(
         libs.plugins.rachel,
         libs.plugins.kotlinMultiplatform,
+        libs.plugins.composeMultiplatform,
         libs.plugins.composeCompiler,
     )
 }
@@ -17,6 +18,8 @@ rachel {
             harmonyMain {
                 lib(
                     projects.ylcsModule.compose.app,
+                    projects.ylcsModule.compose.components.webview,
+                    projects.ylcsApp.app.portal,
                 )
             }
         }

@@ -81,6 +81,7 @@ abstract class BuildHarmonyHap @Inject constructor(
     @get:Input abstract val prepareDevEco: Property<Boolean>
     @get:Optional @get:InputDirectory abstract val composeResources: DirectoryProperty
     @get:Optional @get:InputFile abstract val composeAbility: RegularFileProperty
+    @get:Optional @get:InputFile abstract val harmonyWindowHost: RegularFileProperty
     @get:Optional @get:InputFile abstract val webViewOverlay: RegularFileProperty
     @get:Optional @get:InputFile abstract val qrcodeScanKit: RegularFileProperty
     @get:InputFile abstract val nativeLibrary: RegularFileProperty
@@ -104,10 +105,22 @@ abstract class BuildHarmonyHap @Inject constructor(
 
     private fun json(file: File): Map<*, *> = JsonSlurper().parse(file) as Map<*, *>
 
-    private fun profileVersion(api: Int): Any = if (api >= 26) "$api.0.0" else api
+    private fun profileVersion(api: Int, runtime: String): Any {
+        if (api >= 26) return "$api.0.0"
+        if (runtime == "OpenHarmony") return api
+        val release = when (api) {
+            in 12 .. 17 -> "5.0.${api - 12}"
+            in 18 .. 19 -> "5.1.${api - 18}"
+            in 20 .. 22 -> "6.0.${api - 20}"
+            in 23 .. 24 -> "6.1.${api - 23}"
+            else -> error("No HarmonyOS release version is defined for API $api")
+        }
+        return "$release($api)"
+    }
 
     private val generatedFiles = listOf("**/.idea/**", "**/.hvigor/**", "**/oh_modules/**", "**/build/**", "**/local.properties", "**/oh-package-lock.json5",
         "entry/libs/arm64-v8a/libc++_shared.so", "entry/src/main/ets/rachel/ComposeAbility.ets",
+        "entry/src/main/ets/rachel/HarmonyWindowHost.ets",
         "entry/src/main/ets/rachel/HarmonyWebViewOverlay.ets",
         "entry/src/main/ets/rachel/HarmonyQrcodeScanKit.ets",
         "entry/src/main/resources/rawfile/composeResources/**")
@@ -189,13 +202,15 @@ abstract class BuildHarmonyHap @Inject constructor(
             val products = (app["products"] as List<*>).map { product ->
                 val entry = product as Map<*, *>
                 (entry - "signingConfig") + mapOf("runtimeOS" to productRuntime, "compileSdkVersion" to version,
-                    "compatibleSdkVersion" to profileVersion(minApi), "targetSdkVersion" to if (targetApi == compileApi) version else profileVersion(targetApi))
+                    "compatibleSdkVersion" to profileVersion(minApi, productRuntime),
+                    "targetSdkVersion" to if (targetApi == compileApi) version else profileVersion(targetApi, productRuntime))
             }
             (config - "app") + ("app" to ((app - "signingConfigs") + ("products" to products)))
         } else mapOf(
             "app" to mapOf(
                 "products" to listOf(mapOf("name" to "default", "runtimeOS" to productRuntime, "compileSdkVersion" to version,
-                    "compatibleSdkVersion" to profileVersion(minApi), "targetSdkVersion" to if (targetApi == compileApi) version else profileVersion(targetApi))),
+                    "compatibleSdkVersion" to profileVersion(minApi, productRuntime),
+                    "targetSdkVersion" to if (targetApi == compileApi) version else profileVersion(targetApi, productRuntime))),
                 "buildModeSet" to listOf(mapOf("name" to mode)),
             ),
             "modules" to listOf(mapOf("name" to "entry", "srcPath" to "./entry",
@@ -264,11 +279,10 @@ abstract class BuildHarmonyHap @Inject constructor(
 
     private fun prepareRuntime(project: File, sdk: File) {
         val abilityDirectory = project.resolve("entry/src/main/ets/rachel")
-        if (composeAbility.isPresent || webViewOverlay.isPresent || qrcodeScanKit.isPresent) {
+        val arktsSources = listOf(composeAbility, harmonyWindowHost, webViewOverlay, qrcodeScanKit).mapNotNull { it.orNull?.asFile }
+        if (arktsSources.isNotEmpty()) {
             files.copy {
-                from(composeAbility)
-                from(webViewOverlay)
-                from(qrcodeScanKit)
+                from(arktsSources)
                 into(abilityDirectory)
             }
         }

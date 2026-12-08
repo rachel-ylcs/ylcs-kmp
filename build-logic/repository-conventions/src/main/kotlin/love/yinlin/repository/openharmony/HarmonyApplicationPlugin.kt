@@ -7,12 +7,15 @@ import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.artifacts.ProjectDependency
 import org.gradle.kotlin.dsl.register
+import org.jetbrains.kotlin.gradle.ComposeKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 import org.jetbrains.kotlin.gradle.plugin.mpp.NativeBuildType
 import org.jetbrains.kotlin.gradle.plugin.mpp.SharedLibrary
+import org.jetbrains.kotlin.gradle.plugin.mpp.resources.KotlinTargetResourcesPublication
 import java.io.File
 
+@OptIn(ComposeKotlinGradlePluginApi::class)
 class HarmonyApplicationPlugin : Plugin<Project> {
     override fun apply(project: Project) {
         project.pluginManager.apply("love.yinlin.harmony-bridge")
@@ -39,6 +42,7 @@ class HarmonyApplicationPlugin : Plugin<Project> {
             sources.set(application.sources)
             composeResources.set(application.composeResources)
             composeAbility.fileProvider(arktsSource(":ylcs-module:compose:app", "ylcs-module/compose/app/src/harmonyMain/arkts/ComposeAbility.ets"))
+            harmonyWindowHost.fileProvider(arktsSource(":ylcs-module:compose:app", "ylcs-module/compose/app/src/harmonyMain/arkts/HarmonyWindowHost.ets"))
             webViewOverlay.fileProvider(arktsSource(":ylcs-module:compose:components:webview", "ylcs-module/compose/components/webview/src/harmonyMain/arkts/HarmonyWebViewOverlay.ets"))
             qrcodeScanKit.fileProvider(runtimeOS.filter { it == "HarmonyOS" }.flatMap {
                 arktsSource(":ylcs-module:compose:components:qrcode", "ylcs-module/compose/components/qrcode/src/harmonyMain/arkts/HarmonyQrcodeScanKit.ets")
@@ -94,6 +98,11 @@ class HarmonyApplicationPlugin : Plugin<Project> {
         project.pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") {
             val kotlin = project.extensions.getByType(KotlinMultiplatformExtension::class.java)
             kotlin.targets.withType(KotlinNativeTarget::class.java).matching { it.name == "ohosArm64" }.configureEach {
+                val target = this
+                project.pluginManager.withPlugin("org.jetbrains.compose") {
+                    val resources = project.extensions.extraProperties.get(KotlinTargetResourcesPublication.EXTENSION_NAME) as KotlinTargetResourcesPublication
+                    application.composeResources.convention(project.layout.dir(resources.resolveResources(target)))
+                }
                 binaries.withType(SharedLibrary::class.java).configureEach {
                     val link = linkTaskProvider
                     val library = link.map { it.outputFile.get() }

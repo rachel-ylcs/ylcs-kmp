@@ -1,4 +1,5 @@
 import love.yinlin.repository.openharmony.applyHarmonySdkProfile
+import love.yinlin.repository.loadApplicationSettings
 
 pluginManagement {
     includeBuild("build-logic")
@@ -93,17 +94,7 @@ repository {
         }
     }
 
-    ylcs {
-        app {
-            name = "ylcs"
-            projectName = "ylcs-app"
-            displayName = "银临茶舍"
-        }
-
-        cs {
-            apiUrl = "https://api.yinlin.love"
-        }
-    }
+    loadApplicationSettings(settingsDir.resolve("gradle/application.properties"))
 
     modules {
         module("ylcs-module") {
@@ -196,7 +187,7 @@ repository {
                 module("mod-manager")
                 module("native-desktop-app")
             }
-            module("android-app", "desktop-app")
+            module("android-app", "desktop-app", "ios-app")
             harmony {
                 module("harmony-app")
             }

@@ -107,7 +107,7 @@ adaptations {
 - `vendor/` 保存共享的原始源码和归档、工具链、生成的源码工作区、本地 Maven 仓库和验证输出，并由 Git 忽略。桌面、鸿蒙各自的内部源码准备、编译器补丁和工具链规则由 [native-compose](native-compose/README.md)、[open-harmony](open-harmony/README.md) 及 [build-logic](build-logic/) 管理。
 - `public-plugin` 提供稳定的项目 DSL。仓库接入和环境检查由 `repository-conventions` 维护。两套重定向分别由 `native-bridge` 和独立的 `harmony-bridge` 管理。工件清单、源码接线、依赖替换和发布元数据由构建工具生成。
 - Settings 统一读取 `local.properties` 的 `rachel.native.compose` 和 `rachel.harmony`，控制环境检查、隔离构建和 `nativeCompose { ... }`、`harmony { ... }` 下的模块加载。Gradle 的同名 `-P` 属性覆盖本地文件。只构建普通目标时可以同时传入 `-Prachel.native.compose=false` 和 `-Prachel.harmony=false`。桥插件按开关和模块意图处理依赖。
-- 消费模块通过 `nativeDesktopTarget = true` 或 `harmonyTarget = true` 选择目标，并在 `commonMain` 声明上游坐标。鸿蒙目标由隔离的补丁 KGP 注册，源码使用 `harmonyMain`，系统接口从 `platform.harmony.*` 引入。`ylcs-app/harmony-app` 直接消费 `ylcs-module:core`。
+- 消费模块通过 `nativeDesktopTarget = true` 或 `harmonyTarget = true` 选择目标，并在 `commonMain` 声明上游坐标。鸿蒙目标由隔离的补丁 KGP 注册，源码使用 `harmonyMain`，系统接口从 `platform.harmony.*` 引入。`ylcs-app/harmony-app` 通过 `:ylcs-app:app:portal` 启动正式应用。
 - 自有模块的鸿蒙接入由 `gradle/harmony` 自动发现。它消费 `open-harmony` 的移植工作区，并保留 `project(...)` 的原路径。移植工作区及四工程验证独立于自有模块和业务应用。
 - OpenHarmony 的桥接规则和 Maven 发布清单从现有构建配方、根版本目录及可发现的适配模块生成。内置 Maven 规则校验请求的上游版本，拒绝将较新的版本请求降级到旧移植工件。
 
@@ -146,6 +146,8 @@ DevEco Studio 直接打开 [`ylcs-app/harmony-app/hap`](ylcs-app/harmony-app/hap
 - **嵌入现有 ArkTS 页面。** 依赖 `compose:core`，在现有 ArkTS 页面创建 `XComponentType.SURFACE`，通过 `libraryname` 指向工程自己的 Node-API 模块。在该模块初始化时调用 `HarmonyComposeSurface.register(env, exports)`。构造渲染宿主时传入 `PlatformContextProvider(PlatformContext.Instance)` 和 Compose 内容。页面自行转发前后台、窗口 ID 和表面在窗口中的像素偏移，需要时调用 `dispatchBack()` 并在宿主释放时调用 `close()`。表面层会把 Provider 安装到 `LocalPlatformContext`。
 
 两种入口都可以通过 `PlatformContext` 访问应用沙箱。独立入口如果需要系统 Picker 等依赖 UIAbility 的服务，在 ArkTS 主线程把 `this.context` 通过 Node-API 传给 `provider.bindAbility(env, context)`，并在对应 Ability 销毁时调用 `provider.unbindAbility(binding)`。复合页面的 ArkTS 控件和生命周期由其原有 Ability 维护，也可以从 `onMemoryLevel` 调用 `surface.notifyMemoryPressure()`，让 Blur 释放缓存。
+
+通过 `ComposeAbility` 接入的应用可以用 `PlatformApplication.openWindow` 打开 `ApplicationWindow`。窗口的 `Window` 实现调用 `HarmonyWindow`，业务内容写在 `Content`。框架为每个子窗口创建独立的 Compose 表面，并随 WindowStage 释放。HAP 入口只需完成一次窗口桥注册并声明承载 XComponent 的子窗口页面，示例使用 `pages/RachelWindow`。这个 API 的窗口范围是当前应用。
 
 #### 鸿蒙 Lottie、扫码和 WebView
 
@@ -190,20 +192,18 @@ import love.yinlin.gradle.upstreamSource
 
 rachel {
     multiplatform {
+        val sdl by lazy { upstreamSource("sdl") }
         interop {
-            desktop { cpp(upstreamSource("sdl")) }
-            native {
-                cpp("sdl3") {
-                    dependencyFiles = files()
-                    includeDirs(upstreamSource("sdl").dir("include").asFile)
-                }
-            }
+            desktop { cpp(sdl) }
+            native { sources { sdl } }
         }
     }
 }
 ```
 
-Gradle Sync 在配置声明了上游源码的模块时准备目录，开启 Native Compose 时复用 Settings 已准备好的工作区，关闭时按需同步 SDL3。桌面 JNI 的 CMake 任务跟踪源码目录，通过 `RACHEL_CPP_SOURCE_DIRS` 传入源码位置，并在实际构建时编译 SDL3。Picker 的 Kotlin/Native cinterop 使用同一份头文件，链接由现有的 Skiko 依赖提供。
+Gradle Sync 在配置声明了上游源码的模块时准备目录。开启 Native Compose 时复用 Settings 已准备好的工作区，关闭时按需同步 SDL3。两条路径共用同一套源码准备规则和工作区锁。桌面 JNI 和 Kotlin/Native 的 CMake 任务通过 `RACHEL_CPP_SOURCE_DIRS` 跟踪并接收源码目录，各自编译 SDL3。Kotlin/Native 的 cinterop 将 Picker 私有的静态库放入 KLIB，SDL 符号保留在静态库内部，供 Picker 和 Native Compose 在同一个程序中独立使用。
+
+桌面 Native Picker 打开独立的系统文件对话框，因而可在没有 Compose 窗口的应用中使用。Maven 发布由 Windows 和 Linux runner 生成各自的静态库，macOS runner 将它们与本机生成的静态库一同用于发布。
 
 ## Maven 发布
 

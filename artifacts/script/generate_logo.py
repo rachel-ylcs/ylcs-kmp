@@ -34,8 +34,9 @@ WEBP_QUALITY = 100
 LOGO_TARGETS = (
     LogoTarget("ylcs-app/app/global/src/commonMain/composeResources/drawable/img_logo.webp", 256),
     LogoTarget("ylcs-app/android-app/src/main/res/mipmap-xxxhdpi/icon.webp", 512, True),
-    LogoTarget("ylcs-app/ios-app/iosApp/Assets.xcassets/AppIcon.appiconset/app-icon-1024.png", 1024, True),
-    LogoTarget("ylcs-app/ios-app/iosApp/Assets.xcassets/LaunchScreenLogo.imageset/logo.png", 512, True),
+    LogoTarget("ylcs-app/harmony-app/hap/AppScope/resources/base/media/app_icon.png", 256),
+    LogoTarget("ylcs-app/ios-app/xcode/iosApp/Assets.xcassets/AppIcon.appiconset/app-icon-1024.png", 1024, True),
+    LogoTarget("ylcs-app/ios-app/xcode/iosApp/Assets.xcassets/LaunchScreenLogo.imageset/logo.png", 512, True),
     LogoTarget("ylcs-app/config/icon.png", 256),
     LogoTarget("ylcs-app/config/icon.ico", 256),
     LogoTarget("ylcs-app/config/icon.icns", 256),

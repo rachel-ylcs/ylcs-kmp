@@ -6,7 +6,6 @@ plugins {
         libs.plugins.rachel,
         libs.plugins.kotlinMultiplatform,
         libs.plugins.kotlinSerialization,
-        libs.plugins.nativeBridge,
         libs.plugins.androidLibrary,
         libs.plugins.mavenPublish,
         libs.plugins.dokka,
@@ -18,15 +17,13 @@ rachel {
         nativeDesktopTarget = true
         harmonyTarget = true
 
+        val sdl by lazy { upstreamSource("sdl") }
         interop {
             desktop {
-                cpp(upstreamSource("sdl"))
+                cpp(sdl)
             }
             native {
-                cpp("sdl3") {
-                    dependencyFiles = files()
-                    includeDirs(upstreamSource("sdl").dir("include").asFile)
-                }
+                sources { sdl }
             }
         }
 
@@ -50,9 +47,7 @@ rachel {
 
             wasmJsMain(webMain)
 
-            nativeDesktopMain(commonMain) {
-                lib(libs.skiko)
-            }
+            nativeDesktopMain(commonMain)
         }
     }
 }

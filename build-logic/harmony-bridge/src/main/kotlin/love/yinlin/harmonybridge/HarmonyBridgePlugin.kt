@@ -57,6 +57,7 @@ class HarmonyBridgePlugin : Plugin<Project> {
 
         project.pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") {
             val kotlin = project.extensions.getByType(KotlinMultiplatformExtension::class.java)
+            project.configureHarmonyPlatformIde(workspace)
             project.configurations.named(KLIB_COMMONIZER_CLASSPATH_CONFIGURATION_NAME).configure {
                 // The JVM commonizer reads KonanTarget independently of the patched Native compiler.
                 val kotlinVersion = shared.get("rachel.harmony.kotlin") as String

@@ -58,7 +58,7 @@ static inline int32_t rachel_harmony_video_acquire(OH_NativeImage *image, Rachel
 
     if (fence >= 0) {
         struct pollfd signal = { .fd = fence, .events = POLLIN, .revents = 0 };
-        int ready = poll(&signal, 24);
+        int ready = poll(&signal, 1, 24);
         if (ready <= 0 || (signal.revents & POLLIN) == 0) {
             OH_NativeImage_ReleaseNativeWindowBuffer(image, frame->windowBuffer, fence);
             return 0;

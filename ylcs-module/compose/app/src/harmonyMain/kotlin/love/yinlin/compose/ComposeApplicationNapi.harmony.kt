@@ -8,7 +8,7 @@ import platform.harmony.napi.*
 
 /** Installs the ArkTS lifecycle and viewport functions on a native module's exports. */
 fun ComposeApplicationHost.install(env: napi_env, exports: napi_value) = memScoped {
-    surface.register(env, exports)
+    surface.register(env, exports, this@install::surfaceFor)
     val js = HarmonyNapi(env)
     val host = StableRef.create(this@install)
     try {
@@ -23,6 +23,10 @@ fun ComposeApplicationHost.install(env: napi_env, exports: napi_value) = memScop
         "destroyApplication" to destroyApplicationCallback,
         "setForeground" to foregroundCallback,
         "setViewport" to viewportCallback,
+        "bindWindowOrientation" to windowOrientationCallback,
+        "bindWindowHost" to windowHostCallback,
+        "notifyWindowClosed" to windowClosedCallback,
+        "dispatchChildBack" to childBackCallback,
         "dispatchBack" to backCallback,
         "notifyMemoryPressure" to memoryCallback,
     )
@@ -63,7 +67,7 @@ private val foregroundCallback = staticCFunction { env: napi_env?, info: napi_ca
             checkStatus(napi_get_value_bool(jsEnv, args[0], flag.ptr))
             flag.value
         }
-        host.surface.setForeground(foreground)
+        host.setForeground(foreground)
         null
     }
 }
@@ -79,6 +83,40 @@ private val viewportCallback = staticCFunction { env: napi_env?, info: napi_call
 
 private val backCallback = staticCFunction { env: napi_env?, info: napi_callback_info? ->
     applicationCallback(env, info, 0) { host, _ -> value { napi_get_boolean(this.env, host.surface.dispatchBack(), it) } }
+}
+
+private val windowOrientationCallback = staticCFunction { env: napi_env?, info: napi_callback_info? ->
+    applicationCallback(env, info, 1) { host, args ->
+        host.bindWindowOrientation(this.env, nullable(checkNotNull(args[0])))
+        null
+    }
+}
+
+private val windowHostCallback = staticCFunction { env: napi_env?, info: napi_callback_info? ->
+    applicationCallback(env, info, 1) { host, args ->
+        host.bindWindowHost(this.env, nullable(checkNotNull(args[0])))
+        null
+    }
+}
+
+private val windowClosedCallback = staticCFunction { env: napi_env?, info: napi_callback_info? ->
+    applicationCallback(env, info, 1) { host, args ->
+        host.closeWindow(readString(checkNotNull(args[0])))
+        null
+    }
+}
+
+private val childBackCallback = staticCFunction { env: napi_env?, info: napi_callback_info? ->
+    applicationCallback(env, info, 1) { host, args ->
+        boolean(host.dispatchChildBack(readString(checkNotNull(args[0]))))
+    }
+}
+
+private fun HarmonyNapi.nullable(argument: napi_value): napi_value? = memScoped {
+    val nullValue = value { napi_get_null(env, it) }
+    val result = alloc<BooleanVar>()
+    checkStatus(napi_strict_equals(env, argument, nullValue, result.ptr))
+    argument.takeUnless { result.value }
 }
 
 private val memoryCallback = staticCFunction { env: napi_env?, info: napi_callback_info? ->

@@ -1,5 +1,6 @@
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { dispatchBack, setForeground, setViewport } from 'libharmony_app_napi.so';
+import { bindWebViewHost, dispatchBack, setForeground, setViewport, unbindWebViewHost } from 'libharmony_app_napi.so';
+import { HarmonyWebViewOverlay } from '../rachel/HarmonyWebViewOverlay';
 
 @Entry({ useSharedStorage: true })
 @Component
@@ -7,9 +8,27 @@ struct Index {
     @LocalStorageLink('rachelComposeForeground') @Watch('updateForeground') private foreground: boolean = false;
     @LocalStorageLink('rachelComposeWindowId') @Watch('updateViewport') private windowId: number = 0;
     @LocalStorageLink('rachelComposeAvoidAreaRevision') @Watch('updateViewport') private avoidAreaRevision: number = 0;
+    private webViews?: HarmonyWebViewOverlay;
 
     aboutToAppear(): void {
         this.updateForeground();
+        const overlay = new HarmonyWebViewOverlay(this.getUIContext(), () => {
+            return this.getUIContext().getComponentUtils().getRectangleById('rachel-portal').windowOffset;
+        });
+        bindWebViewHost(overlay);
+        this.webViews = overlay;
+    }
+
+    aboutToDisappear(): void {
+        const overlay = this.webViews;
+        this.webViews = undefined;
+        if (overlay) {
+            try {
+                unbindWebViewHost(overlay);
+            } finally {
+                overlay.close();
+            }
+        }
     }
 
     private updateForeground(): void {
@@ -22,12 +41,12 @@ struct Index {
             return;
         }
         try {
-            const rect = this.getUIContext().getComponentUtils().getRectangleById('compose-counter');
+            const rect = this.getUIContext().getComponentUtils().getRectangleById('rachel-portal');
             if (rect.size.width > 0 && rect.size.height > 0) {
                 setViewport(this.windowId, Math.round(rect.windowOffset.x), Math.round(rect.windowOffset.y));
             }
         } catch (error) {
-            hilog.warn(0, 'RachelHarmonyExample', 'Could not update viewport: %{public}s', (error as Error).message);
+            hilog.warn(0, 'RachelHarmony', 'Could not update viewport: %{public}s', (error as Error).message);
         }
     }
 
@@ -37,8 +56,8 @@ struct Index {
 
     build() {
         Column() {
-            XComponent({ id: 'compose-counter', type: XComponentType.SURFACE, libraryname: 'harmony_app_napi' })
-                .id('compose-counter')
+            XComponent({ id: 'rachel-portal', type: XComponentType.SURFACE, libraryname: 'harmony_app_napi' })
+                .id('rachel-portal')
                 .width('100%')
                 .layoutWeight(1)
                 .focusable(true)

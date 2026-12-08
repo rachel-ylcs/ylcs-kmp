@@ -137,6 +137,6 @@ open class KotlinNativeTemplate : KotlinTemplate<KotlinMultiplatformExtension>()
             configureSourceSetCInterops(this)
         }
         interopSettings.configureNative(extension)
-        registerNativeCpp(extension)
+        registerNativeCpp(extension, interopSettings.nativeSettings::resolveSources)
     }
 }

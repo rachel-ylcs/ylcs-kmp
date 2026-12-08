@@ -1,0 +1,7 @@
+headers = rachel_picker.h
+headerFilter = rachel_picker.h
+package = love.yinlin.foundation.picker.interop
+staticLibraries = librachel_picker_sdl.a
+linkerOpts.mingw = -luser32 -lgdi32 -lwinmm -limm32 -lole32 -loleaut32 -lversion -luuid -ladvapi32 -lsetupapi -lshell32 -lcomdlg32 -lshlwapi -lcomctl32
+linkerOpts.linux = -ldl -lpthread -lm -lrt
+linkerOpts.osx = -framework Cocoa -framework Foundation -framework CoreFoundation -framework CoreServices -framework IOKit -framework UniformTypeIdentifiers -liconv

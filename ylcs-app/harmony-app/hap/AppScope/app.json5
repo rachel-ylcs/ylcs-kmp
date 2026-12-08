@@ -1,9 +1,9 @@
 {
     "app": {
-        "bundleName": "love.yinlin.rachel.harmonyexample",
+        "bundleName": "love.yinlin.rachel",
         "vendor": "Rachel",
-        "versionCode": 1,
-        "versionName": "1.0.0",
+        "versionCode": 373,
+        "versionName": "3.7.3",
         "icon": "$media:app_icon",
         "label": "$string:app_name"
     }

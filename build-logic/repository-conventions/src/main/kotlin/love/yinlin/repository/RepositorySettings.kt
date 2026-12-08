@@ -1,7 +1,21 @@
 package love.yinlin.repository
 
 import love.yinlin.gradle.BuildDefaults
+import java.io.File
 import java.io.Serializable
+import java.util.Properties
+
+fun RepositorySettings.loadApplicationSettings(file: File) {
+    val values = Properties().apply { file.reader(Charsets.UTF_8).use(::load) }
+    ylcs {
+        app {
+            name = requireNotNull(values.getProperty("app.name"))
+            projectName = requireNotNull(values.getProperty("app.projectName"))
+            displayName = requireNotNull(values.getProperty("app.displayName"))
+        }
+        cs { apiUrl = requireNotNull(values.getProperty("cs.apiUrl")) }
+    }
+}
 
 @Suppress("unused")
 class RepositorySettings : Serializable {

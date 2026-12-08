@@ -18,14 +18,15 @@ import platform.harmony.posix.pthread_self
 class HarmonySkiaSurface private constructor(
     private val window: CPointer<OHNativeWindow>,
     val contentScale: Float,
-    private val preference: GraphicsApi
+    private val preference: GraphicsApi,
+    transparent: Boolean,
 ) : AutoCloseable {
     private val thread = pthread_self()
     private var closed = false
     var vulkanFallbackReason: String? = null
         private set
     private var vulkan = if (preference == GraphicsApi.UNKNOWN || preference == GraphicsApi.VULKAN) {
-        try { HarmonyVulkanSurface(window) }
+        try { HarmonyVulkanSurface(window, transparent) }
         catch (failure: IllegalStateException) {
             if (preference == GraphicsApi.VULKAN) throw failure
             vulkanFallbackReason = failure.message
@@ -123,11 +124,16 @@ class HarmonySkiaSurface private constructor(
     }
 
     companion object {
-        fun attach(window: CPointer<OHNativeWindow>, contentScale: Float = 1f, preference: GraphicsApi = GraphicsApi.UNKNOWN): HarmonySkiaSurface {
+        fun attach(
+            window: CPointer<OHNativeWindow>,
+            contentScale: Float = 1f,
+            preference: GraphicsApi = GraphicsApi.UNKNOWN,
+            transparent: Boolean = false,
+        ): HarmonySkiaSurface {
             require(contentScale.isFinite() && contentScale > 0f)
             require(preference in setOf(GraphicsApi.UNKNOWN, GraphicsApi.VULKAN, GraphicsApi.OPENGL, GraphicsApi.SOFTWARE_FAST))
             checkNative("ReferenceWindow", OH_NativeWindow_NativeObjectReference(window))
-            try { return HarmonySkiaSurface(window, contentScale, preference) }
+            try { return HarmonySkiaSurface(window, contentScale, preference, transparent) }
             catch (failure: Throwable) {
                 OH_NativeWindow_NativeObjectUnreference(window)
                 throw failure

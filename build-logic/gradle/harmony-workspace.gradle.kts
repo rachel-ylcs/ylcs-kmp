@@ -1,5 +1,4 @@
 @file:Suppress("INVISIBLE_MEMBER", "INVISIBLE_REFERENCE")
-@file:OptIn(org.jetbrains.kotlin.gradle.InternalKotlinGradlePluginApi::class)
 
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.configureOrCreate
@@ -14,8 +13,14 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink
 import org.gradle.api.artifacts.component.ModuleComponentSelector
 import love.yinlin.adaptation.loadAdaptation
 import love.yinlin.gradle.BuildDefaults
+import love.yinlin.harmonybridge.configureHarmonyPlatformIde
+import love.yinlin.repository.Constants
+import love.yinlin.repository.RepositorySettings
+import love.yinlin.repository.loadApplicationSettings
 import org.jetbrains.dokka.gradle.DokkaExtension
 import org.jetbrains.dokka.gradle.engine.parameters.VisibilityModifier
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.InternalKotlinGradlePluginApi
 import java.net.URI
 import javax.xml.parsers.DocumentBuilderFactory
 
@@ -52,7 +57,7 @@ plugins {
 }
 
 val workspace = gradle.extensions.extraProperties.get("rachel.harmony.workspace") as File
-val repository = (gradle.extensions.extraProperties.get("rachel.harmony.directory") as File).parentFile
+val repository = (gradle.extensions.extraProperties.get("rachel.harmony.directory") as File).parentFile!!
 val konanData = gradle.extensions.extraProperties.get("rachel.harmony.konanData") as File
 val mirror = gradle.extensions.extraProperties.get("rachel.harmony.mirror") as? String
 val kotlinVersion = gradle.extensions.extraProperties.get("rachel.harmony.kotlin") as String
@@ -301,7 +306,7 @@ subprojects {
     layout.buildDirectory.set(harmonyBuild.resolve(path.removePrefix(":").replace(':', '/')))
     extra["kotlin.native.home"] = workspace.resolve("dist").absolutePath
     pluginManager.withPlugin("love.yinlin.rachel") {
-        extensions.getByType<BuildDefaults>().apply {
+        val defaults = extensions.getByType<BuildDefaults>().apply {
             namespace = "love.yinlin"
             stripFirstPathSegment = true
             publishing.version = libs.versions.rachel.get()
@@ -309,11 +314,18 @@ subprojects {
                 lines.first { it.startsWith("rachel.kotlin.compilerArgs=") }.substringAfter('=').split(',')
             }
         }
+        if (path.startsWith(":ylcs-app:")) {
+            val configuration = RepositorySettings().apply {
+                loadApplicationSettings(repository.resolve("gradle/application.properties"))
+            }
+            extensions.add("repositoryConfiguration", Constants(project, objects.directoryProperty().fileValue(repository).get(), configuration, defaults))
+        }
     }
     genericPorts[path]?.let { (coordinate, version) -> configurePortPublication(coordinate, version) }
     if (parent != rootProject || name !in ports) return@subprojects
     extra["kotlin.mpp.applyDefaultHierarchyTemplate"] = "false"
     apply(plugin = "org.jetbrains.kotlin.multiplatform")
+    configureHarmonyPlatformIde(workspace)
     if (name in composeModules || name in sourceSetsByModule) apply(plugin = "org.jetbrains.kotlin.plugin.compose")
     val coordinate = ports[name]
     if (coordinate != null) {
@@ -360,6 +372,7 @@ subprojects {
         }
     }
 
+    @OptIn(ExperimentalKotlinGradlePluginApi::class, InternalKotlinGradlePluginApi::class)
     extensions.configure<KotlinMultiplatformExtension> {
         if (coordinate != null && publishPorts) publishing.publicationFormat.set(KotlinPublicationFormat.KOTLIN_ARCHIVE)
         // The patched Native utilities add the real OHOS preset to this isolated KGP.

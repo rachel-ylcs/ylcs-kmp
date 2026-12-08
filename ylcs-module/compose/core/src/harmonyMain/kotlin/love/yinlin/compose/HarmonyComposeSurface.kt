@@ -21,6 +21,8 @@ import androidx.compose.ui.draganddrop.DragAndDropTransferData
 import kotlinx.cinterop.*
 import kotlinx.coroutines.initializeHarmonyMainDispatcher
 import kotlinx.coroutines.DisposableHandle
+import love.yinlin.compose.window.HarmonyWindowOrientation
+import love.yinlin.compose.window.harmonyWindowOrientations
 import love.yinlin.foundation.PlatformContextProvider
 import org.jetbrains.skiko.HarmonySkiaSurface
 import platform.harmony.napi.*
@@ -29,17 +31,25 @@ import platform.harmony.ui.*
 /** Embeds Compose in an ArkTS-owned XComponent. Use one host per UI owner, on the ArkTS main thread. */
 class HarmonyComposeSurface(
     private val context: () -> PlatformContextProvider,
+    private val transparent: Boolean,
+    private val onFramePresented: (() -> Unit)? = null,
     private val content: @Composable () -> Unit,
 ) : AutoCloseable {
+    constructor(context: () -> PlatformContextProvider, content: @Composable () -> Unit) : this(context, false, content = content)
     private val scenes = mutableMapOf<HarmonyXComponentHandle, HarmonyComposeScene>()
     private val memoryCallbacks = mutableSetOf<() -> Unit>()
     private var foreground = false
     private var windowId = 0
     private var viewport = IntOffset.Zero
+    private var orientationOwner: PlatformContextProvider? = null
+    private var windowOrientation: HarmonyWindowOrientation? = null
     private var closed = false
 
     /** Call from native module initialization, including initialization by XComponent. */
-    fun register(env: napi_env?, exports: napi_value?) = memScoped {
+    fun register(env: napi_env?, exports: napi_value?) = register(env, exports) { this }
+
+    /** Route the XComponent to its owning surface using the ArkTS component ID. */
+    fun register(env: napi_env?, exports: napi_value?, resolve: (String) -> HarmonyComposeSurface?) = memScoped {
         check(!closed)
         check(initializeHarmonyMainDispatcher(env))
         val hasComponent = alloc<BooleanVar>()
@@ -50,10 +60,14 @@ class HarmonyComposeSurface(
             check(napi_get_named_property(env, exports, OH_NATIVE_XCOMPONENT_OBJ, value.ptr) == napi_ok)
             check(napi_unwrap(env, value.value, pointer.ptr) == napi_ok)
             val component: HarmonyXComponentHandle = checkNotNull(pointer.value).reinterpret()
+            val id = allocArray<ByteVar>(OH_XCOMPONENT_ID_LEN_MAX.toInt() + 1)
+            val size = alloc<ULongVar> { this.value = OH_XCOMPONENT_ID_LEN_MAX.toULong() + 1UL }
+            check(OH_NativeXComponent_GetXComponentId(component, id, size.ptr) == 0)
+            val surface = resolve(id.toKString()) ?: return@memScoped
             val previous = hosts[component]
-            check(previous == null || previous === this@HarmonyComposeSurface) { "The XComponent already has a Compose host" }
+            check(previous == null || previous === surface) { "The XComponent already has a Compose host" }
             check(OH_NativeXComponent_RegisterCallback(component, callbacks.ptr) == 0)
-            hosts[component] = this@HarmonyComposeSurface
+            hosts[component] = surface
         }
     }
 
@@ -66,6 +80,17 @@ class HarmonyComposeSurface(
         windowId = id
         viewport = offset
         scenes.values.forEach { it.setWindowViewport(id, offset) }
+    }
+
+    /** Free-form hosts can bind orientation access for the same provider used by the composition. */
+    fun bindWindowOrientation(orientation: HarmonyWindowOrientation?) {
+        val owner = if (orientation == null) null else context()
+        orientationOwner?.let {
+            if (harmonyWindowOrientations[it] === windowOrientation) harmonyWindowOrientations.remove(it)
+        }
+        orientationOwner = owner
+        windowOrientation = orientation
+        if (owner != null && orientation != null) harmonyWindowOrientations[owner] = orientation
     }
 
     fun dispatchBack(): Boolean = scenes.values.singleOrNull()?.dispatchSystemBack() == true
@@ -96,6 +121,7 @@ class HarmonyComposeSurface(
         closed = true
         hosts.entries.removeAll { it.value === this }
         clearContent()
+        bindWindowOrientation(null)
     }
 
     private fun attach(component: HarmonyXComponentHandle, window: COpaquePointer?) {
@@ -106,9 +132,9 @@ class HarmonyComposeSurface(
             if (OH_NativeDisplayManager_GetDefaultDisplayVirtualPixelRatio(value.ptr) == DISPLAY_MANAGER_OK &&
                 value.value.isFinite() && value.value > 0f) value.value else 1f
         }
-        val surface = HarmonySkiaSurface.attach(checkNotNull(window).reinterpret(), density)
+        val surface = HarmonySkiaSurface.attach(checkNotNull(window).reinterpret(), density, transparent = transparent)
         val scene = try {
-            HarmonyComposeScene(surface, initiallyForeground = foreground)
+            HarmonyComposeScene(surface, onFramePresented = onFramePresented, initiallyForeground = foreground, transparent = transparent)
         }
         catch (failure: Throwable) {
             surface.close()

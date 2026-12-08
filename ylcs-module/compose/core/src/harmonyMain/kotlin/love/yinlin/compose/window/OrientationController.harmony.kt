@@ -6,9 +6,19 @@ import love.yinlin.foundation.PlatformContextProvider
 
 @Stable
 actual class OrientationController {
-    // 窗口方向由后续接入的 Ability 宿主控制。
-    actual fun getOrientation(context: PlatformContextProvider): Orientation = Orientation.Vertical
-    actual fun setOrientation(context: PlatformContextProvider, orientation: Orientation) { }
-    actual fun rotate(context: PlatformContextProvider) { }
-    actual fun store(context: PlatformContextProvider) { }
+    actual fun getOrientation(context: PlatformContextProvider): Orientation =
+        harmonyWindowOrientations[context]?.current ?: Orientation.Vertical
+
+    actual fun setOrientation(context: PlatformContextProvider, orientation: Orientation) {
+        harmonyWindowOrientations[context]?.set(orientation)
+    }
+
+    actual fun rotate(context: PlatformContextProvider) {
+        val window = harmonyWindowOrientations[context] ?: return
+        window.set(if (window.current == Orientation.Horizontal) Orientation.Vertical else Orientation.Horizontal)
+    }
+
+    actual fun store(context: PlatformContextProvider) {
+        harmonyWindowOrientations[context]?.set(null)
+    }
 }

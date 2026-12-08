@@ -25,7 +25,7 @@ namespace {
     }
 }
 
-extern "C" KNativePointer RachelOhosVulkanWindow_Create(KNativePointer window) {
+extern "C" KNativePointer RachelOhosVulkanWindow_Create(KNativePointer window, KBoolean transparent) {
     const char* extensions[] = {VK_KHR_SURFACE_EXTENSION_NAME, VK_OHOS_SURFACE_EXTENSION_NAME};
-    return RachelVulkanWindow_Create(extensions, 2, reinterpret_cast<KNativePointer>(&createSurface), window, 0, 0, -1, false);
+    return RachelVulkanWindow_Create(extensions, 2, reinterpret_cast<KNativePointer>(&createSurface), window, 0, 0, -1, transparent);
 }

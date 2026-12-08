@@ -5,7 +5,6 @@ plugins {
         libs.plugins.kotlinSerialization,
         libs.plugins.composeMultiplatform,
         libs.plugins.composeCompiler,
-        libs.plugins.nativeBridge,
         libs.plugins.androidLibrary,
     )
 }
