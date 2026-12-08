@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
+        with:
+          submodules: recursive
 
       - name: Setup OpenHarmony Kotlin/Native and DevEco tools
         uses: ./.github/actions/setup-open-harmony
