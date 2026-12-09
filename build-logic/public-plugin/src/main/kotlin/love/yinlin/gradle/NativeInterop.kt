@@ -6,7 +6,6 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.DefaultCInteropSettings
 
 class NativeInterop internal constructor() {
     private val actions = mutableListOf<KotlinNativeTarget.() -> Unit>()
-    internal val names = linkedSetOf<String>()
     private val sourceDirectories = mutableListOf<() -> Directory>()
 
     /** 为桌面 Kotlin/Native 的 CMake 构建提供额外源码目录。 */
@@ -24,7 +23,6 @@ class NativeInterop internal constructor() {
      * 同名配置按声明顺序合并
      */
     fun cpp(name: String, block: DefaultCInteropSettings.() -> Unit = {}) {
-        names.add(name)
         actions += {
             val interops = compilations.getByName("main").cinterops
             val interop = interops.maybeCreate(name)

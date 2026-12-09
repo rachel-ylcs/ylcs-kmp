@@ -5,7 +5,6 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 
 class HarmonyInterop internal constructor() {
     private val interops = NativeInterop()
-    internal val names: Set<String> get() = interops.names
     internal val sources = linkedSetOf<String>()
 
     /** 为鸿蒙注册 CInterop，可声明共享 C/C++ 源目录。 */

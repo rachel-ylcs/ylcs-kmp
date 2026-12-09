@@ -20,6 +20,7 @@ import org.jetbrains.compose.desktop.application.tasks.AbstractCreateDistributab
 import org.jetbrains.compose.resources.ResourcesExtension
 import org.jetbrains.kotlin.compose.compiler.gradle.ComposeCompilerGradlePluginExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
+import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport.SwiftPMImportExtension
 import org.jetbrains.kotlin.gradle.plugin.mpp.DisableCacheInKotlinVersion
@@ -389,9 +390,6 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
             }
         }
         else if (harmonyTarget && harmony.properties["rachel.harmony"] == true) {
-            if (harmony.properties["rachel.harmony.ideaProjects"] != true) {
-                configureHarmonySourceModel(extension, harmony.get("rachel.harmony.workspace") as java.io.File, interopSettings.harmonySettings.names)
-            }
             extensions.findByType<HarmonyDistribution>()?.let { distribution ->
                 tasks.register(HarmonyApplicationTasks.RunDebug) {
                     group = "application"
@@ -727,6 +725,15 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
         }
 
         configureActions()
+        if (harmony.properties["rachel.harmony.ideaProjects"] == true && !inHarmonyWorkspace) {
+            gradle.projectsEvaluated {
+                // Share source paths without passing KGP objects between build classloaders.
+                val roots = extension.targets.filter { it.platformType != KotlinPlatformType.common }
+                    .flatMap { target -> target.compilations.flatMap { it.allKotlinSourceSets } }.distinct()
+                    .associate { it.name to (it.kotlin.srcDirs + it.resources.srcDirs) }
+                extensions.extraProperties.set("rachel.harmony.ideaSourceRoots", roots)
+            }
+        }
         val lightweightNativeTests = findProperty("rachel.repository.lightweightNativeTests") == true
         extension.targets.withType(KotlinNativeTarget::class.java).configureEach {
             if (!harmony.has("rachel.harmony.konanData") || name == "ohosArm64") configureSourceSetCInterops(this)

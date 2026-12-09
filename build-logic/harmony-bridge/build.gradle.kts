@@ -9,7 +9,7 @@ version = libs.versions.rachel.get()
 
 kotlin {
     jvmToolchain(25)
-    sourceSets.main { kotlin.srcDirs("../public-plugin/src/nativeIde/kotlin", "../public-plugin/src/nativeForwardDeclarationsIde/kotlin") }
+    sourceSets.main { kotlin.srcDir("../public-plugin/src/nativeForwardDeclarationsIde/kotlin") }
 }
 
 dependencies {

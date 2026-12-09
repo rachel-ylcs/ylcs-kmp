@@ -3,7 +3,6 @@
 
 package love.yinlin.harmonybridge
 
-import love.yinlin.nativeide.HarmonyIdeDistribution
 import love.yinlin.nativeide.configureNativeForwardDeclarationsIde
 import org.gradle.api.Project
 import org.jetbrains.kotlin.gradle.idea.tcs.IdeaKotlinResolvedBinaryDependency

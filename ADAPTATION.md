@@ -175,7 +175,7 @@ DevEco Studio 直接打开 [`ylcs-app/harmony-app/hap`](ylcs-app/harmony-app/hap
 
 GitHub 的 `build.yml` 只需要鸿蒙 Native SDK 来链接 Debug 共享库。`release_harmony.yml` 打包需要另外设置仓库变量 `HARMONY_COMMAND_LINE_TOOLS_URL` 和 `HARMONY_COMMAND_LINE_TOOLS_SHA256`，指向同版本的官方 DevEco Linux Command Line Tools 归档及散列。
 
-工具链准备完成后，根工程的 IDEA Sync 会把 `gradle/harmony` 作为 included build 导入。该构建用真实 `ohosArm64` 编译模型提供自有模块的 `harmonyMain`、`harmonyTest` 和第三方适配源码。也可以在独立窗口导入 `gradle/harmony`。只查看第三方适配时可以使用 `open-harmony/workspace`。ARM64 编译和 HAP 打包使用 `gradle/harmony`。
+工具链准备完成后，根工程的 IDEA Sync 会把 `gradle/harmony` 作为 included build 导入。该构建用真实 `ohosArm64` 编译模型提供自有模块的 `harmonyMain`、`harmonyTest` 和第三方适配源码。也可以在独立窗口导入 `gradle/harmony`。只查看第三方适配时可以使用 `open-harmony/workspace`。自有模块的鸿蒙源码分析、ARM64 编译和 HAP 打包都依赖该工具链。
 
 Windows、Linux 和 macOS 的桌面 Native 目标由根工程配置，根工程的 Native Compose 桥为它们选择移植工件。`gradle/harmony` 中的自有模块跳过这三个目标的注册和桌面 Native 打包配置。
 
@@ -185,7 +185,7 @@ Windows、Linux 和 macOS 的桌面 Native 目标由根工程配置，根工程�
 
 自有模块中的 Android Gradle Plugin 从当前构建查找 Android SDK。`gradle/harmony` 未配置 SDK 时，会从根 `local.properties` 读取 `sdk.dir`，写入本工作区忽略提交的 `local.properties`。已有的工作区 SDK 配置优先。
 
-Windows 上，IDEA 导入模型把包含前置声明的 Native `.klib` 归档和相关的 OHOS 平台库指向各构建 `.gradle/rachel/ide-klibs-v2` 中的副本。导入前从 KLIB manifest 生成 `cnames.structs` 声明，供 IDEA 索引。编译和发布继续使用原工件。
+Windows 上，IDEA 导入模型把包含前置声明的 Native `.klib` 归档指向各构建 `.gradle/rachel/ide-klibs` 中的解包副本，避免 IDEA 把归档文件当作生成目录。OHOS 平台库和 cinterop 的符号信息来自真实 KLIB，编译和发布继续使用原工件。
 
 ### 使用上游实现的 AndroidX 工件
 

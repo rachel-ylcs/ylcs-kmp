@@ -15,6 +15,7 @@ import org.gradle.plugins.ide.idea.model.IdeaModel
 import love.yinlin.adaptation.loadAdaptation
 import love.yinlin.gradle.BuildDefaults
 import love.yinlin.harmonybridge.configureHarmonyPlatformIde
+import love.yinlin.harmonybridge.configureHarmonyIdeaSourceRoots
 import love.yinlin.repository.Constants
 import love.yinlin.repository.RepositorySettings
 import love.yinlin.repository.loadApplicationSettings
@@ -202,6 +203,7 @@ val harmonyBuild = if (gradle.extensions.extraProperties.has("rachel.harmony.pro
 else repository.resolve("open-harmony/build/workspace")
 val separateIdeaContentRoots = gradle.parent != null && providers.systemProperty("idea.sync.active").orNull == "true"
 val ideaContentRoots = rootDir.resolve(".gradle/idea-content-roots")
+if (separateIdeaContentRoots) configureHarmonyIdeaSourceRoots()
 val adaptationRoot = repository.resolve("ylcs-adaptation")
 @Suppress("UNCHECKED_CAST")
 val genericPorts = (gradle.extensions.extraProperties.get("rachel.harmony.genericMavenPorts") as Map<String, Pair<String, String>>)

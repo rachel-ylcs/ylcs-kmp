@@ -21,16 +21,6 @@ private fun Project.sourceSetCInteropDefinitions(sourceSets: Iterable<KotlinSour
     return definitions
 }
 
-internal fun Project.sourceSetCInteropNames(sourceSet: KotlinSourceSet): Set<String> {
-    val parents = linkedSetOf(sourceSet)
-    val remaining = ArrayDeque(sourceSet.dependsOn)
-    while (remaining.isNotEmpty()) {
-        val parent = remaining.removeFirst()
-        if (parents.add(parent)) remaining.addAll(parent.dependsOn)
-    }
-    return sourceSetCInteropDefinitions(parents).keys
-}
-
 internal fun Project.configureSourceSetCInterops(target: KotlinNativeTarget) {
     val compilation = target.compilations.getByName("main")
     for ((name, definition) in sourceSetCInteropDefinitions(compilation.allKotlinSourceSets)) {

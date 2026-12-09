@@ -1,6 +1,6 @@
 @file:Suppress("INVISIBLE_MEMBER", "INVISIBLE_REFERENCE")
 
-package love.yinlin.nativeide
+package love.yinlin.harmonybridge
 
 import org.gradle.api.Project
 import org.jetbrains.kotlin.commonizer.LeafCommonizerTarget

@@ -21,7 +21,6 @@ class HarmonyNapi(val env: napi_env) {
         checkNotNull(result.value)
     }
 
-    /** Values created in this scope are valid only until the block returns. */
     fun <T> withHandleScope(block: HarmonyNapi.() -> T): T = memScoped {
         val result = alloc<napi_handle_scopeVar>()
         checkStatus(napi_open_handle_scope(env, result.ptr))
