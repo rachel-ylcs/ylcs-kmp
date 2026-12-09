@@ -13,6 +13,9 @@ kotlin {
 }
 
 dependencies {
+    compileOnly(libs.gradle.plugin.android) {
+        attributes { attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_RUNTIME)) }
+    }
     compileOnly(libs.gradle.plugin.kotlin)
     compileOnly("org.jetbrains.kotlin:kotlin-gradle-plugin-idea:${libs.versions.kotlin.get()}")
     compileOnly("org.jetbrains.kotlin:kotlin-klib-commonizer-api:${libs.versions.kotlin.get()}")

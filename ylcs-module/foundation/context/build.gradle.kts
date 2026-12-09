@@ -36,7 +36,10 @@ rachel {
             iosMain(skikoMain)
 
             harmonyMain(commonMain) {
-                lib(ExportLib, projects.ylcsModule.platform.harmony)
+                lib(
+                    ExportLib,
+                    projects.ylcsModule.platform.harmony,
+                )
             }
 
             desktopMain(skikoMain)

@@ -203,7 +203,6 @@ val harmonyBuild = if (gradle.extensions.extraProperties.has("rachel.harmony.pro
 else repository.resolve("open-harmony/build/workspace")
 val separateIdeaContentRoots = gradle.parent != null && providers.systemProperty("idea.sync.active").orNull == "true"
 val ideaContentRoots = rootDir.resolve(".gradle/idea-content-roots")
-if (separateIdeaContentRoots) configureHarmonyIdeaSourceRoots()
 val adaptationRoot = repository.resolve("ylcs-adaptation")
 @Suppress("UNCHECKED_CAST")
 val genericPorts = (gradle.extensions.extraProperties.get("rachel.harmony.genericMavenPorts") as Map<String, Pair<String, String>>)
@@ -312,8 +311,9 @@ subprojects {
     extra["kotlin.native.home"] = workspace.resolve("dist").absolutePath
     if (separateIdeaContentRoots && projectDir.toPath().startsWith(repository.toPath()) &&
         (path.startsWith(":ylcs-module:") || path.startsWith(":ylcs-app:")) && buildFile.isFile) {
+        val moduleRoot = ideaContentRoots.resolve(path.removePrefix(":").replace(':', '/')).apply { mkdirs() }
+        pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") { configureHarmonyIdeaSourceRoots(moduleRoot) }
         pluginManager.withPlugin("idea") {
-            val moduleRoot = ideaContentRoots.resolve(path.removePrefix(":").replace(':', '/')).apply { mkdirs() }
             extensions.configure<IdeaModel> {
                 // IDEA imports Kotlin source-set roots separately. Move only the Gradle module's umbrella root.
                 module.contentRoot = moduleRoot

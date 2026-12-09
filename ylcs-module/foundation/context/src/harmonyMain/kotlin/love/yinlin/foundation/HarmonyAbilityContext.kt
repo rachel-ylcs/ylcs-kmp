@@ -16,8 +16,9 @@ class HarmonyAbilityContext internal constructor(env: napi_env, context: napi_va
         return js.withHandleScope { block(env, resolve(retained)) }
     }
 
-    suspend fun <T> awaitPromise(start: HarmonyNapi.(napi_value) -> napi_value, read: HarmonyNapi.(napi_value?) -> T): T =
-        withContext { _, context -> js.promise(js.start(context), read) }.await()
+    suspend fun <T> awaitPromise(start: HarmonyNapi.(napi_value) -> napi_value, read: HarmonyNapi.(napi_value?) -> T): T = withContext { _, context ->
+        js.promise(js.start(context), read)
+    }.await()
 
     internal fun release() {
         val retained = reference ?: return

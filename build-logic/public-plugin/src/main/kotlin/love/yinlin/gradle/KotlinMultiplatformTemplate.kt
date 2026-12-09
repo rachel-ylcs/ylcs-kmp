@@ -10,6 +10,7 @@ import org.gradle.api.Project
 import org.gradle.api.file.Directory
 import org.gradle.api.file.RegularFile
 import org.gradle.api.provider.Provider
+import org.gradle.api.tasks.SourceSetContainer
 import org.gradle.kotlin.dsl.findByType
 import org.gradle.kotlin.dsl.getByType
 import org.jetbrains.compose.ComposeExtension
@@ -726,13 +727,18 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
 
         configureActions()
         if (harmony.properties["rachel.harmony.ideaProjects"] == true && !inHarmonyWorkspace) {
-            gradle.projectsEvaluated {
-                // Share source paths without passing KGP objects between build classloaders.
+            // Included builds can request a model without waiting for the root projectsEvaluated event.
+            extensions.extraProperties.set("rachel.harmony.ideaSourceRoots", providers.provider {
+                val javaSources = extensions.findByType<SourceSetContainer>()
                 val roots = extension.targets.filter { it.platformType != KotlinPlatformType.common }
                     .flatMap { target -> target.compilations.flatMap { it.allKotlinSourceSets } }.distinct()
-                    .associate { it.name to (it.kotlin.srcDirs + it.resources.srcDirs) }
-                extensions.extraProperties.set("rachel.harmony.ideaSourceRoots", roots)
-            }
+                    .associate { sourceSet ->
+                        val java = javaSources?.findByName(sourceSet.name)
+                        sourceSet.name to (sourceSet.kotlin.srcDirs + sourceSet.resources.srcDirs +
+                            java?.java?.srcDirs.orEmpty() + java?.resources?.srcDirs.orEmpty())
+                    }
+                roots
+            })
         }
         val lightweightNativeTests = findProperty("rachel.repository.lightweightNativeTests") == true
         extension.targets.withType(KotlinNativeTarget::class.java).configureEach {
