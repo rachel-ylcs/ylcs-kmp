@@ -9,14 +9,13 @@ import love.yinlin.RachelApplication
 import love.yinlin.compose.ComposeApplicationHost
 import love.yinlin.compose.install
 import love.yinlin.compose.ui.installHarmonyWebViewHost
-import love.yinlin.foundation.PlatformContext
 import platform.harmony.napi.napi_env
 import platform.harmony.napi.napi_value
 import platform.harmony.napi.napi_throw_error
 import kotlin.native.CName
 
-private val application = ComposeApplicationHost {
-    object : RachelApplication(PlatformContext.Instance) {}
+private val application = ComposeApplicationHost { context ->
+    object : RachelApplication(context) {}
 }
 
 @CName("rachel_harmony_initialize")

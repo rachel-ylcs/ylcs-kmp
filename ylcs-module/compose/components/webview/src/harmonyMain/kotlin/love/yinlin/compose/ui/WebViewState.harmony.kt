@@ -5,7 +5,7 @@ import androidx.compose.ui.graphics.painter.BitmapPainter
 import love.yinlin.extension.catchingError
 
 @Stable
-actual class WebViewState actual constructor(initUrl: String) : PlatformViewStateOwner {
+actual class WebViewState actual constructor(initUrl: String) : PlatformViewState<HarmonyWebSession, WebViewParameters>() {
     private var requestedUrl = initUrl
     private var pageUrl by mutableStateOf(initUrl)
     private var status by mutableStateOf<WebViewLoadingState>(WebViewLoadingState.Initializing)
@@ -13,9 +13,6 @@ actual class WebViewState actual constructor(initUrl: String) : PlatformViewStat
     private var backward by mutableStateOf(false)
     private var forward by mutableStateOf(false)
     private var lastError by mutableStateOf<WebViewError?>(null)
-    private var session by mutableStateOf<HarmonyWebSession?>(null)
-
-    actual override val isActive: Boolean get() = session != null
     actual var url: String
         get() = pageUrl
         set(value) {
@@ -30,7 +27,14 @@ actual class WebViewState actual constructor(initUrl: String) : PlatformViewStat
     actual val canGoForward: Boolean get() = forward
     actual val error: WebViewError? get() = lastError
 
-    private val client = object : HarmonyWebClient {
+    override fun factory(environment: PlatformViewEnvironment): HarmonyWebSession {
+        val host = checkNotNull(harmonyWebHosts[environment.surfaceId]) { "No ArkUI WebView host for ${environment.surfaceId}" }
+        lastError = null
+        status = WebViewLoadingState.Initializing
+        return host.create(pageUrl.ifEmpty { requestedUrl }, client(environment.onNativeFocus))
+    }
+
+    private fun client(onNativeFocus: () -> Unit) = object : HarmonyWebClient {
         override fun event(kind: String, value: String, code: Int, back: Boolean, forward: Boolean) {
             when (kind) {
                 "begin" -> {
@@ -44,6 +48,7 @@ actual class WebViewState actual constructor(initUrl: String) : PlatformViewStat
                     status = WebViewLoadingState.Finished
                 }
                 "title" -> pageTitle = value
+                "focus" -> onNativeFocus()
                 "error" -> {
                     status = WebViewLoadingState.Finished
                     lastError = WebViewError(code.toLong(), value)
@@ -54,32 +59,22 @@ actual class WebViewState actual constructor(initUrl: String) : PlatformViewStat
         }
     }
 
-    internal fun attach(host: HarmonyWebViewHost) {
-        check(session == null) { "A WebViewState can only be attached to one WebView" }
-        lastError = null
-        status = WebViewLoadingState.Initializing
-        val failed = catchingError { session = host.create(pageUrl.ifEmpty { requestedUrl }, client) }
-        if (failed != null) lastError = WebViewError(-1L, failed.message.orEmpty())
+    override fun synchronize(view: HarmonyWebSession, previous: WebViewParameters?, next: WebViewParameters) {
+        view.configure(next.config)
     }
 
-    internal fun layout(x: Double, y: Double, width: Double, height: Double, config: WebViewConfig) {
-        session?.layout(x, y, width, height, config)
-    }
-
-    actual override fun release() {
-        val active = session
-        session = null
+    override fun detach(view: HarmonyWebSession) {
         backward = false
         forward = false
-        active?.close()
+        view.close()
     }
 
     actual fun goBack() = command("back")
     actual fun goForward() = command("forward")
     actual fun evaluateJavaScript(script: String) = command("script", script)
 
-    private fun command(action: String, value: String = "") {
-        val failure = catchingError { session?.command(action, value) }
+    private fun command(action: String, value: String = "") = withView { view ->
+        val failure = catchingError { view.command(action, value) }
         if (failure != null) lastError = WebViewError(-1L, failure.message.orEmpty())
     }
 }

@@ -2,33 +2,35 @@
 
 package love.yinlin.compose
 
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.IntOffset
+import kotlinx.cinterop.COpaquePointer
+import kotlinx.cinterop.StableRef
+import kotlinx.cinterop.asStableRef
+import kotlinx.cinterop.staticCFunction
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import love.yinlin.extension.cleaning
-import love.yinlin.foundation.HarmonyAbilityContext
+import love.yinlin.foundation.PlatformContext
 import org.jetbrains.compose.resources.initializeHarmonyResources
 import platform.harmony.napi.HarmonyNapi
+import platform.harmony.napi.napiIsMainThread
+import platform.harmony.napi.napi_add_env_cleanup_hook
 import platform.harmony.napi.napi_env
 import platform.harmony.napi.napi_value
 
-/** Native half of ComposeAbility. Owns one application instance for the lifetime of a UIAbility. */
-class ComposeApplicationHost(private val createApplication: () -> PlatformApplication<*>) : AutoCloseable {
+/** Owns the process application and the currently attached UIAbility. */
+class ComposeApplicationHost(private val createApplication: (PlatformContext) -> PlatformApplication<*>) : AutoCloseable {
+    private var processApplication: ProcessApplication? = null
     private var session: Session? = null
     private var windowOrientation: HarmonyNapiWindowOrientation? = null
+    private var closed = false
 
     val surface = HarmonyComposeSurface(
         context = { checkNotNull(session) { "Create the Compose application before loading its XComponent" }.application },
         content = {
             val active = checkNotNull(session)
-            LaunchedEffect(active) {
-                if (!active.contentStarted) {
-                    active.contentStarted = true
-                    active.application.initPoolLater(active.scope)
-                }
-            }
             CompositionLocalProvider(LocalHarmonyApplicationWindows provides active.windows) {
                 active.application.ComposedLayout {
                     active.application.BeginContent()
@@ -39,21 +41,22 @@ class ComposeApplicationHost(private val createApplication: () -> PlatformApplic
         },
     )
 
-    fun create(env: napi_env, context: napi_value) {
+    internal fun attachAbility(env: napi_env, context: napi_value, applicationContext: napi_value) {
+        check(napiIsMainThread()) { "Attach the UIAbility on the ArkTS main thread" }
+        check(!closed) { "The Compose application host has closed" }
         check(session == null) { "A Compose application is already attached" }
         val resources = HarmonyNapi(env).property(context, "resourceManager")
         check(initializeHarmonyResources(env, resources)) { "Cannot initialize the Ability resource manager" }
-        val application = createApplication()
-        val active = Session(application, application.bindAbility(env, context))
+        val active = Session(getOrCreateApplication(env, applicationContext), env, context)
         session = active
-        application.abilityScope = active.scope
+        active.application.abilityScope = active.scope
 
         try {
-            application.initApplication(active.scope)
+            active.application.initPoolLater(active.scope)
         }
         catch (failure: Throwable) {
             try {
-                destroy()
+                detachAbility()
             }
             catch (cleanup: Throwable) {
                 failure.addSuppressed(cleanup)
@@ -62,22 +65,61 @@ class ComposeApplicationHost(private val createApplication: () -> PlatformApplic
         }
     }
 
-    fun destroy() {
+    private fun getOrCreateApplication(env: napi_env, context: napi_value): PlatformApplication<*> {
+        processApplication?.let { active ->
+            check(active.env == env) { "The ApplicationContext belongs to another ArkTS environment" }
+            return active.application
+        }
+
+        val js = HarmonyNapi(env)
+        val contextReference = js.retain(context)
+        val scope = MainScope()
+        val hostReference = StableRef.create(this)
+        var application: PlatformApplication<*>? = null
+        try {
+            val instance = createApplication(PlatformContext(js, contextReference))
+            application = instance
+            instance.initApplication(scope)
+            val active = ProcessApplication(env, instance, scope)
+            js.checkStatus(napi_add_env_cleanup_hook(env, closeApplicationHost, hostReference.asCPointer()))
+            processApplication = active
+            return instance
+        }
+        catch (failure: Throwable) {
+            // initApplication can already have published the instance to the application's LazyReference.
+            try {
+                cleaning({
+                    scope.cancel()
+                    application?.destroyPool()
+                }) {
+                    cleaning({ cleaning(hostReference::dispose) { js.release(contextReference) } }, ::close)
+                }
+            }
+            catch (cleanup: Throwable) {
+                failure.addSuppressed(cleanup)
+            }
+            throw failure
+        }
+    }
+
+    internal fun detachAbility() {
         val active = session ?: return
         session = null
-        active.application.windows.close()
-        surface.clearContent()
-        surface.setForeground(false)
-        surface.setWindowViewport(0, IntOffset.Zero)
-        val application = active.application
+        cleaning({ destroySession(active) }) { active.application.unbindAbility(active.abilityBinding) }
+    }
 
-        cleaning(application::destroyPoolBefore) {
-            active.scope.cancel()
-            application.abilityScope = null
-            cleaning(application::destroyPool) {
-                cleaning(active.windows::releaseFactory) {
-                    cleaning(::clearWindowOrientation) { application.unbindAbility(active.ability) }
-                }
+    private fun destroySession(active: Session) {
+        val application = active.application
+        cleaning({
+            application.windows.close()
+            surface.clearContent()
+            surface.setForeground(false)
+            surface.setWindowViewport(0, IntOffset.Zero)
+        }) {
+            cleaning(application::destroyPoolBefore) {
+                active.scope.cancel()
+                application.abilityScope = null
+                cleaning(active.windows::releaseFactory, ::clearWindowOrientation)
             }
         }
     }
@@ -121,11 +163,35 @@ class ComposeApplicationHost(private val createApplication: () -> PlatformApplic
         session?.windows?.setForeground(value)
     }
 
-    override fun close() = cleaning(::destroy, surface::close)
+    override fun close() {
+        if (closed) return
+        closed = true
+        cleaning(::detachAbility) {
+            val active = processApplication
+            processApplication = null
+            cleaning({
+                if (active != null) cleaning(active.application::destroyPool, active.scope::cancel)
+            }, surface::close)
+        }
+    }
 
-    private class Session(val application: PlatformApplication<*>, val ability: HarmonyAbilityContext) {
+    private class ProcessApplication(val env: napi_env, val application: PlatformApplication<*>, val scope: CoroutineScope)
+
+    private class Session(val application: PlatformApplication<*>, env: napi_env, abilityContext: napi_value) {
         val scope = MainScope()
         val windows = HarmonyApplicationWindows(application, scope)
-        var contentStarted = false
+        val abilityBinding = application.bindAbility(env, abilityContext)
+    }
+}
+
+private val closeApplicationHost = staticCFunction { data: COpaquePointer? ->
+    val host = data?.asStableRef<ComposeApplicationHost>()
+    if (host != null) {
+        try {
+            cleaning({ host.get().close() }, host::dispose)
+        }
+        catch (failure: Throwable) {
+            println("Could not close the Harmony application host: ${failure.stackTraceToString()}")
+        }
     }
 }

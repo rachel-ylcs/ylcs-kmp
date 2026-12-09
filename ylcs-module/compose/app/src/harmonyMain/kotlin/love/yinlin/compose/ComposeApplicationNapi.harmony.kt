@@ -19,8 +19,8 @@ fun ComposeApplicationHost.install(env: napi_env, exports: napi_value) = memScop
         throw failure
     }
     val methods = mapOf(
-        "createApplication" to createApplicationCallback,
-        "destroyApplication" to destroyApplicationCallback,
+        "attachAbility" to attachAbilityCallback,
+        "detachAbility" to detachAbilityCallback,
         "setForeground" to foregroundCallback,
         "setViewport" to viewportCallback,
         "bindWindowOrientation" to windowOrientationCallback,
@@ -45,16 +45,16 @@ private val disposeHostReference = staticCFunction { _: napi_env?, data: COpaque
     Unit
 }
 
-private val createApplicationCallback = staticCFunction { env: napi_env?, info: napi_callback_info? ->
-    applicationCallback(env, info, 1) { host, args ->
-        host.create(this.env, checkNotNull(args[0]))
+private val attachAbilityCallback = staticCFunction { env: napi_env?, info: napi_callback_info? ->
+    applicationCallback(env, info, 2) { host, args ->
+        host.attachAbility(this.env, checkNotNull(args[0]), checkNotNull(args[1]))
         null
     }
 }
 
-private val destroyApplicationCallback = staticCFunction { env: napi_env?, info: napi_callback_info? ->
+private val detachAbilityCallback = staticCFunction { env: napi_env?, info: napi_callback_info? ->
     applicationCallback(env, info, 0) { host, _ ->
-        host.destroy()
+        host.detachAbility()
         null
     }
 }

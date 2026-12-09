@@ -21,8 +21,6 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
     self: BaseLazyReference<A>,
     context: PlatformContext,
 ) : Application<A>(self, context) {
-    constructor(self: BaseLazyReference<A>) : this(self, PlatformContext.Instance)
-
     internal var abilityScope: CoroutineScope? = null
     internal val windows = ApplicationWindowManager(this)
 
@@ -49,10 +47,10 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
         true
     }
 
-    actual fun implicitFileUri(uri: Uri): ImplicitUri = HarmonyFileUri(checkNotNull(ability) { "No UIAbility is attached" }, uri.toString())
+    actual fun implicitFileUri(uri: Uri): ImplicitUri = HarmonyFileUri(this, checkNotNull(abilityBinding) { "No UIAbility is attached" }, uri.toString())
 
     private suspend fun callAbility(start: HarmonyNapi.(napi_value) -> napi_value): Boolean = Coroutines.main {
-        val active = ability ?: return@main false
-        catchingDefault(false) { active.awaitPromise(start) { true } }
+        val binding = abilityBinding ?: return@main false
+        catchingDefault(false) { awaitAbilityPromise(binding, start) { true } && abilityBinding == binding }
     }
 }

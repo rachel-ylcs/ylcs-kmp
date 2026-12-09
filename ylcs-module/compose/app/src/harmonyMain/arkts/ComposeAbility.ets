@@ -1,11 +1,11 @@
-import { common, Configuration, UIAbility, Want, AbilityConstant } from '@kit.AbilityKit';
+import { application, common, Configuration, UIAbility, Want, AbilityConstant } from '@kit.AbilityKit';
 import { window } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { HarmonyWindowHost } from './HarmonyWindowHost';
 
 export interface ComposeApplicationBridge {
-    createApplication(context: common.UIAbilityContext): void;
-    destroyApplication(): void;
+    attachAbility(context: common.UIAbilityContext, applicationContext: common.ApplicationContext): void;
+    detachAbility(): void;
     notifyMemoryPressure(): void;
     bindWindowOrientation(orientation: ComposeWindowOrientation | null): void;
     bindWindowHost?(host: HarmonyWindowHost | null): void;
@@ -87,13 +87,13 @@ export abstract class ComposeAbility extends UIAbility {
     protected onContentLoaded(_window: window.Window): void {}
 
     onCreate(_want: Want, _launchParam: AbilityConstant.LaunchParam): void {
-        this.composeApplication.createApplication(this.context);
+        this.composeApplication.attachAbility(this.context, application.getApplicationContextInstance());
     }
 
     onDestroy(): void {
         this.releaseChildWindows();
         this.windowOrientation?.close();
-        this.composeApplication.destroyApplication();
+        this.composeApplication.detachAbility();
     }
 
     onMemoryLevel(_level: AbilityConstant.MemoryLevel): void {

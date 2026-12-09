@@ -2,7 +2,8 @@
 
 package love.yinlin.compose.ui
 
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.ui.geometry.Rect
 import kotlinx.cinterop.*
 import love.yinlin.extension.cleaning
 import platform.harmony.napi.*
@@ -15,7 +16,9 @@ fun installHarmonyWebViewHost(env: napi_env, exports: napi_value) {
     js.put(exports, "unbindWebViewHost", js.value { napi_create_function(env, "unbindWebViewHost", 17UL, unbindWebViewHost, null, it) })
 }
 
-internal val harmonyWebHost = mutableStateOf<HarmonyWebViewHost?>(null)
+internal val harmonyWebHosts = mutableStateMapOf<String, HarmonyWebViewHost>()
+internal var headlessWebHost: HarmonyWebViewHost? = null
+    private set
 private val sessions = mutableMapOf<Int, HarmonyWebSession>()
 private var nextSessionId = 0
 
@@ -52,8 +55,10 @@ internal class HarmonyWebViewHost(private val env: napi_env, factory: napi_value
 
     fun command(id: Int, name: String, argument: String) = useFactory { call(it, "command", number(id), string(name), string(argument)) }
 
-    fun layout(id: Int, x: Double, y: Double, width: Double, height: Double, config: WebViewConfig) = useFactory {
-        call(it, "layout", number(id), number(x), number(y), number(width), number(height),
+    fun layout(id: Int, bounds: Rect, visible: Rect, config: WebViewConfig) = useFactory {
+        call(it, "layout", number(id), number(bounds.left.toDouble()), number(bounds.top.toDouble()),
+            number(bounds.width.toDouble()), number(bounds.height.toDouble()), number(visible.left.toDouble()),
+            number(visible.top.toDouble()), number(visible.width.toDouble()), number(visible.height.toDouble()),
             boolean(config.enableJavaScript), boolean(config.enableJavaScriptOpenWindow), boolean(config.enableDomStorage),
             boolean(config.enableFileAccess), boolean(config.enableContentAccess))
     }
@@ -90,15 +95,33 @@ internal class HarmonyWebViewHost(private val env: napi_env, factory: napi_value
     }
 }
 
-internal class HarmonyWebSession(val host: HarmonyWebViewHost, val id: Int, val client: HarmonyWebClient) : AutoCloseable {
+class HarmonyWebSession internal constructor(internal val host: HarmonyWebViewHost, internal val id: Int, internal val client: HarmonyWebClient) : HarmonyPlatformView, AutoCloseable {
+    private var config = WebViewConfig()
+    private var bounds = Rect.Zero
+    private var visibleBounds = Rect.Zero
     val isAttached: Boolean get() = sessions[id] === this
 
     fun command(name: String, argument: String = "") {
         if (isAttached) host.command(id, name, argument)
     }
 
-    fun layout(x: Double, y: Double, width: Double, height: Double, config: WebViewConfig) {
-        if (isAttached) host.layout(id, x, y, width, height, config)
+    internal fun configure(value: WebViewConfig) {
+        config = value
+        if (!visibleBounds.isEmpty) updateLayout()
+    }
+
+    override fun place(bounds: Rect, visibleBounds: Rect) {
+        this.bounds = bounds
+        this.visibleBounds = visibleBounds
+        updateLayout()
+    }
+
+    override fun hide() {
+        if (!visibleBounds.isEmpty) place(bounds, Rect.Zero)
+    }
+
+    private fun updateLayout() {
+        if (isAttached) host.layout(id, bounds, visibleBounds, config)
     }
 
     override fun close() = host.detach(id)
@@ -110,18 +133,25 @@ internal interface HarmonyWebClient {
 }
 
 private val bindWebViewHost = staticCFunction { env: napi_env?, info: napi_callback_info? ->
-    callback(env, info, 1) { args, _ ->
-        check(harmonyWebHost.value == null) { "Unbind the current Harmony WebView host before installing another" }
-        harmonyWebHost.value = HarmonyWebViewHost(this.env, checkNotNull(args[0]))
+    callback(env, info, 3) { args, _ ->
+        val id = readString(checkNotNull(args[0]))
+        check(id !in harmonyWebHosts) { "Unbind the current Harmony WebView host before installing another on $id" }
+        val isMainWindow = readBoolean(checkNotNull(args[2]))
+        check(!isMainWindow || headlessWebHost == null) { "A main Harmony WebView host is already bound" }
+        val host = HarmonyWebViewHost(this.env, checkNotNull(args[1]))
+        harmonyWebHosts[id] = host
+        if (isMainWindow) headlessWebHost = host
         null
     }
 }
 
 private val unbindWebViewHost = staticCFunction { env: napi_env?, info: napi_callback_info? ->
-    callback(env, info, 1) { args, _ ->
-        val host = harmonyWebHost.value
-        if (host != null && host.matches(checkNotNull(args[0]))) {
-            harmonyWebHost.value = null
+    callback(env, info, 2) { args, _ ->
+        val id = readString(checkNotNull(args[0]))
+        val host = harmonyWebHosts[id]
+        if (host != null && host.matches(checkNotNull(args[1]))) {
+            harmonyWebHosts.remove(id)
+            if (headlessWebHost === host) headlessWebHost = null
             host.close()
         }
         null

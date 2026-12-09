@@ -15,7 +15,7 @@ struct Index {
         const overlay = new HarmonyWebViewOverlay(this.getUIContext(), () => {
             return this.getUIContext().getComponentUtils().getRectangleById('rachel-portal').windowOffset;
         });
-        bindWebViewHost(overlay);
+        bindWebViewHost('rachel-portal', overlay, true);
         this.webViews = overlay;
     }
 
@@ -24,7 +24,7 @@ struct Index {
         this.webViews = undefined;
         if (overlay) {
             try {
-                unbindWebViewHost(overlay);
+                unbindWebViewHost('rachel-portal', overlay);
             } finally {
                 overlay.close();
             }

@@ -1,9 +1,9 @@
 @file:OptIn(ExperimentalForeignApi::class)
-
 package platform.harmony.napi
 
 import kotlinx.cinterop.*
 import kotlinx.io.IOException
+import love.yinlin.extension.cleaning
 
 @ExperimentalForeignApi
 class HarmonyNapi(val env: napi_env) {
@@ -25,10 +25,9 @@ class HarmonyNapi(val env: napi_env) {
         val result = alloc<napi_handle_scopeVar>()
         checkStatus(napi_open_handle_scope(env, result.ptr))
         val scope = checkNotNull(result.value)
-        try {
+        cleaning({
             block()
-        }
-        finally {
+        }) {
             checkStatus(napi_close_handle_scope(env, scope))
         }
     }
@@ -44,12 +43,19 @@ class HarmonyNapi(val env: napi_env) {
     fun release(reference: napi_ref) = checkStatus(napi_delete_reference(env, reference))
 
     fun module(name: String): napi_value = value { napi_load_module(env, name, it) }
+
     fun property(owner: napi_value, name: String): napi_value = value { napi_get_named_property(env, owner, name, it) }
+
     fun put(owner: napi_value, name: String, value: napi_value) = checkStatus(napi_set_named_property(env, owner, name, value))
+
     fun string(text: String): napi_value = value { napi_create_string_utf8(env, text, text.encodeToByteArray().size.toULong(), it) }
+
     fun number(number: Int): napi_value = value { napi_create_int32(env, number, it) }
+
     fun number(number: Double): napi_value = value { napi_create_double(env, number, it) }
+
     fun boolean(flag: Boolean): napi_value = value { napi_get_boolean(env, flag, it) }
+
     fun objectValue(): napi_value = value { napi_create_object(env, it) }
 
     fun strings(values: List<String>): napi_value {

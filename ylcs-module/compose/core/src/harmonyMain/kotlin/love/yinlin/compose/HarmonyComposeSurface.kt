@@ -1,15 +1,9 @@
-@file:OptIn(
-    androidx.compose.ui.InternalComposeUiApi::class,
-    androidx.compose.ui.ExperimentalComposeUiApi::class,
-    kotlinx.cinterop.ExperimentalForeignApi::class,
-    kotlinx.coroutines.InternalCoroutinesApi::class,
-    org.jetbrains.skiko.InternalSkikoApi::class,
-)
-
+@file:OptIn(InternalComposeUiApi::class, ExperimentalForeignApi::class, InternalCoroutinesApi::class)
 package love.yinlin.compose
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerId
@@ -21,6 +15,7 @@ import androidx.compose.ui.draganddrop.DragAndDropTransferData
 import kotlinx.cinterop.*
 import kotlinx.coroutines.initializeHarmonyMainDispatcher
 import kotlinx.coroutines.DisposableHandle
+import kotlinx.coroutines.InternalCoroutinesApi
 import love.yinlin.compose.window.HarmonyWindowOrientation
 import love.yinlin.compose.window.harmonyWindowOrientations
 import love.yinlin.foundation.PlatformContextProvider
@@ -28,7 +23,6 @@ import org.jetbrains.skiko.HarmonySkiaSurface
 import platform.harmony.napi.*
 import platform.harmony.ui.*
 
-/** Embeds Compose in an ArkTS-owned XComponent. Use one host per UI owner, on the ArkTS main thread. */
 class HarmonyComposeSurface(
     private val context: () -> PlatformContextProvider,
     private val transparent: Boolean,
@@ -45,10 +39,8 @@ class HarmonyComposeSurface(
     private var windowOrientation: HarmonyWindowOrientation? = null
     private var closed = false
 
-    /** Call from native module initialization, including initialization by XComponent. */
     fun register(env: napi_env?, exports: napi_value?) = register(env, exports) { this }
 
-    /** Route the XComponent to its owning surface using the ArkTS component ID. */
     fun register(env: napi_env?, exports: napi_value?, resolve: (String) -> HarmonyComposeSurface?) = memScoped {
         check(!closed)
         check(initializeHarmonyMainDispatcher(env))
@@ -60,10 +52,7 @@ class HarmonyComposeSurface(
             check(napi_get_named_property(env, exports, OH_NATIVE_XCOMPONENT_OBJ, value.ptr) == napi_ok)
             check(napi_unwrap(env, value.value, pointer.ptr) == napi_ok)
             val component: HarmonyXComponentHandle = checkNotNull(pointer.value).reinterpret()
-            val id = allocArray<ByteVar>(OH_XCOMPONENT_ID_LEN_MAX.toInt() + 1)
-            val size = alloc<ULongVar> { this.value = OH_XCOMPONENT_ID_LEN_MAX.toULong() + 1UL }
-            check(OH_NativeXComponent_GetXComponentId(component, id, size.ptr) == 0)
-            val surface = resolve(id.toKString()) ?: return@memScoped
+            val surface = resolve(componentId(component)) ?: return@memScoped
             val previous = hosts[component]
             check(previous == null || previous === surface) { "The XComponent already has a Compose host" }
             check(OH_NativeXComponent_RegisterCallback(component, callbacks.ptr) == 0)
@@ -82,7 +71,6 @@ class HarmonyComposeSurface(
         scenes.values.forEach { it.setWindowViewport(id, offset) }
     }
 
-    /** Free-form hosts can bind orientation access for the same provider used by the composition. */
     fun bindWindowOrientation(orientation: HarmonyWindowOrientation?) {
         val owner = if (orientation == null) null else context()
         orientationOwner?.let {
@@ -95,9 +83,7 @@ class HarmonyComposeSurface(
 
     fun dispatchBack(): Boolean = scenes.values.singleOrNull()?.dispatchSystemBack() == true
 
-    /** Routes a host drop in surface-local pixels. File paths must be readable by the process. */
-    fun dispatchDrop(position: Offset, text: String?, files: List<String>): Boolean =
-        scenes.values.singleOrNull()?.dispatchDrop(position, DragAndDropTransferData(text, files)) == true
+    fun dispatchDrop(position: Offset, text: String?, files: List<String>): Boolean = scenes.values.singleOrNull()?.dispatchDrop(position, DragAndDropTransferData(text, files)) == true
 
     fun notifyMemoryPressure() {
         memoryCallbacks.toList().forEach { guarded(it) }
@@ -108,7 +94,6 @@ class HarmonyComposeSurface(
         return DisposableHandle { memoryCallbacks -= callback }
     }
 
-    /** Disposes current compositions while keeping registration for the current native module. */
     fun clearContent() {
         val active = scenes.values.toList()
         scenes.clear()
@@ -127,10 +112,10 @@ class HarmonyComposeSurface(
     private fun attach(component: HarmonyXComponentHandle, window: COpaquePointer?) {
         scenes.remove(component)?.close()
         val provider = context()
+        val id = componentId(component)
         val density = memScoped {
             val value = alloc<FloatVar>()
-            if (OH_NativeDisplayManager_GetDefaultDisplayVirtualPixelRatio(value.ptr) == DISPLAY_MANAGER_OK &&
-                value.value.isFinite() && value.value > 0f) value.value else 1f
+            if (OH_NativeDisplayManager_GetDefaultDisplayVirtualPixelRatio(value.ptr) == DISPLAY_MANAGER_OK && value.value.isFinite() && value.value > 0f) value.value else 1f
         }
         val surface = HarmonySkiaSurface.attach(checkNotNull(window).reinterpret(), density, transparent = transparent)
         val scene = try {
@@ -145,6 +130,7 @@ class HarmonyComposeSurface(
             scene.setContent {
                 CompositionLocalProvider(
                     LocalPlatformContext provides provider,
+                    LocalHarmonySurfaceId provides id,
                     LocalHarmonyMemoryPressure provides ::observeMemoryPressure,
                     content = content,
                 )
@@ -161,17 +147,26 @@ class HarmonyComposeSurface(
 
     private companion object {
         val hosts = mutableMapOf<HarmonyXComponentHandle, HarmonyComposeSurface>()
+
+        fun componentId(component: HarmonyXComponentHandle): String = memScoped {
+            val id = allocArray<ByteVar>(OH_XCOMPONENT_ID_LEN_MAX.toInt() + 1)
+            val size = alloc<ULongVar> { value = OH_XCOMPONENT_ID_LEN_MAX.toULong() + 1UL }
+            check(OH_NativeXComponent_GetXComponentId(component, id, size.ptr) == 0)
+            id.toKString()
+        }
         val callbacks by lazy {
             nativeHeap.alloc<OH_NativeXComponent_Callback>().apply {
-                OnSurfaceCreated = staticCFunction { component, window -> HarmonyComposeSurface.createSurface(component, window) }
-                OnSurfaceChanged = staticCFunction { component, window -> HarmonyComposeSurface.changeSurface(component, window) }
-                OnSurfaceDestroyed = staticCFunction { component, window -> HarmonyComposeSurface.destroySurface(component, window) }
-                DispatchTouchEvent = staticCFunction { component, window -> HarmonyComposeSurface.touchSurface(component, window) }
+                OnSurfaceCreated = staticCFunction { component, window -> createSurface(component, window) }
+                OnSurfaceChanged = staticCFunction { component, window -> changeSurface(component, window) }
+                OnSurfaceDestroyed = staticCFunction { component, window -> destroySurface(component, window) }
+                DispatchTouchEvent = staticCFunction { component, window -> touchSurface(component, window) }
             }
         }
 
         fun createSurface(component: HarmonyXComponentHandle?, window: COpaquePointer?) {
-            guarded { if (component != null) hosts[component]?.attach(component, window) }
+            guarded {
+                if (component != null) hosts[component]?.attach(component, window)
+            }
         }
 
         fun changeSurface(component: HarmonyXComponentHandle?, window: COpaquePointer?) {
@@ -182,7 +177,9 @@ class HarmonyComposeSurface(
 
         @Suppress("UNUSED_PARAMETER")
         fun destroySurface(component: HarmonyXComponentHandle?, window: COpaquePointer?) {
-            guarded { hosts.remove(component)?.scenes?.remove(component)?.close() }
+            guarded {
+                hosts.remove(component)?.scenes?.remove(component)?.close()
+            }
         }
 
         fun resize(scene: HarmonyComposeScene, component: HarmonyXComponentHandle, window: COpaquePointer?) = memScoped {

@@ -1,28 +1,33 @@
 @file:OptIn(ExperimentalForeignApi::class)
-
 package platform.harmony.napi
 
 import kotlinx.cinterop.*
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.io.IOException
+import love.yinlin.extension.cleaning
 
 private val pendingPromises = mutableMapOf<Long, (HarmonyNapi, Boolean, napi_value?) -> Unit>()
 private var nextPromiseId = 0L
 
 @ExperimentalForeignApi
 class HarmonyPromise<T> internal constructor(private val id: Long, private val result: CompletableDeferred<T>) {
+    /** 停止等待结果，并在底层 Promise 完成时忽略其回调。 */
+    fun cancel() {
+        check(napiIsMainThread()) { "Cancel the Node-API promise on the ArkTS main thread" }
+        pendingPromises.remove(id)
+        result.cancel()
+    }
+
     suspend fun await(): T {
         check(napiIsMainThread()) { "Await the Node-API promise on the ArkTS main thread" }
-        try {
-            return result.await()
-        }
-        finally {
+        return cleaning({
+            result.await()
+        }) {
             pendingPromises.remove(id)
         }
     }
 }
 
-/** Register the promise inside its handle scope. Decode the result inside the callback before awaiting it in Kotlin. */
 @ExperimentalForeignApi
 fun <T> HarmonyNapi.promise(promise: napi_value, read: HarmonyNapi.(napi_value?) -> T): HarmonyPromise<T> {
     check(napiIsMainThread()) { "Register the Node-API promise on the ArkTS main thread" }
@@ -53,8 +58,13 @@ fun <T> HarmonyNapi.promise(promise: napi_value, read: HarmonyNapi.(napi_value?)
     }
 }
 
-private val promiseFulfilled = staticCFunction { env: napi_env?, info: napi_callback_info? -> completePromise(env, info, true) }
-private val promiseRejected = staticCFunction { env: napi_env?, info: napi_callback_info? -> completePromise(env, info, false) }
+private val promiseFulfilled = staticCFunction { env: napi_env?, info: napi_callback_info? ->
+    completePromise(env, info, true)
+}
+
+private val promiseRejected = staticCFunction { env: napi_env?, info: napi_callback_info? ->
+    completePromise(env, info, false)
+}
 
 private fun completePromise(env: napi_env?, info: napi_callback_info?, success: Boolean): napi_value? = memScoped {
     if (env == null) return@memScoped null

@@ -16,9 +16,9 @@ import love.yinlin.compose.ui.input.PrimaryButton
 import love.yinlin.compose.ui.input.SecondaryButton
 import love.yinlin.compose.ui.text.Text
 import love.yinlin.extension.catchingError
-import love.yinlin.foundation.HarmonyAbilityContext
-import love.yinlin.foundation.PlatformContext
+import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.fs.File
+import love.yinlin.fs.PlatformFileSystem
 import kotlin.uuid.Uuid
 
 @Composable
@@ -40,13 +40,15 @@ actual fun QrcodeScanner(
         scope.launch {
             try {
                 val failure = catchingError {
-                    val ability = checkNotNull(provider.ability) { "扫码需要可用的 UIAbility 上下文" }
+                    val binding = checkNotNull(provider.abilityBinding) { "扫码需要可用的 UIAbility 上下文" }
                     val value = if (useImage) {
                         val data = select() ?: return@catchingError
-                        scanImage(ability, provider.rawContext, data)
+                        if (provider.abilityBinding != binding) return@catchingError
+                        scanImage(provider, binding, data)
                     }
-                    else scanCamera(ability)
-                    if (!value.isNullOrEmpty() && provider.ability === ability) deliver(value)
+                    else scanCamera(provider, binding)
+                    if (provider.abilityBinding != binding) return@catchingError
+                    if (!value.isNullOrEmpty()) deliver(value)
                     else if (useImage && value.isNullOrEmpty()) error = "未识别到二维码"
                 }
                 if (failure != null) error = failure.message ?: "无法扫描二维码"
@@ -65,15 +67,17 @@ actual fun QrcodeScanner(
     }
 }
 
-private suspend fun scanCamera(ability: HarmonyAbilityContext): String =
-    ability.awaitPromise({ context -> call(scanKit(), "scan", context) }) { result -> readString(checkNotNull(result)) }
+private suspend fun scanCamera(provider: PlatformContextProvider, binding: Long): String =
+    provider.awaitAbilityPromise(binding, { context -> call(scanKit(), "scan", context) }) { result -> readString(checkNotNull(result)) }
 
-private suspend fun scanImage(ability: HarmonyAbilityContext, context: PlatformContext, data: ByteArray): String? {
+private suspend fun scanImage(provider: PlatformContextProvider, binding: Long, data: ByteArray): String? {
     require(data.isNotEmpty() && data.size <= 20 * 1024 * 1024) { "请选择不超过 20 MB 的图片" }
-    val file = File("${context.cacheDir}/qrcode-${Uuid.generateV7()}.img")
+    val cache = PlatformFileSystem.cachePath(provider.rawContext, "")
+    cache.mkdir()
+    val file = File(cache, "qrcode-${Uuid.generateV7()}.img")
     try {
         check(file.writeByteArray(data)) { "无法读取所选图片" }
-        return ability.awaitPromise({
+        return provider.awaitAbilityPromise(binding, {
             val uri = call(module("@ohos.file.fileuri"), "getUriFromPath", string(file.path))
             call(scanKit(), "decode", uri)
         }) { result -> readString(checkNotNull(result)).ifEmpty { null } }

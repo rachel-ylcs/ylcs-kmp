@@ -7,7 +7,10 @@ import org.gradle.api.Project
 import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.SourceSetContainer
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
+import org.jetbrains.kotlin.gradle.idea.tcs.IdeaKotlinProjectArtifactDependency
+import org.jetbrains.kotlin.gradle.idea.tcs.IdeaKotlinSourceCoordinates
 import org.jetbrains.kotlin.gradle.idea.tcs.IdeaKotlinSourceDependency
+import org.jetbrains.kotlin.gradle.idea.tcs.extras.artifactsClasspath
 import org.jetbrains.kotlin.gradle.plugin.ide.IdeMultiplatformImport
 import java.io.File
 
@@ -46,28 +49,67 @@ fun Project.configureHarmonyIdeaSourceRoots(contentRoot: File) {
     }
 
     importer.registerDependencyTransformer(
-        { _, dependencies ->
+        { sourceSet, dependencies ->
+            val belongsToHarmony = kotlin.targets.findByName("ohosArm64")?.compilations?.any { sourceSet in it.allKotlinSourceSets } == true
+            if (!belongsToHarmony && sourceSet.kotlin.srcDirs.isEmpty() && ideaMovedRoots(sourceSet.name).isNotEmpty()) {
+                // An empty mirror of a platform compilation has no actual declarations of its own.
+                return@registerDependencyTransformer dependencies.filterNotTo(linkedSetOf()) {
+                    it is IdeaKotlinSourceDependency && it.type == IdeaKotlinSourceDependency.Type.DependsOn
+                }
+            }
             val result = dependencies.toMutableSet()
-            for (dependency in dependencies.filterIsInstance<IdeaKotlinSourceDependency>()) {
-                val coordinates = dependency.coordinates
-                val target = coordinates.project
+            for (dependency in dependencies) {
+                val target = when (dependency) {
+                    is IdeaKotlinSourceDependency -> dependency.coordinates.project
+                    is IdeaKotlinProjectArtifactDependency -> dependency.coordinates
+                    else -> continue
+                }
                 if (target.buildPath != harmonyBuildPath) continue
                 val owner = rootProject.findProject(target.projectPath) ?: continue
-                @Suppress("UNCHECKED_CAST")
-                val moved = owner.extensions.extraProperties.properties["rachel.harmony.ideaMovedRoots"] as? Map<String, Provider<Set<File>>>
-                if (moved?.get(coordinates.sourceSetName)?.get().isNullOrEmpty()) continue
                 // Keep the OHOS dependency and inherit the source files owned by the main build.
                 val primary = target.copy(
                     buildName = mainBuildPath.substringAfterLast(':').ifEmpty { ":" },
                     buildPath = mainBuildPath,
                 )
-                result.add(dependency.copy(coordinates = coordinates.copy(project = primary)))
+                when (dependency) {
+                    is IdeaKotlinSourceDependency -> {
+                        val coordinates = dependency.coordinates
+                        if (owner.ideaMovedRoots(coordinates.sourceSetName).isNotEmpty()) {
+                            result.add(dependency.copy(coordinates = coordinates.copy(project = primary)))
+                        }
+                    }
+                    is IdeaKotlinProjectArtifactDependency -> {
+                        // IDEA expands project artifacts to OHOS source sets only after Gradle exports this model.
+                        for (name in owner.harmonyArtifactSourceSets(dependency)) {
+                            if (owner.ideaMovedRoots(name).isNotEmpty()) {
+                                result.add(IdeaKotlinSourceDependency(dependency.type, IdeaKotlinSourceCoordinates(primary, name)))
+                            }
+                        }
+                    }
+                    else -> Unit
+                }
             }
             result
         },
         IdeMultiplatformImport.SourceSetConstraint.unconstrained,
         IdeMultiplatformImport.DependencyTransformationPhase.PostDependencyTransformationPhase,
     )
+}
+
+private fun Project.harmonyArtifactSourceSets(dependency: IdeaKotlinProjectArtifactDependency): List<String> {
+    val kotlin = extensions.findByType(KotlinMultiplatformExtension::class.java) ?: return emptyList()
+    val target = kotlin.targets.findByName("ohosArm64") ?: return emptyList()
+    val compilation = target.compilations.findByName("main") ?: return emptyList()
+    val outgoing = configurations.findByName(target.apiElementsConfigurationName)?.outgoing ?: return emptyList()
+    val artifacts = outgoing.artifacts.map { it.file } + outgoing.variants.flatMap { variant -> variant.artifacts.map { it.file } }
+    if (artifacts.none { it in dependency.artifactsClasspath }) return emptyList()
+    return compilation.allKotlinSourceSets.map { it.name }
+}
+
+private fun Project.ideaMovedRoots(sourceSet: String): Set<File> {
+    @Suppress("UNCHECKED_CAST")
+    val moved = extensions.extraProperties.properties["rachel.harmony.ideaMovedRoots"] as? Map<String, Provider<Set<File>>>
+    return moved?.get(sourceSet)?.get().orEmpty()
 }
 
 private fun Project.redirectAndroidIdeaManifests(importer: IdeMultiplatformImport, primary: Project, contentRoot: File) {

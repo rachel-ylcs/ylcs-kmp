@@ -2,12 +2,12 @@ import { window } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { ComposeAbility, ComposeApplicationBridge } from '../rachel/ComposeAbility';
-import { createApplication, destroyApplication, notifyMemoryPressure, bindWindowOrientation,
+import { attachAbility, detachAbility, notifyMemoryPressure, bindWindowOrientation,
     bindWindowHost, notifyWindowClosed } from 'libharmony_app_napi.so';
 
 export default class EntryAbility extends ComposeAbility {
     protected readonly composeApplication: ComposeApplicationBridge = {
-        createApplication, destroyApplication, notifyMemoryPressure, bindWindowOrientation, bindWindowHost, notifyWindowClosed
+        attachAbility, detachAbility, notifyMemoryPressure, bindWindowOrientation, bindWindowHost, notifyWindowClosed
     };
 
     protected onContentLoaded(mainWindow: window.Window): void {

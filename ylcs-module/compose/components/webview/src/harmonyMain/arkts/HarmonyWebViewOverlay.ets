@@ -1,19 +1,12 @@
 import { ComponentContent, UIContext } from '@kit.ArkUI';
 import { webview } from '@kit.ArkWeb';
+import { HarmonyPlatformViewFrame, HarmonyPlatformViewOverlay } from './HarmonyPlatformViewOverlay';
 
 export type WebViewEvent = (kind: string, value: string, code: number, back: boolean, forward: boolean) => void;
 export type WebViewIntercept = (response: boolean, url: string, body: string) => boolean;
 
-export interface WebViewHostBinding {
-    bindWebViewHost(host: HarmonyWebViewOverlay): void;
-    unbindWebViewHost(host: HarmonyWebViewOverlay): void;
-}
-
 class WebViewFrame {
-    readonly x: number;
-    readonly y: number;
-    readonly width: number;
-    readonly height: number;
+    readonly placement: HarmonyPlatformViewFrame;
     readonly script: boolean;
     readonly popup: boolean;
     readonly storage: boolean;
@@ -21,14 +14,11 @@ class WebViewFrame {
     readonly content: boolean;
 
     constructor(
-        x: number = 0, y: number = 0, width: number = 1, height: number = 1,
+        placement: HarmonyPlatformViewFrame = new HarmonyPlatformViewFrame(),
         script: boolean = true, popup: boolean = false, storage: boolean = false,
         file: boolean = false, content: boolean = false
     ) {
-        this.x = x;
-        this.y = y;
-        this.width = width;
-        this.height = height;
+        this.placement = placement;
         this.script = script;
         this.popup = popup;
         this.storage = storage;
@@ -127,7 +117,7 @@ class WebViewImplementation {
         }
     }
 
-    dispose(ui: UIContext): void {
+    dispose(overlay: HarmonyPlatformViewOverlay): void {
         const root = this.root;
         this.root = undefined;
         try {
@@ -137,13 +127,7 @@ class WebViewImplementation {
                 if (this.headless) this.controller.deleteJavaScriptRegister('RachelWebRequestObserver');
             }
         } finally {
-            if (root) {
-                try {
-                    ui.getOverlayManager().removeComponentContent(root);
-                } finally {
-                    root.dispose();
-                }
-            }
+            if (root) overlay.unmount(root);
         }
     }
 }
@@ -156,18 +140,22 @@ class WebViewContent {
         this.view = view;
         this.frame = frame;
     }
+
+    get interactive(): boolean {
+        return !this.view.headless && this.frame.placement.clipWidth > 0 && this.frame.placement.clipHeight > 0;
+    }
 }
 
 @Builder
 function buildHarmonyWebView(args: WebViewContent): void {
     Stack({ alignContent: Alignment.TopStart }) {
         Web({ src: 'about:blank', controller: args.view.controller })
-            .width(Math.max(1, args.frame.width))
-            .height(Math.max(1, args.frame.height))
-            .position({ x: args.frame.x, y: args.frame.y })
-            .opacity(args.view.headless || args.frame.width <= 0 || args.frame.height <= 0 ? 0 : 1)
-            .hitTestBehavior(args.view.headless || args.frame.width <= 0 || args.frame.height <= 0 ?
-                HitTestMode.None : HitTestMode.Default)
+            .width(Math.max(1, args.frame.placement.width))
+            .height(Math.max(1, args.frame.placement.height))
+            .position({ x: args.frame.placement.x, y: args.frame.placement.y })
+            .focusable(args.interactive)
+            .hitTestBehavior(args.interactive ? HitTestMode.Default : HitTestMode.None)
+            .onFocus(() => args.view.emit('focus'))
             .javaScriptAccess(args.frame.script)
             .allowWindowOpenMethod(args.frame.popup)
             .domStorageAccess(args.frame.storage)
@@ -186,20 +174,21 @@ function buildHarmonyWebView(args: WebViewContent): void {
                 return (!args.frame.content && url.startsWith('content:')) || (!args.frame.file && url.startsWith('file:'));
             })
     }
-    .width('100%')
-    .height('100%')
-    .hitTestBehavior(HitTestMode.Transparent)
+    .width(Math.max(1, args.frame.placement.clipWidth))
+    .height(Math.max(1, args.frame.placement.clipHeight))
+    .position({ x: args.frame.placement.clipX, y: args.frame.placement.clipY })
+    .clip(true)
+    .opacity(args.interactive ? 1 : 0)
+    .hitTestBehavior(args.interactive ? HitTestMode.Default : HitTestMode.None)
 }
 
 /** Owns the ArkUI Web nodes that overlay one Compose XComponent in this window. */
 export class HarmonyWebViewOverlay {
     private readonly views: Map<number, WebViewImplementation> = new Map();
-    private readonly ui: UIContext;
-    private readonly surfaceOffset: () => Position;
+    private readonly overlay: HarmonyPlatformViewOverlay;
 
     constructor(ui: UIContext, surfaceOffset: () => Position) {
-        this.ui = ui;
-        this.surfaceOffset = surfaceOffset;
+        this.overlay = new HarmonyPlatformViewOverlay(ui, surfaceOffset);
     }
 
     create(id: number, url: string, headless: boolean, event: WebViewEvent, intercept: WebViewIntercept): void {
@@ -208,14 +197,13 @@ export class HarmonyWebViewOverlay {
         if (headless) this.update(view, new WebViewFrame());
     }
 
-    layout(id: number, x: number, y: number, width: number, height: number, script: boolean,
+    layout(id: number, x: number, y: number, width: number, height: number,
+        clipX: number, clipY: number, clipWidth: number, clipHeight: number, script: boolean,
         popup: boolean, storage: boolean, file: boolean, content: boolean): void {
         const view = this.views.get(id);
         if (view) {
-            const offset = this.surfaceOffset();
-            const left = typeof offset.x === 'number' ? offset.x : 0;
-            const top = typeof offset.y === 'number' ? offset.y : 0;
-            this.update(view, new WebViewFrame(x + left, y + top, width, height, script, popup, storage, file, content));
+            const placement = this.overlay.frame(x, y, width, height, clipX, clipY, clipWidth, clipHeight);
+            this.update(view, new WebViewFrame(placement, script, popup, storage, file, content));
         }
     }
 
@@ -226,7 +214,7 @@ export class HarmonyWebViewOverlay {
     dispose(id: number): void {
         const view = this.views.get(id);
         this.views.delete(id);
-        view?.dispose(this.ui);
+        view?.dispose(this.overlay);
     }
 
     close(): void {
@@ -237,10 +225,6 @@ export class HarmonyWebViewOverlay {
         const args = new WebViewContent(view, frame);
         const root = view.root;
         if (root) root.update(args);
-        else {
-            const content = new ComponentContent(this.ui, wrapBuilder(buildHarmonyWebView), args);
-            view.root = content;
-            this.ui.getOverlayManager().addComponentContent(content);
-        }
+        else view.root = this.overlay.mount(wrapBuilder(buildHarmonyWebView), args);
     }
 }

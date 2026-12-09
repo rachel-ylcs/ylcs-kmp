@@ -37,6 +37,10 @@ rachel {
 
             iosMain(commonMain)
 
+            harmonyMain {
+                lib(projects.ylcsModule.platform.harmony)
+            }
+
             desktopMain(commonMain) {
                 lib(projects.ylcsModule.foundation.libloader)
             }

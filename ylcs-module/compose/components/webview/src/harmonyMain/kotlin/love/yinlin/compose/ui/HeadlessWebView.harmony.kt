@@ -19,7 +19,7 @@ actual abstract class HeadlessWebView actual constructor(context: PlatformContex
         if (!destroyed) {
             val active = session
             if (active == null || !active.isAttached) {
-                val host = checkNotNull(harmonyWebHost.value) { "Install an ArkUI WebView host before loading a headless page" }
+                val host = checkNotNull(headlessWebHost) { "Install an ArkUI WebView host before loading a headless page" }
                 session = host.create(url, client, headless = true)
             }
             else active.command("load", url)

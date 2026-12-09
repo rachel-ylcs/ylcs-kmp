@@ -1,7 +1,10 @@
+import love.yinlin.gradle.ExportLib
+
 plugins {
     install(
         libs.plugins.rachel,
         libs.plugins.kotlinMultiplatform,
+        libs.plugins.kotlinSerialization,
         libs.plugins.mavenPublish,
         libs.plugins.dokka,
     )
@@ -17,8 +20,8 @@ rachel {
         sources {
             harmonyMain(commonMain) {
                 lib(
-                    libs.kotlinx.coroutines,
-                    libs.kotlinx.io,
+                    ExportLib,
+                    projects.ylcsModule.core,
                 )
             }
         }

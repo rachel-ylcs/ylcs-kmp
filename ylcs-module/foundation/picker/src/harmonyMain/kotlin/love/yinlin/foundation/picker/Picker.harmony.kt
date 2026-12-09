@@ -1,108 +1,50 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
-
+@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.foundation.picker
 
-import kotlinx.cinterop.*
-import kotlinx.coroutines.CompletableDeferred
+import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlinx.io.IOException
 import kotlinx.io.Sink
 import kotlinx.io.Source
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.extension.catchingError
+import love.yinlin.data.MimeType
 import love.yinlin.extension.catchingNull
+import love.yinlin.extension.cleaning
 import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.io.Sources
 import love.yinlin.uri.HarmonyFileUri
 import love.yinlin.uri.ImplicitUri
-import platform.harmony.napi.*
+import platform.harmony.file.saveDocument
+import platform.harmony.file.selectDocuments
+import platform.harmony.file.selectPictures
+import platform.harmony.napi.HarmonyNapi
+import platform.harmony.napi.HarmonyPromise
+import platform.harmony.napi.napi_value
 import kotlin.concurrent.Volatile
 
 actual class Picker actual constructor(private val context: PlatformContextProvider) : AutoCloseable {
-    private companion object Requests {
-        // Node-API callbacks and registration both run on the ArkTS main thread.
-        private var nextRequest = 0L
-        private val requests = mutableMapOf<Long, CompletableDeferred<List<String>?>>()
-        private val fulfilled = staticCFunction { env: napi_env?, info: napi_callback_info? -> Requests.finish(env, info, true, false) }
-        private val photoFulfilled = staticCFunction { env: napi_env?, info: napi_callback_info? -> Requests.finish(env, info, true, true) }
-        private val rejected = staticCFunction { env: napi_env?, info: napi_callback_info? -> Requests.finish(env, info, false, false) }
-
-        private fun finish(env: napi_env?, info: napi_callback_info?, success: Boolean, pictures: Boolean): napi_value? = memScoped {
-            if (env == null) return@memScoped null
-            val count = alloc<ULongVar> { value = 1UL }
-            val argument = alloc<napi_valueVar>()
-            val data = alloc<COpaquePointerVar>()
-            if (napi_get_cb_info(env, info, count.ptr, argument.ptr, null, data.ptr) != napi_ok) return@memScoped null
-            val request = data.value?.rawValue?.toLong()?.let(requests::remove) ?: return@memScoped null
-            if (success) {
-                catchingError {
-                    if (count.value == 0UL) request.complete(null)
-                    else {
-                        val js = HarmonyNapi(env)
-                        val result = checkNotNull(argument.value)
-                        val array = if (pictures) js.property(result, "photoUris") else result
-                        request.complete(js.readStrings(array).takeIf { it.isNotEmpty() })
-                    }
-                }?.let { request.completeExceptionally(it) }
-            }
-            else request.completeExceptionally(IOException("OpenHarmony Picker request failed"))
-            null
-        }
-    }
-
     private val mutex = Mutex()
     @Volatile private var closed = false
-    private var pending: Long? = null
+    private var pending: HarmonyPromise<List<String>?>? = null
 
     actual override fun close() {
         closed = true
-        Coroutines.dispatchUI { pending?.let { requests.remove(it)?.cancel() } }
+        Coroutines.dispatchUI { pending?.cancel() }
     }
 
-    private suspend fun select(limit: Int, extensions: List<String> = [], filename: String? = null, pictures: Boolean = false): List<HarmonyFileUri>? = mutex.withLock {
+    private suspend fun select(limit: Int, start: HarmonyNapi.(napi_value) -> HarmonyPromise<List<String>?>): List<HarmonyFileUri>? = mutex.withLock {
         Coroutines.main {
             check(!closed) { "Picker is closed" }
-            val ability = context.ability ?: return@main null
-            val id = ++nextRequest
-            val request = CompletableDeferred<List<String>?>()
-            requests[id] = request
-            pending = id
-            try {
-                ability.withContext { env, abilityContext ->
-                    val js = HarmonyNapi(env)
-                    val module = js.module(if (pictures) "@ohos.file.photoAccessHelper" else "@ohos.file.picker")
-                    val picker = js.construct(js.property(module, if (pictures) "PhotoViewPicker" else "DocumentViewPicker"), abilityContext)
-                    val options = js.objectValue()
-                    if (filename != null) {
-                        val name = filename.replace('\\', '/').substringAfterLast('/')
-                        require(name.isNotBlank() && name != "." && name != "..")
-                        js.put(options, "newFileNames", js.strings([name]))
-                        if (extensions.isNotEmpty()) js.put(options, "fileSuffixChoices", js.strings(extensions))
-                    }
-                    else if (pictures) {
-                        js.put(options, "maxSelectNumber", js.number(limit))
-                        js.put(options, "MIMEType", js.string("image/*"))
-                    }
-                    else {
-                        js.put(options, "maxSelectNumber", js.number(limit))
-                        if (extensions.isNotEmpty()) js.put(options, "fileSuffixFilters", js.strings(extensions))
-                    }
-                    val promise = js.call(picker, if (filename == null) "select" else "save", options)
-                    val data = id.toCPointer<ByteVar>()
-                    val onSuccess = js.value {
-                        napi_create_function(env, "onPickerSuccess", 15UL, if (pictures) photoFulfilled else fulfilled, data, it)
-                    }
-                    val onFailure = js.value { napi_create_function(env, "onPickerFailure", 15UL, rejected, data, it) }
-                    js.call(promise, "then", onSuccess, onFailure)
-                }
+            val binding = context.abilityBinding ?: return@main null
+
+            val request = context.withAbilityContext(binding, start)
+            pending = request
+            cleaning({
                 val paths = request.await() ?: return@main null
-                if (context.ability !== ability) return@main null
+                if (closed || context.abilityBinding != binding) return@main null
                 check(paths.size <= limit) { "Too many selected files" }
-                paths.map { HarmonyFileUri(ability, it) }
-            }
-            finally {
-                requests.remove(id)
+                paths.map { HarmonyFileUri(context, binding, it) }
+            }) {
                 pending = null
             }
         }
@@ -115,22 +57,22 @@ actual class Picker actual constructor(private val context: PlatformContextProvi
         if (extensions.isNotEmpty()) return extensions
         return mimeTypes.mapNotNull { type ->
             when (type) {
-                "image/jpeg" -> ".jpg"
-                "image/png" -> ".png"
-                "image/webp" -> ".webp"
-                "application/pdf" -> ".pdf"
-                "video/mp4" -> ".mp4"
-                "text/plain" -> ".txt"
+                MimeType.JPG -> ".jpg"
+                MimeType.PNG -> ".png"
+                MimeType.WEBP -> ".webp"
+                MimeType.PDF -> ".pdf"
+                MimeType.MP4 -> ".mp4"
+                MimeType.TEXT -> ".txt"
                 else -> null
             }
         }.distinct()
     }
 
-    actual suspend fun pickPicture(): Source? = select(1, pictures = true)?.firstOrNull()?.source()
+    actual suspend fun pickPicture(): Source? = select(1) { selectPictures(it, 1) }?.firstOrNull()?.source()
 
     actual suspend fun pickPicture(maxNum: Int): Sources<Source>? {
         require(maxNum > 0)
-        val selected = select(maxNum, pictures = true) ?: return null
+        val selected = select(maxNum) { selectPictures(it, maxNum) } ?: return null
         val sources = mutableListOf<Source>()
         try {
             for (uri in selected) sources.add(uri.source())
@@ -142,14 +84,19 @@ actual class Picker actual constructor(private val context: PlatformContextProvi
         }
     }
 
-    actual suspend fun pickFile(mimeType: List<String>, filter: List<String>): Source? =
-        select(1, filters(mimeType, filter))?.firstOrNull()?.source()
+    actual suspend fun pickFile(mimeType: List<String>, filter: List<String>): Source? = select(1) {
+        selectDocuments(it, 1, filters(mimeType, filter))
+    }?.firstOrNull()?.source()
 
-    actual suspend fun pickPath(mimeType: List<String>, filter: List<String>): ImplicitUri? =
-        select(1, filters(mimeType, filter))?.firstOrNull()
+    actual suspend fun pickPath(mimeType: List<String>, filter: List<String>): ImplicitUri? = select(1) {
+        selectDocuments(it, 1, filters(mimeType, filter))
+    }?.firstOrNull()
 
-    actual suspend fun savePath(filename: String, mimeType: String, filter: String): ImplicitUri? =
-        select(1, filters([mimeType], [filter]), filename)?.firstOrNull()
+    actual suspend fun savePath(filename: String, mimeType: String, filter: String): ImplicitUri? = select(1) {
+        val name = filename.replace('\\', '/').substringAfterLast('/')
+        require(name.isNotBlank() && name != "." && name != "..")
+        saveDocument(it, name, filters([mimeType], [filter]))
+    }?.firstOrNull()
 
     private suspend fun prepareSave(filename: String, mimeType: String): Pair<Any, Sink>? {
         val target = savePath(filename, mimeType, "*.*") as? HarmonyFileUri ?: return null

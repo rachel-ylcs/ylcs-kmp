@@ -43,6 +43,9 @@ class HarmonyApplicationPlugin : Plugin<Project> {
             composeResources.set(application.composeResources)
             composeAbility.fileProvider(arktsSource(":ylcs-module:compose:app", "ylcs-module/compose/app/src/harmonyMain/arkts/ComposeAbility.ets"))
             harmonyWindowHost.fileProvider(arktsSource(":ylcs-module:compose:app", "ylcs-module/compose/app/src/harmonyMain/arkts/HarmonyWindowHost.ets"))
+            val platformViewSource = "ylcs-module/compose/platform-view/src/harmonyMain/arkts/HarmonyPlatformViewOverlay.ets"
+            platformViewOverlay.fileProvider(arktsSource(":ylcs-module:compose:platform-view", platformViewSource)
+                .orElse(arktsSource(":ylcs-module:compose:components:webview", platformViewSource)))
             webViewOverlay.fileProvider(arktsSource(":ylcs-module:compose:components:webview", "ylcs-module/compose/components/webview/src/harmonyMain/arkts/HarmonyWebViewOverlay.ets"))
             qrcodeScanKit.fileProvider(runtimeOS.filter { it == "HarmonyOS" }.flatMap {
                 arktsSource(":ylcs-module:compose:components:qrcode", "ylcs-module/compose/components/qrcode/src/harmonyMain/arkts/HarmonyQrcodeScanKit.ets")

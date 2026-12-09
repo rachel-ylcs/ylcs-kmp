@@ -6,8 +6,7 @@ import love.yinlin.foundation.PlatformContextProvider
 
 @Stable
 actual class OrientationController {
-    actual fun getOrientation(context: PlatformContextProvider): Orientation =
-        harmonyWindowOrientations[context]?.current ?: Orientation.Vertical
+    actual fun getOrientation(context: PlatformContextProvider): Orientation = harmonyWindowOrientations[context]?.current ?: Orientation.Vertical
 
     actual fun setOrientation(context: PlatformContextProvider, orientation: Orientation) {
         harmonyWindowOrientations[context]?.set(orientation)

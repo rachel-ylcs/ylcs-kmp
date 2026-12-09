@@ -142,7 +142,7 @@ DevEco Studio 直接打开 [`ylcs-app/harmony-app/hap`](ylcs-app/harmony-app/hap
 
 #### 鸿蒙 Compose 入口
 
-- **由 Rachel 管理应用。** 依赖 `compose:app`，在 Kotlin 实现 `PlatformApplication.Content()`，由 `ComposeApplicationHost(::MyApplication)` 启动。应用自己的 ArkTS `EntryAbility` 显式继承 [`ComposeAbility`](ylcs-module/compose/app/src/harmonyMain/arkts/ComposeAbility.ets)，把 Kotlin 原生模块的 `createApplication` 和 `destroyApplication` 交给它。`ComposeApplicationHost.install(env, exports)` 提供这些 Node-API 导出和窗口事件接口。框架绑定 Ability 上下文、执行启动服务、提供应用主题，并在 Ability 销毁时释放组合、服务和上下文。仓库内的 HAP 工程直接依赖 `compose:app` 时，打包和 DevEco 准备任务会复制这份 ArkTS 基类。
+- **由 Rachel 管理应用。** 依赖 `compose:app`，在 Kotlin 实现 `PlatformApplication.Content()`，并把应用工厂交给 `ComposeApplicationHost(::MyApplication)`。应用的 ArkTS `EntryAbility` 继承 [`ComposeAbility`](ylcs-module/compose/app/src/harmonyMain/arkts/ComposeAbility.ets)，提供由 `ComposeApplicationHost.install(env, exports)` 导出的 `ComposeApplicationBridge`。框架使用 AbilityKit 的进程级 `ApplicationContext` 实例，Native 宿主只创建一次 `PlatformApplication` 和外层服务池。每次 Ability 创建时，框架绑定当前 `UIAbilityContext` 并运行 `initPoolLater()`。Ability 销毁时调用 `destroyPoolBefore()`、释放界面并解绑，外层服务池由宿主在主 ArkTS 环境退出时清理。仓库内的 HAP 工程直接依赖 `compose:app` 时，打包和 DevEco 准备任务会复制这份 ArkTS 基类。
 - **嵌入现有 ArkTS 页面。** 依赖 `compose:core`，在现有 ArkTS 页面创建 `XComponentType.SURFACE`，通过 `libraryname` 指向工程自己的 Node-API 模块。在该模块初始化时调用 `HarmonyComposeSurface.register(env, exports)`。构造渲染宿主时传入 `PlatformContextProvider(PlatformContext.Instance)` 和 Compose 内容。页面自行转发前后台、窗口 ID 和表面在窗口中的像素偏移，需要时调用 `dispatchBack()` 并在宿主释放时调用 `close()`。表面层会把 Provider 安装到 `LocalPlatformContext`。
 
 两种入口都可以通过 `PlatformContext` 访问应用沙箱。独立入口如果需要系统 Picker 等依赖 UIAbility 的服务，在 ArkTS 主线程把 `this.context` 通过 Node-API 传给 `provider.bindAbility(env, context)`，并在对应 Ability 销毁时调用 `provider.unbindAbility(binding)`。复合页面的 ArkTS 控件和生命周期由其原有 Ability 维护，也可以从 `onMemoryLevel` 调用 `surface.notifyMemoryPressure()`，让 Blur 释放缓存。
@@ -153,9 +153,10 @@ DevEco Studio 直接打开 [`ylcs-app/harmony-app/hap`](ylcs-app/harmony-app/hap
 
 - **Lottie** 直接使用公共的 Compose API。鸿蒙和其他 Skiko 平台共用动画渲染实现。
 - **扫码** 使用具备 Scan Kit 的 HarmonyOS 设备。在应用的 Node-API 初始化函数调用 `installHarmonyQrcodeScanner(env, exports)`。在 ArkTS 入口导入 `HarmonyQrcodeScanKit`，调用原生导出的 `bindQrcodeScanKit(new HarmonyQrcodeScanKit())`。`QrcodeScanner` 使用系统扫码页面，传入的 `onData` 仍用于从图片识别。扫码需要当前 UIAbility 的 Context。OpenHarmony 构建仍可使用二维码生成 API。
-- **WebView** 在应用的 Node-API 初始化函数调用 `installHarmonyWebViewHost(env, exports)`。页面拿到 `UIContext` 后，创建 `new HarmonyWebViewOverlay(uiContext, surfaceOffset)`，传给原生导出的 `bindWebViewHost(overlay)`。`surfaceOffset` 返回 XComponent 左上角在窗口中的 VP 坐标。页面退出时调用 `unbindWebViewHost(overlay)`。在这个窗口内，公共 `WebView` 与 `HeadlessWebView` 共用 ArkWeb 后端。加载网络页面时，在应用的 `module.json5` 声明 `ohos.permission.INTERNET`。
+- **PlatformView** 通过 `PlatformViewHost` 管理鸿蒙原生组件的挂载、更新和释放。鸿蒙组件实现 `HarmonyPlatformView`，接收 Compose 提供的布局和可见区域（VP），ArkTS 侧可通过 `HarmonyPlatformViewOverlay` 将 `ComponentContent` 挂载到当前窗口。ArkUI 负责组件区域内的触摸和输入焦点。嵌入组件位于 XComponent 上方，裁剪采用矩形边界。
+- **WebView** 在应用的 Node-API 初始化函数调用 `installHarmonyWebViewHost(env, exports)`。主窗口和子窗口创建 `new HarmonyWebViewOverlay(uiContext, surfaceOffset)`，用 XComponent 的 ID 调用 `bindWebViewHost(surfaceId, overlay, isMainWindow)`。`surfaceOffset` 返回 XComponent 左上角在窗口中的 VP 坐标。页面退出时调用 `unbindWebViewHost(surfaceId, overlay)` 并关闭 overlay。前台 `WebView` 通过 `PlatformViewHost` 嵌入当前窗口，`HeadlessWebView` 使用主窗口的 ArkWeb 后端。加载网络页面时，在应用的 `module.json5` 声明 `ohos.permission.INTERNET`。
 
-仓库内的 HAP 工程直接依赖对应模块时，打包和 DevEco 准备任务会把 ArkTS 文件放到 `entry/src/main/ets/rachel`。Scan Kit 文件仅随 `-Pharmony.runtimeOS=HarmonyOS` 准备。应用的原生模块类型声明需要为使用的绑定函数添加 `(binding: object): void` 签名。WebView 使用当前窗口上的原生叠层，宿主一次绑定一个窗口。
+仓库内的 HAP 工程直接依赖对应模块时，打包和 DevEco 准备任务会把 ArkTS 文件放到 `entry/src/main/ets/rachel`。Scan Kit 文件仅随 `-Pharmony.runtimeOS=HarmonyOS` 准备。应用的原生模块类型声明需要与各绑定函数的参数一致。
 
 #### 鸿蒙媒体播放
 

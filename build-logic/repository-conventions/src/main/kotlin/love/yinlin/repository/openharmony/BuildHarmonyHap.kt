@@ -82,6 +82,7 @@ abstract class BuildHarmonyHap @Inject constructor(
     @get:Optional @get:InputDirectory abstract val composeResources: DirectoryProperty
     @get:Optional @get:InputFile abstract val composeAbility: RegularFileProperty
     @get:Optional @get:InputFile abstract val harmonyWindowHost: RegularFileProperty
+    @get:Optional @get:InputFile abstract val platformViewOverlay: RegularFileProperty
     @get:Optional @get:InputFile abstract val webViewOverlay: RegularFileProperty
     @get:Optional @get:InputFile abstract val qrcodeScanKit: RegularFileProperty
     @get:InputFile abstract val nativeLibrary: RegularFileProperty
@@ -121,6 +122,7 @@ abstract class BuildHarmonyHap @Inject constructor(
     private val generatedFiles = listOf("**/.idea/**", "**/.hvigor/**", "**/oh_modules/**", "**/build/**", "**/local.properties", "**/oh-package-lock.json5",
         "entry/libs/arm64-v8a/libc++_shared.so", "entry/src/main/ets/rachel/ComposeAbility.ets",
         "entry/src/main/ets/rachel/HarmonyWindowHost.ets",
+        "entry/src/main/ets/rachel/HarmonyPlatformViewOverlay.ets",
         "entry/src/main/ets/rachel/HarmonyWebViewOverlay.ets",
         "entry/src/main/ets/rachel/HarmonyQrcodeScanKit.ets",
         "entry/src/main/resources/rawfile/composeResources/**")
@@ -279,7 +281,7 @@ abstract class BuildHarmonyHap @Inject constructor(
 
     private fun prepareRuntime(project: File, sdk: File) {
         val abilityDirectory = project.resolve("entry/src/main/ets/rachel")
-        val arktsSources = listOf(composeAbility, harmonyWindowHost, webViewOverlay, qrcodeScanKit).mapNotNull { it.orNull?.asFile }
+        val arktsSources = listOf(composeAbility, harmonyWindowHost, platformViewOverlay, webViewOverlay, qrcodeScanKit).mapNotNull { it.orNull?.asFile }
         if (arktsSources.isNotEmpty()) {
             files.copy {
                 from(arktsSources)

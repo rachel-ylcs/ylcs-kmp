@@ -2,6 +2,7 @@
 package love.yinlin.foundation.kv
 
 import kotlinx.cinterop.*
+import love.yinlin.extension.cleaning
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.fs.File
 import mmkv.interop.*
@@ -25,11 +26,26 @@ actual class KV actual constructor(context: PlatformContext, initPath: File) : A
         check(withHandle(key, block)) { "KV could not write the value" }
     }
 
-    actual fun set(key: String, value: Boolean, expire: Int) = write(key, expire) { pointer, name, size -> rachel_kv_set_bool(pointer, name, size, value, expire.toUInt()) }
-    actual fun set(key: String, value: Int, expire: Int) = write(key, expire) { pointer, name, size -> rachel_kv_set_int(pointer, name, size, value, expire.toUInt()) }
-    actual fun set(key: String, value: Long, expire: Int) = write(key, expire) { pointer, name, size -> rachel_kv_set_long(pointer, name, size, value, expire.toUInt()) }
-    actual fun set(key: String, value: Float, expire: Int) = write(key, expire) { pointer, name, size -> rachel_kv_set_float(pointer, name, size, value, expire.toUInt()) }
-    actual fun set(key: String, value: Double, expire: Int) = write(key, expire) { pointer, name, size -> rachel_kv_set_double(pointer, name, size, value, expire.toUInt()) }
+    actual fun set(key: String, value: Boolean, expire: Int) = write(key, expire) { pointer, name, size ->
+        rachel_kv_set_bool(pointer, name, size, value, expire.toUInt())
+    }
+
+    actual fun set(key: String, value: Int, expire: Int) = write(key, expire) { pointer, name, size ->
+        rachel_kv_set_int(pointer, name, size, value, expire.toUInt())
+    }
+
+    actual fun set(key: String, value: Long, expire: Int) = write(key, expire) { pointer, name, size ->
+        rachel_kv_set_long(pointer, name, size, value, expire.toUInt())
+    }
+
+    actual fun set(key: String, value: Float, expire: Int) = write(key, expire) { pointer, name, size ->
+        rachel_kv_set_float(pointer, name, size, value, expire.toUInt())
+    }
+
+    actual fun set(key: String, value: Double, expire: Int) = write(key, expire) { pointer, name, size ->
+        rachel_kv_set_double(pointer, name, size, value, expire.toUInt())
+    }
+
     actual fun set(key: String, value: String, expire: Int) = write(key, expire) { pointer, name, keySize ->
         val utf8 = value.encodeToByteArray()
         utf8.usePinned {
@@ -50,15 +66,15 @@ actual class KV actual constructor(context: PlatformContext, initPath: File) : A
         val found = if (stringValue) rachel_kv_get_string(pointer, key, keySize, value.ptr)
         else rachel_kv_get_bytes(pointer, key, keySize, value.ptr)
         if (!found) return@memScoped null
-        try {
+
+        cleaning({
             check(value.size <= Int.MAX_VALUE.toULong()) { "KV value is too large" }
             val size = value.size.toInt()
             when (value.kind) {
                 RACHEL_KV_UTF8.toInt() -> value.data!!.reinterpret<ByteVar>().toKString()
                 else -> value.data!!.reinterpret<ByteVar>().readBytes(size)
             }
-        }
-        finally {
+        }) {
             rachel_kv_release_value(value.ptr)
         }
     }
@@ -79,9 +95,13 @@ actual class KV actual constructor(context: PlatformContext, initPath: File) : A
 
     actual inline fun <reified T : Any> get(key: String, default: T): T = read(key, default) as T
 
-    actual operator fun contains(key: String): Boolean = withHandle(key) { pointer, name, size -> rachel_kv_contains(pointer, name, size) }
+    actual operator fun contains(key: String): Boolean = withHandle(key) { pointer, name, size ->
+        rachel_kv_contains(pointer, name, size)
+    }
 
-    actual fun remove(key: String) = withHandle(key) { pointer, name, size -> rachel_kv_remove(pointer, name, size) }
+    actual fun remove(key: String) = withHandle(key) { pointer, name, size ->
+        rachel_kv_remove(pointer, name, size)
+    }
 
     actual override fun close() {
         val previous = handle
