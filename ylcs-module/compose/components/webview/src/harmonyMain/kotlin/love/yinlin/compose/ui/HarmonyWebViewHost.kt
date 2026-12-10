@@ -3,6 +3,7 @@ package love.yinlin.compose.ui
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.ui.geometry.Rect
 import love.yinlin.extension.cleaning
+import love.yinlin.extension.throwSuppressed
 import love.yinlin.platform.harmony.napi.*
 
 fun installHarmonyWebViewHost(scope: HarmonyNapi, exports: ArkValue) = with(scope) {
@@ -40,7 +41,7 @@ internal class HarmonyWebViewHost(scope: HarmonyNapi, factory: ArkValue) {
         val session = HarmonyWebSession(this, id, client)
         HarmonyWebSession.Pool[id] = session
 
-        try {
+        return throwSuppressed({
             useFactory { factory ->
                 val event = function("webEvent", 5) { args ->
                     if (session.isAttached) client.event(readString(args[0]), readString(args[1]),
@@ -50,17 +51,8 @@ internal class HarmonyWebViewHost(scope: HarmonyNapi, factory: ArkValue) {
 
                 call(factory, "create", number(id), string(url), event)
             }
-            return session
-        }
-        catch (failure: Throwable) {
-            try {
-                session.close()
-            }
-            catch (cleanup: Throwable) {
-                failure.addSuppressed(cleanup)
-            }
-            throw failure
-        }
+            session
+        }, session::close)
     }
 
     fun command(id: Int, name: String, argument: String) {

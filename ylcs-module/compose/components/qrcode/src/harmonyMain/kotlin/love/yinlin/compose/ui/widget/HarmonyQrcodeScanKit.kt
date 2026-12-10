@@ -1,5 +1,6 @@
 package love.yinlin.compose.ui.widget
 
+import love.yinlin.extension.throwSuppressed
 import love.yinlin.platform.harmony.napi.ArkReference
 import love.yinlin.platform.harmony.napi.ArkValue
 import love.yinlin.platform.harmony.napi.HarmonyNapi
@@ -10,7 +11,7 @@ fun installHarmonyQrcodeScanner(scope: HarmonyNapi, exports: ArkValue) = with(sc
     export(exports, "bindQrcodeScanKit", 1) { args ->
         val previous = scanKits.firstOrNull { runtime.isSameEnvironment(it.runtime) }
         val current = retain(args[0])
-        try {
+        throwSuppressed({
             if (previous == null) {
                 val environment = runtime
                 environment.onClose { scanKits.removeAll { environment.isSameEnvironment(it.runtime) } }
@@ -20,11 +21,7 @@ fun installHarmonyQrcodeScanner(scope: HarmonyNapi, exports: ArkValue) = with(sc
                 scanKits.remove(previous)
             }
             scanKits.add(current)
-        }
-        catch (failure: Throwable) {
-            runCatching { current.close() }.exceptionOrNull()?.let(failure::addSuppressed)
-            throw failure
-        }
+        }, current::close)
         null
     }
 }

@@ -2,6 +2,7 @@ package love.yinlin.compose.ui
 
 import kotlinx.coroutines.*
 import love.yinlin.coroutines.mainImmediateContext
+import love.yinlin.extension.throwSuppressed
 
 internal class PlatformViewBinding<V : Any, P : Any>(private val state: BasicPlatformViewState<V, P>, parameters: P) {
     var view: V? = null
@@ -18,31 +19,15 @@ internal class PlatformViewBinding<V : Any, P : Any>(private val state: BasicPla
 
     fun create(factory: () -> V): V {
         state.register(this)
-        try {
-            return factory().also { view = it }
-        }
-        catch (failure: Throwable) {
-            try { finish() }
-            catch (cleanup: Throwable) {
-                if (cleanup !== failure) failure.addSuppressed(cleanup)
-            }
-            throw failure
-        }
+        return throwSuppressed({ factory().also { view = it } }, ::finish)
     }
 
     fun activate() {
         if (closed || active) return
-        try {
+        throwSuppressed({
             state.activate(this)
             applyParameters()
-        }
-        catch (failure: Throwable) {
-            try { finish() }
-            catch (cleanup: Throwable) {
-                if (cleanup !== failure) failure.addSuppressed(cleanup)
-            }
-            throw failure
-        }
+        }, ::finish)
     }
 
     fun update(parameters: P) {

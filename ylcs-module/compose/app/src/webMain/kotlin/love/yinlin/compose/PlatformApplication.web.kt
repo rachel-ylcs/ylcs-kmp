@@ -11,8 +11,8 @@ import kotlinx.coroutines.await
 import kotlinx.coroutines.cancel
 import love.yinlin.extension.BaseLazyReference
 import love.yinlin.extension.catchingDefault
-import love.yinlin.extension.catchingError
 import love.yinlin.extension.cleaning
+import love.yinlin.extension.throwSuppressed
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.uri.ImplicitUri
 import love.yinlin.uri.Uri
@@ -45,7 +45,7 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
             }
         )
 
-        catchingError {
+        throwSuppressed({
             initApplication(scope = mainScope)
 
             lifecycle.bind(document.readyState == DocumentReadyState.COMPLETE)
@@ -61,10 +61,7 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
                     Content()
                 }
             }
-        }?.let { error ->
-            catchingError { lifecycle.close() }?.let { if (it !== error) error.addSuppressed(it) }
-            throw error
-        }
+        }, lifecycle::close)
     }
 
     actual fun backHome() { }

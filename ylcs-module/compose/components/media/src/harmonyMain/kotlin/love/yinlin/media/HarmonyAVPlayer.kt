@@ -12,6 +12,7 @@ import love.yinlin.concurrent.Atomic
 import love.yinlin.concurrent.Lock
 import love.yinlin.concurrent.atomic
 import love.yinlin.extension.cleaning
+import love.yinlin.extension.throwClean
 import love.yinlin.uri.Uri
 import org.jetbrains.skia.ColorAlphaType
 import org.jetbrains.skia.ColorType
@@ -40,13 +41,9 @@ internal class HarmonyAVPlayer(
     }
 
     init {
-        try {
+        throwClean({
             checkMedia(OH_AVPlayer_SetOnErrorCallback(player, avErrorCallback, token.toCPointer<ByteVar>()), "注册播放回调")
-        }
-        catch (error: Throwable) {
-            close()
-            throw error
-        }
+        }, ::close)
     }
 
     suspend fun prepare(path: String, video: Boolean = false, loop: Boolean = false, localFile: Boolean = false) {

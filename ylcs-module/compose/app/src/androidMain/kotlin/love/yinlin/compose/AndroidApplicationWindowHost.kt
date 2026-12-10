@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import love.yinlin.compose.extension.staticLocalComposition
 import love.yinlin.extension.cleaning
+import love.yinlin.extension.throwSuppressed
 
 internal val LocalAndroidApplicationWindowHost = staticLocalComposition<AndroidApplicationWindowHost>()
 
@@ -49,18 +50,13 @@ internal class AndroidApplicationWindowHost(
             snapshotFlow { windows.isEmpty }.first { it }
             close()
         }
-        try {
+        throwSuppressed({
             composition.setContent {
                 CompositionLocalProvider(LocalAndroidApplicationWindowHost provides this) {
                     windows.Content()
                 }
             }
-        }
-        catch (failure: Throwable) {
-            try { close() }
-            catch (cleanup: Throwable) { if (cleanup !== failure) failure.addSuppressed(cleanup) }
-            throw failure
-        }
+        }, ::close)
     }
 
     fun open(window: ApplicationWindow) {

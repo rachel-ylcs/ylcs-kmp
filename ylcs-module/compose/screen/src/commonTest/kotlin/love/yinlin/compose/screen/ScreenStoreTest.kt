@@ -3,6 +3,7 @@ package love.yinlin.compose.screen
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.CancellationException
+import love.yinlin.extension.throwAggregationSuppressedClear
 import kotlin.test.*
 
 class ScreenStoreTest {
@@ -42,16 +43,7 @@ class ScreenStoreTest {
 
     @AfterTest
     fun releaseResources() {
-        var failure: Throwable? = null
-        for (resource in resources.asReversed()) {
-            runCatching { resource.close() }.exceptionOrNull()?.let { cleanupFailure ->
-                val previous = failure
-                if (previous == null) failure = cleanupFailure
-                else if (previous !== cleanupFailure) previous.addSuppressed(cleanupFailure)
-            }
-        }
-        resources.clear()
-        failure?.let { throw it }
+        throwAggregationSuppressedClear(resources.asReversed()) { it.close() }
     }
 
     @Test

@@ -8,6 +8,7 @@ import love.yinlin.coroutines.Coroutines
 import love.yinlin.data.MimeType
 import love.yinlin.extension.catchingNull
 import love.yinlin.extension.cleaning
+import love.yinlin.extension.throwClean
 import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.io.Sources
 import love.yinlin.uri.HarmonyFileUri
@@ -81,13 +82,13 @@ actual class Picker actual constructor(private val context: PlatformContextProvi
         require(maxNum > 0)
         val selected = select(maxNum) { selectPhotoUris(it, maxNum, HarmonyPhotoPickerMediaType.Image) } ?: return null
         val sources = mutableListOf<Source>()
-        try {
+        return throwClean({
             for (uri in selected) sources.add(uri.source())
-            return Sources(sources)
-        }
-        catch (failure: Throwable) {
-            for (source in sources) catchingNull { source.close() }
-            throw failure
+            Sources(sources)
+        }) {
+            for (source in sources) {
+                catchingNull { source.close() }
+            }
         }
     }
 

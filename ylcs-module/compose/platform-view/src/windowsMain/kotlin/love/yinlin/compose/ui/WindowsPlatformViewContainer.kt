@@ -5,6 +5,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.geometry.Rect
 import kotlinx.cinterop.*
 import androidx.compose.ui.window.NativeWindowContext
+import love.yinlin.extension.throwClean
 import platform.windows.*
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -34,14 +35,10 @@ internal class WindowsPlatformViewContainer<V : COpaquePointer>(
         check(IsWindow(parent) != 0 && GetWindowThreadProcessId(parent, null) == GetCurrentThreadId()) { "Create platform views on their window's UI thread" }
         container = checkNotNull(CreateWindowExW((WS_EX_CONTROLPARENT or WS_EX_LAYERED).toUInt(), "STATIC", "", (WS_CHILD or WS_CLIPCHILDREN or WS_CLIPSIBLINGS).toUInt(), 0, 0, 0, 0, parent, null, GetModuleHandleW(null), null)) { "Cannot create the platform view container: ${GetLastError()}" }
 
-        try {
+        throwClean({
             check(SetLayeredWindowAttributes(container, 0u, 255u, LWA_ALPHA.toUInt()) != 0) { "Cannot make the platform view container opaque: ${GetLastError()}" }
             WindowsPlatformViewInput.register(this)
-        }
-        catch (failure: Throwable) {
-            close()
-            throw failure
-        }
+        }, ::close)
     }
 
     override fun create(): V {

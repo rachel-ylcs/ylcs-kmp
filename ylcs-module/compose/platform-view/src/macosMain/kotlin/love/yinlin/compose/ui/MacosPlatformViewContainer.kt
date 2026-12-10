@@ -5,6 +5,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.window.NativeWindowContext
 import kotlinx.cinterop.*
+import love.yinlin.extension.throwClean
 import platform.AppKit.NSView
 import platform.AppKit.NSWindow
 import platform.AppKit.NSWindowBelow
@@ -36,14 +37,12 @@ internal class MacosPlatformViewContainer<V : NSView>(context: NativeWindowConte
         host = MacosPlatformViewWindow.acquire(context)
         nativeWindow = host.window
         parent = host.parent
-        try {
+        throwClean({
             container = PlatformNativeContainer().also { parent.addSubview(it, NSWindowBelow, host.compositor) }
             host.add(this)
-        }
-        catch (failure: Throwable) {
+        }) {
             container?.removeFromSuperview()
             host.remove(this)
-            throw failure
         }
     }
 

@@ -18,6 +18,7 @@ import kotlinx.coroutines.InternalCoroutinesApi
 import love.yinlin.compose.window.HarmonyWindowOrientation
 import love.yinlin.compose.window.harmonyWindowOrientations
 import love.yinlin.extension.catching
+import love.yinlin.extension.throwClean
 import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.platform.harmony.core.HarmonyDisplayManager
 import org.jetbrains.skiko.HarmonySkiaSurface
@@ -126,15 +127,11 @@ class HarmonyComposeSurface(
             HarmonySkiaSurface.attach(it.reinterpret(), HarmonyDisplayManager.GetDefaultDisplayVirtualPixelRatio(), transparent = transparent)
         }
 
-        val scene = try {
+        val scene = throwClean({
             HarmonyComposeScene(surface, onFramePresented = onFramePresented, initiallyForeground = foreground, transparent = transparent)
-        }
-        catch (failure: Throwable) {
-            surface.close()
-            throw failure
-        }
+        }, surface::close)
 
-        try {
+        throwClean({
             scene.setWindowViewport(windowId, viewport)
             scene.setContent {
                 CompositionLocalProvider(
@@ -148,11 +145,7 @@ class HarmonyComposeSurface(
             scene.resize(size.width, size.height)
             component.withNativeHandle { scene.bindHardwareKeyboard(it.reinterpret()) }
             scenes[component] = scene
-        }
-        catch (failure: Throwable) {
-            scene.close()
-            throw failure
-        }
+        }, scene::close)
     }
 
     private fun sendTouch(scene: HarmonyComposeScene, touch: HarmonyTouchEvent) {

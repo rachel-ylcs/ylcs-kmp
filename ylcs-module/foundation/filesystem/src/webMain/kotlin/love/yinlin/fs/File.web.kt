@@ -51,9 +51,7 @@ private suspend fun FileSystemFileHandle.openWritable(append: Boolean = false): 
 }
 
 private suspend fun FileSystemWritableFileStream.abortAfter(error: Throwable) = Coroutines.wait {
-    catchingError {
-        abort().await()
-    }?.let { error.addSuppressed(it) }
+    catchingError { abort().await() }?.let { error.addSuppressed(it) }
 }
 
 private class WebFile private constructor(private val uri: String, private val segments: List<String>) : File() {

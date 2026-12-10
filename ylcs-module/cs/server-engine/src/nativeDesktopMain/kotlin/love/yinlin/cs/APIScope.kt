@@ -32,6 +32,7 @@ import love.yinlin.extension.cleaning
 import love.yinlin.extension.makeArray
 import love.yinlin.extension.parseJsonValue
 import love.yinlin.extension.then
+import love.yinlin.extension.throwAggregationSuppressedClear
 import love.yinlin.extension.to
 import love.yinlin.extension.toJson
 import love.yinlin.foundation.PlatformContext
@@ -506,18 +507,9 @@ abstract class APIScope(val engine: ServerEngine) {
         }
 
         override fun close() {
-            var failure: Throwable? = null
-            for (file in tempFiles) {
-                catchingError {
-                    if (file.existsSync()) file.deleteSync()
-                }?.let { err ->
-                    val previous = failure
-                    if (previous == null) failure = err
-                    else previous.addSuppressed(err)
-                }
+            throwAggregationSuppressedClear(tempFiles) { file ->
+                if (file.existsSync()) file.deleteSync()
             }
-            tempFiles.clear()
-            failure?.let { throw it }
         }
     }
 

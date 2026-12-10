@@ -4,6 +4,7 @@ package love.yinlin.platform.harmony.napi
 import kotlinx.cinterop.*
 import love.yinlin.extension.catching
 import love.yinlin.extension.cleaning
+import love.yinlin.extension.throwClean
 import platform.harmony.napi.*
 
 private class ArkCallback(val arity: Int, val call: HarmonyNapi.(List<ArkValue>) -> ArkValue?)
@@ -11,15 +12,11 @@ private class ArkCallback(val arity: Int, val call: HarmonyNapi.(List<ArkValue>)
 internal fun createArkFunction(raw: RawHarmonyNapi, name: String, arity: Int, action: HarmonyNapi.(List<ArkValue>) -> ArkValue?): napi_value {
     require(arity >= 0)
     val callback = StableRef.create(ArkCallback(arity, action))
-    return try {
+    return throwClean({
         val function = raw.value { napi_create_function(raw.env, name, name.encodeToByteArray().size.toULong(), invokeCallback, callback.asCPointer(), it) }
         raw.checkStatus(napi_add_finalizer(raw.env, function, callback.asCPointer(), finalizeCallback, null, null))
         function
-    }
-    catch (failure: Throwable) {
-        callback.dispose()
-        throw failure
-    }
+    }, callback::dispose)
 }
 
 private val finalizeCallback = staticCFunction { _: napi_env?, data: COpaquePointer?, _: COpaquePointer? ->
@@ -52,13 +49,9 @@ private val invokeCallback = staticCFunction { env: napi_env?, info: napi_callba
 
 internal fun installCleanup(raw: RawHarmonyNapi, action: () -> Unit) {
     val callback = StableRef.create(action)
-    try {
+    throwClean({
         raw.checkStatus(napi_add_env_cleanup_hook(raw.env, invokeCleanup, callback.asCPointer()))
-    }
-    catch (failure: Throwable) {
-        callback.dispose()
-        throw failure
-    }
+    }, callback::dispose)
 }
 
 private val invokeCleanup = staticCFunction { data: COpaquePointer? ->

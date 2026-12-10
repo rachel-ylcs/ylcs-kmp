@@ -9,6 +9,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import love.yinlin.extension.cleaning
+import love.yinlin.extension.throwClean
+import love.yinlin.extension.throwSuppressed
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.platform.harmony.napi.ArkRuntime
 import love.yinlin.platform.harmony.napi.ArkValue
@@ -50,18 +52,7 @@ class ComposeApplicationHost(private val createApplication: (PlatformContext) ->
         session = active
         active.application.abilityScope = active.scope
 
-        try {
-            active.application.initPoolLater(active.scope)
-        }
-        catch (failure: Throwable) {
-            try {
-                detachAbility()
-            }
-            catch (cleanup: Throwable) {
-                failure.addSuppressed(cleanup)
-            }
-            throw failure
-        }
+        throwSuppressed({ active.application.initPoolLater(active.scope) }, ::detachAbility)
     }
 
     private fun getOrCreateApplication(js: HarmonyNapi, context: ArkValue): PlatformApplication<*> {
@@ -74,28 +65,21 @@ class ComposeApplicationHost(private val createApplication: (PlatformContext) ->
         val scope = MainScope()
         var application: PlatformApplication<*>? = null
 
-        try {
+        return throwSuppressed({
             val instance = createApplication(PlatformContext(contextReference))
             application = instance
             instance.initApplication(scope)
             val active = ProcessApplication(js.runtime, instance, scope)
             js.runtime.onClose(::close)
             processApplication = active
-            return instance
-        }
-        catch (failure: Throwable) {
-            try {
-                cleaning({
-                    scope.cancel()
-                    application?.destroyPool()
-                }) {
-                    cleaning(contextReference::close, ::close)
-                }
+            instance
+        }) {
+            cleaning({
+                scope.cancel()
+                application?.destroyPool()
+            }) {
+                cleaning(contextReference::close, ::close)
             }
-            catch (cleanup: Throwable) {
-                failure.addSuppressed(cleanup)
-            }
-            throw failure
         }
     }
 
@@ -129,13 +113,11 @@ class ComposeApplicationHost(private val createApplication: (PlatformContext) ->
         if (orientation == null) return
         val binding = HarmonyNapiWindowOrientation(js, orientation)
 
-        try {
+        throwClean({
             surface.bindWindowOrientation(binding)
             windowOrientation = binding
-        }
-        catch (failure: Throwable) {
+        }) {
             binding.close()
-            throw failure
         }
     }
 

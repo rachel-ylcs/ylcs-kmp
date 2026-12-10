@@ -2,6 +2,7 @@
 package love.yinlin.platform.harmony.core
 
 import kotlinx.cinterop.*
+import love.yinlin.extension.throwClean
 import platform.harmony.ui.*
 
 class HarmonyXComponent private constructor(private val component: HarmonyXComponentHandle) {
@@ -32,10 +33,8 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
         check(component !in observers) { "XComponent '$id' already has an observer" }
         val observer = Observer(this, created, changed, destroyed, touch)
         observers[component] = observer
-        try { check(OH_NativeXComponent_RegisterCallback(component, callbacks.ptr) == 0) }
-        catch (failure: Throwable) {
+        throwClean({ check(OH_NativeXComponent_RegisterCallback(component, callbacks.ptr) == 0) }) {
             observers.remove(component)
-            throw failure
         }
         return AutoCloseable {
             if (observers[component] === observer) observers.remove(component)

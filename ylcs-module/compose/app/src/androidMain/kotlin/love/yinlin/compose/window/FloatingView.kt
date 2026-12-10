@@ -16,6 +16,7 @@ import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import love.yinlin.extension.cleaning
+import love.yinlin.extension.throwSuppressed
 
 abstract class FloatingView {
     open val layoutInScreen: Boolean = true
@@ -60,7 +61,7 @@ abstract class FloatingView {
         owner = lifecycleOwner
         manager = windowManager
         view = composeView
-        try {
+        throwSuppressed({
             composeView.setViewTreeLifecycleOwner(lifecycleOwner)
             composeView.setViewTreeSavedStateRegistryOwner(lifecycleOwner)
             composeView.setViewTreeViewModelStoreOwner(lifecycleOwner)
@@ -82,12 +83,7 @@ abstract class FloatingView {
                 PixelFormat.TRANSLUCENT,
             ).apply { gravity = Gravity.TOP or Gravity.START }
             windowManager.addView(composeView, params)
-        }
-        catch (failure: Throwable) {
-            try { detach() }
-            catch (cleanup: Throwable) { if (cleanup !== failure) failure.addSuppressed(cleanup) }
-            throw failure
-        }
+        }, ::detach)
     }
 
     fun detach() = detach(removeView = true)

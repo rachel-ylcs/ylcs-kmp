@@ -3,6 +3,7 @@ package love.yinlin.compose.ui
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.viewinterop.NativeInteropView
+import love.yinlin.extension.throwSuppressed
 
 @OptIn(ExperimentalComposeUiApi::class)
 internal class NativePlatformViewMount<V : Any, P : Any>(private val slot: PlatformViewSlot<V, P>) : NativeInteropView {
@@ -21,16 +22,11 @@ internal class NativePlatformViewMount<V : Any, P : Any>(private val slot: Platf
     fun attach(container: NativePlatformViewContainer<V>, parameters: P, onNativeFocus: () -> Unit) {
         this.container = container
         this.onNativeFocus = onNativeFocus
-        try {
+        throwSuppressed({
             slot.onForgotten = container::hide
             slot.create(parameters, container::create)
             slot.update(parameters)
-        }
-        catch (failure: Throwable) {
-            try { close() }
-            catch (cleanup: Throwable) { if (cleanup !== failure) failure.addSuppressed(cleanup) }
-            throw failure
-        }
+        }, ::close)
     }
 
     override fun place(bounds: Rect, visibleBounds: Rect) {
