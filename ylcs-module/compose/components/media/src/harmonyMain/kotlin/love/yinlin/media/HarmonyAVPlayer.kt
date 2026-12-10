@@ -71,12 +71,9 @@ internal class HarmonyAVPlayer(
         }
 
         checkMedia(OH_AVPlayer_SetAudioRendererInfo(player, usage), "设置音频类型")
-        checkMedia(OH_AVPlayer_SetAudioInterruptMode(player,
-            if (mixWithOtherAudio) AUDIOSTREAM_INTERRUPT_MODE_SHARE else AUDIOSTREAM_INTERRUPT_MODE_INDEPENDENT), "设置音频焦点")
+        checkMedia(OH_AVPlayer_SetAudioInterruptMode(player, if (mixWithOtherAudio) AUDIOSTREAM_INTERRUPT_MODE_SHARE else AUDIOSTREAM_INTERRUPT_MODE_INDEPENDENT), "设置音频焦点")
         if (video) {
-            image = checkNotNull(rachel_harmony_video_create(player, frameAvailableCallback, token.toCPointer<ByteVar>())) {
-                "无法创建视频缓冲区"
-            }
+            image = checkNotNull(rachel_harmony_video_create(player, frameAvailableCallback, token.toCPointer<ByteVar>())) { "无法创建视频缓冲区" }
         }
 
         checkMedia(OH_AVPlayer_Prepare(player), "准备媒体")
