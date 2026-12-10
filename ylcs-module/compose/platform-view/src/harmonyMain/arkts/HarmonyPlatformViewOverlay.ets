@@ -25,7 +25,6 @@ export class HarmonyPlatformViewFrame {
     }
 }
 
-/** Mounts ArkUI ComponentContent in the window that owns a Compose XComponent. */
 export class HarmonyPlatformViewOverlay {
     private readonly ui: UIContext;
     private readonly surfaceOffset: () => Position;
@@ -60,7 +59,6 @@ export class HarmonyPlatformViewOverlay {
         const offset = this.surfaceOffset();
         const left = typeof offset.x === 'number' ? offset.x : 0;
         const top = typeof offset.y === 'number' ? offset.y : 0;
-        return new HarmonyPlatformViewFrame(x - clipX, y - clipY, width, height,
-            clipX + left, clipY + top, clipWidth, clipHeight);
+        return new HarmonyPlatformViewFrame(x - clipX, y - clipY, width, height, clipX + left, clipY + top, clipWidth, clipHeight);
     }
 }

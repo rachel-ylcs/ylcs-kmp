@@ -1,7 +1,5 @@
-@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.foundation.picker
 
-import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.io.Sink
@@ -14,17 +12,19 @@ import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.io.Sources
 import love.yinlin.uri.HarmonyFileUri
 import love.yinlin.uri.ImplicitUri
-import platform.harmony.file.saveDocument
-import platform.harmony.file.selectDocuments
-import platform.harmony.file.selectPictures
-import platform.harmony.napi.HarmonyNapi
-import platform.harmony.napi.HarmonyPromise
-import platform.harmony.napi.napi_value
+import love.yinlin.platform.harmony.arkts.HarmonyPhotoPickerMediaType
+import love.yinlin.platform.harmony.arkts.saveDocuments
+import love.yinlin.platform.harmony.arkts.selectDocuments
+import love.yinlin.platform.harmony.arkts.selectPhotoUris
+import love.yinlin.platform.harmony.napi.HarmonyNapi
+import love.yinlin.platform.harmony.napi.HarmonyPromise
+import love.yinlin.platform.harmony.napi.ArkValue
 import kotlin.concurrent.Volatile
 
 actual class Picker actual constructor(private val context: PlatformContextProvider) : AutoCloseable {
     private val mutex = Mutex()
-    @Volatile private var closed = false
+    @Volatile
+    private var closed = false
     private var pending: HarmonyPromise<List<String>?>? = null
 
     actual override fun close() {
@@ -32,7 +32,7 @@ actual class Picker actual constructor(private val context: PlatformContextProvi
         Coroutines.dispatchUI { pending?.cancel() }
     }
 
-    private suspend fun select(limit: Int, start: HarmonyNapi.(napi_value) -> HarmonyPromise<List<String>?>): List<HarmonyFileUri>? = mutex.withLock {
+    private suspend fun select(limit: Int, start: HarmonyNapi.(ArkValue) -> HarmonyPromise<List<String>?>): List<HarmonyFileUri>? = mutex.withLock {
         Coroutines.main {
             check(!closed) { "Picker is closed" }
             val binding = context.abilityBinding ?: return@main null
@@ -41,6 +41,7 @@ actual class Picker actual constructor(private val context: PlatformContextProvi
             pending = request
             cleaning({
                 val paths = request.await() ?: return@main null
+                if (paths.isEmpty()) return@main null
                 if (closed || context.abilityBinding != binding) return@main null
                 check(paths.size <= limit) { "Too many selected files" }
                 paths.map { HarmonyFileUri(context, binding, it) }
@@ -52,9 +53,13 @@ actual class Picker actual constructor(private val context: PlatformContextProvi
 
     private fun filters(mimeTypes: List<String>, patterns: List<String>): List<String> {
         val extensions = patterns.flatMap { it.split(';', ',') }.mapNotNull {
-            it.trim().removePrefix("*.").removePrefix(".").takeIf { value -> value.isNotEmpty() && '*' !in value && '/' !in value }?.let { value -> ".$value" }
+            it.trim().removePrefix("*.").removePrefix(".").takeIf { value ->
+                value.isNotEmpty() && '*' !in value && '/' !in value
+            }?.let { value -> ".$value" }
         }.distinct()
+
         if (extensions.isNotEmpty()) return extensions
+
         return mimeTypes.mapNotNull { type ->
             when (type) {
                 MimeType.JPG -> ".jpg"
@@ -68,11 +73,13 @@ actual class Picker actual constructor(private val context: PlatformContextProvi
         }.distinct()
     }
 
-    actual suspend fun pickPicture(): Source? = select(1) { selectPictures(it, 1) }?.firstOrNull()?.source()
+    actual suspend fun pickPicture(): Source? = select(1) {
+        selectPhotoUris(it, 1, HarmonyPhotoPickerMediaType.Image)
+    }?.firstOrNull()?.source()
 
     actual suspend fun pickPicture(maxNum: Int): Sources<Source>? {
         require(maxNum > 0)
-        val selected = select(maxNum) { selectPictures(it, maxNum) } ?: return null
+        val selected = select(maxNum) { selectPhotoUris(it, maxNum, HarmonyPhotoPickerMediaType.Image) } ?: return null
         val sources = mutableListOf<Source>()
         try {
             for (uri in selected) sources.add(uri.source())
@@ -95,7 +102,7 @@ actual class Picker actual constructor(private val context: PlatformContextProvi
     actual suspend fun savePath(filename: String, mimeType: String, filter: String): ImplicitUri? = select(1) {
         val name = filename.replace('\\', '/').substringAfterLast('/')
         require(name.isNotBlank() && name != "." && name != "..")
-        saveDocument(it, name, filters([mimeType], [filter]))
+        saveDocuments(it, [name], filters([mimeType], [filter]))
     }?.firstOrNull()
 
     private suspend fun prepareSave(filename: String, mimeType: String): Pair<Any, Sink>? {

@@ -1,16 +1,16 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
+@file:OptIn(ExperimentalForeignApi::class)
 
 package love.yinlin.compose
 
 import androidx.compose.foundation.gestures.Orientation
+import kotlinx.cinterop.ExperimentalForeignApi
 import love.yinlin.compose.window.HarmonyWindowOrientation
-import platform.harmony.napi.HarmonyNapi
-import platform.harmony.napi.napi_env
-import platform.harmony.napi.napi_value
+import love.yinlin.platform.harmony.napi.HarmonyNapi
+import love.yinlin.platform.harmony.napi.ArkValue
 
-internal class HarmonyNapiWindowOrientation(env: napi_env, orientation: napi_value) : HarmonyWindowOrientation, AutoCloseable {
-    private val js = HarmonyNapi(env)
-    private val reference = js.retain(orientation)
+internal class HarmonyNapiWindowOrientation(scope: HarmonyNapi, orientation: ArkValue) : HarmonyWindowOrientation, AutoCloseable {
+    private val js = scope.runtime
+    private val reference = scope.retain(orientation)
 
     override val current: Orientation get() = js.withHandleScope {
         if (readInt(call(resolve(reference), "getOrientation")) == 2) Orientation.Horizontal else Orientation.Vertical
@@ -25,5 +25,5 @@ internal class HarmonyNapiWindowOrientation(env: napi_env, orientation: napi_val
         js.withHandleScope { call(resolve(reference), "setOrientation", number(mode)) }
     }
 
-    override fun close() = js.release(reference)
+    override fun close() = reference.close()
 }

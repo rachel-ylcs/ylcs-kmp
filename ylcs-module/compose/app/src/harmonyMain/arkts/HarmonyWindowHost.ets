@@ -5,7 +5,6 @@ class ChildWindow {
     window?: window.Window;
 }
 
-/** Owns the child windows of one WindowStage. Each child gets its own XComponent and LocalStorage. */
 export class HarmonyWindowHost {
     private readonly stage: window.WindowStage;
     private readonly page: string;

@@ -9,10 +9,14 @@ import love.yinlin.media.lyrics.LyricsEngineConfig
 @Composable
 actual fun ScreenLyricsSettings.PlatformContent() {
     val floatingLyrics = musicPlayer?.floatingLyrics ?: return
-    LyricsSwitch(modifier = Modifier.fillMaxWidth(), onCheckedChange = {
-        app.config.enabledFloatingLyrics = it
-        floatingLyrics.check()
-    })
+
+    LyricsSwitch(
+        modifier = Modifier.fillMaxWidth(),
+        onCheckedChange = {
+            app.config.enabledFloatingLyrics = it
+            floatingLyrics.check()
+        }
+    )
     LyricsPreview(modifier = Modifier.fillMaxWidth())
     LyricsFontSizeLayout(modifier = Modifier.fillMaxWidth())
     LyricsColorLayout(modifier = Modifier.fillMaxWidth())

@@ -1,24 +1,28 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
-
 package love.yinlin.compose.ui.widget
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import love.yinlin.compose.LocalPlatformContext
 import love.yinlin.compose.Theme
+import love.yinlin.compose.extension.rememberFalse
+import love.yinlin.compose.extension.rememberNull
+import love.yinlin.compose.ui.icon.Icons
 import love.yinlin.compose.ui.input.PrimaryButton
 import love.yinlin.compose.ui.input.SecondaryButton
 import love.yinlin.compose.ui.text.Text
+import love.yinlin.coroutines.Coroutines
 import love.yinlin.extension.catchingError
+import love.yinlin.extension.cleaning
+import love.yinlin.extension.then
 import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.fs.File
 import love.yinlin.fs.PlatformFileSystem
+import love.yinlin.platform.harmony.arkts.fileUriFromPath
 import kotlin.uuid.Uuid
 
 @Composable
@@ -31,58 +35,75 @@ actual fun QrcodeScanner(
     val scope = rememberCoroutineScope()
     val select by rememberUpdatedState(onData)
     val deliver by rememberUpdatedState(onResult)
-    var working by remember { mutableStateOf(false) }
-    var error by remember { mutableStateOf<String?>(null) }
+    var working by rememberFalse()
+    var error: String? by rememberNull()
 
-    val scan: (Boolean) -> Unit = { useImage ->
+    val scan: (Boolean) -> Unit = scan@{ useImage ->
+        if (working) return@scan
         working = true
         error = null
+
         scope.launch {
-            try {
+            cleaning({
                 val failure = catchingError {
-                    val binding = checkNotNull(provider.abilityBinding) { "扫码需要可用的 UIAbility 上下文" }
+                    val binding = checkNotNull(provider.abilityBinding)
                     val value = if (useImage) {
                         val data = select() ?: return@catchingError
+
                         if (provider.abilityBinding != binding) return@catchingError
+
                         scanImage(provider, binding, data)
                     }
                     else scanCamera(provider, binding)
+
                     if (provider.abilityBinding != binding) return@catchingError
+
                     if (!value.isNullOrEmpty()) deliver(value)
-                    else if (useImage && value.isNullOrEmpty()) error = "未识别到二维码"
+                    else if (useImage) error = "未识别到二维码"
                 }
-                if (failure != null) error = failure.message ?: "无法扫描二维码"
-            }
-            finally {
+                if (failure != null) error = "扫码失败"
+            }) {
                 working = false
             }
         }
     }
 
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(Theme.padding.g10, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.CenterHorizontally) {
-        PrimaryButton(text = "扫描二维码", enabled = !working) { scan(false) }
-        SecondaryButton(text = "从图片识别", enabled = !working) { scan(true) }
-        error?.let { Text(it) }
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(Theme.padding.g10, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(Theme.padding.g10),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            PrimaryButton(text = "扫码", enabled = !working, onClick = { scan(false) })
+            SecondaryButton(text = "相册", icon = Icons.AddPhotoAlternate, enabled = !working, onClick = { scan(true) })
+        }
+        error?.then { Text(it) }
     }
 }
 
-private suspend fun scanCamera(provider: PlatformContextProvider, binding: Long): String =
-    provider.awaitAbilityPromise(binding, { context -> call(scanKit(), "scan", context) }) { result -> readString(checkNotNull(result)) }
+private suspend fun scanCamera(provider: PlatformContextProvider, binding: Long): String = provider.awaitAbilityPromise(
+    binding = binding,
+    start = { context -> call(scanKit(), "scan", context) }
+) { result -> readString(checkNotNull(result)) }
 
 private suspend fun scanImage(provider: PlatformContextProvider, binding: Long, data: ByteArray): String? {
-    require(data.isNotEmpty() && data.size <= 20 * 1024 * 1024) { "请选择不超过 20 MB 的图片" }
+    require(data.isNotEmpty() && data.size <= 20 * 1024 * 1024)
+
     val cache = PlatformFileSystem.cachePath(provider.rawContext, "")
     cache.mkdir()
+
     val file = File(cache, "qrcode-${Uuid.generateV7()}.img")
-    try {
-        check(file.writeByteArray(data)) { "无法读取所选图片" }
+
+    cleaning({
+        check(file.writeByteArray(data))
+
         return provider.awaitAbilityPromise(binding, {
-            val uri = call(module("@ohos.file.fileuri"), "getUriFromPath", string(file.path))
-            call(scanKit(), "decode", uri)
+            call(scanKit(), "decode", string(fileUriFromPath(file.path)))
         }) { result -> readString(checkNotNull(result)).ifEmpty { null } }
-    }
-    finally {
-        withContext(NonCancellable) { file.delete() }
+    }) {
+        Coroutines.wait { file.delete() }
     }
 }

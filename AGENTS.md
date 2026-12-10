@@ -60,7 +60,6 @@ Kotlin 编译器版本以 `libs.versions.toml` 为准。编写 Kotlin 代码时�
 - 创建或继承序列化器使用框架自带的接口，Json 序列化和反序列化：`JsonEx`系列，`SerializerEx`系列。
 - 日期和时间：`DateEx`系列。
 - 字节流读写（整数大小端等）操作使用框架自带的`love.yinlin.io.ByteArrayIO`实现。
-- `compose`状态创建和管理使用`love.yinlin.compose.extension`中框架自带的语法糖。
 
 ## Compose 编码规范
 
@@ -68,7 +67,7 @@ Kotlin 编译器版本以 `libs.versions.toml` 为准。编写 Kotlin 代码时�
 - 沿用页面既有的状态归属，避免增加重复状态源。正确选择 `remember`、可保存状态和副作用 API，处理 effect 的 key、取消及清理，永远不使用 `SideEffect`。
 - 保持 `BasicScreen` 经 `ScreenModel` 继承的 ViewModel 生命周期语义，以及页面实例隔离、`viewModelScope` 和清理行为。修改导航时同时检查返回、替换、嵌套宿主与状态恢复。
 - 可恢复状态只保存必要的标识、可序列化参数和小型 UI 状态；ViewModel、平台句柄、回调及大对象留在运行时所有者中。
+- `compose`状态创建和管理使用`love.yinlin.compose.extension`中框架自带的语法糖。
 - 创建数据类或需要用于 UI 显示的类时需要考虑是否应该为它添加`@Stable`注解，使用@Stable替代任何@Immutable。
 - 新增或调整交互时，按场景考虑明暗主题、不同窗口宽度、滚动、键盘/焦点和可访问性语义，以及加载、空数据、错误与禁用状态。
 - 修改 Gallery 时保留原有重要演示及交互；增删或改变演示后同步 `GalleryCatalog`，保持搜索、分类、计数和概览一致。需要预览 `UI` 组件时使用 `preview` 机制提交 `pr`。
-

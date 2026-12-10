@@ -54,7 +54,7 @@ abstract class PlatformViewState<V : HarmonyPlatformView, P : Any> : BasicPlatfo
                 )
             }
 
-            Box(modifier.onGloballyPositioned { coordinates ->
+            Box(modifier = modifier.onGloballyPositioned { coordinates ->
                 val root = coordinates.findRootCoordinates()
                 bounds = root.localBoundingBoxOf(coordinates, clipBounds = false)
                 visible = root.localBoundingBoxOf(coordinates).intersect(Rect(0f, 0f, root.size.width.toFloat(), root.size.height.toFloat()))

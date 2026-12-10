@@ -156,8 +156,6 @@ repository {
             }
 
             module("platform") {
-                module("harmony")
-
                 module("ffi") {
                     module("core")
                     module("posix", "win32", "macos")
@@ -166,6 +164,9 @@ repository {
                 module("native") {
                     module("win32") {
                         module("core")
+                    }
+                    module("harmony") {
+                        module("core", "napi", "arkts")
                     }
                 }
             }

@@ -1,7 +1,7 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
-
+@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.media
 
+import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
@@ -21,8 +21,13 @@ internal class HarmonyMusicPlayer(fetcher: MediaMetadataFetcher) : CommonMusicPl
     private var lastNotification = TimeSource.Monotonic.markNow()
     private var notifiedPosition = -1L
 
-    private val playback = HarmonyPlayback(scope, AUDIOSTREAM_USAGE_MUSIC, mixWithOtherAudio = !fetcher.audioFocus,
-        onChanged = ::synchronize, onEnded = ::onTrackEnded)
+    private val playback = HarmonyPlayback(
+        scope = scope,
+        usage = AUDIOSTREAM_USAGE_MUSIC,
+        mixWithOtherAudio = !fetcher.audioFocus,
+        onChanged = ::synchronize,
+        onEnded = ::onTrackEnded
+    )
 
     override suspend fun init(context: PlatformContext) = Coroutines.mainImmediate {
         if (!released.value) {
@@ -73,6 +78,7 @@ internal class HarmonyMusicPlayer(fetcher: MediaMetadataFetcher) : CommonMusicPl
         isPlaying = state.playing
         position = state.position
         duration = state.duration
+
         if (state.error != null) error = state.error
 
         if (position != notifiedPosition &&
@@ -85,6 +91,7 @@ internal class HarmonyMusicPlayer(fetcher: MediaMetadataFetcher) : CommonMusicPl
 
     private suspend fun onTrackEnded() {
         if (released.value || !isInit || !isReady) return
+
         internalGotoIndex(when (playMode) {
             MediaPlayMode.Order -> loopNextIndex
             MediaPlayMode.Loop -> currentIndex
@@ -93,7 +100,8 @@ internal class HarmonyMusicPlayer(fetcher: MediaMetadataFetcher) : CommonMusicPl
     }
 
     override fun release() {
-        if (!released.compareAndSet(false, true)) return
+        if (!released.compareAndSet(expect = false, update = true)) return
+
         Coroutines.dispatchUI {
             playback.close()
             scope.cancel()

@@ -6,7 +6,7 @@ export function bindWindowOrientation(orientation: Object | null): void;
 export function bindWindowHost(host: Object | null): void;
 export function notifyWindowClosed(id: string): void;
 export function dispatchChildBack(id: string): boolean;
-export function bindWebViewHost(surfaceId: string, host: Object, isMainWindow: boolean): void;
+export function bindWebViewHost(surfaceId: string, host: Object): void;
 export function unbindWebViewHost(surfaceId: string, host: Object): void;
 export function detachAbility(): void;
 export function notifyMemoryPressure(): void;

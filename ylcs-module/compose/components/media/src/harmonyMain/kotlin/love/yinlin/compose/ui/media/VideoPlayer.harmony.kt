@@ -1,5 +1,4 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
-
+@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.compose.ui.media
 
 import androidx.compose.foundation.Canvas
@@ -8,11 +7,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.skiaCanvas
+import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.*
 import love.yinlin.concurrent.atomic
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.mainImmediateContext
 import love.yinlin.extension.catchingError
+import love.yinlin.extension.cleaning
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.media.HarmonyPlayback
 import org.jetbrains.skia.Image
@@ -29,12 +30,17 @@ private class HarmonyVideoController(topBar: VideoActionBar.Factory, bottomBar: 
     private var frame by mutableStateOf<Image?>(null)
     private var loadJob: Job? = null
     private var frameJob: Job? = null
-    private val playback = HarmonyPlayback(scope, AUDIOSTREAM_USAGE_MOVIE, onChanged = {
-        position = it.position
-        duration = it.duration
-        isPlaying = it.playing
-        if (it.error != null) error = it.error
-    }, onEnded = ::replayVideo)
+    private val playback = HarmonyPlayback(
+        scope = scope,
+        usage = AUDIOSTREAM_USAGE_MOVIE,
+        onChanged = {
+            position = it.position
+            duration = it.duration
+            isPlaying = it.playing
+            if (it.error != null) error = it.error
+        },
+        onEnded = ::replayVideo
+    )
 
     private fun replayVideo() {
         if (!released.value && url != null) playback.play()
@@ -47,6 +53,7 @@ private class HarmonyVideoController(topBar: VideoActionBar.Factory, bottomBar: 
             replaceFrame(null)
             url = path
             error = null
+
             loadJob = scope.launch {
                 val failure = catchingError { playback.load(path, playing = true, video = true, loop = true) }
                 if (failure != null) error = failure
@@ -60,7 +67,8 @@ private class HarmonyVideoController(topBar: VideoActionBar.Factory, bottomBar: 
             val current = playback.source ?: return@launch
             while (current.videoFrames.receiveCatching().isSuccess && playback.source === current) {
                 var next: Image? = null
-                try {
+
+                cleaning({
                     val failure = catchingError { Coroutines.io { next = current.videoFrame() } }
                     if (failure != null) {
                         playback.stop()
@@ -68,14 +76,14 @@ private class HarmonyVideoController(topBar: VideoActionBar.Factory, bottomBar: 
                         error = failure
                         return@launch
                     }
+
                     if (isActive && playback.source === current) {
                         next?.let {
                             replaceFrame(it)
                             next = null
                         }
                     }
-                }
-                finally {
+                }) {
                     next?.close()
                 }
             }
@@ -106,7 +114,8 @@ private class HarmonyVideoController(topBar: VideoActionBar.Factory, bottomBar: 
     override fun seek(position: Long) = Coroutines.dispatchUI { if (!released.value) playback.seek(position) }
 
     override fun releaseController() {
-        if (!released.compareAndSet(false, true)) return
+        if (!released.compareAndSet(expect = false, update = true)) return
+
         Coroutines.dispatchUI {
             scope.cancel()
             playback.close()
@@ -127,9 +136,14 @@ private class HarmonyVideoController(topBar: VideoActionBar.Factory, bottomBar: 
             val width = minOf(size.width, size.height * ratio)
             val height = width / ratio
             drawIntoCanvas { output ->
-                output.skiaCanvas.drawImageRect(image, Rect.makeWH(image.width.toFloat(), image.height.toFloat()),
-                    Rect.makeXYWH((size.width - width) / 2, (size.height - height) / 2, width, height),
-                    SamplingMode.LINEAR, paint, false)
+                output.skiaCanvas.drawImageRect(
+                    image = image,
+                    src = Rect.makeWH(image.width.toFloat(), image.height.toFloat()),
+                    dst = Rect.makeXYWH((size.width - width) / 2, (size.height - height) / 2, width, height),
+                    samplingMode = SamplingMode.LINEAR,
+                    paint = paint,
+                    strict = false
+                )
             }
         }
     }

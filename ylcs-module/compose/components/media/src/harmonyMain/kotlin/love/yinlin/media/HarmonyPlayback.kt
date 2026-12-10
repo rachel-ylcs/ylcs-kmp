@@ -1,7 +1,8 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
-
+@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.media
 
+import androidx.compose.runtime.Stable
+import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -12,14 +13,7 @@ import love.yinlin.extension.catchingError
 import platform.harmony.media.*
 import kotlin.time.Duration.Companion.milliseconds
 
-internal data class HarmonyPlaybackState(
-    val playing: Boolean = false,
-    val position: Long = 0L,
-    val duration: Long = 0L,
-    val error: Throwable? = null,
-)
-
-/** Serializes controls and publication of player state on the main dispatcher. */
+@Stable
 internal class HarmonyPlayback(
     private val scope: CoroutineScope,
     private val usage: OH_AudioStream_Usage,
@@ -42,6 +36,7 @@ internal class HarmonyPlayback(
     suspend fun load(path: String, playing: Boolean, video: Boolean = false, loop: Boolean = false, localFile: Boolean = false) {
         check(!closed)
         stop()
+
         val current = HarmonyAVPlayer(usage, mixWithOtherAudio)
         source = current
         wantsPlay = playing
@@ -143,9 +138,11 @@ internal class HarmonyPlayback(
 
         val requested = state to wantsPlay
         if (lastControl == requested) return
+
         if (wantsPlay && (state == AV_PREPARED || state == AV_PAUSED || state == AV_COMPLETED)) current.play()
         else if (!wantsPlay && state == AV_PLAYING) current.pause()
         else return
+
         lastControl = requested
     }
 

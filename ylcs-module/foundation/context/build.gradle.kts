@@ -38,7 +38,7 @@ rachel {
             harmonyMain(commonMain) {
                 lib(
                     ExportLib,
-                    projects.ylcsModule.platform.harmony,
+                    projects.ylcsModule.platform.native.harmony.napi,
                 )
             }
 

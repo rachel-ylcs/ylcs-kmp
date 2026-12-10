@@ -1,10 +1,11 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class, androidx.compose.ui.InternalComposeUiApi::class)
-
+@file:OptIn(ExperimentalForeignApi::class, InternalComposeUiApi::class)
 package love.yinlin.compose
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.platform.writeHarmonyClipboardText
+import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import love.yinlin.coroutines.Coroutines
@@ -14,7 +15,11 @@ import love.yinlin.foundation.PlatformContext
 import love.yinlin.uri.HarmonyFileUri
 import love.yinlin.uri.ImplicitUri
 import love.yinlin.uri.Uri
-import platform.harmony.napi.*
+import love.yinlin.platform.harmony.arkts.moveAbilityToBackground
+import love.yinlin.platform.harmony.arkts.startAbilityWithUri
+import love.yinlin.platform.harmony.napi.ArkValue
+import love.yinlin.platform.harmony.napi.HarmonyNapi
+import love.yinlin.platform.harmony.napi.HarmonyPromise
 
 @Stable
 actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual constructor(
@@ -31,15 +36,12 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
 
     actual fun backHome() {
         abilityScope?.launch {
-            callAbility { context -> call(context, "moveAbilityToBackground") }
+            callAbility { context -> moveAbilityToBackground(context) }
         }
     }
 
     actual suspend fun openUri(uri: String): Boolean = callAbility { context ->
-        val want = objectValue()
-        put(want, "action", string("ohos.want.action.viewData"))
-        put(want, "uri", string(uri))
-        call(context, "startAbility", want)
+        startAbilityWithUri(context, "ohos.want.action.viewData", uri)
     }
 
     actual suspend fun copyText(text: String): Boolean = catchingDefault(false) {
@@ -47,10 +49,17 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
         true
     }
 
-    actual fun implicitFileUri(uri: Uri): ImplicitUri = HarmonyFileUri(this, checkNotNull(abilityBinding) { "No UIAbility is attached" }, uri.toString())
+    actual fun implicitFileUri(uri: Uri): ImplicitUri = HarmonyFileUri(
+        provider = this,
+        binding = checkNotNull(abilityBinding) { "No UIAbility is attached" },
+        path = uri.toString()
+    )
 
-    private suspend fun callAbility(start: HarmonyNapi.(napi_value) -> napi_value): Boolean = Coroutines.main {
+    private suspend fun callAbility(start: HarmonyNapi.(ArkValue) -> HarmonyPromise<Unit>): Boolean = Coroutines.main {
         val binding = abilityBinding ?: return@main false
-        catchingDefault(false) { awaitAbilityPromise(binding, start) { true } && abilityBinding == binding }
+        catchingDefault(false) {
+            withAbilityContext(binding, start).await()
+            abilityBinding == binding
+        }
     }
 }

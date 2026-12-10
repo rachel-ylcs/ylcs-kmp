@@ -38,7 +38,7 @@ rachel {
             iosMain(commonMain)
 
             harmonyMain {
-                lib(projects.ylcsModule.platform.harmony)
+                lib(projects.ylcsModule.platform.native.harmony.arkts)
             }
 
             desktopMain(commonMain) {

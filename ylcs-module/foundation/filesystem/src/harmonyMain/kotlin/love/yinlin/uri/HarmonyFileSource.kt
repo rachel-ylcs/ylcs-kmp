@@ -1,40 +1,24 @@
 package love.yinlin.uri
 
-import kotlinx.cinterop.ExperimentalForeignApi
-import kotlinx.cinterop.addressOf
-import kotlinx.cinterop.usePinned
 import kotlinx.io.Buffer
-import kotlinx.io.IOException
 import kotlinx.io.RawSource
-import platform.harmony.posix.EINTR
-import platform.harmony.posix.close
-import platform.harmony.posix.posixErrno
-import platform.harmony.posix.read
+import love.yinlin.extension.catching
+import love.yinlin.platform.harmony.core.HarmonyFileDescriptor
 
-@OptIn(ExperimentalForeignApi::class)
-internal class HarmonyFileSource(private var fd: Int) : RawSource {
+internal class HarmonyFileSource(private val descriptor: HarmonyFileDescriptor) : RawSource {
     private val bytes = ByteArray(8192)
 
     override fun readAtMostTo(sink: Buffer, byteCount: Long): Long {
-        check(fd >= 0) { "Source is closed" }
+        check(descriptor.isOpen) { "Source is closed" }
         require(byteCount >= 0L)
         if (byteCount == 0L) return 0L
-        val wanted = minOf(byteCount, bytes.size.toLong()).toULong()
-        while (true) {
-            val count = bytes.usePinned { read(fd, it.addressOf(0), wanted) }
-            if (count > 0) {
-                sink.write(bytes, 0, count.toInt())
-                return count
-            }
-            if (count == 0L) return -1L
-            val error = posixErrno()
-            if (error != EINTR) throw IOException("Cannot read the OpenHarmony file: errno=$error")
-        }
+        val count = descriptor.read(bytes, count = minOf(byteCount, bytes.size.toLong()).toInt())
+        if (count == 0) return -1L
+        sink.write(bytes, 0, count)
+        return count.toLong()
     }
 
     override fun close() {
-        val descriptor = fd
-        fd = -1
-        if (descriptor >= 0) close(descriptor)
+        catching(descriptor::close)
     }
 }

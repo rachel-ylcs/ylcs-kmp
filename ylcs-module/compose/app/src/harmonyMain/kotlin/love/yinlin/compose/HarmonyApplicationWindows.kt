@@ -1,20 +1,22 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
-
+@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.compose
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.IntOffset
+import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import platform.harmony.napi.HarmonyNapi
-import platform.harmony.napi.napi_env
-import platform.harmony.napi.napi_value
-import platform.harmony.napi.promise
+import love.yinlin.extension.catchingError
+import love.yinlin.extension.cleaning
+import love.yinlin.extension.then
+import love.yinlin.platform.harmony.napi.HarmonyNapi
+import love.yinlin.platform.harmony.napi.ArkValue
+import love.yinlin.platform.harmony.napi.promise
 import kotlin.time.Duration.Companion.seconds
 
 internal class HarmonyApplicationWindows(
@@ -25,9 +27,9 @@ internal class HarmonyApplicationWindows(
     private val windows = mutableMapOf<String, Window>()
     private var foreground = false
 
-    fun bind(env: napi_env, host: napi_value?) {
+    fun bind(scope: HarmonyNapi, host: ArkValue?) {
         releaseFactory()
-        if (host != null) factory = HarmonyWindowFactory(env, host)
+        if (host != null) factory = HarmonyWindowFactory(scope, host)
     }
 
     fun surface(id: String): HarmonyComposeSurface? = windows[id]?.surface
@@ -60,21 +62,25 @@ internal class HarmonyApplicationWindows(
             window.close()
             return {}
         }
+
         val id = "$ComponentPrefix${++nextId}"
         val firstFrame = CompletableDeferred<Unit>()
+
         val surface = HarmonyComposeSurface(
             context = { application },
             transparent = options.transparent,
             onFramePresented = { firstFrame.complete(Unit) },
         ) {
             CompositionLocalProvider(LocalHarmonyApplicationWindows provides this) { content() }
-        }.apply {
-            setForeground(foreground)
         }
+
+        surface.setForeground(foreground)
+
         val entry = Window(window, surface)
         windows[id] = entry
+
         entry.opening = scope.launch {
-            try {
+            catchingError {
                 val displayed = withTimeoutOrNull(10.seconds) {
                     val windowId = host.open(id, options)
                     surface.setWindowViewport(windowId, IntOffset.Zero)
@@ -82,22 +88,20 @@ internal class HarmonyApplicationWindows(
                 }
                 check(displayed != null) { "The Compose child window did not render a frame" }
                 if (windows[id] === entry) onOpen()
-            }
-            catch (cancelled: CancellationException) {
-                throw cancelled
-            }
-            catch (_: Exception) {
+            }?.then {
                 if (windows[id]?.surface === surface) {
                     onFailure()
                     window.close()
                 }
             }
         }
+
         return {
             entry.opening?.cancel()
             if (windows.remove(id) != null) {
-                try { surface.close() }
-                finally { host.closeWindow(id) }
+                cleaning(surface::close) {
+                    host.closeWindow(id)
+                }
             }
         }
     }
@@ -107,17 +111,18 @@ internal class HarmonyApplicationWindows(
         factory = null
         val closing = windows.toMap()
         windows.clear()
-        try {
+
+        cleaning({
             for (window in closing.values) {
                 window.opening?.cancel()
                 window.surface.close()
                 window.window.close()
             }
-        }
-        finally {
+        }) {
             if (previous != null) {
-                try { closing.keys.forEach(previous::closeWindow) }
-                finally { previous.close() }
+                cleaning({
+                    closing.keys.forEach(previous::closeWindow)
+                }, previous::close)
             }
         }
     }
@@ -130,23 +135,4 @@ internal class HarmonyApplicationWindows(
         const val ComponentPrefix = "rachel-compose-window-"
         private var nextId = 0L
     }
-}
-
-private class HarmonyWindowFactory(env: napi_env, host: napi_value) : AutoCloseable {
-    private val js = HarmonyNapi(env)
-    private val reference = js.retain(host)
-
-    suspend fun open(id: String, options: HarmonyWindowOptions): Int = js.withHandleScope {
-        val pending = call(
-            resolve(reference), "open", string(id), number(options.widthDp ?: 0), number(options.heightDp),
-            number(options.bottomMarginDp), boolean(options.transparent), boolean(options.touchable), boolean(options.focusable),
-        )
-        promise(pending) { readInt(checkNotNull(it)) }
-    }.await()
-
-    fun closeWindow(id: String) {
-        js.withHandleScope { call(resolve(reference), "close", string(id)) }
-    }
-
-    override fun close() = js.release(reference)
 }

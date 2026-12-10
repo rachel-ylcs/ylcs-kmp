@@ -28,7 +28,7 @@ actual class WebViewState actual constructor(initUrl: String) : PlatformViewStat
     actual val error: WebViewError? get() = lastError
 
     override fun factory(environment: PlatformViewEnvironment): HarmonyWebSession {
-        val host = checkNotNull(harmonyWebHosts[environment.surfaceId]) { "No ArkUI WebView host for ${environment.surfaceId}" }
+        val host = checkNotNull(HarmonyWebViewHost.Pool[environment.surfaceId]) { "No ArkUI WebView host for ${environment.surfaceId}" }
         lastError = null
         status = WebViewLoadingState.Initializing
         return host.create(pageUrl.ifEmpty { requestedUrl }, client(environment.onNativeFocus))
@@ -70,7 +70,9 @@ actual class WebViewState actual constructor(initUrl: String) : PlatformViewStat
     }
 
     actual fun goBack() = command("back")
+
     actual fun goForward() = command("forward")
+
     actual fun evaluateJavaScript(script: String) = command("script", script)
 
     private fun command(action: String, value: String = "") = withView { view ->

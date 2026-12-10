@@ -1,7 +1,7 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
-
+@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.media
 
+import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
@@ -17,8 +17,12 @@ internal class HarmonyAudioPlayer(context: PlatformContext, onEndListener: () ->
     private val initialized = atomic(false)
     private val released = atomic(false)
     private val snapshot = atomic(HarmonyPlaybackState())
-    private val playback = HarmonyPlayback(scope, AUDIOSTREAM_USAGE_MUSIC,
-        onChanged = { snapshot.value = it }, onEnded = { if (!released.value) onEndListener() })
+    private val playback = HarmonyPlayback(
+        scope = scope,
+        usage = AUDIOSTREAM_USAGE_MUSIC,
+        onChanged = { snapshot.value = it },
+        onEnded = { if (!released.value) onEndListener() }
+    )
 
     override val isInit: Boolean get() = initialized.value && !released.value
     override val isPlaying: Boolean get() = isInit && snapshot.value.playing
@@ -53,5 +57,4 @@ internal class HarmonyAudioPlayer(context: PlatformContext, onEndListener: () ->
     }
 }
 
-actual fun buildAudioPlayer(context: PlatformContext, onEndListener: () -> Unit): AudioPlayer =
-    HarmonyAudioPlayer(context, onEndListener)
+actual fun buildAudioPlayer(context: PlatformContext, onEndListener: () -> Unit): AudioPlayer = HarmonyAudioPlayer(context, onEndListener)

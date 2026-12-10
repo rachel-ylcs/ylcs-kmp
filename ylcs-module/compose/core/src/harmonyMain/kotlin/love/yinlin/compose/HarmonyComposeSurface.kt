@@ -13,15 +13,20 @@ import androidx.compose.ui.scene.ComposeScenePointer
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.draganddrop.DragAndDropTransferData
 import kotlinx.cinterop.*
-import kotlinx.coroutines.initializeHarmonyMainDispatcher
 import kotlinx.coroutines.DisposableHandle
 import kotlinx.coroutines.InternalCoroutinesApi
 import love.yinlin.compose.window.HarmonyWindowOrientation
 import love.yinlin.compose.window.harmonyWindowOrientations
+import love.yinlin.extension.catching
 import love.yinlin.foundation.PlatformContextProvider
+import love.yinlin.platform.harmony.core.HarmonyDisplayManager
 import org.jetbrains.skiko.HarmonySkiaSurface
-import platform.harmony.napi.*
-import platform.harmony.ui.*
+import love.yinlin.platform.harmony.core.HarmonySurfaceWindow
+import love.yinlin.platform.harmony.core.HarmonyTouchAction
+import love.yinlin.platform.harmony.core.HarmonyTouchEvent
+import love.yinlin.platform.harmony.core.HarmonyXComponent
+import love.yinlin.platform.harmony.napi.ArkValue
+import love.yinlin.platform.harmony.napi.HarmonyNapi
 
 class HarmonyComposeSurface(
     private val context: () -> PlatformContextProvider,
@@ -30,7 +35,8 @@ class HarmonyComposeSurface(
     private val content: @Composable () -> Unit,
 ) : AutoCloseable {
     constructor(context: () -> PlatformContextProvider, content: @Composable () -> Unit) : this(context, false, content = content)
-    private val scenes = mutableMapOf<HarmonyXComponentHandle, HarmonyComposeScene>()
+    private val scenes = mutableMapOf<HarmonyXComponent, HarmonyComposeScene>()
+    private val observations = mutableMapOf<HarmonyXComponent, AutoCloseable>()
     private val memoryCallbacks = mutableSetOf<() -> Unit>()
     private var foreground = false
     private var windowId = 0
@@ -39,25 +45,27 @@ class HarmonyComposeSurface(
     private var windowOrientation: HarmonyWindowOrientation? = null
     private var closed = false
 
-    fun register(env: napi_env?, exports: napi_value?) = register(env, exports) { this }
-
-    fun register(env: napi_env?, exports: napi_value?, resolve: (String) -> HarmonyComposeSurface?) = memScoped {
+    fun register(scope: HarmonyNapi, exports: ArkValue, resolve: (String) -> HarmonyComposeSurface? = { this }) {
         check(!closed)
-        check(initializeHarmonyMainDispatcher(env))
-        val hasComponent = alloc<BooleanVar>()
-        check(napi_has_named_property(env, exports, OH_NATIVE_XCOMPONENT_OBJ, hasComponent.ptr) == napi_ok)
-        if (hasComponent.value) {
-            val value = alloc<napi_valueVar>()
-            val pointer = alloc<COpaquePointerVar>()
-            check(napi_get_named_property(env, exports, OH_NATIVE_XCOMPONENT_OBJ, value.ptr) == napi_ok)
-            check(napi_unwrap(env, value.value, pointer.ptr) == napi_ok)
-            val component: HarmonyXComponentHandle = checkNotNull(pointer.value).reinterpret()
-            val surface = resolve(componentId(component)) ?: return@memScoped
-            val previous = hosts[component]
-            check(previous == null || previous === surface) { "The XComponent already has a Compose host" }
-            check(OH_NativeXComponent_RegisterCallback(component, callbacks.ptr) == 0)
-            hosts[component] = surface
-        }
+        scope.runtime.initializeMainDispatcher()
+        val name = HarmonyXComponent.ExportName
+        if (!scope.has(exports, name)) return
+        val component = HarmonyXComponent.fromNative(scope.unwrapNativeObject(scope.property(exports, name)))
+        val surface = resolve(component.id) ?: return
+        surface.observe(component)
+    }
+
+    private fun observe(component: HarmonyXComponent) {
+        if (component in observations) return
+        observations[component] = component.observe(
+            created = { attach(component, it) },
+            changed = { scenes[component]?.resize(it.width, it.height) },
+            destroyed = {
+                observations.remove(component)
+                scenes.remove(component)?.close()
+            },
+            touch = { event -> scenes[component]?.let { sendTouch(it, event) } },
+        )
     }
 
     fun setForeground(value: Boolean) {
@@ -86,7 +94,7 @@ class HarmonyComposeSurface(
     fun dispatchDrop(position: Offset, text: String?, files: List<String>): Boolean = scenes.values.singleOrNull()?.dispatchDrop(position, DragAndDropTransferData(text, files)) == true
 
     fun notifyMemoryPressure() {
-        memoryCallbacks.toList().forEach { guarded(it) }
+        memoryCallbacks.toList().forEach { catching(it) }
     }
 
     private fun observeMemoryPressure(callback: () -> Unit): DisposableHandle {
@@ -97,27 +105,27 @@ class HarmonyComposeSurface(
     fun clearContent() {
         val active = scenes.values.toList()
         scenes.clear()
-        active.forEach { guarded(it::close) }
+        active.forEach { catching(it::close) }
         memoryCallbacks.clear()
     }
 
     override fun close() {
         if (closed) return
         closed = true
-        hosts.entries.removeAll { it.value === this }
+        observations.values.forEach { it.close() }
+        observations.clear()
         clearContent()
         bindWindowOrientation(null)
     }
 
-    private fun attach(component: HarmonyXComponentHandle, window: COpaquePointer?) {
+    private fun attach(component: HarmonyXComponent, window: HarmonySurfaceWindow) {
         scenes.remove(component)?.close()
         val provider = context()
-        val id = componentId(component)
-        val density = memScoped {
-            val value = alloc<FloatVar>()
-            if (OH_NativeDisplayManager_GetDefaultDisplayVirtualPixelRatio(value.ptr) == DISPLAY_MANAGER_OK && value.value.isFinite() && value.value > 0f) value.value else 1f
+
+        val surface = window.withNativeHandle {
+            HarmonySkiaSurface.attach(it.reinterpret(), HarmonyDisplayManager.GetDefaultDisplayVirtualPixelRatio(), transparent = transparent)
         }
-        val surface = HarmonySkiaSurface.attach(checkNotNull(window).reinterpret(), density, transparent = transparent)
+
         val scene = try {
             HarmonyComposeScene(surface, onFramePresented = onFramePresented, initiallyForeground = foreground, transparent = transparent)
         }
@@ -125,18 +133,20 @@ class HarmonyComposeSurface(
             surface.close()
             throw failure
         }
+
         try {
             scene.setWindowViewport(windowId, viewport)
             scene.setContent {
                 CompositionLocalProvider(
                     LocalPlatformContext provides provider,
-                    LocalHarmonySurfaceId provides id,
+                    LocalHarmonySurfaceId provides component.id,
                     LocalHarmonyMemoryPressure provides ::observeMemoryPressure,
                     content = content,
                 )
             }
-            resize(scene, component, window)
-            scene.bindHardwareKeyboard(component)
+            val size = component.size(window)
+            scene.resize(size.width, size.height)
+            component.withNativeHandle { scene.bindHardwareKeyboard(it.reinterpret()) }
             scenes[component] = scene
         }
         catch (failure: Throwable) {
@@ -145,89 +155,19 @@ class HarmonyComposeSurface(
         }
     }
 
-    private companion object {
-        val hosts = mutableMapOf<HarmonyXComponentHandle, HarmonyComposeSurface>()
-
-        fun componentId(component: HarmonyXComponentHandle): String = memScoped {
-            val id = allocArray<ByteVar>(OH_XCOMPONENT_ID_LEN_MAX.toInt() + 1)
-            val size = alloc<ULongVar> { value = OH_XCOMPONENT_ID_LEN_MAX.toULong() + 1UL }
-            check(OH_NativeXComponent_GetXComponentId(component, id, size.ptr) == 0)
-            id.toKString()
-        }
-        val callbacks by lazy {
-            nativeHeap.alloc<OH_NativeXComponent_Callback>().apply {
-                OnSurfaceCreated = staticCFunction { component, window -> createSurface(component, window) }
-                OnSurfaceChanged = staticCFunction { component, window -> changeSurface(component, window) }
-                OnSurfaceDestroyed = staticCFunction { component, window -> destroySurface(component, window) }
-                DispatchTouchEvent = staticCFunction { component, window -> touchSurface(component, window) }
+    private fun sendTouch(scene: HarmonyComposeScene, touch: HarmonyTouchEvent) {
+        val event = when (touch.action) {
+            HarmonyTouchAction.Press -> PointerEventType.Press
+            HarmonyTouchAction.Release -> PointerEventType.Release
+            HarmonyTouchAction.Move -> PointerEventType.Move
+            HarmonyTouchAction.Cancel -> {
+                scene.cancelTouch()
+                return
             }
         }
-
-        fun createSurface(component: HarmonyXComponentHandle?, window: COpaquePointer?) {
-            guarded {
-                if (component != null) hosts[component]?.attach(component, window)
-            }
+        val pointers = touch.points.map { point ->
+            ComposeScenePointer(PointerId(point.id.toLong()), Offset(point.x, point.y), point.pressed, PointerType.Touch, point.pressure)
         }
-
-        fun changeSurface(component: HarmonyXComponentHandle?, window: COpaquePointer?) {
-            guarded {
-                if (component != null) hosts[component]?.scenes?.get(component)?.let { resize(it, component, window) }
-            }
-        }
-
-        @Suppress("UNUSED_PARAMETER")
-        fun destroySurface(component: HarmonyXComponentHandle?, window: COpaquePointer?) {
-            guarded {
-                hosts.remove(component)?.scenes?.remove(component)?.close()
-            }
-        }
-
-        fun resize(scene: HarmonyComposeScene, component: HarmonyXComponentHandle, window: COpaquePointer?) = memScoped {
-            val width = alloc<ULongVar>()
-            val height = alloc<ULongVar>()
-            check(OH_NativeXComponent_GetXComponentSize(component, window, width.ptr, height.ptr) == 0)
-            check(width.value <= Int.MAX_VALUE.toULong() && height.value <= Int.MAX_VALUE.toULong())
-            scene.resize(width.value.toInt(), height.value.toInt())
-        }
-
-        private fun touchSurface(component: HarmonyXComponentHandle?, window: COpaquePointer?) {
-            guarded {
-                val scene = hosts[component]?.scenes?.get(component) ?: return@guarded
-                memScoped {
-                    val touch = alloc<OH_NativeXComponent_TouchEvent>()
-                    check(OH_NativeXComponent_GetTouchEvent(component, window, touch.ptr) == 0)
-                    val event = when (touch.type) {
-                        OH_NATIVEXCOMPONENT_DOWN -> PointerEventType.Press
-                        OH_NATIVEXCOMPONENT_UP -> PointerEventType.Release
-                        OH_NATIVEXCOMPONENT_MOVE -> PointerEventType.Move
-                        OH_NATIVEXCOMPONENT_CANCEL -> {
-                            scene.cancelTouch()
-                            return@memScoped
-                        }
-                        else -> return@memScoped
-                    }
-                    val pointers = buildList {
-                        for (index in 0 ..< minOf(touch.numPoints.toInt(), OH_NATIVE_XCOMPONENT_MAX_TOUCH_POINTS_NUMBER)) {
-                            val point = touch.touchPoints[index]
-                            val pressed = if (point.id == touch.id && event != PointerEventType.Move) event == PointerEventType.Press else point.isPressed
-                            add(ComposeScenePointer(PointerId(point.id.toLong()), Offset(point.x, point.y), pressed, PointerType.Touch, point.force))
-                        }
-                        if (event != PointerEventType.Move && none { it.id.value == touch.id.toLong() }) {
-                            add(ComposeScenePointer(PointerId(touch.id.toLong()), Offset(touch.x, touch.y), event == PointerEventType.Press, PointerType.Touch, touch.force))
-                        }
-                    }
-                    scene.sendTouch(event, pointers, touch.timeStamp / 1_000_000)
-                }
-            }
-        }
-
-        inline fun guarded(block: () -> Unit) {
-            try {
-                block()
-            }
-            catch (failure: Throwable) {
-                OH_LOG_Print(LOG_APP, LOG_ERROR, 0u, "RachelComposeSurface", "%{public}s", failure.stackTraceToString())
-            }
-        }
+        scene.sendTouch(event, pointers, touch.timeMillis)
     }
 }

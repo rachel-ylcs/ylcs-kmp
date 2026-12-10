@@ -41,7 +41,10 @@ rachel {
             iosMain(commonMain)
 
             harmonyMain(commonMain) {
-                lib(projects.ylcsModule.foundation.filesystem)
+                lib(
+                    projects.ylcsModule.foundation.filesystem,
+                    projects.ylcsModule.platform.native.harmony.arkts,
+                )
             }
 
             nativeDesktopMain(commonMain)

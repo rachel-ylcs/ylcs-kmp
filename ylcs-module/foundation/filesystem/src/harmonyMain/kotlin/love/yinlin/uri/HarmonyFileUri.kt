@@ -1,6 +1,5 @@
 package love.yinlin.uri
 
-import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.yield
 import kotlinx.io.Sink
 import kotlinx.io.Source
@@ -9,15 +8,15 @@ import love.yinlin.coroutines.Coroutines
 import love.yinlin.extension.catching
 import love.yinlin.extension.cleaning
 import love.yinlin.foundation.PlatformContextProvider
-import platform.harmony.file.UriOpenMode
-import platform.harmony.file.deleteUri
-import platform.harmony.file.openUri
-import platform.harmony.posix.close
+import love.yinlin.platform.harmony.arkts.UriOpenMode
+import love.yinlin.platform.harmony.arkts.deleteUri
+import love.yinlin.platform.harmony.arkts.openUri
+import love.yinlin.platform.harmony.core.HarmonyFileDescriptor
 
-@OptIn(ExperimentalForeignApi::class)
 class HarmonyFileUri(private val provider: PlatformContextProvider, private val binding: Long, override val path: String) : ImplicitUri {
-    private suspend fun <T : AutoCloseable> open(mode: UriOpenMode, wrap: (Int) -> T): T {
-        var descriptor = -1
+    private suspend fun <T : AutoCloseable> open(mode: UriOpenMode, wrap: (HarmonyFileDescriptor) -> T): T {
+        var descriptor: HarmonyFileDescriptor? = null
+
         return cleaning({
             Coroutines.main {
                 yield()
@@ -26,11 +25,11 @@ class HarmonyFileUri(private val provider: PlatformContextProvider, private val 
                     descriptor = openUri(path, mode)
                 }
             }
-            val result = wrap(descriptor)
-            descriptor = -1
+            val result = wrap(checkNotNull(descriptor))
+            descriptor = null
             result
         }) {
-            if (descriptor >= 0) close(descriptor)
+            catching { descriptor?.close() }
         }
     }
 

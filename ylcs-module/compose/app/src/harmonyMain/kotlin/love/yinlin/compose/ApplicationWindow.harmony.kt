@@ -6,7 +6,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
 
-/** Geometry is in dp, relative to the Ability's main window. */
 data class HarmonyWindowOptions(
     val heightDp: Int,
     val widthDp: Int? = null,
@@ -22,7 +21,6 @@ data class HarmonyWindowOptions(
 
 internal val LocalHarmonyApplicationWindows = staticCompositionLocalOf<HarmonyApplicationWindows?> { null }
 
-/** Mounts content in an Ability-owned child window. */
 @Composable
 fun ApplicationWindow.HarmonyWindow(
     options: HarmonyWindowOptions,
@@ -34,14 +32,25 @@ fun ApplicationWindow.HarmonyWindow(
     val currentContent by rememberUpdatedState(content)
     val currentOpen by rememberUpdatedState(onOpen)
     val currentFailure by rememberUpdatedState(onOpenFailed)
+
     DisposableEffect(this, host, options) {
         val dispose = if (host != null) {
-            host.open(this@HarmonyWindow, options, { currentOpen() }, { currentFailure() }) { currentContent() }
-        } else {
+            host.open(
+                window = this@HarmonyWindow,
+                options = options,
+                onOpen = currentOpen,
+                onFailure = currentFailure,
+                content = currentContent
+            )
+        }
+        else {
             currentFailure()
             close()
             null
         }
-        onDispose { dispose?.invoke() }
+
+        onDispose {
+            dispose?.invoke()
+        }
     }
 }

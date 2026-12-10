@@ -12,7 +12,7 @@ struct RachelWindow {
         if (id.length === 0) return;
         const ui = this.getUIContext();
         const overlay = new HarmonyWebViewOverlay(ui, () => ui.getComponentUtils().getRectangleById(id).windowOffset);
-        bindWebViewHost(id, overlay, false);
+        bindWebViewHost(id, overlay);
         this.webViews = overlay;
     }
 

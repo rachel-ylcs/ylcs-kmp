@@ -1,12 +1,13 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
-
+@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.media
 
+import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.extension.catchingNull
+import love.yinlin.extension.cleaning
 import love.yinlin.fs.File
 import platform.harmony.media.*
 
@@ -26,7 +27,7 @@ actual class SoundPlayer actual constructor() {
         val staged: MutableList<HarmonyAVPlayer> = []
         var retained = false
 
-        try {
+        cleaning({
             for (file in data) {
                 checkRequest(request)
                 val player = HarmonyAVPlayer(AUDIOSTREAM_USAGE_GAME)
@@ -39,9 +40,8 @@ actual class SoundPlayer actual constructor() {
             sounds = staged
             retained = true
             previous.forEach(HarmonyAVPlayer::close)
-        }
-        finally {
-            pending.removeAll(staged)
+        }) {
+            pending.removeAll(staged.toSet())
             if (!retained) staged.forEach(HarmonyAVPlayer::close)
         }
     }
