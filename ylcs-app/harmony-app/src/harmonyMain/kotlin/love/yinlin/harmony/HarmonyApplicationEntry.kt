@@ -1,12 +1,14 @@
-@file:OptIn(kotlin.experimental.ExperimentalNativeApi::class, kotlinx.cinterop.ExperimentalForeignApi::class)
+@file:OptIn(ExperimentalNativeApi::class, ExperimentalForeignApi::class)
 package love.yinlin.harmony
 
 import kotlinx.cinterop.COpaquePointer
+import kotlinx.cinterop.ExperimentalForeignApi
 import love.yinlin.RachelApplication
 import love.yinlin.compose.ComposeApplicationHost
 import love.yinlin.compose.install
 import love.yinlin.compose.ui.installHarmonyWebViewHost
 import love.yinlin.platform.harmony.napi.HarmonyNativeModule
+import kotlin.experimental.ExperimentalNativeApi
 import kotlin.native.CName
 
 private val application = ComposeApplicationHost { context ->
