@@ -132,9 +132,8 @@ object LayoutPage : Page(
             Component(demoHorizontalScroll) {
                 val num = 30
                 val colorList = remember(num) {
-                    List(num) {
-                        val normalizedIndex = (it - 1) % num
-                        val hue = normalizedIndex * (360f / num)
+                    List(num) { index ->
+                        val hue = index * (360f / num)
                         val saturation = 0.7f
                         val value = 0.9f
                         HSV(hue, saturation, value).color
