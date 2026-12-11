@@ -3,8 +3,7 @@ package love.yinlin.compose.screen
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.ViewModelStoreProvider
 import androidx.lifecycle.viewmodel.viewModelFactory
-import love.yinlin.extension.cleaning
-import love.yinlin.extension.throwSuppressed
+import love.yinlin.extension.catchingError
 
 internal class ScreenStore : AutoCloseable {
     private class Entry(
@@ -39,37 +38,50 @@ internal class ScreenStore : AutoCloseable {
         val storeKey = id.toString()
         var reference: ScreenStoreReference? = null
 
-        return cleaning({
-            throwSuppressed({
-                val stackReference = ScreenStoreReference(provider.acquireToken(storeKey))
-                reference = stackReference
-                val vmProvider = ViewModelProvider.create(
-                    store = provider.getOrCreate(storeKey),
-                    factory = viewModelFactory {
-                        addInitializer(ScreenModel::class) { factory() }
-                    }
-                )
-                val screen = vmProvider[DEFAULT_SCREEN_VIEWMODEL_KEY, ScreenModel::class]
+        return try {
+            val stackReference = ScreenStoreReference(provider.acquireToken(storeKey))
+            reference = stackReference
+            val vmProvider = ViewModelProvider.create(
+                store = provider.getOrCreate(storeKey),
+                factory = viewModelFactory {
+                    addInitializer(ScreenModel::class) { factory() }
+                }
+            )
+            val screen = vmProvider[DEFAULT_SCREEN_VIEWMODEL_KEY, ScreenModel::class]
 
-                require(!isClosed) { "The screen store was closed during creation." }
+            require(!isClosed) { "The screen store was closed during creation." }
 
-                val entry = Entry(storeKey, screen, stackReference)
-                entries[id] = entry
-                screen.addCloseable(AutoCloseable {
-                    if (entries[id] === entry) {
-                        entries.remove(id)
-                        provider.clearKey(storeKey)
-                        entry.reference.close()
-                    }
-                })
-                require(entries[id] === entry) { "The factory returned a cleared screen." }
+            val entry = Entry(storeKey, screen, stackReference)
+            entries[id] = entry
+            screen.addCloseable(AutoCloseable {
+                if (entries[id] === entry) {
+                    entries.remove(id)
+                    provider.clearKey(storeKey)
+                    entry.reference.close()
+                }
+            })
+            require(entries[id] === entry) { "The factory returned a cleared screen." }
 
-                screen
-            }) {
-                entries.remove(id)
-                throwSuppressed({ provider.clearKey(storeKey) }) { reference?.close() }
+            screen
+        }
+        catch (failure: Throwable) {
+            entries.remove(id)
+
+            catchingError {
+                provider.clearKey(storeKey)
+            }?.let {
+                if (it !== failure) failure.addSuppressed(it)
             }
-        }) {
+
+            catchingError {
+                reference?.close()
+            }?.let {
+                if (it !== failure) failure.addSuppressed(it)
+            }
+
+            throw failure
+        }
+        finally {
             creating.remove(id)
         }
     }
@@ -85,7 +97,20 @@ internal class ScreenStore : AutoCloseable {
         val entry = entries[id] ?: return
         if (entry.removed) return
         entry.removed = true
-        provider.clearKey(entry.storeKey)
+
+        try {
+            provider.clearKey(entry.storeKey)
+        }
+        catch (failure: Throwable) {
+            catchingError {
+                entry.reference.close()
+            }?.let {
+                if (it !== failure) failure.addSuppressed(it)
+            }
+
+            throw failure
+        }
+
         entry.reference.close()
     }
 
@@ -99,8 +124,15 @@ internal class ScreenStore : AutoCloseable {
             val error = runCatching { remove(id) }.exceptionOrNull()
             failure = failure ?: error
         }
+
         val referenceFailure = runCatching { scopeReference.close() }.exceptionOrNull()
         val providerFailure = runCatching { provider.clearAllKeys() }.exceptionOrNull()
-        (failure ?: referenceFailure ?: providerFailure)?.let { throw it }
+
+        val primary = failure ?: referenceFailure ?: providerFailure ?: return
+
+        if (referenceFailure != null && referenceFailure !== primary) primary.addSuppressed(referenceFailure)
+        if (providerFailure != null && providerFailure !== primary) primary.addSuppressed(providerFailure)
+
+        throw primary
     }
 }

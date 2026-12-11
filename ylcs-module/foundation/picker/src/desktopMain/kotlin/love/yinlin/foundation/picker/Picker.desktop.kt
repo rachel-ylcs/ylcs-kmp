@@ -10,7 +10,6 @@ import love.yinlin.coroutines.Coroutines
 import love.yinlin.foundation.NativeLibApi
 import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.fs.File
-import love.yinlin.fs.safeSources
 import love.yinlin.io.Sources
 import love.yinlin.uri.ImplicitUri
 import love.yinlin.uri.RegularUri
@@ -53,7 +52,7 @@ actual class Picker actual constructor(private val context: PlatformContextProvi
         require(maxNum > 0)
         val paths = paths("*.jpg;*.jpeg;*.png;*.webp;*.gif;*.bmp;*.avif", maxNum = maxNum) ?: return null
         require(paths.size <= maxNum) { "Too many selected pictures" }
-        return pickerResource { paths.map { File(it) }.safeSources() }
+        return pickerResource { Sources.convertFiles(paths.map { File(it) }) }
     }
 
     actual suspend fun pickFile(mimeType: List<String>, filter: List<String>): Source? {

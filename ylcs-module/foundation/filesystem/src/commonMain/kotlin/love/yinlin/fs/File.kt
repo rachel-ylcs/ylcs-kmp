@@ -11,8 +11,6 @@ import love.yinlin.coroutines.IOCoroutine
 import love.yinlin.extension.StringSerializer
 import love.yinlin.extension.catchingDefault
 import love.yinlin.extension.catchingNull
-import love.yinlin.io.Sources
-import love.yinlin.io.safeToSources
 import love.yinlin.reflect.metaClassName
 
 @Serializable(File.FileSerializer::class)
@@ -410,17 +408,3 @@ internal suspend fun writeFileSink(raw: RawSink, block: suspend (Sink) -> Unit) 
 
 expect fun buildFile(uri: String): File
 expect fun buildFile(parent: File, vararg parts: String): File
-
-@IOCoroutine
-suspend fun Collection<File>.safeRawSources(): Sources<RawSource>? = Coroutines.io {
-    this@safeRawSources.safeToSources { it.rawSource() }
-}
-
-fun Collection<File>.safeRawSourcesSync(): Sources<RawSource>? = safeToSources { it.rawSourceSync() }
-
-@IOCoroutine
-suspend fun Collection<File>.safeSources(): Sources<Source>? = Coroutines.io {
-    this@safeSources.safeToSources { it.rawSource().buffered() }
-}
-
-fun Collection<File>.safeSourcesSync(): Sources<Source>? = safeToSources { it.rawSourceSync().buffered() }

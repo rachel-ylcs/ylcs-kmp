@@ -13,7 +13,6 @@ import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.fs.*
 import love.yinlin.io.SandboxSource
 import love.yinlin.io.Sources
-import love.yinlin.io.safeToSources
 import love.yinlin.uri.ImplicitUri
 import love.yinlin.uri.SandboxUri
 import platform.Foundation.*
@@ -145,11 +144,13 @@ actual class Picker actual constructor(private val context: PlatformContextProvi
 
         var transferred = false
         cleaning({
-            pickerResource {
-                selected.safeToSources { file ->
-                    TemporaryPictureSource(file, file.rawSourceSync()).buffered()
+            val sources = pickerResource {
+                Sources.convert(selected) { file ->
+                    TemporaryPictureSource(file, file.rawSource()).buffered()
                 }
-            }.also { transferred = it != null }
+            }
+            transferred = sources != null
+            sources
         }) {
             if (!transferred) selected.forEach { file -> catching { file.deleteSync() } }
         }

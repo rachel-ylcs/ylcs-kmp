@@ -20,7 +20,6 @@ import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.foundation.picker.interop.rachel_picker_error
 import love.yinlin.foundation.picker.interop.rachel_picker_show_dialog
 import love.yinlin.fs.File
-import love.yinlin.fs.safeSources
 import love.yinlin.io.Sources
 import love.yinlin.uri.ImplicitUri
 import love.yinlin.uri.RegularUri
@@ -85,7 +84,7 @@ actual class Picker actual constructor(@Suppress("UNUSED_PARAMETER") context: Pl
         require(maxNum > 0)
         val paths = paths(["jpg;jpeg;png;webp;gif;bmp;avif"], many = maxNum > 1) ?: return null
         require(paths.size <= maxNum) { "Too many selected pictures" }
-        return pickerResource { paths.map { File(it) }.safeSources() }
+        return pickerResource { Sources.convertFiles(paths.map { File(it) }) }
     }
 
     actual suspend fun pickFile(mimeType: List<String>, filter: List<String>): Source? {

@@ -20,7 +20,6 @@ import love.yinlin.extension.catchingNull
 import love.yinlin.extension.to
 import love.yinlin.extension.toJsonString
 import love.yinlin.fs.File
-import love.yinlin.fs.safeRawSources
 import love.yinlin.io.Sources
 import love.yinlin.reflect.metaClassName
 
@@ -33,7 +32,7 @@ fun apiFile(data: ByteArray): APIFile = ClientAPIFile(value = data)
 fun apiFile(data: RawSource): APIFile = ClientAPIFile(value = data)
 fun apiFile(data: Sources<RawSource>): APIFile = ClientAPIFile(value = data)
 suspend fun apiFile(data: File): APIFile = ClientAPIFile(data.rawSource())
-suspend fun apiFile(data: List<File>): APIFile? = if (data.isEmpty()) null else data.safeRawSources()?.let(::ClientAPIFile)
+suspend fun apiFile(data: List<File>): APIFile? = if (data.isEmpty()) null else Sources.convertRawFiles(data)?.let(::ClientAPIFile)
 
 class APIFormScope {
     val formParts: MutableList<FormPart<*>> = []

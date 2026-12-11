@@ -20,7 +20,6 @@ import kotlinx.io.asSource
 import kotlinx.io.buffered
 import love.yinlin.data.MimeType
 import love.yinlin.io.Sources
-import love.yinlin.io.safeToSources
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.extension.catching
 import love.yinlin.extension.catchingNull
@@ -126,7 +125,7 @@ actual class Picker actual constructor(private val context: PlatformContextProvi
         val uris = if (maxNum == 1) result(ActivityResultContracts.PickVisualMedia(), request)?.let { [it] }
         else result(ActivityResultContracts.PickMultipleVisualMedia(maxNum), request)
         if (uris.isNullOrEmpty()) return null
-        return pickerResource { uris.safeToSources { context.contentResolver.openInputStream(it)!!.asSource().buffered() } }
+        return pickerResource { Sources.convertSync(uris) { context.contentResolver.openInputStream(it)!!.asSource().buffered() } }
     }
 
     actual suspend fun pickFile(mimeType: List<String>, filter: List<String>): Source? {

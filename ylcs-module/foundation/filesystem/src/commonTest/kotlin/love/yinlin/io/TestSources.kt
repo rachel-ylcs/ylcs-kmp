@@ -1,6 +1,7 @@
 package love.yinlin.io
 
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.test.runTest
 import kotlinx.io.Buffer
 import kotlinx.io.RawSource
 import kotlin.test.Test
@@ -20,21 +21,6 @@ class TestSources {
         }
     }
 
-    private fun stopDuringMapping(source: RecordingSource): Boolean {
-        [1, 2].safeToSources {
-            if (it == 2) return false
-            source
-        }
-        return true
-    }
-
-    @Test
-    fun nonLocalReturnStillClosesOpenedSources() {
-        val source = RecordingSource()
-        assertEquals(false, stopDuringMapping(source))
-        assertEquals(1, source.closed)
-    }
-
     @Test
     fun closeAttemptsEverySourceAndPreservesSuppressedErrors() {
         val firstError = IllegalStateException("first close")
@@ -52,7 +38,7 @@ class TestSources {
     @Test
     fun mappingFailureClosesAlreadyOpenedSources() {
         val source = RecordingSource()
-        val result = [1, 2].safeToSources {
+        val result = Sources.convertSync([1, 2]) {
             if (it == 2) error("fixture fetch failed")
             source
         }
@@ -61,10 +47,27 @@ class TestSources {
     }
 
     @Test
+    fun failureClosesEveryAlreadyOpenedSource() {
+        val first = RecordingSource()
+        val second = RecordingSource()
+
+        val result = Sources.convertSync([1, 2, 3]) {
+            when (it) {
+                1 -> first
+                2 -> second
+                else -> error("fixture fetch failed")
+            }
+        }
+
+        assertNull(result)
+        assertEquals([1, 1], [first.closed, second.closed])
+    }
+
+    @Test
     fun successfulMappingTransfersOwnershipAndSkipsNullEntries() {
         val first = RecordingSource()
         val second = RecordingSource()
-        val result = assertNotNull([1, 2, 3].safeToSources {
+        val result = assertNotNull(Sources.convertSync([1, 2, 3]) {
             when (it) {
                 1 -> first
                 2 -> null
@@ -86,7 +89,7 @@ class TestSources {
         val first = RecordingSource(closeError)
         val second = RecordingSource()
         val error = assertFailsWith<CancellationException> {
-            [1, 2, 3].safeToSources {
+            Sources.convertSync([1, 2, 3]) {
                 when (it) {
                     1 -> first
                     2 -> second
@@ -97,5 +100,16 @@ class TestSources {
         assertSame(cancelled, error)
         assertSame(closeError, error.suppressedExceptions.single())
         assertEquals([1, 1], [first.closed, second.closed])
+    }
+
+    @Test
+    fun suspendMappingFailureClosesAlreadyOpenedSources() = runTest {
+        val source = RecordingSource()
+        val result = Sources.convert([1, 2]) {
+            if (it == 2) error("fixture fetch failed")
+            source
+        }
+        assertNull(result)
+        assertEquals(1, source.closed)
     }
 }

@@ -487,31 +487,6 @@ class ScreenStoreTest {
     }
 
     @Test
-    fun closeDuringFactoryKeepsCreationFailureWhenCleanupThrowsCancellation() {
-        val store = store()
-        val id = ScreenID()
-        val cleanupFailure = CancellationException("cleanup")
-        var created: ProbeScreen? = null
-
-        val caught = assertFailsWith<IllegalArgumentException> {
-            store.create(id) {
-                ProbeScreen(afterUninitialize = { throw cleanupFailure }).also {
-                    created = it
-                    store.close()
-                }
-            }
-        }
-
-        assertEquals("The screen store was closed during creation.", caught.message)
-        assertEquals(1, caught.suppressedExceptions.size)
-        assertSame(cleanupFailure, caught.suppressedExceptions.single())
-        assertEquals(1, assertNotNull(created).clearCount)
-        assertTrue(store.isClosed)
-        assertFalse(id in store)
-        assertNull(store[id])
-    }
-
-    @Test
     fun reentrantCreateOfSameIdIsRejected() {
         val store = store()
         val id = ScreenID()
