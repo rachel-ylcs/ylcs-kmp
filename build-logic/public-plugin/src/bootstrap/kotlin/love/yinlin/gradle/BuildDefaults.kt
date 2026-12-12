@@ -84,6 +84,7 @@ class BuildDefaults : Serializable {
     }
 
     class Harmony : Serializable {
+        var deviceTarget: String? = null
         var minSdk: Int = 23
         var compileSdk: Int = 26
         var targetSdk: Int? = null

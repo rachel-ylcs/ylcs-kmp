@@ -55,6 +55,7 @@ repository {
 
         harmony {
             settings.applyHarmonySdkProfile(this, settingsDir.resolve("open-harmony"))
+            deviceTarget = "127.0.0.1:5555"
         }
 
         ios {

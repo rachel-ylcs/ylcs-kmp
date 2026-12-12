@@ -142,7 +142,7 @@ internal class ConfigureRepository(
                 target.extensions.extraProperties.set(property, (warnings + "UnusedSourceSetsWarning").distinct().joinToString(","))
             }
             val harmonyApplication = harmonyModule && target.layout.projectDirectory.dir("hap/entry").asFile.isDirectory
-            target.configureRepositoryHarmonyTasks(root, harmonyModule, harmonyApplication)
+            target.configureRepositoryHarmonyTasks(root, harmonyModule, harmonyApplication, defaults.harmony.deviceTarget)
             if (harmonyApplication) {
                 target.configureRepositoryHarmonyDistribution(root)
             }

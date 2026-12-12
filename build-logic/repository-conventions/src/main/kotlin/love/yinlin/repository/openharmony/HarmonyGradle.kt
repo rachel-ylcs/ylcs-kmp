@@ -15,6 +15,7 @@ fun Project.registerHarmonyGradle(
     repository: File,
     directory: File,
     vararg tasksToRun: String,
+    deviceTarget: String? = null,
     configure: Exec.() -> Unit,
 ): TaskProvider<Exec> {
     val parameters = gradle.startParameter
@@ -22,7 +23,7 @@ fun Project.registerHarmonyGradle(
         maxParallelUsages.set(1)
     }
     val wrapper = repository.resolve(if (harmonyWindows) "gradlew.bat" else "gradlew")
-    val forwardedProperties = setOf("rachel.harmony", "rachel.native.compose", "harmony.target", "harmony.emulatorLauncher", "harmony.runtimeOS", "harmony.devEcoBuildMode", "harmony.sdk.dir", "harmony.sdk.archive",
+    val forwardedProperties = setOf("rachel.harmony", "rachel.native.compose", "harmony.target", "harmony.runtimeOS", "harmony.devEcoBuildMode", "harmony.sdk.dir", "harmony.sdk.archive",
         "harmony.commandLineTools", "harmony.python", "harmony.jdk17", "harmony.officialNative")
     val args = buildList {
         if (!harmonyWindows) add("bash")
@@ -31,6 +32,7 @@ fun Project.registerHarmonyGradle(
             "--gradle-user-home", parameters.gradleUserHomeDir.absolutePath, "--max-workers=${parameters.maxWorkerCount}"))
         if (parameters.isOffline) add("--offline")
         if (parameters.isBuildCacheEnabled) add("--build-cache")
+        if (!deviceTarget.isNullOrBlank() && "harmony.target" !in parameters.projectProperties) add("-Pharmony.target=$deviceTarget")
         for ((key, value) in parameters.projectProperties) {
             if (key in forwardedProperties) add("-P$key=$value")
         }

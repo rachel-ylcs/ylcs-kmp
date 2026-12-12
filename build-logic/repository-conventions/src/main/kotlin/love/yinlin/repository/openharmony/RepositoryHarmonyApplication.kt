@@ -5,7 +5,7 @@ import love.yinlin.gradle.HarmonyDistribution
 import org.gradle.api.Project
 import java.io.File
 
-internal fun Project.configureRepositoryHarmonyTasks(repository: File, enabled: Boolean, application: Boolean) {
+internal fun Project.configureRepositoryHarmonyTasks(repository: File, enabled: Boolean, application: Boolean, deviceTarget: String?) {
     if (path == ":") {
         registerHarmonyGradle("prepareHarmonySources", repository, repository.resolve("open-harmony"), "syncUpstream") {
             group = "build"
@@ -34,8 +34,9 @@ internal fun Project.configureRepositoryHarmonyTasks(repository: File, enabled: 
         HarmonyApplicationTasks.SignRelease to "Assemble and sign an OpenHarmony release HAP",
     ))
     for ((name, details) in operations) {
-        registerHarmonyGradle(name, repository, workspace, "$path:$name") {
-            group = "build"
+        val deploy = name == HarmonyApplicationTasks.InstallRunDebug || name == HarmonyApplicationTasks.InstallRunRelease
+        registerHarmonyGradle(name, repository, workspace, "$path:$name", deviceTarget = deviceTarget.takeIf { deploy }) {
+            group = if (deploy) "application" else "build"
             description = details
             dependsOn(prepare)
         }

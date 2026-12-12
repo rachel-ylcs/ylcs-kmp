@@ -26,7 +26,6 @@ class HarmonyApplicationPlugin : Plugin<Project> {
         }
         val directory = shared.get("rachel.harmony.directory") as File
         val signingDirectory = directory.parentFile.harmonySigningDirectory()
-        val useLocalSigning = signingDirectory.resolve("harmonyKey.p12").isFile
         val application = project.extensions.create("harmonyApplication", HarmonyApplication::class.java)
         application.sources.convention(project.layout.projectDirectory.dir("hap"))
         project.configureHarmonyHapDefaults(sdkVersions)
@@ -90,10 +89,7 @@ class HarmonyApplicationPlugin : Plugin<Project> {
             project.tasks.register<RunHarmonyHap>(names.second) {
                 group = "application"
                 description = "Install and run the $mode HAP on the configured OpenHarmony device"
-                val runtime = project.providers.gradleProperty("harmony.runtimeOS").orElse("OpenHarmony")
-                doFirst { check(useLocalSigning || runtime.get() == "OpenHarmony") { "The emulator test signature requires an OpenHarmony HAP" } }
-                configureRunHarmonyHap(project, assemble, application.sources, mode)
-                if (useLocalSigning) personalSignedHap.set(sign.flatMap { it.signedHap })
+                configureRunHarmonyHap(project, sign, application.sources)
             }
             assemble
         }

@@ -140,7 +140,7 @@ SDK 通过 `repository.rachel.harmony` 配置，当前共享配置位于 [SDK �
 | 编译并链接应用的 ARM64 共享库 | `:ylcs-app:harmony-app:linkDebugSharedOhosArm64` 或 `:ylcs-app:harmony-app:linkReleaseSharedOhosArm64` |
 | 手动准备 DevEco 工程的原生库、桥接源码和资源 | `:ylcs-app:harmony-app:prepareDevEcoProject` |
 | 生成无签名 HAP | `:ylcs-app:harmony-app:assembleOhosArm64Debug` 或 `:ylcs-app:harmony-app:assembleOhosArm64Release` |
-| 安装并启动 OpenHarmony QEMU 上的应用 | `:ylcs-app:harmony-app:runOhosArm64Debug` 或 `:ylcs-app:harmony-app:runOhosArm64Release` |
+| 在已连接的鸿蒙设备上安装并启动应用 | `:ylcs-app:harmony-app:harmonyRunDebug` 或 `:ylcs-app:harmony-app:harmonyRunRelease` |
 | 使用指定的开发或发布凭据生成签名 HAP | `:ylcs-app:harmony-app:signOhosArm64Debug` 或 `:ylcs-app:harmony-app:signOhosArm64Release` |
 | 在宿主机上运行共享逻辑的单元测试 | `:ylcs-module:core:harmonyHostTest` |
 
@@ -168,11 +168,11 @@ DevEco Studio 直接打开 [`ylcs-app/harmony-app/hap`](ylcs-app/harmony-app/hap
 
 音效、音频、音乐和视频走系统原生 AVPlayer，业务模块可以直接使用现有的 `SoundPlayer`、`buildAudioPlayer`、`buildMusicPlayer` 和 `buildVideoController`。音乐队列、切歌和播放模式复用 `CommonMusicPlayer`。视频解码后的画面进入 Compose 画布，并使用现有播放器控件。播放网络媒体时，在 HAP 的 `module.json5` 声明 `ohos.permission.INTERNET`。前台播放无需添加 ArkTS 媒体宿主。后台长时任务和系统媒体中心由应用的 AVSession 集成管理。
 
-运行 QEMU 时传入 `-Pharmony.target=127.0.0.1:15555`，也可以用 `-Pharmony.emulatorLauncher=<绝对路径>` 在设备未上线时执行本机启动器。打包使用 DevEco Command Line Tools，可通过 `DEVECO_COMMAND_LINE_TOOLS_HOME` 指向安装目录。已启用 Desktop 和 Harmony 的模块可以在 `src/harmonyHostTest/kotlin` 添加宿主 JVM 测试，任务也运行原有 Desktop 的公共测试集。鸿蒙专用 `actual`、cinterop 和 ARM64 运行时行为需要在鸿蒙环境验证。
+部署前先在 DevEco Studio 中准备好 ARM64 设备，并用 `hdc list targets -v` 查连接标识。可在根 `settings.gradle.kts` 的 `repository { rachel { harmony { ... } } }` 内设置 `deviceTarget`。命令行 `-Pharmony.target=<连接标识>` 可覆盖这个值。未指定目标时，只有一个在线设备才会自动选中。运行任务将已签名的 HAP 覆盖安装并启动应用。打包使用 DevEco Command Line Tools，可通过 `DEVECO_COMMAND_LINE_TOOLS_HOME` 指向安装目录。已启用 Desktop 和 Harmony 的模块可以在 `src/harmonyHostTest/kotlin` 添加宿主 JVM 测试，任务也运行原有 Desktop 的公共测试集。鸿蒙专用 `actual`、cinterop 和 ARM64 运行时行为需要在鸿蒙环境验证。
 
-平台任务将构建产物写入 `gradle/harmony/build/`。`KotlinMultiplatformTemplate` 提供业务层的 `harmonyRunDebug`、`harmonyRunRelease` 和 `harmonyPublish`。发现 `ylcs-app/config/secret/harmonyKey.p12` 时，本地 Gradle 运行任务使用对应模式的签名，`harmonyPublish` 默认将签名 Release HAP 复制到 `outputs/`。用 `-Pharmony.signRelease=false` 可发布无签名 HAP，GitHub 的打包流程也显式使用这个选项。
+平台任务将构建产物写入 `gradle/harmony/build/`。`KotlinMultiplatformTemplate` 提供业务层的 `harmonyRunDebug`、`harmonyRunRelease` 和 `harmonyPublish`。部署任务使用对应模式的签名。`harmonyPublish` 根据发布签名配置选择 Release HAP 并复制到 `outputs/`。GitHub 打包流程显式使用 `-Pharmony.signRelease=false` 发布无签名 HAP。
 
-华为 HarmonyOS 真机签名可以在 DevEco Studio 选择 **Build → Generate Key and CSR**，生成自己的 `.p12` 私钥库和 `.csr` 请求。在 AppGallery Connect 申请对应的 `.cer` 证书及 `.p7b` Profile。调试 Profile 需要覆盖设备 UDID，并与包名和调试证书匹配。通过受信渠道分发时应选用对应的发布证书和 Profile。仓库的签名任务从环境变量读取 `HARMONY_DEBUG_` 或 `HARMONY_RELEASE_` 前缀加 `KEYSTORE`、`CERTIFICATE`、`PROFILE`、`KEY_ALIAS`、`STORE_PASSWORD`、`KEY_PASSWORD`。签名文件可保存在仓库外，前三项填文件绝对路径。OpenHarmony QEMU 运行任务使用该测试镜像信任的 SDK 测试签名。 [华为手动签名文档](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-signing-manual/)
+华为 HarmonyOS 调试签名可以在 DevEco Studio 选择 **Build → Generate Key and CSR**，生成自己的 `.p12` 私钥库和 `.csr` 请求。在 AppGallery Connect 申请对应的 `.cer` 证书及 `.p7b` Profile。调试 Profile 需要覆盖设备 UDID，并与包名和调试证书匹配。通过受信渠道分发时应选用对应的发布证书和 Profile。仓库的签名任务从环境变量读取 `HARMONY_DEBUG_` 或 `HARMONY_RELEASE_` 前缀加 `KEYSTORE`、`CERTIFICATE`、`PROFILE`、`KEY_ALIAS`、`STORE_PASSWORD`、`KEY_PASSWORD`。签名文件可保存在仓库外，前三项填文件绝对路径。 [华为手动签名文档](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-signing-manual/)
 
 使用华为 DevEco SDK 打包商业 HarmonyOS 产品时，可给打包或签名任务加上 `-Pharmony.runtimeOS=HarmonyOS`。签名验收需要使用与包名匹配的证书、Profile 和真机。 [DevEco 产品配置](https://developer.huawei.com/consumer/en/doc/doccenter-deveco-studio/ide-hvigor-build-profile-app/)
 
