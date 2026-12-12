@@ -3,6 +3,7 @@ package love.yinlin.repository.openharmony
 import love.yinlin.gradle.BuildDefaults
 import love.yinlin.gradle.HarmonyApplication
 import love.yinlin.gradle.HarmonyApplicationTasks
+import love.yinlin.repository.RepositoryVersions
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.artifacts.ProjectDependency
@@ -39,6 +40,9 @@ class HarmonyApplicationPlugin : Plugin<Project> {
         }
         project.tasks.withType(BuildHarmonyHap::class.java).configureEach {
             sources.set(application.sources)
+            versionName.set(RepositoryVersions.current)
+            versionCode.set(RepositoryVersions.code)
+            runtimeOS.convention(project.providers.gradleProperty("harmony.runtimeOS").orElse("HarmonyOS"))
             composeResources.set(application.composeResources)
             composeAbility.fileProvider(arktsSource(":ylcs-module:compose:app", "ylcs-module/compose/app/src/harmonyMain/arkts/ComposeAbility.ets"))
             harmonyWindowHost.fileProvider(arktsSource(":ylcs-module:compose:app", "ylcs-module/compose/app/src/harmonyMain/arkts/HarmonyWindowHost.ets"))
@@ -46,9 +50,7 @@ class HarmonyApplicationPlugin : Plugin<Project> {
             platformViewOverlay.fileProvider(arktsSource(":ylcs-module:compose:platform-view", platformViewSource)
                 .orElse(arktsSource(":ylcs-module:compose:components:webview", platformViewSource)))
             webViewOverlay.fileProvider(arktsSource(":ylcs-module:compose:components:webview", "ylcs-module/compose/components/webview/src/harmonyMain/arkts/HarmonyWebViewOverlay.ets"))
-            qrcodeScanKit.fileProvider(runtimeOS.filter { it == "HarmonyOS" }.flatMap {
-                arktsSource(":ylcs-module:compose:components:qrcode", "ylcs-module/compose/components/qrcode/src/harmonyMain/arkts/HarmonyQrcodeScanKit.ets")
-            })
+            qrcodeScanKit.fileProvider(arktsSource(":ylcs-module:compose:components:qrcode", "ylcs-module/compose/components/qrcode/src/harmonyMain/arkts/HarmonyQrcodeScanKit.ets"))
             napiModule.set(application.napiModule)
             napiSource.set(application.napiModule.map { "entry/src/main/cpp/$it.c" })
         }
@@ -71,7 +73,7 @@ class HarmonyApplicationPlugin : Plugin<Project> {
             val mode = type.name.lowercase()
             val assemble = project.tasks.register<BuildHarmonyHap>(names.first) {
                 group = "build"
-                description = "Package the $mode OpenHarmony ARM64 shared library as a HAP"
+                description = "Package the $mode HarmonyOS ARM64 shared library as a HAP"
                 buildMode.set(mode)
                 val path = if (type == NativeBuildType.DEBUG) "hap" else "hap/release"
                 outputHap.set(project.layout.buildDirectory.file("$path/${project.name}-unsigned.hap"))
@@ -88,7 +90,7 @@ class HarmonyApplicationPlugin : Plugin<Project> {
             }
             project.tasks.register<RunHarmonyHap>(names.second) {
                 group = "application"
-                description = "Install and run the $mode HAP on the configured OpenHarmony device"
+                description = "Install and run the $mode HAP on the configured HarmonyOS device"
                 configureRunHarmonyHap(project, sign, application.sources)
             }
             assemble

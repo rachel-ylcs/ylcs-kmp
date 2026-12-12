@@ -38,4 +38,5 @@ class HarmonyDistribution(
     val releaseTask: String,
     val releaseHap: Provider<RegularFile>,
     val outputDirectory: Directory,
+    val fileName: String,
 )

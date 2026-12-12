@@ -13,7 +13,7 @@ Rachel 使用根版本目录同时选择两套移植的上游版本，下载的�
 
 Native Compose 可以随根 Gradle Sync 准备上游，也可以运行 `./gradlew -p build-logic :repository-conventions:prepareNativeSources`。鸿蒙应用和库的任务会自动准备上游，也可以单独运行 `./gradlew prepareHarmonySources`。Windows 使用 `gradlew.bat`。
 
-每套移植通过四个 `verification` 工程核对项目依赖、Maven 发布与消费、Dokka。鸿蒙应用通过统一模板提供 `harmonyRunDebug`、`harmonyRunRelease` 和 `harmonyPublish`，显式 Ability 入口和 HAP 配置留在应用模块。
+每套移植通过四个 `verification` 工程核对项目依赖、Maven 发布与消费、Dokka。鸿蒙应用提供 `runOhosArm64Debug`、`runOhosArm64Release` 和 `harmonyPublish`，显式 Ability 入口和 HAP 配置留在应用模块。
 
 DevEco Studio 直接打开 `ylcs-app/harmony-app/hap`。构建时，Hvigor 会先调用 Gradle 准备当前模式的 Kotlin 原生库、桥接源码和 Compose 资源，再从这个源码工程打包。
 

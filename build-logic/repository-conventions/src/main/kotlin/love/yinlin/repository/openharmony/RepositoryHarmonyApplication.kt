@@ -26,12 +26,12 @@ internal fun Project.configureRepositoryHarmonyTasks(repository: File, enabled: 
         HarmonyApplicationTasks.PrepareDevEco to "Prepare the source DevEco Studio project for local builds",
         HarmonyApplicationTasks.LinkDebug to "Compile and link the OpenHarmony debug shared library",
         HarmonyApplicationTasks.LinkRelease to "Compile and link the OpenHarmony release shared library",
-        HarmonyApplicationTasks.AssembleDebug to "Assemble an unsigned OpenHarmony debug HAP",
-        HarmonyApplicationTasks.AssembleRelease to "Assemble an unsigned OpenHarmony release HAP",
-        HarmonyApplicationTasks.InstallRunDebug to "Install and run the OpenHarmony debug HAP",
-        HarmonyApplicationTasks.InstallRunRelease to "Install and run the OpenHarmony release HAP",
-        HarmonyApplicationTasks.SignDebug to "Assemble and sign an OpenHarmony debug HAP",
-        HarmonyApplicationTasks.SignRelease to "Assemble and sign an OpenHarmony release HAP",
+        HarmonyApplicationTasks.AssembleDebug to "Assemble an unsigned HarmonyOS debug HAP",
+        HarmonyApplicationTasks.AssembleRelease to "Assemble an unsigned HarmonyOS release HAP",
+        HarmonyApplicationTasks.InstallRunDebug to "Install and run the HarmonyOS debug HAP",
+        HarmonyApplicationTasks.InstallRunRelease to "Install and run the HarmonyOS release HAP",
+        HarmonyApplicationTasks.SignDebug to "Assemble and sign a HarmonyOS debug HAP",
+        HarmonyApplicationTasks.SignRelease to "Assemble and sign a HarmonyOS release HAP",
     ))
     for ((name, details) in operations) {
         val deploy = name == HarmonyApplicationTasks.InstallRunDebug || name == HarmonyApplicationTasks.InstallRunRelease
@@ -43,9 +43,10 @@ internal fun Project.configureRepositoryHarmonyTasks(repository: File, enabled: 
     }
 }
 
-internal fun Project.configureRepositoryHarmonyDistribution(repository: File) {
+internal fun Project.configureRepositoryHarmonyDistribution(repository: File, fileName: String) {
     val signed = providers.gradleProperty("harmony.signRelease").map(String::toBoolean).getOrElse(
-        repository.harmonySigningDirectory().resolve("harmonyKey.p12").isFile,
+        providers.environmentVariable("HARMONY_RELEASE_KEYSTORE").orNull?.isNotBlank() == true ||
+            repository.harmonySigningDirectory().resolve("harmonyKey.p12").isFile,
     )
     val suffix = if (signed) "signed" else "unsigned"
     val relative = path.removePrefix(":").replace(':', '/')
@@ -54,5 +55,6 @@ internal fun Project.configureRepositoryHarmonyDistribution(repository: File) {
         if (signed) HarmonyApplicationTasks.SignRelease else HarmonyApplicationTasks.AssembleRelease,
         layout.file(providers.provider { artifact }),
         layout.projectDirectory.dir(repository.resolve("outputs").path),
+        fileName,
     ))
 }

@@ -144,7 +144,7 @@ internal class ConfigureRepository(
             val harmonyApplication = harmonyModule && target.layout.projectDirectory.dir("hap/entry").asFile.isDirectory
             target.configureRepositoryHarmonyTasks(root, harmonyModule, harmonyApplication, defaults.harmony.deviceTarget)
             if (harmonyApplication) {
-                target.configureRepositoryHarmonyDistribution(root)
+                target.configureRepositoryHarmonyDistribution(root, "[HarmonyOS]${app.displayName}${configuration.versionName}.hap")
             }
         }
         val directory = target.objects.directoryProperty().fileValue(root).get()

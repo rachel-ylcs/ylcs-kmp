@@ -27,15 +27,6 @@ xcuserdata/
 # DevEco Studio
 **/.hvigor/
 **/oh_modules/
-/ylcs-app/harmony-app/hap/entry/oh-package-lock.json5
-/ylcs-app/harmony-app/hap/entry/libs/arm64-v8a/libc++_shared.so
-/ylcs-app/harmony-app/hap/entry/libs/arm64-v8a/libharmony_app.so
-/ylcs-app/harmony-app/hap/entry/libs/arm64-v8a/libharmony_app_napi.so
-/ylcs-app/harmony-app/hap/entry/src/main/ets/rachel/ComposeAbility.ets
-/ylcs-app/harmony-app/hap/entry/src/main/ets/rachel/HarmonyWindowHost.ets
-/ylcs-app/harmony-app/hap/entry/src/main/ets/rachel/HarmonyPlatformViewOverlay.ets
-/ylcs-app/harmony-app/hap/entry/src/main/ets/rachel/HarmonyWebViewOverlay.ets
-/ylcs-app/harmony-app/hap/entry/src/main/resources/rawfile/composeResources/
 
 # native
 /vendor/

@@ -400,11 +400,15 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
                     group = "application"
                     dependsOn(HarmonyApplicationTasks.InstallRunRelease)
                 }
-                tasks.register(HarmonyApplicationTasks.Publish, org.gradle.api.tasks.Copy::class.java) {
+                ArtifactExports(this).copy(
+                    HarmonyApplicationTasks.Publish,
+                    distribution.releaseHap,
+                    distribution.outputDirectory,
+                    distribution.fileName,
+                    "发布鸿蒙端安装包",
+                ).configure {
                     group = "distribution"
                     dependsOn(distribution.releaseTask)
-                    from(distribution.releaseHap)
-                    into(distribution.outputDirectory)
                 }
             }
         }

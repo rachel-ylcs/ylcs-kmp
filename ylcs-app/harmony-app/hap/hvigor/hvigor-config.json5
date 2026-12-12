@@ -1,4 +1,7 @@
 {
     "modelVersion": "6.26.22",
-    "dependencies": {}
+    "dependencies": {},
+    "properties": {
+        "ohos.pack.compressLevel": "ultimate"
+    }
 }

@@ -129,7 +129,7 @@ adaptations {
 
 鸿蒙应用沿用同一模板，在自己的 `hap/` 下维护清单、ArkTS 页面和显式的 Ability 入口。模板打包时提供 `ComposeAbility`，应用的 `EntryAbility.ets` 继承它，并在 `module.json5` 中声明。Compose 内容在 Kotlin 中通过场景的 `setContent` 接入，应用可继续声明自己的 Ability。应用入口可参考 [harmony-app](ylcs-app/harmony-app/)。
 
-SDK 通过 `repository.rachel.harmony` 配置，当前共享配置位于 [SDK 设置](open-harmony/gradle/sdk.settings.gradle.kts)，使用 API 26 编译并作为目标，最低声明 API 23。模拟器验收使用 API 26 ARM64。
+SDK 通过 `repository.rachel.harmony` 配置，当前共享配置位于 [SDK 设置](open-harmony/gradle/sdk.settings.gradle.kts)，使用 API 26 编译并作为目标，最低声明 API 23。
 
 从仓库根目录运行 Gradle。Windows 使用 `gradlew.bat`，其他系统使用 `./gradlew`。
 
@@ -140,11 +140,14 @@ SDK 通过 `repository.rachel.harmony` 配置，当前共享配置位于 [SDK �
 | 编译并链接应用的 ARM64 共享库 | `:ylcs-app:harmony-app:linkDebugSharedOhosArm64` 或 `:ylcs-app:harmony-app:linkReleaseSharedOhosArm64` |
 | 手动准备 DevEco 工程的原生库、桥接源码和资源 | `:ylcs-app:harmony-app:prepareDevEcoProject` |
 | 生成无签名 HAP | `:ylcs-app:harmony-app:assembleOhosArm64Debug` 或 `:ylcs-app:harmony-app:assembleOhosArm64Release` |
-| 在已连接的鸿蒙设备上安装并启动应用 | `:ylcs-app:harmony-app:harmonyRunDebug` 或 `:ylcs-app:harmony-app:harmonyRunRelease` |
+| 在已连接的鸿蒙设备上安装并启动应用 | `:ylcs-app:harmony-app:runOhosArm64Debug` 或 `:ylcs-app:harmony-app:runOhosArm64Release` |
 | 使用指定的开发或发布凭据生成签名 HAP | `:ylcs-app:harmony-app:signOhosArm64Debug` 或 `:ylcs-app:harmony-app:signOhosArm64Release` |
+| 将已签名 Release HAP 复制到 `outputs/` | `:ylcs-app:harmony-app:harmonyPublish -Pharmony.signRelease=true` |
 | 在宿主机上运行共享逻辑的单元测试 | `:ylcs-module:core:harmonyHostTest` |
 
 DevEco Studio 直接打开 [`ylcs-app/harmony-app/hap`](ylcs-app/harmony-app/hap/)，项目级 `build-profile.json5` 和 `entry` 都在这里。DevEco 构建前自动调用 `prepareDevEcoProject`，按当前构建模式准备 Kotlin 原生库和 Compose 资源。ArkTS 和 Ability 修改直接保存在该目录。Gradle 和 CI 从同一份工程配置准备隔离的打包目录，并根据 Gradle DSL 应用 SDK 设置。DevEco 工程里的 SDK/Hvigor 默认值用于直接导入，升级本地 DevEco 工具链时可相应更新。请把签名凭据保存在仓库外，提交工程配置前清除 IDE 写入的本地签名设置。
+
+`AppScope/app.json5` 管理包名 `love.yinlin.rachel`、名称、图标和 DevEco 直接构建使用的版本。直接在 DevEco 构建前，将其中的版本与根 `libs.versions.toml` 对齐。Gradle 打包时会从版本目录取值并写入打包工作目录。`entry/src/main/module.json5` 声明应用入口、支持的设备、权限和深层链接。桌面图标和 `rachel://yinlin.love/` 链接均由 `EntryAbility` 接收，链接会交给 Kotlin 的公共路由。
 
 #### 鸿蒙 Compose 入口
 
@@ -158,11 +161,11 @@ DevEco Studio 直接打开 [`ylcs-app/harmony-app/hap`](ylcs-app/harmony-app/hap
 #### 鸿蒙 Lottie、扫码和 WebView
 
 - **Lottie** 直接使用公共的 Compose API。鸿蒙和其他 Skiko 平台共用动画渲染实现。
-- **扫码** 使用具备 Scan Kit 的 HarmonyOS 设备。在应用的 Node-API 初始化函数调用 `installHarmonyQrcodeScanner(this, exports)`。在 ArkTS 入口导入 `HarmonyQrcodeScanKit`，调用原生导出的 `bindQrcodeScanKit(new HarmonyQrcodeScanKit())`。`QrcodeScanner` 使用系统扫码页面，传入的 `onData` 仍用于从图片识别。扫码需要当前 UIAbility 的 Context。OpenHarmony 构建仍可使用二维码生成 API。
+- **扫码** 使用具备 Scan Kit 的 HarmonyOS 设备。在应用的 Node-API 初始化函数调用 `installHarmonyQrcodeScanner(this, exports)`。在 ArkTS 入口导入 `HarmonyQrcodeScanKit`，调用原生导出的 `bindQrcodeScanKit(new HarmonyQrcodeScanKit())`。`QrcodeScanner` 使用系统扫码页面，传入的 `onData` 仍用于从图片识别。扫码需要当前 UIAbility 的 Context。
 - **PlatformView** 通过 `PlatformViewHost` 管理鸿蒙原生组件的挂载、更新和释放。鸿蒙组件实现 `HarmonyPlatformView`，接收 Compose 提供的布局和可见区域（VP），ArkTS 侧可通过 `HarmonyPlatformViewOverlay` 将 `ComponentContent` 挂载到当前窗口。ArkUI 负责组件区域内的触摸和输入焦点。嵌入组件位于 XComponent 上方，裁剪采用矩形边界。
 - **WebView** 在应用的 Node-API 初始化函数调用 `installHarmonyWebViewHost(this, exports)`。主窗口和子窗口创建 `new HarmonyWebViewOverlay(uiContext, surfaceOffset)`，用 XComponent 的 ID 调用 `bindWebViewHost(surfaceId, overlay)`。`surfaceOffset` 返回 XComponent 左上角在窗口中的 VP 坐标。页面退出时调用 `unbindWebViewHost(surfaceId, overlay)` 并关闭 overlay。前台 `WebView` 通过 `PlatformViewHost` 嵌入当前窗口。鸿蒙的 `HeadlessWebView` 是空实现。加载网络页面时，在应用的 `module.json5` 声明 `ohos.permission.INTERNET`。
 
-仓库内的 HAP 工程直接依赖对应模块时，打包和 DevEco 准备任务会把 ArkTS 文件放到 `entry/src/main/ets/rachel`。Scan Kit 文件仅随 `-Pharmony.runtimeOS=HarmonyOS` 准备。应用的原生模块类型声明需要与各绑定函数的参数一致。
+仓库内的 HAP 工程直接依赖对应模块时，打包和 DevEco 准备任务会把 ArkTS 文件放到 `entry/src/main/ets/rachel`。银临茶舍启动时注册 Scan Kit。应用的原生模块类型声明需要与各绑定函数的参数一致。
 
 #### 鸿蒙媒体播放
 
@@ -170,17 +173,19 @@ DevEco Studio 直接打开 [`ylcs-app/harmony-app/hap`](ylcs-app/harmony-app/hap
 
 部署前先在 DevEco Studio 中准备好 ARM64 设备，并用 `hdc list targets -v` 查连接标识。可在根 `settings.gradle.kts` 的 `repository { rachel { harmony { ... } } }` 内设置 `deviceTarget`。命令行 `-Pharmony.target=<连接标识>` 可覆盖这个值。未指定目标时，只有一个在线设备才会自动选中。运行任务将已签名的 HAP 覆盖安装并启动应用。打包使用 DevEco Command Line Tools，可通过 `DEVECO_COMMAND_LINE_TOOLS_HOME` 指向安装目录。已启用 Desktop 和 Harmony 的模块可以在 `src/harmonyHostTest/kotlin` 添加宿主 JVM 测试，任务也运行原有 Desktop 的公共测试集。鸿蒙专用 `actual`、cinterop 和 ARM64 运行时行为需要在鸿蒙环境验证。
 
-平台任务将构建产物写入 `gradle/harmony/build/`。`KotlinMultiplatformTemplate` 提供业务层的 `harmonyRunDebug`、`harmonyRunRelease` 和 `harmonyPublish`。部署任务使用对应模式的签名。`harmonyPublish` 根据发布签名配置选择 Release HAP 并复制到 `outputs/`。GitHub 打包流程显式使用 `-Pharmony.signRelease=false` 发布无签名 HAP。
+平台任务将 Debug 和 Release HAP 写入 `gradle/harmony/build/`。部署任务使用对应模式的签名。`harmonyPublish` 根据发布签名配置选择 Release HAP，并将其复制到 `outputs/`，文件名为 `[HarmonyOS]银临茶舍<版本号>.hap`。GitHub 打包流程使用 `-Pharmony.runtimeOS=HarmonyOS -Pharmony.signRelease=false`，直接上传该任务生成的无签名 HAP。
+
+银临茶舍的 HAP 在归档中压缩原生库，设备安装时将它们解压。Gradle 打包剥离打包副本中的调试符号，原始链接产物继续可用于符号化。DevEco Studio 的 Debug 准备任务保留调试符号，供本地原生调试使用。应用的 Kotlin/Native 共享库使用 RELR 压缩动态重定位记录。 [原生库打包配置](https://developer.huawei.com/consumer/en/doc/HarmonyOS-Guides/module-configuration-file/) · [华为 Native 优化指南](https://developer.huawei.com/consumer/en/doc/HarmonyOS-Guides/system-memory-manage-and-optimization/)
 
 华为 HarmonyOS 调试签名可以在 DevEco Studio 选择 **Build → Generate Key and CSR**，生成自己的 `.p12` 私钥库和 `.csr` 请求。在 AppGallery Connect 申请对应的 `.cer` 证书及 `.p7b` Profile。调试 Profile 需要覆盖设备 UDID，并与包名和调试证书匹配。通过受信渠道分发时应选用对应的发布证书和 Profile。仓库的签名任务从环境变量读取 `HARMONY_DEBUG_` 或 `HARMONY_RELEASE_` 前缀加 `KEYSTORE`、`CERTIFICATE`、`PROFILE`、`KEY_ALIAS`、`STORE_PASSWORD`、`KEY_PASSWORD`。签名文件可保存在仓库外，前三项填文件绝对路径。 [华为手动签名文档](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-signing-manual/)
 
-使用华为 DevEco SDK 打包商业 HarmonyOS 产品时，可给打包或签名任务加上 `-Pharmony.runtimeOS=HarmonyOS`。签名验收需要使用与包名匹配的证书、Profile 和真机。 [DevEco 产品配置](https://developer.huawei.com/consumer/en/doc/doccenter-deveco-studio/ide-hvigor-build-profile-app/)
+`harmony-app` 面向 HarmonyOS 手机。本地和 CI 打包均使用包含 `@kit.ScanKit` 的华为 DevEco SDK，产品的编译版本取自该 SDK 的平台版本。签名验收需要使用与包名匹配的证书、Profile 和真机。提交到 AppGallery Connect 时按平台要求准备 APP Pack 和商店材料。 [鸿蒙模块配置](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/module-configuration-file/) · [AppGallery 发布准备](https://developer.huawei.com/consumer/en/doc/app/agc-help-release-app-prepare-0000002306311921/)
 
 本地 Gradle 签名默认查找 `ylcs-app/config/secret/harmonyKey.p12`，调试和发布材料分别为 `harmonyDebug.cer`、`harmonyDebug.p7b` 和 `harmonyRelease.cer`、`harmonyRelease.p7b`。环境变量可以覆盖文件位置，别名和密码继续通过环境变量传递。DevEco Studio 的手动签名可选择同一个密钥库。DevEco 写入的密文密码使用密钥库旁的 `material` 目录解密，使用该配置时需保留此目录。
 
-`prepareDevEcoProject` 会在 `vendor/open-harmony/deveco-sdk` 建立对应 OpenHarmony SDK 版本的目录入口，并在 `hap/local.properties` 缺少 `sdk.dir` 时写入此路径。`local.properties` 和 SDK 入口都由 Git 忽略。
+`prepareDevEcoProject` 使用仓库配置的 Native SDK 生成原生库和桥接文件，DevEco Studio 使用其 HarmonyOS SDK 编译 ArkTS 并打包。
 
-GitHub 的 `build.yml` 只需要鸿蒙 Native SDK 来链接 Debug 共享库。`release_harmony.yml` 打包需要另外设置仓库变量 `HARMONY_COMMAND_LINE_TOOLS_URL` 和 `HARMONY_COMMAND_LINE_TOOLS_SHA256`，指向同版本的官方 DevEco Linux Command Line Tools 归档及散列。
+GitHub 的 `build.yml` 只需要鸿蒙 Native SDK 来链接 Debug 共享库。`release_harmony.yml` 打包需要另外设置仓库变量 `HARMONY_COMMAND_LINE_TOOLS_URL` 和 `HARMONY_COMMAND_LINE_TOOLS_SHA256`，指向包含同 API 级别 HarmonyOS SDK 和 Scan Kit 的官方 DevEco Linux Command Line Tools 归档及散列。
 
 工具链准备完成后，根工程的 IDEA Sync 会把 `gradle/harmony` 作为 included build 导入。该构建用真实 `ohosArm64` 编译模型提供自有模块的 `harmonyMain`、`harmonyTest` 和第三方适配源码。也可以在独立窗口导入 `gradle/harmony`。只查看第三方适配时可以使用 `open-harmony/workspace`。自有模块的鸿蒙源码分析、ARM64 编译和 HAP 打包都依赖该工具链。
 

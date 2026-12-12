@@ -76,7 +76,7 @@ class BuildDefaults : Serializable {
 
     class Android : Serializable {
         var minSdk: Int = 26
-        var compileSdk: Pair<Int, Int> = 37 to 1
+        var compileSdk: Pair<Int, Int> = 37 to 2
         var targetSdk: Int = 37
         var ndkAbi: List<String> = emptyList()
         var ndkVersion: String = ""

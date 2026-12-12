@@ -10,8 +10,9 @@ export class HarmonyQrcodeScanKit {
             const result = await scanBarcode.startScanForResult(context, this.options);
             return result.originalValue;
         } catch (error) {
-            if ((error as BusinessError).code === scanCore.ScanErrorCode.SCAN_SERVICE_CANCELED) return '';
-            throw error;
+            const failure = error as BusinessError;
+            if (failure.code === scanCore.ScanErrorCode.SCAN_SERVICE_CANCELED) return '';
+            throw new Error(failure.message);
         }
     }
 

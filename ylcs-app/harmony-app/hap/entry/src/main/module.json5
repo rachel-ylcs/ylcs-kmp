@@ -3,8 +3,10 @@
         "name": "entry",
         "type": "entry",
         "mainElement": "EntryAbility",
-        "deviceTypes": ["default"],
+        "deviceTypes": ["phone"],
         "deliveryWithInstall": true,
+        "compressNativeLibs": true,
+        "extractNativeLibs": true,
         "requestPermissions": [{ "name": "ohos.permission.INTERNET" }],
         "pages": "$profile:main_pages",
         "abilities": [
@@ -20,6 +22,11 @@
                     {
                         "entities": ["entity.system.home"],
                         "actions": ["ohos.want.action.home"]
+                    },
+                    {
+                        "entities": ["entity.system.browsable"],
+                        "actions": ["ohos.want.action.viewData"],
+                        "uris": [{"scheme": "rachel", "host": "yinlin.love"}]
                     }
                 ]
             }

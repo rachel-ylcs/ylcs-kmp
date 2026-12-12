@@ -8,7 +8,7 @@ inputs:
     description: Install DevEco tools for HAP packaging
     default: 'false'
   tools-url:
-    description: Official DevEco Linux command-line tools archive URL
+    description: Official DevEco Linux command-line tools archive URL with the HarmonyOS SDK
     default: ''
   tools-sha256:
     description: SHA-256 of the DevEco tools archive
@@ -59,6 +59,10 @@ runs:
       unzip -q "$directory/tools.zip" -d "$directory"
       tools="$directory/command-line-tools"
       test -f "$tools/bin/hvigorw" && test -f "$tools/bin/ohpm"
+      if [[ ! -f "$tools/sdk/default/sdk-pkg.json" || ! -f "$tools/sdk/default/hms/ets/kits/@kit.ScanKit.d.ts" ]]; then
+        echo 'HAP packaging requires the HarmonyOS DevEco SDK with Scan Kit. Update HARMONY_COMMAND_LINE_TOOLS_URL and HARMONY_COMMAND_LINE_TOOLS_SHA256.' >&2
+        exit 1
+      fi
       chmod +x "$tools/bin/hvigorw" "$tools/bin/ohpm"
       echo "DEVECO_COMMAND_LINE_TOOLS_HOME=$tools" >> "$GITHUB_ENV"
   - uses: actions/cache/restore@v6
