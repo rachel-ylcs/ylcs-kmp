@@ -9,6 +9,7 @@ data class MysqlConfig(
     val name: String = "mysql",
     val username: String = "root",
     val password: String = "",
+    val timezone: MysqlTimezone = MysqlTimezone.Default,
     val maxPoolSize: Int = 10,
     val idleTimeout: Long = 30000L,
     val maxLifetime: Long = 1800000L,

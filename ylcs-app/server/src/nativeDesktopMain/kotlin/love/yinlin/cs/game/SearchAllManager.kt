@@ -53,7 +53,7 @@ class SearchAllManager : SpeedGameManager() {
 
     override suspend fun generateResult(details: GameDetails, record: GameRecord, userAnswer: JsonElement, submittedAt: Long): GameResult {
         (val threshold, val timeLimit) = details.info.to<SAInfo>()
-        val startTime = DateEx.Formatter.standardDateTime.parse(record.ts)!!.toInstant(TimeZone.UTC).toEpochMilliseconds()
+        val startTime = DateEx.Formatter.standardDateTime.parse(record.ts)!!.toInstant(TimeZone.of("Asia/Shanghai")).toEpochMilliseconds()
         val duration = ((submittedAt - startTime).coerceAtLeast(0L) / 1000).toInt()
         val saResult = verifyAnswer(details.answer, userAnswer, duration)
         val isCompleted = saResult.correctCount.toFloat() / saResult.totalCount >= threshold && duration <= timeLimit

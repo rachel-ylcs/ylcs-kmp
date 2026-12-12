@@ -21,20 +21,28 @@ class MysqlService(scope: APIScope) : ServerService(scope) {
     internal var client: MySQL? = null
 
     override suspend fun onStart() {
-        val mysqlConfig: MysqlConfig = catchingNull {
-            scope.engine.config[name]!!.to()
-        } ?: MysqlConfig()
+        (
+            val host,
+            val port,
+            val database = name,
+            val username,
+            val password,
+            val timezone,
+            val maxPoolSize,
+            val idleTimeout,
+            val maxLifetime
+        ) = catchingNull { scope.engine.config[name]!!.to() } ?: MysqlConfig()
 
         val logger = scope.logger
 
         client = MySQL(
-            url = "mysql://${mysqlConfig.host}:${mysqlConfig.port}/${mysqlConfig.name}",
-            username = mysqlConfig.username,
-            password = mysqlConfig.password,
+            url = "mysql://$host:$port/$database?timezone=${timezone.urlEncoded}",
+            username = username,
+            password = password,
             options = ConnectionPool.Options.Builder()
-                .maxConnections(mysqlConfig.maxPoolSize)
-                .idleTimeout(mysqlConfig.idleTimeout.milliseconds)
-                .maxLifetime(mysqlConfig.maxLifetime.milliseconds)
+                .maxConnections(maxPoolSize)
+                .idleTimeout(idleTimeout.milliseconds)
+                .maxLifetime(maxLifetime.milliseconds)
                 .build()
         )
 
