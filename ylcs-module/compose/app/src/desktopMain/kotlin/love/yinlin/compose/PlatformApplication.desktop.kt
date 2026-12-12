@@ -47,7 +47,7 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
     constructor(self: BaseLazyReference<A>) : this(self, PlatformContext.Instance)
 
     @Composable
-    protected open fun BeginContent() {}
+    protected open fun OverlayContent() {}
 
     // compose渲染相关配置
 
@@ -194,8 +194,8 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
                             }
 
                             Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
-                                BeginContent()
                                 Content()
+                                OverlayContent()
                             }
                         }
                     }

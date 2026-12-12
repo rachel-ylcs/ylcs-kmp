@@ -1,5 +1,4 @@
 @file:OptIn(ExperimentalWasmJsInterop::class)
-package love.yinlin.data.common
 
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -12,13 +11,15 @@ private fun canPromptPwaInstall(): Boolean = js("window.rachelPwaInstall && wind
 private fun promptPwaInstall(): Unit = js("window.rachelPwaInstall.prompt()")
 
 @Stable
-internal actual object PWAInstallation {
+internal object PWAInstallation {
     private var canInstall by mutableStateOf(canPromptPwaInstall())
 
     init {
-        window.addEventListener("rachel-pwa-install-change", { canInstall = canPromptPwaInstall() })
+        window.addEventListener("rachel-pwa-install-change") {
+            canInstall = canPromptPwaInstall()
+        }
     }
 
-    actual val shouldSuggest: Boolean get() = shouldSuggestPwaInstall()
-    actual val installAction: (() -> Unit)? get() = if (canInstall) ::promptPwaInstall else null
+    val shouldSuggest: Boolean get() = shouldSuggestPwaInstall()
+    val installAction: (() -> Unit)? get() = if (canInstall) ::promptPwaInstall else null
 }

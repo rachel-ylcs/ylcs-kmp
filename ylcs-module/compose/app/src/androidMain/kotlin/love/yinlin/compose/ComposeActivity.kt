@@ -39,8 +39,8 @@ abstract class ComposeActivity : ComponentActivity() {
             instance.ComposedLayout {
                 Fixup.StatusBarAutoTheme(window, Theme.darkMode)
 
-                instance.BeginContent(this)
                 instance.Content()
+                instance.OverlayContent(this)
             }
         }
     }

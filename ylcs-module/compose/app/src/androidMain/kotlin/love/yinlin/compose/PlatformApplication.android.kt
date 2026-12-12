@@ -19,8 +19,7 @@ import love.yinlin.foundation.PlatformContext
 import love.yinlin.uri.ContentUri
 import love.yinlin.uri.ImplicitUri
 import love.yinlin.uri.Uri
-
-import android.net.Uri as AndroidUri
+import androidx.core.net.toUri
 
 @Stable
 actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual constructor(
@@ -41,7 +40,7 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
     }
 
     @Composable
-    open fun BeginContent(activity: ComposeActivity) {}
+    open fun OverlayContent(activity: ComposeActivity) {}
 
     open fun onIntent(intent: Intent) {}
 
@@ -54,7 +53,7 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
     }
 
     actual suspend fun openUri(uri: String): Boolean = catchingDefault(false) {
-        val intent = Intent(Intent.ACTION_VIEW, AndroidUri.parse(uri))
+        val intent = Intent(Intent.ACTION_VIEW, uri.toUri())
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         rawContext.startActivity(intent)
         true
@@ -63,6 +62,7 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
     actual suspend fun copyText(text: String): Boolean = catchingDefault(false) {
         val clipboard = rawContext.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         val clip = ClipData.newPlainText("", text)
+        @Suppress("UsePropertyAccessSyntax")
         clipboard.setPrimaryClip(clip)
         true
     }

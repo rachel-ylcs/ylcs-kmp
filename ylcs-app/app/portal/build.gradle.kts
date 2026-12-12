@@ -39,28 +39,6 @@ rachel {
                     projects.ylcsApp.app.world,
                 )
             }
-
-            clientMain(commonMain)
-
-            androidMain(clientMain)
-
-            desktopMain(clientMain)
-
-            iosMain(clientMain)
-
-            harmonyMain(clientMain)
-
-            windowsMain(clientMain)
-
-            linuxMain(clientMain)
-
-            macosMain(clientMain)
-
-            webMain(commonMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
         }
 
         actions {

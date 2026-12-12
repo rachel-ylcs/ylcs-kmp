@@ -1,7 +1,9 @@
 package love.yinlin
 
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
+import androidx.compose.ui.Modifier
 import love.yinlin.compose.screen.ScreenManager
 import love.yinlin.data.music.PlatformMusicType
 import love.yinlin.extension.then
@@ -17,7 +19,10 @@ abstract class RachelApplication(context: PlatformContext) : AbstractRachelAppli
 
     @Composable
     override fun Content() {
-        ScreenManager.Navigation<ScreenMain>(deeplink = this) {
+        ScreenManager.Navigation<ScreenMain>(
+            modifier = Modifier.fillMaxSize(),
+            deeplink = this
+        ) {
             // portal
             screen(::ScreenMain)
 

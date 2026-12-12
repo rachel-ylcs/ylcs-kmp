@@ -28,7 +28,7 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
     constructor(self: BaseLazyReference<A>) : this(self, PlatformContext.Instance)
 
     @Composable
-    protected open fun BeginContent() { }
+    protected open fun OverlayContent() { }
 
     protected open val enableAccessibility: Boolean = true
 
@@ -57,8 +57,8 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
                 }
             ) {
                 ComposedLayout {
-                    BeginContent()
                     Content()
+                    OverlayContent()
                 }
             }
         }, lifecycle::close)

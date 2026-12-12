@@ -24,18 +24,22 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
     constructor(self: BaseLazyReference<A>) : this(self, PlatformContext.Instance)
 
     @Composable
-    protected open fun BeginContent() {}
+    protected open fun OverlayContent() { }
 
     private val scope = MainScope()
 
-    fun buildUIViewController(): UIViewController = CMPUIViewController(
-        onViewLoad = { initPoolLater(scope) }
-    ) {
-        ComposedLayout {
-            BeginContent()
-            Content()
+    fun buildUIViewController(): UIViewController {
+        val cmpController = CMPUIViewController(
+            onViewLoad = { initPoolLater(scope) }
+        ) {
+            ComposedLayout {
+                Content()
+                OverlayContent()
+            }
         }
-    }.also { controller = it }
+        controller = cmpController
+        return cmpController
+    }
 
     fun run() = initApplication(scope = scope)
 
