@@ -3,7 +3,7 @@ package love.yinlin.foundation.compression
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 
-/** Snappy 原始块格式（含 varint 原始长度，非 Framed Snappy）。 */
+/** Snappy 原始块格式。 */
 class Snappy(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_LIMIT) : CompressionCodec {
     init {
         CompressionCodec.checkDecompressionLimit(maxDecompressedSize)
@@ -84,6 +84,7 @@ class Snappy(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSI
         val input = CompressionInput(data)
         val expectedSize = input.readVarInt()
         output.checkSize(expectedSize)
+        output.reserve(expectedSize)
         while (input.remaining > 0) {
             val tag = input.readByte()
             when (tag and 3) {

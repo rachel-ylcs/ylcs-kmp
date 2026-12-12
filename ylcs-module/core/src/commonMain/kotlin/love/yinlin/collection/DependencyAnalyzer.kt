@@ -1,7 +1,5 @@
 package love.yinlin.collection
 
-import love.yinlin.extension.then
-
 /**
  * 依赖分析器
  *
@@ -31,26 +29,26 @@ class DependencyAnalyzer<K : Any, V>(
     val dependenciesMap: Map<K, List<K>>
 
     init {
-        // 依赖图
-        val rawDependenciesMap = mutableMapOf<K, List<K>>()
-        // 入度表
-        val inDegree = mutableMapOf<K, Int>()
-        // 邻接表
-        val adjacencyList = mutableMapOf<K, MutableList<K>>()
         // 键值图
         val keyMap = items.associateBy(keyProvider)
+        val nodeCount = keyMap.size
+
+        // 依赖图、入度表、邻接表都按节点数预分配，避免反复扩容重哈希
+        val rawDependenciesMap = LinkedHashMap<K, List<K>>(nodeCount)
+        val inDegree = LinkedHashMap<K, Int>(nodeCount)
+        val adjacencyList = HashMap<K, MutableList<K>>(nodeCount)
 
         // 初始化入度表
         for ((key, value) in keyMap) {
-            // 过滤依赖
-            val filterDependencies = dependenciesProvider(value).asSequence()
-                .distinct() // 去重
-                .filter { it != key } // 排除自身依赖
-                .toList()
+            // 过滤依赖：排除自身依赖并去重，单个节点的依赖项通常很少，线性判重即可
+            val filterDependencies: MutableList<K> = []
+            for (dependentKey in dependenciesProvider(value)) {
+                if (dependentKey != key && dependentKey !in filterDependencies) filterDependencies += dependentKey
+            }
 
             // 判断是否存在未知依赖
-            filterDependencies.find { it !in keyMap }?.then { dependentKey ->
-                throw UnknownDependencyError(key.toString(), dependentKey.toString())
+            for (dependentKey in filterDependencies) {
+                if (dependentKey !in keyMap) throw UnknownDependencyError(key.toString(), dependentKey.toString())
             }
 
             rawDependenciesMap[key] = filterDependencies
@@ -59,8 +57,6 @@ class DependencyAnalyzer<K : Any, V>(
             for (dependentKey in filterDependencies) {
                 adjacencyList.getOrPut(dependentKey, ::mutableListOf).add(key)
             }
-
-            if (filterDependencies.isEmpty()) inDegree[key] = 0
         }
 
         // 初始化队列
@@ -69,22 +65,25 @@ class DependencyAnalyzer<K : Any, V>(
             if (degree == 0) queue += key
         }
 
-        val rawResult: MutableList<V> = []
+        val rawResult: MutableList<V> = ArrayList(nodeCount)
 
         // BFS
         while (queue.isNotEmpty()) {
             val currentKey = queue.removeAt(0)
             rawResult += keyMap[currentKey] ?: throw UnknownDependencyError(currentKey.toString(), "")
 
-            adjacencyList[currentKey]?.forEach { dependentKey ->
-                val updatedDegree = (inDegree[dependentKey] ?: 0) - 1
-                inDegree[dependentKey] = updatedDegree
-                if (updatedDegree == 0) queue += dependentKey
+            val dependents = adjacencyList[currentKey]
+            if (dependents != null) {
+                for (dependentKey in dependents) {
+                    val updatedDegree = (inDegree[dependentKey] ?: 0) - 1
+                    inDegree[dependentKey] = updatedDegree
+                    if (updatedDegree == 0) queue += dependentKey
+                }
             }
         }
 
         // 循环依赖
-        if (rawResult.size != keyMap.size) throw LoopDependencyError()
+        if (rawResult.size != nodeCount) throw LoopDependencyError()
 
         result = rawResult
         dependenciesMap = rawDependenciesMap

@@ -14,6 +14,13 @@ class SHA3(type: BitType = BitType.B256) : ByteDigest() {
 
     private companion object {
         val Rotations: IntArray = [0, 1, 62, 28, 27, 36, 44, 6, 55, 20, 3, 10, 43, 25, 39, 41, 45, 15, 21, 8, 18, 2, 61, 56, 14]
+
+        val Destinations: IntArray = IntArray(25) { source ->
+            val x = source % 5
+            val y = source / 5
+            y + 5 * ((2 * x + 3 * y) % 5)
+        }
+
         val Rounds: LongArray = [
             0x0000000000000001uL.toLong(), 0x0000000000008082uL.toLong(),
             0x800000000000808auL.toLong(), 0x8000000080008000uL.toLong(),
@@ -34,18 +41,19 @@ class SHA3(type: BitType = BitType.B256) : ByteDigest() {
         val rate: Int = (1600 - type.bits * 2) / 8
         val state = LongArray(25)
         val buffer: ByteArray = ByteArray(rate)
+        private val bufferIO = ByteArrayIO(buffer)
         private val columns = LongArray(5)
-        private val theta = LongArray(5)
         private val rotated = LongArray(25)
         var buffered = 0
 
         fun update(data: ByteArray, offset: Int = 0, length: Int = data.size - offset): Sha3Stream {
             require(offset >= 0 && length >= 0 && offset <= data.size - length)
+            val sourceIO = ByteArrayIO(data)
             var cursor = offset
             val end = offset + length
             while (cursor < end) {
                 if (buffered == 0 && end - cursor >= rate) {
-                    absorb(data, cursor)
+                    absorb(sourceIO, cursor)
                     cursor += rate
                     continue
                 }
@@ -55,7 +63,7 @@ class SHA3(type: BitType = BitType.B256) : ByteDigest() {
                 buffered += count
                 cursor += count
                 if (buffered == rate) {
-                    absorb(buffer)
+                    absorb(bufferIO, 0)
                     buffered = 0
                 }
             }
@@ -66,27 +74,51 @@ class SHA3(type: BitType = BitType.B256) : ByteDigest() {
             buffer.fill(0, buffered, rate)
             buffer[buffered] = 0x06
             buffer[rate - 1] = (buffer[rate - 1].toInt() xor 0x80).toByte()
-            absorb(buffer)
+            absorb(bufferIO, 0)
             return ByteArray(type.bits / 8) { index -> (state[index / 8] ushr ((index % 8) * 8)).toByte() }
         }
 
-        private fun absorb(block: ByteArray, offset: Int = 0) {
-            val blockIO = ByteArrayIO(block)
+        private fun absorb(block: ByteArrayIO, offset: Int) {
             for (index in 0 ..< rate / 8) {
-                state[index] = state[index] xor blockIO.readLong(offset + index * 8, Endian.LITTLE)
+                state[index] = state[index] xor block.readLong(offset + index * 8, Endian.LITTLE)
             }
             for (constant in Rounds) {
                 for (x in 0 .. 4) columns[x] = state[x] xor state[x + 5] xor state[x + 10] xor state[x + 15] xor state[x + 20]
-                for (x in 0 .. 4) theta[x] = columns[(x + 4) % 5] xor columns[(x + 1) % 5].rotateLeft(1)
-                for (y in 0 .. 4) for (x in 0 .. 4) state[x + 5 * y] = state[x + 5 * y] xor theta[x]
-                for (y in 0 .. 4) for (x in 0 .. 4) {
-                    rotated[y + 5 * ((2 * x + 3 * y) % 5)] = state[x + 5 * y].rotateLeft(Rotations[x + 5 * y])
-                }
+                val c0 = columns[0]
+                val c1 = columns[1]
+                val c2 = columns[2]
+                val c3 = columns[3]
+                val c4 = columns[4]
+                val t0 = c4 xor c1.rotateLeft(1)
+                val t1 = c0 xor c2.rotateLeft(1)
+                val t2 = c1 xor c3.rotateLeft(1)
+                val t3 = c2 xor c4.rotateLeft(1)
+                val t4 = c3 xor c0.rotateLeft(1)
                 for (y in 0 .. 4) {
-                    for (x in 0 .. 4) {
-                        state[x + 5 * y] = rotated[x + 5 * y] xor (rotated[(x + 1) % 5 + 5 * y].inv() and rotated[(x + 2) % 5 + 5 * y])
-                    }
+                    val base = y * 5
+                    state[base] = state[base] xor t0
+                    state[base + 1] = state[base + 1] xor t1
+                    state[base + 2] = state[base + 2] xor t2
+                    state[base + 3] = state[base + 3] xor t3
+                    state[base + 4] = state[base + 4] xor t4
                 }
+
+                for (index in 0 .. 24) rotated[Destinations[index]] = state[index].rotateLeft(Rotations[index])
+
+                for (y in 0 .. 4) {
+                    val base = y * 5
+                    val r0 = rotated[base]
+                    val r1 = rotated[base + 1]
+                    val r2 = rotated[base + 2]
+                    val r3 = rotated[base + 3]
+                    val r4 = rotated[base + 4]
+                    state[base] = r0 xor (r1.inv() and r2)
+                    state[base + 1] = r1 xor (r2.inv() and r3)
+                    state[base + 2] = r2 xor (r3.inv() and r4)
+                    state[base + 3] = r3 xor (r4.inv() and r0)
+                    state[base + 4] = r4 xor (r0.inv() and r1)
+                }
+
                 state[0] = state[0] xor constant
             }
         }
@@ -95,7 +127,6 @@ class SHA3(type: BitType = BitType.B256) : ByteDigest() {
             state.fill(0)
             buffer.fill(0)
             columns.fill(0)
-            theta.fill(0)
             rotated.fill(0)
             buffered = 0
             return this

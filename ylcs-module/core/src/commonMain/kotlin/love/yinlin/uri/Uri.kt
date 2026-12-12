@@ -1,7 +1,7 @@
 package love.yinlin.uri
 
 import kotlinx.serialization.Serializable
-import love.yinlin.encoding.convert
+import love.yinlin.encoding.convertStringToUTF8
 import love.yinlin.extension.catchingError
 import love.yinlin.extension.cleaning
 import love.yinlin.extension.then
@@ -17,22 +17,47 @@ data class Uri(
     fun encode(): String = encodeUri(toString())
 
     val params: Map<String, String> by lazy {
-        val map = mutableMapOf<String, String>()
-        val items = query?.split('&') ?: []
-        for (item in items) {
-            val key = item.substringBefore('=')
-            val value = item.substringAfter('=')
-            if (item.contains('=') && key.isNotEmpty()) map[key] = value
+        val source = query
+        val map = LinkedHashMap<String, String>(8)
+        if (source != null) {
+            val length = source.length
+            var position = 0
+            while (position <= length) {
+                var end = length
+                var separator = -1
+                var index = position
+                while (index < length) {
+                    val char = source[index]
+                    if (char == '&') {
+                        end = index
+                        break
+                    }
+                    if (char == '=' && separator < 0) separator = index
+                    index++
+                }
+                if (separator >= 0) {
+                    val key = source.substring(position, separator)
+                    if (key.isNotEmpty()) map[key] = source.substring(separator + 1, end)
+                }
+                position = end + 1
+            }
         }
         map
     }
 
     override fun toString(): String = buildString {
-        append("$scheme://")
+        append(scheme.name)
+        append("://")
         if (host != null) append(host)
-        if (port != null) append(":$port")
+        if (port != null) {
+            append(':')
+            append(port)
+        }
         if (path != null) append(path)
-        if (query != null) append("?$query")
+        if (query != null) {
+            append('?')
+            append(query)
+        }
     }
 
     companion object {
@@ -114,8 +139,8 @@ data class Uri(
         }
 
         fun encodeUri(str: String): String {
-            val encoded = StringBuilder()
             val oldLength: Int = str.length
+            val encoded = StringBuilder(oldLength + (oldLength shr 2) + 16)
             var current = 0
             while (current < oldLength) {
                 var nextToEncode = current
@@ -130,9 +155,22 @@ data class Uri(
                 current = nextToEncode
                 var nextAllowed = current + 1
                 while (nextAllowed < oldLength && !isAllowed(str[nextAllowed])) nextAllowed++
-                val toEncode = str.substring(current, nextAllowed)
-                catchingError {
-                    val bytes: ByteArray = toEncode.convert()
+                // ASCII 游程的 UTF-8 编码就是字符码本身，直接转义可以省掉子串和编码缓冲
+                var ascii = true
+                for (index in current ..< nextAllowed) {
+                    if (str[index].code >= 0x80) {
+                        ascii = false
+                        break
+                    }
+                }
+                if (ascii) {
+                    for (index in current ..< nextAllowed) {
+                        val code = str[index].code
+                        encoded.append('%').append(hexDigits[(code ushr 4) and 0xf]).append(hexDigits[code and 0xf])
+                    }
+                }
+                else catchingError {
+                    val bytes: ByteArray = convertStringToUTF8(str.substring(current, nextAllowed))
                     val bytesLength = bytes.size
                     for(i in 0 ..< bytesLength) {
                         encoded.append('%')
@@ -158,7 +196,7 @@ data class Uri(
                         }
                         '%' -> {
                             var hexValue: Byte = 0
-                            var vaild = true
+                            var valid = true
                             for (_ in 0 .. 1) {
                                 if (i >= length) {
                                     flushDecodingByteAccumulator(builder)
@@ -174,12 +212,12 @@ data class Uri(
                                 if (newDigit < 0) {
                                     flushDecodingByteAccumulator(builder)
                                     builder.append('\uFFFD')
-                                    vaild = false
+                                    valid = false
                                     break
                                 }
                                 hexValue = (hexValue * 0x10 + newDigit).toByte()
                             }
-                            if (vaild) writeByte(hexValue)
+                            if (valid) writeByte(hexValue)
                         }
                         else -> {
                             flushDecodingByteAccumulator(builder)

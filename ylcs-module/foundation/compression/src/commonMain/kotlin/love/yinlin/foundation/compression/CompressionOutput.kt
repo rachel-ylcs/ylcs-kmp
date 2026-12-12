@@ -1,7 +1,6 @@
 package love.yinlin.foundation.compression
 
 import love.yinlin.io.ByteArrayIO
-import love.yinlin.io.Endian
 
 internal class CompressionOutput private constructor(
     bytes: ByteArray,
@@ -23,6 +22,12 @@ internal class CompressionOutput private constructor(
         if (!growable && expected > bytes.size - start) throw CompressionOutputTooSmallException("Destination buffer is too small")
     }
 
+    fun reserve(expected: Int) {
+        if (!growable || expected <= bytes.size - start) return
+        val capacity = minOf(limit.toLong(), expected.toLong()).toInt()
+        if (capacity > bytes.size) io = ByteArrayIO(bytes.copyOf(capacity))
+    }
+
     private fun ensure(count: Int) {
         if (count < 0 || count > limit - size) throw CompressionOutputLimitExceededException("Output exceeds the configured limit")
         if (count > bytes.size - position) {
@@ -34,25 +39,35 @@ internal class CompressionOutput private constructor(
 
     fun writeByte(value: Int) {
         ensure(1)
-        io.writeByte(position++, value.toByte())
+        bytes[position++] = value.toByte()
     }
 
     fun writeShortLE(value: Int) {
         ensure(2)
-        io.writeShort(position, value.toShort(), Endian.LITTLE)
-        position += 2
+        val target = position
+        bytes[target] = value.toByte()
+        bytes[target + 1] = (value ushr 8).toByte()
+        position = target + 2
     }
 
     fun writeIntLE(value: Int) {
         ensure(4)
-        io.writeInt(position, value, Endian.LITTLE)
-        position += 4
+        val target = position
+        bytes[target] = value.toByte()
+        bytes[target + 1] = (value ushr 8).toByte()
+        bytes[target + 2] = (value ushr 16).toByte()
+        bytes[target + 3] = (value ushr 24).toByte()
+        position = target + 4
     }
 
     fun writeIntBE(value: Int) {
         ensure(4)
-        io.writeInt(position, value, Endian.BIG)
-        position += 4
+        val target = position
+        bytes[target] = (value ushr 24).toByte()
+        bytes[target + 1] = (value ushr 16).toByte()
+        bytes[target + 2] = (value ushr 8).toByte()
+        bytes[target + 3] = value.toByte()
+        position = target + 4
     }
 
     fun write(data: ByteArray, offset: Int, count: Int) {
@@ -67,7 +82,6 @@ internal class CompressionOutput private constructor(
         position += count
     }
 
-    // 重叠匹配按已生成的前缀倍增复制，避免逐字节处理长重复串。
     fun copyMatch(distance: Int, count: Int, historyStart: Int = 0) {
         if (distance <= 0 || distance > size - historyStart) throw CompressionInvalidDataException("Invalid match distance")
         ensure(count)

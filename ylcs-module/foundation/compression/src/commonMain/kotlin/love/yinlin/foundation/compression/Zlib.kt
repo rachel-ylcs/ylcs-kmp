@@ -1,6 +1,7 @@
 package love.yinlin.foundation.compression
 
 import love.yinlin.io.Adler32
+import love.yinlin.io.calculate
 
 /** RFC 1950 Zlib：Deflate + Adler-32。支持标准窗口大小，不支持预置字典。 */
 class Zlib(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_LIMIT) : CompressionCodec {
@@ -18,7 +19,7 @@ class Zlib(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION
         output.writeByte(0x78)
         output.writeByte(0x01)
         deflate.encode(src, output)
-        output.writeIntBE(Adler32.calculate(src))
+        output.writeIntBE(Adler32().calculate(src))
     }
 
     private fun decode(data: ByteArray, output: CompressionOutput) {
@@ -31,7 +32,7 @@ class Zlib(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION
         val begin = output.position
         input.position = deflate.decode(data, output, input.position, windowSize = 1 shl ((method ushr 4) + 8))
         val expected = input.readIntBE()
-        if (expected != Adler32.calculate(output.bytes, begin, output.position)) throw CompressionChecksumMismatchException("Zlib Adler-32 mismatch", input.position - 4)
+        if (expected != Adler32().calculate(output.bytes, begin, output.position)) throw CompressionChecksumMismatchException("Zlib Adler-32 mismatch", input.position - 4)
         if (input.remaining != 0) throw CompressionInvalidDataException("Trailing data after Zlib stream", offset = input.position)
     }
 

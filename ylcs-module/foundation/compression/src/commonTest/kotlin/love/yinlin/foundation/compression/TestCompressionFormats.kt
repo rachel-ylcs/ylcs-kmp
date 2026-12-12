@@ -2,6 +2,7 @@ package love.yinlin.foundation.compression
 
 import love.yinlin.encoding.convert
 import love.yinlin.io.CRC32
+import love.yinlin.io.calculate
 import kotlin.test.*
 
 class TestCompressionFormats {
@@ -84,7 +85,7 @@ class TestCompressionFormats {
         val extra: ByteArray = [3, 0, 10, 20, 30]
         val strings = "sample.bin\u0000comment\u0000".convert()
         val prefix = header + extra + strings
-        val crc = CRC32.calculate(prefix)
+        val crc = CRC32().calculate(prefix)
         val encoded = prefix + byteArrayOf(crc.toByte(), (crc ushr 8).toByte()) + standard.copyOfRange(10, standard.size)
         assertDecoded(Gzip(), encoded, source)
         val members = encoded + Gzip().compress([]) + Gzip().compress(source)

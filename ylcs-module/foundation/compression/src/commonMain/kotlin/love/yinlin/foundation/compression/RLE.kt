@@ -1,6 +1,6 @@
 package love.yinlin.foundation.compression
 
-/** PackBits 字节游程编码。适合掩码、索引图和连续重复字节；不包含长度或校验头。 */
+/** PackBits 字节游程编码 */
 class RLE(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_LIMIT) : CompressionCodec {
     init {
         CompressionCodec.checkDecompressionLimit(maxDecompressedSize)
@@ -29,10 +29,13 @@ class RLE(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_
             }
             else {
                 position = end
-                while (position < runEnd) {
-                    if (position <= src.size - 3 && src[position] == src[position + 1] && src[position] == src[position + 2]) break
+
+                val scanEnd = minOf(runEnd, src.size - 2)
+                while (position < scanEnd) {
+                    if (src[position] == src[position + 1] && src[position] == src[position + 2]) break
                     position++
                 }
+                if (position >= scanEnd) position = runEnd
                 output.writeByte(position - begin - 1)
                 output.write(src, begin, position - begin)
             }

@@ -1,6 +1,7 @@
 package love.yinlin.encoding
 
 import love.yinlin.io.CRC32
+import love.yinlin.io.calculate
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
@@ -233,7 +234,7 @@ class TestEncoding {
         val checksum = CRC32()
         for (code in 0 .. 0xFFFF) {
             val bytes = convertStringToGBK(code.toChar().toString())
-            checksum.update(bytes.size.toByte()).update(bytes)
+            checksum.update(bytes.size.toByte()).update(bytes, 0, bytes.size)
         }
         assertEquals(0xD34A151C.toInt(), checksum.value)
     }
@@ -275,7 +276,7 @@ class TestEncoding {
         for ([encoding, checksum] in cases) {
             val bytes = text.convert(encoding)
             assertEquals(126976, bytes.size, encoding.name)
-            assertEquals(checksum, CRC32.calculate(bytes), encoding.name)
+            assertEquals(checksum, CRC32().calculate(bytes), encoding.name)
             assertEquals(text, bytes.convert(encoding), encoding.name)
         }
     }
@@ -289,7 +290,7 @@ class TestEncoding {
         for ([encoding, checksum] in cases) {
             val bytes = text.convert(encoding)
             assertEquals(253952, bytes.size, encoding.name)
-            assertEquals(checksum, CRC32.calculate(bytes), encoding.name)
+            assertEquals(checksum, CRC32().calculate(bytes), encoding.name)
             assertEquals(text, bytes.convert(encoding), encoding.name)
         }
     }
@@ -405,7 +406,7 @@ class TestEncoding {
         for ([encoding, checksum] in cases) {
             val bytes = text.convert(encoding)
             assertEquals(4208, bytes.size, encoding.name)
-            assertEquals(checksum, CRC32.calculate(bytes), encoding.name)
+            assertEquals(checksum, CRC32().calculate(bytes), encoding.name)
             assertEquals(text, bytes.convert(encoding), encoding.name)
         }
     }

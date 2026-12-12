@@ -2,6 +2,7 @@ package love.yinlin.foundation.compression
 
 import love.yinlin.extension.loop
 import love.yinlin.io.CRC32
+import love.yinlin.io.calculate
 
 /** RFC 1952 Gzip：支持可选头字段、头部 CRC16、CRC32/ISIZE 和串联成员。 */
 class Gzip(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_LIMIT) : CompressionCodec {
@@ -23,7 +24,7 @@ class Gzip(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION
         output.writeByte(0)
         output.writeByte(255) // 未指定 OS。
         deflate.encode(src, output)
-        output.writeIntLE(CRC32.calculate(src))
+        output.writeIntLE(CRC32().calculate(src))
         output.writeIntLE(src.size)
     }
 

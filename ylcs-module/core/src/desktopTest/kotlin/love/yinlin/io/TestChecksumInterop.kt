@@ -14,7 +14,7 @@ class TestChecksumInterop {
                 expected.update(data, offset, size)
                 assertEquals(
                     expected.value.toInt(),
-                    CRC32.calculate(data, offset, offset + size),
+                    CRC32().calculate(data, offset, offset + size),
                     "offset=$offset size=$size"
                 )
             }
@@ -26,7 +26,7 @@ class TestChecksumInterop {
         for (size in [0, 1, 5551, 5552, 5553, 11104, 1048576]) {
             val data = ByteArray(size) { 0xff.toByte() }
             val expected = java.util.zip.Adler32().apply { update(data) }.value.toInt()
-            assertEquals(expected, Adler32.calculate(data), "size=$size")
+            assertEquals(expected, Adler32().calculate(data), "size=$size")
         }
     }
 }
