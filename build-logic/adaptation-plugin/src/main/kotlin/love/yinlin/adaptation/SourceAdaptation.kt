@@ -11,12 +11,14 @@ import org.jetbrains.kotlin.gradle.plugin.KotlinPublicationFormat
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 import org.jetbrains.kotlin.konan.target.HostManager
 import org.jetbrains.dokka.gradle.DokkaExtension
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import java.io.File
 import javax.xml.XMLConstants
 import javax.xml.parsers.DocumentBuilderFactory
 
+@OptIn(ExperimentalKotlinGradlePluginApi::class)
 internal fun Project.configureSourceAdaptation(adaptation: Adaptation, coordinate: String, upstreamVersion: String, targets: Set<String>, output: File) {
-    val (upstreamGroup, artifact) = coordinate.split(':')
+    val [upstreamGroup, artifact] = coordinate.split(':')
     val supported = setOf("mingw_x64", "linux_x64", "macos_arm64", "ohos_arm64")
     require(targets.all { it in supported }) { "Unsupported adaptation targets for $coordinate: ${targets - supported}" }
     require("ohos_arm64" !in targets || targets.size == 1) { "Build the OpenHarmony adaptation in its isolated Kotlin toolchain" }

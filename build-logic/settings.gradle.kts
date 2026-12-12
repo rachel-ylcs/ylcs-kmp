@@ -29,6 +29,7 @@ apply(from = "gradle/adaptation-publications.settings.gradle.kts")
 include(
     "public-plugin",
     "repository-conventions",
+    "benchmark-conventions",
     "native-bridge",
     "adaptation-registry",
     "adaptation-plugin",

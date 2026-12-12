@@ -101,7 +101,7 @@ repository {
         module("ylcs-module") {
             /* -----------------  工具模块  ----------------- */
 
-            module("build-tool", "dokka", "lint")
+            module("build-tool", "benchmark", "dokka", "lint")
 
             /* -----------------  库模块  ----------------- */
 

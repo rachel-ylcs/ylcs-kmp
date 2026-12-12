@@ -16,6 +16,7 @@ plugins {
         libs.plugins.androidLibrary,
         libs.plugins.mavenPublish,
         libs.plugins.dokka,
+        libs.plugins.kotlinxBenchmark,
         apply = false
     )
 }
