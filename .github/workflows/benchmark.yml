@@ -1,0 +1,122 @@
+name: Benchmark
+
+on:
+  workflow_call:
+  push:
+    branches:
+      - main
+    tags-ignore:
+      - '*'
+    paths-ignore:
+      - '**.md'
+      - 'ylcs-docs/**'
+      - 'design/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workflow-benchmark
+  cancel-in-progress: true
+
+jobs:
+  benchmark:
+    name: Benchmark ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: JVM
+            slug: jvm
+            runner: ubuntu-latest
+            task: jvmBenchmark
+          - name: Web JS
+            slug: web-js
+            runner: ubuntu-latest
+            task: jsBenchmark
+          - name: Web Wasm
+            slug: web-wasm
+            runner: ubuntu-latest
+            task: wasmJsBenchmark
+          - name: Native Linux
+            slug: linux
+            runner: ubuntu-latest
+            task: linuxX64Benchmark
+          - name: Native Windows
+            slug: windows
+            runner: windows-latest
+            task: mingwX64Benchmark
+          - name: Native macOS
+            slug: macos
+            runner: macos-26
+            task: macosArm64Benchmark
+    defaults:
+      run:
+        shell: ${{ startsWith(matrix.runner, 'windows-') && 'pwsh' || 'bash' }}
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Setup Build Environment
+        uses: ./.github/actions/setup-build
+
+      - name: Run Benchmark
+        run: ./gradlew ":ylcs-module:benchmark:${{ matrix.task }}" -Prachel.native.compose=false -Prachel.harmony=false --console=plain --stacktrace
+
+      - name: Upload Benchmark Results
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: benchmark-${{ matrix.slug }}
+          path: ylcs-module/benchmark/build/reports/benchmarks/**/*.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  report:
+    name: Benchmark Summary
+    needs: benchmark
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Download Benchmark Results
+        id: results
+        if: ${{ always() }}
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: benchmark-*
+          path: build/benchmark-input
+          merge-multiple: true
+
+      - name: Generate Benchmark Summary
+        if: ${{ always() }}
+        run: python .github/scripts/benchmark_report.py --input build/benchmark-input
+
+      - name: Upload Combined Benchmark Report
+        id: combined-report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: benchmark-report
+          path: build/benchmark-report/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Link Combined Benchmark Report
+        if: ${{ always() && steps.combined-report.outcome == 'success' }}
+        env:
+          REPORT_URL: ${{ steps.combined-report.outputs.artifact-url }}
+        run: printf '\n[下载合并后的基准数据](%s)\n' "$REPORT_URL" >> "$GITHUB_STEP_SUMMARY"
