@@ -74,12 +74,13 @@ def duration(seconds: int) -> str:
 def cell(metric) -> str:
     if metric is None:
         return "—"
-    score, error, _ = metric
+    score, error, unit = metric
     if score is None:
         return "—"
+    suffix = f" {unit}" if unit else ""
     if error is None or error != error:
-        return f"{score:.3f}"
-    return f"{score:.3f} ±{error:.3f}"
+        return f"{score:.3f}{suffix}"
+    return f"{score:.3f} ±{error:.3f}{suffix}"
 
 
 def param_order(key) -> tuple:
@@ -88,7 +89,7 @@ def param_order(key) -> tuple:
 
 def render_timing(targets: list, results: dict, timing: dict) -> list:
     lines = [
-        "**平台耗时**",
+        "**各平台 Gradle 任务耗时**",
         "",
         "| 平台 | 用例数 | 耗时 |",
         "| --- | --- | --- |",
@@ -105,7 +106,7 @@ def render_timing(targets: list, results: dict, timing: dict) -> list:
             total_seconds += seconds
             lines.append(f"| {target} | {cases} | {duration(seconds)} |")
     if any(target in timing for target in targets):
-        lines.append(f"| **合计** | {total_cases} | {duration(total_seconds)} |")
+        lines.append(f"| **累计** | {total_cases} | {duration(total_seconds)} |")
     return lines
 
 

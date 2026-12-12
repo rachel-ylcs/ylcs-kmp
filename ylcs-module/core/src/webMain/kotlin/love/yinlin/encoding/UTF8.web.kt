@@ -57,6 +57,8 @@ private const val REPLACEMENT_CHAR = '\uFFFD'
 
 internal actual fun convertStringToUTF8(data: String): ByteArray {
     val length = data.length
+    if (data.all { it.code < 0x80 }) return ByteArray(length) { data[it].code.toByte() }
+
     val bytes = ByteArray(length * MAX_BYTES_PER_CHAR)
     var byteIndex = 0
     var charIndex = 0

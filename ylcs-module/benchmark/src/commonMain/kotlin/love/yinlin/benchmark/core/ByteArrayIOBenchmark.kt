@@ -12,45 +12,61 @@ open class ByteArrayIOBenchmark {
 
     private companion object {
         const val MAX_COUNT = 1024
-        const val TEXT = "rachel-benchmark-payload"
     }
 
-    private val intBytes = ByteArray(MAX_COUNT * Int.SIZE_BYTES)
-    private val stringBytes = ByteArray(MAX_COUNT * TEXT.length)
+    private val texts = ["rachel-benchmark-payload", "rachel-benchmark-中文!"]
+    private val encodedTexts = texts.map { it.encodeToByteArray() }
+    private val textWidth = encodedTexts.first().size
+    private val intInput = ByteArrayIO(MAX_COUNT * Int.SIZE_BYTES)
+    private val intOutput = ByteArrayIO(MAX_COUNT * Int.SIZE_BYTES)
+    private val stringInput = ByteArrayIO(MAX_COUNT * textWidth)
+    private val stringOutput = ByteArrayIO(MAX_COUNT * textWidth)
+    private var writeSeed = 0
 
     @Setup
     open fun prepare() {
-        val io = ByteArrayIO(intBytes)
-        for (index in 0 ..< MAX_COUNT) io.writeInt(index * Int.SIZE_BYTES, index)
+        check(encodedTexts.all { it.size == textWidth })
+        for (index in 0 ..< MAX_COUNT) {
+            intInput.writeInt(index * Int.SIZE_BYTES, index * 0x1F123BB5)
+            stringInput.writeByteArray(index * textWidth, encodedTexts[index and 1])
+        }
     }
 
     @Benchmark
-    open fun writeInts(): Int {
-        val io = ByteArrayIO(intBytes)
-        for (index in 0 ..< count) io.writeInt(index * Int.SIZE_BYTES, index)
-        return io.readInt(0)
+    open fun writeInts(): ByteArray {
+        val seed = ++writeSeed
+        for (index in 0 ..< count) intOutput.writeInt(index * Int.SIZE_BYTES, seed + index)
+        return intOutput.bytes
     }
 
     @Benchmark
     open fun readInts(): Int {
-        val io = ByteArrayIO(intBytes)
         var sum = 0
-        for (index in 0 ..< count) sum += io.readInt(index * Int.SIZE_BYTES)
+        for (index in 0 ..< count) sum += intInput.readInt(index * Int.SIZE_BYTES)
         return sum
     }
 
     @Benchmark
-    open fun writeStrings(): Int {
-        val io = ByteArrayIO(stringBytes)
-        for (index in 0 ..< count) io.writeString(index * TEXT.length, TEXT)
-        return io.readInt(0)
+    open fun writeStrings(): ByteArray {
+        val seed = ++writeSeed
+        for (index in 0 ..< count) stringOutput.writeString(index * textWidth, texts[(seed + index) and 1])
+        return stringOutput.bytes
+    }
+
+    @Benchmark
+    open fun writeEncodedStrings(): ByteArray {
+        val seed = ++writeSeed
+        for (index in 0 ..< count) stringOutput.writeByteArray(index * textWidth, encodedTexts[(seed + index) and 1])
+        return stringOutput.bytes
     }
 
     @Benchmark
     open fun readStrings(): Int {
-        val io = ByteArrayIO(stringBytes)
-        var length = 0
-        for (index in 0 ..< count) length += io.readString(index * TEXT.length, TEXT.length).length
-        return length
+        var checksum = 0
+        for (index in 0 ..< count) {
+            val value = stringInput.readString(index * textWidth, textWidth)
+            checksum += value.length + value.last().code
+        }
+        return checksum
     }
 }

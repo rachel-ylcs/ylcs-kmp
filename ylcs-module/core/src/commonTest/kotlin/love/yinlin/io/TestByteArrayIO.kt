@@ -80,6 +80,23 @@ class TestByteArrayIO {
     }
 
     @Test
+    fun wideIntegersSupportUnalignedOffsetsAndKeepAdjacentBytes() {
+        for (endian in Endian.entries) {
+            val io = ByteArrayIO(ByteArray(16) { 0x55 })
+            val little = endian === Endian.LITTLE
+            io.writeShort(1, 0xFEDCu.toShort(), endian)
+            io.writeInt(3, 0x89ABCDEFu.toInt(), endian)
+            io.writeLong(7, 0xFEDCBA9876543210uL.toLong(), endian)
+
+            val expected: ByteArray = if (little) [0x55, -36, -2, -17, -51, -85, -119, 0x10, 0x32, 0x54, 0x76, -104, -70, -36, -2, 0x55] else [0x55, -2, -36, -119, -85, -51, -17, -2, -36, -70, -104, 0x76, 0x54, 0x32, 0x10, 0x55]
+            assertContentEquals(expected, io.bytes)
+            assertEquals(0xFEDCu.toShort(), io.readShort(1, endian))
+            assertEquals(0x89ABCDEFu.toInt(), io.readInt(3, endian))
+            assertEquals(0xFEDCBA9876543210uL.toLong(), io.readLong(7, endian))
+        }
+    }
+
+    @Test
     fun floatingPointKeepsRawBits() {
         val io = ByteArrayIO(12)
         io.writeFloat(0, -0.0f)

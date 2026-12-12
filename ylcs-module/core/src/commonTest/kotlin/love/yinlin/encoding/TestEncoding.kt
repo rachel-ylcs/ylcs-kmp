@@ -14,6 +14,8 @@ class TestEncoding {
 
     private fun hex(value: String): ByteArray = value.hexToByteArray(HexFormat.UpperCase)
 
+    private fun fromCodeUnits(vararg units: Int): String = CharArray(units.size) { units[it].toChar() }.concatToString()
+
     private val unicodeEncodings = [Encoding.UTF16LE, Encoding.UTF16BE, Encoding.UTF32LE, Encoding.UTF32BE]
 
     private fun reverseUnits(bytes: ByteArray, width: Int): ByteArray {
@@ -355,20 +357,21 @@ class TestEncoding {
 
     @Test
     fun testUnicodeUnpairedSurrogates() {
+        // Construct malformed UTF-16 at runtime so the JS compiler preserves the input.
         val cases = [
-            "\uD800" to "\uFFFD",
-            "\uDBFF" to "\uFFFD",
-            "\uDC00" to "\uFFFD",
-            "\uDFFF" to "\uFFFD",
+            fromCodeUnits(0xD800) to "\uFFFD",
+            fromCodeUnits(0xDBFF) to "\uFFFD",
+            fromCodeUnits(0xDC00) to "\uFFFD",
+            fromCodeUnits(0xDFFF) to "\uFFFD",
             "\uD800\uDC00" to "\uD800\uDC00",
             "\uDBFF\uDFFF" to "\uDBFF\uDFFF",
             "é\uD83D\uDE00中" to "é\uD83D\uDE00中",
-            "\uD800A\uDC00" to "\uFFFDA\uFFFD",
-            "\uD800\uD800" to "\uFFFD\uFFFD",
-            "\uDC00\uDC00" to "\uFFFD\uFFFD",
-            "\uDC00\uD800" to "\uFFFD\uFFFD",
-            "\uD800\uD800\uDC00" to "\uFFFD\uD800\uDC00",
-            "\uDC00\uD800\uDC00\uDBFF" to "\uFFFD\uD800\uDC00\uFFFD",
+            fromCodeUnits(0xD800, 'A'.code, 0xDC00) to "\uFFFDA\uFFFD",
+            fromCodeUnits(0xD800, 0xD800) to "\uFFFD\uFFFD",
+            fromCodeUnits(0xDC00, 0xDC00) to "\uFFFD\uFFFD",
+            fromCodeUnits(0xDC00, 0xD800) to "\uFFFD\uFFFD",
+            fromCodeUnits(0xD800, 0xD800, 0xDC00) to "\uFFFD\uD800\uDC00",
+            fromCodeUnits(0xDC00, 0xD800, 0xDC00, 0xDBFF) to "\uFFFD\uD800\uDC00\uFFFD",
         ]
         for (encoding in unicodeEncodings) {
             for ([text, expected] in cases) {

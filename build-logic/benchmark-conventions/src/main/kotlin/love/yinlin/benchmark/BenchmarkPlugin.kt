@@ -43,6 +43,18 @@ class BenchmarkPlugin : Plugin<Project> {
 
         val benchmark = project.extensions.getByType<BenchmarksExtension>()
         for (name in allTargetNames()) benchmark.targets.create(name)
+
+        val className = project.providers.gradleProperty("rachel.benchmark.class").orNull?.trim()?.takeIf { it.isNotEmpty() }
+        if (className != null) {
+            val classPattern = buildString {
+                for (char in className) {
+                    if (char in "\\.^$|?*+()[]{}") append('\\')
+                    append(char)
+                }
+            }
+            val prefix = if ('.' in className) "^(${classPattern.substringAfterLast('.')}[.])?" else "(^|[.])"
+            benchmark.configurations.configureEach { include("$prefix$classPattern[.][^.]+$") }
+        }
     }
 
     private fun applyPlatformSelection(project: Project, suite: BenchmarkSuiteExtension) {
