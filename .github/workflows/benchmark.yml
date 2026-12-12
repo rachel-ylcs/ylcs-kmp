@@ -55,7 +55,7 @@ jobs:
             task: macosArm64Benchmark
     defaults:
       run:
-        shell: ${{ startsWith(matrix.runner, 'windows-') && 'pwsh' || 'bash' }}
+        shell: bash
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
@@ -66,14 +66,22 @@ jobs:
         uses: ./.github/actions/setup-build
 
       - name: Run Benchmark
-        run: ./gradlew ":ylcs-module:benchmark:${{ matrix.task }}" -Prachel.native.compose=false -Prachel.harmony=false --console=plain --stacktrace
+        run: |
+          start=$(date +%s)
+          ./gradlew ":ylcs-module:benchmark:${{ matrix.task }}" "-Prachel.native.compose=false" "-Prachel.harmony=false" --console=plain --stacktrace || status=$?
+          end=$(date +%s)
+          mkdir -p build/benchmark-timing
+          printf '{"target": "%s", "seconds": %s}\n' "${{ matrix.slug }}" "$((end - start))" > "build/benchmark-timing/${{ matrix.slug }}.timing.json"
+          exit ${status:-0}
 
       - name: Upload Benchmark Results
         if: ${{ always() }}
         uses: actions/upload-artifact@v7
         with:
           name: benchmark-${{ matrix.slug }}
-          path: ylcs-module/benchmark/build/reports/benchmarks/**/*.json
+          path: |
+            ylcs-module/benchmark/build/reports/benchmarks/**/*.json
+            build/benchmark-timing/**/*.json
           if-no-files-found: warn
           retention-days: 14
 

@@ -1,7 +1,8 @@
-"""Merge kotlinx-benchmark JSON reports into one cross-platform table and summary.
+"""Merge kotlinx-benchmark JSON reports into per-class cross-platform tables and summary.
 
 The raw files are `<run>/<target>.json` produced by every matrix job, so the same
-target can appear multiple times; use only Python's standard library.
+target can appear multiple times. Each matrix job also drops a `<slug>.timing.json`
+recording its wall-clock seconds. Standard library only.
 """
 
 import argparse
@@ -19,28 +20,55 @@ def target_order(target: str) -> tuple:
     return (TARGET_ORDER.index(target), "") if target in TARGET_ORDER else (len(TARGET_ORDER), target)
 
 
-def load_results(root: Path) -> tuple:
-    """Return {target: {(benchmark, params): metric}} and the set of run directories."""
+def is_benchmark_report(entries) -> bool:
+    return (
+        isinstance(entries, list)
+        and bool(entries)
+        and all(isinstance(entry, dict) and "benchmark" in entry and "primaryMetric" in entry for entry in entries)
+    )
+
+
+def load_results(root: Path) -> dict:
+    """Return {target: {(benchmark, params): metric}}."""
     results = {}
-    runs = set()
     for path in sorted(root.rglob("*.json")):
         try:
             entries = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
-        if not isinstance(entries, list) or not entries:
+        if not is_benchmark_report(entries):
             continue
-        if not all(isinstance(entry, dict) and "benchmark" in entry and "primaryMetric" in entry for entry in entries):
-            continue
-        target = path.stem
-        runs.add(path.parent.name)
-        bucket = results.setdefault(target, {})
+        bucket = results.setdefault(path.stem, {})
         for entry in entries:
             params = entry.get("params") or {}
             key = (entry["benchmark"], tuple(sorted(params.items())))
             metric = entry["primaryMetric"]
             bucket[key] = (metric.get("score"), metric.get("scoreError"), metric.get("scoreUnit", ""))
-    return results, runs
+    return results
+
+
+def load_timing(root: Path) -> dict:
+    """Return {target: wall-clock seconds} from the per-job `<slug>.timing.json` files."""
+    timing = {}
+    for path in sorted(root.rglob("*.timing.json")):
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(payload, dict):
+            continue
+        target = payload.get("target")
+        seconds = payload.get("seconds")
+        if isinstance(target, str) and isinstance(seconds, int) and seconds >= 0:
+            timing[target] = seconds
+    return timing
+
+
+def duration(seconds: int) -> str:
+    if seconds < 60:
+        return f"{seconds}s"
+    minutes, rest = divmod(seconds, 60)
+    return f"{minutes}m {rest:02d}s"
 
 
 def cell(metric) -> str:
@@ -58,25 +86,54 @@ def param_order(key) -> tuple:
     return tuple(int(value) if str(value).isdigit() else str(value) for _, value in key[1])
 
 
-def render(results: dict) -> str:
+def render_timing(targets: list, results: dict, timing: dict) -> list:
+    lines = [
+        "**平台耗时**",
+        "",
+        "| 平台 | 用例数 | 耗时 |",
+        "| --- | --- | --- |",
+    ]
+    total_cases = 0
+    total_seconds = 0
+    for target in targets:
+        cases = len(results[target])
+        total_cases += cases
+        seconds = timing.get(target)
+        if seconds is None:
+            lines.append(f"| {target} | {cases} | — |")
+        else:
+            total_seconds += seconds
+            lines.append(f"| {target} | {cases} | {duration(seconds)} |")
+    if any(target in timing for target in targets):
+        lines.append(f"| **合计** | {total_cases} | {duration(total_seconds)} |")
+    return lines
+
+
+def render_class(class_name: str, keys: dict, targets: list) -> list:
+    has_params = any(any(key[1]) for key in keys)
+    header = ["用例", "参数", *targets] if has_params else ["用例", *targets]
+    lines = [f"#### {class_name}", "", "| " + " | ".join(header) + " |", "| " + " | ".join("---" for _ in header) + " |"]
+    for key in sorted(keys, key=lambda item: (item[0].rsplit(".", 1)[-1], param_order(item))):
+        name = key[0].split(".")[-1]
+        rendered = " ".join(f"{k}={v}" for k, v in key[1])
+        values = [cell(keys[key].get(target)) for target in targets]
+        row = [name, rendered, *values] if has_params else [name, *values]
+        lines.append("| " + " | ".join(row) + " |")
+    return lines
+
+
+def render(results: dict, timing: dict) -> str:
     targets = sorted(results, key=target_order)
-    keys = {}
+
+    grouped = {}
     for target in targets:
         for key, metric in results[target].items():
-            keys.setdefault(key, {})[target] = metric
-    ordered = sorted(keys, key=lambda key: (key[0], param_order(key)))
+            grouped.setdefault(key[0].rsplit(".", 1)[0], {}).setdefault(key, {})[target] = metric
 
-    lines = ["| 用例 | 参数 | " + " | ".join(targets) + " |", "| --- | --- | " + " | ".join("---" for _ in targets) + " |"]
-    for key in ordered:
-        benchmark, params = key
-        name = benchmark.split(".")[-1]
-        rendered = " ".join(f"{k}={v}" for k, v in params)
-        lines.append(f"| {name} | {rendered} | " + " | ".join(cell(keys[key].get(target)) for target in targets) + " |")
-
-    units = {metric[2] for target in targets for metric in results[target].values() if metric and metric[2]}
-    if units:
+    lines = render_timing(targets, results, timing)
+    for class_name in grouped:
         lines.append("")
-        lines.append("单位：" + "、".join(sorted(units)))
+        lines.extend(render_class(class_name.rsplit(".", 1)[-1], grouped[class_name], targets))
     return "\n".join(lines)
 
 
@@ -93,14 +150,15 @@ def main() -> int:
     parser.add_argument("--input", default="build/benchmark-input", help="directory with downloaded artifacts")
     args = parser.parse_args()
 
-    results, runs = load_results(Path(args.input))
+    root = Path(args.input)
+    results = load_results(root)
     if not results:
         emit("### Benchmark 结果\n\n未找到任何基准报告，请检查对应矩阵作业是否失败。")
         return 1
 
-    report = render(results)
+    timing = load_timing(root)
+    report = render(results, timing)
     emit("### Benchmark 结果\n\n" + report)
-    emit(f"\n运行目录：{', '.join(sorted(runs))}")
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     combined = {
@@ -109,6 +167,7 @@ def main() -> int:
         for target in sorted(results, key=target_order)
     }
     (OUTPUT_DIR / "benchmarks.json").write_text(json.dumps(combined, ensure_ascii=False, indent=2), encoding="utf-8")
+    (OUTPUT_DIR / "timing.json").write_text(json.dumps(timing, ensure_ascii=False, indent=2), encoding="utf-8")
     (OUTPUT_DIR / "summary.md").write_text(report + "\n", encoding="utf-8")
     return 0
 

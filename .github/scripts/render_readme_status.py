@@ -29,10 +29,11 @@ DOCS = "https://rachel-ylcs.github.io/ylcs-kmp"
 CHINA_TIME = timezone(timedelta(hours=8))
 WORKFLOWS = (
     ("Build", "build", "main"),
-    ("Test", "test", "main"),
     ("Release", "release", None),
-    ("Docs", "docs", "main"),
     ("Publish", "publish", None),
+    ("Test", "test", "main"),
+    ("Benchmark", "benchmark", "main"),
+    ("Docs", "docs", "main"),
 )
 PLATFORM_SPRITES = ("Android", "iOS", "HarmonyOS", "JVM", "Windows", "Linux", "macOS", "JS", "Wasm", "Server", "Compose", "Kotlin")
 PLATFORMS = PLATFORM_SPRITES[:-2] + ("Kotlin", "Compose")
