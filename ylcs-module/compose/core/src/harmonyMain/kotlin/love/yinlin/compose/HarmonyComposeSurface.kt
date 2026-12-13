@@ -1,4 +1,4 @@
-@file:OptIn(InternalComposeUiApi::class, ExperimentalForeignApi::class, InternalCoroutinesApi::class)
+@file:OptIn(InternalComposeUiApi::class, ExperimentalForeignApi::class)
 package love.yinlin.compose
 
 import androidx.compose.runtime.Composable
@@ -14,7 +14,6 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.draganddrop.DragAndDropTransferData
 import kotlinx.cinterop.*
 import kotlinx.coroutines.DisposableHandle
-import kotlinx.coroutines.InternalCoroutinesApi
 import love.yinlin.compose.window.HarmonyWindowOrientation
 import love.yinlin.compose.window.harmonyWindowOrientations
 import love.yinlin.extension.catching
@@ -60,7 +59,7 @@ class HarmonyComposeSurface(
         if (component in observations) return
         observations[component] = component.observe(
             created = { attach(component, it) },
-            changed = { scenes[component]?.resize(it.width, it.height) },
+            changed = { (val width, val height) -> scenes[component]?.resize(width, height) },
             destroyed = {
                 observations.remove(component)
                 scenes.remove(component)?.close()
@@ -124,7 +123,7 @@ class HarmonyComposeSurface(
         val provider = context()
 
         val surface = window.withNativeHandle {
-            HarmonySkiaSurface.attach(it.reinterpret(), HarmonyDisplayManager.GetDefaultDisplayVirtualPixelRatio(), transparent = transparent)
+            HarmonySkiaSurface.attach(it.reinterpret(), HarmonyDisplayManager.getDefaultDisplayVirtualPixelRatio(), transparent = transparent)
         }
 
         val scene = throwClean({
@@ -141,8 +140,8 @@ class HarmonyComposeSurface(
                     content = content,
                 )
             }
-            val size = component.size(window)
-            scene.resize(size.width, size.height)
+            (val width, val height) = component.size(window)
+            scene.resize(width, height)
             scene.bindHardwareKeyboard(component)
             scenes[component] = scene
         }, scene::close)
@@ -158,8 +157,8 @@ class HarmonyComposeSurface(
                 return
             }
         }
-        val pointers = touch.points.map { point ->
-            ComposeScenePointer(PointerId(point.id.toLong()), Offset(point.x, point.y), point.pressed, PointerType.Touch, point.pressure)
+        val pointers = touch.points.map { (val id, val x, val y, val pressed, val pressure) ->
+            ComposeScenePointer(PointerId(id.toLong()), Offset(x, y), pressed, PointerType.Touch, pressure)
         }
         scene.sendTouch(event, pointers, touch.timeMillis)
     }

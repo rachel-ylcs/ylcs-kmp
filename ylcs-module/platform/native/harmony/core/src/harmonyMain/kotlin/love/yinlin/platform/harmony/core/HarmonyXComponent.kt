@@ -52,7 +52,7 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
         OH_NativeXComponent_GetKeyEventNumLockState(event.value, numLock.ptr)
         OH_NativeXComponent_GetKeyEventCapsLockState(event.value, capsLock.ptr)
         OH_NativeXComponent_GetKeyEventScrollLockState(event.value, scrollLock.ptr)
-        HarmonyKeyEvent(keyAction, code.value.toInt(), modifiers.value, sourceType.value, deviceId.value, timestamp.value, numLock.value, capsLock.value, scrollLock.value)
+        HarmonyKeyEvent(keyAction, code.value, modifiers.value, sourceType.value, deviceId.value, timestamp.value, numLock.value, capsLock.value, scrollLock.value)
     }
 
     fun mouseEvent(window: HarmonySurfaceWindow): HarmonyMouseEvent? = memScoped {
@@ -302,7 +302,7 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
     )
 
     companion object {
-        private const val DefaultHitTestMode = 0U
+        private const val DEFAULT_HIT_TEST_MODE = 0U
 
         val ExportName: String get() = checkNotNull(OH_NATIVE_XCOMPONENT_OBJ).toKString()
 
@@ -343,11 +343,9 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
             nativeHeap.alloc<OH_NativeXComponent_MouseEvent_Callback>().apply {
                 DispatchMouseEvent = staticCFunction { component: HarmonyXComponentHandle?, window: COpaquePointer? ->
                     if (window != null) invoke(component) { it.mouse?.invoke(HarmonySurfaceWindow(window)) }
-                    Unit
                 }
                 DispatchHoverEvent = staticCFunction { component: HarmonyXComponentHandle?, hover: Boolean ->
                     invoke(component) { it.hover?.invoke(hover) }
-                    Unit
                 }
             }
         }
@@ -369,8 +367,8 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
         }
 
         private val interceptListener = staticCFunction { component: HarmonyXComponentHandle?, event: CPointer<ArkUI_UIInputEvent>? ->
-            val observer = extras[component]?.intercept ?: return@staticCFunction DefaultHitTestMode
-            guarded(DefaultHitTestMode) { observer(event?.rawValue?.toLong()) }
+            val observer = extras[component]?.intercept ?: return@staticCFunction DEFAULT_HIT_TEST_MODE
+            guarded(DEFAULT_HIT_TEST_MODE) { observer(event?.rawValue?.toLong()) }
         }
 
         private fun invoke(component: HarmonyXComponentHandle?, block: (Extras) -> Unit) {

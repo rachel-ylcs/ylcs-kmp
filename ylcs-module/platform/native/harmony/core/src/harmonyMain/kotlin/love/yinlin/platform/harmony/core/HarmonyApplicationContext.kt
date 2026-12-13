@@ -40,5 +40,4 @@ object HarmonyApplicationContext {
         val code = OH_AbilityRuntime_StartSelfUIAbilityWithPidResult(want, options, pid.ptr)
         StartResult(code, pid.value)
     }
-
 }

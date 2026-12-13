@@ -102,8 +102,7 @@ class HarmonyNativeBuffer private constructor(internal val handle: HarmonyNative
 
     fun setDmaBufferName(name: String): Int = OH_NativeBuffer_SetDmaBufferName(handle, name)
 
-    fun writeToParcel(parcelAddress: Long): Int =
-        OH_NativeBuffer_WriteToParcel(handle, requireNotNull(parcelAddress.toCPointer<OHIPCParcel>()))
+    fun writeToParcel(parcelAddress: Long): Int = OH_NativeBuffer_WriteToParcel(handle, requireNotNull(parcelAddress.toCPointer<OHIPCParcel>()))
 
     companion object {
         fun alloc(config: Config): HarmonyNativeBuffer? = OH_NativeBuffer_Alloc(config.native())?.let(::HarmonyNativeBuffer)

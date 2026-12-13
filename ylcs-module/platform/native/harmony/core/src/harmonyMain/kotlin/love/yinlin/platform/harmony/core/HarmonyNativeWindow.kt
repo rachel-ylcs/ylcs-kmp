@@ -9,7 +9,27 @@ import platform.harmony.graphics.*
 class HarmonyNativeWindow private constructor(private val handle: COpaquePointer) {
     data class Request(val buffer: HarmonyNativeWindowBuffer, val fence: Int)
 
-    data class LastFlushed(val buffer: HarmonyNativeWindowBuffer, val fence: Int, val matrix: FloatArray)
+    data class LastFlushed(val buffer: HarmonyNativeWindowBuffer, val fence: Int, val matrix: FloatArray) {
+        override fun equals(other: Any?): Boolean {
+            if (this === other) return true
+            if (other == null || this::class != other::class) return false
+
+            other as LastFlushed
+
+            if (fence != other.fence) return false
+            if (buffer != other.buffer) return false
+            if (!matrix.contentEquals(other.matrix)) return false
+
+            return true
+        }
+
+        override fun hashCode(): Int {
+            var result = fence
+            result = 31 * result + buffer.hashCode()
+            result = 31 * result + matrix.contentHashCode()
+            return result
+        }
+    }
 
     data class HdrMetaData(val key: UInt, val value: Float)
 
@@ -98,9 +118,9 @@ class HarmonyNativeWindow private constructor(private val handle: COpaquePointer
 
     fun setMetaData(sequence: UInt, values: List<HdrMetaData>): Int = memScoped {
         val entries = allocArray<OHHDRMetaData>(maxOf(values.size, 1))
-        values.forEachIndexed { index, entry ->
-            entries[index].key = entry.key
-            entries[index].value = entry.value
+        values.forEachIndexed { index, (val key, val value) ->
+            entries[index].key = key
+            entries[index].value = value
         }
         OH_NativeWindow_NativeWindowSetMetaData(window, sequence, values.size, entries)
     }

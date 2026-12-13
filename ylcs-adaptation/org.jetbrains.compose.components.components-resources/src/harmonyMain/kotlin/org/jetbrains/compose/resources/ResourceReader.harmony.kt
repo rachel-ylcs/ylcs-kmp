@@ -6,7 +6,6 @@ import love.yinlin.platform.harmony.core.HarmonyResourceManager
 import love.yinlin.platform.harmony.core.HarmonyResourceManager.RawFile64
 import love.yinlin.platform.harmony.core.HarmonyResourceManager.SeekOrigin
 
-/** Transfers ownership of [manager] to the Compose resource reader. Passing null releases the active manager. */
 @InternalResourceApi
 fun setHarmonyResourceManager(manager: HarmonyResourceManager?) = HarmonyResourceReader.replaceManager(manager)
 

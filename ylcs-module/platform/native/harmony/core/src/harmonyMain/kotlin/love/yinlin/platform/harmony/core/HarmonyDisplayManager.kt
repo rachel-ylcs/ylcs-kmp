@@ -46,7 +46,7 @@ object HarmonyDisplayManager {
         val colorSpaces: List<UInt>,
     )
 
-    fun GetDefaultDisplayVirtualPixelRatio(): Float = memScoped {
+    fun getDefaultDisplayVirtualPixelRatio(): Float = memScoped {
         val value = alloc<FloatVar>()
         if (OH_NativeDisplayManager_GetDefaultDisplayVirtualPixelRatio(value.ptr) == DISPLAY_MANAGER_OK && value.value.isFinite() && value.value > 0f) value.value else 1f
     }

@@ -10,16 +10,7 @@ import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.FileTree
 import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
-import org.gradle.api.tasks.Input
-import org.gradle.api.tasks.InputFile
-import org.gradle.api.tasks.InputFiles
-import org.gradle.api.tasks.Internal
-import org.gradle.api.tasks.LocalState
-import org.gradle.api.tasks.Optional
-import org.gradle.api.tasks.OutputDirectory
-import org.gradle.api.tasks.PathSensitive
-import org.gradle.api.tasks.PathSensitivity
-import org.gradle.api.tasks.TaskAction
+import org.gradle.api.tasks.*
 import org.gradle.process.ExecOperations
 import org.gradle.work.DisableCachingByDefault
 import org.jetbrains.kotlin.konan.target.HostManager
@@ -180,10 +171,10 @@ abstract class BuildNativeCppTask : DefaultTask() {
         else throw GradleException("Unsupported Native C++ target: $target")
         // A subproject can enable C++ even when the top-level CMake project only enables C.
         // Preload optional defaults while keeping explicit module arguments on the command line.
-        val (defaults, configureOptions) = options.partition {
+        val [defaults, configureOptions] = options.partition {
             it.startsWith("-DCMAKE_CXX_COMPILER") || it.startsWith("-DRACHEL_NATIVE_TARGET=")
         }
-        val moduleOptions = cmakeOptions.get().map { (key, value) -> "-D$key=$value" }
+        val moduleOptions = cmakeOptions.get().map { [key, value] -> "-D$key=$value" }
         val initialCache = work.resolve("native-defaults.cmake")
         initialCache.writeText(defaults.joinToString("\n", postfix = "\n") { option ->
             val key = option.removePrefix("-D").substringBefore('=')
@@ -192,9 +183,13 @@ abstract class BuildNativeCppTask : DefaultTask() {
             "set($key \"$value\" CACHE $type \"\" FORCE)"
         })
         val reset = cmakeCacheNeedsReset(cmake, inputDir.get().asFile, executable, options + moduleOptions)
-        val configure = listOf(executable, "-C", initialCache.path) + configureOptions + moduleOptions
+        val configure = buildList {
+            addAll([executable, "-C", initialCache.path])
+            addAll(configureOptions)
+            addAll(moduleOptions)
+        }
         execute(if (reset) configure + "--fresh" else configure, environment)
-        execute(listOf(executable, "--build", cmake.path, "--config", "Release", "--parallel", parallelism.get().toString()), environment)
+        execute([executable, "--build", cmake.path, "--config", "Release", "--parallel", parallelism.get().toString()], environment)
         check(output.walkTopDown().any { it.isFile && (it.extension == "a" || it.extension == "lib") }) { "CMake did not produce a static archive in $output" }
     }
 }

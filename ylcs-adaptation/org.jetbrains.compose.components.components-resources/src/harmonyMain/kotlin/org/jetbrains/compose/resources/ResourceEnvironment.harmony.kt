@@ -8,7 +8,7 @@ import org.jetbrains.skiko.currentSystemTheme
 @Suppress("DEPRECATION")
 internal actual fun getSystemEnvironment(): ResourceEnvironment {
     val locale = Locale.current
-    val density = HarmonyDisplayManager.GetDefaultDisplayVirtualPixelRatio()
+    val density = HarmonyDisplayManager.getDefaultDisplayVirtualPixelRatio()
     return ResourceEnvironment(
         language = LanguageQualifier(locale.language),
         script = ScriptQualifier(locale.script),

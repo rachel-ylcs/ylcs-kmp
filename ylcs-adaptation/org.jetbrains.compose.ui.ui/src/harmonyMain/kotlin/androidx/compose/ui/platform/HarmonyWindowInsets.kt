@@ -66,12 +66,12 @@ internal class HarmonyWindowInsets : PlatformWindowInsets {
 
     private fun read(windowId: Int, type: AvoidAreaType, viewport: IntRect): AvoidArea {
         if (windowId <= 0 || viewport.isEmpty) return AvoidArea.Empty
-        val area = HarmonyWindowManager.getWindowAvoidArea(windowId, type) ?: return AvoidArea.Empty
+        (val top, val left, val right, val bottom) = HarmonyWindowManager.getWindowAvoidArea(windowId, type) ?: return AvoidArea.Empty
         return AvoidArea(
-            area.left.localIntersection(viewport),
-            area.top.localIntersection(viewport),
-            area.right.localIntersection(viewport),
-            area.bottom.localIntersection(viewport),
+            left.localIntersection(viewport),
+            top.localIntersection(viewport),
+            right.localIntersection(viewport),
+            bottom.localIntersection(viewport),
             viewport.size.width,
             viewport.size.height,
         )

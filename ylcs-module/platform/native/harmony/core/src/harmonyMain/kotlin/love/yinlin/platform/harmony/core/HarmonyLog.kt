@@ -56,7 +56,6 @@ object HarmonyLog {
         return OH_LOG_PrintMsgByLen(LOG_APP, level.native, domain, tag, tagLength, message, messageLength)
     }
 
-    /** Process-wide registration. Serialize registration calls. The handler may run on any logging thread. */
     fun setCallback(callback: ((Level, UInt, String, String) -> Unit)?) {
         owner.store(callback)
         OH_LOG_SetCallback(if (callback == null) null else logCallback)
