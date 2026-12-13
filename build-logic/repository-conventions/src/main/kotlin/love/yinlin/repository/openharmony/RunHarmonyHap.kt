@@ -3,10 +3,8 @@ package love.yinlin.repository.openharmony
 import groovy.json.JsonSlurper
 import org.gradle.api.DefaultTask
 import org.gradle.api.Project
-import org.gradle.api.file.Directory
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.Property
-import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.Optional
@@ -15,6 +13,7 @@ import org.gradle.api.tasks.TaskProvider
 import org.gradle.process.ExecOperations
 import org.gradle.work.DisableCachingByDefault
 import java.io.ByteArrayOutputStream
+import java.util.zip.ZipFile
 import javax.inject.Inject
 
 @DisableCachingByDefault(because = "Installs a Harmony application on a device")
@@ -22,7 +21,6 @@ abstract class RunHarmonyHap @Inject constructor(private val process: ExecOperat
     @get:InputFile abstract val hdc: RegularFileProperty
     @get:Optional @get:Input abstract val target: Property<String>
     @get:InputFile abstract val signedHap: RegularFileProperty
-    @get:InputFile abstract val appManifest: RegularFileProperty
 
     @TaskAction
     fun run() {
@@ -30,9 +28,13 @@ abstract class RunHarmonyHap @Inject constructor(private val process: ExecOperat
         val architecture = hdcOutput(listOf("-t", device, "shell", "uname", "-m"))
         check(architecture in setOf("aarch64", "arm64")) { "HAP requires an ARM64 device, but $device reports $architecture" }
 
-        val manifest = JsonSlurper().parse(appManifest.get().asFile) as Map<*, *>
-        val bundle = (manifest["app"] as Map<*, *>)["bundleName"] as String
-        val install = hdcOutput(listOf("-t", device, "install", "-r", signedHap.get().asFile.absolutePath))
+        val hap = signedHap.get().asFile
+        val bundle = ZipFile(hap).use { zip ->
+            val entry = checkNotNull(zip.getEntry("module.json")) { "The signed HAP is missing its module manifest" }
+            val manifest = zip.getInputStream(entry).bufferedReader().use { JsonSlurper().parse(it) as Map<*, *> }
+            (manifest["app"] as Map<*, *>)["bundleName"] as String
+        }
+        val install = hdcOutput(listOf("-t", device, "install", "-r", hap.absolutePath))
         check("install bundle successfully" in install) { "Could not install the HAP on $device. $install" }
         hdcOutput(listOf("-t", device, "shell", "aa", "force-stop", bundle))
         val start = hdcOutput(listOf("-t", device, "shell", "aa", "start", "-a", "EntryAbility", "-b", bundle, "-m", "entry"))
@@ -82,10 +84,9 @@ abstract class RunHarmonyHap @Inject constructor(private val process: ExecOperat
     }
 }
 
-fun RunHarmonyHap.configureRunHarmonyHap(owner: Project, sign: TaskProvider<SignHarmonyHap>, sources: Provider<Directory>) {
+fun RunHarmonyHap.configureRunHarmonyHap(owner: Project, sign: TaskProvider<SignHarmonyHap>) {
     val tools = sign.flatMap { it.sdkManifest }.map { it.asFile.parentFile.parentFile.resolve("toolchains") }
     hdc.fileProvider(tools.map { it.resolve("hdc$harmonyExe") })
     target.set(owner.providers.gradleProperty("harmony.target"))
     signedHap.set(sign.flatMap { it.signedHap })
-    appManifest.set(sources.map { it.file("AppScope/app.json5") })
 }

@@ -40,6 +40,7 @@ class HarmonyApplicationPlugin : Plugin<Project> {
         }
         project.tasks.withType(BuildHarmonyHap::class.java).configureEach {
             sources.set(application.sources)
+            bundleName.set(project.providers.gradleProperty("harmony.bundleName"))
             versionName.set(RepositoryVersions.current)
             versionCode.set(RepositoryVersions.code)
             runtimeOS.convention(project.providers.gradleProperty("harmony.runtimeOS").orElse("HarmonyOS"))
@@ -91,7 +92,7 @@ class HarmonyApplicationPlugin : Plugin<Project> {
             project.tasks.register<RunHarmonyHap>(names.second) {
                 group = "application"
                 description = "Install and run the $mode HAP on the configured HarmonyOS device"
-                configureRunHarmonyHap(project, sign, application.sources)
+                configureRunHarmonyHap(project, sign)
             }
             assemble
         }

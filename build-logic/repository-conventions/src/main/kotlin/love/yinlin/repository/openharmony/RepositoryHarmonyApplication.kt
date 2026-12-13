@@ -1,11 +1,12 @@
 package love.yinlin.repository.openharmony
 
+import love.yinlin.gradle.BuildDefaults
 import love.yinlin.gradle.HarmonyApplicationTasks
 import love.yinlin.gradle.HarmonyDistribution
 import org.gradle.api.Project
 import java.io.File
 
-internal fun Project.configureRepositoryHarmonyTasks(repository: File, enabled: Boolean, application: Boolean, deviceTarget: String?) {
+internal fun Project.configureRepositoryHarmonyTasks(repository: File, enabled: Boolean, application: Boolean, harmony: BuildDefaults.Harmony) {
     if (path == ":") {
         registerHarmonyGradle("prepareHarmonySources", repository, repository.resolve("open-harmony"), "syncUpstream") {
             group = "build"
@@ -35,7 +36,9 @@ internal fun Project.configureRepositoryHarmonyTasks(repository: File, enabled: 
     ))
     for ((name, details) in operations) {
         val deploy = name == HarmonyApplicationTasks.InstallRunDebug || name == HarmonyApplicationTasks.InstallRunRelease
-        registerHarmonyGradle(name, repository, workspace, "$path:$name", deviceTarget = deviceTarget.takeIf { deploy }) {
+        registerHarmonyGradle(name, repository, workspace, "$path:$name",
+            deviceTarget = harmony.deviceTarget.takeIf { deploy }, bundleName = harmony.namespace.takeIf { application },
+        ) {
             group = if (deploy) "application" else "build"
             description = details
             dependsOn(prepare)

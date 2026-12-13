@@ -66,6 +66,7 @@ abstract class BuildHarmonyHap @Inject constructor(
 ) : DefaultTask() {
     @get:Input abstract val buildMode: Property<String>
     @get:Input abstract val runtimeOS: Property<String>
+    @get:Optional @get:Input abstract val bundleName: Property<String>
     @get:Input abstract val versionName: Property<String>
     @get:Input abstract val versionCode: Property<Int>
 
@@ -141,12 +142,13 @@ abstract class BuildHarmonyHap @Inject constructor(
         val appPath = "AppScope/app.json5"
         val application = json5(sourceProject.resolve(appPath))
         val app = application["app"] as Map<*, *>
-        val appVersion = mapOf("versionCode" to versionCode.get(), "versionName" to versionName.get())
+        val appIdentity = mapOf("bundleName" to (bundleName.orNull ?: app["bundleName"]), "versionCode" to versionCode.get(), "versionName" to versionName.get())
+        val updatedApplication = application + ("app" to (app + appIdentity))
         if (prepareDevEco.get()) {
-            check(appVersion.all { (key, value) -> app[key] == value }) {
-                "Update $appPath to repository version ${versionName.get()} (${versionCode.get()}) before building directly in DevEco Studio."
-            }
             prepareRuntime(sourceProject, sdk)
+            if (appIdentity.any { (key, value) -> app[key] != value }) {
+                sourceProject.resolve(appPath).writeText(JsonOutput.prettyPrint(JsonOutput.toJson(updatedApplication)) + "\n")
+            }
             logger.lifecycle("Prepared DevEco Studio project at $sourceProject")
             return
         }
@@ -193,7 +195,7 @@ abstract class BuildHarmonyHap @Inject constructor(
             // OHPM links local packages back into this tree. Keep its links out of Sync's deletion pass.
             preserve { include("**/oh_modules", "**/oh_modules/**") }
         }
-        project.resolve(appPath).writeText(JsonOutput.toJson(application + ("app" to (app + appVersion))))
+        project.resolve(appPath).writeText(JsonOutput.toJson(updatedApplication))
         prepareRuntime(project, sdk)
         val resourceSource = composeResources.orNull?.asFile
         val packageProducts = products.map { product ->
@@ -243,7 +245,7 @@ abstract class BuildHarmonyHap @Inject constructor(
             val module = checkNotNull(zip.getEntry("module.json")) { "The HAP is missing its module manifest" }
             val packaged = zip.getInputStream(module).bufferedReader().use { JsonSlurper().parse(it) as Map<*, *> }
             val packagedApp = packaged["app"] as Map<*, *>
-            val expectedApp = appVersion + mapOf("bundleName" to app["bundleName"], "debug" to (mode == "debug"))
+            val expectedApp = appIdentity + ("debug" to (mode == "debug"))
             for ((key, expected) in expectedApp) {
                 check(packagedApp[key] == expected) { "Expected HAP app.$key to be $expected, found ${packagedApp[key]}" }
             }

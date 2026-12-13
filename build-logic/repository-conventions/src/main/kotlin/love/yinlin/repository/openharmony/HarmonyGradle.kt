@@ -16,6 +16,7 @@ fun Project.registerHarmonyGradle(
     directory: File,
     vararg tasksToRun: String,
     deviceTarget: String? = null,
+    bundleName: String? = null,
     configure: Exec.() -> Unit,
 ): TaskProvider<Exec> {
     val parameters = gradle.startParameter
@@ -33,6 +34,7 @@ fun Project.registerHarmonyGradle(
         if (parameters.isOffline) add("--offline")
         if (parameters.isBuildCacheEnabled) add("--build-cache")
         if (!deviceTarget.isNullOrBlank() && "harmony.target" !in parameters.projectProperties) add("-Pharmony.target=$deviceTarget")
+        if (bundleName != null) add("-Pharmony.bundleName=$bundleName")
         for ((key, value) in parameters.projectProperties) {
             if (key in forwardedProperties) add("-P$key=$value")
         }
