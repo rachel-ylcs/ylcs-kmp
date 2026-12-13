@@ -2,10 +2,8 @@
 package love.yinlin.platform.harmony.core
 
 import kotlinx.cinterop.*
-import love.yinlin.extension.catchingError
-import love.yinlin.extension.then
-import love.yinlin.extension.throwClean
 import platform.harmony.ui.*
+import kotlin.coroutines.cancellation.CancellationException
 
 class HarmonyXComponent private constructor(private val component: HarmonyXComponentHandle) {
     val id: String = memScoped {
@@ -34,8 +32,10 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
         check(component !in observers) { "XComponent '$id' already has an observer" }
         val observer = Observer(this, created, changed, destroyed, touch)
         observers[component] = observer
-        throwClean({ check(OH_NativeXComponent_RegisterCallback(component, callbacks.ptr) == 0) }) {
+        try { check(OH_NativeXComponent_RegisterCallback(component, callbacks.ptr) == 0) }
+        catch (failure: Throwable) {
             observers.remove(component)
+            throw failure
         }
         return AutoCloseable {
             if (observers[component] === observer) observers.remove(component)
@@ -132,8 +132,10 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
         }
 
         private inline fun guarded(block: () -> Unit) {
-            catchingError(block)?.then {
-                OH_LOG_Print(LOG_APP, LOG_ERROR, 0u, "HarmonyXComponent", "%{public}s", it.stackTraceToString())
+            try { block() }
+            catch (failure: CancellationException) { throw failure }
+            catch (failure: Throwable) {
+                HarmonyLog.error("HarmonyXComponent", failure.stackTraceToString())
             }
         }
     }

@@ -7,10 +7,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.text.input.*
 import kotlinx.cinterop.*
 import kotlinx.coroutines.awaitCancellation
+import love.yinlin.platform.harmony.core.HarmonyLog
 import platform.harmony.inputmethod.*
-import platform.harmony.ui.LOG_APP
-import platform.harmony.ui.LOG_WARN
-import platform.harmony.ui.OH_LOG_Print
 
 /** Connects the focused Compose editor to the system IME. All operations run on the UI thread. */
 internal class HarmonyTextInputService : PlatformTextInputService {
@@ -341,12 +339,12 @@ private inline fun withEditor(proxy: HarmonyInputTextEditorHandle?, action: Harm
         action(editor)
     }
     catch (_: Exception) {
-        OH_LOG_Print(LOG_APP, LOG_WARN, 0u, "HarmonyTextInput", "Compose editor rejected an input method callback")
+        HarmonyLog.warn("HarmonyTextInput", "Compose editor rejected an input method callback")
     }
 }
 
 private fun reportImeStatus(operation: String, status: InputMethod_ErrorCode): Boolean {
     if (status == IME_ERR_OK) return true
-    OH_LOG_Print(LOG_APP, LOG_WARN, 0u, "HarmonyTextInput", "%{public}s failed: %{public}d", operation, status.toInt())
+    HarmonyLog.warn("HarmonyTextInput", "$operation failed: ${status.toInt()}")
     return false
 }
