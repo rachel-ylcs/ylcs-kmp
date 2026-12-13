@@ -1,11 +1,11 @@
 @file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.platform.harmony.core
 
-import cnames.structs.OH_WindowManager_DensityInfo
+import love.yinlin.platform.harmony.interop.HarmonyDensityInfoType
 import kotlinx.cinterop.*
 import platform.harmony.window.*
 
-class HarmonyDensityInfo internal constructor(private var handle: CPointer<OH_WindowManager_DensityInfo>?, private val owned: Boolean) : AutoCloseable {
+class HarmonyDensityInfo internal constructor(private var handle: CPointer<HarmonyDensityInfoType>?, private val owned: Boolean) : AutoCloseable {
     fun getDefaultDensity(): Float? = read(::OH_WindowManager_DensityInfo_GetDefaultDensity)
 
     fun getSystemDensity(): Float? = read(::OH_WindowManager_DensityInfo_GetSystemDensity)
@@ -18,7 +18,7 @@ class HarmonyDensityInfo internal constructor(private var handle: CPointer<OH_Wi
         if (owned) OH_WindowManager_DensityInfo_Release(current)
     }
 
-    private fun read(get: (CValuesRef<OH_WindowManager_DensityInfo>?, CValuesRef<FloatVar>?) -> Int): Float? = memScoped {
+    private fun read(get: (CValuesRef<HarmonyDensityInfoType>?, CValuesRef<FloatVar>?) -> Int): Float? = memScoped {
         val value = alloc<FloatVar>()
         val current = handle ?: return@memScoped null
         if (get(current, value.ptr) != 0) null else value.value

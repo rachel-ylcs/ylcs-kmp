@@ -1,13 +1,13 @@
 @file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.platform.harmony.core
 
-import cnames.structs.OH_AVFormat
+import love.yinlin.platform.harmony.interop.HarmonyAVFormatType
 import kotlinx.cinterop.*
 import platform.harmony.media.*
 
 /** Format returned by the SDK. Callback formats are valid only during the callback. */
 class HarmonyAVFormat internal constructor(
-    private var handle: CPointer<OH_AVFormat>?,
+    private var handle: CPointer<HarmonyAVFormatType>?,
     private val owned: Boolean = true,
 ) : AutoCloseable {
     fun getInt(key: String): Int? = memScoped {
@@ -62,5 +62,5 @@ class HarmonyAVFormat internal constructor(
         if (owned) OH_AVFormat_Destroy(current)
     }
 
-    private fun requireHandle(): CPointer<OH_AVFormat> = checkNotNull(handle) { "The AV format is closed" }
+    private fun requireHandle(): CPointer<HarmonyAVFormatType> = checkNotNull(handle) { "The AV format is closed" }
 }

@@ -1,10 +1,10 @@
 @file:OptIn(ExperimentalForeignApi::class, ExperimentalAtomicApi::class)
 package love.yinlin.platform.harmony.core
 
-import cnames.structs.Input_TouchEvent
-import cnames.structs.OH_PixelmapNative
-import cnames.structs.OH_WindowManager_DensityInfo
-import cnames.structs.OH_WindowManager_FrameMetrics
+import love.yinlin.platform.harmony.interop.HarmonyTouchEventType
+import love.yinlin.platform.harmony.interop.HarmonyPixelmapType
+import love.yinlin.platform.harmony.interop.HarmonyDensityInfoType
+import love.yinlin.platform.harmony.interop.HarmonyFrameMetricsType
 import kotlinx.cinterop.*
 import platform.harmony.window.*
 import kotlin.concurrent.atomics.AtomicReference
@@ -31,7 +31,7 @@ object HarmonyWindowManager {
 
     data class MainWindowInfo(val displayId: ULong, val windowId: Int, val showing: Boolean, val label: String)
 
-    class PixelmapList internal constructor(private var list: CPointer<CPointerVar<OH_PixelmapNative>>?, val size: Int) : AutoCloseable {
+    class PixelmapList internal constructor(private var list: CPointer<CPointerVar<HarmonyPixelmapType>>?, val size: Int) : AutoCloseable {
         operator fun get(index: Int): Long? {
             require(index in 0 ..< size) { "The pixelmap index $index is outside 0 ..< $size" }
             return list?.get(index)?.rawValue?.toLong()
@@ -90,7 +90,7 @@ object HarmonyWindowManager {
     }
 
     fun snapshot(windowId: Int, pixelmapAddress: Long): Int =
-        OH_WindowManager_Snapshot(windowId, requireNotNull(pixelmapAddress.toCPointer<OH_PixelmapNative>()))
+        OH_WindowManager_Snapshot(windowId, requireNotNull(pixelmapAddress.toCPointer<HarmonyPixelmapType>()))
 
     fun getAllWindowLayoutInfoList(displayId: Long): List<Rect> = memScoped {
         val list = alloc<CPointerVar<WindowManager_Rect>>()
@@ -102,7 +102,7 @@ object HarmonyWindowManager {
     }
 
     fun injectTouchEvent(windowId: Int, eventAddress: Long, windowX: Int, windowY: Int): Int =
-        OH_WindowManager_InjectTouchEvent(windowId, requireNotNull(eventAddress.toCPointer<Input_TouchEvent>()), windowX, windowY)
+        OH_WindowManager_InjectTouchEvent(windowId, requireNotNull(eventAddress.toCPointer<HarmonyTouchEventType>()), windowX, windowY)
 
     fun getAllMainWindowInfo(): List<MainWindowInfo> = memScoped {
         val list = alloc<CPointerVar<WindowManager_MainWindowInfo>>()
@@ -128,7 +128,7 @@ object HarmonyWindowManager {
     fun unlockCursor(windowId: Int): Int = OH_WindowManager_UnlockCursor(windowId)
 
     fun getDensityInfo(windowId: Int): HarmonyDensityInfo? = memScoped {
-        val info = alloc<CPointerVar<OH_WindowManager_DensityInfo>>()
+        val info = alloc<CPointerVar<HarmonyDensityInfoType>>()
         if (OH_WindowManager_GetDensityInfoCopy(windowId, info.ptr) != 0) return@memScoped null
         info.value?.let { HarmonyDensityInfo(it, true) }
     }
@@ -176,7 +176,7 @@ object HarmonyWindowManager {
 
     private val densityOwners = AtomicReference<Map<Int, (Int, HarmonyDensityInfo?) -> Unit>>(emptyMap())
 
-    private val snapshotCallback = staticCFunction { pixelMaps: CPointer<CPointerVar<OH_PixelmapNative>>?, size: ULong ->
+    private val snapshotCallback = staticCFunction { pixelMaps: CPointer<CPointerVar<HarmonyPixelmapType>>?, size: ULong ->
         val receiver = snapshotOwner.exchange(null)
         val snapshots = PixelmapList(pixelMaps, size.toInt())
         try {
@@ -190,7 +190,7 @@ object HarmonyWindowManager {
         Unit
     }
 
-    private val frameMetricsCallback = staticCFunction { windowId: Int, metrics: CPointer<OH_WindowManager_FrameMetrics>? ->
+    private val frameMetricsCallback = staticCFunction { windowId: Int, metrics: CPointer<HarmonyFrameMetricsType>? ->
         val receiver = frameMetricsOwners.load()[windowId]
         if (receiver != null) {
             val borrowed = metrics?.let(::HarmonyFrameMetrics)
@@ -200,7 +200,7 @@ object HarmonyWindowManager {
         }
     }
 
-    private val densityCallback = staticCFunction { windowId: Int, info: CPointer<OH_WindowManager_DensityInfo>? ->
+    private val densityCallback = staticCFunction { windowId: Int, info: CPointer<HarmonyDensityInfoType>? ->
         val receiver = densityOwners.load()[windowId]
         if (receiver != null) {
             val borrowed = info?.let { HarmonyDensityInfo(it, false) }

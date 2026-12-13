@@ -1,13 +1,13 @@
 @file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.platform.harmony.core
 
-import cnames.structs.OH_AVBuffer
+import love.yinlin.platform.harmony.interop.HarmonyAVBufferType
 import kotlinx.cinterop.*
 import platform.harmony.media.*
 import platform.harmony.posix.memcpy
 
 /** A buffer borrowed from AVPlayer. Access is valid only during the callback. */
-class HarmonyAVBuffer internal constructor(private var handle: CPointer<OH_AVBuffer>?, private val writable: Boolean) {
+class HarmonyAVBuffer internal constructor(private var handle: CPointer<HarmonyAVBufferType>?, private val writable: Boolean) {
     data class Attributes(val presentationTimeUs: Long, val size: Int, val offset: Int, val flags: UInt)
 
     val capacity: Int get() = OH_AVBuffer_GetCapacity(requireHandle())
@@ -49,7 +49,7 @@ class HarmonyAVBuffer internal constructor(private var handle: CPointer<OH_AVBuf
 
     internal fun invalidate() { handle = null }
 
-    private fun requireHandle(): CPointer<OH_AVBuffer> = checkNotNull(handle) { "The AV buffer is no longer valid" }
+    private fun requireHandle(): CPointer<HarmonyAVBufferType> = checkNotNull(handle) { "The AV buffer is no longer valid" }
 
     private fun checkRange(offset: Int, size: Int) {
         require(offset >= 0 && size >= 0 && offset.toLong() + size <= capacity.toLong())

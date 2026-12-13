@@ -1,8 +1,8 @@
 @file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.platform.harmony.core
 
-import cnames.structs.ArkUI_Context
-import cnames.structs.InputMethod_PrivateCommand
+import love.yinlin.platform.harmony.interop.HarmonyArkUIContextType
+import love.yinlin.platform.harmony.interop.HarmonyPrivateCommandType
 import kotlinx.cinterop.*
 import platform.harmony.inputmethod.*
 
@@ -28,7 +28,7 @@ class HarmonyInputMethodProxy private constructor(private var handle: HarmonyInp
     }
 
     fun sendPrivateCommand(commands: List<HarmonyPrivateCommand>): InputMethod_ErrorCode = memScoped {
-        val array = allocArray<CPointerVar<InputMethod_PrivateCommand>>(maxOf(commands.size, 1))
+        val array = allocArray<CPointerVar<HarmonyPrivateCommandType>>(maxOf(commands.size, 1))
         commands.forEachIndexed { index, command -> array[index] = command.handle }
         OH_InputMethodProxy_SendPrivateCommand(requireHandle(), array, commands.size.toULong())
     }
@@ -49,7 +49,7 @@ class HarmonyInputMethodProxy private constructor(private var handle: HarmonyInp
             input.value?.let { HarmonyInputMethodProxy(it) }
         }
 
-        fun attachWithUIContext(context: CPointer<ArkUI_Context>, editor: HarmonyTextEditorProxy, options: HarmonyAttachOptions): HarmonyInputMethodProxy? = memScoped {
+        fun attachWithUIContext(context: CPointer<HarmonyArkUIContextType>, editor: HarmonyTextEditorProxy, options: HarmonyAttachOptions): HarmonyInputMethodProxy? = memScoped {
             val input = alloc<HarmonyInputMethodHandleVar>()
             input.value = null
             if (OH_InputMethodController_AttachWithUIContext(context, editor.handle, options.handle, input.ptr) != IME_ERR_OK) return@memScoped null

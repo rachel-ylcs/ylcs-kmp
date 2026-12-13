@@ -15,9 +15,9 @@ actual class NativeClipboard internal constructor() {
 
     fun getText(): String? = HarmonyPasteboard.create()?.use { pasteboard ->
         if (!pasteboard.hasType(PLAIN_TEXT_MIME_TYPE)) return null
-        val result = pasteboard.getData()
-        result.data?.use { data ->
-            if (result.status != 0) return null
+        (val status, val data) = pasteboard.getData()
+        data?.use { data ->
+            if (status != 0) return null
             HarmonyUdsPlainText.create()?.use { text ->
                 for (index in 0 ..< data.getRecordCount()) {
                     val record = data.getRecord(index.toUInt()) ?: continue

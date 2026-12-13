@@ -1,7 +1,5 @@
-@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.media
 
-import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive

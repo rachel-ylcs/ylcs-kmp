@@ -1,5 +1,4 @@
 @file:OptIn(ExperimentalForeignApi::class)
-
 package love.yinlin.platform.harmony.core
 
 import kotlinx.cinterop.*
@@ -23,8 +22,9 @@ object HarmonyDirectories {
 
     fun applicationPreferences(): String = applicationDirectory("preferences", ::OH_AbilityRuntime_ApplicationContextGetPreferencesDir)
 
-    fun applicationResource(moduleName: String): String = readDirectory("resource", { buffer, size, length -> OH_AbilityRuntime_ApplicationContextGetResourceDir(moduleName, buffer, size, length) })
-        ?: throw RuntimeException("The OpenHarmony application context does not exist, so it has no resource directory")
+    fun applicationResource(moduleName: String): String = readDirectory("resource") { buffer, size, length ->
+        OH_AbilityRuntime_ApplicationContextGetResourceDir(moduleName, buffer, size, length)
+    } ?: throw RuntimeException("The OpenHarmony application context does not exist, so it has no resource directory")
 
     fun temporary(): String? = readDirectory("temporary", ::OH_AbilityRuntime_ApplicationContextGetTempDir)
 
@@ -48,8 +48,7 @@ object HarmonyDirectories {
         buffer.readBytes(size).decodeToString().trimEnd('\u0000')
     }
 
-    private fun applicationDirectory(name: String, read: (CValuesRef<ByteVar>?, Int, CValuesRef<IntVar>?) -> AbilityRuntime_ErrorCode): String =
-        readDirectory(name, read) ?: throw RuntimeException("The OpenHarmony application context does not exist, so it has no $name directory")
+    private fun applicationDirectory(name: String, read: (CValuesRef<ByteVar>?, Int, CValuesRef<IntVar>?) -> AbilityRuntime_ErrorCode): String = readDirectory(name, read) ?: throw RuntimeException("The OpenHarmony application context does not exist, so it has no $name directory")
 
     private fun readDirectory(name: String, read: (CValuesRef<ByteVar>?, Int, CValuesRef<IntVar>?) -> AbilityRuntime_ErrorCode): String? {
         val path = readContextText("$name directory", read)?.trimEnd('/') ?: return null

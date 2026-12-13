@@ -1,9 +1,6 @@
 @file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.platform.harmony.arkts
 
-import cnames.structs.RawDir
-import cnames.structs.RawFile as NativeRawFileHandle
-import cnames.structs.ArkUI_DrawableDescriptor
 import kotlinx.cinterop.*
 import love.yinlin.platform.harmony.core.HarmonyResourceManager
 import love.yinlin.platform.harmony.core.HarmonyResourceManager.ColorMode
@@ -30,7 +27,7 @@ fun HarmonyResourceManager.Companion.initNativeResourceManager(napi: HarmonyNapi
 
 private class NativeHarmonyResourceManager(private var handle: HarmonyResourceManagerHandle?) : HarmonyResourceManager {
     override fun openRawFile(path: String): RawFile? {
-        require('\u0000' !in path) { "A rawfile path cannot contain NUL" }
+        require('\u0000' !in path) { "A raw file path cannot contain NUL" }
         return OH_ResourceManager_OpenRawFile(requireHandle(), path)?.let { NativeRawFile(this, it) }
     }
 
@@ -109,7 +106,7 @@ private class NativeHarmonyResourceManager(private var handle: HarmonyResourceMa
     }
 
     override fun openRawFile64(path: String): RawFile64? {
-        require('\u0000' !in path) { "A rawfile path cannot contain NUL" }
+        require('\u0000' !in path) { "A raw file path cannot contain NUL" }
         return OH_ResourceManager_OpenRawFile64(requireHandle(), path)?.let { NativeRawFile64(this, it) }
     }
 
@@ -130,7 +127,7 @@ private class NativeHarmonyResourceManager(private var handle: HarmonyResourceMa
 
     override fun readRawFile64(file: RawFile64, destination: ByteArray, offset: Int, length: Int): Long {
         val raw = file.requireHandle()
-        require(offset in 0 .. destination.size && length in 0 .. destination.size - offset) { "Invalid rawfile destination range" }
+        require(offset in 0 .. destination.size && length in 0 .. destination.size - offset) { "Invalid raw file destination range" }
         if (length == 0) return 0L
         return destination.usePinned { OH_ResourceManager_ReadRawFile64(raw, it.addressOf(offset), length.toLong()) }
     }
@@ -276,8 +273,8 @@ private class NativeHarmonyResourceManager(private var handle: HarmonyResourceMa
         finally { free(text) }
     }
 
-    private fun readDrawable(read: (CPointer<CPointerVar<ArkUI_DrawableDescriptor>>) -> ResourceManager_ErrorCode): DrawableDescriptor? = memScoped {
-        val output = alloc<CPointerVar<ArkUI_DrawableDescriptor>>()
+    private fun readDrawable(read: (CPointer<CPointerVar<HarmonyDrawableDescriptorType>>) -> ResourceManager_ErrorCode): DrawableDescriptor? = memScoped {
+        val output = alloc<CPointerVar<HarmonyDrawableDescriptorType>>()
         if (read(output.ptr) != SUCCESS) null else output.value?.let(::NativeDrawableDescriptor)
     }
 
@@ -369,20 +366,20 @@ private class NativeHarmonyResourceManager(private var handle: HarmonyResourceMa
     private fun requireHandle(): HarmonyResourceManagerHandle = checkNotNull(handle) { "The Harmony resource manager is closed" }
 
     private fun requireRawFile(file: RawFile64): NativeRawFile64 {
-        require(file is NativeRawFile64 && file.owner === this) { "The rawfile belongs to another resource manager" }
+        require(file is NativeRawFile64 && file.owner === this) { "The raw file belongs to another resource manager" }
         return file
     }
 
-    private fun RawFile64.requireHandle(): HarmonyRawFileHandle = checkNotNull(requireRawFile(this).handle) { "The rawfile is closed" }
+    private fun RawFile64.requireHandle(): HarmonyRawFileHandle = checkNotNull(requireRawFile(this).handle) { "The raw file is closed" }
 
     private fun requireRawFile(file: RawFile): NativeRawFile {
-        require(file is NativeRawFile && file.owner === this) { "The rawfile belongs to another resource manager" }
+        require(file is NativeRawFile && file.owner === this) { "The raw file belongs to another resource manager" }
         return file
     }
 
-    private fun RawFile.requireHandle(): CPointer<NativeRawFileHandle> = checkNotNull(requireRawFile(this).handle) { "The rawfile is closed" }
+    private fun RawFile.requireHandle(): CPointer<HarmonyRawFileType> = checkNotNull(requireRawFile(this).handle) { "The raw file is closed" }
 
-    private class NativeRawFile(val owner: NativeHarmonyResourceManager, var handle: CPointer<NativeRawFileHandle>?) : RawFile
+    private class NativeRawFile(val owner: NativeHarmonyResourceManager, var handle: CPointer<HarmonyRawFileType>?) : RawFile
 
     private enum class DescriptorKind { Legacy, Data, Wide }
 
@@ -396,7 +393,7 @@ private class NativeHarmonyResourceManager(private var handle: HarmonyResourceMa
         var released = false
     }
 
-    private class NativeDrawableDescriptor(private var handle: CPointer<ArkUI_DrawableDescriptor>?) : DrawableDescriptor {
+    private class NativeDrawableDescriptor(private var handle: CPointer<HarmonyDrawableDescriptorType>?) : DrawableDescriptor {
         override fun <T> withNativeAddress(block: (Long) -> T): T {
             val descriptor = checkNotNull(handle) { "The drawable descriptor is released" }
             return block(descriptor.rawValue.toLong())
@@ -427,7 +424,7 @@ private class NativeHarmonyResourceManager(private var handle: HarmonyResourceMa
 
     private class NativeRawFile64(val owner: NativeHarmonyResourceManager, var handle: HarmonyRawFileHandle?) : RawFile64
 
-    private class NativeRawDirectory(val owner: NativeHarmonyResourceManager, var handle: CPointer<RawDir>?) : RawDirectory
+    private class NativeRawDirectory(val owner: NativeHarmonyResourceManager, var handle: CPointer<HarmonyRawDirType>?) : RawDirectory
 
     private class NativeConfiguration(
         val owner: NativeHarmonyResourceManager,

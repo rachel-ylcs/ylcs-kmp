@@ -1,10 +1,10 @@
 @file:OptIn(ExperimentalForeignApi::class, ExperimentalAtomicApi::class)
 package love.yinlin.platform.harmony.core
 
-import cnames.structs.OH_AVBuffer
-import cnames.structs.OH_AVFormat
-import cnames.structs.OH_AVPlayerVideoOutput
-import cnames.structs.OH_AVSeiMessageArray
+import love.yinlin.platform.harmony.interop.HarmonyAVBufferType
+import love.yinlin.platform.harmony.interop.HarmonyAVFormatType
+import love.yinlin.platform.harmony.interop.HarmonyAVPlayerVideoOutputType
+import love.yinlin.platform.harmony.interop.HarmonyAVSeiMessageArrayType
 import kotlinx.cinterop.*
 import platform.harmony.media.*
 import kotlin.concurrent.atomics.AtomicLong
@@ -60,13 +60,31 @@ class HarmonyAVPlayer private constructor(private var handle: HarmonyAVPlayerHan
 
     data class StateResult(val status: Int, val state: State?)
 
-    data class ProtectionSystemHeader(val uuid: ByteArray, val data: ByteArray)
+    data class ProtectionSystemHeader(val uuid: ByteArray, val data: ByteArray) {
+        override fun equals(other: Any?): Boolean {
+            if (this === other) return true
+            if (other == null || this::class != other::class) return false
+
+            other as ProtectionSystemHeader
+
+            if (!uuid.contentEquals(other.uuid)) return false
+            if (!data.contentEquals(other.data)) return false
+
+            return true
+        }
+
+        override fun hashCode(): Int {
+            var result = uuid.contentHashCode()
+            result = 31 * result + data.contentHashCode()
+            return result
+        }
+    }
 
     /** Output is owned by the SDK and expires on player reset or release. */
     class VideoOutput internal constructor(
         private val owner: HarmonyAVPlayer,
         private val generation: Long,
-        private val handle: CPointer<OH_AVPlayerVideoOutput>,
+        private val handle: CPointer<HarmonyAVPlayerVideoOutputType>,
     ) {
         fun getNewestVideoSample(): Int {
             check(owner.handle != null && owner.outputGeneration == generation) { "The video output is no longer valid" }
@@ -326,7 +344,7 @@ class HarmonyAVPlayer private constructor(private var handle: HarmonyAVPlayerHan
 
     private fun requireHandle(): HarmonyAVPlayerHandle = checkNotNull(handle) { "The AVPlayer is released" }
 
-    private val context: COpaquePointer? get() = token.toCPointer<CPointed>()
+    private val context: COpaquePointer? get() = token.toCPointer()
 
     private fun <T> register(slot: AtomicReference<T?>, callback: T?, register: () -> Int): Int {
         requireHandle()
@@ -382,7 +400,7 @@ class HarmonyAVPlayer private constructor(private var handle: HarmonyAVPlayerHan
             catch (failure: Throwable) { HarmonyLog.error("HarmonyAVPlayer", failure.stackTraceToString()) }
         }
 
-        private val readAtCallback = staticCFunction { buffer: CPointer<OH_AVBuffer>?, length: Int, position: Long, context: COpaquePointer? ->
+        private val readAtCallback = staticCFunction { buffer: CPointer<HarmonyAVBufferType>?, length: Int, position: Long, context: COpaquePointer? ->
             val read = callbackOwner(context)?.readData?.load()
             if (buffer == null || read == null || length < 0) -1
             else {
@@ -416,7 +434,7 @@ class HarmonyAVPlayer private constructor(private var handle: HarmonyAVPlayerHan
             }
         }
 
-        private val infoCallback = staticCFunction { _: HarmonyAVPlayerHandle?, type: AVPlayerOnInfoType, format: CPointer<OH_AVFormat>?, context: COpaquePointer? ->
+        private val infoCallback = staticCFunction { _: HarmonyAVPlayerHandle?, type: AVPlayerOnInfoType, format: CPointer<HarmonyAVFormatType>?, context: COpaquePointer? ->
             dispatch {
                 val callback = callbackOwner(context)?.info?.load()
                 if (callback != null) format?.let { HarmonyAVFormat(it, owned = false) }.use { callback(type.toInt(), it) }
@@ -433,7 +451,7 @@ class HarmonyAVPlayer private constructor(private var handle: HarmonyAVPlayerHan
             }
         }
 
-        private val seiCallback = staticCFunction { _: HarmonyAVPlayerHandle?, message: CPointer<OH_AVSeiMessageArray>?, position: Int, context: COpaquePointer? ->
+        private val seiCallback = staticCFunction { _: HarmonyAVPlayerHandle?, message: CPointer<HarmonyAVSeiMessageArrayType>?, position: Int, context: COpaquePointer? ->
             dispatch {
                 val callback = callbackOwner(context)?.sei?.load()
                 if (callback != null && message != null) {
@@ -448,15 +466,15 @@ class HarmonyAVPlayer private constructor(private var handle: HarmonyAVPlayerHan
             }
         }
 
-        private val pcmOutputCallback = staticCFunction { _: HarmonyAVPlayerHandle?, buffer: CPointer<OH_AVBuffer>?, context: COpaquePointer? ->
+        private val pcmOutputCallback = staticCFunction { _: HarmonyAVPlayerHandle?, buffer: CPointer<HarmonyAVBufferType>?, context: COpaquePointer? ->
             dispatch { dispatchPcm(buffer, writable = false, callbackOwner(context)?.pcmOutput?.load()) }
         }
 
-        private val pcmProcessorCallback = staticCFunction { _: HarmonyAVPlayerHandle?, buffer: CPointer<OH_AVBuffer>?, context: COpaquePointer? ->
+        private val pcmProcessorCallback = staticCFunction { _: HarmonyAVPlayerHandle?, buffer: CPointer<HarmonyAVBufferType>?, context: COpaquePointer? ->
             dispatch { dispatchPcm(buffer, writable = true, callbackOwner(context)?.pcmProcessor?.load()) }
         }
 
-        private fun dispatchPcm(buffer: CPointer<OH_AVBuffer>?, writable: Boolean, callback: ((HarmonyAVBuffer) -> Unit)?) {
+        private fun dispatchPcm(buffer: CPointer<HarmonyAVBufferType>?, writable: Boolean, callback: ((HarmonyAVBuffer) -> Unit)?) {
             if (buffer == null || callback == null) return
             val borrowed = HarmonyAVBuffer(buffer, writable)
             try { callback(borrowed) }

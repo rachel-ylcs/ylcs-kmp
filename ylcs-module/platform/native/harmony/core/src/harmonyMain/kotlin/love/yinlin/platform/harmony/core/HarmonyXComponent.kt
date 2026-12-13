@@ -1,10 +1,10 @@
 @file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.platform.harmony.core
 
-import cnames.structs.ArkUI_AccessibilityProvider
-import cnames.structs.ArkUI_Node
-import cnames.structs.ArkUI_UIInputEvent
-import cnames.structs.OH_NativeXComponent_ExtraMouseEventInfo
+import love.yinlin.platform.harmony.interop.HarmonyAccessibilityProviderType
+import love.yinlin.platform.harmony.interop.HarmonyArkUINodeType
+import love.yinlin.platform.harmony.interop.HarmonyArkUIInputEventType
+import love.yinlin.platform.harmony.interop.HarmonyExtraMouseEventInfoType
 import kotlinx.cinterop.*
 import platform.harmony.ui.*
 
@@ -116,7 +116,7 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
     }
 
     fun getMouseModifierKeys(): ULong? = memScoped {
-        val info = alloc<CPointerVar<OH_NativeXComponent_ExtraMouseEventInfo>>()
+        val info = alloc<CPointerVar<HarmonyExtraMouseEventInfoType>>()
         if (OH_NativeXComponent_GetExtraMouseEventInfo(component, info.ptr) != 0) return@memScoped null
         val extra = info.value ?: return@memScoped null
         val keys = alloc<ULongVar>()
@@ -134,13 +134,13 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
     fun setNeedSoftKeyboard(needSoftKeyboard: Boolean): Int = OH_NativeXComponent_SetNeedSoftKeyboard(component, needSoftKeyboard)
 
     fun attachNativeRootNode(nodeAddress: Long): Int =
-        OH_NativeXComponent_AttachNativeRootNode(component, requireNotNull(nodeAddress.toCPointer<ArkUI_Node>()))
+        OH_NativeXComponent_AttachNativeRootNode(component, requireNotNull(nodeAddress.toCPointer<HarmonyArkUINodeType>()))
 
     fun detachNativeRootNode(nodeAddress: Long): Int =
-        OH_NativeXComponent_DetachNativeRootNode(component, requireNotNull(nodeAddress.toCPointer<ArkUI_Node>()))
+        OH_NativeXComponent_DetachNativeRootNode(component, requireNotNull(nodeAddress.toCPointer<HarmonyArkUINodeType>()))
 
     fun getNativeAccessibilityProvider(): Long? = memScoped {
-        val provider = alloc<CPointerVar<ArkUI_AccessibilityProvider>>()
+        val provider = alloc<CPointerVar<HarmonyAccessibilityProviderType>>()
         if (OH_NativeXComponent_GetNativeAccessibilityProvider(component, provider.ptr) != 0) null else provider.value?.rawValue?.toLong()
     }
 
@@ -362,11 +362,11 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
             invoke(component) { it.frame?.invoke(timestamp.toLong(), targetTimestamp.toLong()) }
         }
 
-        private val inputListener = staticCFunction { component: HarmonyXComponentHandle?, event: CPointer<ArkUI_UIInputEvent>?, type: UInt ->
+        private val inputListener = staticCFunction { component: HarmonyXComponentHandle?, event: CPointer<HarmonyArkUIInputEventType>?, type: UInt ->
             invoke(component) { it.input[type]?.invoke(event?.rawValue?.toLong(), type) }
         }
 
-        private val interceptListener = staticCFunction { component: HarmonyXComponentHandle?, event: CPointer<ArkUI_UIInputEvent>? ->
+        private val interceptListener = staticCFunction { component: HarmonyXComponentHandle?, event: CPointer<HarmonyArkUIInputEventType>? ->
             val observer = extras[component]?.intercept ?: return@staticCFunction DEFAULT_HIT_TEST_MODE
             guarded(DEFAULT_HIT_TEST_MODE) { observer(event?.rawValue?.toLong()) }
         }
@@ -376,7 +376,7 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
         }
 
         fun fromNativeRootNode(nodeAddress: Long): HarmonyXComponent? =
-            OH_NativeXComponent_GetNativeXComponent(requireNotNull(nodeAddress.toCPointer<ArkUI_Node>()))?.let { HarmonyXComponent(it) }
+            OH_NativeXComponent_GetNativeXComponent(requireNotNull(nodeAddress.toCPointer<HarmonyArkUINodeType>()))?.let { HarmonyXComponent(it) }
 
         private fun dispatchKey(component: HarmonyXComponentHandle?, window: COpaquePointer?): Boolean = guarded(false) {
             keyboards[component]?.let { observer -> observer.component.keyEvent()?.let(observer.key) } == true

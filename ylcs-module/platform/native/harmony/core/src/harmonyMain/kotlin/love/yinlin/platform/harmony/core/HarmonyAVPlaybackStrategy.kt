@@ -1,11 +1,11 @@
 @file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.platform.harmony.core
 
-import cnames.structs.OH_AVPlaybackStrategy
+import love.yinlin.platform.harmony.interop.HarmonyAVPlaybackStrategyType
 import kotlinx.cinterop.*
 import platform.harmony.media.*
 
-class HarmonyAVPlaybackStrategy private constructor(private var handle: CPointer<OH_AVPlaybackStrategy>?) : AutoCloseable {
+class HarmonyAVPlaybackStrategy private constructor(private var handle: CPointer<HarmonyAVPlaybackStrategyType>?) : AutoCloseable {
     fun setPreferredWidth(width: Int): Int = OH_AVPlaybackStrategy_SetPreferredWidth(requireHandle(), width).toInt()
 
     fun setPreferredHeight(height: Int): Int = OH_AVPlaybackStrategy_SetPreferredHeight(requireHandle(), height).toInt()
@@ -48,7 +48,7 @@ class HarmonyAVPlaybackStrategy private constructor(private var handle: CPointer
 
     override fun close() { check(destroy() == HarmonyAVPlayer.Success) { "Could not destroy the playback strategy" } }
 
-    internal fun requireHandle(): CPointer<OH_AVPlaybackStrategy> = checkNotNull(handle) { "The playback strategy is destroyed" }
+    internal fun requireHandle(): CPointer<HarmonyAVPlaybackStrategyType> = checkNotNull(handle) { "The playback strategy is destroyed" }
 
     companion object {
         fun create(): HarmonyAVPlaybackStrategy? = OH_AVPlaybackStrategy_Create()?.let(::HarmonyAVPlaybackStrategy)

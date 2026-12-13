@@ -1,12 +1,12 @@
 @file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.platform.harmony.core
 
-import cnames.structs.OH_UdmfRecord
+import love.yinlin.platform.harmony.interop.HarmonyUdmfRecordType
 import kotlinx.cinterop.*
 import platform.harmony.pasteboard.*
 
 class HarmonyUdmfRecord internal constructor(
-    private var handle: CPointer<OH_UdmfRecord>?,
+    private var handle: CPointer<HarmonyUdmfRecordType>?,
     private val owner: HarmonyUdmfData?,
 ) : AutoCloseable {
     fun addPlainText(text: HarmonyUdsPlainText): Int = OH_UdmfRecord_AddPlainText(requireHandle(), text.requireHandle())
@@ -21,7 +21,7 @@ class HarmonyUdmfRecord internal constructor(
 
     override fun close() = destroy()
 
-    internal fun requireHandle(): CPointer<OH_UdmfRecord> {
+    internal fun requireHandle(): CPointer<HarmonyUdmfRecordType> {
         owner?.requireHandle()
         return checkNotNull(handle) { "The UDMF record is destroyed" }
     }

@@ -1,11 +1,11 @@
 @file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.platform.harmony.core
 
-import cnames.structs.InputMethod_CursorInfo
+import love.yinlin.platform.harmony.interop.HarmonyCursorInfoType
 import kotlinx.cinterop.*
 import platform.harmony.inputmethod.*
 
-class HarmonyCursorInfo internal constructor(internal var handle: CPointer<InputMethod_CursorInfo>?, private val owned: Boolean) : AutoCloseable {
+class HarmonyCursorInfo internal constructor(internal var handle: CPointer<HarmonyCursorInfoType>?, private val owned: Boolean) : AutoCloseable {
     data class Rect(val left: Double, val top: Double, val width: Double, val height: Double)
 
     fun setRect(left: Double, top: Double, width: Double, height: Double): InputMethod_ErrorCode = memScoped {
@@ -32,6 +32,6 @@ class HarmonyCursorInfo internal constructor(internal var handle: CPointer<Input
         fun create(left: Double, top: Double, width: Double, height: Double): HarmonyCursorInfo? =
             OH_CursorInfo_Create(left, top, width, height)?.let { HarmonyCursorInfo(it, true) }
 
-        internal fun borrowed(handle: CPointer<InputMethod_CursorInfo>): HarmonyCursorInfo = HarmonyCursorInfo(handle, false)
+        internal fun borrowed(handle: CPointer<HarmonyCursorInfoType>): HarmonyCursorInfo = HarmonyCursorInfo(handle, false)
     }
 }

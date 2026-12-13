@@ -1,8 +1,8 @@
 @file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.platform.harmony.core
 
-import cnames.structs.AbilityBase_Want
-import cnames.structs.AbilityRuntime_StartOptions
+import love.yinlin.platform.harmony.interop.HarmonyWantType
+import love.yinlin.platform.harmony.interop.HarmonyStartOptionsType
 import kotlinx.cinterop.*
 import platform.harmony.ability.*
 
@@ -30,12 +30,12 @@ object HarmonyApplicationContext {
 
     fun notifyPageChanged(pageName: String, windowId: Int): AbilityRuntime_ErrorCode = OH_AbilityRuntime_ApplicationContextNotifyPageChanged(pageName, pageName.encodeToByteArray().size, windowId)
 
-    fun startSelfUIAbility(want: CPointer<AbilityBase_Want>): AbilityRuntime_ErrorCode = OH_AbilityRuntime_StartSelfUIAbility(want)
+    fun startSelfUIAbility(want: CPointer<HarmonyWantType>): AbilityRuntime_ErrorCode = OH_AbilityRuntime_StartSelfUIAbility(want)
 
-    fun startSelfUIAbilityWithStartOptions(want: CPointer<AbilityBase_Want>, options: CPointer<AbilityRuntime_StartOptions>): AbilityRuntime_ErrorCode =
+    fun startSelfUIAbilityWithStartOptions(want: CPointer<HarmonyWantType>, options: CPointer<HarmonyStartOptionsType>): AbilityRuntime_ErrorCode =
         OH_AbilityRuntime_StartSelfUIAbilityWithStartOptions(want, options)
 
-    fun startSelfUIAbilityWithPidResult(want: CPointer<AbilityBase_Want>, options: CPointer<AbilityRuntime_StartOptions>): StartResult = memScoped {
+    fun startSelfUIAbilityWithPidResult(want: CPointer<HarmonyWantType>, options: CPointer<HarmonyStartOptionsType>): StartResult = memScoped {
         val pid = alloc<IntVar> { value = 0 }
         val code = OH_AbilityRuntime_StartSelfUIAbilityWithPidResult(want, options, pid.ptr)
         StartResult(code, pid.value)

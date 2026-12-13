@@ -1,7 +1,7 @@
 @file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.platform.harmony.core
 
-import cnames.structs.InputMethod_PrivateCommand
+import love.yinlin.platform.harmony.interop.HarmonyPrivateCommandType
 import kotlinx.cinterop.*
 import platform.harmony.inputmethod.*
 
@@ -193,7 +193,7 @@ private fun dispatchTextIndex(proxy: HarmonyInputTextEditorHandle?): Int = dispa
 
 private fun dispatchPrivateCommand(
     proxy: HarmonyInputTextEditorHandle?,
-    commands: CPointer<CPointerVar<InputMethod_PrivateCommand>>?,
+    commands: CPointer<CPointerVar<HarmonyPrivateCommandType>>?,
     size: ULong,
 ): Int = dispatch(proxy, IME_ERR_UNDEFINED.toInt()) {
     val callback = onPrivateCommand ?: return@dispatch IME_ERR_UNDEFINED.toInt()

@@ -1,4 +1,3 @@
-@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.compose.ui.media
 
 import androidx.compose.foundation.Canvas
@@ -7,7 +6,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.skiaCanvas
-import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.*
 import love.yinlin.concurrent.atomic
 import love.yinlin.coroutines.Coroutines

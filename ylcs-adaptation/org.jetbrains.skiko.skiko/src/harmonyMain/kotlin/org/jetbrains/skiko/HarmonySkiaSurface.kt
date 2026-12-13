@@ -24,6 +24,7 @@ class HarmonySkiaSurface private constructor(
     private var closed = false
     var vulkanFallbackReason: String? = null
         private set
+
     private var vulkan = if (preference == GraphicsApi.UNKNOWN || preference == GraphicsApi.VULKAN) {
         try { window.withNativeHandle { HarmonyVulkanSurface(it.reinterpret(), transparent) } }
         catch (failure: IllegalStateException) {
@@ -32,21 +33,20 @@ class HarmonySkiaSurface private constructor(
             null
         }
     } else null
+
     private var egl = if (vulkan == null) createEgl() else null
 
-    val renderApi: GraphicsApi
-        get() = when {
-            vulkan != null -> GraphicsApi.VULKAN
-            egl != null -> GraphicsApi.OPENGL
-            else -> GraphicsApi.SOFTWARE_FAST
-        }
+    val renderApi: GraphicsApi get() = when {
+        vulkan != null -> GraphicsApi.VULKAN
+        egl != null -> GraphicsApi.OPENGL
+        else -> GraphicsApi.SOFTWARE_FAST
+    }
 
-    private fun createEgl(): HarmonyEglSurface? {
-        if (preference == GraphicsApi.SOFTWARE_FAST) return null
-        return runCatching { window.withNativeHandle { HarmonyEglSurface(it.reinterpret()) } }.getOrElse { failure ->
-            if (preference == GraphicsApi.OPENGL) throw failure
-            null
-        }
+    private fun createEgl(): HarmonyEglSurface? = if (preference == GraphicsApi.SOFTWARE_FAST) null else runCatching {
+        window.withNativeHandle { HarmonyEglSurface(it.reinterpret()) }
+    }.getOrElse { failure ->
+        if (preference == GraphicsApi.OPENGL) throw failure
+        null
     }
 
     fun render(width: Int, height: Int, draw: (Canvas) -> Unit) {

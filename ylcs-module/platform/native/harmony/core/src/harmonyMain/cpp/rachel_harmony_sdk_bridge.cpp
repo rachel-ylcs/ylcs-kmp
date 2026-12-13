@@ -1,11 +1,22 @@
 #include "rachel_harmony_sdk_bridge.h"
 
+#include <dlfcn.h>
 #include <stdarg.h>
+#include <native_buffer/graphic_error_code.h>
+#include <native_buffer/native_buffer.h>
 #include <hilog/log.h>
 #include <hitrace/trace.h>
 #include <arkui/drawable_descriptor.h>
 #include <rawfile/raw_file.h>
 #include <resourcemanager/ohresmgr.h>
+
+int32_t rachel_harmony_set_dma_buffer_name(void *buffer, const char *name) {
+    // SDK 26.0.1 added this entry point. Public SDKs can omit the declaration.
+    using SetName = int32_t (*)(OH_NativeBuffer *, const char *);
+    static const auto setName = reinterpret_cast<SetName>(dlsym(RTLD_DEFAULT, "OH_NativeBuffer_SetDmaBufferName"));
+    if (setName == nullptr) return NATIVE_ERROR_UNSUPPORTED;
+    return setName(static_cast<OH_NativeBuffer *>(buffer), name);
+}
 
 static int vprint(LogLevel level, unsigned int domain, const char *tag, const char *format, ...) {
     va_list args;

@@ -1,11 +1,11 @@
 @file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.platform.harmony.core
 
-import cnames.structs.OH_UdmfData
+import love.yinlin.platform.harmony.interop.HarmonyUdmfDataType
 import kotlinx.cinterop.*
 import platform.harmony.pasteboard.*
 
-class HarmonyUdmfData internal constructor(private var handle: CPointer<OH_UdmfData>?) : AutoCloseable {
+class HarmonyUdmfData internal constructor(private var handle: CPointer<HarmonyUdmfDataType>?) : AutoCloseable {
     fun addRecord(record: HarmonyUdmfRecord): Int = OH_UdmfData_AddRecord(requireHandle(), record.requireHandle())
 
     fun getRecordCount(): Int = OH_UdmfData_GetRecordCount(requireHandle())
@@ -22,7 +22,7 @@ class HarmonyUdmfData internal constructor(private var handle: CPointer<OH_UdmfD
 
     override fun close() = destroy()
 
-    internal fun requireHandle(): CPointer<OH_UdmfData> = checkNotNull(handle) { "The UDMF data is destroyed" }
+    internal fun requireHandle(): CPointer<HarmonyUdmfDataType> = checkNotNull(handle) { "The UDMF data is destroyed" }
 
     companion object {
         fun create(): HarmonyUdmfData? = OH_UdmfData_Create()?.let(::HarmonyUdmfData)

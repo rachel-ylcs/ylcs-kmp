@@ -1,11 +1,11 @@
 @file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.platform.harmony.core
 
-import cnames.structs.OH_UdsPlainText
+import love.yinlin.platform.harmony.interop.HarmonyUdsPlainTextType
 import kotlinx.cinterop.*
 import platform.harmony.pasteboard.*
 
-class HarmonyUdsPlainText private constructor(private var handle: CPointer<OH_UdsPlainText>?) : AutoCloseable {
+class HarmonyUdsPlainText private constructor(private var handle: CPointer<HarmonyUdsPlainTextType>?) : AutoCloseable {
     fun getContent(): String? = OH_UdsPlainText_GetContent(requireHandle())?.toKString()
 
     fun setContent(content: String): Int {
@@ -21,7 +21,7 @@ class HarmonyUdsPlainText private constructor(private var handle: CPointer<OH_Ud
 
     override fun close() = destroy()
 
-    internal fun requireHandle(): CPointer<OH_UdsPlainText> = checkNotNull(handle) { "The UDS plain text is destroyed" }
+    internal fun requireHandle(): CPointer<HarmonyUdsPlainTextType> = checkNotNull(handle) { "The UDS plain text is destroyed" }
 
     companion object {
         fun create(): HarmonyUdsPlainText? = OH_UdsPlainText_Create()?.let(::HarmonyUdsPlainText)

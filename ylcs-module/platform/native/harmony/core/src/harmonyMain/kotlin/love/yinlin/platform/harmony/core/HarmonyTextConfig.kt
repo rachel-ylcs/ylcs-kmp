@@ -1,8 +1,8 @@
 @file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.platform.harmony.core
 
-import cnames.structs.InputMethod_CursorInfo
-import cnames.structs.InputMethod_TextAvoidInfo
+import love.yinlin.platform.harmony.interop.HarmonyCursorInfoType
+import love.yinlin.platform.harmony.interop.HarmonyTextAvoidInfoType
 import kotlinx.cinterop.*
 import platform.harmony.inputmethod.*
 
@@ -102,14 +102,14 @@ class HarmonyTextConfig internal constructor(private var handle: HarmonyInputTex
 
     fun getCursorInfo(): HarmonyCursorInfo? = memScoped {
         val current = handle ?: return@memScoped null
-        val info = alloc<CPointerVar<InputMethod_CursorInfo>>()
+        val info = alloc<CPointerVar<HarmonyCursorInfoType>>()
         if (OH_TextConfig_GetCursorInfo(current, info.ptr) != IME_ERR_OK) return@memScoped null
         info.value?.let(HarmonyCursorInfo::borrowed)
     }
 
     fun getTextAvoidInfo(): HarmonyTextAvoidInfo? = memScoped {
         val current = handle ?: return@memScoped null
-        val info = alloc<CPointerVar<InputMethod_TextAvoidInfo>>()
+        val info = alloc<CPointerVar<HarmonyTextAvoidInfoType>>()
         if (OH_TextConfig_GetTextAvoidInfo(current, info.ptr) != IME_ERR_OK) return@memScoped null
         info.value?.let(HarmonyTextAvoidInfo::borrowed)
     }

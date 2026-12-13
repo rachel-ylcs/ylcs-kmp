@@ -50,19 +50,19 @@ private object HarmonyResourceReader : ResourceReader {
 
     private fun readRange(path: String, offset: Long, size: Long?): ByteArray = withRawFile(path) { file ->
         val length = getRawFileSize64(file)
-        if (length < 0) throw MissingResourceException(path, "Unable to read the rawfile size")
-        require(offset in 0 .. length) { "Resource offset is outside the rawfile: $path" }
+        if (length < 0) throw MissingResourceException(path, "Unable to read the raw file size")
+        require(offset in 0 .. length) { "Resource offset is outside the raw file: $path" }
         val requested = size ?: (length - offset)
         require(requested in 0 .. minOf(length - offset, Int.MAX_VALUE.toLong())) { "Invalid resource read size: $path" }
         if (offset != 0L && requested > 0L && seekRawFile64(file, offset, SeekOrigin.Start) != 0) {
-            throw MissingResourceException(path, "Unable to seek the rawfile")
+            throw MissingResourceException(path, "Unable to seek the raw file")
         }
         val bytes = ByteArray(requested.toInt())
         var count = 0
         while (count < bytes.size) {
             val remaining = bytes.size - count
             val read = readRawFile64(file, bytes, count, remaining)
-            if (read !in 1L .. remaining.toLong()) throw MissingResourceException(path, "Unable to read the requested rawfile range")
+            if (read !in 1L .. remaining.toLong()) throw MissingResourceException(path, "Unable to read the requested raw file range")
             count += read.toInt()
         }
         bytes

@@ -2,7 +2,7 @@
 package love.yinlin.platform.harmony.core
 
 import kotlinx.cinterop.*
-import cnames.structs.OHIPCParcel
+import love.yinlin.platform.harmony.interop.HarmonyIPCParcelType
 import love.yinlin.platform.harmony.interop.rachel_harmony_delete_metadata
 import platform.harmony.graphics.*
 
@@ -164,7 +164,7 @@ class HarmonyNativeWindow private constructor(private val handle: COpaquePointer
     fun preAllocBuffers(count: UInt): Int = OH_NativeWindow_PreAllocBuffers(window, count)
 
     fun writeToParcel(parcelAddress: Long): Int =
-        OH_NativeWindow_WriteToParcel(window, requireNotNull(parcelAddress.toCPointer<OHIPCParcel>()))
+        OH_NativeWindow_WriteToParcel(window, requireNotNull(parcelAddress.toCPointer<HarmonyIPCParcelType>()))
 
     fun destroy() = OH_NativeWindow_DestroyNativeWindow(window)
 
@@ -189,7 +189,7 @@ class HarmonyNativeWindow private constructor(private val handle: COpaquePointer
         }
 
         fun readFromParcel(parcelAddress: Long): HarmonyNativeWindow? = memScoped {
-            val parcel = requireNotNull(parcelAddress.toCPointer<OHIPCParcel>())
+            val parcel = requireNotNull(parcelAddress.toCPointer<HarmonyIPCParcelType>())
             val result = alloc<CPointerVar<OHNativeWindow>>()
             if (OH_NativeWindow_ReadFromParcel(parcel, result.ptr) != 0) null else result.value?.let(::HarmonyNativeWindow)
         }

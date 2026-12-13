@@ -2,8 +2,9 @@
 package love.yinlin.platform.harmony.core
 
 import kotlinx.cinterop.*
-import cnames.structs.OHIPCParcel
+import love.yinlin.platform.harmony.interop.HarmonyIPCParcelType
 import love.yinlin.platform.harmony.interop.rachel_harmony_delete_metadata
+import love.yinlin.platform.harmony.interop.rachel_harmony_set_dma_buffer_name
 import platform.harmony.graphics.*
 
 @OptIn(ExperimentalForeignApi::class)
@@ -100,9 +101,10 @@ class HarmonyNativeBuffer private constructor(internal val handle: HarmonyNative
         OH_NativeBuffer_SetMetadataValue(handle, key, value.size, data)
     }
 
-    fun setDmaBufferName(name: String): Int = OH_NativeBuffer_SetDmaBufferName(handle, name)
+    /** Returns the SDK unsupported code when the installed system lacks this API. */
+    fun setDmaBufferName(name: String): Int = rachel_harmony_set_dma_buffer_name(handle, name)
 
-    fun writeToParcel(parcelAddress: Long): Int = OH_NativeBuffer_WriteToParcel(handle, requireNotNull(parcelAddress.toCPointer<OHIPCParcel>()))
+    fun writeToParcel(parcelAddress: Long): Int = OH_NativeBuffer_WriteToParcel(handle, requireNotNull(parcelAddress.toCPointer<HarmonyIPCParcelType>()))
 
     companion object {
         fun alloc(config: Config): HarmonyNativeBuffer? = OH_NativeBuffer_Alloc(config.native())?.let(::HarmonyNativeBuffer)
@@ -121,7 +123,7 @@ class HarmonyNativeBuffer private constructor(internal val handle: HarmonyNative
 
         /** A buffer returned from the parcel owns a reference. Release it with [unreference]. */
         fun readFromParcel(parcelAddress: Long): HarmonyNativeBuffer? = memScoped {
-            val parcel = requireNotNull(parcelAddress.toCPointer<OHIPCParcel>())
+            val parcel = requireNotNull(parcelAddress.toCPointer<HarmonyIPCParcelType>())
             val buffer = alloc<HarmonyNativeBufferHandleVar>()
             if (OH_NativeBuffer_ReadFromParcel(parcel, buffer.ptr) != 0) null else buffer.value?.let(::HarmonyNativeBuffer)
         }

@@ -1,11 +1,11 @@
 @file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.platform.harmony.core
 
-import cnames.structs.OH_WindowManager_FrameMetrics
+import love.yinlin.platform.harmony.interop.HarmonyFrameMetricsType
 import kotlinx.cinterop.*
 import platform.harmony.window.*
 
-class HarmonyFrameMetrics internal constructor(private var handle: CPointer<OH_WindowManager_FrameMetrics>?) {
+class HarmonyFrameMetrics internal constructor(private var handle: CPointer<HarmonyFrameMetricsType>?) {
     internal fun invalidate() { handle = null }
 
     fun isFirstDrawFrame(): Boolean? = memScoped {

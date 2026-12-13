@@ -1,12 +1,12 @@
 @file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.platform.harmony.core
 
-import cnames.structs.InputMethod_PrivateCommand
+import love.yinlin.platform.harmony.interop.HarmonyPrivateCommandType
 import kotlinx.cinterop.*
 import platform.harmony.inputmethod.*
 
 class HarmonyPrivateCommand private constructor(
-    private var nativeHandle: CPointer<InputMethod_PrivateCommand>?,
+    private var nativeHandle: CPointer<HarmonyPrivateCommandType>?,
     private val owned: Boolean,
 ) : AutoCloseable {
     internal val handle get() = checkNotNull(nativeHandle) { "The private command has been released" }
@@ -58,7 +58,7 @@ class HarmonyPrivateCommand private constructor(
 
     override fun close() = destroy()
 
-    private fun readBytes(read: (CValuesRef<InputMethod_PrivateCommand>?, CValuesRef<CPointerVar<ByteVar>>?, CValuesRef<ULongVar>?) -> InputMethod_ErrorCode): String? = memScoped {
+    private fun readBytes(read: (CValuesRef<HarmonyPrivateCommandType>?, CValuesRef<CPointerVar<ByteVar>>?, CValuesRef<ULongVar>?) -> InputMethod_ErrorCode): String? = memScoped {
         val pointer = alloc<CPointerVar<ByteVar>>()
         val length = alloc<ULongVar> { value = 0uL }
         if (read(handle, pointer.ptr, length.ptr) != IME_ERR_OK) return@memScoped null
@@ -75,6 +75,6 @@ class HarmonyPrivateCommand private constructor(
             OH_PrivateCommand_Create(bytes, encoded.size.toULong())?.let { HarmonyPrivateCommand(it, true) }
         }
 
-        internal fun borrowed(handle: CPointer<InputMethod_PrivateCommand>) = HarmonyPrivateCommand(handle, false)
+        internal fun borrowed(handle: CPointer<HarmonyPrivateCommandType>) = HarmonyPrivateCommand(handle, false)
     }
 }
