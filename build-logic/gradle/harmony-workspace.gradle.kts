@@ -403,6 +403,9 @@ subprojects {
             if (coordinate?.startsWith("org.jetbrains.kotlinx:") == true) {
                 adaptation?.let { kotlin.srcDir(it.resolve("src/harmonyMain/kotlin")) }
             }
+            if (project.name in setOf("ui", "kotlinx-datetime")) {
+                dependencies { implementation(project(":ylcs-module:platform:native:harmony:core")) }
+            }
         }
         if (ktor) {
             compilerOptions {
@@ -533,9 +536,6 @@ subprojects {
             sourceSets.getByName("harmonyMain") {
                 dependsOn(upstream)
                 adaptation?.let { kotlin.srcDir(it.resolve("src/harmonyMain/kotlin")) }
-                if (module == "ui") {
-                    dependencies { implementation(project(":ylcs-module:platform:native:harmony:core")) }
-                }
             }
         }
         target.compilations.getByName("main").defaultSourceSet.dependsOn(harmonyMain)
