@@ -147,7 +147,7 @@ SDK 通过 `repository.rachel.harmony` 配置，当前共享配置位于 [SDK �
 
 DevEco Studio 直接打开 [`ylcs-app/harmony-app/hap`](ylcs-app/harmony-app/hap/)，项目级 `build-profile.json5` 和 `entry` 都在这里。DevEco 构建前自动调用 `prepareDevEcoProject`，按当前构建模式准备 Kotlin 原生库和 Compose 资源。ArkTS 和 Ability 修改直接保存在该目录。Gradle 和 CI 从同一份工程配置准备隔离的打包目录，并根据 Gradle DSL 应用 SDK 设置。DevEco 工程里的 SDK/Hvigor 默认值用于直接导入，升级本地 DevEco 工具链时可相应更新。请把签名凭据保存在仓库外，提交工程配置前清除 IDE 写入的本地签名设置。
 
-`AppScope/app.json5` 管理包名 `love.yinlin.rachel`、名称、图标和 DevEco 直接构建使用的版本。直接在 DevEco 构建前，将其中的版本与根 `libs.versions.toml` 对齐。Gradle 打包时会从版本目录取值并写入打包工作目录。`entry/src/main/module.json5` 声明应用入口、支持的设备、权限和深层链接。桌面图标和 `rachel://yinlin.love/` 链接均由 `EntryAbility` 接收，链接会交给 Kotlin 的公共路由。
+`AppScope/app.json5` 管理包名、名称、图标和 DevEco 直接构建使用的版本。直接在 DevEco 构建前，将其中的版本与根 `libs.versions.toml` 对齐。Gradle 打包时会从版本目录取值并写入打包工作目录。`entry/src/main/module.json5` 声明应用入口、支持的设备、权限和深层链接。桌面图标和 `rachel://yinlin.love/` 链接均由 `EntryAbility` 接收，链接会交给 Kotlin 的公共路由。
 
 #### 鸿蒙 Compose 入口
 
