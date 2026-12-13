@@ -1,17 +1,11 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
-
 package androidx.compose.ui.util
 
-import platform.harmony.ui.OH_HiTrace_CountTrace
-import platform.harmony.ui.OH_HiTrace_FinishTrace
-import platform.harmony.ui.OH_HiTrace_StartTrace
+import love.yinlin.platform.harmony.core.HarmonyHiTrace
 
 actual inline fun <T> trace(sectionName: String, block: () -> T): T {
-    OH_HiTrace_StartTrace(sectionName)
+    HarmonyHiTrace.startTrace(sectionName)
     try { return block() }
-    finally { OH_HiTrace_FinishTrace() }
+    finally { HarmonyHiTrace.finishTrace() }
 }
 
-actual fun traceValue(tag: String, value: Long) {
-    OH_HiTrace_CountTrace(tag, value)
-}
+actual fun traceValue(tag: String, value: Long) = HarmonyHiTrace.countTrace(tag, value)
