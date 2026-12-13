@@ -18,6 +18,11 @@ import love.yinlin.data.rachel.game.GameRank
 import love.yinlin.data.rachel.game.GameRecordWithName
 import love.yinlin.data.rachel.game.GameResult
 import love.yinlin.data.rachel.game.PreflightResult
+import love.yinlin.data.rachel.lottery.LotteryDetail
+import love.yinlin.data.rachel.lottery.LotteryFinalization
+import love.yinlin.data.rachel.lottery.LotteryPublished
+import love.yinlin.data.rachel.lottery.LotteryRules
+import love.yinlin.data.rachel.lottery.LotterySummary
 import love.yinlin.data.rachel.mail.Mail
 import love.yinlin.data.rachel.photo.PhotoAlbumList
 import love.yinlin.data.rachel.profile.UserProfile
@@ -30,9 +35,6 @@ import love.yinlin.data.rachel.topic.SubComment
 import love.yinlin.data.rachel.topic.Topic
 import love.yinlin.data.rachel.topic.TopicDetails
 import love.yinlin.platform.Platform
-import love.yinlin.data.rachel.prize.Prize
-import love.yinlin.data.rachel.prize.PrizeItemdata
-import love.yinlin.data.rachel.prize.Prizedata
 import love.yinlin.data.rachel.rhyme.RhymeRank
 import love.yinlin.data.rachel.rhyme.RhymeRepository
 import love.yinlin.data.rachel.rhyme.RhymeUploadResult
@@ -430,54 +432,30 @@ val ApiSongSendSongComment by API.post.i<String, String, String>().o<Long>()
 @APIParam("cid")
 val ApiSongDeleteSongComment by API.post.i<String, Long>().o()
 
-// Prize
-@APIParam("pid")
-@APIParam("num", default = "APIConfig.MIN_PAGE_NUM")
-val ApiPrizeGetPrize by API.post.i<Int, Int>().o<List<Prize>>()
+// Lottery
+
+val ApiLotteryList by API.post.i().o<List<LotterySummary>>()
+
+@APIParam("id")
+val ApiLotteryDetail by API.post.i<Long>().o<LotteryDetail>()
 
 @APIParam("token")
-@APIParam("prizeData")
-val ApiPrizeCreatePrize by API.post.i<String, Prizedata>().o<Int>()
+@APIParam("rules")
+val ApiLotteryPublish by API.post.i<String, LotteryRules>().o<LotteryPublished>()
 
 @APIParam("token")
-@APIParam("pid")
-@APIParam("prizeData")
-val ApiPrizeUpdatePrize by API.post.i<String, Int, Prizedata>().o()
+@APIParam("id")
+val ApiLotteryCancel by API.post.i<String, Long>().o<LotteryFinalization>()
 
 @APIParam("token")
-@APIParam("pid")
-val ApiPrizeDeletePrize by API.post.i<String, Int>().o<Int>()
+@APIParam("id")
+val ApiLotteryDraw by API.post.i<String, Long>().o<LotteryFinalization>()
 
 @APIParam("token")
-@APIParam("pid")
-@APIParam("pic")
-@APIParam("prizeItemData")
-val ApiPrizeAddItem by API.form.i<String, Int, APIFile?, PrizeItemdata>().o<Int>()
+@APIParam("id")
+val ApiLotteryJoin by API.post.i<String, Long>().o()
 
-@APIParam("token")
-@APIParam("pid")
-@APIParam("itemID")
-val ApiPrizeDeleteItem by API.post.i<String, Int, Int>().o()
-
-@APIParam("token")
-@APIParam("itemID")
-@APIParam("pic")
-@APIParam("prizeItemData")
-val ApiPrizeUpdateItem by API.form.i<String, Int, APIFile?, PrizeItemdata>().o<Int>()
-
-@APIParam("token")
-@APIParam("pid")
-val ApiPrizeParticipate by API.post.i<String, Int>().o()
-
-
-@APIParam("pid")
-@APIReturn("Map<Int, List<Int>>") // {itemId1:[uid1,uid2], itemId2:[uid3], ...}
-val ApiPrizeGetWinners by API.post.i<Int>().o<String>()
-
-// 管理员手动开奖，生成中奖名单
-@APIParam("token")
-@APIParam("pid")
-val ApiPrizeDrawPrize by API.post.i<String, Int>().o<String>()
+// Rhyme
 
 @APIParam("token")
 val ApiRhymeGetUserRepository by API.post.i<String>().o<RhymeRepository>()

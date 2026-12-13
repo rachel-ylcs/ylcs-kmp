@@ -31,8 +31,10 @@ abstract class RachelApplication(context: PlatformContext) : AbstractRachelAppli
             screen(::ScreenLogin)
             screen(::ScreenUser)
             screen(::ScreenMail)
-            screen(::ScreenPrice)
             screen(::ScreenAdmin)
+            screen(::ScreenLottery)
+            screen(::ScreenLotteryDetail)
+            screen(::ScreenLotteryPublish)
 
             // activity
             screen(::ScreenActivityDetails)

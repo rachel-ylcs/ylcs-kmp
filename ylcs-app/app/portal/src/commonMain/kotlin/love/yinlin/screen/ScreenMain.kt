@@ -446,6 +446,15 @@ class ScreenMain : BasicScreen() {
                 }
             }
 
+            if (app.config.userProfile?.hasPrivilegeVIPAccount == true) {
+                PrimaryButton(
+                    text = "福利抽奖",
+                    icon = Icons.Gift,
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = { navigate(::ScreenLottery) }
+                )
+            }
+
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 contentPadding = Theme.padding.eValue9,
