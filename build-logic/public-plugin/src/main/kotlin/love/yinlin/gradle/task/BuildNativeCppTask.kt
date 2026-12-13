@@ -178,9 +178,22 @@ abstract class BuildNativeCppTask : DefaultTask() {
             options += listOf("-DCMAKE_SYSTEM_NAME=iOS", "-DCMAKE_OSX_SYSROOT=$sdk", "-DCMAKE_OSX_ARCHITECTURES=arm64")
         }
         else throw GradleException("Unsupported Native C++ target: $target")
-        options += cmakeOptions.get().map { (key, value) -> "-D$key=$value" }
-        if (cmakeCacheNeedsReset(cmake, inputDir.get().asFile, executable, options)) options += "--fresh"
-        execute(listOf(executable) + options, environment)
+        // A subproject can enable C++ even when the top-level CMake project only enables C.
+        // Preload optional defaults while keeping explicit module arguments on the command line.
+        val (defaults, configureOptions) = options.partition {
+            it.startsWith("-DCMAKE_CXX_COMPILER") || it.startsWith("-DRACHEL_NATIVE_TARGET=")
+        }
+        val moduleOptions = cmakeOptions.get().map { (key, value) -> "-D$key=$value" }
+        val initialCache = work.resolve("native-defaults.cmake")
+        initialCache.writeText(defaults.joinToString("\n", postfix = "\n") { option ->
+            val key = option.removePrefix("-D").substringBefore('=')
+            val value = option.substringAfter('=').replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$")
+            val type = if (key == "CMAKE_CXX_COMPILER") "FILEPATH" else "STRING"
+            "set($key \"$value\" CACHE $type \"\" FORCE)"
+        })
+        val reset = cmakeCacheNeedsReset(cmake, inputDir.get().asFile, executable, options + moduleOptions)
+        val configure = listOf(executable, "-C", initialCache.path) + configureOptions + moduleOptions
+        execute(if (reset) configure + "--fresh" else configure, environment)
         execute(listOf(executable, "--build", cmake.path, "--config", "Release", "--parallel", parallelism.get().toString()), environment)
         check(output.walkTopDown().any { it.isFile && (it.extension == "a" || it.extension == "lib") }) { "CMake did not produce a static archive in $output" }
     }
