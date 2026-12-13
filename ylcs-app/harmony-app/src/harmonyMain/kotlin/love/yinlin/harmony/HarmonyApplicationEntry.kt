@@ -4,8 +4,7 @@ package love.yinlin.harmony
 import kotlinx.cinterop.COpaquePointer
 import kotlinx.cinterop.ExperimentalForeignApi
 import love.yinlin.RachelApplication
-import love.yinlin.compose.ComposeApplicationHost
-import love.yinlin.compose.install
+import love.yinlin.compose.installComposeApplication
 import love.yinlin.compose.screen.DeepLink
 import love.yinlin.compose.ui.installHarmonyWebViewHost
 import love.yinlin.compose.ui.widget.installHarmonyQrcodeScanner
@@ -15,13 +14,11 @@ import love.yinlin.uri.Uri
 import kotlin.experimental.ExperimentalNativeApi
 import kotlin.native.CName
 
-private val application = ComposeApplicationHost { context ->
-    object : RachelApplication(context) {}
-}
-
 @CName("rachel_harmony_initialize")
 fun initialize(env: COpaquePointer?, exports: COpaquePointer?): Boolean = HarmonyNativeModule.install(env, exports) { module ->
-    application.install(this, module)
+    installComposeApplication(module) { context ->
+        object : RachelApplication(context) {}
+    }
     installHarmonyWebViewHost(this, module)
     installHarmonyQrcodeScanner(this, module)
     export(module, "openRachelLink", 1) { args ->

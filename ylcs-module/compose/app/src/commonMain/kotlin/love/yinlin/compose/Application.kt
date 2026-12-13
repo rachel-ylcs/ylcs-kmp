@@ -31,7 +31,7 @@ abstract class Application<out A : Application<A>>(
     protected open val animationTheme: AnimationTheme = AnimationTheme.Default
     protected open val toolingTheme: ToolingTheme = ToolingTheme.Default
     protected open val valueTheme: ValueTheme = ValueTheme.Default
-    protected open val localProvider: Array<ProvidedValue<*>> = emptyArray()
+    protected open val localProvider: Array<ProvidedValue<*>> = []
 
     @Composable
     abstract fun Content()

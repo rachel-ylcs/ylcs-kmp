@@ -1,41 +1,138 @@
-@file:OptIn(ExperimentalForeignApi::class, InternalComposeUiApi::class)
+@file:OptIn(InternalComposeUiApi::class)
 package love.yinlin.compose
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.platform.writeHarmonyClipboardText
+import androidx.compose.ui.unit.IntOffset
 import kotlinx.cinterop.ExperimentalForeignApi
-import kotlinx.coroutines.CoroutineScope
+import kotlinx.cinterop.reinterpret
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.extension.BaseLazyReference
 import love.yinlin.extension.catchingDefault
+import love.yinlin.extension.cleaning
+import love.yinlin.extension.throwClean
+import love.yinlin.extension.throwSuppressed
 import love.yinlin.foundation.PlatformContext
-import love.yinlin.uri.HarmonyFileUri
-import love.yinlin.uri.ImplicitUri
-import love.yinlin.uri.Uri
 import love.yinlin.platform.harmony.arkts.moveAbilityToBackground
 import love.yinlin.platform.harmony.arkts.startAbilityWithUri
+import love.yinlin.platform.harmony.napi.ArkRuntime
 import love.yinlin.platform.harmony.napi.ArkValue
 import love.yinlin.platform.harmony.napi.HarmonyNapi
 import love.yinlin.platform.harmony.napi.HarmonyPromise
+import love.yinlin.uri.HarmonyFileUri
+import love.yinlin.uri.ImplicitUri
+import love.yinlin.uri.Uri
+import org.jetbrains.compose.resources.InternalResourceApi
+import org.jetbrains.compose.resources.initializeHarmonyResources
 
 @Stable
 actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual constructor(
     self: BaseLazyReference<A>,
     context: PlatformContext,
 ) : Application<A>(self, context) {
-    internal var abilityScope: CoroutineScope? = null
+    private val processScope = MainScope()
+    private lateinit var processRuntime: ArkRuntime
+    private var processClosed = false
+    private var session: AbilitySession? = null
+    private var windowOrientation: HarmonyNapiWindowOrientation? = null
     internal val windows = ApplicationWindowManager(this)
+
+    internal val surface = HarmonyComposeSurface(context = {
+        check(session != null) { "Attach the UIAbility before loading its XComponent" }
+        this
+    }) {
+        val active = checkNotNull(session)
+        CompositionLocalProvider(LocalHarmonyApplicationWindows provides active.windows) {
+            ComposedLayout {
+                BeginContent()
+                Content()
+                windows.Content()
+            }
+        }
+    }
 
     fun openWindow(window: ApplicationWindow) = windows.open(window)
 
     @Composable
     open fun BeginContent() {}
 
+    internal fun attachAbility(js: HarmonyNapi, context: ArkValue) {
+        val active = AbilitySession(this, bindAbility(js, context))
+        session = active
+        throwSuppressed({ initPoolLater(active.scope) }, ::detachAbility)
+    }
+
+    internal fun detachAbility() {
+        val active = session ?: return
+        session = null
+        cleaning({ destroySession(active) }) { unbindAbility(active.binding) }
+    }
+
+    private fun destroySession(active: AbilitySession) {
+        cleaning({
+            windows.close()
+            surface.clearContent()
+            surface.setForeground(false)
+            surface.setWindowViewport(0, IntOffset.Zero)
+        }) {
+            cleaning(::destroyPoolBefore) {
+                active.scope.cancel()
+                cleaning(active.windows::releaseFactory, ::clearWindowOrientation)
+            }
+        }
+    }
+
+    internal fun bindWindowOrientation(js: HarmonyNapi, orientation: ArkValue?) {
+        clearWindowOrientation()
+        if (orientation == null) return
+        val binding = HarmonyNapiWindowOrientation(js, orientation)
+        throwClean({
+            surface.bindWindowOrientation(binding)
+            windowOrientation = binding
+        }, binding::close)
+    }
+
+    private fun clearWindowOrientation() {
+        surface.bindWindowOrientation(null)
+        val previous = windowOrientation
+        windowOrientation = null
+        previous?.close()
+    }
+
+    internal fun surfaceFor(id: String): HarmonyComposeSurface? =
+        if (id.startsWith(HarmonyApplicationWindows.ComponentPrefix)) session?.windows?.surface(id) else surface
+
+    internal fun bindWindowHost(js: HarmonyNapi, host: ArkValue?) {
+        session?.windows?.bind(js, host)
+    }
+
+    internal fun closeWindow(id: String) {
+        session?.windows?.closeBySystem(id)
+    }
+
+    internal fun dispatchChildBack(id: String): Boolean = session?.windows?.dispatchBack(id) == true
+
+    internal fun setForeground(value: Boolean) {
+        surface.setForeground(value)
+        session?.windows?.setForeground(value)
+    }
+
+    private fun closeProcess() {
+        if (processClosed) return
+        processClosed = true
+        cleaning(::detachAbility) {
+            cleaning({ cleaning(::destroyPool, processScope::cancel) }, surface::close)
+        }
+    }
+
     actual fun backHome() {
-        abilityScope?.launch {
+        session?.scope?.launch {
             callAbility { context -> moveAbilityToBackground(context) }
         }
     }
@@ -60,6 +157,54 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
         catchingDefault(false) {
             withAbilityContext(binding, start).await()
             abilityBinding == binding
+        }
+    }
+
+    private class AbilitySession(application: PlatformApplication<*>, val binding: Long) {
+        val scope = MainScope()
+        val windows = HarmonyApplicationWindows(application, scope)
+    }
+
+    companion object {
+        @OptIn(ExperimentalForeignApi::class, InternalResourceApi::class)
+        internal fun attachApplication(
+            js: HarmonyNapi,
+            context: ArkValue,
+            applicationContext: ArkValue,
+            application: PlatformApplication<*>?,
+            createApplication: (PlatformContext) -> PlatformApplication<*>,
+        ): PlatformApplication<*> {
+            check(js.runtime.isMainThread) { "Attach the UIAbility on the ArkTS main thread" }
+            application?.let {
+                check(!it.processClosed) { "The HarmonyOS application has closed" }
+                check(it.processRuntime.isSameEnvironment(js.runtime)) { "The ApplicationContext belongs to another ArkTS environment" }
+                check(it.session == null) { "A UIAbility is already attached" }
+            }
+            val resources = js.property(context, "resourceManager")
+            js.withNativeValue(resources) { env, value ->
+                check(initializeHarmonyResources(env.reinterpret(), value.reinterpret())) { "Cannot initialize the Ability resource manager" }
+            }
+
+            return application ?: createProcess(js, applicationContext, createApplication)
+        }
+
+        private fun createProcess(
+            js: HarmonyNapi,
+            context: ArkValue,
+            createApplication: (PlatformContext) -> PlatformApplication<*>,
+        ): PlatformApplication<*> {
+            val reference = js.retain(context)
+            var application: PlatformApplication<*>? = null
+            return throwSuppressed({
+                val instance = createApplication(PlatformContext(reference))
+                application = instance
+                instance.processRuntime = js.runtime
+                instance.initApplication(instance.processScope)
+                js.runtime.onClose(instance::closeProcess)
+                instance
+            }) {
+                cleaning({ application?.closeProcess() }, reference::close)
+            }
         }
     }
 }
