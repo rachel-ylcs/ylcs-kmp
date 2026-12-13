@@ -1,6 +1,7 @@
 package org.jetbrains.skiko
 
 import kotlinx.cinterop.*
+import love.yinlin.platform.harmony.core.HarmonyNativeBuffer
 import org.jetbrains.skia.Canvas
 import org.jetbrains.skia.ColorAlphaType
 import org.jetbrains.skia.ColorType
@@ -10,6 +11,7 @@ import org.jetbrains.skia.impl.use
 import platform.harmony.graphics.*
 import platform.harmony.posix.close
 import platform.harmony.posix.pthread_self
+import kotlin.native.internal.NativePtr
 
 /**
  * A Skia surface attached to a public OpenHarmony native window. The host supplies the window
@@ -85,22 +87,17 @@ class HarmonySkiaSurface private constructor(
         var submitted = false
         try {
             checkNative("WaitForBuffer", harmonyWaitForBuffer(fence.value))
-            val buffer = alloc<HarmonyNativeBufferHandleVar>()
-            checkNative("FromNativeWindowBuffer", OH_NativeBuffer_FromNativeWindowBuffer(windowBuffer, buffer.ptr))
-            val nativeBuffer = checkNotNull(buffer.value)
-            val config = alloc<OH_NativeBuffer_Config>()
-            OH_NativeBuffer_GetConfig(nativeBuffer, config.ptr)
-            check(config.width >= width && config.height >= height && config.format == NATIVEBUFFER_PIXEL_FMT_RGBA_8888.toInt() &&
-                config.stride >= width * 4) { "Unexpected OpenHarmony native buffer layout" }
-            val pixels = alloc<COpaquePointerVar>()
-            checkNative("MapBuffer", OH_NativeBuffer_Map(nativeBuffer, pixels.ptr))
+            val buffer = HarmonyNativeBuffer.fromNativeWindowBuffer(windowBuffer.rawValue.toLong())
+            val config = buffer.getConfig()
+            check(config.width >= width && config.height >= height && config.isRgba8888 && config.stride >= width * 4) {
+                "Unexpected OpenHarmony native buffer layout"
+            }
+            val pixelsAddress = buffer.map()
             try {
                 val info = ImageInfo(width, height, ColorType.RGBA_8888, ColorAlphaType.PREMUL)
-                Surface.makeRasterDirect(info, checkNotNull(pixels.value).rawValue, config.stride).use { draw(it.canvas) }
+                Surface.makeRasterDirect(info, NativePtr.NULL + checkNotNull(pixelsAddress), config.stride).use { draw(it.canvas) }
             }
-            finally {
-                checkNative("UnmapBuffer", OH_NativeBuffer_Unmap(nativeBuffer))
-            }
+            finally { buffer.unmap() }
             checkNative("FlushBuffer", OH_NativeWindow_NativeWindowFlushBuffer(window, windowBuffer, -1, cValue<Region>()))
             submitted = true
         }

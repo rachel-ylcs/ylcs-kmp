@@ -18,8 +18,9 @@ import love.yinlin.extension.throwClean
 import love.yinlin.extension.throwSuppressed
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.platform.harmony.arkts.moveAbilityToBackground
-import love.yinlin.platform.harmony.arkts.openResourceManager
+import love.yinlin.platform.harmony.arkts.initNativeResourceManager
 import love.yinlin.platform.harmony.arkts.startAbilityWithUri
+import love.yinlin.platform.harmony.core.HarmonyResourceManager
 import love.yinlin.platform.harmony.napi.ArkRuntime
 import love.yinlin.platform.harmony.napi.ArkValue
 import love.yinlin.platform.harmony.napi.HarmonyNapi
@@ -182,7 +183,7 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
                 check(it.processRuntime.isSameEnvironment(js.runtime)) { "The ApplicationContext belongs to another ArkTS environment" }
                 check(it.session == null) { "A UIAbility is already attached" }
             }
-            val manager = checkNotNull(js.openResourceManager(js.property(context, "resourceManager"))) {
+            val manager = checkNotNull(HarmonyResourceManager.initNativeResourceManager(js, js.property(context, "resourceManager"))) {
                 "Cannot initialize the Ability resource manager"
             }
             setHarmonyResourceManager(manager)

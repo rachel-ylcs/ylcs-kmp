@@ -16,11 +16,13 @@ val harmonySystemTheme: StateFlow<SystemTheme> = systemTheme.asStateFlow()
 /** Reads the Ability's effective color mode from an open resource manager. */
 @InternalSkikoApi
 fun refreshHarmonySystemTheme(manager: HarmonyResourceManager): Boolean {
-    systemTheme.value = when (manager.colorMode()) {
+    val configuration = manager.getResourceConfiguration() ?: return false
+    val mode = try { configuration.colorMode }
+    finally { manager.releaseConfiguration(configuration) }
+    systemTheme.value = when (mode) {
         ColorMode.Dark -> SystemTheme.DARK
         ColorMode.Light -> SystemTheme.LIGHT
         ColorMode.Unknown -> SystemTheme.UNKNOWN
-        null -> return false
     }
     return true
 }

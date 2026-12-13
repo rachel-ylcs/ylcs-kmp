@@ -1,16 +1,31 @@
 package love.yinlin.platform.harmony.core
 
-/** Provides access to a HAP's resources. The owner serializes access and closes the manager when finished. */
-interface HarmonyResourceManager : AutoCloseable {
+/** The owner serializes access and releases the manager and its child resources. */
+interface HarmonyResourceManager {
     enum class ColorMode { Dark, Light, Unknown }
 
-    class RawFileException(message: String? = null) : RuntimeException(message)
+    enum class SeekOrigin { Start, Current, End }
 
-    fun hasRawFile(path: String): Boolean
+    interface RawFile64
 
-    /** Reads a range, or the rest of the file when [size] is null. */
-    fun readRawFile(path: String, offset: Long = 0, size: Long? = null): ByteArray
+    interface Configuration {
+        val direction: Int
+        val locale: String?
+        val deviceType: Int
+        val screenDensity: Int
+        val colorMode: ColorMode
+        val mcc: UInt
+        val mnc: UInt
+    }
 
-    /** Returns null if the system cannot read the resource configuration. */
-    fun colorMode(): ColorMode?
+    fun openRawFile64(path: String): RawFile64?
+    fun getRawFileSize64(file: RawFile64): Long
+    fun seekRawFile64(file: RawFile64, offset: Long, origin: SeekOrigin): Int
+    fun readRawFile64(file: RawFile64, destination: ByteArray, offset: Int = 0, length: Int = destination.size - offset): Long
+    fun closeRawFile64(file: RawFile64)
+    fun getResourceConfiguration(): Configuration?
+    fun releaseConfiguration(configuration: Configuration): Int
+    fun releaseNativeResourceManager()
+
+    companion object
 }

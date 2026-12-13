@@ -338,6 +338,15 @@ subprojects {
         }
     }
     genericPorts[path]?.let { (coordinate, version) -> configurePortPublication(coordinate, version) }
+    if (path in allPorts) {
+        pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") {
+            extensions.configure<KotlinMultiplatformExtension> {
+                sourceSets.matching { it.name == "harmonyMain" }.configureEach {
+                    dependencies { implementation(project(":ylcs-module:platform:native:harmony:core")) }
+                }
+            }
+        }
+    }
     if (parent != rootProject || name !in ports) return@subprojects
     extra["kotlin.mpp.applyDefaultHierarchyTemplate"] = "false"
     apply(plugin = "org.jetbrains.kotlin.multiplatform")
@@ -402,9 +411,6 @@ subprojects {
             dependsOn(sourceSets.getByName("commonMain"))
             if (coordinate?.startsWith("org.jetbrains.kotlinx:") == true) {
                 adaptation?.let { kotlin.srcDir(it.resolve("src/harmonyMain/kotlin")) }
-            }
-            if (project.name in setOf("ui", "kotlinx-datetime", "components-resources", "skiko")) {
-                dependencies { implementation(project(":ylcs-module:platform:native:harmony:core")) }
             }
         }
         if (ktor) {

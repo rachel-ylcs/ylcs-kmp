@@ -8,7 +8,7 @@ import platform.harmony.time.TIMESERVICE_ERR_OK
 
 @OptIn(ExperimentalForeignApi::class)
 object HarmonyTimeService {
-    fun systemTimeZoneId(): String {
+    val timeZone: String get() {
         val buffer = ByteArray(256)
         val status = buffer.usePinned { OH_TimeService_GetTimeZone(it.addressOf(0), buffer.size.toUInt()) }
         check(status == TIMESERVICE_ERR_OK) { "Unable to obtain the OpenHarmony system time zone: $status" }

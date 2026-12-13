@@ -15,7 +15,7 @@ internal actual fun timeZoneById(zoneId: String): TimeZone = RegionTimeZone(tzdb
 internal actual fun getAvailableZoneIds(): Set<String> = tzdb.getOrThrow().availableTimeZoneIds()
 
 internal actual fun currentSystemDefaultZone(): Pair<String, TimeZone?> = try {
-    HarmonyTimeService.systemTimeZoneId() to null
+    HarmonyTimeService.timeZone to null
 }
 catch (failure: IllegalStateException) {
     throw IllegalTimeZoneException(failure.message ?: "Unable to obtain the OpenHarmony system time zone", failure)
