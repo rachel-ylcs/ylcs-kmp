@@ -20,6 +20,7 @@ rachel {
         harmonyApplication {
             bundleName = "${C.namespace}.rachel"
             displayName = C.app.displayName
+            deviceTypes = listOf("phone", "tablet")
             permissions = listOf("ohos.permission.INTERNET")
             pages = listOf("pages/Index", "pages/RachelWindow")
             deepLinks = listOf("rachel://yinlin.love")
