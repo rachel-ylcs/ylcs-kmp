@@ -11,6 +11,7 @@ import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.FileSystemOperations
 import org.gradle.api.file.FileTree
 import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputDirectory
@@ -24,6 +25,7 @@ import org.gradle.process.ExecOperations
 import org.gradle.work.DisableCachingByDefault
 import java.io.File
 import java.io.OutputStream
+import java.net.URI
 import java.security.DigestInputStream
 import java.security.MessageDigest
 import java.util.HexFormat
@@ -66,9 +68,16 @@ abstract class BuildHarmonyHap @Inject constructor(
 ) : DefaultTask() {
     @get:Input abstract val buildMode: Property<String>
     @get:Input abstract val runtimeOS: Property<String>
-    @get:Optional @get:Input abstract val bundleName: Property<String>
+    @get:Input abstract val bundleName: Property<String>
     @get:Input abstract val versionName: Property<String>
     @get:Input abstract val versionCode: Property<Int>
+    @get:Input abstract val displayName: Property<String>
+    @get:Input abstract val vendor: Property<String>
+    @get:Input abstract val deviceTypes: ListProperty<String>
+    @get:Input abstract val permissions: ListProperty<String>
+    @get:Input abstract val pages: ListProperty<String>
+    @get:Input abstract val deepLinks: ListProperty<String>
+    @get:Input abstract val devEcoModelVersion: Property<String>
 
     init {
         buildMode.convention("debug")
@@ -112,43 +121,114 @@ abstract class BuildHarmonyHap @Inject constructor(
         return "$release($api)"
     }
 
-    private val generatedFiles = listOf("**/.idea/**", "**/.hvigor/**", "**/oh_modules/**", "**/build/**", "**/local.properties", "**/oh-package-lock.json5",
-        "entry/libs/arm64-v8a/libc++_shared.so", "entry/src/main/ets/rachel/ComposeAbility.ets",
-        "entry/src/main/ets/rachel/HarmonyWindowHost.ets",
-        "entry/src/main/ets/rachel/HarmonyPlatformViewOverlay.ets",
-        "entry/src/main/ets/rachel/HarmonyWebViewOverlay.ets",
-        "entry/src/main/ets/rachel/HarmonyQrcodeScanKit.ets",
-        "entry/src/main/ets/rachel/HarmonyQrcodeBootstrap.ets",
-        "entry/src/main/resources/rawfile/composeResources/**")
-
-    private fun projectExclusions(): List<String> = generatedFiles + listOf(
-        "entry/libs/arm64-v8a/${nativeLibrary.get().asFile.name}",
-        "entry/libs/arm64-v8a/lib${napiModule.get()}.so",
+    private fun projectExclusions(): List<String> = listOf(
+        "**/.idea/**", "**/.hvigor/**", "**/oh_modules/**", "**/build/**", "**/local.properties", "**/oh-package-lock.json5",
+        "entry/libs/**/*.so", "entry/src/main/ets/rachel/**", "entry/src/main/resources/rawfile/composeResources/**",
+        "AppScope/app.json5", "AppScope/resources/base/element/string.json", "build-profile.json5", "oh-package.json5",
+        "hvigor/hvigor-config.json5", "entry/build-profile.json5", "entry/oh-package.json5", "entry/src/main/module.json5",
+        "entry/src/main/resources/base/element/color.json", "entry/src/main/resources/base/profile/main_pages.json",
+        "entry/src/main/cpp/types/lib${napiModule.get()}/oh-package.json5",
     )
+
+    private fun File.writeConfig(path: String, content: Map<String, Any?>) {
+        val file = resolve(path)
+        val text = JsonOutput.prettyPrint(JsonOutput.toJson(content)) + "\n"
+        if (file.isFile && file.readText() == text) return
+        file.parentFile.mkdirs()
+        file.writeText(text)
+    }
+
+    private fun writeToolProfiles(project: File, modelVersion: String) {
+        val level = if (buildMode.get() == "debug" && !prepareDevEco.get()) "standard" else "ultimate"
+        project.writeConfig("hvigor/hvigor-config.json5", mapOf(
+            "modelVersion" to modelVersion, "dependencies" to emptyMap<String, String>(),
+            "properties" to mapOf("ohos.pack.compressLevel" to level),
+        ))
+        project.writeConfig("oh-package.json5", mapOf("name" to "rachel-harmony", "version" to "1.0.0", "modelVersion" to modelVersion))
+    }
+
+    private fun writeProjectProfiles(project: File, sdkVersion: String, appIdentity: Map<String, Any>) {
+        val icon = "\$media:app_icon"
+        val label = "\$string:app_name"
+        project.writeConfig("AppScope/app.json5", mapOf("app" to appIdentity + mapOf("vendor" to vendor.get(), "icon" to icon, "label" to label)))
+        project.writeConfig("AppScope/resources/base/element/string.json", mapOf("string" to listOf(mapOf("name" to "app_name", "value" to displayName.get()))))
+
+        val profile = project.resolve("build-profile.json5")
+        val existingApp = if (prepareDevEco.get() && profile.isFile) json5(profile)["app"] as? Map<*, *> else null
+        val existingProducts = existingApp?.get("products") as? List<*>
+        val existingProduct = existingProducts.orEmpty().filterIsInstance<Map<*, *>>().firstOrNull { it["name"] == "default" }
+        val product = mutableMapOf<String, Any>(
+            "name" to "default", "runtimeOS" to runtimeOS.get(), "compileSdkVersion" to sdkVersion,
+            "compatibleSdkVersion" to profileVersion(minSdk.get()),
+            "targetSdkVersion" to if (targetSdk.get() == compileSdk.get()) sdkVersion else profileVersion(targetSdk.get()),
+        )
+        existingProduct?.get("signingConfig")?.let { product["signingConfig"] = it }
+        val app = mutableMapOf<String, Any>(
+            "products" to listOf(product), "buildModeSet" to listOf(mapOf("name" to "debug"), mapOf("name" to "release")),
+        )
+        existingApp?.get("signingConfigs")?.let { app["signingConfigs"] = it }
+        project.writeConfig("build-profile.json5", mapOf(
+            "app" to app, "modules" to listOf(mapOf(
+                "name" to "entry", "srcPath" to "./entry", "targets" to listOf(mapOf("name" to "default", "applyToProducts" to listOf("default"))),
+            )),
+        ))
+        project.writeConfig("entry/build-profile.json5", mapOf(
+            "apiType" to "stageMode", "buildOption" to mapOf("nativeLib" to mapOf("debugSymbol" to mapOf("strip" to false))),
+            "targets" to listOf(mapOf("name" to "default")),
+        ))
+        val napi = "lib${napiModule.get()}"
+        project.writeConfig("entry/oh-package.json5", mapOf(
+            "name" to "entry", "version" to "1.0.0", "dependencies" to mapOf("$napi.so" to "file:./src/main/cpp/types/$napi"),
+        ))
+        project.writeConfig("entry/src/main/cpp/types/$napi/oh-package.json5", mapOf("name" to "$napi.so", "version" to "1.0.0", "types" to "./index.d.ts"))
+
+        val home = mapOf("entities" to listOf("entity.system.home"), "actions" to listOf("ohos.want.action.home"))
+        val links = deepLinks.get().map { value ->
+            val uri = URI(value)
+            require(uri.scheme != null && uri.host != null && uri.rawAuthority == uri.host && uri.rawPath.isNullOrEmpty() && uri.rawQuery == null && uri.rawFragment == null) {
+                "Expected a HarmonyOS deep link scheme and host: $value"
+            }
+            mapOf("scheme" to uri.scheme, "host" to uri.host)
+        }
+        val skills = if (links.isEmpty()) listOf(home) else listOf(home, mapOf(
+            "entities" to listOf("entity.system.browsable"), "actions" to listOf("ohos.want.action.viewData"), "uris" to links,
+        ))
+        project.writeConfig("entry/src/main/module.json5", mapOf("module" to mapOf(
+            "name" to "entry", "type" to "entry", "mainElement" to "EntryAbility", "deviceTypes" to deviceTypes.get(),
+            "deliveryWithInstall" to true, "compressNativeLibs" to true, "extractNativeLibs" to true,
+            "requestPermissions" to permissions.get().map { mapOf("name" to it) }, "pages" to "\$profile:main_pages",
+            "abilities" to listOf(mapOf(
+                "name" to "EntryAbility", "srcEntry" to "./ets/entryability/EntryAbility.ets", "icon" to icon, "label" to label,
+                "startWindowIcon" to icon, "startWindowBackground" to "\$color:start_window_background", "exported" to true, "skills" to skills,
+            )),
+        )))
+        val base = "entry/src/main/resources/base"
+        project.writeConfig("$base/element/color.json", mapOf("color" to listOf(mapOf("name" to "start_window_background", "value" to "#FFFFFF"))))
+        project.writeConfig("$base/profile/main_pages.json", mapOf("src" to pages.get()))
+        writeToolProfiles(project, devEcoModelVersion.get())
+    }
 
     @TaskAction
     fun assemble() {
         val manifest = sdkManifest.get().asFile
         val sdk = manifest.parentFile
-        requireHarmonyCompileSdk(manifest, compileSdk.get())
+        val nativeSdk = requireHarmonyCompileSdk(manifest, compileSdk.get())
         val sourceProject = sources.get().asFile
         check(runtimeOS.get() == "HarmonyOS") { "HarmonyOS HAP packaging requires harmony.runtimeOS=HarmonyOS" }
-        val config = json5(sourceProject.resolve("build-profile.json5"))
-        val appProfile = config["app"] as Map<*, *>
-        val products = (appProfile["products"] as List<*>).map { it as Map<*, *> }
-        check(products.any { it["name"] == "default" } && products.all { it["runtimeOS"] == "HarmonyOS" }) {
-            "Define the default product and set runtimeOS to HarmonyOS for every product in build-profile.json5"
+        val minApi = minSdk.get()
+        val mode = buildMode.get()
+        check(mode in setOf("debug", "release")) { "Unknown HarmonyOS build mode: $mode" }
+        val compileApi = compileSdk.get()
+        val targetApi = targetSdk.get()
+        check(minApi in 1 .. targetApi && targetApi <= compileApi) {
+            "Expected 1 <= harmony.minSdk ($minApi) <= harmony.targetSdk ($targetApi) <= harmony.compileSdk ($compileApi)"
         }
-        val appPath = "AppScope/app.json5"
-        val application = json5(sourceProject.resolve(appPath))
-        val app = application["app"] as Map<*, *>
-        val appIdentity = mapOf("bundleName" to (bundleName.orNull ?: app["bundleName"]), "versionCode" to versionCode.get(), "versionName" to versionName.get())
-        val updatedApplication = application + ("app" to (app + appIdentity))
+        val appIdentity = mapOf("bundleName" to bundleName.get(), "versionCode" to versionCode.get(), "versionName" to versionName.get())
+        require(bundleName.get().matches(Regex("[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z0-9_]+)+"))) { "Invalid HarmonyOS bundle name" }
         if (prepareDevEco.get()) {
+            val version = nativeSdk["platformVersion"] as? String ?: profileVersion(compileApi)
+            writeProjectProfiles(sourceProject, version, appIdentity)
             prepareRuntime(sourceProject, sdk)
-            if (appIdentity.any { (key, value) -> app[key] != value }) {
-                sourceProject.resolve(appPath).writeText(JsonOutput.prettyPrint(JsonOutput.toJson(updatedApplication)) + "\n")
-            }
             logger.lifecycle("Prepared DevEco Studio project at $sourceProject")
             return
         }
@@ -174,14 +254,6 @@ abstract class BuildHarmonyHap @Inject constructor(
                 "The HarmonyOS DevEco SDK at $sdkHome lacks Scan Kit"
             }
         }
-        val minApi = minSdk.get()
-        val mode = buildMode.get()
-        check(mode in setOf("debug", "release")) { "Unknown HarmonyOS build mode: $mode" }
-        val compileApi = compileSdk.get()
-        val targetApi = targetSdk.get()
-        check(minApi in 1 .. targetApi && targetApi <= compileApi) {
-            "Expected 1 <= harmony.minSdk ($minApi) <= harmony.targetSdk ($targetApi) <= harmony.compileSdk ($compileApi)"
-        }
         val platformSdk = json(sdkPackage)["data"] as Map<*, *>
         val version = platformSdk["platformVersion"] as? String
         check(platformSdk["apiVersion"].toString().toIntOrNull() == compileApi &&
@@ -195,18 +267,9 @@ abstract class BuildHarmonyHap @Inject constructor(
             // OHPM links local packages back into this tree. Keep its links out of Sync's deletion pass.
             preserve { include("**/oh_modules", "**/oh_modules/**") }
         }
-        project.resolve(appPath).writeText(JsonOutput.toJson(updatedApplication))
+        writeProjectProfiles(project, version, appIdentity)
         prepareRuntime(project, sdk)
         val resourceSource = composeResources.orNull?.asFile
-        val packageProducts = products.map { product ->
-            (product - "signingConfig") + mapOf(
-                "compileSdkVersion" to version,
-                "compatibleSdkVersion" to profileVersion(minApi),
-                "targetSdkVersion" to if (targetApi == compileApi) version else profileVersion(targetApi),
-            )
-        }
-        val packageProfile = config + ("app" to ((appProfile - "signingConfigs") + ("products" to packageProducts)))
-        project.resolve("build-profile.json5").writeText(JsonOutput.toJson(packageProfile))
         val abi = "arm64-v8a"
         val libraries = project.resolve("entry/libs/$abi")
         val libraryName = kotlinLibrary.name
@@ -221,21 +284,7 @@ abstract class BuildHarmonyHap @Inject constructor(
         )
         val hvigorVersion = checkNotNull(Regex("""(?m)^\s*(\d+\.\d+\.\d+(?:[-+][\w.-]+)?)\s*$""")
             .find(process.harmonyCommand(hvigor + "-v", project, environment, capture = true))) { "Unable to determine the Hvigor version" }.groupValues[1]
-        project.resolve("hvigor/hvigor-config.json5").apply {
-            parentFile.mkdirs()
-            val config = if (isFile) json5(this) else emptyMap<String, Any>()
-            val properties = config["properties"] as? Map<*, *> ?: emptyMap<String, Any>()
-            val packingProperties = if (mode == "debug" && properties["ohos.pack.compressLevel"] == "ultimate")
-                properties + ("ohos.pack.compressLevel" to "standard") else properties
-            writeText(JsonOutput.toJson(config + mapOf(
-                "modelVersion" to hvigorVersion,
-                "dependencies" to emptyMap<String, String>(),
-                "properties" to packingProperties,
-            )))
-        }
-        project.resolve("oh-package.json5").apply {
-            writeText(JsonOutput.toJson(json(this) + ("modelVersion" to hvigorVersion)))
-        }
+        writeToolProfiles(project, hvigorVersion)
         process.harmonyCommand(listOf(ohpm.absolutePath, "install", "--all"), project, environment)
         process.harmonyCommand(hvigor + listOf("--mode", "module", "-p", "module=entry@default", "-p", "buildMode=$mode", "assembleHap", "--no-daemon"), project, environment)
 
@@ -273,23 +322,23 @@ abstract class BuildHarmonyHap @Inject constructor(
     private fun prepareRuntime(project: File, sdk: File) {
         val abilityDirectory = project.resolve("entry/src/main/ets/rachel")
         val arktsSources = listOf(composeAbility, harmonyWindowHost, platformViewOverlay, webViewOverlay).mapNotNull { it.orNull?.asFile }
-        if (arktsSources.isNotEmpty()) {
-            files.copy {
-                from(arktsSources)
-                into(abilityDirectory)
-            }
+        val scanKit = qrcodeScanKit.orNull?.asFile
+        files.sync {
+            from(arktsSources + listOfNotNull(scanKit))
+            into(abilityDirectory)
+            if (scanKit != null) preserve { include("HarmonyQrcodeBootstrap.ets") }
         }
-        qrcodeScanKit.orNull?.asFile?.let { scanKit ->
+        if (scanKit != null) {
             abilityDirectory.mkdirs()
             val bootstrap = abilityDirectory.resolve("HarmonyQrcodeBootstrap.ets")
-            scanKit.copyTo(abilityDirectory.resolve(scanKit.name), overwrite = true)
-            bootstrap.writeText("""
+            val text = """
                 import { HarmonyQrcodeScanKit } from './HarmonyQrcodeScanKit';
 
                 export function installQrcodeScanKit(bind: (kit: Object) => void): void {
                     bind(new HarmonyQrcodeScanKit());
                 }
-            """.trimIndent() + "\n")
+            """.trimIndent() + "\n"
+            if (!bootstrap.isFile || bootstrap.readText() != text) bootstrap.writeText(text)
         }
         val resourceSource = composeResources.orNull?.asFile?.resolve("composeResources")
         if (resourceSource != null) check(resourceSource.isDirectory) { "No assembled Compose resources at $resourceSource" }
@@ -314,6 +363,10 @@ abstract class BuildHarmonyHap @Inject constructor(
             val strip = sdk.resolve("llvm/bin/llvm-strip$harmonyExe")
             process.harmonyCommand(listOf(strip.absolutePath, "--strip-unneeded") +
                 listOf(libraryName, napi, cpp).map { libraries.resolve(it).absolutePath }, project)
+        }
+        val currentLibraries = setOf(libraries.resolve(libraryName), libraries.resolve(napi), libraries.resolve(cpp))
+        files.delete {
+            delete(libraries.listFiles().orEmpty().filter { it.isFile && it.extension == "so" && it !in currentLibraries })
         }
     }
 }

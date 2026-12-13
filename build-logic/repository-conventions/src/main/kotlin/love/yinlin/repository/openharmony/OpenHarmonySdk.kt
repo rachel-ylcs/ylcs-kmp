@@ -30,6 +30,8 @@ internal fun Settings.resolveOpenHarmonySdk(repositoryDir: File, configuredSdkDi
     val sdkKey = sdkPackage.getProperty("sha256").take(12)
     val managed = repositoryDir.resolve("vendor/open-harmony/sdk/$sdkKey/${if (windows) "windows" else "linux"}/native").canonicalFile
     extras.set("rachel.harmony.managedSdk", managed.path)
+    val vendorDevEco = repositoryDir.resolve("vendor/open-harmony/deveco-sdk")
+    val compileApi = (extras.properties["rachel.harmony.sdkProfile"] as? Map<*, *>)?.get("compileSdk") as? Int
 
     val configuredRoots = listOfNotNull(
         providers.gradleProperty("harmony.sdk.dir").orNull,
@@ -37,10 +39,9 @@ internal fun Settings.resolveOpenHarmonySdk(repositoryDir: File, configuredSdkDi
         providers.environmentVariable("OHOS_NATIVE_SDK").orNull,
         providers.environmentVariable("DEVECO_SDK_HOME").orNull
     ).filter(String::isNotBlank)
-    val sdkRoots = configuredRoots + listOfNotNull(
-        providers.environmentVariable("ProgramFiles").orNull?.let { "$it/Huawei/DevEco Studio/sdk" },
-        managed.path
-    )
+    val installedDevEco = providers.environmentVariable("ProgramFiles").orNull?.let { "$it/Huawei/DevEco Studio/sdk" }
+    val vendorDevEcoRoots = vendorDevEco.listFiles().orEmpty().filter(File::isDirectory).sortedByDescending { it.name }.map { it.path }
+    val sdkRoots = configuredRoots + listOfNotNull(installedDevEco) + vendorDevEcoRoots + managed.path
     val nativeFiles = listOf(
         "llvm/bin/clang$exe",
         "llvm/bin/clang++$exe",
@@ -56,8 +57,12 @@ internal fun Settings.resolveOpenHarmonySdk(repositoryDir: File, configuredSdkDi
         .flatMap {
             sequenceOf(it, it.resolve("native"), it.resolve("default/openharmony/native"), it.resolve("sdk/default/openharmony/native"))
         }
-        .firstOrNull { root -> nativeFiles.all { root.resolve(it).isFile } }
-        ?.canonicalFile
+        .firstOrNull { root ->
+            val manifest = root.resolve("oh-uni-package.json")
+            manifest.isFile && nativeFiles.all { root.resolve(it).isFile } &&
+                (compileApi == null || (JsonSlurper().parse(manifest) as? Map<*, *>)?.get("apiVersion").toString().toIntOrNull() == compileApi)
+        }
+        ?.toPath()?.toRealPath()?.toFile()
 
     val sdkHint = "未找到完整的 ARM64 Native SDK。可配置 local.properties 的 harmony.sdk.dir，" +
         "或通过鸿蒙 Gradle 工程的 installNativeSdk 任务安装"

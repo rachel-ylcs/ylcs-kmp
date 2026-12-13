@@ -1,7 +1,0 @@
-{
-    "name": "entry",
-    "version": "1.0.0",
-    "dependencies": {
-        "libharmony_app_napi.so": "file:./src/main/cpp/types/libharmony_app_napi"
-    }
-}

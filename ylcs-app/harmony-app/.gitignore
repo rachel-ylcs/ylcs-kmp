@@ -1,6 +1,13 @@
-/hap/entry/oh-package-lock.json5
-/hap/entry/libs/arm64-v8a/libc++_shared.so
-/hap/entry/libs/arm64-v8a/libharmony_app.so
-/hap/entry/libs/arm64-v8a/libharmony_app_napi.so
+/hap/**/oh-package-lock.json5
+/hap/entry/libs/**/*.so
 /hap/entry/src/main/ets/rachel/
 /hap/entry/src/main/resources/rawfile/composeResources/
+/hap/build-profile.json5
+/hap/**/oh-package.json5
+/hap/hvigor/hvigor-config.json5
+/hap/AppScope/app.json5
+/hap/AppScope/resources/base/element/string.json
+/hap/entry/build-profile.json5
+/hap/entry/src/main/module.json5
+/hap/entry/src/main/resources/base/element/color.json
+/hap/entry/src/main/resources/base/profile/main_pages.json

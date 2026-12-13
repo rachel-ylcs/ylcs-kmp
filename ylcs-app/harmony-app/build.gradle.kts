@@ -1,3 +1,4 @@
+import love.yinlin.repository.C
 import org.jetbrains.kotlin.gradle.plugin.mpp.SharedLibrary
 
 plugins {
@@ -15,6 +16,14 @@ rachel {
         desktopTarget = false
         webTarget = false
         harmonyTarget = true
+
+        harmonyApplication {
+            bundleName = "${C.namespace}.rachel"
+            displayName = C.app.displayName
+            permissions = listOf("ohos.permission.INTERNET")
+            pages = listOf("pages/Index", "pages/RachelWindow")
+            deepLinks = listOf("rachel://yinlin.love")
+        }
 
         harmony {
             binaries.withType(SharedLibrary::class.java).configureEach {

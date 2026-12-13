@@ -40,7 +40,14 @@ class HarmonyApplicationPlugin : Plugin<Project> {
         }
         project.tasks.withType(BuildHarmonyHap::class.java).configureEach {
             sources.set(application.sources)
-            bundleName.set(project.providers.gradleProperty("harmony.bundleName"))
+            bundleName.set(project.providers.gradleProperty("harmony.bundleName").orElse(application.bundleName))
+            displayName.set(application.displayName)
+            vendor.set(application.vendor)
+            deviceTypes.set(application.deviceTypes)
+            permissions.set(application.permissions)
+            pages.set(application.pages)
+            deepLinks.set(application.deepLinks)
+            devEcoModelVersion.set(application.devEcoModelVersion)
             versionName.set(RepositoryVersions.current)
             versionCode.set(RepositoryVersions.code)
             runtimeOS.convention(project.providers.gradleProperty("harmony.runtimeOS").orElse("HarmonyOS"))

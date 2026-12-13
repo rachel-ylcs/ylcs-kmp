@@ -138,16 +138,18 @@ SDK 通过 `repository.rachel.harmony` 配置，当前共享配置位于 [SDK �
 | 编译单个库 | `:ylcs-module:core:compileKotlinOhosArm64` |
 | 汇总鸿蒙 API 文档 | `-p open-harmony generateHarmonyDokka`，输出到 `ylcs-docs/docs/overrides/dokka/harmony/` |
 | 编译并链接应用的 ARM64 共享库 | `:ylcs-app:harmony-app:linkDebugSharedOhosArm64` 或 `:ylcs-app:harmony-app:linkReleaseSharedOhosArm64` |
-| 手动准备 DevEco 工程的原生库、桥接源码和资源 | `:ylcs-app:harmony-app:prepareDevEcoProject` |
+| 生成 DevEco 工程配置并准备原生库、桥接源码和资源 | `:ylcs-app:harmony-app:prepareDevEcoProject` |
 | 生成无签名 HAP | `:ylcs-app:harmony-app:assembleOhosArm64Debug` 或 `:ylcs-app:harmony-app:assembleOhosArm64Release` |
 | 在已连接的鸿蒙设备上安装并启动应用 | `:ylcs-app:harmony-app:runOhosArm64Debug` 或 `:ylcs-app:harmony-app:runOhosArm64Release` |
 | 使用指定的开发或发布凭据生成签名 HAP | `:ylcs-app:harmony-app:signOhosArm64Debug` 或 `:ylcs-app:harmony-app:signOhosArm64Release` |
 | 将已签名 Release HAP 复制到 `outputs/` | `:ylcs-app:harmony-app:harmonyPublish -Pharmony.signRelease=true` |
 | 在宿主机上运行共享逻辑的单元测试 | `:ylcs-module:core:harmonyHostTest` |
 
-DevEco Studio 直接打开 [`ylcs-app/harmony-app/hap`](ylcs-app/harmony-app/hap/)，项目级 `build-profile.json5` 和 `entry` 都在这里。DevEco 构建前自动调用 `prepareDevEcoProject`，按当前构建模式准备 Kotlin 原生库和 Compose 资源。ArkTS 和 Ability 修改直接保存在该目录。Gradle 和 CI 从同一份工程配置准备隔离的打包目录，并根据 Gradle DSL 应用 SDK 设置。DevEco 工程里的 SDK/Hvigor 默认值用于直接导入，升级本地 DevEco 工具链时可相应更新。请把签名凭据保存在仓库外，提交工程配置前清除 IDE 写入的本地签名设置。
+首次使用 DevEco Studio 时，先运行 `:ylcs-app:harmony-app:prepareDevEcoProject`，再打开 [`ylcs-app/harmony-app/hap`](ylcs-app/harmony-app/hap/)。DevEco 构建前会自动调用该任务，按当前构建模式更新工程配置、Kotlin 原生库和 Compose 资源。应用自有的 ArkTS、Ability、图标和 N-API 桥接源码仍在该目录。Gradle 和 CI 在构建目录生成相同结构的暂存工程。DevEco 写入本地生成工程的签名设置保留在本机，Gradle 的打包流程使用独立的签名任务。
 
-在根 `settings.gradle.kts` 的 `repository.rachel.harmony` 块中设置 `namespace`，在根 `libs.versions.toml` 中维护版本。`AppScope/app.json5` 管理应用名称和图标。Gradle 打包将包名和版本写入打包工作目录，DevEco 构建前的 `prepareDevEcoProject` 会同步更新 DevEco 工程中的清单。`entry/src/main/module.json5` 声明应用入口、支持的设备、权限和深层链接。桌面图标和 `rachel://yinlin.love/` 链接均由 `EntryAbility` 接收，链接会交给 Kotlin 的公共路由。
+在根 `settings.gradle.kts` 的 `repository.rachel.harmony` 块中设置 `namespace` 和 SDK 配置，在根 `libs.versions.toml` 中维护版本。应用显示名称、设备类型、权限、页面和深层链接由 `ylcs-app/harmony-app/build.gradle.kts` 的 `harmonyApplication` DSL 配置。Gradle 根据这些设置生成应用清单、模块清单、资源表、构建配置和 OHPM 包描述。桌面图标和 `rachel://yinlin.love/` 链接均由 `EntryAbility` 接收，链接会交给 Kotlin 的公共路由。
+
+Gradle 根据 Harmony SDK 配置自动查找系统安装或 `vendor/open-harmony/` 下的 SDK，打包时将 DevEco SDK 路径传给 Hvigor。直接打开工程时，DevEco Studio 使用 IDE 配置的 SDK。HAP 工程无需维护 `local.properties`。
 
 #### 鸿蒙 Compose 入口
 

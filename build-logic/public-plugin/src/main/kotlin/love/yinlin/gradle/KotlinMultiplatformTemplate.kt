@@ -385,6 +385,14 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
                 val application = extensions.getByType<HarmonyApplication>()
                 application.napiModule.set(napi)
                 options.sources?.let(application.sources::fileValue)
+                application.bundleName.set(options.bundleName ?: defaults.harmony.namespace ?: defaults.namespace)
+                application.displayName.set(options.displayName ?: name)
+                application.vendor.set(options.vendor)
+                application.deviceTypes.set(options.deviceTypes)
+                application.permissions.set(options.permissions)
+                application.pages.set(options.pages)
+                application.deepLinks.set(options.deepLinks)
+                application.devEcoModelVersion.set(options.devEcoModelVersion)
                 target.binaries.sharedLib(org.jetbrains.kotlin.gradle.plugin.mpp.NativeBuildType.entries.toSet()) {
                     baseName = options.libraryName ?: uniqueSafeName
                 }
