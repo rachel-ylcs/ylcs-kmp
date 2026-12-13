@@ -1,7 +1,5 @@
 package love.yinlin.platform.harmony.arkts
 
-import love.yinlin.extension.cleaning
-import love.yinlin.extension.throwSuppressed
 import love.yinlin.platform.harmony.core.HarmonyFileDescriptor
 import love.yinlin.platform.harmony.napi.HarmonyNapi
 
@@ -23,15 +21,19 @@ fun HarmonyNapi.openUri(uri: String, mode: UriOpenMode): HarmonyFileDescriptor {
     val file = call(fs, "openSync", string(uri), number(flags))
     var descriptor: HarmonyFileDescriptor? = null
 
-    return throwSuppressed({
-        cleaning({
+    return try {
+        try {
             descriptor = HarmonyFileDescriptor.duplicate(readInt(property(file, "fd")))
-        }) {
-            call(fs, "closeSync", file)
         }
+        finally { call(fs, "closeSync", file) }
         checkNotNull(descriptor)
-    }) {
-        descriptor?.close()
+    }
+    catch (failure: Throwable) {
+        try { descriptor?.close() }
+        catch (cleanup: Throwable) {
+            if (failure !== cleanup) failure.addSuppressed(cleanup)
+        }
+        throw failure
     }
 }
 

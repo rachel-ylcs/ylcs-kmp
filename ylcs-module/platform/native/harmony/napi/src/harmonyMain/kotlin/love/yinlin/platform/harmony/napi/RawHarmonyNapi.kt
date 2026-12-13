@@ -4,8 +4,6 @@ package love.yinlin.platform.harmony.napi
 import platform.harmony.napi.*
 import platform.harmony.napi.napi_valuetype.*
 import kotlinx.cinterop.*
-import kotlinx.io.IOException
-import love.yinlin.extension.cleaning
 
 internal class RawHarmonyNapi(val env: napi_env) {
     fun checkStatus(status: napi_status) {
@@ -27,7 +25,7 @@ internal class RawHarmonyNapi(val env: napi_env) {
             else null
         }
         else null
-        throw IOException(detail ?: "OpenHarmony Node-API operation failed: $status")
+        throw RuntimeException(detail ?: "OpenHarmony Node-API operation failed: $status")
     }
 
     inline fun value(action: (CPointer<napi_valueVar>) -> napi_status): napi_value = memScoped {
@@ -40,11 +38,8 @@ internal class RawHarmonyNapi(val env: napi_env) {
         val result = alloc<napi_handle_scopeVar>()
         checkStatus(napi_open_handle_scope(env, result.ptr))
         val scope = checkNotNull(result.value)
-        cleaning({
-            block()
-        }) {
-            checkStatus(napi_close_handle_scope(env, scope))
-        }
+        try { block() }
+        finally { checkStatus(napi_close_handle_scope(env, scope)) }
     }
 
     fun retain(value: napi_value): napi_ref = memScoped {

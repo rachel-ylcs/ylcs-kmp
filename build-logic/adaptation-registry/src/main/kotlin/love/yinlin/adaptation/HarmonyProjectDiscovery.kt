@@ -9,7 +9,7 @@ private val scriptCommentsAndStrings = Regex("/\\*[\\s\\S]*?\\*/|\"\"\"[\\s\\S]*
 fun declaresHarmonyTarget(source: String): Boolean = harmonyOptIn.containsMatchIn(scriptCommentsAndStrings.replace(source, ""))
 
 @Suppress("UnstableApiUsage")
-fun Settings.includeHarmonyProjects(repository: File): List<String> {
+fun Settings.includeHarmonyProjects(repository: File, requestedProjects: Set<String>? = null): List<String> {
     val base = layout.settingsDirectory.dir(repository.relativeTo(settingsDir).path)
     val scripts = base.asFileTree.matching {
         include("ylcs-module/**/build.gradle.kts", "ylcs-app/**/build.gradle.kts")
@@ -19,7 +19,7 @@ fun Settings.includeHarmonyProjects(repository: File): List<String> {
         val relative = script.relativeTo(repository).invariantSeparatorsPath
         ":${relative.substringBeforeLast('/').replace('/', ':')}" to providers.fileContents(base.file(relative)).asText.get()
     }
-    val harmonyModules = scriptsByProject.filterValues(::declaresHarmonyTarget).keys
+    val harmonyModules = requestedProjects ?: scriptsByProject.filterValues(::declaresHarmonyTarget).keys
     val projectAccessor = Regex("""\bprojects\.([a-zA-Z0-9_.]+)""")
     val literalProject = Regex("""\bproject\(\s*(?:path\s*=\s*)?"([^"]+)"\s*[,)]""")
     val segmentSeparator = Regex("[-_](.)")

@@ -5,7 +5,6 @@ package love.yinlin.platform.harmony.core
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.usePinned
-import kotlinx.io.IOException
 import platform.harmony.posix.*
 
 class HarmonyFileDescriptor private constructor(private var descriptor: Int) : AutoCloseable {
@@ -22,7 +21,7 @@ class HarmonyFileDescriptor private constructor(private var descriptor: Int) : A
                 val size = read(descriptor, pinned.addressOf(offset), count.toULong())
                 if (size >= 0L) return@usePinned size.toInt()
                 val error = posixErrno()
-                if (error != EINTR) throw IOException("Cannot read file descriptor: errno=$error")
+                if (error != EINTR) throw RuntimeException("Cannot read file descriptor: errno=$error")
             }
             error("Unreachable")
         }
@@ -41,7 +40,7 @@ class HarmonyFileDescriptor private constructor(private var descriptor: Int) : A
                 if (size > 0L) written += size.toInt()
                 else {
                     val error = posixErrno()
-                    if (size == 0L || error != EINTR) throw IOException("Cannot write file descriptor: errno=$error")
+                    if (size == 0L || error != EINTR) throw RuntimeException("Cannot write file descriptor: errno=$error")
                 }
             }
         }
@@ -50,13 +49,13 @@ class HarmonyFileDescriptor private constructor(private var descriptor: Int) : A
     override fun close() {
         val owned = descriptor
         descriptor = -1
-        if (owned >= 0 && close(owned) != 0) throw IOException("Cannot close file descriptor: errno=${posixErrno()}")
+        if (owned >= 0 && close(owned) != 0) throw RuntimeException("Cannot close file descriptor: errno=${posixErrno()}")
     }
 
     companion object {
         fun duplicate(descriptor: Int): HarmonyFileDescriptor {
             val duplicate = fcntl(descriptor, F_DUPFD_CLOEXEC, 0)
-            if (duplicate < 0) throw IOException("Cannot duplicate file descriptor: errno=${posixErrno()}")
+            if (duplicate < 0) throw RuntimeException("Cannot duplicate file descriptor: errno=${posixErrno()}")
             return HarmonyFileDescriptor(duplicate)
         }
     }

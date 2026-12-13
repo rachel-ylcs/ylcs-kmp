@@ -1,19 +1,21 @@
 package love.yinlin.platform.harmony.napi
 
 import kotlinx.coroutines.CompletableDeferred
-import kotlinx.io.IOException
-import love.yinlin.extension.throwClean
 
 class HarmonyPromise<T> internal constructor(private val result: CompletableDeferred<T>) {
     fun cancel() { result.cancel() }
 
-    suspend fun await(): T = throwClean({ result.await() }, result::cancel)
+    suspend fun await(): T = try { result.await() }
+    catch (failure: Throwable) {
+        result.cancel()
+        throw failure
+    }
 }
 
 fun <T> HarmonyNapi.promise(value: ArkValue, read: HarmonyNapi.(ArkValue?) -> T): HarmonyPromise<T> {
     val result = CompletableDeferred<T>(runtime.job)
 
-    return throwClean({
+    return try {
         val resolve = function("resolve", 1) { args ->
             if (result.isActive) {
                 try { result.complete(read(nullable(args[0]))) }
@@ -27,12 +29,16 @@ fun <T> HarmonyNapi.promise(value: ArkValue, read: HarmonyNapi.(ArkValue?) -> T)
                 val message = runCatching { readString(property(args[0], "message")) }.getOrElse {
                     runCatching { readString(args[0]) }.getOrNull()
                 }
-                result.completeExceptionally(IOException(message ?: "The ArkTS promise was rejected"))
+                result.completeExceptionally(RuntimeException(message ?: "The ArkTS promise was rejected"))
             }
             null
         }
 
         call(value, "then", resolve, reject)
         HarmonyPromise(result)
-    }, result::cancel)
+    }
+    catch (failure: Throwable) {
+        result.cancel()
+        throw failure
+    }
 }

@@ -1,5 +1,3 @@
-import love.yinlin.gradle.ExportLib
-
 plugins {
     install(
         libs.plugins.rachel,
@@ -18,12 +16,7 @@ rachel {
         harmonyTarget = true
 
         sources {
-            harmonyMain(commonMain) {
-                lib(
-                    ExportLib,
-                    projects.ylcsModule.core,
-                )
-            }
+            harmonyMain(commonMain)
         }
     }
 }
