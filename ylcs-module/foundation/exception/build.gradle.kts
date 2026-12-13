@@ -40,13 +40,13 @@ rachel {
 
             wasmJsMain(webMain)
 
-            val nativeExceptionMain by create(commonMain)
+            windowsMain(commonMain)
 
-            windowsMain(nativeExceptionMain)
+            linuxMain(commonMain)
 
-            linuxMain(nativeExceptionMain)
-
-            harmonyMain(nativeExceptionMain)
+            harmonyMain(commonMain) {
+                lib(projects.ylcsModule.platform.native.harmony.core)
+            }
 
             macosMain(appleMain)
         }

@@ -1,0 +1,6 @@
+headers = hiappevent/hiappevent.h hiappevent/hiappevent_event.h
+headerFilter = hiappevent/hiappevent.h hiappevent/hiappevent_event.h
+package = platform.harmony.appevent
+linkerOpts = -lhiappevent_ndk.z
+---
+typedef struct HiAppEvent_Watcher *HarmonyAppEventWatcherHandle;
