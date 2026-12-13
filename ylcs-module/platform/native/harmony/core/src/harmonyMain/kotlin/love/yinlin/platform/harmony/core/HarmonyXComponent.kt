@@ -2,6 +2,8 @@
 package love.yinlin.platform.harmony.core
 
 import kotlinx.cinterop.*
+import love.yinlin.extension.catchingError
+import love.yinlin.extension.then
 import love.yinlin.extension.throwClean
 import platform.harmony.ui.*
 
@@ -13,7 +15,6 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
         buffer.toKString()
     }
 
-    @ExperimentalForeignApi
     fun <T> withNativeHandle(block: (COpaquePointer) -> T): T = block(component)
 
     fun size(window: HarmonySurfaceWindow): HarmonySurfaceSize = memScoped {
@@ -43,16 +44,52 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
 
     private class Observer(
         val component: HarmonyXComponent,
-        val created: (HarmonySurfaceWindow) -> Unit,
+        private val created: (HarmonySurfaceWindow) -> Unit,
         val changed: (HarmonySurfaceSize) -> Unit,
         val destroyed: () -> Unit,
-        val touch: (HarmonyTouchEvent) -> Unit,
-    )
+        private val touch: (HarmonyTouchEvent) -> Unit,
+    ) {
+        private val activeTouches = mutableMapOf<Int, HarmonyTouchPoint>()
+
+        fun attach(window: HarmonySurfaceWindow) {
+            activeTouches.clear()
+            created(window)
+        }
+
+        fun dispatchTouch(event: OH_NativeXComponent_TouchEvent, action: HarmonyTouchAction) {
+            val timeMillis = event.timeStamp / 1_000_000
+            if (action == HarmonyTouchAction.Cancel) {
+                activeTouches.clear()
+                touch(HarmonyTouchEvent(action, [], timeMillis))
+                return
+            }
+
+            val id = event.id
+            if (action == HarmonyTouchAction.Release && id !in activeTouches) return
+            val changedPoint = HarmonyTouchPoint(id, event.x, event.y, action != HarmonyTouchAction.Release, event.force)
+            if (action == HarmonyTouchAction.Release) activeTouches.remove(id)
+            else if (action == HarmonyTouchAction.Press || id in activeTouches) activeTouches[id] = changedPoint
+            if (action == HarmonyTouchAction.Move && activeTouches.isEmpty()) return
+
+            // XComponent's isPressed is false on MOVE. Only DOWN and UP change which contacts are held.
+            val count = minOf(event.numPoints, OH_NATIVE_XCOMPONENT_MAX_TOUCH_POINTS_NUMBER.toUInt()).toInt()
+            for (index in 0 ..< count) {
+                val point = event.touchPoints[index]
+                val pointId = point.id
+                if (pointId != id && pointId in activeTouches) {
+                    activeTouches[pointId] = HarmonyTouchPoint(pointId, point.x, point.y, true, point.force)
+                }
+            }
+
+            val points = if (action == HarmonyTouchAction.Release) activeTouches.values + changedPoint
+            else activeTouches.values.toList()
+            touch(HarmonyTouchEvent(action, points, timeMillis))
+        }
+    }
 
     companion object {
         val ExportName: String get() = checkNotNull(OH_NATIVE_XCOMPONENT_OBJ).toKString()
 
-        @ExperimentalForeignApi
         fun fromNative(handle: COpaquePointer): HarmonyXComponent = HarmonyXComponent(handle.reinterpret())
 
         private val observers = mutableMapOf<HarmonyXComponentHandle, Observer>()
@@ -67,7 +104,7 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
         }
 
         private fun surfaceCreated(component: HarmonyXComponentHandle?, window: COpaquePointer?) = guarded {
-            if (window != null) observers[component]?.created?.invoke(HarmonySurfaceWindow(window))
+            if (window != null) observers[component]?.attach(HarmonySurfaceWindow(window))
         }
 
         private fun surfaceChanged(component: HarmonyXComponentHandle?, window: COpaquePointer?) = guarded {
@@ -90,26 +127,13 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
                     OH_NATIVEXCOMPONENT_CANCEL -> HarmonyTouchAction.Cancel
                     else -> return@memScoped
                 }
-                val points = buildList {
-                    if (action != HarmonyTouchAction.Cancel) {
-                        for (index in 0 ..< minOf(touch.numPoints.toInt(), OH_NATIVE_XCOMPONENT_MAX_TOUCH_POINTS_NUMBER)) {
-                            val point = touch.touchPoints[index]
-                            val pressed = if (point.id == touch.id && action != HarmonyTouchAction.Move) action == HarmonyTouchAction.Press else point.isPressed
-                            add(HarmonyTouchPoint(point.id, point.x, point.y, pressed, point.force))
-                        }
-                        if (action != HarmonyTouchAction.Move && none { it.id == touch.id }) {
-                            add(HarmonyTouchPoint(touch.id, touch.x, touch.y, action == HarmonyTouchAction.Press, touch.force))
-                        }
-                    }
-                }
-                observer.touch(HarmonyTouchEvent(action, points, touch.timeStamp / 1_000_000))
+                observer.dispatchTouch(touch, action)
             }
         }
 
         private inline fun guarded(block: () -> Unit) {
-            try { block() }
-            catch (failure: Throwable) {
-                OH_LOG_Print(LOG_APP, LOG_ERROR, 0u, "HarmonyXComponent", "%{public}s", failure.stackTraceToString())
+            catchingError(block)?.then {
+                OH_LOG_Print(LOG_APP, LOG_ERROR, 0u, "HarmonyXComponent", "%{public}s", it.stackTraceToString())
             }
         }
     }
