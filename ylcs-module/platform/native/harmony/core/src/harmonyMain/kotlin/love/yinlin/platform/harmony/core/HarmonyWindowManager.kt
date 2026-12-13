@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalForeignApi::class)
+@file:OptIn(ExperimentalForeignApi::class, ExperimentalAtomicApi::class)
 package love.yinlin.platform.harmony.core
 
 import cnames.structs.Input_TouchEvent
@@ -7,6 +7,10 @@ import cnames.structs.OH_WindowManager_DensityInfo
 import cnames.structs.OH_WindowManager_FrameMetrics
 import kotlinx.cinterop.*
 import platform.harmony.window.*
+import kotlin.concurrent.atomics.AtomicReference
+import kotlin.concurrent.atomics.ExperimentalAtomicApi
+import kotlin.concurrent.atomics.fetchAndUpdate
+import kotlin.concurrent.atomics.update
 
 object HarmonyWindowManager {
     enum class AvoidAreaType { System, Cutout, SystemGesture, Keyboard, NavigationIndicator }
@@ -28,9 +32,9 @@ object HarmonyWindowManager {
     data class MainWindowInfo(val displayId: ULong, val windowId: Int, val showing: Boolean, val label: String)
 
     class PixelmapList internal constructor(private var list: CPointer<CPointerVar<OH_PixelmapNative>>?, val size: Int) : AutoCloseable {
-        operator fun get(index: Int): CPointer<OH_PixelmapNative>? {
+        operator fun get(index: Int): Long? {
             require(index in 0 ..< size) { "The pixelmap index $index is outside 0 ..< $size" }
-            return list?.get(index)
+            return list?.get(index)?.rawValue?.toLong()
         }
 
         override fun close() {
@@ -85,7 +89,8 @@ object HarmonyWindowManager {
         )
     }
 
-    fun snapshot(windowId: Int, pixelMap: CPointer<OH_PixelmapNative>): Int = OH_WindowManager_Snapshot(windowId, pixelMap)
+    fun snapshot(windowId: Int, pixelmapAddress: Long): Int =
+        OH_WindowManager_Snapshot(windowId, requireNotNull(pixelmapAddress.toCPointer<OH_PixelmapNative>()))
 
     fun getAllWindowLayoutInfoList(displayId: Long): List<Rect> = memScoped {
         val list = alloc<CPointerVar<WindowManager_Rect>>()
@@ -96,8 +101,8 @@ object HarmonyWindowManager {
         finally { OH_WindowManager_ReleaseAllWindowLayoutInfoList(items) }
     }
 
-    fun injectTouchEvent(windowId: Int, event: CPointer<Input_TouchEvent>, windowX: Int, windowY: Int): Int =
-        OH_WindowManager_InjectTouchEvent(windowId, event, windowX, windowY)
+    fun injectTouchEvent(windowId: Int, eventAddress: Long, windowX: Int, windowY: Int): Int =
+        OH_WindowManager_InjectTouchEvent(windowId, requireNotNull(eventAddress.toCPointer<Input_TouchEvent>()), windowX, windowY)
 
     fun getAllMainWindowInfo(): List<MainWindowInfo> = memScoped {
         val list = alloc<CPointerVar<WindowManager_MainWindowInfo>>()
@@ -109,13 +114,12 @@ object HarmonyWindowManager {
     }
 
     fun getMainWindowSnapshot(windowIds: IntArray, cache: Boolean, callback: (PixelmapList) -> Unit): Int = memScoped {
-        check(snapshotOwner == null) { "A main window snapshot callback is already registered" }
         val ids = allocArray<IntVar>(maxOf(windowIds.size, 1))
         windowIds.forEachIndexed { index, id -> ids[index] = id }
         val config = cValue<WindowManager_WindowSnapshotConfig> { useCache = cache }
-        snapshotOwner = callback
+        check(snapshotOwner.compareAndSet(null, callback)) { "A main window snapshot callback is already registered" }
         val status = OH_WindowManager_GetMainWindowSnapshot(ids, windowIds.size.toULong(), config, snapshotCallback)
-        if (status != 0) snapshotOwner = null
+        if (status != 0) snapshotOwner.update { if (it === callback) null else it }
         status
     }
 
@@ -129,29 +133,31 @@ object HarmonyWindowManager {
         info.value?.let { HarmonyDensityInfo(it, true) }
     }
 
+    /** The metrics object is borrowed and valid until this callback returns. */
     fun registerFrameMetricsMeasuredCallback(windowId: Int, listener: (Int, HarmonyFrameMetrics?) -> Unit): Int {
-        frameMetricsOwner = listener
+        val previous = frameMetricsOwners.fetchAndUpdate { it + (windowId to listener) }[windowId]
         val status = OH_WindowManager_RegisterFrameMetricsMeasuredCallback(windowId, frameMetricsCallback)
-        if (status != 0) frameMetricsOwner = null
+        if (status != 0) frameMetricsOwners.update { if (previous == null) it - windowId else it + (windowId to previous) }
         return status
     }
 
     fun unregisterFrameMetricsMeasuredCallback(windowId: Int): Int {
         val status = OH_WindowManager_UnregisterFrameMetricsMeasuredCallback(windowId, frameMetricsCallback)
-        if (status == 0) frameMetricsOwner = null
+        if (status == 0) frameMetricsOwners.update { it - windowId }
         return status
     }
 
+    /** The density information is borrowed and valid until this callback returns. */
     fun registerDensityInfoChangeCallback(windowId: Int, listener: (Int, HarmonyDensityInfo?) -> Unit): Int {
-        densityOwner = listener
+        val previous = densityOwners.fetchAndUpdate { it + (windowId to listener) }[windowId]
         val status = OH_WindowManager_RegisterDensityInfoChangeCallback(windowId, densityCallback)
-        if (status != 0) densityOwner = null
+        if (status != 0) densityOwners.update { if (previous == null) it - windowId else it + (windowId to previous) }
         return status
     }
 
     fun unregisterDensityInfoChangeCallback(windowId: Int): Int {
         val status = OH_WindowManager_UnregisterDensityInfoChangeCallback(windowId, densityCallback)
-        if (status == 0) densityOwner = null
+        if (status == 0) densityOwners.update { it - windowId }
         return status
     }
 
@@ -164,26 +170,44 @@ object HarmonyWindowManager {
             AvoidAreaType.NavigationIndicator -> WINDOW_MANAGER_AVOID_AREA_TYPE_NAVIGATION_INDICATOR
         }
 
-    private var snapshotOwner: ((PixelmapList) -> Unit)? = null
+    private val snapshotOwner = AtomicReference<((PixelmapList) -> Unit)?>(null)
 
-    private var frameMetricsOwner: ((Int, HarmonyFrameMetrics?) -> Unit)? = null
+    private val frameMetricsOwners = AtomicReference<Map<Int, (Int, HarmonyFrameMetrics?) -> Unit>>(emptyMap())
 
-    private var densityOwner: ((Int, HarmonyDensityInfo?) -> Unit)? = null
+    private val densityOwners = AtomicReference<Map<Int, (Int, HarmonyDensityInfo?) -> Unit>>(emptyMap())
 
     private val snapshotCallback = staticCFunction { pixelMaps: CPointer<CPointerVar<OH_PixelmapNative>>?, size: ULong ->
-        val receiver = snapshotOwner ?: return@staticCFunction
-        snapshotOwner = null
-        receiver(PixelmapList(pixelMaps, size.toInt()))
+        val receiver = snapshotOwner.exchange(null)
+        val snapshots = PixelmapList(pixelMaps, size.toInt())
+        try {
+            if (receiver == null) snapshots.close()
+            else receiver(snapshots)
+        }
+        catch (failure: Throwable) {
+            snapshots.close()
+            HarmonyLog.error("HarmonyWindowManager", failure.stackTraceToString())
+        }
+        Unit
     }
 
     private val frameMetricsCallback = staticCFunction { windowId: Int, metrics: CPointer<OH_WindowManager_FrameMetrics>? ->
-        val receiver = frameMetricsOwner
-        if (receiver != null) receiver(windowId, metrics?.let(::HarmonyFrameMetrics))
+        val receiver = frameMetricsOwners.load()[windowId]
+        if (receiver != null) {
+            val borrowed = metrics?.let(::HarmonyFrameMetrics)
+            try { receiver(windowId, borrowed) }
+            catch (failure: Throwable) { HarmonyLog.error("HarmonyWindowManager", failure.stackTraceToString()) }
+            finally { borrowed?.invalidate() }
+        }
     }
 
     private val densityCallback = staticCFunction { windowId: Int, info: CPointer<OH_WindowManager_DensityInfo>? ->
-        val receiver = densityOwner
-        if (receiver != null) receiver(windowId, info?.let { HarmonyDensityInfo(it, false) })
+        val receiver = densityOwners.load()[windowId]
+        if (receiver != null) {
+            val borrowed = info?.let { HarmonyDensityInfo(it, false) }
+            try { receiver(windowId, borrowed) }
+            catch (failure: Throwable) { HarmonyLog.error("HarmonyWindowManager", failure.stackTraceToString()) }
+            finally { borrowed?.close() }
+        }
     }
 }
 

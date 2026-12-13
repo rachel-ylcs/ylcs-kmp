@@ -28,6 +28,10 @@ rachel {
 
             iosMain(commonMain)
 
+            harmonyMain(commonMain) {
+                lib(projects.ylcsModule.platform.native.harmony.core)
+            }
+
             desktopMain(pcMain) {
                 lib(
                     projects.ylcsModule.platform.ffi.posix,

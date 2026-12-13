@@ -7,7 +7,6 @@ import cnames.structs.ArkUI_UIInputEvent
 import cnames.structs.OH_NativeXComponent_ExtraMouseEventInfo
 import kotlinx.cinterop.*
 import platform.harmony.ui.*
-import kotlin.coroutines.cancellation.CancellationException
 
 class HarmonyXComponent private constructor(private val component: HarmonyXComponentHandle) {
     val id: String = memScoped {
@@ -134,13 +133,15 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
 
     fun setNeedSoftKeyboard(needSoftKeyboard: Boolean): Int = OH_NativeXComponent_SetNeedSoftKeyboard(component, needSoftKeyboard)
 
-    fun attachNativeRootNode(node: CPointer<ArkUI_Node>): Int = OH_NativeXComponent_AttachNativeRootNode(component, node)
+    fun attachNativeRootNode(nodeAddress: Long): Int =
+        OH_NativeXComponent_AttachNativeRootNode(component, requireNotNull(nodeAddress.toCPointer<ArkUI_Node>()))
 
-    fun detachNativeRootNode(node: CPointer<ArkUI_Node>): Int = OH_NativeXComponent_DetachNativeRootNode(component, node)
+    fun detachNativeRootNode(nodeAddress: Long): Int =
+        OH_NativeXComponent_DetachNativeRootNode(component, requireNotNull(nodeAddress.toCPointer<ArkUI_Node>()))
 
-    fun getNativeAccessibilityProvider(): CPointer<ArkUI_AccessibilityProvider>? = memScoped {
+    fun getNativeAccessibilityProvider(): Long? = memScoped {
         val provider = alloc<CPointerVar<ArkUI_AccessibilityProvider>>()
-        if (OH_NativeXComponent_GetNativeAccessibilityProvider(component, provider.ptr) != 0) null else provider.value
+        if (OH_NativeXComponent_GetNativeAccessibilityProvider(component, provider.ptr) != 0) null else provider.value?.rawValue?.toLong()
     }
 
     fun registerKeyEventCallback(callback: () -> Unit): Int {
@@ -176,20 +177,23 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
     }
 
     fun unregisterOnFrameCallback(): Int {
-        extras().frame = null
-        return OH_NativeXComponent_UnregisterOnFrameCallback(component)
+        val status = OH_NativeXComponent_UnregisterOnFrameCallback(component)
+        if (status == 0) extras[component]?.frame = null
+        return status
     }
 
-    fun registerUIInputEventCallback(type: UInt, callback: (CPointer<ArkUI_UIInputEvent>?, UInt) -> Unit): Int {
-        val current = extras()
-        current.input = callback
-        current.inputType = type
-        return OH_NativeXComponent_RegisterUIInputEventCallback(component, inputListener, type)
+    /** The event address is borrowed for the duration of the callback. */
+    fun registerUIInputEventCallback(type: UInt, callback: (Long?, UInt) -> Unit): Int {
+        val status = OH_NativeXComponent_RegisterUIInputEventCallback(component, inputListener, type)
+        if (status == 0) extras().input[type] = callback
+        return status
     }
 
-    fun registerOnTouchInterceptCallback(callback: (CPointer<ArkUI_UIInputEvent>?) -> UInt): Int {
-        extras().intercept = callback
-        return OH_NativeXComponent_RegisterOnTouchInterceptCallback(component, interceptListener)
+    /** The event address is borrowed for the duration of the callback. */
+    fun registerOnTouchInterceptCallback(callback: (Long?) -> UInt): Int {
+        val status = OH_NativeXComponent_RegisterOnTouchInterceptCallback(component, interceptListener)
+        if (status == 0) extras().intercept = callback
+        return status
     }
 
     private fun extras(): Extras = extras.getOrPut(component, ::Extras)
@@ -242,9 +246,8 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
         var show: (() -> Unit)? = null
         var hide: (() -> Unit)? = null
         var frame: ((Long, Long) -> Unit)? = null
-        var input: ((CPointer<ArkUI_UIInputEvent>?, UInt) -> Unit)? = null
-        var inputType: UInt = 0U
-        var intercept: ((CPointer<ArkUI_UIInputEvent>?) -> UInt)? = null
+        val input = mutableMapOf<UInt, (Long?, UInt) -> Unit>()
+        var intercept: ((Long?) -> UInt)? = null
     }
 
     private class Observer(
@@ -362,19 +365,20 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
         }
 
         private val inputListener = staticCFunction { component: HarmonyXComponentHandle?, event: CPointer<ArkUI_UIInputEvent>?, type: UInt ->
-            invoke(component) { it.input?.invoke(event, type) }
+            invoke(component) { it.input[type]?.invoke(event?.rawValue?.toLong(), type) }
         }
 
         private val interceptListener = staticCFunction { component: HarmonyXComponentHandle?, event: CPointer<ArkUI_UIInputEvent>? ->
             val observer = extras[component]?.intercept ?: return@staticCFunction DefaultHitTestMode
-            guarded(DefaultHitTestMode) { observer(event) }
+            guarded(DefaultHitTestMode) { observer(event?.rawValue?.toLong()) }
         }
 
         private fun invoke(component: HarmonyXComponentHandle?, block: (Extras) -> Unit) {
             guarded(Unit) { extras[component]?.let(block) }
         }
 
-        fun fromNativeRootNode(node: CPointer<ArkUI_Node>): HarmonyXComponent? = OH_NativeXComponent_GetNativeXComponent(node)?.let { HarmonyXComponent(it) }
+        fun fromNativeRootNode(nodeAddress: Long): HarmonyXComponent? =
+            OH_NativeXComponent_GetNativeXComponent(requireNotNull(nodeAddress.toCPointer<ArkUI_Node>()))?.let { HarmonyXComponent(it) }
 
         private fun dispatchKey(component: HarmonyXComponentHandle?, window: COpaquePointer?): Boolean = guarded(false) {
             keyboards[component]?.let { observer -> observer.component.keyEvent()?.let(observer.key) } == true
@@ -393,7 +397,11 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
         }
 
         private fun surfaceDestroyed(component: HarmonyXComponentHandle?) = guarded(Unit) {
-            observers.remove(component)?.destroyed?.invoke()
+            try { observers.remove(component)?.destroyed?.invoke() }
+            finally {
+                extras.remove(component)
+                keyboards.remove(component)
+            }
         }
 
         private fun touchSurface(component: HarmonyXComponentHandle?, window: COpaquePointer?) = guarded(Unit) {
@@ -413,7 +421,6 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
         }
 
         private inline fun <T> guarded(fallback: T, block: () -> T): T = try { block() }
-        catch (failure: CancellationException) { throw failure }
         catch (failure: Throwable) {
             HarmonyLog.error("HarmonyXComponent", failure.stackTraceToString())
             fallback

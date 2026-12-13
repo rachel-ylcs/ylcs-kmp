@@ -1,9 +1,11 @@
+@file:OptIn(ExperimentalForeignApi::class)
 @file:Suppress("DEPRECATION")
 
 package androidx.compose.ui.platform
 
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.text.input.*
+import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.awaitCancellation
 import love.yinlin.platform.harmony.core.HarmonyAttachOptions
 import love.yinlin.platform.harmony.core.HarmonyInputMethodProxy

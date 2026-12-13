@@ -56,6 +56,10 @@ rachel {
 
             iosMain(nativeAudioMain)
 
+            harmonyMain(commonMain) {
+                lib(projects.ylcsModule.platform.native.harmony.core)
+            }
+
             pcMain(audioMain)
 
             desktopMain(pcMain) {

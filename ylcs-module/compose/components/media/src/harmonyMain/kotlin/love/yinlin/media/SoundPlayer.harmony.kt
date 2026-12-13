@@ -9,7 +9,8 @@ import love.yinlin.coroutines.Coroutines
 import love.yinlin.extension.catchingNull
 import love.yinlin.extension.cleaning
 import love.yinlin.fs.File
-import platform.harmony.media.*
+import love.yinlin.platform.harmony.core.HarmonyAVPlayer.AudioUsage
+import love.yinlin.platform.harmony.core.HarmonyAVPlayer.State
 
 actual class SoundPlayer actual constructor() {
     private var sounds: List<HarmonyAVPlayer> = []
@@ -30,7 +31,7 @@ actual class SoundPlayer actual constructor() {
         cleaning({
             for (file in data) {
                 checkRequest(request)
-                val player = HarmonyAVPlayer(AUDIOSTREAM_USAGE_GAME)
+                val player = HarmonyAVPlayer(AudioUsage.Game)
                 pending += player
                 staged += player
                 player.prepare(file.path, localFile = true)
@@ -56,12 +57,12 @@ actual class SoundPlayer actual constructor() {
         if (!closed && sound != null) {
             catchingNull {
                 when (sound.state()) {
-                    AV_PLAYING -> sound.seek(0L)
-                    AV_PAUSED -> {
+                    State.Playing -> sound.seek(0L)
+                    State.Paused -> {
                         sound.seek(0L)
                         sound.play()
                     }
-                    AV_PREPARED, AV_COMPLETED -> sound.play()
+                    State.Prepared, State.Completed -> sound.play()
                     else -> Unit
                 }
             }

@@ -11,7 +11,7 @@ import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.mainImmediateContext
 import love.yinlin.extension.catchingError
 import love.yinlin.foundation.PlatformContext
-import platform.harmony.media.AUDIOSTREAM_USAGE_MUSIC
+import love.yinlin.platform.harmony.core.HarmonyAVPlayer.AudioUsage
 import kotlin.time.TimeSource
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -23,7 +23,7 @@ internal class HarmonyMusicPlayer(fetcher: MediaMetadataFetcher) : CommonMusicPl
 
     private val playback = HarmonyPlayback(
         scope = scope,
-        usage = AUDIOSTREAM_USAGE_MUSIC,
+        usage = AudioUsage.Music,
         mixWithOtherAudio = !fetcher.audioFocus,
         onChanged = ::synchronize,
         onEnded = ::onTrackEnded

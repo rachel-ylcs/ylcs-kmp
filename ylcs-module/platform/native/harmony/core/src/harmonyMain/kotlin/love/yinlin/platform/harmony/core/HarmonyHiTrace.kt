@@ -2,6 +2,9 @@
 package love.yinlin.platform.harmony.core
 
 import kotlinx.cinterop.*
+import love.yinlin.platform.harmony.interop.rachel_harmony_hitrace_begin_chain
+import love.yinlin.platform.harmony.interop.rachel_harmony_hitrace_create_span
+import love.yinlin.platform.harmony.interop.rachel_harmony_hitrace_get_id
 import platform.harmony.ui.*
 
 object HarmonyHiTrace {
@@ -16,7 +19,7 @@ object HarmonyHiTrace {
         }
     }
 
-    enum class Flag(val native: HiTrace_Flag) {
+    enum class Flag(internal val native: HiTrace_Flag) {
         IncludeAsync(HITRACE_FLAG_INCLUDE_ASYNC),
         DoNotCreateSpan(HITRACE_FLAG_DONOT_CREATE_SPAN),
         TracepointInfo(HITRACE_FLAG_TP_INFO),
@@ -73,30 +76,33 @@ object HarmonyHiTrace {
 
     fun isTraceEnabled(): Boolean = OH_HiTrace_IsTraceEnabled()
 
+    fun beginChain(name: String, flags: Int = 0): HarmonyHiTraceId =
+        readId { rachel_harmony_hitrace_begin_chain(name, flags, it) }
+
     fun endChain() = OH_HiTrace_EndChain()
+
+    fun getId(): HarmonyHiTraceId = readId { rachel_harmony_hitrace_get_id(it) }
 
     fun setId(id: HarmonyHiTraceId) = id.useNative { OH_HiTrace_SetId(it) }
 
     fun clearId() = OH_HiTrace_ClearId()
 
-    fun tracepoint(mode: CommunicationMode, type: TracepointType, id: HarmonyHiTraceId?, format: String) {
-        if (id == null) OH_HiTrace_Tracepoint(mode.native, type.native, null, format)
-        else id.useNative { OH_HiTrace_Tracepoint(mode.native, type.native, it, format) }
-    }
+    fun createSpan(): HarmonyHiTraceId = readId { rachel_harmony_hitrace_create_span(it) }
 
-    fun tracepoint(mode: CommunicationMode, type: TracepointType, id: HarmonyHiTraceId?, format: String, value: String) {
-        if (id == null) OH_HiTrace_Tracepoint(mode.native, type.native, null, format, value)
-        else id.useNative { OH_HiTrace_Tracepoint(mode.native, type.native, it, format, value) }
-    }
-
-    fun tracepoint(mode: CommunicationMode, type: TracepointType, id: HarmonyHiTraceId?, format: String, value: Long) {
-        if (id == null) OH_HiTrace_Tracepoint(mode.native, type.native, null, format, value)
-        else id.useNative { OH_HiTrace_Tracepoint(mode.native, type.native, it, format, value) }
+    fun tracepoint(mode: CommunicationMode, type: TracepointType, id: HarmonyHiTraceId?, message: String) {
+        if (id == null) OH_HiTrace_Tracepoint(mode.native, type.native, null, "%s", message)
+        else id.useNative { OH_HiTrace_Tracepoint(mode.native, type.native, it, "%s", message) }
     }
 
     fun initId(): HarmonyHiTraceId = memScoped {
         val id = alloc<HiTraceId>()
         OH_HiTrace_InitId(id.ptr)
+        id.snapshot()
+    }
+
+    private fun readId(read: (CPointer<HiTraceId>) -> Unit): HarmonyHiTraceId = memScoped {
+        val id = alloc<HiTraceId>()
+        read(id.ptr)
         id.snapshot()
     }
 
@@ -171,8 +177,11 @@ object HarmonyHiTrace {
 
     private val traceListener = staticCFunction { enabled: Boolean ->
         val receiver = owner
-        if (receiver != null) receiver(enabled)
+        if (receiver != null) {
+            try { receiver(enabled) }
+            catch (failure: Throwable) { HarmonyLog.error("HarmonyHiTrace", failure.stackTraceToString()) }
+        }
     }
 }
 
-private fun HiTraceId.snapshot() = HarmonyHiTraceId(chainId, spanId, parentSpanId, flags.toInt(), valid != 0UL)
+private fun HiTraceId.snapshot() = HarmonyHiTraceId(chainId, spanId, parentSpanId, flags.toInt(), valid != 0UL, ver.toUInt())

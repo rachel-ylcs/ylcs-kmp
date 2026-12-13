@@ -1,13 +1,16 @@
-@file:OptIn(ExperimentalForeignApi::class)
+@file:OptIn(ExperimentalForeignApi::class, ExperimentalAtomicApi::class)
 package love.yinlin.platform.harmony.core
 
 import kotlinx.cinterop.ByteVar
 import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.ExperimentalForeignApi
-import kotlinx.cinterop.StableRef
 import kotlinx.cinterop.staticCFunction
 import kotlinx.cinterop.toKString
+import love.yinlin.platform.harmony.interop.rachel_harmony_hilog_vprint
 import platform.harmony.ui.*
+import kotlin.concurrent.atomics.AtomicReference
+import kotlin.concurrent.atomics.ExperimentalAtomicApi
+import kotlin.native.concurrent.ThreadLocal
 
 object HarmonyLog {
     enum class Level {
@@ -22,7 +25,10 @@ object HarmonyLog {
         }
     }
 
-    enum class Visibility { Private, Public }
+    enum class Visibility(internal val format: String) {
+        Private("%{private}s"),
+        Public("%{public}s"),
+    }
 
     enum class Prefer {
         Unset, Close, Open;
@@ -36,13 +42,11 @@ object HarmonyLog {
 
     fun isLoggable(level: Level, tag: String, domain: UInt = 0U): Boolean = OH_LOG_IsLoggable(domain, tag, level.native)
 
-    fun print(level: Level, tag: String, message: String, domain: UInt = 0U, visibility: Visibility = Visibility.Public): Int {
-        val format = when (visibility) {
-            Visibility.Private -> "%{private}s"
-            Visibility.Public -> "%{public}s"
-        }
-        return OH_LOG_Print(LOG_APP, level.native, domain, tag, format, message)
-    }
+    fun print(level: Level, tag: String, message: String, domain: UInt = 0U, visibility: Visibility = Visibility.Public): Int =
+        OH_LOG_Print(LOG_APP, level.native, domain, tag, visibility.format, message)
+
+    fun vPrint(level: Level, tag: String, message: String, domain: UInt = 0U, visibility: Visibility = Visibility.Public): Int =
+        rachel_harmony_hilog_vprint(level.native, domain, tag, visibility.format, message)
 
     fun printMsg(level: Level, tag: String, message: String, domain: UInt = 0U): Int = OH_LOG_PrintMsg(LOG_APP, level.native, domain, tag, message)
 
@@ -52,16 +56,10 @@ object HarmonyLog {
         return OH_LOG_PrintMsgByLen(LOG_APP, level.native, domain, tag, tagLength, message, messageLength)
     }
 
+    /** Process-wide registration. Serialize registration calls. The handler may run on any logging thread. */
     fun setCallback(callback: ((Level, UInt, String, String) -> Unit)?) {
-        val previous = owner
-        owner = null
-        previous?.dispose()
-        if (callback == null) {
-            OH_LOG_SetCallback(null)
-            return
-        }
-        owner = StableRef.create(callback)
-        OH_LOG_SetCallback(logCallback)
+        owner.store(callback)
+        OH_LOG_SetCallback(if (callback == null) null else logCallback)
     }
 
     fun setMinLevel(level: Level) = OH_LOG_SetMinLogLevel(level.native)
@@ -78,11 +76,18 @@ object HarmonyLog {
 
     fun fatal(tag: String, message: String, domain: UInt = 0U, visibility: Visibility = Visibility.Public) = print(Level.Fatal, tag, message, domain, visibility)
 
-    private var owner: StableRef<(Level, UInt, String, String) -> Unit>? = null
+    private val owner = AtomicReference<((Level, UInt, String, String) -> Unit)?>(null)
 
     private val logCallback = staticCFunction { _: UInt, level: UInt, domain: UInt, tag: CPointer<ByteVar>?, message: CPointer<ByteVar>? ->
-        val receiver = owner?.get() ?: return@staticCFunction
+        if (dispatchingLog) return@staticCFunction
+        val receiver = owner.load() ?: return@staticCFunction
         val resolved = Level.entries.firstOrNull { it.native == level } ?: return@staticCFunction
-        receiver(resolved, domain, tag?.toKString() ?: "", message?.toKString() ?: "")
+        dispatchingLog = true
+        try { receiver(resolved, domain, tag?.toKString() ?: "", message?.toKString() ?: "") }
+        catch (_: Throwable) {}
+        finally { dispatchingLog = false }
     }
 }
+
+@ThreadLocal
+private var dispatchingLog = false

@@ -10,7 +10,7 @@ import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.mainImmediateContext
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.fs.File
-import platform.harmony.media.AUDIOSTREAM_USAGE_MUSIC
+import love.yinlin.platform.harmony.core.HarmonyAVPlayer.AudioUsage
 
 internal class HarmonyAudioPlayer(context: PlatformContext, onEndListener: () -> Unit) : AudioPlayer(context, onEndListener) {
     private val scope = CoroutineScope(SupervisorJob() + mainImmediateContext)
@@ -19,7 +19,7 @@ internal class HarmonyAudioPlayer(context: PlatformContext, onEndListener: () ->
     private val snapshot = atomic(HarmonyPlaybackState())
     private val playback = HarmonyPlayback(
         scope = scope,
-        usage = AUDIOSTREAM_USAGE_MUSIC,
+        usage = AudioUsage.Music,
         onChanged = { snapshot.value = it },
         onEnded = { if (!released.value) onEndListener() }
     )

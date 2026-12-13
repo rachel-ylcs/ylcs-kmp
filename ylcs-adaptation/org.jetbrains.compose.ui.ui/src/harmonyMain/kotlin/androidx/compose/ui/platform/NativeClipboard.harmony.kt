@@ -1,80 +1,58 @@
-@file:OptIn(ExperimentalForeignApi::class)
-
 package androidx.compose.ui.platform
 
 import kotlinx.atomicfu.locks.SynchronizedObject
 import kotlinx.atomicfu.locks.synchronized
-import kotlinx.cinterop.*
-import platform.harmony.pasteboard.*
+import love.yinlin.platform.harmony.core.HarmonyPasteboard
+import love.yinlin.platform.harmony.core.HarmonyUdmfData
+import love.yinlin.platform.harmony.core.HarmonyUdmfRecord
+import love.yinlin.platform.harmony.core.HarmonyUdsPlainText
 
 private const val PLAIN_TEXT_MIME_TYPE = "text/plain"
 private val clipboardWriteLock = SynchronizedObject()
 
 actual class NativeClipboard internal constructor() {
-    fun hasText(): Boolean = withPasteboard { OH_Pasteboard_HasType(it, PLAIN_TEXT_MIME_TYPE) } ?: false
+    fun hasText(): Boolean = HarmonyPasteboard.create()?.use { it.hasType(PLAIN_TEXT_MIME_TYPE) } ?: false
 
-    fun getText(): String? = withPasteboard { pasteboard ->
-        if (!OH_Pasteboard_HasType(pasteboard, PLAIN_TEXT_MIME_TYPE)) return@withPasteboard null
-        memScoped {
-            val status = alloc<IntVar>()
-            val data = OH_Pasteboard_GetData(pasteboard, status.ptr) ?: return@memScoped null
-            try {
-                if (status.value != 0) return@memScoped null
-                val text = OH_UdsPlainText_Create() ?: return@memScoped null
-                try {
-                    for (index in 0 ..< OH_UdmfData_GetRecordCount(data)) {
-                        val record = OH_UdmfData_GetRecord(data, index.toUInt()) ?: continue
-                        if (OH_UdmfRecord_GetPlainText(record, text) == 0) {
-                            OH_UdsPlainText_GetContent(text)?.toKString()?.let { return@memScoped it }
-                        }
-                    }
-                    null
+    fun getText(): String? = HarmonyPasteboard.create()?.use { pasteboard ->
+        if (!pasteboard.hasType(PLAIN_TEXT_MIME_TYPE)) return null
+        val result = pasteboard.getData()
+        result.data?.use { data ->
+            if (result.status != 0) return null
+            HarmonyUdsPlainText.create()?.use { text ->
+                for (index in 0 ..< data.getRecordCount()) {
+                    val record = data.getRecord(index.toUInt()) ?: continue
+                    if (record.getPlainText(text) == 0) text.getContent()?.let { return it }
                 }
-                finally {
-                    OH_UdsPlainText_Destroy(text)
-                }
-            }
-            finally {
-                OH_UdmfData_Destroy(data)
             }
         }
+        null
     }
 
     fun setText(text: String) {
         require('\u0000' !in text) { "OpenHarmony pasteboard plain text cannot contain NUL" }
         synchronized(clipboardWriteLock) {
-            checkNotNull(withPasteboard { pasteboard ->
-                val data = OH_UdmfData_Create()
-                val record = OH_UdmfRecord_Create()
-                val entry = OH_UdsPlainText_Create()
+            checkNotNull(HarmonyPasteboard.create()) { "Could not open the OpenHarmony pasteboard" }.use { pasteboard ->
+                val data = HarmonyUdmfData.create()
+                val record = HarmonyUdmfRecord.create()
+                val entry = HarmonyUdsPlainText.create()
                 try {
                     check(data != null && record != null && entry != null) { "Could not allocate OpenHarmony clipboard data" }
-                    check(OH_UdsPlainText_SetContent(entry, text) == 0 && OH_UdmfRecord_AddPlainText(record, entry) == 0 &&
-                        OH_UdmfData_AddRecord(data, record) == 0) { "Could not encode OpenHarmony clipboard text" }
-                    check(OH_Pasteboard_SetData(pasteboard, data) == 0) { "Could not write to the OpenHarmony pasteboard" }
+                    check(entry.setContent(text) == 0 && record.addPlainText(entry) == 0 &&
+                        data.addRecord(record) == 0) { "Could not encode OpenHarmony clipboard text" }
+                    check(pasteboard.setData(data) == 0) { "Could not write to the OpenHarmony pasteboard" }
                 }
                 finally {
-                    entry?.let(::OH_UdsPlainText_Destroy)
-                    record?.let(::OH_UdmfRecord_Destroy)
-                    data?.let(::OH_UdmfData_Destroy)
+                    entry?.destroy()
+                    record?.destroy()
+                    data?.destroy()
                 }
-            }) { "Could not open the OpenHarmony pasteboard" }
+            }
         }
     }
 
     fun clear() {
         synchronized(clipboardWriteLock) {
-            check(withPasteboard { OH_Pasteboard_ClearData(it) } == 0) { "Could not clear the OpenHarmony pasteboard" }
-        }
-    }
-
-    private inline fun <T> withPasteboard(block: (HarmonyPasteboardHandle) -> T): T? {
-        val pasteboard = OH_Pasteboard_Create() ?: return null
-        try {
-            return block(pasteboard)
-        }
-        finally {
-            OH_Pasteboard_Destroy(pasteboard)
+            check(HarmonyPasteboard.create()?.use { it.clearData() } == 0) { "Could not clear the OpenHarmony pasteboard" }
         }
     }
 }

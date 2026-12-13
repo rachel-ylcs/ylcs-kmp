@@ -8,11 +8,15 @@ import kotlinx.coroutines.channels.ReceiveChannel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.io.IOException
-import love.yinlin.concurrent.Atomic
 import love.yinlin.concurrent.Lock
 import love.yinlin.concurrent.atomic
 import love.yinlin.extension.cleaning
 import love.yinlin.extension.throwClean
+import love.yinlin.platform.harmony.core.HarmonyAVPlayer as NativeAVPlayer
+import love.yinlin.platform.harmony.core.HarmonyAVPlayer.AudioUsage
+import love.yinlin.platform.harmony.core.HarmonyAVPlayer.InterruptMode
+import love.yinlin.platform.harmony.core.HarmonyAVPlayer.SeekMode
+import love.yinlin.platform.harmony.core.HarmonyAVPlayer.State
 import love.yinlin.uri.Uri
 import org.jetbrains.skia.ColorAlphaType
 import org.jetbrains.skia.ColorType
@@ -25,10 +29,10 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 internal class HarmonyAVPlayer(
-    private val usage: OH_AudioStream_Usage,
+    private val usage: AudioUsage,
     private val mixWithOtherAudio: Boolean = true,
 ) : AutoCloseable {
-    private val player = checkNotNull(OH_AVPlayer_Create())
+    private val player = checkNotNull(NativeAVPlayer.create())
     private var descriptor = -1
     private val frameLock = Lock()
     private var image: HarmonyNativeImageHandle? = null
@@ -37,12 +41,14 @@ internal class HarmonyAVPlayer(
     val videoFrames: ReceiveChannel<Unit> field = Channel<Unit>(Channel.CONFLATED)
 
     private val token = callbacksLock.synchronized {
-        (++nextPlayerToken).also { playerCallbacks[it] = HarmonyPlayerCallbacks(failure, videoFrames) }
+        (++nextPlayerToken).also { frameCallbacks[it] = videoFrames }
     }
 
     init {
         throwClean({
-            checkMedia(OH_AVPlayer_SetOnErrorCallback(player, avErrorCallback, token.toCPointer<ByteVar>()), "注册播放回调")
+            checkMedia(player.setOnErrorCallback { code, message ->
+                failure.value = "AVPlayer $code: ${message.orEmpty()}"
+            }, "注册播放回调")
         }, ::close)
     }
 
@@ -50,7 +56,7 @@ internal class HarmonyAVPlayer(
         checkOpen()
         require(path.isNotBlank() && '\u0000' !in path) { "无效的媒体地址" }
         if (!localFile && (path.startsWith("http://", ignoreCase = true) || path.startsWith("https://", ignoreCase = true))) {
-            checkMedia(OH_AVPlayer_SetURLSource(player, path), "打开网络媒体")
+            checkMedia(player.setURLSource(path), "打开网络媒体")
         }
         else {
             val file = if (localFile) path else when {
@@ -64,52 +70,49 @@ internal class HarmonyAVPlayer(
             val size = lseek(descriptor, 0L, SEEK_END)
             require(size > 0L) { "媒体文件为空或无法读取：$file" }
             check(lseek(descriptor, 0L, SEEK_SET) == 0L) { "无法读取媒体文件起始位置：$file" }
-            checkMedia(OH_AVPlayer_SetFDSource(player, descriptor, 0L, size), "设置本地媒体")
+            checkMedia(player.setFDSource(descriptor, 0L, size), "设置本地媒体")
         }
 
-        checkMedia(OH_AVPlayer_SetAudioRendererInfo(player, usage), "设置音频类型")
-        checkMedia(OH_AVPlayer_SetAudioInterruptMode(player, if (mixWithOtherAudio) AUDIOSTREAM_INTERRUPT_MODE_SHARE else AUDIOSTREAM_INTERRUPT_MODE_INDEPENDENT), "设置音频焦点")
+        checkMedia(player.setAudioRendererInfo(usage), "设置音频类型")
+        checkMedia(player.setAudioInterruptMode(if (mixWithOtherAudio) InterruptMode.Share else InterruptMode.Independent), "设置音频焦点")
         if (video) {
-            image = checkNotNull(rachel_harmony_video_create(player, frameAvailableCallback, token.toCPointer<ByteVar>())) { "无法创建视频缓冲区" }
+            image = player.withNativeAddress { address ->
+                checkNotNull(rachel_harmony_video_create(address.toCPointer(), frameAvailableCallback, token.toCPointer<ByteVar>())) { "无法创建视频缓冲区" }
+            }
         }
 
-        checkMedia(OH_AVPlayer_Prepare(player), "准备媒体")
+        checkMedia(player.prepare(), "准备媒体")
 
         val prepared = withTimeoutOrNull(30.seconds) {
-            while (state() != AV_PREPARED) delay(20.milliseconds)
+            while (state() != State.Prepared) delay(20.milliseconds)
             true
         } ?: false
 
         if (!prepared) throw IOException("等待 AVPlayer 准备媒体超时")
-        if (loop && duration() > 0L) OH_AVPlayer_SetLooping(player, true)
+        if (loop && duration() > 0L) player.setLooping(true)
     }
 
-    fun state(): AVPlayerState = memScoped {
+    fun state(): State {
         checkOpen()
         failure.value?.let { throw IOException(it) }
-        val state = alloc<AVPlayerStateVar>()
-        checkMedia(OH_AVPlayer_GetState(player, state.ptr), "读取播放状态")
-        check(state.value != AV_ERROR) { failure.value ?: "AVPlayer 播放失败" }
-        state.value
+        val result = player.getState()
+        checkMedia(result.status, "读取播放状态")
+        val state = checkNotNull(result.state) { "无法识别 AVPlayer 播放状态" }
+        check(state != State.Error) { failure.value ?: "AVPlayer 播放失败" }
+        return state
     }
 
-    fun position(): Long = memScoped {
-        val value = alloc<IntVar>()
-        if (OH_AVPlayer_GetCurrentTime(player, value.ptr) == AV_ERR_OK) value.value.toLong().coerceAtLeast(0L) else 0L
-    }
+    fun position(): Long = player.getCurrentTime()?.toLong()?.coerceAtLeast(0L) ?: 0L
 
-    fun duration(): Long = memScoped {
-        val value = alloc<IntVar>()
-        if (OH_AVPlayer_GetDuration(player, value.ptr) == AV_ERR_OK) value.value.toLong().coerceAtLeast(0L) else 0L
-    }
+    fun duration(): Long = player.getDuration()?.toLong()?.coerceAtLeast(0L) ?: 0L
 
-    fun play() = checkMedia(OH_AVPlayer_Play(player), "播放媒体")
-    fun pause() = checkMedia(OH_AVPlayer_Pause(player), "暂停媒体")
+    fun play() = checkMedia(player.play(), "播放媒体")
+    fun pause() = checkMedia(player.pause(), "暂停媒体")
 
     fun seek(position: Long) {
         val maximum = duration().takeIf { it > 0L } ?: Int.MAX_VALUE.toLong()
         val target = position.coerceIn(0L, maximum).toInt()
-        checkMedia(OH_AVPlayer_Seek(player, target, AV_SEEK_CLOSEST), "调整播放进度")
+        checkMedia(player.seek(target, SeekMode.Closest), "调整播放进度")
     }
 
     fun videoFrame(): Image? = frameLock.synchronized {
@@ -134,9 +137,9 @@ internal class HarmonyAVPlayer(
     override fun close() {
         if (closed) return
         closed = true
-        callbacksLock.synchronized { playerCallbacks.remove(token) }
+        callbacksLock.synchronized { frameCallbacks.remove(token) }
         videoFrames.close()
-        OH_AVPlayer_ReleaseSync(player)
+        player.releaseSync()
         if (descriptor >= 0) {
             close(descriptor)
             descriptor = -1
@@ -147,8 +150,8 @@ internal class HarmonyAVPlayer(
         }
     }
 
-    private fun checkMedia(result: OH_AVErrCode, operation: String) {
-        if (result != AV_ERR_OK) throw IOException("$operation 失败：${failure.value ?: result}")
+    private fun checkMedia(result: Int, operation: String) {
+        if (result != NativeAVPlayer.Success) throw IOException("$operation 失败：${failure.value ?: result}")
     }
 
     private fun checkOpen() {
@@ -156,20 +159,12 @@ internal class HarmonyAVPlayer(
     }
 }
 
-private class HarmonyPlayerCallbacks(val error: Atomic<String?>, val frames: Channel<Unit>)
-
 private val callbacksLock = Lock()
-private val playerCallbacks = mutableMapOf<Long, HarmonyPlayerCallbacks>()
+private val frameCallbacks = mutableMapOf<Long, Channel<Unit>>()
 private var nextPlayerToken = 0L
 
-private val avErrorCallback = staticCFunction { _: HarmonyAVPlayerHandle?, code: Int, message: CPointer<ByteVar>?, data: COpaquePointer? ->
-    val target = callbacksLock.synchronized { playerCallbacks[data.rawValue.toLong()]?.error }
-    if (target != null) target.value = "AVPlayer $code: ${message?.toKString().orEmpty()}"
-    Unit
-}
-
 private val frameAvailableCallback = staticCFunction { data: COpaquePointer? ->
-    val target = callbacksLock.synchronized { playerCallbacks[data.rawValue.toLong()]?.frames }
+    val target = callbacksLock.synchronized { frameCallbacks[data.rawValue.toLong()] }
     target?.trySend(Unit)
     Unit
 }

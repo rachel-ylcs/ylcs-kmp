@@ -14,11 +14,12 @@ data class HarmonyHiTraceId(
     val parentSpanId: ULong,
     val flags: Int,
     val valid: Boolean,
+    val version: UInt = 0U,
 ) {
     internal fun <T> useNative(block: (CPointer<HiTraceId>) -> T): T = memScoped {
         val id = alloc<HiTraceId>()
         id.valid = if (valid) 1UL else 0UL
-        id.ver = 0UL
+        id.ver = version.toULong()
         id.chainId = chainId
         id.flags = flags.toULong()
         id.spanId = spanId

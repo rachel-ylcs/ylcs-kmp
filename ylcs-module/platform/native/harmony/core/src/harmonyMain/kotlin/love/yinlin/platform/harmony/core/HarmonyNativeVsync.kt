@@ -1,31 +1,32 @@
-@file:OptIn(ExperimentalForeignApi::class)
+@file:OptIn(ExperimentalForeignApi::class, ExperimentalAtomicApi::class)
 package love.yinlin.platform.harmony.core
 
 import kotlinx.cinterop.*
 import platform.harmony.graphics.*
+import kotlin.concurrent.atomics.AtomicLong
+import kotlin.concurrent.atomics.AtomicReference
+import kotlin.concurrent.atomics.ExperimentalAtomicApi
+import kotlin.concurrent.atomics.update
 
+/** Calls that use or destroy the SDK handle must be serialized by the owner. */
 class HarmonyNativeVsync private constructor(private var handle: HarmonyNativeVsyncHandle?) : AutoCloseable {
     fun requestFrameWithMultiCallback(callback: (Long) -> Unit): Int {
         val current = requireHandle()
-        val reference = StableRef.create(callback)
-        val status = OH_NativeVSync_RequestFrameWithMultiCallback(current, frameCallback, reference.asCPointer())
-        if (status != 0) reference.dispose()
+        val token = register(callback)
+        val status = OH_NativeVSync_RequestFrameWithMultiCallback(current, frameCallback, token.toCPointer<CPointed>())
+        if (status != 0) takeCallback(token)
         return status
     }
 
     fun requestFrame(callback: (Long) -> Unit): Int {
         val current = requireHandle()
-        pending?.dispose()
-        val reference = StableRef.create { timestamp: Long ->
-            pending = null
-            callback(timestamp)
+        val token = register(callback)
+        val status = OH_NativeVSync_RequestFrame(current, frameCallback, token.toCPointer<CPointed>())
+        if (status == 0) {
+            takeCallback(singleCallback)
+            singleCallback = token
         }
-        pending = reference
-        val status = OH_NativeVSync_RequestFrame(current, frameCallback, reference.asCPointer())
-        if (status != 0) {
-            pending = null
-            reference.dispose()
-        }
+        else takeCallback(token)
         return status
     }
 
@@ -45,17 +46,27 @@ class HarmonyNativeVsync private constructor(private var handle: HarmonyNativeVs
         OH_NativeVSync_SetExpectedFrameRateRange(requireHandle(), range.ptr)
     }
 
-    override fun close() {
+    fun destroy() {
         val current = handle ?: return
         handle = null
-        pending?.dispose()
-        pending = null
+        callbacks.update { requests -> requests.filterValues { it.owner !== this } }
         OH_NativeVSync_Destroy(current)
     }
 
+    override fun close() = destroy()
+
     private fun requireHandle(): HarmonyNativeVsyncHandle = checkNotNull(handle) { "The native vsync is closed" }
 
-    private var pending: StableRef<(Long) -> Unit>? = null
+    private var singleCallback = 0L
+
+    private fun register(callback: (Long) -> Unit): Long {
+        val token = nextToken.fetchAndAdd(1)
+        val request = FrameRequest(this, callback)
+        callbacks.update { it + (token to request) }
+        return token
+    }
+
+    private class FrameRequest(val owner: HarmonyNativeVsync, val callback: (Long) -> Unit)
 
     companion object {
         fun create(name: String): HarmonyNativeVsync? = OH_NativeVSync_Create(name, name.encodeToByteArray().size.toUInt())?.let(::HarmonyNativeVsync)
@@ -66,13 +77,24 @@ class HarmonyNativeVsync private constructor(private var handle: HarmonyNativeVs
             check(status == 0) { "OpenHarmony $operation failed ($status)" }
         }
 
-        private val frameCallback = staticCFunction(::onFrame)
-    }
-}
+        private val nextToken = AtomicLong(1)
+        private val callbacks = AtomicReference<Map<Long, FrameRequest>>(emptyMap())
 
-private fun onFrame(timestamp: Long, data: COpaquePointer?) {
-    val reference = data?.asStableRef<(Long) -> Unit>() ?: return
-    val callback = reference.get()
-    reference.dispose()
-    callback(timestamp)
+        private fun takeCallback(token: Long): FrameRequest? {
+            while (true) {
+                val current = callbacks.load()
+                val request = current[token] ?: return null
+                if (callbacks.compareAndSet(current, current - token)) return request
+            }
+        }
+
+        // The SDK echoes this opaque token. It never points to Kotlin storage.
+        private val frameCallback = staticCFunction { timestamp: Long, data: COpaquePointer? ->
+            val request = data?.rawValue?.toLong()?.let(::takeCallback)
+            if (request != null) {
+                try { request.callback(timestamp) }
+                catch (failure: Throwable) { HarmonyLog.error("HarmonyNativeVsync", failure.stackTraceToString()) }
+            }
+        }
+    }
 }

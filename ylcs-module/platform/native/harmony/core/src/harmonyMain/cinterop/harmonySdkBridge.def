@@ -1,0 +1,5 @@
+headers = rachel_harmony_sdk_bridge.h
+headerFilter = rachel_harmony_sdk_bridge.h
+package = love.yinlin.platform.harmony.interop
+staticLibraries = librachel_harmony_sdk_bridge.a
+linkerOpts = -lc++ -lhitrace_ndk.z -lhilog_ndk.z -lohresmgr -lrawfile.z -lace_ndk.z

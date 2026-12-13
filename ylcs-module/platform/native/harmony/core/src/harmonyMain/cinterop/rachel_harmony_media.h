@@ -2,6 +2,8 @@
 #define RACHEL_HARMONY_MEDIA_H
 
 #include <multimedia/player_framework/avplayer.h>
+#include <multimedia/drm_framework/native_mediakeysystem.h>
+#include <multimedia/drm_framework/native_mediakeysession.h>
 #include <native_buffer/native_buffer.h>
 #include <native_image/graphic_error_code.h>
 #include <native_image/native_image.h>

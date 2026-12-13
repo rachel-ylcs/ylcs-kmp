@@ -2,6 +2,8 @@
 package love.yinlin.platform.harmony.core
 
 import kotlinx.cinterop.*
+import cnames.structs.OHIPCParcel
+import love.yinlin.platform.harmony.interop.rachel_harmony_delete_metadata
 import platform.harmony.graphics.*
 
 @OptIn(ExperimentalForeignApi::class)
@@ -12,7 +14,9 @@ class HarmonyNativeBuffer private constructor(internal val handle: HarmonyNative
 
     data class Plane(val offset: ULong, val rowStride: UInt, val columnStride: UInt)
 
-    data class Planes(val count: Int, val planes: List<Plane>)
+    data class Planes(val address: Long, val planes: List<Plane>) {
+        val count: Int get() = planes.size
+    }
 
     data class Mapping(val address: Long, val config: Config)
 
@@ -34,6 +38,7 @@ class HarmonyNativeBuffer private constructor(internal val handle: HarmonyNative
         pixels.value?.rawValue?.toLong()
     }
 
+    /** A successful mapping transfers closing [fence] to the SDK. */
     fun mapWaitFence(fence: Int): Long? = memScoped {
         val pixels = alloc<COpaquePointerVar>()
         checkStatus("MapWaitFence", OH_NativeBuffer_MapWaitFence(handle, fence, pixels.ptr))
@@ -44,9 +49,15 @@ class HarmonyNativeBuffer private constructor(internal val handle: HarmonyNative
         val pixels = alloc<COpaquePointerVar>()
         val layout = alloc<OH_NativeBuffer_Planes>()
         checkStatus("MapPlanes", OH_NativeBuffer_MapPlanes(handle, pixels.ptr, layout.ptr))
-        if (pixels.value == null) return@memScoped null
-        val count = minOf(layout.planeCount, 4U).toInt()
-        Planes(count, List(count) { index ->
+        val address = pixels.value?.rawValue?.toLong() ?: run {
+            unmap()
+            return@memScoped null
+        }
+        if (layout.planeCount > 4U) {
+            unmap()
+            error("OpenHarmony MapPlanes returned an invalid plane count: ${layout.planeCount}")
+        }
+        Planes(address, List(layout.planeCount.toInt()) { index ->
             val plane = layout.planes[index]
             Plane(plane.offset, plane.rowStride, plane.columnStride)
         })
@@ -56,7 +67,10 @@ class HarmonyNativeBuffer private constructor(internal val handle: HarmonyNative
         val pixels = alloc<COpaquePointerVar>()
         val config = alloc<OH_NativeBuffer_Config>()
         checkStatus("MapAndGetConfig", OH_NativeBuffer_MapAndGetConfig(handle, pixels.ptr, config.ptr))
-        val address = pixels.value?.rawValue?.toLong() ?: return@memScoped null
+        val address = pixels.value?.rawValue?.toLong() ?: run {
+            unmap()
+            return@memScoped null
+        }
         Mapping(address, config.snapshot())
     }
 
@@ -76,8 +90,8 @@ class HarmonyNativeBuffer private constructor(internal val handle: HarmonyNative
         val data = alloc<CPointerVar<UByteVar>>()
         if (OH_NativeBuffer_GetMetadataValue(handle, key, size.ptr, data.ptr) != 0) return@memScoped null
         val bytes = data.value ?: return@memScoped null
-        val length = size.value
-        if (length <= 0) ByteArray(0) else ByteArray(length) { bytes[it].toByte() }
+        try { bytes.readBytes(size.value.also { check(it >= 0) }) }
+        finally { rachel_harmony_delete_metadata(bytes) }
     }
 
     fun setMetadataValue(key: OH_NativeBuffer_MetadataKey, value: ByteArray): Int = memScoped {
@@ -88,6 +102,8 @@ class HarmonyNativeBuffer private constructor(internal val handle: HarmonyNative
 
     fun setDmaBufferName(name: String): Int = OH_NativeBuffer_SetDmaBufferName(handle, name)
 
+    fun writeToParcel(parcelAddress: Long): Int =
+        OH_NativeBuffer_WriteToParcel(handle, requireNotNull(parcelAddress.toCPointer<OHIPCParcel>()))
 
     companion object {
         fun alloc(config: Config): HarmonyNativeBuffer? = OH_NativeBuffer_Alloc(config.native())?.let(::HarmonyNativeBuffer)
@@ -102,6 +118,13 @@ class HarmonyNativeBuffer private constructor(internal val handle: HarmonyNative
         fun isSupported(config: Config): Boolean? = memScoped {
             val supported = alloc<BooleanVar>()
             if (OH_NativeBuffer_IsSupported(config.native(), supported.ptr) != 0) null else supported.value
+        }
+
+        /** A buffer returned from the parcel owns a reference. Release it with [unreference]. */
+        fun readFromParcel(parcelAddress: Long): HarmonyNativeBuffer? = memScoped {
+            val parcel = requireNotNull(parcelAddress.toCPointer<OHIPCParcel>())
+            val buffer = alloc<HarmonyNativeBufferHandleVar>()
+            if (OH_NativeBuffer_ReadFromParcel(parcel, buffer.ptr) != 0) null else buffer.value?.let(::HarmonyNativeBuffer)
         }
 
         private fun Config.native(): CValue<OH_NativeBuffer_Config> = cValue {

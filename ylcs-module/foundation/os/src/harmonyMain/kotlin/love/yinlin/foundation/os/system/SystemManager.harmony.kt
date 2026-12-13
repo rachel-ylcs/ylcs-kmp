@@ -1,18 +1,13 @@
 package love.yinlin.foundation.os.system
 
-import kotlinx.cinterop.ExperimentalForeignApi
-import kotlinx.cinterop.toKString
-import platform.harmony.systeminfo.OH_GetDistributionOSName
-import platform.harmony.systeminfo.OH_GetDistributionOSVersion
-import platform.harmony.systeminfo.OH_GetOSFullName
+import love.yinlin.platform.harmony.core.HarmonyDeviceInfo
 
-@OptIn(ExperimentalForeignApi::class)
 actual object SystemManager {
     actual suspend fun getSystemVersion(): String? {
-        val name = OH_GetDistributionOSName()?.toKString().orEmpty()
-        val version = OH_GetDistributionOSVersion()?.toKString().orEmpty()
+        val name = HarmonyDeviceInfo.getDistributionOSName().orEmpty()
+        val version = HarmonyDeviceInfo.getDistributionOSVersion().orEmpty()
         if (name.isNotBlank() && version.isNotBlank()) return "$name $version"
-        return OH_GetOSFullName()?.toKString()?.takeIf { it.isNotBlank() }
+        return HarmonyDeviceInfo.getOSFullName()?.takeIf { it.isNotBlank() }
     }
 
     actual suspend fun getUserName(): String? = null

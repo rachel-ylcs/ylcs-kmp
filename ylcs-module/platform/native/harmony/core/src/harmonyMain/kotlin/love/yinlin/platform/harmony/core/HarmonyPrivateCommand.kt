@@ -5,13 +5,19 @@ import cnames.structs.InputMethod_PrivateCommand
 import kotlinx.cinterop.*
 import platform.harmony.inputmethod.*
 
-class HarmonyPrivateCommand private constructor(internal val handle: CPointer<InputMethod_PrivateCommand>) : AutoCloseable {
+class HarmonyPrivateCommand private constructor(
+    private var nativeHandle: CPointer<InputMethod_PrivateCommand>?,
+    private val owned: Boolean,
+) : AutoCloseable {
+    internal val handle get() = checkNotNull(nativeHandle) { "The private command has been released" }
+
     enum class CommandValueType { None, Text, Bool, Int32 }
 
     fun setKey(key: String): InputMethod_ErrorCode = memScoped {
-        val bytes = allocArray<ByteVar>(maxOf(key.encodeToByteArray().size, 1))
-        key.encodeToByteArray().forEachIndexed { index, byte -> bytes[index] = byte }
-        OH_PrivateCommand_SetKey(handle, bytes, key.encodeToByteArray().size.toULong())
+        val encoded = key.encodeToByteArray()
+        val bytes = allocArray<ByteVar>(maxOf(encoded.size, 1))
+        encoded.forEachIndexed { index, byte -> bytes[index] = byte }
+        OH_PrivateCommand_SetKey(handle, bytes, encoded.size.toULong())
     }
 
     fun setBoolValue(value: Boolean): InputMethod_ErrorCode = OH_PrivateCommand_SetBoolValue(handle, value)
@@ -44,13 +50,20 @@ class HarmonyPrivateCommand private constructor(internal val handle: CPointer<In
 
     fun getStrValue(): String? = readBytes(::OH_PrivateCommand_GetStrValue)
 
-    override fun close() = OH_PrivateCommand_Destroy(handle)
+    fun destroy() {
+        val current = nativeHandle ?: return
+        nativeHandle = null
+        if (owned) OH_PrivateCommand_Destroy(current)
+    }
+
+    override fun close() = destroy()
 
     private fun readBytes(read: (CValuesRef<InputMethod_PrivateCommand>?, CValuesRef<CPointerVar<ByteVar>>?, CValuesRef<ULongVar>?) -> InputMethod_ErrorCode): String? = memScoped {
         val pointer = alloc<CPointerVar<ByteVar>>()
         val length = alloc<ULongVar> { value = 0uL }
         if (read(handle, pointer.ptr, length.ptr) != IME_ERR_OK) return@memScoped null
         val bytes = pointer.value ?: return@memScoped null
+        if (length.value > Int.MAX_VALUE.toULong()) return@memScoped null
         bytes.readBytes(length.value.toInt()).decodeToString()
     }
 
@@ -59,7 +72,9 @@ class HarmonyPrivateCommand private constructor(internal val handle: CPointer<In
             val encoded = key.encodeToByteArray()
             val bytes = allocArray<ByteVar>(maxOf(encoded.size, 1))
             encoded.forEachIndexed { index, byte -> bytes[index] = byte }
-            OH_PrivateCommand_Create(bytes, encoded.size.toULong())?.let(::HarmonyPrivateCommand)
+            OH_PrivateCommand_Create(bytes, encoded.size.toULong())?.let { HarmonyPrivateCommand(it, true) }
         }
+
+        internal fun borrowed(handle: CPointer<InputMethod_PrivateCommand>) = HarmonyPrivateCommand(handle, false)
     }
 }

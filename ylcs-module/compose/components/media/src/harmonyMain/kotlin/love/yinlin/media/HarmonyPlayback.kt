@@ -10,13 +10,14 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import love.yinlin.extension.catchingError
-import platform.harmony.media.*
+import love.yinlin.platform.harmony.core.HarmonyAVPlayer.AudioUsage
+import love.yinlin.platform.harmony.core.HarmonyAVPlayer.State
 import kotlin.time.Duration.Companion.milliseconds
 
 @Stable
 internal class HarmonyPlayback(
     private val scope: CoroutineScope,
-    private val usage: OH_AudioStream_Usage,
+    private val usage: AudioUsage,
     private val mixWithOtherAudio: Boolean = true,
     private val onChanged: (HarmonyPlaybackState) -> Unit,
     private val onEnded: suspend () -> Unit = {},
@@ -29,8 +30,8 @@ internal class HarmonyPlayback(
     private var ready = false
     private var wantsPlay = false
     private var pendingSeek: Long? = null
-    private var observedState: AVPlayerState = AV_IDLE
-    private var lastControl: Pair<AVPlayerState, Boolean>? = null
+    private var observedState = State.Idle
+    private var lastControl: Pair<State, Boolean>? = null
     private var snapshot = HarmonyPlaybackState()
 
     suspend fun load(path: String, playing: Boolean, video: Boolean = false, loop: Boolean = false, localFile: Boolean = false) {
@@ -84,7 +85,7 @@ internal class HarmonyPlayback(
         ready = false
         wantsPlay = false
         pendingSeek = null
-        observedState = AV_IDLE
+        observedState = State.Idle
         lastControl = null
         previous?.close()
         publish(HarmonyPlaybackState())
@@ -107,8 +108,8 @@ internal class HarmonyPlayback(
         while (scope.isActive && source === current && ready) {
             val failure = catchingError {
                 val state = current.state()
-                val ended = state == AV_COMPLETED && observedState != AV_COMPLETED
-                val interrupted = state == AV_PAUSED && observedState == AV_PLAYING && lastControl != (AV_PLAYING to false)
+                val ended = state == State.Completed && observedState != State.Completed
+                val interrupted = state == State.Paused && observedState == State.Playing && lastControl != (State.Playing to false)
                 if (state != observedState) lastControl = null
                 observedState = state
 
@@ -116,8 +117,8 @@ internal class HarmonyPlayback(
                 else applyControls(current, state)
 
                 val duration = current.duration().takeIf { it > 0L } ?: snapshot.duration
-                val position = if (state == AV_COMPLETED && duration > 0L) duration else current.position()
-                publish(HarmonyPlaybackState(state == AV_PLAYING, position, duration))
+                val position = if (state == State.Completed && duration > 0L) duration else current.position()
+                publish(HarmonyPlaybackState(state == State.Playing, position, duration))
                 if (ended) scope.launch { if (source === current) onEnded() }
             }
             if (failure != null) {
@@ -128,8 +129,8 @@ internal class HarmonyPlayback(
         }
     }
 
-    private fun applyControls(current: HarmonyAVPlayer, state: AVPlayerState) {
-        if (state == AV_PLAYING || state == AV_PAUSED) {
+    private fun applyControls(current: HarmonyAVPlayer, state: State) {
+        if (state == State.Playing || state == State.Paused) {
             pendingSeek?.let {
                 current.seek(it)
                 pendingSeek = null
@@ -139,8 +140,8 @@ internal class HarmonyPlayback(
         val requested = state to wantsPlay
         if (lastControl == requested) return
 
-        if (wantsPlay && (state == AV_PREPARED || state == AV_PAUSED || state == AV_COMPLETED)) current.play()
-        else if (!wantsPlay && state == AV_PLAYING) current.pause()
+        if (wantsPlay && (state == State.Prepared || state == State.Paused || state == State.Completed)) current.play()
+        else if (!wantsPlay && state == State.Playing) current.pause()
         else return
 
         lastControl = requested

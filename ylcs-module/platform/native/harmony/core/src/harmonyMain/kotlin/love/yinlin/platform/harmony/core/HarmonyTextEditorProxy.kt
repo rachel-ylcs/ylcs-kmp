@@ -1,11 +1,13 @@
 @file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.platform.harmony.core
 
+import cnames.structs.InputMethod_PrivateCommand
 import kotlinx.cinterop.*
 import platform.harmony.inputmethod.*
-import kotlin.coroutines.cancellation.CancellationException
 
-class HarmonyTextEditorProxy private constructor(internal val handle: HarmonyInputTextEditorHandle) : AutoCloseable {
+class HarmonyTextEditorProxy private constructor(private var nativeHandle: HarmonyInputTextEditorHandle?) : AutoCloseable {
+    internal val handle get() = checkNotNull(nativeHandle) { "The text editor has been destroyed" }
+
     var onConfigure: ((HarmonyTextConfig) -> Unit)? = null
         set(value) {
             field = value
@@ -78,10 +80,13 @@ class HarmonyTextEditorProxy private constructor(internal val handle: HarmonyInp
             checkStatus("GetTextIndexAtCursor", OH_TextEditorProxy_SetGetTextIndexAtCursorFunc(handle, staticCFunction { proxy -> dispatchTextIndex(proxy) }))
         }
 
-    var onPrivateCommand: (() -> Int)? = null
+    /** The commands are borrowed and valid only during this callback. */
+    var onPrivateCommand: ((List<HarmonyPrivateCommand>) -> Int)? = null
         set(value) {
             field = value
-            checkStatus("ReceivePrivateCommand", OH_TextEditorProxy_SetReceivePrivateCommandFunc(handle, staticCFunction { proxy, _, _ -> dispatchPrivateCommand(proxy) }))
+            checkStatus("ReceivePrivateCommand", OH_TextEditorProxy_SetReceivePrivateCommandFunc(handle, staticCFunction { proxy, commands, size ->
+                dispatchPrivateCommand(proxy, commands, size)
+            }))
         }
 
     var onPreviewText: ((String, Int, Int) -> Int)? = null
@@ -98,10 +103,36 @@ class HarmonyTextEditorProxy private constructor(internal val handle: HarmonyInp
 
     fun setCallbackInMainThread(enabled: Boolean) = checkStatus("SetCallbackInMainThread", OH_TextEditorProxy_SetCallbackInMainThread(handle, enabled))
 
-    override fun close() {
-        handlers.remove(handle)
-        OH_TextEditorProxy_Destroy(handle)
+    // This proxy owns registration. Return the Kotlin callback represented by the SDK's trampoline.
+    fun getGetTextConfigFunc() = getRegisteredCallback(onConfigure) { OH_TextEditorProxy_GetGetTextConfigFunc(handle, it.reinterpret()) }
+    fun getInsertTextFunc() = getRegisteredCallback(onInsertText) { OH_TextEditorProxy_GetInsertTextFunc(handle, it.reinterpret()) }
+    fun getDeleteForwardFunc() = getRegisteredCallback(onDeleteForward) { OH_TextEditorProxy_GetDeleteForwardFunc(handle, it.reinterpret()) }
+    fun getDeleteBackwardFunc() = getRegisteredCallback(onDeleteBackward) { OH_TextEditorProxy_GetDeleteBackwardFunc(handle, it.reinterpret()) }
+    fun getSendKeyboardStatusFunc() = getRegisteredCallback(onKeyboardStatus) { OH_TextEditorProxy_GetSendKeyboardStatusFunc(handle, it.reinterpret()) }
+    fun getSendEnterKeyFunc() = getRegisteredCallback(onEnterKey) { OH_TextEditorProxy_GetSendEnterKeyFunc(handle, it.reinterpret()) }
+    fun getMoveCursorFunc() = getRegisteredCallback(onMoveCursor) { OH_TextEditorProxy_GetMoveCursorFunc(handle, it.reinterpret()) }
+    fun getHandleSetSelectionFunc() = getRegisteredCallback(onSetSelection) { OH_TextEditorProxy_GetHandleSetSelectionFunc(handle, it.reinterpret()) }
+    fun getHandleExtendActionFunc() = getRegisteredCallback(onExtendAction) { OH_TextEditorProxy_GetHandleExtendActionFunc(handle, it.reinterpret()) }
+    fun getGetLeftTextOfCursorFunc() = getRegisteredCallback(onCopyLeftText) { OH_TextEditorProxy_GetGetLeftTextOfCursorFunc(handle, it.reinterpret()) }
+    fun getGetRightTextOfCursorFunc() = getRegisteredCallback(onCopyRightText) { OH_TextEditorProxy_GetGetRightTextOfCursorFunc(handle, it.reinterpret()) }
+    fun getGetTextIndexAtCursorFunc() = getRegisteredCallback(onTextIndex) { OH_TextEditorProxy_GetGetTextIndexAtCursorFunc(handle, it.reinterpret()) }
+    fun getReceivePrivateCommandFunc() = getRegisteredCallback(onPrivateCommand) { OH_TextEditorProxy_GetReceivePrivateCommandFunc(handle, it.reinterpret()) }
+    fun getSetPreviewTextFunc() = getRegisteredCallback(onPreviewText) { OH_TextEditorProxy_GetSetPreviewTextFunc(handle, it.reinterpret()) }
+    fun getFinishTextPreviewFunc() = getRegisteredCallback(onFinishPreview) { OH_TextEditorProxy_GetFinishTextPreviewFunc(handle, it.reinterpret()) }
+
+    private inline fun <T> getRegisteredCallback(callback: T?, read: (COpaquePointer) -> InputMethod_ErrorCode): T? = memScoped {
+        val registered = alloc<COpaquePointerVar>()
+        if (read(registered.ptr) == IME_ERR_OK && registered.value != null) callback else null
     }
+
+    fun destroy() {
+        val current = nativeHandle ?: return
+        nativeHandle = null
+        handlers.remove(current)
+        OH_TextEditorProxy_Destroy(current)
+    }
+
+    override fun close() = destroy()
 
     companion object {
         fun create(): HarmonyTextEditorProxy? = OH_TextEditorProxy_Create()?.let { proxy ->
@@ -160,8 +191,18 @@ private fun dispatchCopyText(proxy: HarmonyInputTextEditorHandle?, before: Boole
 
 private fun dispatchTextIndex(proxy: HarmonyInputTextEditorHandle?): Int = dispatch(proxy, -1) { onTextIndex?.invoke() ?: -1 }
 
-private fun dispatchPrivateCommand(proxy: HarmonyInputTextEditorHandle?): Int =
-    dispatch(proxy, IME_ERR_UNDEFINED.toInt()) { onPrivateCommand?.invoke() ?: IME_ERR_UNDEFINED.toInt() }
+private fun dispatchPrivateCommand(
+    proxy: HarmonyInputTextEditorHandle?,
+    commands: CPointer<CPointerVar<InputMethod_PrivateCommand>>?,
+    size: ULong,
+): Int = dispatch(proxy, IME_ERR_UNDEFINED.toInt()) {
+    val callback = onPrivateCommand ?: return@dispatch IME_ERR_UNDEFINED.toInt()
+    if (size == 0UL) return@dispatch callback(emptyList())
+    if (commands == null || size > Int.MAX_VALUE.toULong()) return@dispatch IME_ERR_PARAMCHECK.toInt()
+    val borrowed = (0 ..< size.toInt()).mapNotNull { index -> commands[index]?.let(HarmonyPrivateCommand::borrowed) }
+    try { callback(borrowed) }
+    finally { borrowed.forEach(HarmonyPrivateCommand::close) }
+}
 
 private fun dispatchPreviewText(proxy: HarmonyInputTextEditorHandle?, text: CPointer<UShortVar>?, length: ULong, start: Int, end: Int): Int {
     val preview = readImeText(text, length) ?: return IME_ERR_PARAMCHECK.toInt()
@@ -181,7 +222,6 @@ private fun readImeText(text: CPointer<UShortVar>?, length: ULong): String? {
 private inline fun <T> dispatch(proxy: HarmonyInputTextEditorHandle?, fallback: T, block: HarmonyTextEditorProxy.() -> T): T {
     val handler = handlers[proxy] ?: return fallback
     return try { handler.block() }
-    catch (failure: CancellationException) { throw failure }
     catch (failure: Throwable) {
         HarmonyLog.warn("HarmonyTextEditor", failure.stackTraceToString())
         fallback

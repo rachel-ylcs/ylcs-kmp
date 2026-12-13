@@ -20,7 +20,7 @@ import org.jetbrains.skia.Image
 import org.jetbrains.skia.Paint
 import org.jetbrains.skia.Rect
 import org.jetbrains.skia.SamplingMode
-import platform.harmony.media.AUDIOSTREAM_USAGE_MOVIE
+import love.yinlin.platform.harmony.core.HarmonyAVPlayer.AudioUsage
 
 @Stable
 private class HarmonyVideoController(topBar: VideoActionBar.Factory, bottomBar: VideoActionBar.Factory) : VideoController(topBar, bottomBar) {
@@ -32,7 +32,7 @@ private class HarmonyVideoController(topBar: VideoActionBar.Factory, bottomBar: 
     private var frameJob: Job? = null
     private val playback = HarmonyPlayback(
         scope = scope,
-        usage = AUDIOSTREAM_USAGE_MOVIE,
+        usage = AudioUsage.Movie,
         onChanged = {
             position = it.position
             duration = it.duration

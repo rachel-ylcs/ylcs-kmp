@@ -2,6 +2,8 @@
 package love.yinlin.platform.harmony.core
 
 import kotlinx.cinterop.*
+import cnames.structs.OHIPCParcel
+import love.yinlin.platform.harmony.interop.rachel_harmony_delete_metadata
 import platform.harmony.graphics.*
 
 class HarmonyNativeWindow private constructor(private val handle: COpaquePointer) {
@@ -75,8 +77,8 @@ class HarmonyNativeWindow private constructor(private val handle: COpaquePointer
         val data = alloc<CPointerVar<UByteVar>>()
         if (OH_NativeWindow_GetMetadataValue(window, key, size.ptr, data.ptr) != 0) return@memScoped null
         val bytes = data.value ?: return@memScoped null
-        val length = size.value
-        if (length <= 0) ByteArray(0) else ByteArray(length) { bytes[it].toByte() }
+        try { bytes.readBytes(size.value.also { check(it >= 0) }) }
+        finally { rachel_harmony_delete_metadata(bytes) }
     }
 
     fun set3DMetadataValue(key: OH_NativeBuffer_3D_MetadataKey, value: ByteArray): Int = memScoped {
@@ -90,8 +92,8 @@ class HarmonyNativeWindow private constructor(private val handle: COpaquePointer
         val data = alloc<CPointerVar<UByteVar>>()
         if (OH_NativeWindow_Get3DMetadataValue(window, key, size.ptr, data.ptr) != 0) return@memScoped null
         val bytes = data.value ?: return@memScoped null
-        val length = size.value
-        if (length <= 0) ByteArray(0) else ByteArray(length) { bytes[it].toByte() }
+        try { bytes.readBytes(size.value.also { check(it >= 0) }) }
+        finally { rachel_harmony_delete_metadata(bytes) }
     }
 
     fun setMetaData(sequence: UInt, values: List<HdrMetaData>): Int = memScoped {
@@ -141,6 +143,9 @@ class HarmonyNativeWindow private constructor(private val handle: COpaquePointer
 
     fun preAllocBuffers(count: UInt): Int = OH_NativeWindow_PreAllocBuffers(window, count)
 
+    fun writeToParcel(parcelAddress: Long): Int =
+        OH_NativeWindow_WriteToParcel(window, requireNotNull(parcelAddress.toCPointer<OHIPCParcel>()))
+
     fun destroy() = OH_NativeWindow_DestroyNativeWindow(window)
 
     private fun readLastFlushed(read: (CValuesRef<OHNativeWindow>?, CValuesRef<CPointerVar<OHNativeWindowBuffer>>?, CValuesRef<IntVar>?, CValuesRef<FloatVar>?) -> Int): LastFlushed? = memScoped {
@@ -161,6 +166,12 @@ class HarmonyNativeWindow private constructor(private val handle: COpaquePointer
             val window = alloc<CPointerVar<OHNativeWindow>>()
             if (OH_NativeWindow_CreateNativeWindowFromSurfaceId(surfaceId, window.ptr) != 0) return@memScoped null
             window.value?.let { HarmonyNativeWindow(it) }
+        }
+
+        fun readFromParcel(parcelAddress: Long): HarmonyNativeWindow? = memScoped {
+            val parcel = requireNotNull(parcelAddress.toCPointer<OHIPCParcel>())
+            val result = alloc<CPointerVar<OHNativeWindow>>()
+            if (OH_NativeWindow_ReadFromParcel(parcel, result.ptr) != 0) null else result.value?.let(::HarmonyNativeWindow)
         }
 
         private fun checkStatus(operation: String, status: Int) {

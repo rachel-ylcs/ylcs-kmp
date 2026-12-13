@@ -1,8 +1,10 @@
+@file:OptIn(ExperimentalForeignApi::class)
 package androidx.compose.ui.platform
 
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
+import kotlinx.cinterop.ExperimentalForeignApi
 import love.yinlin.platform.harmony.core.HarmonyKeyAction
 import love.yinlin.platform.harmony.core.HarmonyKeyEvent
 import love.yinlin.platform.harmony.core.HarmonyXComponent
