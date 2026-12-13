@@ -7,8 +7,6 @@ import androidx.compose.runtime.Stable
 import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.platform.writeHarmonyClipboardText
 import androidx.compose.ui.unit.IntOffset
-import kotlinx.cinterop.ExperimentalForeignApi
-import kotlinx.cinterop.reinterpret
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
@@ -20,6 +18,7 @@ import love.yinlin.extension.throwClean
 import love.yinlin.extension.throwSuppressed
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.platform.harmony.arkts.moveAbilityToBackground
+import love.yinlin.platform.harmony.arkts.openResourceManager
 import love.yinlin.platform.harmony.arkts.startAbilityWithUri
 import love.yinlin.platform.harmony.napi.ArkRuntime
 import love.yinlin.platform.harmony.napi.ArkValue
@@ -29,7 +28,7 @@ import love.yinlin.uri.HarmonyFileUri
 import love.yinlin.uri.ImplicitUri
 import love.yinlin.uri.Uri
 import org.jetbrains.compose.resources.InternalResourceApi
-import org.jetbrains.compose.resources.initializeHarmonyResources
+import org.jetbrains.compose.resources.setHarmonyResourceManager
 
 @Stable
 actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual constructor(
@@ -123,11 +122,14 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
         session?.windows?.setForeground(value)
     }
 
+    @OptIn(InternalResourceApi::class)
     private fun closeProcess() {
         if (processClosed) return
         processClosed = true
         cleaning(::detachAbility) {
-            cleaning({ cleaning(::destroyPool, processScope::cancel) }, surface::close)
+            cleaning({
+                cleaning({ cleaning(::destroyPool, processScope::cancel) }, surface::close)
+            }) { setHarmonyResourceManager(null) }
         }
     }
 
@@ -166,7 +168,7 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
     }
 
     companion object {
-        @OptIn(ExperimentalForeignApi::class, InternalResourceApi::class)
+        @OptIn(InternalResourceApi::class)
         internal fun attachApplication(
             js: HarmonyNapi,
             context: ArkValue,
@@ -180,12 +182,13 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
                 check(it.processRuntime.isSameEnvironment(js.runtime)) { "The ApplicationContext belongs to another ArkTS environment" }
                 check(it.session == null) { "A UIAbility is already attached" }
             }
-            val resources = js.property(context, "resourceManager")
-            js.withNativeValue(resources) { env, value ->
-                check(initializeHarmonyResources(env.reinterpret(), value.reinterpret())) { "Cannot initialize the Ability resource manager" }
+            val manager = checkNotNull(js.openResourceManager(js.property(context, "resourceManager"))) {
+                "Cannot initialize the Ability resource manager"
             }
-
-            return application ?: createProcess(js, applicationContext, createApplication)
+            setHarmonyResourceManager(manager)
+            return application ?: throwSuppressed({
+                createProcess(js, applicationContext, createApplication)
+            }) { setHarmonyResourceManager(null) }
         }
 
         private fun createProcess(

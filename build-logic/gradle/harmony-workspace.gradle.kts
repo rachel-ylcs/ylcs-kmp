@@ -403,7 +403,7 @@ subprojects {
             if (coordinate?.startsWith("org.jetbrains.kotlinx:") == true) {
                 adaptation?.let { kotlin.srcDir(it.resolve("src/harmonyMain/kotlin")) }
             }
-            if (project.name in setOf("ui", "kotlinx-datetime")) {
+            if (project.name in setOf("ui", "kotlinx-datetime", "components-resources", "skiko")) {
                 dependencies { implementation(project(":ylcs-module:platform:native:harmony:core")) }
             }
         }
