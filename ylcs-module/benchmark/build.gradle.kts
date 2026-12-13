@@ -25,4 +25,11 @@ benchmarks {
         iterationTime = 1
         iterationTimeUnit = "s"
     }
+
+    smoke {
+        warmups = 1
+        iterations = 3
+        iterationTime = 200
+        iterationTimeUnit = "ms"
+    }
 }

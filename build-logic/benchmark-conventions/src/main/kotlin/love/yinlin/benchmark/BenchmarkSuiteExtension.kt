@@ -16,9 +16,13 @@ open class BenchmarkSuiteExtension internal constructor(private val project: Pro
         groups += BenchmarkModuleGroup(dependencies.toList(), jvm, web, native)
     }
 
-    fun profile(block: BenchmarkConfiguration.() -> Unit) {
+    fun profile(block: BenchmarkConfiguration.() -> Unit) = configure("main", block)
+
+    fun smoke(block: BenchmarkConfiguration.() -> Unit) = configure("smoke", block)
+
+    private fun configure(name: String, block: BenchmarkConfiguration.() -> Unit) {
         val configurations = project.extensions.getByType<BenchmarksExtension>().configurations
-        (configurations.findByName("main") ?: configurations.create("main")).block()
+        configurations.maybeCreate(name).block()
     }
 
     internal fun enabledOn(platform: BenchmarkPlatform): Boolean = when (platform) {
