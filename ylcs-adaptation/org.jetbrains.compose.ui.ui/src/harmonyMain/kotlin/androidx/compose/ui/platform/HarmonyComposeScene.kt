@@ -28,16 +28,15 @@ import androidx.lifecycle.enableSavedStateHandles
 import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.NavigationEventDispatcher
 import androidx.navigationevent.NavigationEventDispatcherOwner
-import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
+import love.yinlin.platform.harmony.core.HarmonyXComponent
 import org.jetbrains.skia.Canvas
 import org.jetbrains.skiko.HarmonySkiaSurface
 import org.jetbrains.skiko.InternalSkikoApi
 import org.jetbrains.skiko.SkiaLayer
 import org.jetbrains.skiko.SkikoRenderDelegate
 import org.jetbrains.skiko.harmonySystemTheme
-import platform.harmony.ui.HarmonyXComponentHandle
 
 /** Hosts Compose on an attached XComponent surface. Call all operations on the UI thread. */
 @InternalComposeUiApi
@@ -191,8 +190,7 @@ class HarmonyComposeScene(
         }
     }
 
-    @OptIn(ExperimentalForeignApi::class)
-    fun bindHardwareKeyboard(component: HarmonyXComponentHandle) {
+    fun bindHardwareKeyboard(component: HarmonyXComponent) {
         check(!closed)
         keyboard.attach(component)
     }

@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalForeignApi::class)
-
 package androidx.compose.ui.platform
 
 import androidx.compose.runtime.getValue
@@ -8,8 +6,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.unit.IntRect
-import kotlinx.cinterop.*
-import platform.harmony.window.*
+import love.yinlin.platform.harmony.core.HarmonyWindowManager
+import love.yinlin.platform.harmony.core.HarmonyWindowManager.AvoidAreaType
 
 internal class HarmonyWindowInsets : PlatformWindowInsets {
     private var system by mutableStateOf(PlatformInsets.Zero)
@@ -42,13 +40,13 @@ internal class HarmonyWindowInsets : PlatformWindowInsets {
         }
 
     fun update(windowId: Int, viewport: IntRect) {
-        system = read(windowId, WINDOW_MANAGER_AVOID_AREA_TYPE_SYSTEM, viewport).insets()
-        navigationBars = read(windowId, WINDOW_MANAGER_AVOID_AREA_TYPE_NAVIGATION_INDICATOR, viewport).insets()
-        val cutout = read(windowId, WINDOW_MANAGER_AVOID_AREA_TYPE_CUTOUT, viewport)
+        system = read(windowId, AvoidAreaType.System, viewport).insets()
+        navigationBars = read(windowId, AvoidAreaType.NavigationIndicator, viewport).insets()
+        val cutout = read(windowId, AvoidAreaType.Cutout, viewport)
         displayCutout = cutout.insets()
         displayCutouts = cutout.bounds()
-        ime = read(windowId, WINDOW_MANAGER_AVOID_AREA_TYPE_KEYBOARD, viewport).insets()
-        systemGestures = read(windowId, WINDOW_MANAGER_AVOID_AREA_TYPE_SYSTEM_GESTURE, viewport).insets()
+        ime = read(windowId, AvoidAreaType.Keyboard, viewport).insets()
+        systemGestures = read(windowId, AvoidAreaType.SystemGesture, viewport).insets()
     }
 
     override fun excluding(safeInsets: Boolean, ime: Boolean): PlatformWindowInsets {
@@ -66,27 +64,24 @@ internal class HarmonyWindowInsets : PlatformWindowInsets {
         }
     }
 
-    private fun read(windowId: Int, type: WindowManager_AvoidAreaType, viewport: IntRect): AvoidArea {
+    private fun read(windowId: Int, type: AvoidAreaType, viewport: IntRect): AvoidArea {
         if (windowId <= 0 || viewport.isEmpty) return AvoidArea.Empty
-        return memScoped {
-            val area = alloc<WindowManager_AvoidArea>()
-            if (OH_WindowManager_GetWindowAvoidArea(windowId, type, area.ptr) != 0) return@memScoped AvoidArea.Empty
-            AvoidArea(
-                area.leftRect.localIntersection(viewport),
-                area.topRect.localIntersection(viewport),
-                area.rightRect.localIntersection(viewport),
-                area.bottomRect.localIntersection(viewport),
-                viewport.size.width,
-                viewport.size.height,
-            )
-        }
+        val area = HarmonyWindowManager.getWindowAvoidArea(windowId, type) ?: return AvoidArea.Empty
+        return AvoidArea(
+            area.left.localIntersection(viewport),
+            area.top.localIntersection(viewport),
+            area.right.localIntersection(viewport),
+            area.bottom.localIntersection(viewport),
+            viewport.size.width,
+            viewport.size.height,
+        )
     }
 
-    private fun WindowManager_Rect.localIntersection(viewport: IntRect): IntRect {
-        val right = (posX.toLong() + width.toLong()).coerceAtMost(viewport.right.toLong()).toInt()
-        val bottom = (posY.toLong() + height.toLong()).coerceAtMost(viewport.bottom.toLong()).toInt()
-        val left = maxOf(posX, viewport.left)
-        val top = maxOf(posY, viewport.top)
+    private fun HarmonyWindowManager.Rect.localIntersection(viewport: IntRect): IntRect {
+        val right = (x.toLong() + width.toLong()).coerceAtMost(viewport.right.toLong()).toInt()
+        val bottom = (y.toLong() + height.toLong()).coerceAtMost(viewport.bottom.toLong()).toInt()
+        val left = maxOf(x, viewport.left)
+        val top = maxOf(y, viewport.top)
         if (left >= right || top >= bottom) return IntRect.Zero
         return IntRect(left - viewport.left, top - viewport.top, right - viewport.left, bottom - viewport.top)
     }

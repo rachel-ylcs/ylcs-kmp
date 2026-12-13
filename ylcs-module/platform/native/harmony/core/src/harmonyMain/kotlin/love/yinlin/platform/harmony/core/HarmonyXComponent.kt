@@ -1,6 +1,10 @@
 @file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.platform.harmony.core
 
+import cnames.structs.ArkUI_AccessibilityProvider
+import cnames.structs.ArkUI_Node
+import cnames.structs.ArkUI_UIInputEvent
+import cnames.structs.OH_NativeXComponent_ExtraMouseEventInfo
 import kotlinx.cinterop.*
 import platform.harmony.ui.*
 import kotlin.coroutines.cancellation.CancellationException
@@ -23,6 +27,173 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
         HarmonySurfaceSize(width.value.toInt(), height.value.toInt())
     }
 
+    fun keyEvent(): HarmonyKeyEvent? = memScoped {
+        val event = alloc<HarmonyXComponentKeyEventHandleVar>()
+        val action = alloc<OH_NativeXComponent_KeyActionVar>()
+        val code = alloc<OH_NativeXComponent_KeyCodeVar>()
+        if (OH_NativeXComponent_GetKeyEvent(component, event.ptr) != 0 ||
+            OH_NativeXComponent_GetKeyEventAction(event.value, action.ptr) != 0 ||
+            OH_NativeXComponent_GetKeyEventCode(event.value, code.ptr) != 0) return@memScoped null
+        val keyAction = when (action.value) {
+            OH_NATIVEXCOMPONENT_KEY_ACTION_DOWN -> HarmonyKeyAction.Down
+            OH_NATIVEXCOMPONENT_KEY_ACTION_UP -> HarmonyKeyAction.Up
+            else -> return@memScoped null
+        }
+        val modifiers = alloc<ULongVar>()
+        if (OH_NativeXComponent_GetKeyEventModifierKeyStates(event.value, modifiers.ptr) != 0) return@memScoped null
+        val sourceType = alloc<UIntVar>()
+        val deviceId = alloc<LongVar>()
+        val timestamp = alloc<LongVar>()
+        val numLock = alloc<BooleanVar>()
+        val capsLock = alloc<BooleanVar>()
+        val scrollLock = alloc<BooleanVar>()
+        OH_NativeXComponent_GetKeyEventSourceType(event.value, sourceType.ptr)
+        OH_NativeXComponent_GetKeyEventDeviceId(event.value, deviceId.ptr)
+        OH_NativeXComponent_GetKeyEventTimestamp(event.value, timestamp.ptr)
+        OH_NativeXComponent_GetKeyEventNumLockState(event.value, numLock.ptr)
+        OH_NativeXComponent_GetKeyEventCapsLockState(event.value, capsLock.ptr)
+        OH_NativeXComponent_GetKeyEventScrollLockState(event.value, scrollLock.ptr)
+        HarmonyKeyEvent(keyAction, code.value.toInt(), modifiers.value, sourceType.value, deviceId.value, timestamp.value, numLock.value, capsLock.value, scrollLock.value)
+    }
+
+    fun mouseEvent(window: HarmonySurfaceWindow): HarmonyMouseEvent? = memScoped {
+        val event = alloc<OH_NativeXComponent_MouseEvent>()
+        if (OH_NativeXComponent_GetMouseEvent(component, window.handle, event.ptr) != 0) return@memScoped null
+        HarmonyMouseEvent(event.action, event.button, event.x, event.y, event.screenX, event.screenY, event.timestamp)
+    }
+
+    fun getOffset(window: HarmonySurfaceWindow): HarmonySurfaceOffset? = memScoped {
+        val x = alloc<DoubleVar>()
+        val y = alloc<DoubleVar>()
+        if (OH_NativeXComponent_GetXComponentOffset(component, window.handle, x.ptr, y.ptr) != 0) null else HarmonySurfaceOffset(x.value, y.value)
+    }
+
+    fun getHistoricalPoints(window: HarmonySurfaceWindow): List<HarmonyHistoricalPoint> = memScoped {
+        val size = alloc<IntVar>()
+        val points = alloc<CPointerVar<OH_NativeXComponent_HistoricalPoint>>()
+        if (OH_NativeXComponent_GetHistoricalPoints(component, window.handle, size.ptr, points.ptr) != 0) return@memScoped []
+        val items = points.value ?: return@memScoped []
+        List(size.value) { index -> items[index].snapshot() }
+    }
+
+    fun getTouchEventSourceType(pointId: Int): UInt? = memScoped {
+        val source = alloc<UIntVar>()
+        if (OH_NativeXComponent_GetTouchEventSourceType(component, pointId, source.ptr) != 0) null else source.value
+    }
+
+    fun getTouchPointToolType(index: UInt): UInt? = memScoped {
+        val type = alloc<UIntVar>()
+        if (OH_NativeXComponent_GetTouchPointToolType(component, index, type.ptr) != 0) null else type.value
+    }
+
+    fun getTouchPointTiltX(index: UInt): Float? = memScoped {
+        val value = alloc<FloatVar>()
+        if (OH_NativeXComponent_GetTouchPointTiltX(component, index, value.ptr) != 0) null else value.value
+    }
+
+    fun getTouchPointTiltY(index: UInt): Float? = memScoped {
+        val value = alloc<FloatVar>()
+        if (OH_NativeXComponent_GetTouchPointTiltY(component, index, value.ptr) != 0) null else value.value
+    }
+
+    fun getTouchPointWindowX(index: UInt): Float? = memScoped {
+        val value = alloc<FloatVar>()
+        if (OH_NativeXComponent_GetTouchPointWindowX(component, index, value.ptr) != 0) null else value.value
+    }
+
+    fun getTouchPointWindowY(index: UInt): Float? = memScoped {
+        val value = alloc<FloatVar>()
+        if (OH_NativeXComponent_GetTouchPointWindowY(component, index, value.ptr) != 0) null else value.value
+    }
+
+    fun getTouchPointDisplayX(index: UInt): Float? = memScoped {
+        val value = alloc<FloatVar>()
+        if (OH_NativeXComponent_GetTouchPointDisplayX(component, index, value.ptr) != 0) null else value.value
+    }
+
+    fun getTouchPointDisplayY(index: UInt): Float? = memScoped {
+        val value = alloc<FloatVar>()
+        if (OH_NativeXComponent_GetTouchPointDisplayY(component, index, value.ptr) != 0) null else value.value
+    }
+
+    fun getMouseModifierKeys(): ULong? = memScoped {
+        val info = alloc<CPointerVar<OH_NativeXComponent_ExtraMouseEventInfo>>()
+        if (OH_NativeXComponent_GetExtraMouseEventInfo(component, info.ptr) != 0) return@memScoped null
+        val extra = info.value ?: return@memScoped null
+        val keys = alloc<ULongVar>()
+        if (OH_NativeXComponent_GetMouseEventModifierKeyStates(extra, keys.ptr) != 0) null else keys.value
+    }
+
+    fun setExpectedFrameRateRange(min: Int, max: Int, expected: Int): Int = memScoped {
+        val range = alloc<OH_NativeXComponent_ExpectedRateRange>()
+        range.min = min
+        range.max = max
+        range.expected = expected
+        OH_NativeXComponent_SetExpectedFrameRateRange(component, range.ptr)
+    }
+
+    fun setNeedSoftKeyboard(needSoftKeyboard: Boolean): Int = OH_NativeXComponent_SetNeedSoftKeyboard(component, needSoftKeyboard)
+
+    fun attachNativeRootNode(node: CPointer<ArkUI_Node>): Int = OH_NativeXComponent_AttachNativeRootNode(component, node)
+
+    fun detachNativeRootNode(node: CPointer<ArkUI_Node>): Int = OH_NativeXComponent_DetachNativeRootNode(component, node)
+
+    fun getNativeAccessibilityProvider(): CPointer<ArkUI_AccessibilityProvider>? = memScoped {
+        val provider = alloc<CPointerVar<ArkUI_AccessibilityProvider>>()
+        if (OH_NativeXComponent_GetNativeAccessibilityProvider(component, provider.ptr) != 0) null else provider.value
+    }
+
+    fun registerKeyEventCallback(callback: () -> Unit): Int {
+        extras().key = callback
+        return OH_NativeXComponent_RegisterKeyEventCallback(component, keyListener)
+    }
+
+    fun registerFocusEventCallback(callback: () -> Unit): Int {
+        extras().focus = callback
+        return OH_NativeXComponent_RegisterFocusEventCallback(component, focusListener)
+    }
+
+    fun registerMouseEventCallback(mouse: (HarmonySurfaceWindow) -> Unit, hover: (Boolean) -> Unit): Int {
+        val current = extras()
+        current.mouse = mouse
+        current.hover = hover
+        return OH_NativeXComponent_RegisterMouseEventCallback(component, mouseCallbacks.ptr)
+    }
+
+    fun registerSurfaceShowCallback(callback: () -> Unit): Int {
+        extras().show = callback
+        return OH_NativeXComponent_RegisterSurfaceShowCallback(component, showListener)
+    }
+
+    fun registerSurfaceHideCallback(callback: () -> Unit): Int {
+        extras().hide = callback
+        return OH_NativeXComponent_RegisterSurfaceHideCallback(component, hideListener)
+    }
+
+    fun registerOnFrameCallback(callback: (Long, Long) -> Unit): Int {
+        extras().frame = callback
+        return OH_NativeXComponent_RegisterOnFrameCallback(component, frameListener)
+    }
+
+    fun unregisterOnFrameCallback(): Int {
+        extras().frame = null
+        return OH_NativeXComponent_UnregisterOnFrameCallback(component)
+    }
+
+    fun registerUIInputEventCallback(type: UInt, callback: (CPointer<ArkUI_UIInputEvent>?, UInt) -> Unit): Int {
+        val current = extras()
+        current.input = callback
+        current.inputType = type
+        return OH_NativeXComponent_RegisterUIInputEventCallback(component, inputListener, type)
+    }
+
+    fun registerOnTouchInterceptCallback(callback: (CPointer<ArkUI_UIInputEvent>?) -> UInt): Int {
+        extras().intercept = callback
+        return OH_NativeXComponent_RegisterOnTouchInterceptCallback(component, interceptListener)
+    }
+
+    private fun extras(): Extras = extras.getOrPut(component, ::Extras)
+
     fun observe(
         created: (HarmonySurfaceWindow) -> Unit,
         changed: (HarmonySurfaceSize) -> Unit,
@@ -40,6 +211,40 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
         return AutoCloseable {
             if (observers[component] === observer) observers.remove(component)
         }
+    }
+
+    fun observeKeyboard(key: (HarmonyKeyEvent) -> Boolean, blur: () -> Unit): AutoCloseable {
+        check(component !in keyboards) { "XComponent '$id' already has a keyboard observer" }
+        val observer = KeyboardObserver(this, key, blur)
+        keyboards[component] = observer
+        try {
+            check(OH_NativeXComponent_RegisterKeyEventCallbackWithResult(component, keyCallback) == 0) {
+                "Could not register the XComponent keyboard handler"
+            }
+            check(OH_NativeXComponent_RegisterBlurEventCallback(component, blurCallback) == 0) {
+                "Could not register the XComponent blur handler"
+            }
+        }
+        catch (failure: Throwable) {
+            keyboards.remove(component)
+            throw failure
+        }
+        return AutoCloseable {
+            if (keyboards[component] === observer) keyboards.remove(component)
+        }
+    }
+
+    private class Extras {
+        var key: (() -> Unit)? = null
+        var focus: (() -> Unit)? = null
+        var mouse: ((HarmonySurfaceWindow) -> Unit)? = null
+        var hover: ((Boolean) -> Unit)? = null
+        var show: (() -> Unit)? = null
+        var hide: (() -> Unit)? = null
+        var frame: ((Long, Long) -> Unit)? = null
+        var input: ((CPointer<ArkUI_UIInputEvent>?, UInt) -> Unit)? = null
+        var inputType: UInt = 0U
+        var intercept: ((CPointer<ArkUI_UIInputEvent>?) -> UInt)? = null
     }
 
     private class Observer(
@@ -87,12 +292,22 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
         }
     }
 
+    private class KeyboardObserver(
+        val component: HarmonyXComponent,
+        val key: (HarmonyKeyEvent) -> Boolean,
+        val blur: () -> Unit,
+    )
+
     companion object {
+        private const val DefaultHitTestMode = 0U
+
         val ExportName: String get() = checkNotNull(OH_NATIVE_XCOMPONENT_OBJ).toKString()
 
         fun fromNative(handle: COpaquePointer): HarmonyXComponent = HarmonyXComponent(handle.reinterpret())
 
         private val observers = mutableMapOf<HarmonyXComponentHandle, Observer>()
+
+        private val keyboards = mutableMapOf<HarmonyXComponentHandle, KeyboardObserver>()
 
         private val callbacks by lazy {
             nativeHeap.alloc<OH_NativeXComponent_Callback>().apply {
@@ -103,19 +318,85 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
             }
         }
 
-        private fun surfaceCreated(component: HarmonyXComponentHandle?, window: COpaquePointer?) = guarded {
+        private val keyCallback = staticCFunction { component: HarmonyXComponentHandle?, window: COpaquePointer? ->
+            dispatchKey(component, window)
+        }
+
+        private val blurCallback = staticCFunction { component: HarmonyXComponentHandle?, window: COpaquePointer? ->
+            dispatchBlur(component, window)
+        }
+
+        private val extras = mutableMapOf<HarmonyXComponentHandle, Extras>()
+
+        private val keyListener = staticCFunction { component: HarmonyXComponentHandle?, _: COpaquePointer? ->
+            invoke(component) { it.key?.invoke() }
+        }
+
+        private val focusListener = staticCFunction { component: HarmonyXComponentHandle?, _: COpaquePointer? ->
+            invoke(component) { it.focus?.invoke() }
+        }
+
+        private val mouseCallbacks by lazy {
+            nativeHeap.alloc<OH_NativeXComponent_MouseEvent_Callback>().apply {
+                DispatchMouseEvent = staticCFunction { component: HarmonyXComponentHandle?, window: COpaquePointer? ->
+                    if (window != null) invoke(component) { it.mouse?.invoke(HarmonySurfaceWindow(window)) }
+                    Unit
+                }
+                DispatchHoverEvent = staticCFunction { component: HarmonyXComponentHandle?, hover: Boolean ->
+                    invoke(component) { it.hover?.invoke(hover) }
+                    Unit
+                }
+            }
+        }
+
+        private val showListener = staticCFunction { component: HarmonyXComponentHandle?, _: COpaquePointer? ->
+            invoke(component) { it.show?.invoke() }
+        }
+
+        private val hideListener = staticCFunction { component: HarmonyXComponentHandle?, _: COpaquePointer? ->
+            invoke(component) { it.hide?.invoke() }
+        }
+
+        private val frameListener = staticCFunction { component: HarmonyXComponentHandle?, timestamp: ULong, targetTimestamp: ULong ->
+            invoke(component) { it.frame?.invoke(timestamp.toLong(), targetTimestamp.toLong()) }
+        }
+
+        private val inputListener = staticCFunction { component: HarmonyXComponentHandle?, event: CPointer<ArkUI_UIInputEvent>?, type: UInt ->
+            invoke(component) { it.input?.invoke(event, type) }
+        }
+
+        private val interceptListener = staticCFunction { component: HarmonyXComponentHandle?, event: CPointer<ArkUI_UIInputEvent>? ->
+            val observer = extras[component]?.intercept ?: return@staticCFunction DefaultHitTestMode
+            guarded(DefaultHitTestMode) { observer(event) }
+        }
+
+        private fun invoke(component: HarmonyXComponentHandle?, block: (Extras) -> Unit) {
+            guarded(Unit) { extras[component]?.let(block) }
+        }
+
+        fun fromNativeRootNode(node: CPointer<ArkUI_Node>): HarmonyXComponent? = OH_NativeXComponent_GetNativeXComponent(node)?.let { HarmonyXComponent(it) }
+
+        private fun dispatchKey(component: HarmonyXComponentHandle?, window: COpaquePointer?): Boolean = guarded(false) {
+            keyboards[component]?.let { observer -> observer.component.keyEvent()?.let(observer.key) } == true
+        }
+
+        private fun dispatchBlur(component: HarmonyXComponentHandle?, window: COpaquePointer?): Unit = guarded(Unit) {
+            keyboards[component]?.blur?.invoke()
+        }
+
+        private fun surfaceCreated(component: HarmonyXComponentHandle?, window: COpaquePointer?) = guarded(Unit) {
             if (window != null) observers[component]?.attach(HarmonySurfaceWindow(window))
         }
 
-        private fun surfaceChanged(component: HarmonyXComponentHandle?, window: COpaquePointer?) = guarded {
+        private fun surfaceChanged(component: HarmonyXComponentHandle?, window: COpaquePointer?) = guarded(Unit) {
             if (window != null) observers[component]?.let { it.changed(it.component.size(HarmonySurfaceWindow(window))) }
         }
 
-        private fun surfaceDestroyed(component: HarmonyXComponentHandle?) = guarded {
+        private fun surfaceDestroyed(component: HarmonyXComponentHandle?) = guarded(Unit) {
             observers.remove(component)?.destroyed?.invoke()
         }
 
-        private fun touchSurface(component: HarmonyXComponentHandle?, window: COpaquePointer?) = guarded {
+        private fun touchSurface(component: HarmonyXComponentHandle?, window: COpaquePointer?) = guarded(Unit) {
             val observer = observers[component] ?: return@guarded
             memScoped {
                 val touch = alloc<OH_NativeXComponent_TouchEvent>()
@@ -131,12 +412,11 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
             }
         }
 
-        private inline fun guarded(block: () -> Unit) {
-            try { block() }
-            catch (failure: CancellationException) { throw failure }
-            catch (failure: Throwable) {
-                HarmonyLog.error("HarmonyXComponent", failure.stackTraceToString())
-            }
+        private inline fun <T> guarded(fallback: T, block: () -> T): T = try { block() }
+        catch (failure: CancellationException) { throw failure }
+        catch (failure: Throwable) {
+            HarmonyLog.error("HarmonyXComponent", failure.stackTraceToString())
+            fallback
         }
     }
 
@@ -144,3 +424,5 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
 
     override fun hashCode(): Int = component.hashCode()
 }
+
+private fun OH_NativeXComponent_HistoricalPoint.snapshot() = HarmonyHistoricalPoint(id, x, y, screenX, screenY, force, timeStamp / 1_000_000)

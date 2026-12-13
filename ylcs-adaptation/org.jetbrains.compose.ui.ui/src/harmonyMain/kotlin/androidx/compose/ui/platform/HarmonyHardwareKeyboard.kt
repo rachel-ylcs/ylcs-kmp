@@ -1,34 +1,30 @@
-@file:OptIn(ExperimentalForeignApi::class)
-
 package androidx.compose.ui.platform
 
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
-import kotlinx.cinterop.*
+import love.yinlin.platform.harmony.core.HarmonyKeyAction
+import love.yinlin.platform.harmony.core.HarmonyKeyEvent
+import love.yinlin.platform.harmony.core.HarmonyXComponent
 import platform.harmony.ui.*
 
 internal class HarmonyHardwareKeyboard(private val dispatch: (KeyEvent) -> Boolean) : AutoCloseable {
-    private var component: HarmonyXComponentHandle? = null
+    private var component: HarmonyXComponent? = null
+    private var observation: AutoCloseable? = null
     private var leftMeta = false
     private var rightMeta = false
 
-    fun attach(component: HarmonyXComponentHandle) {
+    fun attach(component: HarmonyXComponent) {
         if (this.component == component) return
-        check(component !in keyboards) { "The XComponent already has a Compose keyboard handler" }
-        check(OH_NativeXComponent_RegisterKeyEventCallbackWithResult(component, staticCFunction(::onHardwareKey)) == 0) {
-            "Could not register the XComponent keyboard handler"
-        }
-        check(OH_NativeXComponent_RegisterBlurEventCallback(component, staticCFunction(::onHardwareBlur)) == 0) {
-            "Could not register the XComponent blur handler"
-        }
-        close()
+        val next = component.observeKeyboard(::dispatchKeyEvent, ::resetModifiers)
+        observation?.close()
+        observation = next
         this.component = component
-        keyboards[component] = this
     }
 
     override fun close() {
-        component?.let { keyboards.remove(it) }
+        observation?.close()
+        observation = null
         component = null
         resetModifiers()
     }
@@ -38,46 +34,21 @@ internal class HarmonyHardwareKeyboard(private val dispatch: (KeyEvent) -> Boole
         rightMeta = false
     }
 
-    fun dispatchNativeEvent(component: HarmonyXComponentHandle): Boolean = memScoped {
-        val event = alloc<HarmonyXComponentKeyEventHandleVar>()
-        val action = alloc<OH_NativeXComponent_KeyActionVar>()
-        val code = alloc<OH_NativeXComponent_KeyCodeVar>()
-        if (OH_NativeXComponent_GetKeyEvent(component, event.ptr) != 0 ||
-            OH_NativeXComponent_GetKeyEventAction(event.value, action.ptr) != 0 ||
-            OH_NativeXComponent_GetKeyEventCode(event.value, code.ptr) != 0) return@memScoped false
-
-        val type = when (action.value) {
-            OH_NATIVEXCOMPONENT_KEY_ACTION_DOWN -> KeyEventType.KeyDown
-            OH_NATIVEXCOMPONENT_KEY_ACTION_UP -> KeyEventType.KeyUp
-            else -> return@memScoped false
-        }
-        val key = composeKey(code.value) ?: return@memScoped false
-        val modifiers = alloc<ULongVar>()
-        if (OH_NativeXComponent_GetKeyEventModifierKeyStates(event.value, modifiers.ptr) != 0) return@memScoped false
+    private fun dispatchKeyEvent(event: HarmonyKeyEvent): Boolean {
+        val key = composeKey(event.code) ?: return false
+        val type = if (event.action == HarmonyKeyAction.Down) KeyEventType.KeyDown else KeyEventType.KeyUp
         if (key == Key.MetaLeft) leftMeta = type == KeyEventType.KeyDown
         if (key == Key.MetaRight) rightMeta = type == KeyEventType.KeyDown
 
         // ArkUI_ModifierKeyName in ui_input_event.h. This mask does not include Meta.
-        val pressed = modifiers.value
-        dispatch(KeyEvent(key, type,
+        val pressed = event.modifiers
+        return dispatch(KeyEvent(key, type,
             isCtrlPressed = pressed and 1uL != 0uL,
             isShiftPressed = pressed and 2uL != 0uL,
             isAltPressed = pressed and 4uL != 0uL,
             isMetaPressed = leftMeta || rightMeta,
         ))
     }
-}
-
-// XComponent callbacks and scene lifetime operations run on the UI thread.
-private val keyboards = mutableMapOf<HarmonyXComponentHandle, HarmonyHardwareKeyboard>()
-
-@Suppress("UNUSED_PARAMETER")
-private fun onHardwareKey(component: HarmonyXComponentHandle?, window: COpaquePointer?): Boolean =
-    component?.let { keyboards[it]?.dispatchNativeEvent(it) } == true
-
-@Suppress("UNUSED_PARAMETER")
-private fun onHardwareBlur(component: HarmonyXComponentHandle?, window: COpaquePointer?) {
-    keyboards[component]?.resetModifiers()
 }
 
 private fun composeKey(code: Int): Key? = when (code) {

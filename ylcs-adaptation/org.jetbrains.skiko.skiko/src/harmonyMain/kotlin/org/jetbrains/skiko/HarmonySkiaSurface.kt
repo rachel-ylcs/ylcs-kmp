@@ -2,6 +2,7 @@ package org.jetbrains.skiko
 
 import kotlinx.cinterop.*
 import love.yinlin.platform.harmony.core.HarmonyNativeBuffer
+import love.yinlin.platform.harmony.core.HarmonyNativeWindow
 import org.jetbrains.skia.Canvas
 import org.jetbrains.skia.ColorAlphaType
 import org.jetbrains.skia.ColorType
@@ -13,12 +14,8 @@ import platform.harmony.posix.close
 import platform.harmony.posix.pthread_self
 import kotlin.native.internal.NativePtr
 
-/**
- * A Skia surface attached to a public OpenHarmony native window. The host supplies the window
- * and its pixel size. All rendering and teardown run on the thread that attached it.
- */
 class HarmonySkiaSurface private constructor(
-    private val window: CPointer<OHNativeWindow>,
+    private val window: HarmonyNativeWindow,
     val contentScale: Float,
     private val preference: GraphicsApi,
     transparent: Boolean,
@@ -28,7 +25,7 @@ class HarmonySkiaSurface private constructor(
     var vulkanFallbackReason: String? = null
         private set
     private var vulkan = if (preference == GraphicsApi.UNKNOWN || preference == GraphicsApi.VULKAN) {
-        try { HarmonyVulkanSurface(window, transparent) }
+        try { window.withNativeHandle { HarmonyVulkanSurface(it.reinterpret(), transparent) } }
         catch (failure: IllegalStateException) {
             if (preference == GraphicsApi.VULKAN) throw failure
             vulkanFallbackReason = failure.message
@@ -46,7 +43,7 @@ class HarmonySkiaSurface private constructor(
 
     private fun createEgl(): HarmonyEglSurface? {
         if (preference == GraphicsApi.SOFTWARE_FAST) return null
-        return runCatching { HarmonyEglSurface(window) }.getOrElse { failure ->
+        return runCatching { window.withNativeHandle { HarmonyEglSurface(it.reinterpret()) } }.getOrElse { failure ->
             if (preference == GraphicsApi.OPENGL) throw failure
             null
         }
@@ -74,20 +71,17 @@ class HarmonySkiaSurface private constructor(
         else backend.render(width, height, draw)
     }
 
-    private fun renderRaster(width: Int, height: Int, draw: (Canvas) -> Unit) = memScoped {
-        checkNative("SET_BUFFER_GEOMETRY", OH_NativeWindow_NativeWindowHandleOpt(window, SET_BUFFER_GEOMETRY.toInt(), width, height))
-        checkNative("SET_FORMAT", OH_NativeWindow_NativeWindowHandleOpt(window, SET_FORMAT.toInt(), NATIVEBUFFER_PIXEL_FMT_RGBA_8888.toInt()))
+    private fun renderRaster(width: Int, height: Int, draw: (Canvas) -> Unit) {
+        checkNative("SET_BUFFER_GEOMETRY", window.setBufferGeometry(width, height))
+        checkNative("SET_FORMAT", window.setFormat(NATIVEBUFFER_PIXEL_FMT_RGBA_8888.toInt()))
         val usage = NATIVEBUFFER_USAGE_CPU_READ.toULong() or NATIVEBUFFER_USAGE_CPU_WRITE.toULong() or NATIVEBUFFER_USAGE_MEM_DMA.toULong()
-        checkNative("SET_USAGE", OH_NativeWindow_NativeWindowHandleOpt(window, SET_USAGE.toInt(), usage))
+        checkNative("SET_USAGE", window.setUsage(usage))
 
-        val bufferSlot = alloc<CPointerVar<OHNativeWindowBuffer>>()
-        val fence = alloc<IntVar>()
-        checkNative("RequestBuffer", OH_NativeWindow_NativeWindowRequestBuffer(window, bufferSlot.ptr, fence.ptr))
-        val windowBuffer = checkNotNull(bufferSlot.value)
+        val request = window.requestBuffer()
         var submitted = false
         try {
-            checkNative("WaitForBuffer", harmonyWaitForBuffer(fence.value))
-            val buffer = HarmonyNativeBuffer.fromNativeWindowBuffer(windowBuffer.rawValue.toLong())
+            checkNative("WaitForBuffer", harmonyWaitForBuffer(request.fence))
+            val buffer = HarmonyNativeBuffer.fromNativeWindowBuffer(request.buffer.address)
             val config = buffer.getConfig()
             check(config.width >= width && config.height >= height && config.isRgba8888 && config.stride >= width * 4) {
                 "Unexpected OpenHarmony native buffer layout"
@@ -98,12 +92,12 @@ class HarmonySkiaSurface private constructor(
                 Surface.makeRasterDirect(info, NativePtr.NULL + checkNotNull(pixelsAddress), config.stride).use { draw(it.canvas) }
             }
             finally { buffer.unmap() }
-            checkNative("FlushBuffer", OH_NativeWindow_NativeWindowFlushBuffer(window, windowBuffer, -1, cValue<Region>()))
+            checkNative("FlushBuffer", window.flushBuffer(request.buffer))
             submitted = true
         }
         finally {
-            if (fence.value >= 0) close(fence.value)
-            if (!submitted) OH_NativeWindow_NativeWindowAbortBuffer(window, windowBuffer)
+            if (request.fence >= 0) close(request.fence)
+            if (!submitted) window.abortBuffer(request.buffer)
         }
     }
 
@@ -117,7 +111,7 @@ class HarmonySkiaSurface private constructor(
             vulkan?.close()
             egl?.close()
         }
-        finally { OH_NativeWindow_NativeObjectUnreference(window) }
+        finally { window.unreference() }
     }
 
     companion object {
@@ -129,10 +123,11 @@ class HarmonySkiaSurface private constructor(
         ): HarmonySkiaSurface {
             require(contentScale.isFinite() && contentScale > 0f)
             require(preference in setOf(GraphicsApi.UNKNOWN, GraphicsApi.VULKAN, GraphicsApi.OPENGL, GraphicsApi.SOFTWARE_FAST))
-            checkNative("ReferenceWindow", OH_NativeWindow_NativeObjectReference(window))
-            try { return HarmonySkiaSurface(window, contentScale, preference, transparent) }
+            val nativeWindow = HarmonyNativeWindow.fromNative(window)
+            checkNative("ReferenceWindow", nativeWindow.reference())
+            try { return HarmonySkiaSurface(nativeWindow, contentScale, preference, transparent) }
             catch (failure: Throwable) {
-                OH_NativeWindow_NativeObjectUnreference(window)
+                nativeWindow.unreference()
                 throw failure
             }
         }

@@ -1,13 +1,15 @@
-@file:OptIn(ExperimentalForeignApi::class)
 @file:Suppress("DEPRECATION")
 
 package androidx.compose.ui.platform
 
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.text.input.*
-import kotlinx.cinterop.*
 import kotlinx.coroutines.awaitCancellation
+import love.yinlin.platform.harmony.core.HarmonyAttachOptions
+import love.yinlin.platform.harmony.core.HarmonyInputMethodProxy
 import love.yinlin.platform.harmony.core.HarmonyLog
+import love.yinlin.platform.harmony.core.HarmonyTextConfig
+import love.yinlin.platform.harmony.core.HarmonyTextEditorProxy
 import platform.harmony.inputmethod.*
 
 /** Connects the focused Compose editor to the system IME. All operations run on the UI thread. */
@@ -62,9 +64,9 @@ internal class HarmonyTextInputService : PlatformTextInputService {
 
     override fun showSoftwareKeyboard() {
         keyboardRequested = true
-        val proxy = attachment?.input
-        if (proxy == null) attachIfReady()
-        else reportImeStatus("show keyboard", OH_InputMethodProxy_ShowKeyboard(proxy))
+        val input = attachment?.input
+        if (input == null) attachIfReady()
+        else reportImeStatus("show keyboard", input.showKeyboard())
     }
 
     override fun hideSoftwareKeyboard() {
@@ -76,7 +78,7 @@ internal class HarmonyTextInputService : PlatformTextInputService {
     private fun hideKeyboard(): Boolean {
         keyboardRequested = false
         val input = attachment?.input ?: return false
-        return reportImeStatus("hide keyboard", OH_InputMethodProxy_HideKeyboard(input))
+        return reportImeStatus("hide keyboard", input.hideKeyboard())
     }
 
     fun close() {
@@ -96,74 +98,89 @@ internal class HarmonyTextInputService : PlatformTextInputService {
     private fun attachIfReady() {
         val active = editor ?: return
         if (attachment != null || !foreground || windowId <= 0) return
-        val nativeEditor = OH_TextEditorProxy_Create() ?: return
-        val options = OH_AttachOptions_Create(keyboardRequested)
+        val proxy = HarmonyTextEditorProxy.create() ?: return
+        val options = HarmonyAttachOptions.create(keyboardRequested)
         if (options == null) {
-            OH_TextEditorProxy_Destroy(nativeEditor)
+            proxy.close()
             return
         }
         try {
-            if (!registerEditorCallbacks(nativeEditor)) return
+            if (!registerCallbacks(proxy, active)) return
             active.windowId = windowId
-            active.onKeyboardStatus = { keyboardRequested = it }
-            editors[nativeEditor] = active
-            val input = memScoped {
-                val out = alloc<HarmonyInputMethodHandleVar>()
-                out.value = null
-                val status = OH_InputMethodController_Attach(nativeEditor, options, out.ptr)
-                if (reportImeStatus("attach editor", status)) out.value else null
-            } ?: return
-            attachment = Attachment(nativeEditor, input, options)
+            val input = HarmonyInputMethodProxy.attach(proxy, options) ?: return
+            attachment = Attachment(proxy, input, options)
             notifySelection(active.value())
         }
         finally {
-            if (attachment == null) releaseEditor(nativeEditor, options)
+            if (attachment == null) releaseEditor(proxy, options)
         }
     }
 
     private fun detach() {
         val previous = attachment ?: return
         attachment = null
-        editors.remove(previous.editor)
-        try {
-            reportImeStatus("detach editor", OH_InputMethodController_Detach(previous.input))
+        try { reportImeStatus("detach editor", previous.input.detach()) }
+        finally { releaseEditor(previous.editor, previous.options) }
+    }
+
+    private fun registerCallbacks(proxy: HarmonyTextEditorProxy, active: HarmonyTextEditor): Boolean = try {
+        proxy.setCallbackInMainThread(true)
+        proxy.onConfigure = { active.configure(it) }
+        proxy.onInsertText = { if (it.isNotEmpty()) active.edit([CommitTextCommand(it, 1)]) }
+        proxy.onDeleteForward = { if (it > 0) active.delete(0, it) }
+        proxy.onDeleteBackward = { if (it > 0) active.delete(it, 0) }
+        proxy.onKeyboardStatus = { if (it == IME_KEYBOARD_STATUS_SHOW || it == IME_KEYBOARD_STATUS_HIDE) keyboardRequested = it == IME_KEYBOARD_STATUS_SHOW }
+        proxy.onEnterKey = { active.enter(it) }
+        proxy.onSetSelection = { start, end -> active.edit([SetSelectionCommand(start, end)]) }
+        proxy.onMoveCursor = { direction ->
+            if (direction == IME_DIRECTION_LEFT) active.edit([MoveCursorCommand(-1)])
+            else if (direction == IME_DIRECTION_RIGHT) active.edit([MoveCursorCommand(1)])
         }
-        finally {
-            releaseEditor(previous.editor, previous.options)
-        }
+        proxy.onExtendAction = { if (it == IME_EXTEND_ACTION_SELECT_ALL) active.edit([SetSelectionCommand(0, active.value().text.length)]) }
+        proxy.onCopyLeftText = { count -> active.copySurroundingText(true, count) }
+        proxy.onCopyRightText = { count -> active.copySurroundingText(false, count) }
+        proxy.onTextIndex = { active.value().selection.end }
+        proxy.onPrivateCommand = { IME_ERR_UNDEFINED.toInt() }
+        proxy.onPreviewText = { text, start, end -> active.setPreviewText(text, start, end).toInt() }
+        proxy.onFinishPreview = { active.finishPreview() }
+        true
+    }
+    catch (failure: RuntimeException) {
+        HarmonyLog.warn("HarmonyTextInput", failure.message ?: "Compose editor rejected the input method callbacks")
+        false
     }
 
     private fun notifySelection(value: TextFieldValue) {
         val input = attachment?.input ?: return
         if (value.text.length > 8192) return
-        val maskText = editor?.isPassword == true
-        memScoped {
-            val contents = allocArray<UShortVar>(maxOf(1, value.text.length))
-            value.text.forEachIndexed { index, character -> contents[index] = (if (maskText) '•' else character).code.toUShort() }
-            reportImeStatus("notify selection", OH_InputMethodProxy_NotifySelectionChange(input, contents, value.text.length.toULong(), value.selection.min, value.selection.max))
-        }
+        val text = if (editor?.isPassword == true) "•".repeat(value.text.length) else value.text
+        reportImeStatus("notify selection", input.notifySelectionChange(text, value.selection.min, value.selection.max))
     }
 
     private class Attachment(
-        val editor: HarmonyInputTextEditorHandle,
-        val input: HarmonyInputMethodHandle,
-        val options: HarmonyInputAttachOptionsHandle,
+        val editor: HarmonyTextEditorProxy,
+        val input: HarmonyInputMethodProxy,
+        val options: HarmonyAttachOptions,
     )
 }
 
+private fun releaseEditor(editor: HarmonyTextEditorProxy, options: HarmonyAttachOptions) {
+    editor.close()
+    options.close()
+}
+
 private class HarmonyTextEditor(
-    val options: ImeOptions,
+    private val options: ImeOptions,
     val value: () -> TextFieldValue,
     val edit: (List<EditCommand>) -> Unit,
     val action: ((ImeAction) -> Unit)?,
 ) {
     var windowId = 0
-    var onKeyboardStatus: (Boolean) -> Unit = {}
     val isPassword = options.keyboardType == KeyboardType.Password || options.keyboardType == KeyboardType.NumberPassword
 
-    fun configure(config: HarmonyInputTextConfigHandle) {
+    fun configure(config: HarmonyTextConfig) {
         val selection = value().selection
-        OH_TextConfig_SetInputType(config, when (options.keyboardType) {
+        config.setInputType(when (options.keyboardType) {
             KeyboardType.Number -> IME_TEXT_INPUT_TYPE_NUMBER
             KeyboardType.Decimal -> IME_TEXT_INPUT_TYPE_NUMBER_DECIMAL
             KeyboardType.Phone -> IME_TEXT_INPUT_TYPE_PHONE
@@ -173,7 +190,7 @@ private class HarmonyTextEditor(
             KeyboardType.NumberPassword -> IME_TEXT_INPUT_TYPE_NUMBER_PASSWORD
             else -> if (options.singleLine) IME_TEXT_INPUT_TYPE_TEXT else IME_TEXT_INPUT_TYPE_MULTILINE
         })
-        OH_TextConfig_SetEnterKeyType(config, when (options.imeAction) {
+        config.setEnterKeyType(when (options.imeAction) {
             ImeAction.Done -> IME_ENTER_KEY_DONE
             ImeAction.Go -> IME_ENTER_KEY_GO
             ImeAction.Next -> IME_ENTER_KEY_NEXT
@@ -182,9 +199,9 @@ private class HarmonyTextEditor(
             ImeAction.Send -> IME_ENTER_KEY_SEND
             else -> if (options.singleLine) IME_ENTER_KEY_DONE else IME_ENTER_KEY_NEWLINE
         })
-        OH_TextConfig_SetWindowId(config, windowId)
-        OH_TextConfig_SetSelection(config, selection.min, selection.max)
-        OH_TextConfig_SetPreviewTextSupport(config, !isPassword)
+        config.setWindowId(windowId)
+        config.setSelection(selection.min, selection.max)
+        config.setPreviewTextSupport(!isPassword)
     }
 
     fun delete(before: Int, after: Int) {
@@ -234,114 +251,19 @@ private class HarmonyTextEditor(
         if (value().composition != null) edit([FinishComposingTextCommand()])
     }
 
-    fun copySurroundingText(before: Boolean, count: Int, output: CPointer<UShortVar>): ULong {
-        if (isPassword || count <= 0) return 0uL
+    fun copySurroundingText(before: Boolean, count: Int): String {
+        if (isPassword || count <= 0) return ""
         val current = value()
         val text = current.text
         val from = if (before) current.selection.min - minOf(count, current.selection.min) else current.selection.max
         val to = if (before) current.selection.min else from + minOf(count, text.length - from)
         val start = if (from < to && text[from].isLowSurrogate()) from + 1 else from
         val end = if (start < to && text[to - 1].isHighSurrogate()) to - 1 else to
-        for (index in start ..< end) output[index - start] = text[index].code.toUShort()
-        return (end - start).toULong()
+        return text.substring(start, end)
     }
-}
-
-// The SDK runs all registered callbacks on the thread that owns the Compose scene.
-private val editors = mutableMapOf<HarmonyInputTextEditorHandle, HarmonyTextEditor>()
-
-private fun releaseEditor(editor: HarmonyInputTextEditorHandle, options: HarmonyInputAttachOptionsHandle) {
-    editors.remove(editor)
-    OH_TextEditorProxy_Destroy(editor)
-    OH_AttachOptions_Destroy(options)
-}
-
-private fun registerEditorCallbacks(editor: HarmonyInputTextEditorHandle): Boolean {
-    val statuses: List<InputMethod_ErrorCode> = [
-        OH_TextEditorProxy_SetCallbackInMainThread(editor, true),
-        OH_TextEditorProxy_SetGetTextConfigFunc(editor, staticCFunction { proxy, config ->
-            withEditor(proxy) { config?.let(::configure) }
-        }),
-        OH_TextEditorProxy_SetInsertTextFunc(editor, staticCFunction { proxy, text, length ->
-            withEditor(proxy) {
-                val inserted = readImeText(text, length)
-                if (!inserted.isNullOrEmpty()) edit([CommitTextCommand(inserted, 1)])
-            }
-        }),
-        OH_TextEditorProxy_SetDeleteForwardFunc(editor, staticCFunction { proxy, length ->
-            withEditor(proxy) { if (length > 0) delete(0, length) }
-        }),
-        OH_TextEditorProxy_SetDeleteBackwardFunc(editor, staticCFunction { proxy, length ->
-            withEditor(proxy) { if (length > 0) delete(length, 0) }
-        }),
-        OH_TextEditorProxy_SetSendKeyboardStatusFunc(editor, staticCFunction { proxy, status ->
-            withEditor(proxy) {
-                if (status == IME_KEYBOARD_STATUS_SHOW || status == IME_KEYBOARD_STATUS_HIDE) onKeyboardStatus(status == IME_KEYBOARD_STATUS_SHOW)
-            }
-        }),
-        OH_TextEditorProxy_SetSendEnterKeyFunc(editor, staticCFunction { proxy, key -> withEditor(proxy) { enter(key) } }),
-        OH_TextEditorProxy_SetHandleSetSelectionFunc(editor, staticCFunction { proxy, start, end ->
-            withEditor(proxy) { edit([SetSelectionCommand(start, end)]) }
-        }),
-        OH_TextEditorProxy_SetMoveCursorFunc(editor, staticCFunction { proxy, direction ->
-            withEditor(proxy) {
-                if (direction == IME_DIRECTION_LEFT) edit([MoveCursorCommand(-1)])
-                else if (direction == IME_DIRECTION_RIGHT) edit([MoveCursorCommand(1)])
-            }
-        }),
-        OH_TextEditorProxy_SetHandleExtendActionFunc(editor, staticCFunction { proxy, action ->
-            if (action == IME_EXTEND_ACTION_SELECT_ALL) withEditor(proxy) { edit([SetSelectionCommand(0, value().text.length)]) }
-        }),
-        OH_TextEditorProxy_SetGetLeftTextOfCursorFunc(editor, staticCFunction { proxy, count, buffer, length ->
-            copyEditorText(proxy, true, count, buffer, length)
-        }),
-        OH_TextEditorProxy_SetGetRightTextOfCursorFunc(editor, staticCFunction { proxy, count, buffer, length ->
-            copyEditorText(proxy, false, count, buffer, length)
-        }),
-        OH_TextEditorProxy_SetGetTextIndexAtCursorFunc(editor, staticCFunction { proxy ->
-            var index = -1
-            withEditor(proxy) { index = value().selection.end }
-            index
-        }),
-        // The SDK also requires a callback for unsupported private commands.
-        OH_TextEditorProxy_SetReceivePrivateCommandFunc(editor, staticCFunction { _, _, _ -> IME_ERR_UNDEFINED.toInt() }),
-        OH_TextEditorProxy_SetSetPreviewTextFunc(editor, staticCFunction { proxy, text, length, start, end ->
-            val preview = readImeText(text, length)
-            var result = IME_ERR_PARAMCHECK
-            if (preview != null) {
-                result = IME_ERR_UNDEFINED
-                withEditor(proxy) { result = setPreviewText(preview, start, end) }
-            }
-            result.toInt()
-        }),
-        OH_TextEditorProxy_SetFinishTextPreviewFunc(editor, staticCFunction { proxy -> withEditor(proxy) { finishPreview() } }),
-    ]
-    return statuses.all { reportImeStatus("register editor callback", it) }
 }
 
 private fun String.splitsSurrogatePair(index: Int): Boolean = index in 1 ..< length && this[index - 1].isHighSurrogate() && this[index].isLowSurrogate()
-
-private fun readImeText(text: CPointer<UShortVar>?, length: ULong): String? {
-    if (length == 0uL) return ""
-    if (text == null || length > Int.MAX_VALUE.toULong()) return null
-    return CharArray(length.toInt()) { text[it].toInt().toChar() }.concatToString()
-}
-
-private fun copyEditorText(proxy: HarmonyInputTextEditorHandle?, before: Boolean, count: Int, buffer: CPointer<UShortVar>?, length: CPointer<ULongVar>?) {
-    if (length == null) return
-    length.pointed.value = 0uL
-    if (buffer != null) withEditor(proxy) { length.pointed.value = copySurroundingText(before, count, buffer) }
-}
-
-private inline fun withEditor(proxy: HarmonyInputTextEditorHandle?, action: HarmonyTextEditor.() -> Unit) {
-    val editor = editors[proxy] ?: return
-    try {
-        action(editor)
-    }
-    catch (_: Exception) {
-        HarmonyLog.warn("HarmonyTextInput", "Compose editor rejected an input method callback")
-    }
-}
 
 private fun reportImeStatus(operation: String, status: InputMethod_ErrorCode): Boolean {
     if (status == IME_ERR_OK) return true

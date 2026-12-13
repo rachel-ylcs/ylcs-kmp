@@ -143,7 +143,7 @@ class HarmonyComposeSurface(
             }
             val size = component.size(window)
             scene.resize(size.width, size.height)
-            component.withNativeHandle { scene.bindHardwareKeyboard(it.reinterpret()) }
+            scene.bindHardwareKeyboard(component)
             scenes[component] = scene
         }, scene::close)
     }
