@@ -82,6 +82,8 @@ jobs:
 
       - name: Build
         if: ${{ inputs.native || runner.os != 'Linux' }}
+        env:
+          GRADLE_OPTS: ${{ inputs.native && runner.os == 'macOS' && '"-Dorg.gradle.jvmargs=-Xmx5G -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED"' || '' }}
         run: >-
           bash ./gradlew -Prachel.native.compose=${{ inputs.native }} -Prachel.harmony=false "$GRADLE_TASK"
           --no-daemon --build-cache --max-workers=${{ matrix.workers }} --console=plain
