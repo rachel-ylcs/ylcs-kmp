@@ -48,6 +48,8 @@ internal fun Project.configureHarmonyHapDefaults(harmony: BuildDefaults.Harmony)
     val repository = (extras["rachel.harmony.directory"] as? File)?.parentFile ?: rootDir
     val tools = providers.gradleProperty("harmony.commandLineTools")
         .orElse(providers.environmentVariable("DEVECO_COMMAND_LINE_TOOLS_HOME")).map(repository::resolve)
+    val toolsUrl = harmonyToolsSource(repository, "url")
+    val toolsDigest = harmonyToolsSource(repository, "sha256")
     tasks.withType(BuildHarmonyHap::class.java).configureEach {
         val owner = this@configureHarmonyHapDefaults
         minSdk.convention(owner.provider { harmony.minSdk })
@@ -55,9 +57,15 @@ internal fun Project.configureHarmonyHapDefaults(harmony: BuildDefaults.Harmony)
         targetSdk.convention(owner.provider { harmony.targetSdk ?: harmony.compileSdk })
         sdkManifest.convention(owner.layout.file(nativeSdk.map { it.resolve("oh-uni-package.json") }))
         if (vendor != null) hvigorHome.convention(owner.layout.dir(owner.provider {
-            vendor.resolve(if (harmonyWindows) "hvigor-home" else "hvigor-home-linux-x64")
+            vendor.resolve("hvigor-home$harmonyCacheSuffix")
         }))
         commandLineTools.convention(owner.layout.dir(tools))
+        packagingSdk.convention(owner.layout.dir(owner.providers.environmentVariable("DEVECO_SDK_HOME").map(repository::resolve)))
+        commandLineToolsUrl.convention(toolsUrl)
+        commandLineToolsDigest.convention(toolsDigest)
+        commandLineToolsArchive.fileProvider(owner.providers.gradleProperty("harmony.commandLineTools.archive").map(repository::resolve))
+        managedCommandLineTools.fileValue((vendor ?: repository.resolve("vendor/open-harmony")).resolve("command-line-tools/$harmonyHost"))
+        offlineTools.convention(owner.gradle.startParameter.isOffline)
     }
 }
 
@@ -103,6 +111,12 @@ abstract class BuildHarmonyHap @Inject constructor(
     @get:Input abstract val napiModule: Property<String>
     @get:Input abstract val napiSource: Property<String>
     @get:Optional @get:InputDirectory abstract val commandLineTools: DirectoryProperty
+    @get:Optional @get:InputDirectory abstract val packagingSdk: DirectoryProperty
+    @get:Internal abstract val commandLineToolsUrl: Property<String>
+    @get:Optional @get:Input abstract val commandLineToolsDigest: Property<String>
+    @get:Optional @get:InputFile abstract val commandLineToolsArchive: RegularFileProperty
+    @get:Internal abstract val managedCommandLineTools: DirectoryProperty
+    @get:Internal abstract val offlineTools: Property<Boolean>
     @get:Optional @get:OutputFile abstract val outputHap: RegularFileProperty
     @get:Internal abstract val hvigorHome: DirectoryProperty
 
@@ -236,9 +250,18 @@ abstract class BuildHarmonyHap @Inject constructor(
         val output = artifact.parentFile
         val project = output.resolve("project")
         val kotlinLibrary = nativeLibrary.get().asFile
-        val tools = commandLineTools.orNull?.asFile?.canonicalFile
+        val externalSdk = packagingSdk.orNull?.asFile
+        val ide = sdk.parentFile.parentFile.parentFile.parentFile
+        val canReuseIde = harmonyWindows && ide.resolve("tools/hvigor/bin/hvigorw.js").isFile &&
+            ide.resolve("tools/ohpm/bin/ohpm.bat").isFile && ide.resolve("sdk/default/sdk-pkg.json").isFile
+        val cachedTools = if (commandLineToolsDigest.isPresent) null else
+            cachedHarmonyCommandLineTools(managedCommandLineTools.get().asFile, compileApi, qrcodeScanKit.isPresent, externalSdk)
+        val tools = commandLineTools.orNull?.asFile?.canonicalFile ?: cachedTools ?: if (canReuseIde && !commandLineToolsDigest.isPresent) null else {
+            installHarmonyCommandLineTools(managedCommandLineTools.get().asFile, commandLineToolsUrl.orNull, commandLineToolsDigest.orNull,
+                commandLineToolsArchive.orNull?.asFile, offlineTools.get(), compileApi, qrcodeScanKit.isPresent, process, files, externalSdk)
+        }
         val windowsCli = if (harmonyWindows) ".bat" else ""
-        val installed = tools ?: sdk.parentFile.parentFile.parentFile.parentFile
+        val installed = tools ?: ide
         val node = if (tools == null) installed.resolve("tools/node") else tools.resolve(if (harmonyWindows) "tool/node" else "tool/node/bin")
         val hvigor = if (tools == null) listOf(node.resolve("node.exe").absolutePath, installed.resolve("tools/hvigor/bin/hvigorw.js").absolutePath)
         else listOf(tools.resolve("bin/hvigorw$windowsCli").absolutePath)
@@ -246,7 +269,7 @@ abstract class BuildHarmonyHap @Inject constructor(
         check((tools != null || harmonyWindows) && ohpm.isFile && hvigor.all { File(it).isFile }) {
             "HAP assembly needs DevEco tools for this host. Set -Pharmony.commandLineTools or DEVECO_COMMAND_LINE_TOOLS_HOME."
         }
-        val sdkHome = installed.resolve("sdk")
+        val sdkHome = externalSdk ?: installed.resolve("sdk")
         val sdkPackage = sdkHome.resolve("default/sdk-pkg.json")
         check(sdkPackage.isFile) { "HarmonyOS packaging needs the full DevEco SDK at $sdkHome" }
         if (qrcodeScanKit.isPresent) {

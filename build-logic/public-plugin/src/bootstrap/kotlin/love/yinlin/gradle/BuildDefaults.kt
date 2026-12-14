@@ -1,6 +1,7 @@
 package love.yinlin.gradle
 
 import org.gradle.api.JavaVersion
+import java.io.File
 import java.io.Serializable
 
 @Suppress("unused")
@@ -86,6 +87,8 @@ class BuildDefaults : Serializable {
     class Harmony : Serializable {
         var namespace: String? = null
         var deviceTarget: String? = null
+        var sdkDirectory: File? = null
+        var commandLineToolsDirectory: File? = null
         var minSdk: Int = 23
         var compileSdk: Int = 26
         var targetSdk: Int? = null

@@ -10,6 +10,7 @@ fun version(key: String) = checkNotNull(Regex("""(?m)^$key\s*=\s*"([^"]+)"\s*$""
     "Cannot read the $key version from libs.versions.toml"
 }.groupValues[1]
 val linux = System.getProperty("os.name").startsWith("Linux", ignoreCase = true)
+val mac = System.getProperty("os.name").startsWith("Mac", ignoreCase = true)
 val localProperties = Properties().apply {
     val file = directory.parentFile.resolve("local.properties")
     if (file.isFile) file.inputStream().use(::load)
@@ -17,7 +18,7 @@ val localProperties = Properties().apply {
 gradle.extensions.extraProperties.apply {
     set("rachel.harmony.directory", directory)
     set("rachel.harmony.vendor", vendor)
-    set("rachel.harmony.konanData", vendor.resolve(if (linux) "konan-data-linux-x64" else "konan-data"))
+    set("rachel.harmony.konanData", vendor.resolve(if (linux) "konan-data-linux-x64" else if (mac) "konan-data-macos-arm64" else "konan-data"))
     set("rachel.harmony.coroutines", version("coroutines"))
     set("rachel.harmony.atomicfu", version("atomicfu"))
     set("rachel.harmony.io", version("io"))

@@ -20,28 +20,36 @@ internal fun Settings.resolveOpenHarmonySdk(repositoryDir: File, configuredSdkDi
     val arch = System.getProperty("os.arch").lowercase()
     val windows = os.startsWith("Windows", ignoreCase = true)
     val linux = os.startsWith("Linux", ignoreCase = true)
-    if ((!windows && !linux) || arch !in setOf("amd64", "x86_64")) {
-        throw GradleException("[ERROR] OpenHarmony — 当前 ohos_arm64 工具链支持 Windows x64 和 Linux x64 宿主，检测到 $os / $arch")
+    val supported = if (harmonyMac) arch in setOf("aarch64", "arm64") else (windows || linux) && arch in setOf("amd64", "x86_64")
+    if (!supported) {
+        throw GradleException("[ERROR] OpenHarmony — ohos_arm64 宿主需为 Windows x64、Linux x64 或 macOS ARM64，检测到 $os / $arch")
     }
     val exe = if (windows) ".exe" else ""
     val sdkPackage = Properties().apply {
         repositoryDir.resolve("open-harmony/upstream/sdk.properties").inputStream().use(::load)
     }
     val sdkKey = sdkPackage.getProperty("sha256").take(12)
-    val managed = repositoryDir.resolve("vendor/open-harmony/sdk/$sdkKey/${if (windows) "windows" else "linux"}/native").canonicalFile
+    val managed = repositoryDir.resolve("vendor/open-harmony/sdk/$sdkKey/$harmonyHost/native").canonicalFile
     extras.set("rachel.harmony.managedSdk", managed.path)
     val vendorDevEco = repositoryDir.resolve("vendor/open-harmony/deveco-sdk")
     val compileApi = (extras.properties["rachel.harmony.sdkProfile"] as? Map<*, *>)?.get("compileSdk") as? Int
 
     val configuredRoots = listOfNotNull(
         providers.gradleProperty("harmony.sdk.dir").orNull,
+        providers.gradleProperty("harmony.commandLineTools").orNull,
+        providers.environmentVariable("DEVECO_COMMAND_LINE_TOOLS_HOME").orNull,
         configuredSdkDir,
         providers.environmentVariable("OHOS_NATIVE_SDK").orNull,
         providers.environmentVariable("DEVECO_SDK_HOME").orNull
     ).filter(String::isNotBlank)
     val installedDevEco = providers.environmentVariable("ProgramFiles").orNull?.let { "$it/Huawei/DevEco Studio/sdk" }
     val vendorDevEcoRoots = vendorDevEco.listFiles().orEmpty().filter(File::isDirectory).sortedByDescending { it.name }.map { it.path }
-    val sdkRoots = configuredRoots + listOfNotNull(installedDevEco) + vendorDevEcoRoots + managed.path
+    val commandLineTools = repositoryDir.resolve("vendor/open-harmony/command-line-tools/$harmonyHost")
+    val digest = providers.environmentVariable("HARMONY_COMMAND_LINE_TOOLS_SHA256").orNull?.trim()?.lowercase()
+    val installedTools = digest?.takeIf { it.matches(Regex("[0-9a-f]{64}")) }
+        ?.let { commandLineTools.resolve("$it/command-line-tools") }?.takeIf { it.isDirectory }
+        ?: compileApi?.let { cachedHarmonyCommandLineTools(commandLineTools, it, scanKit = false) }
+    val sdkRoots = configuredRoots + listOfNotNull(installedTools?.path, installedDevEco) + vendorDevEcoRoots + managed.path
     val nativeFiles = listOf(
         "llvm/bin/clang$exe",
         "llvm/bin/clang++$exe",
@@ -76,7 +84,7 @@ internal fun Settings.resolveOpenHarmonySdk(repositoryDir: File, configuredSdkDi
             report("[WARN] OpenHarmony Native SDK — $sdkHint")
             null
         }
-        configuredRoots.isEmpty() && !managed.exists() -> managed.also {
+        !harmonyMac && configuredRoots.isEmpty() && !managed.exists() -> managed.also {
             extras.set("rachel.harmony.nativeSdk", it.path)
         }
         else -> throw GradleException("[ERROR] OpenHarmony Native SDK — $sdkHint")

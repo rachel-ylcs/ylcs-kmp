@@ -88,7 +88,13 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
         Files.deleteIfExists(ready.toPath())
         val checkout = UpstreamSources.checkout(root.parentFile, "JetBrains/kotlin", tag, offlineMode.get())
         val source = workspace.resolve("source")
-        val patch = root.resolve("upstream/patches/kotlin-ohos-arm64.patch").absolutePath
+        val upstreamPatch = root.resolve("upstream/patches/kotlin-ohos-arm64.patch")
+        val patch = if (harmonyMac) temporaryDir.resolve(upstreamPatch.name).apply {
+            val macHost = "         MACOS_ARM64 to commonTargets + appleTargets"
+            val original = upstreamPatch.readText().replace("\r\n", "\n")
+            check(macHost in original) { "Review macOS ARM64 host support in ${upstreamPatch.name}" }
+            writeText(original.replace(macHost, "-        MACOS_ARM64 to commonTargets + appleTargets\n+        MACOS_ARM64 to commonTargets + appleTargets + OHOS_ARM64"))
+        }.absolutePath else upstreamPatch.absolutePath
         if (!source.exists()) {
             git(checkout, "worktree", "add", "--detach", source.absolutePath, tag)
         }
@@ -120,7 +126,8 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
         buildUpstream(source, environment, listOf("-PohosNativeUtils=$nativeUtils", "-Pkonan.home=$dist", "-PdeployVersion=$version",
             "-x", ":kotlin-native:distInvalidateStaleCaches", ":kotlin-native:ohos_arm64CrossDistRuntime"))
 
-        val nativeLibraries = stock.resolve("konan/nativelib").listFiles().orEmpty().filter { it.isFile && it.extension == if (harmonyWindows) "dll" else "so" }
+        val libraryExtension = if (harmonyWindows) "dll" else if (harmonyMac) "dylib" else "so"
+        val nativeLibraries = stock.resolve("konan/nativelib").listFiles().orEmpty().filter { it.isFile && it.extension == libraryExtension }
         check(nativeLibraries.isNotEmpty() && nativeLibraries.all { it.sourceHash() == dist.resolve("konan/nativelib/${it.name}").sourceHash() }) {
             "The prepared distribution must preserve the official $harmonyHost host libraries"
         }
@@ -134,7 +141,8 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
     }
 
     private fun resolveOfficial(vendor: File, version: String): File {
-        val bundle = "kotlin-native-prebuilt-$harmonyHost-x86_64-$version"
+        val architecture = if (harmonyMac) "aarch64" else "x86_64"
+        val bundle = "kotlin-native-prebuilt-$harmonyHost-$architecture-$version"
         val cached = File(System.getProperty("user.home"), ".konan/$bundle")
         if (cached.resolve(compilerPath).isFile) return cached
         val official = vendor.resolve("official")

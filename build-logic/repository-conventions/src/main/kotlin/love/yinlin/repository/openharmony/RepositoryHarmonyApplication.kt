@@ -4,18 +4,35 @@ import love.yinlin.gradle.BuildDefaults
 import love.yinlin.gradle.HarmonyApplicationTasks
 import love.yinlin.gradle.HarmonyDistribution
 import org.gradle.api.Project
+import org.gradle.kotlin.dsl.register
 import java.io.File
 
 internal fun Project.configureRepositoryHarmonyTasks(repository: File, enabled: Boolean, application: Boolean, harmony: BuildDefaults.Harmony) {
     if (path == ":") {
-        registerHarmonyGradle("prepareHarmonySources", repository, repository.resolve("open-harmony"), "syncUpstream") {
+        tasks.register<InstallHarmonyCommandLineTools>("installHarmonyCommandLineTools") {
+            group = "build"
+            description = "Install the HarmonyOS packaging tools without DevEco Studio"
+            destination.fileValue(repository.resolve("vendor/open-harmony/command-line-tools/$harmonyHost"))
+            url.set(harmonyToolsSource(repository, "url"))
+            digest.set(harmonyToolsSource(repository, "sha256"))
+            archive.fileProvider(providers.gradleProperty("harmony.commandLineTools.archive").map(repository::resolve))
+            packagingSdk.fileProvider(providers.environmentVariable("DEVECO_SDK_HOME").map(repository::resolve))
+            offline.set(gradle.startParameter.isOffline)
+            api.set(harmony.compileSdk)
+        }
+        registerHarmonyGradle("prepareHarmonySources", repository, repository.resolve("open-harmony"), "syncUpstream",
+            sdkDirectory = harmony.sdkDirectory, commandLineToolsDirectory = harmony.commandLineToolsDirectory,
+        ) {
             group = "build"
             description = "Prepare OpenHarmony upstream sources and the ARM64 Kotlin/Native toolchain"
         }
-        registerHarmonyGradle("prepareHarmonyApp", repository, repository.resolve("open-harmony"), "syncUpstream", "buildSkiko") {
+        registerHarmonyGradle("prepareHarmonyApp", repository, repository.resolve("open-harmony"), "syncUpstream", "buildSkiko",
+            sdkDirectory = harmony.sdkDirectory, commandLineToolsDirectory = harmony.commandLineToolsDirectory,
+        ) {
             group = "build"
             description = "Prepare OpenHarmony application dependencies and the Skiko archive"
             mustRunAfter(":prepareHarmonySources")
+            mustRunAfter(":installHarmonyCommandLineTools")
         }
         return
     }
@@ -38,10 +55,15 @@ internal fun Project.configureRepositoryHarmonyTasks(repository: File, enabled: 
         val deploy = name == HarmonyApplicationTasks.InstallRunDebug || name == HarmonyApplicationTasks.InstallRunRelease
         registerHarmonyGradle(name, repository, workspace, "$path:$name",
             deviceTarget = harmony.deviceTarget.takeIf { deploy }, bundleName = harmony.namespace.takeIf { application },
+            sdkDirectory = harmony.sdkDirectory, commandLineToolsDirectory = harmony.commandLineToolsDirectory,
         ) {
             group = if (deploy) "application" else "build"
             description = details
             dependsOn(prepare)
+            val packaging = application && name !in setOf(HarmonyApplicationTasks.LinkDebug, HarmonyApplicationTasks.LinkRelease, "compileKotlinOhosArm64")
+            if (harmonyMac && packaging && harmony.commandLineToolsDirectory == null &&
+                !providers.gradleProperty("harmony.commandLineTools").isPresent &&
+                harmonyToolsSource(repository, "sha256").isPresent) dependsOn(":installHarmonyCommandLineTools")
         }
     }
 }

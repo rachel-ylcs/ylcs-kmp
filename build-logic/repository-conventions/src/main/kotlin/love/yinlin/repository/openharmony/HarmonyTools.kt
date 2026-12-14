@@ -15,8 +15,9 @@ import java.util.Properties
 
 internal val harmonyWindows get() = System.getProperty("os.name").startsWith("Windows", ignoreCase = true)
 internal val harmonyExe get() = if (harmonyWindows) ".exe" else ""
-internal val harmonyHost get() = if (harmonyWindows) "windows" else "linux"
-internal val harmonyCacheSuffix get() = if (harmonyWindows) "" else "-linux-x64"
+internal val harmonyMac get() = System.getProperty("os.name").startsWith("Mac", ignoreCase = true)
+internal val harmonyHost get() = if (harmonyWindows) "windows" else if (harmonyMac) "macos" else "linux"
+internal val harmonyCacheSuffix get() = if (harmonyWindows) "" else if (harmonyMac) "-macos-arm64" else "-linux-x64"
 internal fun harmonyJava(name: String = "java") = File(System.getProperty("java.home"), "bin/$name$harmonyExe").absolutePath
 
 internal fun File.harmonyProperties() = Properties().apply { inputStream().use(::load) }
@@ -55,15 +56,28 @@ internal class HarmonyDownloads : AutoCloseable {
         return response.body().trim()
     }
 
-    fun archive(url: String, sha256: String, destination: File): File {
-        check(sha256.matches(Regex("[a-fA-F0-9]{64}"))) { "Invalid SHA-256 for $url" }
+    fun archive(url: String, sha256: String, destination: File): File =
+        archive(listOf(url), sha256, destination)
+
+    fun archive(urls: List<String>, sha256: String, destination: File): File {
+        check(urls.isNotEmpty()) { "No download URLs for ${destination.name}" }
+        check(sha256.matches(Regex("[a-fA-F0-9]{64}"))) { "Invalid SHA-256 for ${destination.name}" }
         if (destination.isFile && destination.sourceHash().equals(sha256, ignoreCase = true)) return destination
         destination.parentFile.mkdirs()
         val staging = Files.createTempFile(destination.parentFile.toPath(), "download-", ".part")
         try {
-            val response = client.send(request(url), HttpResponse.BodyHandlers.ofFile(staging))
-            check(response.statusCode() == 200) { "Cannot download $url (HTTP ${response.statusCode()})" }
-            check(staging.toFile().sourceHash().equals(sha256, ignoreCase = true)) { "SHA-256 mismatch for $url" }
+            Files.newOutputStream(staging).use { archive ->
+                for (url in urls) {
+                    val source = URI(url)
+                    val description = "${source.host}/${source.path.substringAfterLast('/')}"
+                    val response = client.send(request(url), HttpResponse.BodyHandlers.ofInputStream())
+                    response.body().use { part ->
+                        check(response.statusCode() == 200) { "Cannot download $description (HTTP ${response.statusCode()})" }
+                        part.copyTo(archive)
+                    }
+                }
+            }
+            check(staging.toFile().sourceHash().equals(sha256, ignoreCase = true)) { "SHA-256 mismatch for ${destination.name}" }
             Files.move(staging, destination.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
         }
         finally {

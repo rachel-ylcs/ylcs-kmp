@@ -20,6 +20,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
+      HARMONY_COMMAND_LINE_TOOLS_SHA256: a884ba67162d1678a352fbe4eddb233042953429b5bd93802232e0feeb2022c3
+      HARMONY_COMMAND_LINE_TOOLS_URL: >-
+        https://github.com/${{ github.repository }}/releases/download/toolchain-harmony-linux-x64-26.0.1.450/commandline-tools-linux-x64-26.0.1.450.zip.part-01
+        https://github.com/${{ github.repository }}/releases/download/toolchain-harmony-linux-x64-26.0.1.450/commandline-tools-linux-x64-26.0.1.450.zip.part-02
       # Harmony builds skip setup-build, so the CI heap policy is applied here.
       GRADLE_OPTS: >-
         "-Dorg.gradle.jvmargs=-Xms2g -Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED"
@@ -29,18 +33,21 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Setup Kotlin/Native and HarmonyOS DevEco tools
+      - uses: actions/cache@v6
+        with:
+          path: vendor/open-harmony/command-line-tools/linux/${{ env.HARMONY_COMMAND_LINE_TOOLS_SHA256 }}/command-line-tools
+          key: harmony-command-line-tools-linux-x64-${{ env.HARMONY_COMMAND_LINE_TOOLS_SHA256 }}
+
+      - name: Setup Kotlin/Native
         uses: ./.github/actions/setup-open-harmony
         with:
           application-cache: 'true'
-          commandline-tools: true
-          tools-url: ${{ vars.HARMONY_COMMAND_LINE_TOOLS_URL }}
-          tools-sha256: ${{ vars.HARMONY_COMMAND_LINE_TOOLS_SHA256 }}
 
       - name: Build
         env:
           GRADLE_RETRY_LOG: build/gradle-harmony.log
         run: |
+          bash ./gradlew -Prachel.native.compose=false -Prachel.harmony=true installHarmonyCommandLineTools --no-daemon --console=plain
           bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=true :ylcs-app:harmony-app:harmonyPublish \
             -Pharmony.runtimeOS=HarmonyOS -Pharmony.signRelease=false --no-daemon --build-cache --console=plain --max-workers=1
 
