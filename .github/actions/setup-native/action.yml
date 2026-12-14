@@ -19,6 +19,8 @@ runs:
       shell: bash
       env:
         NATIVE_CI_WORKERS: ${{ runner.os == 'Windows' && '2' || '1' }}
+        NATIVE_CI_JVMARGS: ${{ runner.os == 'macOS' && '-Xms1g -Xmx4g' || '-Xms2g -Xmx6g' }}
+        NATIVE_CI_METASPACE: ${{ runner.os == 'macOS' && '768m' || '1g' }}
       run: |
         # User-home properties override the local-development defaults in every build.
         # Cold CI workers should not rebuild per-file project caches for each test binary.
@@ -32,9 +34,12 @@ runs:
 
         kotlin.incremental.native=false
         kotlin.native.parallelThreads=1
-        org.gradle.jvmargs=-Xmx3g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED
         kotlin.compiler.execution.strategy=in-process
         EOF
+        # Setup Build owns the CI heap policy; keep a fallback for callers that skip it.
+        if ! grep -q '^org.gradle.jvmargs=' "$gradle_user_home/gradle.properties"; then
+          printf 'org.gradle.jvmargs=%s -XX:MaxMetaspaceSize=%s -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED\n' "$NATIVE_CI_JVMARGS" "$NATIVE_CI_METASPACE" >> "$gradle_user_home/gradle.properties"
+        fi
         printf 'org.gradle.workers.max=%s\n' "$NATIVE_CI_WORKERS" >> "$gradle_user_home/gradle.properties"
     - name: Resolve Native cache inputs
       id: inputs

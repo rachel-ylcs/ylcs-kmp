@@ -19,6 +19,10 @@ jobs:
     name: Package unsigned HarmonyOS HAP
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+    env:
+      # Harmony builds skip setup-build, so the CI heap policy is applied here.
+      GRADLE_OPTS: >-
+        "-Dorg.gradle.jvmargs=-Xms2g -Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED"
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7

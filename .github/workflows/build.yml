@@ -260,6 +260,10 @@ jobs:
     if: ${{ needs.changes.outputs.harmony == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    env:
+      # Kotlin/Native release linking for ohosArm64 peaks well above the local-development heap.
+      GRADLE_OPTS: >-
+        "-Dorg.gradle.jvmargs=-Xms2g -Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED"
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7

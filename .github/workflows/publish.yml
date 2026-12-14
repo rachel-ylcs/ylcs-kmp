@@ -59,7 +59,7 @@ jobs:
         run: |
           bash ./gradlew -Prachel.native.compose=true -Prachel.harmony=false :native-compose:stageNativeRelease --no-configuration-cache --build-cache \
             --max-workers=${{ matrix.workers }} --stacktrace \
-            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process \
+            -Pkotlin.compiler.execution.strategy=in-process \
             -Prachel.adaptation.publish=true -Pkotlin.allowIncompleteKotlinArchivePublication=true \
             -Pkotlin.native.enableKlibsCrossCompilation=false
 

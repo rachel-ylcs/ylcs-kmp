@@ -57,6 +57,26 @@ runs:
           ./**/gradle-wrapper.properties
         cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
+    - name: Configure the CI Gradle heap
+      shell: bash
+      env:
+        # Standard GitHub runners provide 16 GB on Linux and Windows but only 7 GB on macOS arm64,
+        # so the macOS heap is kept well below what the larger runners can afford.
+        CI_JVMARGS: ${{ runner.os == 'macOS' && '-Xms1g -Xmx4g' || '-Xms2g -Xmx6g' }}
+        CI_METASPACE: ${{ runner.os == 'macOS' && '768m' || '1g' }}
+        # An unspecified Kotlin daemon heap inherits the Gradle heap, which doubles the footprint.
+        CI_KOTLIN_JVMARGS: ${{ runner.os == 'macOS' && '-Xmx2g' || '-Xmx4g' }}
+      run: |
+        # User-home properties override the local-development defaults in every build.
+        # This is the single CI size policy; setup-native only falls back to it when skipped.
+        gradle_user_home="${GRADLE_USER_HOME:-$HOME/.gradle}"
+        if [[ "$RUNNER_OS" == 'Windows' ]]; then
+          gradle_user_home="$(cygpath -u "$gradle_user_home")"
+        fi
+        mkdir -p "$gradle_user_home"
+        printf 'org.gradle.jvmargs=%s -XX:MaxMetaspaceSize=%s -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED\n' "$CI_JVMARGS" "$CI_METASPACE" >> "$gradle_user_home/gradle.properties"
+        printf 'kotlin.daemon.jvmargs=%s -XX:MaxMetaspaceSize=%s --enable-native-access=ALL-UNNAMED\n' "$CI_KOTLIN_JVMARGS" "$CI_METASPACE" >> "$gradle_user_home/gradle.properties"
+
     - name: Validate Gradle Wrapper
       uses: gradle/actions/wrapper-validation@v6
 

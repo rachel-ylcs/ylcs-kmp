@@ -117,7 +117,7 @@ jobs:
             arguments+=("-Pnative.ci.baseCatalog=$PWD/build/native-ci/base.versions.toml")
           fi
           bash ./gradlew -p build-logic --no-daemon --build-cache --max-workers=2 --console=plain \
-            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process \
+            '-Dorg.gradle.jvmargs=-Xms2g -Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED' -Pkotlin.compiler.execution.strategy=in-process \
             "${arguments[@]}" :repository-conventions:writeNativeCiInputs
           cat build-logic/repository-conventions/build/native-ci/inputs.properties >> "$GITHUB_OUTPUT"
 
@@ -179,7 +179,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           bash ./gradlew -p build-logic --no-daemon --build-cache --max-workers=${{ matrix.workers }} --stacktrace \
-            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process \
+            -Pkotlin.compiler.execution.strategy=in-process \
             :native-bridge:validatePlugins :public-plugin:validatePlugins
       - name: Verify project production, Maven KAR, bridge and Dokka
         run: |
