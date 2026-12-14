@@ -79,8 +79,9 @@ runs:
       shell: bash
       env:
         DISTRIBUTION_DIRECTORY: ${{ steps.distribution.outputs.directory }}
+        GRADLE_RETRY_LOG: build/gradle-wrapper.log
       run: |
-        bash ./gradlew --version
+        bash .github/scripts/gradle_retry.sh ./gradlew --version
         mkdir -p .gradle
         tar --exclude='*.lck' --exclude='*.part' -cf .gradle/ci-wrapper.tar -C "$DISTRIBUTION_DIRECTORY" .
 

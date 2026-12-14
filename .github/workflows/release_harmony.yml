@@ -38,8 +38,10 @@ jobs:
           tools-sha256: ${{ vars.HARMONY_COMMAND_LINE_TOOLS_SHA256 }}
 
       - name: Build
+        env:
+          GRADLE_RETRY_LOG: build/gradle-harmony.log
         run: |
-          bash ./gradlew -Prachel.native.compose=false -Prachel.harmony=true :ylcs-app:harmony-app:harmonyPublish \
+          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=true :ylcs-app:harmony-app:harmonyPublish \
             -Pharmony.runtimeOS=HarmonyOS -Pharmony.signRelease=false --no-daemon --build-cache --console=plain --max-workers=1
 
       - name: Upload

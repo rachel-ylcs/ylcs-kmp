@@ -59,14 +59,11 @@ jobs:
       - name: Test (Windows)
         id: windows-tests
         if: ${{ !inputs.web && runner.os == 'Windows' }}
-        shell: pwsh
+        shell: bash
         env:
           GRADLE_TASK: ylcs-module:build-tool:${{ inputs.task }}
-          TEST_LOG: build/test-report/gradle-${{ inputs.task }}.log
-        run: |
-          New-Item -ItemType Directory -Force build/test-report | Out-Null
-          ./gradlew "$env:GRADLE_TASK" '-Prachel.native.compose=${{ inputs.task == 'windowsTest' || inputs.task == 'linuxTest' || inputs.task == 'macosTest' }}' '-Prachel.harmony=false' --continue --console=plain --stacktrace 2>&1 | Tee-Object -FilePath $env:TEST_LOG
-          exit $LASTEXITCODE
+          GRADLE_RETRY_LOG: build/test-report/gradle-${{ inputs.task }}.log
+        run: bash .github/scripts/gradle_retry.sh ./gradlew "$GRADLE_TASK" '-Prachel.native.compose=${{ inputs.task == 'windowsTest' || inputs.task == 'linuxTest' || inputs.task == 'macosTest' }}' '-Prachel.harmony=false' --continue --console=plain --stacktrace
 
       - name: Test
         id: unix-tests
@@ -74,11 +71,8 @@ jobs:
         shell: bash
         env:
           GRADLE_TASK: ylcs-module:build-tool:${{ inputs.task }}
-          TEST_LOG: build/test-report/gradle-${{ inputs.task }}.log
-        run: |
-          mkdir -p build/test-report
-          set -o pipefail
-          ./gradlew "$GRADLE_TASK" '-Prachel.native.compose=${{ inputs.task == 'windowsTest' || inputs.task == 'linuxTest' || inputs.task == 'macosTest' }}' '-Prachel.harmony=false' --continue --console=plain --stacktrace 2>&1 | tee "$TEST_LOG"
+          GRADLE_RETRY_LOG: build/test-report/gradle-${{ inputs.task }}.log
+        run: bash .github/scripts/gradle_retry.sh ./gradlew "$GRADLE_TASK" '-Prachel.native.compose=${{ inputs.task == 'windowsTest' || inputs.task == 'linuxTest' || inputs.task == 'macosTest' }}' '-Prachel.harmony=false' --continue --console=plain --stacktrace
 
       - name: Test in Chrome
         id: browser-tests
@@ -86,13 +80,11 @@ jobs:
         shell: bash
         env:
           GRADLE_TASK: ylcs-module:build-tool:${{ inputs.task }}
-          TEST_LOG: build/test-report/gradle-${{ inputs.task }}.log
+          GRADLE_RETRY_LOG: build/test-report/gradle-${{ inputs.task }}.log
         # Some modules use headed Chrome; Xvfb also supports those tests in CI.
         run: |
-          mkdir -p build/test-report
-          set -o pipefail
           export CHROME_BIN="$(command -v google-chrome)"
-          xvfb-run --auto-servernum ./gradlew "$GRADLE_TASK" -Prachel.native.compose=false -Prachel.harmony=false -Prachel.web.test=true --continue --console=plain --stacktrace 2>&1 | tee "$TEST_LOG"
+          bash .github/scripts/gradle_retry.sh xvfb-run --auto-servernum ./gradlew "$GRADLE_TASK" -Prachel.native.compose=false -Prachel.harmony=false -Prachel.web.test=true --continue --console=plain --stacktrace
 
       - name: Summarize Tests
         if: ${{ always() }}

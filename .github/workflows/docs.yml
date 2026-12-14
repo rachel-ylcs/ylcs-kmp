@@ -24,9 +24,11 @@ jobs:
           android: 'true'
 
       - name: Build Web Examples
+        env:
+          GRADLE_RETRY_LOG: build/gradle-docs.log
         run: |
           mkdir -p ylcs-docs/docs/overrides
-          ./gradlew -Prachel.native.compose=false -Prachel.harmony=false :ylcs-app:gallery:galleryPublish :ylcs-app:modern-screen:modernScreenPublish \
+          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=false :ylcs-app:gallery:galleryPublish :ylcs-app:modern-screen:modernScreenPublish \
             --max-workers=2 --console=plain --stacktrace \
             '-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED' \
             -Pkotlin.compiler.execution.strategy=in-process
@@ -56,9 +58,11 @@ jobs:
           native-compose: 'true'
 
       - name: Build Dokka
+        env:
+          GRADLE_RETRY_LOG: build/gradle-docs.log
         run: |
           mkdir -p ylcs-docs/docs/overrides
-          ./gradlew -Prachel.native.compose=true -Prachel.harmony=false :ylcs-module:dokka:dokkaGeneratePublicationHtml \
+          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=true -Prachel.harmony=false :ylcs-module:dokka:dokkaGeneratePublicationHtml \
             -Prachel.dokka=true --max-workers=1 --console=plain --stacktrace
 
       - name: Upload API Documentation

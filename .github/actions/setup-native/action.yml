@@ -44,8 +44,10 @@ runs:
     - name: Resolve Native cache inputs
       id: inputs
       shell: bash
+      env:
+        GRADLE_RETRY_LOG: build/gradle-native.log
       run: |
-        bash ./gradlew -p build-logic --no-daemon --max-workers=2 --console=plain \
+        bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic --no-daemon --max-workers=2 --console=plain \
           -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process \
           :repository-conventions:writeNativeCiInputs
         cat build-logic/repository-conventions/build/native-ci/inputs.properties >> "$GITHUB_OUTPUT"
@@ -103,8 +105,10 @@ runs:
     - name: Prepare the selected Native sources
       id: prepare
       shell: bash
+      env:
+        GRADLE_RETRY_LOG: build/gradle-native.log
       run: |
-        bash ./gradlew -p build-logic --no-daemon --max-workers=2 --stacktrace \
+        bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic --no-daemon --max-workers=2 --stacktrace \
           -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process \
           :repository-conventions:prepareNativeSources
         printf 'generation=%s\n' "$(jq -er '.directory' vendor/native-compose/current.json)" >> "$GITHUB_OUTPUT"

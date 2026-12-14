@@ -116,7 +116,7 @@ jobs:
             git show "${BASE_REFERENCE}:libs.versions.toml" > build/native-ci/base.versions.toml
             arguments+=("-Pnative.ci.baseCatalog=$PWD/build/native-ci/base.versions.toml")
           fi
-          bash ./gradlew -p build-logic --no-daemon --build-cache --max-workers=2 --console=plain \
+          GRADLE_RETRY_LOG=build/gradle-native.log bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic --no-daemon --build-cache --max-workers=2 --console=plain \
             '-Dorg.gradle.jvmargs=-Xms2g -Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED' -Pkotlin.compiler.execution.strategy=in-process \
             "${arguments[@]}" :repository-conventions:writeNativeCiInputs
           cat build-logic/repository-conventions/build/native-ci/inputs.properties >> "$GITHUB_OUTPUT"
@@ -178,11 +178,13 @@ jobs:
       - name: Validate Gradle plugin declarations
         if: runner.os == 'Linux'
         run: |
-          bash ./gradlew -p build-logic --no-daemon --build-cache --max-workers=${{ matrix.workers }} --stacktrace \
+          GRADLE_RETRY_LOG=build/gradle-native.log bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic --no-daemon --build-cache --max-workers=${{ matrix.workers }} --stacktrace \
             -Pkotlin.compiler.execution.strategy=in-process \
             :native-bridge:validatePlugins :public-plugin:validatePlugins
       - name: Verify project production, Maven KAR, bridge and Dokka
+        env:
+          GRADLE_RETRY_LOG: build/gradle-native.log
         run: |
           args=(-Prachel.native.compose=true -Prachel.harmony=false -p build-logic/verification/kar -Pkar.platform=native "-Pkar.run=ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${NATIVE_TARGET}" --no-daemon --build-cache --console=plain --max-workers=${{ matrix.workers }})
-          bash ./gradlew "${args[@]}" -Pkar.role=producer :maven-producer:stageKarProbe
-          bash ./gradlew "${args[@]}" -Pkar.role=consumer :global-consumer:verifyKar :dokka-producer:verifyDokka
+          bash .github/scripts/gradle_retry.sh ./gradlew "${args[@]}" -Pkar.role=producer :maven-producer:stageKarProbe
+          bash .github/scripts/gradle_retry.sh ./gradlew "${args[@]}" -Pkar.role=consumer :global-consumer:verifyKar :dokka-producer:verifyDokka

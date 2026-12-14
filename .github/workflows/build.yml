@@ -276,6 +276,8 @@ jobs:
           application-cache: 'true'
 
       - name: Compile and link the OpenHarmony ARM64 debug application
+        env:
+          GRADLE_RETRY_LOG: build/gradle-harmony.log
         run: |
-          bash ./gradlew -Prachel.native.compose=false -Prachel.harmony=true :ylcs-app:harmony-app:linkDebugSharedOhosArm64 \
+          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=true :ylcs-app:harmony-app:linkDebugSharedOhosArm64 \
             --no-daemon --build-cache --console=plain --max-workers=2

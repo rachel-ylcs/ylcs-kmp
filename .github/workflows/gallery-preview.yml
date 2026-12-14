@@ -59,11 +59,11 @@ jobs:
       # Compile synchronously before installing or starting any screenshot tools.
       - name: Compile Gallery
         shell: bash
+        env:
+          GRADLE_RETRY_LOG: build/gallery-preview/compile.log
         run: |
           mkdir -p build/gallery-preview
-          set -o pipefail
-          ./gradlew -Prachel.native.compose=false -Prachel.harmony=false :ylcs-app:gallery:compileKotlinDesktop --no-daemon --build-cache --max-workers=2 --console=plain \
-            2>&1 | tee build/gallery-preview/compile.log
+          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=false :ylcs-app:gallery:compileKotlinDesktop --no-daemon --build-cache --max-workers=2 --console=plain
 
       - name: Setup Python
         uses: actions/setup-python@v7

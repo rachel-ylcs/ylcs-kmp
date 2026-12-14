@@ -72,7 +72,9 @@ runs:
       key: ohos-sdk-v2-linux-x64-${{ hashFiles('open-harmony/upstream/sdk.properties', 'build-logic/repository-conventions/src/main/kotlin/love/yinlin/repository/openharmony/InstallHarmonySdk.kt') }}
   - name: Install the pinned Native SDK
     shell: bash
-    run: bash ./gradlew -p open-harmony installNativeSdk -Prachel.native.compose=false -Prachel.harmony=true --no-daemon --console=plain --max-workers=1
+    env:
+      GRADLE_RETRY_LOG: build/gradle-harmony.log
+    run: bash .github/scripts/gradle_retry.sh ./gradlew -p open-harmony installNativeSdk -Prachel.native.compose=false -Prachel.harmony=true --no-daemon --console=plain --max-workers=1
   - uses: actions/cache/save@v6
     if: steps.sdk-cache.outputs.cache-hit != 'true'
     with:
@@ -104,7 +106,9 @@ runs:
       restore-keys: ohos-upstream-gradle-v1-linux-x64-
   - name: Prepare the Kotlin/Native distribution
     shell: bash
-    run: bash ./gradlew -p open-harmony prepareToolchain -Prachel.native.compose=false -Prachel.harmony=true --no-daemon --console=plain --max-workers=2
+    env:
+      GRADLE_RETRY_LOG: build/gradle-harmony.log
+    run: bash .github/scripts/gradle_retry.sh ./gradlew -p open-harmony prepareToolchain -Prachel.native.compose=false -Prachel.harmony=true --no-daemon --console=plain --max-workers=2
   - uses: actions/cache/save@v6
     if: steps.toolchain-cache.outputs.cache-hit != 'true'
     with:

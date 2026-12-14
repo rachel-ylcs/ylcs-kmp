@@ -57,7 +57,7 @@ jobs:
 
       - name: Stage owned host KAR fragments
         run: |
-          bash ./gradlew -Prachel.native.compose=true -Prachel.harmony=false :native-compose:stageNativeRelease --no-configuration-cache --build-cache \
+          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=true -Prachel.harmony=false :native-compose:stageNativeRelease --no-configuration-cache --build-cache \
             --max-workers=${{ matrix.workers }} --stacktrace \
             -Pkotlin.compiler.execution.strategy=in-process \
             -Prachel.adaptation.publish=true -Pkotlin.allowIncompleteKotlinArchivePublication=true \
@@ -73,7 +73,7 @@ jobs:
       - name: Build Windows Native Libraries
         if: runner.os == 'Windows'
         run: |
-          bash ./gradlew -Prachel.native.compose=false -Prachel.harmony=false \
+          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=false \
             :ylcs-module:compose:components:media:buildWindowsNative \
             :ylcs-module:compose:components:webview:buildWindowsNative \
             --no-configuration-cache --build-cache --max-workers=${{ matrix.workers }}
@@ -114,7 +114,7 @@ jobs:
       - name: Compile Picker and its private SDL library
         shell: bash
         run: |
-          bash ./gradlew -Prachel.native.compose=false -Prachel.harmony=false \
+          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=false \
             :ylcs-module:foundation:picker:build${{ matrix.target }}Native \
             --no-configuration-cache --max-workers=2
       - uses: actions/upload-artifact@v7
@@ -146,7 +146,7 @@ jobs:
           path: ylcs-module/foundation/picker/build/nativeCpp
       - name: Stage the framework archive
         run: |
-          bash ./gradlew -Prachel.native.compose=true -Prachel.harmony=false publishKotlinMultiplatformPublicationToFrameworkBaseRepository \
+          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=true -Prachel.harmony=false publishKotlinMultiplatformPublicationToFrameworkBaseRepository \
             -Prachel.adaptation.publish=true "-Padaptation.framework.baseRepository=$PWD/vendor/release/framework-base" \
             --no-configuration-cache --build-cache --max-workers=1 \
             -x :ylcs-module:foundation:picker:buildWindowsNative \
@@ -165,10 +165,10 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-open-harmony
       - name: Prepare the framework's OpenHarmony dependencies
-        run: bash ./gradlew -Prachel.native.compose=false -Prachel.harmony=true -p open-harmony syncUpstream --no-daemon --build-cache --max-workers=2
+        run: bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=true -p open-harmony syncUpstream --no-daemon --build-cache --max-workers=2
       - name: Stage the OpenHarmony pieces
         run: |
-          bash ./gradlew -Prachel.native.compose=false -Prachel.harmony=true -p gradle/harmony publishHarmonyFrameworkFragments \
+          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=true -p gradle/harmony publishHarmonyFrameworkFragments \
             -Prachel.adaptation.publish=true -Prachel.adaptation.framework.fragment=true -x dokkaGeneratePublicationHtml \
             --no-daemon --build-cache --console=plain --max-workers=1
       - uses: actions/upload-artifact@v7
@@ -238,7 +238,7 @@ jobs:
 
       - name: Assemble and verify the complete three-target Native KARs
         run: |
-          bash ./gradlew -p build-logic :kar-release:mergeKarRepository \
+          bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic :kar-release:mergeKarRepository \
             --no-configuration-cache --build-cache --max-workers=1 --stacktrace \
             "-Padaptation.kar.fragments=$PWD/vendor/release/hosts/adaptation-native-kar-mingw_x64,$PWD/vendor/release/hosts/adaptation-native-kar-linux_x64,$PWD/vendor/release/hosts/adaptation-native-kar-macos_arm64" \
             -Padaptation.kar.targets=mingwX64:mingw_x64,linuxX64:linux_x64,macosArm64:macos_arm64 \
@@ -246,19 +246,19 @@ jobs:
 
       - name: Verify the publication importer using a local Maven repository
         run: |
-          bash ./gradlew -p build-logic :repository-conventions:publishAllPublicationsToReleaseVerificationRepository \
+          bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic :repository-conventions:publishAllPublicationsToReleaseVerificationRepository \
             "-Padaptation.publishing.repositories=$PWD/vendor/release/native,$PWD/vendor/release/harmony" \
             --no-configuration-cache --build-cache --max-workers=1
 
       - name: Compile against the assembled Native Maven repository
         run: |
-          bash ./gradlew -p build-logic/verification/kar -Prachel.native.compose=true -Prachel.harmony=false :global-consumer:verifyReleaseKar \
+          bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic/verification/kar -Prachel.native.compose=true -Prachel.harmony=false :global-consumer:verifyReleaseKar \
             -Pkar.platform=native -Pkar.role=release "-Pkar.run=publish-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
             "-Pkar.releaseRepository=$PWD/vendor/release/native" --no-configuration-cache --build-cache --max-workers=1
 
       - name: Assemble framework archives with their OpenHarmony variants
         run: |
-          bash ./gradlew -p build-logic :kar-release:mergeFrameworkKarRepository --no-daemon --max-workers=1 \
+          bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic :kar-release:mergeFrameworkKarRepository --no-daemon --max-workers=1 \
             "-Padaptation.framework.base=$PWD/vendor/release/framework-base" \
             "-Padaptation.framework.harmony=$PWD/vendor/release/framework-harmony" \
             "-Padaptation.framework.output=$PWD/vendor/release/framework-complete"
@@ -272,7 +272,7 @@ jobs:
           ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.GPG_KEY_CONTENTS }}
         run: |
-          bash ./gradlew -p build-logic \
+          bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic \
             :repository-conventions:publishToMavenCentral \
             :native-bridge:publishToMavenCentral \
             :harmony-bridge:publishToMavenCentral \
@@ -294,7 +294,7 @@ jobs:
         run: |
           test -s ylcs-module/compose/components/media/build/nativeCpp/windows/lib/librachel_audio.a
           test -s ylcs-module/compose/components/webview/build/nativeCpp/windows/lib/librachel_webview.a
-          bash ./gradlew -Prachel.native.compose=true -Prachel.harmony=false publishToMavenCentral --no-configuration-cache -Prachel.adaptation.publish=true \
+          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=true -Prachel.harmony=false publishToMavenCentral --no-configuration-cache -Prachel.adaptation.publish=true \
             "-Padaptation.framework.complete=$PWD/vendor/release/framework-complete" \
             -x :ylcs-module:compose:components:media:buildWindowsNative \
             -x :ylcs-module:compose:components:webview:buildWindowsNative \

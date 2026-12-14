@@ -66,9 +66,11 @@ jobs:
         uses: ./.github/actions/setup-build
 
       - name: Run Benchmark
+        env:
+          GRADLE_RETRY_LOG: build/benchmark-timing/gradle-${{ matrix.slug }}.log
         run: |
           start=$(date +%s)
-          ./gradlew ":ylcs-module:benchmark:${{ matrix.task }}" "-Prachel.native.compose=false" "-Prachel.harmony=false" --console=plain --stacktrace || status=$?
+          bash .github/scripts/gradle_retry.sh ./gradlew ":ylcs-module:benchmark:${{ matrix.task }}" "-Prachel.native.compose=false" "-Prachel.harmony=false" --console=plain --stacktrace || status=$?
           end=$(date +%s)
           mkdir -p build/benchmark-timing
           printf '{"target": "%s", "seconds": %s}\n' "${{ matrix.slug }}" "$((end - start))" > "build/benchmark-timing/${{ matrix.slug }}.timing.json"
