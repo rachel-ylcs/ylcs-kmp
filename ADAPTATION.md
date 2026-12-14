@@ -133,78 +133,6 @@ SDK 通过 `repository.rachel.harmony` 配置，当前共享配置位于 [SDK �
 
 从仓库根目录运行 Gradle。Windows 使用 `gradlew.bat`，其他系统使用 `./gradlew`。
 
-| 用途 | Gradle 任务 |
-| --- | --- |
-| 编译单个库 | `:ylcs-module:core:compileKotlinOhosArm64` |
-| 汇总鸿蒙 API 文档 | `-p open-harmony generateHarmonyDokka`，输出到 `ylcs-docs/docs/overrides/dokka/harmony/` |
-| 编译并链接应用的 ARM64 共享库 | `:ylcs-app:harmony-app:linkDebugSharedOhosArm64` 或 `:ylcs-app:harmony-app:linkReleaseSharedOhosArm64` |
-| 生成 DevEco 工程配置并准备原生库、桥接源码和资源 | `:ylcs-app:harmony-app:prepareDevEcoProject` |
-| 生成无签名 HAP | `:ylcs-app:harmony-app:assembleOhosArm64Debug` 或 `:ylcs-app:harmony-app:assembleOhosArm64Release` |
-| 在已连接的鸿蒙设备上安装并启动应用 | `:ylcs-app:harmony-app:runOhosArm64Debug` 或 `:ylcs-app:harmony-app:runOhosArm64Release` |
-| 使用指定的开发或发布凭据生成签名 HAP | `:ylcs-app:harmony-app:signOhosArm64Debug` 或 `:ylcs-app:harmony-app:signOhosArm64Release` |
-| 将已签名 Release HAP 复制到 `outputs/` | `:ylcs-app:harmony-app:harmonyPublish -Pharmony.signRelease=true` |
-| 在宿主机上运行共享逻辑的单元测试 | `:ylcs-module:core:harmonyHostTest` |
-
-首次使用 DevEco Studio 时，先运行 `:ylcs-app:harmony-app:prepareDevEcoProject`，再打开 [`ylcs-app/harmony-app/hap`](ylcs-app/harmony-app/hap/)。DevEco 构建前会自动调用该任务，按当前构建模式更新工程配置、Kotlin 原生库和 Compose 资源。应用自有的 ArkTS、Ability、图标和 N-API 桥接源码仍在该目录。Gradle 和 CI 在构建目录生成相同结构的暂存工程。DevEco 写入本地生成工程的签名设置保留在本机，Gradle 的打包流程使用独立的签名任务。
-
-在根 `settings.gradle.kts` 的 `repository.rachel.harmony` 块中设置 `namespace` 和 SDK 配置，在根 `libs.versions.toml` 中维护版本。应用显示名称、设备类型、权限、页面和深层链接由 `ylcs-app/harmony-app/build.gradle.kts` 的 `harmonyApplication` DSL 配置。Gradle 根据这些设置生成应用清单、模块清单、资源表、构建配置和 OHPM 包描述。桌面图标和 `rachel://yinlin.love/` 链接均由 `EntryAbility` 接收，链接会交给 Kotlin 的公共路由。
-
-Gradle 根据 Harmony SDK 配置自动查找系统安装或 `vendor/open-harmony/` 下的 SDK，打包时将 DevEco SDK 路径传给 Hvigor。直接打开工程时，DevEco Studio 使用 IDE 配置的 SDK。HAP 工程无需维护 `local.properties`。
-
-#### 鸿蒙 Compose 入口
-
-- **由 Rachel 管理应用。** 依赖 `compose:app`，在 Kotlin 实现 `PlatformApplication.Content()`，在 `HarmonyNativeModule.install` 的作用域中调用 `installComposeApplication(exports, ::MyApplication)` 注册应用工厂。应用的 ArkTS `EntryAbility` 继承 [`ComposeAbility`](ylcs-module/compose/app/src/harmonyMain/arkts/ComposeAbility.ets)，使用该入口导出的 `ComposeApplicationBridge`。第一次绑定 Ability 时，框架用 AbilityKit 的 `ApplicationContext` 创建进程唯一的应用实例及其服务池。应用负责 Compose 主表面、窗口和当前 Ability 的会话。每次 Ability 创建时，框架绑定当前 `UIAbilityContext` 并运行 `initPoolLater()`。Ability 销毁时调用 `destroyPoolBefore()`、释放界面并解绑。进程级服务池由应用在主 ArkTS 环境退出时清理。仓库内的 HAP 工程直接依赖 `compose:app` 时，打包和 DevEco 准备任务会复制这份 ArkTS 基类。
-- **嵌入现有 ArkTS 页面。** 依赖 `compose:core`，在现有 ArkTS 页面创建 `XComponentType.SURFACE`，通过 `libraryname` 指向工程自己的 Node-API 模块。在该模块的 `HarmonyNativeModule.install` 作用域中调用 `surface.register(this, exports)`。构造渲染宿主时传入 `PlatformContextProvider(PlatformContext(reference))` 和 Compose 内容。页面自行转发前后台、窗口 ID 和表面在窗口中的像素偏移，需要时调用 `dispatchBack()` 并在宿主释放时调用 `close()`。表面层会把 Provider 安装到 `LocalPlatformContext`。
-
-两种入口都可以通过 `PlatformContext` 访问应用沙箱。独立入口如果需要系统 Picker 等依赖 UIAbility 的服务，在 ArkTS 主线程把 `this.context` 通过 Node-API 传给 `provider.bindAbility(this, context)`，并在对应 Ability 销毁时调用 `provider.unbindAbility(binding)`。复合页面的 ArkTS 控件和生命周期由其原有 Ability 维护，也可以从 `onMemoryLevel` 调用 `surface.notifyMemoryPressure()`，让 Blur 释放缓存。
-
-通过 `ComposeAbility` 接入的应用可以用 `PlatformApplication.openWindow` 打开 `ApplicationWindow`。窗口的 `Window` 实现调用 `HarmonyWindow`，业务内容写在 `Content`。框架为每个子窗口创建独立的 Compose 表面，并随 WindowStage 释放。HAP 入口只需完成一次窗口桥注册并声明承载 XComponent 的子窗口页面，示例使用 `pages/RachelWindow`。这个 API 的窗口范围是当前应用。
-
-#### 鸿蒙 Lottie、扫码和 WebView
-
-- **Lottie** 直接使用公共的 Compose API。鸿蒙和其他 Skiko 平台共用动画渲染实现。
-- **扫码** 使用具备 Scan Kit 的 HarmonyOS 设备。在应用的 Node-API 初始化函数调用 `installHarmonyQrcodeScanner(this, exports)`。在 ArkTS 入口导入 `HarmonyQrcodeScanKit`，调用原生导出的 `bindQrcodeScanKit(new HarmonyQrcodeScanKit())`。`QrcodeScanner` 使用系统扫码页面，传入的 `onData` 仍用于从图片识别。扫码需要当前 UIAbility 的 Context。
-- **PlatformView** 通过 `PlatformViewHost` 管理鸿蒙原生组件的挂载、更新和释放。鸿蒙组件实现 `HarmonyPlatformView`，接收 Compose 提供的布局和可见区域（VP），ArkTS 侧可通过 `HarmonyPlatformViewOverlay` 将 `ComponentContent` 挂载到当前窗口。ArkUI 负责组件区域内的触摸和输入焦点。嵌入组件位于 XComponent 上方，裁剪采用矩形边界。
-- **WebView** 在应用的 Node-API 初始化函数调用 `installHarmonyWebViewHost(this, exports)`。主窗口和子窗口创建 `new HarmonyWebViewOverlay(uiContext, surfaceOffset)`，用 XComponent 的 ID 调用 `bindWebViewHost(surfaceId, overlay)`。`surfaceOffset` 返回 XComponent 左上角在窗口中的 VP 坐标。页面退出时调用 `unbindWebViewHost(surfaceId, overlay)` 并关闭 overlay。前台 `WebView` 通过 `PlatformViewHost` 嵌入当前窗口。鸿蒙的 `HeadlessWebView` 是空实现。加载网络页面时，在应用的 `module.json5` 声明 `ohos.permission.INTERNET`。
-
-仓库内的 HAP 工程直接依赖对应模块时，打包和 DevEco 准备任务会把 ArkTS 文件放到 `entry/src/main/ets/rachel`。银临茶舍启动时注册 Scan Kit。应用的原生模块类型声明需要与各绑定函数的参数一致。
-
-#### 鸿蒙媒体播放
-
-音效、音频、音乐和视频走系统原生 AVPlayer，业务模块可以直接使用现有的 `SoundPlayer`、`buildAudioPlayer`、`buildMusicPlayer` 和 `buildVideoController`。音乐队列、切歌和播放模式复用 `CommonMusicPlayer`。视频解码后的画面进入 Compose 画布，并使用现有播放器控件。播放网络媒体时，在 HAP 的 `module.json5` 声明 `ohos.permission.INTERNET`。前台播放无需添加 ArkTS 媒体宿主。后台长时任务和系统媒体中心由应用的 AVSession 集成管理。
-
-部署前先在 DevEco Studio 中准备好 ARM64 设备，并用 `hdc list targets -v` 查连接标识。可在根 `settings.gradle.kts` 的 `repository { rachel { harmony { ... } } }` 内设置 `deviceTarget`。命令行 `-Pharmony.target=<连接标识>` 可覆盖这个值。未指定目标时，只有一个在线设备才会自动选中。运行任务将已签名的 HAP 覆盖安装并启动应用。打包使用 DevEco Command Line Tools，可通过 `DEVECO_COMMAND_LINE_TOOLS_HOME` 指向安装目录。已启用 Desktop 和 Harmony 的模块可以在 `src/harmonyHostTest/kotlin` 添加宿主 JVM 测试，任务也运行原有 Desktop 的公共测试集。鸿蒙专用 `actual`、cinterop 和 ARM64 运行时行为需要在鸿蒙环境验证。
-
-平台任务将 Debug 和 Release HAP 写入 `gradle/harmony/build/`。部署任务使用对应模式的签名。`harmonyPublish` 根据发布签名配置选择 Release HAP，并将其复制到 `outputs/`，文件名为 `[HarmonyOS]银临茶舍<版本号>.hap`。GitHub 打包流程使用 `-Pharmony.runtimeOS=HarmonyOS -Pharmony.signRelease=false`，直接上传该任务生成的无签名 HAP。
-
-银临茶舍的 HAP 在归档中压缩原生库，设备安装时将它们解压。Gradle 打包剥离打包副本中的调试符号，原始链接产物继续可用于符号化。DevEco Studio 的 Debug 准备任务保留调试符号，供本地原生调试使用。应用的 Kotlin/Native 共享库使用 RELR 压缩动态重定位记录。 [原生库打包配置](https://developer.huawei.com/consumer/en/doc/HarmonyOS-Guides/module-configuration-file/) · [华为 Native 优化指南](https://developer.huawei.com/consumer/en/doc/HarmonyOS-Guides/system-memory-manage-and-optimization/)
-
-华为 HarmonyOS 调试签名可以在 DevEco Studio 选择 **Build → Generate Key and CSR**，生成自己的 `.p12` 私钥库和 `.csr` 请求。在 AppGallery Connect 申请对应的 `.cer` 证书及 `.p7b` Profile。调试 Profile 需要覆盖设备 UDID，并与包名和调试证书匹配。通过受信渠道分发时应选用对应的发布证书和 Profile。仓库的签名任务从环境变量读取 `HARMONY_DEBUG_` 或 `HARMONY_RELEASE_` 前缀加 `KEYSTORE`、`CERTIFICATE`、`PROFILE`、`KEY_ALIAS`、`STORE_PASSWORD`、`KEY_PASSWORD`。签名文件可保存在仓库外，前三项填文件绝对路径。 [华为手动签名文档](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-signing-manual/)
-
-`harmony-app` 面向 HarmonyOS 手机。本地和 CI 打包均使用包含 `@kit.ScanKit` 的华为 DevEco SDK，产品的编译版本取自该 SDK 的平台版本。签名验收需要使用与包名匹配的证书、Profile 和真机。提交到 AppGallery Connect 时按平台要求准备 APP Pack 和商店材料。 [鸿蒙模块配置](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/module-configuration-file/) · [AppGallery 发布准备](https://developer.huawei.com/consumer/en/doc/app/agc-help-release-app-prepare-0000002306311921/)
-
-本地 Gradle 签名默认查找 `ylcs-app/config/secret/harmonyKey.p12`，调试和发布材料分别为 `harmonyDebug.cer`、`harmonyDebug.p7b` 和 `harmonyRelease.cer`、`harmonyRelease.p7b`。环境变量可以覆盖文件位置，别名和密码继续通过环境变量传递。DevEco Studio 的手动签名可选择同一个密钥库。DevEco 写入的密文密码使用密钥库旁的 `material` 目录解密，使用该配置时需保留此目录。
-
-`prepareDevEcoProject` 使用仓库配置的 Native SDK 生成原生库和桥接文件，DevEco Studio 使用其 HarmonyOS SDK 编译 ArkTS 并打包。
-
-GitHub 的 `build.yml` 只需要鸿蒙 Native SDK 来链接 Debug 共享库。`release_harmony.yml` 打包需要另外设置仓库变量 `HARMONY_COMMAND_LINE_TOOLS_URL` 和 `HARMONY_COMMAND_LINE_TOOLS_SHA256`，指向包含同 API 级别 HarmonyOS SDK 和 Scan Kit 的官方 DevEco Linux Command Line Tools 归档及散列。
-
-工具链准备完成后，根工程的 IDEA Sync 会把 `gradle/harmony` 作为 included build 导入。该构建用真实 `ohosArm64` 编译模型提供自有模块的 `harmonyMain`、`harmonyTest` 和第三方适配源码。也可以在独立窗口导入 `gradle/harmony`。只查看第三方适配时可以使用 `open-harmony/workspace`。自有模块的鸿蒙源码分析、ARM64 编译和 HAP 打包都依赖该工具链。
-
-Windows、Linux 和 macOS 的桌面 Native 目标由根工程配置，根工程的 Native Compose 桥为它们选择移植工件。`gradle/harmony` 中的自有模块跳过这三个目标的注册和桌面 Native 打包配置。
-
-`gradle/harmony` 从声明 `harmonyTarget` 的模块出发，递归纳入构建脚本引用的自有项目。JVM 等其他已注册目标使用这些项目的真实变体。鸿蒙编译和发布任务仍以声明 `harmonyTarget` 的模块为入口。
-
-作为 included build 同步时，鸿蒙工作区自有项目的 IDEA 模块级内容根放在 `gradle/harmony/.gradle/idea-content-roots/`。根工程保留原模块目录，IDEA 仍从原路径导入各 Kotlin 源集，包括 `harmonyMain` 和 `harmonyTest`。
-
-自有模块中的 Android Gradle Plugin 从当前构建查找 Android SDK。`gradle/harmony` 未配置 SDK 时，会从根 `local.properties` 读取 `sdk.dir`，写入本工作区忽略提交的 `local.properties`。已有的工作区 SDK 配置优先。
-
-Windows 上，IDEA 导入模型把包含前置声明的 Native `.klib` 归档指向各构建 `.gradle/rachel/ide-klibs` 中的解包副本，避免 IDEA 把归档文件当作生成目录。OHOS 平台库和 cinterop 的符号信息来自真实 KLIB，编译和发布继续使用原工件。
-
-### 使用上游实现的 AndroidX 工件
-
-适配目录只收录需要本仓库维护的源码或补丁。Harmony 构建会从版本目录选定的 AndroidX Native 源码重新编译 Annotation、Graphics Shapes、Window Core、Runtime、Lifecycle、SavedState、Navigation Event 和 Navigation 3 Runtime。Collection 的互斥锁和 Lifecycle Runtime 的生命周期接线由 `ylcs-adaptation/` 提供。Navigation 3 UI 使用 JetBrains Compose 上游坐标，其鸿蒙实现也在适配目录中维护。
-
 ### 模块直接引用上游源码
 
 在启用 Rachel 仓库约定的模块中，用 `upstreamSource("sdl")` 取得由根版本目录选定并准备好的 SDL3 源码。原始归档缓存在 `vendor/upstream/`，Picker 和 Native Compose 使用同一个 `vendor/native-compose/g/<hash>/sdl/source`。以后接入其他上游源码时，在构建逻辑中集中登记同步配方，消费模块仍通过同一个 DSL 按名称获取。
@@ -259,21 +187,3 @@ Maven 验证使用独立仓库和解析配置，分别核对项目替换与 Mave
 发布工作流还用独立的 `global-consumer:verifyReleaseKar` 编译真实 Compose Material API。该工程从已验证的完整 Maven 仓库解析 Gradle Module Metadata，检查桥插件选中的发布坐标、目标变体及提取出的 KLIB。签名上传在这项验收通过后执行。
 
 OpenHarmony 发布暂存先生成真实的 Dokka HTML 文档 JAR。正式 Maven 导入会检查其索引。文档流水线也从相同的源集模型生成独立的鸿蒙 API 参考。
-
-### 本地运行四工程验证
-
-四工程验证由 [build-logic/verification/kar](build-logic/verification/kar/) 编排，平台源码位于各自的 `verification/`。每次选择一个新的运行标识。生产者和消费方分别启动 Gradle，消费侧只包含 `local-producer`、`global-consumer` 和 `dokka-producer`。本地仓库和构建结果位于 `vendor/kar-verification/<运行标识>/<平台>/`。
-
-```powershell
-$karRun = Get-Date -Format 'yyyyMMdd-HHmmss'
-foreach ($platform in 'native', 'harmony') {
-    .\gradlew.bat -p build-logic/verification/kar "-Pkar.run=$karRun" "-Pkar.platform=$platform" "-Pkar.role=producer" :maven-producer:stageKarProbe
-    if ($LASTEXITCODE -ne 0) { throw "KAR publication failed on $platform" }
-    .\gradlew.bat -p build-logic/verification/kar "-Pkar.run=$karRun" "-Pkar.platform=$platform" "-Pkar.role=consumer" :global-consumer:verifyKar :dokka-producer:verifyDokka
-    if ($LASTEXITCODE -ne 0) { throw "KAR consumption failed on $platform" }
-}
-```
-
-桌面探针运行当前宿主的可执行文件，鸿蒙探针链接 ARM64 共享库。两边都检查独立 Maven 组件、目标变体、归档引用、KGP 提取的 KLIB 和 IDE 依赖报告。鸿蒙还检查生产者的 POSIX cinterop KLIB。
-
-构建和发行验证结果记在本地 `vendor/PROCESS.md`。对需要多个宿主的工件，按同一个版本输入收集各宿主的 KLIB、cinterop 和资源，再组装唯一的根归档及变体元数据。最终验收覆盖缺目标、重复变体和版本输入不一致时拒绝发布。

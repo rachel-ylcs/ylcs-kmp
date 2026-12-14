@@ -43,19 +43,26 @@ class ArtifactExports internal constructor(private val project: Project) {
         }
         return project.tasks.register<ArtifactZip>(taskName) {
             this.description = description
-            val distributionSpec = from(source) {
-                into(archiveRoot)
-                exclude(excludes)
-            }
             if (omitEmptyComposeResourceDirectories) {
                 // Keep unrelated empty distribution directories; filter only the Compose resources subtree.
+                // Both exclusions must stay on the child specs: an exclude() called on the task itself also
+                // filters the resources re-added below, which silently dropped them from the archive.
                 val composeResourcePatterns = arrayOf("**/composeResources", "**/composeResources/**")
-                distributionSpec.exclude(*composeResourcePatterns)
+                from(source) {
+                    into(archiveRoot)
+                    exclude(excludes)
+                    exclude(*composeResourcePatterns)
+                }
                 from(source) {
                     into(archiveRoot)
                     include(*composeResourcePatterns)
                     exclude(excludes)
                     includeEmptyDirs = false
+                }
+            } else {
+                from(source) {
+                    into(archiveRoot)
+                    exclude(excludes)
                 }
             }
             destinationDirectory.set(destination)
