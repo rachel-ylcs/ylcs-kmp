@@ -44,6 +44,14 @@ val releaseRepository = if (role == "release") {
     repository
 }
 else null
+val frameworkRepository = if (role == "release" && platform == "harmony") {
+    val path = providers.gradleProperty("kar.frameworkRepository").orNull
+    requireNotNull(path) { "Set -Pkar.frameworkRepository to the assembled framework Maven repository" }
+    repositoryRoot.resolve(path).canonicalFile.also {
+        require(it.isDirectory) { "Missing assembled framework Maven repository: $it" }
+    }
+}
+else null
 val extras = gradle.extensions.extraProperties
 extras.set("kar.platform", platform)
 extras.set("kar.kotlin", version("kotlin"))
@@ -80,6 +88,17 @@ dependencyResolutionManagement {
                     }
                 }
                 filter { includeGroupByRegex("love\\.yinlin\\.adaptation\\.$platform\\..+") }
+            }
+            if (frameworkRepository != null) {
+                exclusiveContent {
+                    forRepository {
+                        maven {
+                            url = uri(frameworkRepository)
+                            metadataSources { gradleMetadata() }
+                        }
+                    }
+                    filter { includeModule("love.yinlin.platform.native.harmony", "core") }
+                }
             }
             google()
         }

@@ -79,15 +79,7 @@ jobs:
             "-Padaptation.kar.fragments=$PWD/$(dirname "${repositories[0]}")" \
             -Padaptation.kar.targets=ohosArm64:ohos_arm64 \
             "-Padaptation.kar.destination=$PWD/vendor/release/harmony"
-      - name: Compile against the assembled OpenHarmony Maven repository
-        if: inputs.stage-release
-        env:
-          GRADLE_RETRY_LOG: build/gradle-harmony.log
-        run: |
-          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=true -p build-logic/verification/kar :global-consumer:verifyReleaseKar \
-            -Pkar.platform=harmony -Pkar.role=release "-Pkar.run=publish-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
-            "-Pkar.releaseRepository=$PWD/vendor/release/harmony" --no-configuration-cache --build-cache --max-workers=1
-      - name: Upload verified OpenHarmony KARs
+      - name: Upload assembled OpenHarmony KARs
         if: inputs.stage-release
         uses: actions/upload-artifact@v7
         with:

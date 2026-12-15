@@ -158,8 +158,8 @@ jobs:
           if-no-files-found: error
 
   framework-harmony:
-    name: Stage framework OpenHarmony variants
-    needs: harmony-libraries
+    name: Assemble framework KARs and verify OpenHarmony Maven consumption
+    needs: [harmony-libraries, framework-base]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -171,10 +171,34 @@ jobs:
           bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=true -p gradle/harmony publishHarmonyFrameworkFragments \
             -Prachel.adaptation.publish=true -Prachel.adaptation.framework.fragment=true -x dokkaGeneratePublicationHtml \
             --no-daemon --build-cache --console=plain --max-workers=1
+      - name: Download assembled OpenHarmony KARs
+        uses: actions/download-artifact@v8
+        with:
+          name: adaptation-harmony-kar
+          path: vendor/release/harmony
+      - name: Download the framework base archive
+        uses: actions/download-artifact@v8
+        with:
+          name: framework-base-kar
+          path: vendor/release/framework-base
+      - name: Assemble framework archives with their OpenHarmony variants
+        run: |
+          bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic :kar-release:mergeFrameworkKarRepository --no-daemon --max-workers=1 \
+            "-Padaptation.framework.base=$PWD/vendor/release/framework-base" \
+            "-Padaptation.framework.harmony=$PWD/vendor/release/framework-harmony" \
+            "-Padaptation.framework.output=$PWD/vendor/release/framework-complete"
+      - name: Compile against the assembled OpenHarmony Maven repositories
+        env:
+          GRADLE_RETRY_LOG: build/gradle-harmony.log
+        run: |
+          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=true -p build-logic/verification/kar :global-consumer:verifyReleaseKar \
+            -Pkar.platform=harmony -Pkar.role=release "-Pkar.run=publish-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            "-Pkar.releaseRepository=$PWD/vendor/release/harmony" \
+            "-Pkar.frameworkRepository=$PWD/vendor/release/framework-complete" --no-configuration-cache --build-cache --max-workers=1
       - uses: actions/upload-artifact@v7
         with:
-          name: framework-harmony-kar
-          path: vendor/release/framework-harmony/
+          name: framework-complete-kar
+          path: vendor/release/framework-complete/
           if-no-files-found: error
 
   publish:
@@ -224,17 +248,11 @@ jobs:
           name: adaptation-harmony-kar
           path: vendor/release/harmony
 
-      - name: Download the OpenHarmony framework archive fragment
+      - name: Download the verified framework KARs
         uses: actions/download-artifact@v8
         with:
-          name: framework-harmony-kar
-          path: vendor/release/framework-harmony
-
-      - name: Download the framework base archive
-        uses: actions/download-artifact@v8
-        with:
-          name: framework-base-kar
-          path: vendor/release/framework-base
+          name: framework-complete-kar
+          path: vendor/release/framework-complete
 
       - name: Assemble and verify the complete three-target Native KARs
         run: |
@@ -255,13 +273,6 @@ jobs:
           bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic/verification/kar -Prachel.native.compose=true -Prachel.harmony=false :global-consumer:verifyReleaseKar \
             -Pkar.platform=native -Pkar.role=release "-Pkar.run=publish-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
             "-Pkar.releaseRepository=$PWD/vendor/release/native" --no-configuration-cache --build-cache --max-workers=1
-
-      - name: Assemble framework archives with their OpenHarmony variants
-        run: |
-          bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic :kar-release:mergeFrameworkKarRepository --no-daemon --max-workers=1 \
-            "-Padaptation.framework.base=$PWD/vendor/release/framework-base" \
-            "-Padaptation.framework.harmony=$PWD/vendor/release/framework-harmony" \
-            "-Padaptation.framework.output=$PWD/vendor/release/framework-complete"
 
       - name: Upload Native Compose, OpenHarmony and public Gradle plugins
         if: startsWith(github.ref, 'refs/tags/maven')

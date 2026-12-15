@@ -1588,20 +1588,24 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/publishing
          }
      }
  }
-@@ -146,10 +133,10 @@ private fun SkikoPublishingContext.configurePublicationDefaults() {
+@@ -146,10 +133,13 @@ private fun SkikoPublishingContext.configurePublicationDefaults() {
      publishing {
          publications.configureEach {
              this as MavenPublication
 -            groupId = SkikoArtifacts.DEFAULT_GROUP_ID
 +            groupId = skikoArtifacts.groupId
  
-             // Necessary for publishing to Maven Central
+-            // Necessary for publishing to Maven Central
 -            artifact(emptyJavadocJar)
-+            artifact(emptyJavadocJar(name))
++            // The KAR merger takes the real Dokka artifact from the macOS publication.
++            val publishKar = project.providers.gradleProperty("rachel.adaptation.publish").orNull == "true"
++            if (!publishKar || name != "kotlinMultiplatform") {
++                artifact(emptyJavadocJar(name))
++            }
  
              pom {
                  description.set(skikoArtifacts.pomDescription)
-@@ -189,7 +176,7 @@ private fun SkikoPublishingContext.configureAwtPublicationConstraints() {
+@@ -189,7 +179,7 @@ private fun SkikoPublishingContext.configureAwtPublicationConstraints() {
          awtRuntimeTargets.forEach { (os, arch) ->
              config.dependencyConstraints.add(
                  project.dependencies.constraints.create(
