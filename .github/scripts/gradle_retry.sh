@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run a Gradle command and retry it once when the build failed while fetching
+# Run a Gradle command and retry it up to twice when the build failed while fetching
 # dependencies over the network. Every other failure fails the step immediately.
 #
 # Usage: bash .github/scripts/gradle_retry.sh ./gradlew <tasks...>
@@ -7,7 +7,7 @@
 # Environment:
 #   GRADLE_RETRY_LOG    Build log captured for classification (default: build/gradle-retry.log).
 #                       Gradle output is still streamed to the step console.
-#   GRADLE_RETRY_DELAY  Seconds to wait before the retry (default: 30).
+#   GRADLE_RETRY_DELAY  Seconds to wait before each retry (default: 30).
 #   GRADLE_RETRY_RATE_LIMIT_DELAY
 #                       Seconds to wait after HTTP 429 (default: 90, or the
 #                       explicitly configured GRADLE_RETRY_DELAY).
@@ -20,7 +20,7 @@ if [[ $# -eq 0 ]]; then
 fi
 
 log="${GRADLE_RETRY_LOG:-build/gradle-retry.log}"
-delay="${GRADLE_RETRY_DELAY:-30}"
+max_attempts=3
 mkdir -p "$(dirname "$log")"
 
 # Match the status emitted by Gradle or a repository downloader, or a transport
@@ -40,28 +40,30 @@ attempt() {
   return "$status"
 }
 
-attempt '(attempt 1)' "$@"
-status=$?
+for ((attempt_number = 1; attempt_number <= max_attempts; attempt_number++)); do
+  attempt "(attempt ${attempt_number})" "$@"
+  status=$?
+  if [[ "$status" -eq 0 ]]; then
+    if ((attempt_number > 1)); then
+      echo '::notice::The retried Gradle command passed.'
+    fi
+    exit 0
+  fi
 
-if [[ "$status" -ne 0 ]]; then
   if ! grep -Eqi "$http_failure|$transport_failure" "$log"; then
     echo '::error::Gradle failed without a transient network signature; not retrying.'
     exit "$status"
   fi
+  if ((attempt_number == max_attempts)); then
+    echo "::error::Gradle still fails after $((max_attempts - 1)) network retries."
+    exit "$status"
+  fi
+
+  delay="${GRADLE_RETRY_DELAY:-30}"
   if grep -Eqi "${http_prefix}429([^0-9]|$)" "$log"; then
     delay="${GRADLE_RETRY_RATE_LIMIT_DELAY:-${GRADLE_RETRY_DELAY:-90}}"
   fi
 
-  echo "::warning::Gradle failed while downloading dependencies over the network. Retrying once in ${delay}s."
+  echo "::warning::Gradle failed while downloading dependencies over the network. Retry ${attempt_number}/$((max_attempts - 1)) in ${delay}s."
   sleep "$delay"
-
-  attempt '(attempt 2)' "$@"
-  status=$?
-  if [[ "$status" -eq 0 ]]; then
-    echo '::notice::The retried Gradle command passed.'
-    exit 0
-  fi
-  echo '::error::Gradle still fails after one network retry.'
-fi
-
-exit "$status"
+done
