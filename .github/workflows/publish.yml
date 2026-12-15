@@ -73,7 +73,7 @@ jobs:
       - name: Build Windows Native Libraries
         if: runner.os == 'Windows'
         run: |
-          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=false \
+          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=true -Prachel.harmony=false \
             :ylcs-module:compose:components:media:buildWindowsNative \
             :ylcs-module:compose:components:webview:buildWindowsNative \
             --no-configuration-cache --build-cache --max-workers=${{ matrix.workers }}

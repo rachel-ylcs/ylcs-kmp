@@ -30,10 +30,7 @@ class NativeDokkaPlugin : Plugin<Project> {
             }
             project.pluginManager.withPlugin("maven-publish") {
                 project.extensions.getByType<PublishingExtension>().publications.withType(MavenPublication::class.java).configureEach {
-                    if (name == "kotlinMultiplatform") {
-                        artifacts.removeIf { it.classifier == "javadoc" }
-                        artifact(docs)
-                    }
+                    if (name == "kotlinMultiplatform") artifact(docs)
                 }
             }
         }

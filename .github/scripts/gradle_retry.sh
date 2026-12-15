@@ -8,6 +8,9 @@
 #   GRADLE_RETRY_LOG    Build log captured for classification (default: build/gradle-retry.log).
 #                       Gradle output is still streamed to the step console.
 #   GRADLE_RETRY_DELAY  Seconds to wait before the retry (default: 30).
+#   GRADLE_RETRY_RATE_LIMIT_DELAY
+#                       Seconds to wait after HTTP 429 (default: 90, or the
+#                       explicitly configured GRADLE_RETRY_DELAY).
 
 set -uo pipefail
 
@@ -20,11 +23,11 @@ log="${GRADLE_RETRY_LOG:-build/gradle-retry.log}"
 delay="${GRADLE_RETRY_DELAY:-30}"
 mkdir -p "$(dirname "$log")"
 
-# Transport and dependency-download failures only. Compilation errors, failing tests,
-# configuration errors and missing artifacts (404) deliberately do not match, so those
-# builds still fail on the first attempt instead of wasting a second one.
-# "Could not get resource" is intentionally absent: Gradle also prints it for 404s.
-signature="Could not (GET|HEAD) '|Could not download |Received status code (408|429|500|502|503|504) from server|Server returned HTTP response code: (408|429|5[0-9][0-9])|Read timed out|Connect timed out|Connection reset|Connection refused|Connection timed out|Remote host terminated the handshake|UnknownHostException|NoRouteToHostException|SocketTimeoutException|SocketException|SSLHandshakeException|SSLException|Premature end of file|early EOF|EOFException|unexpected end of stream|Remote host closed|TLS handshake"
+# Match the status emitted by Gradle or a repository downloader, or a transport
+# failure. Gradle's GET/HEAD and download summaries can also wrap permanent errors.
+http_prefix='(Received status code |Server returned HTTP response code: |Source download returned HTTP |(Cannot download |Cannot read checksum from ).*[(]HTTP |The requested URL returned error: |curl: [(]22[)].*returned error: )'
+http_failure="${http_prefix}(408|429|500|502|503|504)([^0-9]|$)"
+transport_failure='Read timed out|Connect timed out|Connection (reset|refused|timed out)|Remote host terminated the handshake|UnknownHostException|NoRouteToHostException|SocketTimeoutException|Http(Connect)?TimeoutException|Could not resolve host:|Temporary failure in name resolution|HTTP/1[.]1 header parser received no bytes|Premature end of (Content-Length delimited|chunk coded) message body|early EOF|unexpected end of stream|Remote host closed'
 
 attempt() {
   local label="$1"
@@ -41,9 +44,12 @@ attempt '(attempt 1)' "$@"
 status=$?
 
 if [[ "$status" -ne 0 ]]; then
-  if ! grep -Eqi "$signature" "$log"; then
+  if ! grep -Eqi "$http_failure|$transport_failure" "$log"; then
     echo '::error::Gradle failed without a transient network signature; not retrying.'
     exit "$status"
+  fi
+  if grep -Eqi "${http_prefix}429([^0-9]|$)" "$log"; then
+    delay="${GRADLE_RETRY_RATE_LIMIT_DELAY:-${GRADLE_RETRY_DELAY:-90}}"
   fi
 
   echo "::warning::Gradle failed while downloading dependencies over the network. Retrying once in ${delay}s."

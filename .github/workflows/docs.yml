@@ -30,7 +30,6 @@ jobs:
           mkdir -p ylcs-docs/docs/overrides
           bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=false :ylcs-app:gallery:galleryPublish :ylcs-app:modern-screen:modernScreenPublish \
             --max-workers=2 --console=plain --stacktrace \
-            '-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED' \
             -Pkotlin.compiler.execution.strategy=in-process
 
       - name: Upload Web Examples

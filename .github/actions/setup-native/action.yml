@@ -19,27 +19,15 @@ runs:
       shell: bash
       env:
         NATIVE_CI_WORKERS: ${{ runner.os == 'Windows' && '2' || '1' }}
-        NATIVE_CI_JVMARGS: ${{ runner.os == 'macOS' && '-Xms1g -Xmx4g' || '-Xms2g -Xmx6g' }}
-        NATIVE_CI_METASPACE: ${{ runner.os == 'macOS' && '768m' || '1g' }}
       run: |
         # User-home properties override the local-development defaults in every build.
         # Cold CI workers should not rebuild per-file project caches for each test binary.
-        # Bound concurrent links and share one compiler JVM instead of the local 16G/8G heaps.
         gradle_user_home="${GRADLE_USER_HOME:-$HOME/.gradle}"
         if [[ "$RUNNER_OS" == 'Windows' ]]; then
           gradle_user_home="$(cygpath -u "$gradle_user_home")"
         fi
         mkdir -p "$gradle_user_home"
-        cat >> "$gradle_user_home/gradle.properties" <<'EOF'
-
-        kotlin.incremental.native=false
-        kotlin.native.parallelThreads=1
-        kotlin.compiler.execution.strategy=in-process
-        EOF
-        # Setup Build owns the CI heap policy; keep a fallback for callers that skip it.
-        if ! grep -q '^org.gradle.jvmargs=' "$gradle_user_home/gradle.properties"; then
-          printf 'org.gradle.jvmargs=%s -XX:MaxMetaspaceSize=%s -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED\n' "$NATIVE_CI_JVMARGS" "$NATIVE_CI_METASPACE" >> "$gradle_user_home/gradle.properties"
-        fi
+        printf '\nkotlin.incremental.native=false\n' >> "$gradle_user_home/gradle.properties"
         printf 'org.gradle.workers.max=%s\n' "$NATIVE_CI_WORKERS" >> "$gradle_user_home/gradle.properties"
     - name: Resolve Native cache inputs
       id: inputs
@@ -48,7 +36,6 @@ runs:
         GRADLE_RETRY_LOG: build/gradle-native.log
       run: |
         bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic --no-daemon --max-workers=2 --console=plain \
-          -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process \
           :repository-conventions:writeNativeCiInputs
         cat build-logic/repository-conventions/build/native-ci/inputs.properties >> "$GITHUB_OUTPUT"
         printf 'image-version=%s-%s\n' "${ImageOS:-$RUNNER_OS}" "${ImageVersion:-unknown}" >> "$GITHUB_OUTPUT"
@@ -109,7 +96,6 @@ runs:
         GRADLE_RETRY_LOG: build/gradle-native.log
       run: |
         bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic --no-daemon --max-workers=2 --stacktrace \
-          -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.compiler.execution.strategy=in-process \
           :repository-conventions:prepareNativeSources
         printf 'generation=%s\n' "$(jq -er '.directory' vendor/native-compose/current.json)" >> "$GITHUB_OUTPUT"
         printf 'sha256=%s\n' "$(jq -er '.sha256' vendor/native-compose/current.json)" >> "$GITHUB_OUTPUT"

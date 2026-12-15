@@ -1,0 +1,50 @@
+name: Configure Gradle memory
+description: Size Gradle and Kotlin compilation for standard GitHub-hosted runners
+inputs:
+  in-process:
+    description: Share the Gradle JVM for Kotlin compilation
+    default: 'false'
+  gradle-user-home:
+    description: Set the policy for the nested Harmony Kotlin build
+    default: ''
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        IN_PROCESS: ${{ inputs.in-process }}
+        NESTED_GRADLE_HOME: ${{ inputs.gradle-user-home }}
+      run: |
+        gradle_user_home="${NESTED_GRADLE_HOME:-${GRADLE_USER_HOME:-$HOME/.gradle}}"
+        if [[ "$RUNNER_OS" == 'Windows' ]]; then
+          gradle_user_home="$(cygpath -u "$gradle_user_home")"
+        fi
+        initial_heap=2g
+        heap=6g
+        metaspace=1536m
+        workers=2
+        kotlin_strategy=daemon
+        if [[ "$RUNNER_OS" == 'macOS' ]]; then
+          initial_heap=1g
+          heap=4g
+          workers=1
+          kotlin_strategy=in-process
+        elif [[ -n "$NESTED_GRADLE_HOME" ]]; then
+          # The upstream Kotlin build runs alongside the OpenHarmony Gradle JVM.
+          initial_heap=512m
+          heap=3g
+          metaspace=1g
+          kotlin_strategy=in-process
+        elif [[ "$IN_PROCESS" == 'true' ]]; then
+          kotlin_strategy=in-process
+        fi
+        mkdir -p "$gradle_user_home"
+        {
+          printf '\norg.gradle.jvmargs=-Xms%s -Xmx%s -XX:MaxMetaspaceSize=%s -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED\n' "$initial_heap" "$heap" "$metaspace"
+          printf 'org.gradle.workers.max=%s\n' "$workers"
+          printf 'kotlin.compiler.execution.strategy=%s\n' "$kotlin_strategy"
+          printf 'kotlin.native.parallelThreads=1\n'
+          if [[ "$kotlin_strategy" == 'daemon' ]]; then
+            printf 'kotlin.daemon.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g --enable-native-access=ALL-UNNAMED\n'
+          fi
+        } >> "$gradle_user_home/gradle.properties"

@@ -30,6 +30,7 @@ on:
       - 'gradle/wrapper/**'
       - '.github/workflows/native-compose.yml'
       - '.github/actions/setup-native/**'
+      - '.github/actions/setup-gradle-memory/**'
       - '.github/actions/setup-gradle-wrapper/**'
 
 permissions:
@@ -83,6 +84,7 @@ jobs:
               - 'gradle/wrapper/**'
               - '.github/workflows/native-compose.yml'
               - '.github/actions/setup-native/**'
+              - '.github/actions/setup-gradle-memory/**'
               - '.github/actions/setup-gradle-wrapper/**'
       - name: Require maintenance verification for source or tooling changes
         id: direct
@@ -104,6 +106,10 @@ jobs:
         if: ${{ steps.direct.outputs.changed != 'true' }}
       - uses: ./.github/actions/setup-gradle-wrapper
         if: ${{ steps.direct.outputs.changed != 'true' }}
+      - uses: ./.github/actions/setup-gradle-memory
+        if: ${{ steps.direct.outputs.changed != 'true' }}
+        with:
+          in-process: 'true'
       - name: Compare Native dependencies in a catalog-only change
         id: catalog
         if: ${{ steps.direct.outputs.changed != 'true' }}
@@ -117,7 +123,6 @@ jobs:
             arguments+=("-Pnative.ci.baseCatalog=$PWD/build/native-ci/base.versions.toml")
           fi
           GRADLE_RETRY_LOG=build/gradle-native.log bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic --no-daemon --build-cache --max-workers=2 --console=plain \
-            '-Dorg.gradle.jvmargs=-Xms2g -Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED' -Pkotlin.compiler.execution.strategy=in-process \
             "${arguments[@]}" :repository-conventions:writeNativeCiInputs
           cat build-logic/repository-conventions/build/native-ci/inputs.properties >> "$GITHUB_OUTPUT"
 
@@ -164,6 +169,9 @@ jobs:
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
       - uses: gradle/actions/wrapper-validation@v6
       - uses: ./.github/actions/setup-gradle-wrapper
+      - uses: ./.github/actions/setup-gradle-memory
+        with:
+          in-process: 'true'
       - name: Configure the Windows Native toolchain
         if: runner.os == 'Windows'
         uses: TheMrMilchmann/setup-msvc-dev@v4

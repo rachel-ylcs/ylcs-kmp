@@ -21,7 +21,7 @@ runs:
         IPA_NAME: ${{ inputs.ipa-name }}
         # Xcode invokes Gradle to link the optimized Kotlin/Native framework in its daemon.
         GRADLE_OPTS: >-
-          "-Dorg.gradle.jvmargs=-Xms2G -Xmx5G -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED"
+          "-Dorg.gradle.jvmargs=-Xms1g -Xmx5g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED"
           -Dorg.gradle.workers.max=1
       run: |
         xcodebuild archive \

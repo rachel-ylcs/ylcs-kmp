@@ -84,7 +84,7 @@ jobs:
         if: ${{ inputs.native || runner.os != 'Linux' }}
         env:
           GRADLE_RETRY_LOG: build/gradle-build.log
-          GRADLE_OPTS: ${{ inputs.native && runner.os == 'macOS' && '"-Dorg.gradle.jvmargs=-Xmx5G -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED"' || '' }}
+          GRADLE_OPTS: ${{ inputs.native && runner.os == 'macOS' && '"-Dorg.gradle.jvmargs=-Xms1g -Xmx5g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED"' || '' }}
         run: >-
           bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=${{ inputs.native }} -Prachel.harmony=false "$GRADLE_TASK"
           --no-daemon --build-cache --max-workers=${{ matrix.workers }} --console=plain

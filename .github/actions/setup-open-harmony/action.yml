@@ -16,6 +16,12 @@ runs:
         25
   - uses: gradle/actions/wrapper-validation@v6
   - uses: gradle/actions/setup-gradle@v6
+  - uses: ./.github/actions/setup-gradle-memory
+    with:
+      in-process: 'true'
+  - uses: ./.github/actions/setup-gradle-memory
+    with:
+      gradle-user-home: vendor/open-harmony/gradle-home-linux-x64
   - uses: actions/cache@v6
     with:
       path: vendor/upstream/maven
