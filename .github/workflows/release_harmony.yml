@@ -40,12 +40,26 @@ jobs:
         with:
           application-cache: 'true'
 
+      - name: Checkout Signing Material
+        env:
+          HARMONY_SECRET_REPO_TOKEN: ${{ secrets.HARMONY_SECRET_REPO_TOKEN }}
+        run: |
+          auth=$(printf 'x-access-token:%s' "$HARMONY_SECRET_REPO_TOKEN" | base64 -w 0)
+          git -c http.extraHeader="Authorization: Basic $auth" clone --depth 1 \
+            "https://github.com/rachel-ylcs/Keystore.git" "$RUNNER_TEMP/harmony-secrets"
+
       - name: Build
         env:
           GRADLE_RETRY_LOG: build/gradle-harmony.log
+          HARMONY_RELEASE_KEY_ALIAS: ${{ secrets.HARMONY_RELEASE_KEY_ALIAS }}
+          HARMONY_RELEASE_STORE_PASSWORD: ${{ secrets.HARMONY_RELEASE_STORE_PASSWORD }}
+          HARMONY_RELEASE_KEY_PASSWORD: ${{ secrets.HARMONY_RELEASE_KEY_PASSWORD }}
         run: |
+          export HARMONY_RELEASE_KEYSTORE="$RUNNER_TEMP/harmony-secrets/rachel.p12"
+          export HARMONY_RELEASE_CERTIFICATE="$RUNNER_TEMP/harmony-secrets/ylcs_release.cer"
+          export HARMONY_RELEASE_PROFILE="$RUNNER_TEMP/harmony-secrets/ylcsRelease.p7b"
           GRADLE_RETRY_LOG=build/gradle-harmony-tools.log bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=true installHarmonyCommandLineTools --no-daemon --console=plain
-          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=true :ylcs-app:harmony-app:harmonyPublish \
+          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=true :ylcs-app:harmony-app:harmonyPublish :ylcs-app:harmony-app:signOhosArm64ReleaseApp \
             -Pharmony.runtimeOS=HarmonyOS -Pharmony.signRelease=false --no-daemon --build-cache --console=plain --max-workers=1
 
       - name: Upload
@@ -55,3 +69,14 @@ jobs:
           path: outputs/*HarmonyOS*.hap
           archive: false
           if-no-files-found: error
+
+      - name: Submit to Huawei AppTest
+        env:
+          AGC_CLIENT_ID: ${{ secrets.AGC_CLIENT_ID }}
+          AGC_CLIENT_SECRET: ${{ secrets.AGC_CLIENT_SECRET }}
+          AGC_APP_ID: ${{ secrets.AGC_APP_ID }}
+          AGC_TEST_GROUP_IDS: ${{ secrets.AGC_TEST_GROUP_IDS }}
+        run: |
+          python3 .github/scripts/publish_harmony_apptest.py \
+            --app gradle/harmony/build/ylcs-app/harmony-app/hap/release/harmony-app-signed.app \
+            --app-json gradle/harmony/build/ylcs-app/harmony-app/hap/release/project/AppScope/app.json5

@@ -1,16 +1,41 @@
-import { AbilityConstant, Want } from '@kit.AbilityKit';
+import { AbilityConstant, common, Want } from '@kit.AbilityKit';
 import { window } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { ComposeAbility, ComposeApplicationBridge } from '../rachel/ComposeAbility';
+import { ComposeAbility, ComposeApplicationBridge, ComposeWindowOrientation } from '../rachel/ComposeAbility';
+import { HarmonyWindowHost } from '../rachel/HarmonyWindowHost';
 import { installQrcodeScanKit } from '../rachel/HarmonyQrcodeBootstrap';
 import { attachAbility, detachAbility, notifyMemoryPressure, bindWindowOrientation,
     bindWindowHost, notifyWindowClosed, bindQrcodeScanKit, openRachelLink } from 'libharmony_app_napi.so';
 
+class EntryApplicationBridge implements ComposeApplicationBridge {
+    attachAbility(context: common.UIAbilityContext, applicationContext: common.ApplicationContext): void {
+        attachAbility(context, applicationContext);
+    }
+
+    detachAbility(): void {
+        detachAbility();
+    }
+
+    notifyMemoryPressure(): void {
+        notifyMemoryPressure();
+    }
+
+    bindWindowOrientation(orientation: ComposeWindowOrientation | null): void {
+        bindWindowOrientation(orientation);
+    }
+
+    bindWindowHost(host: HarmonyWindowHost | null): void {
+        bindWindowHost(host);
+    }
+
+    notifyWindowClosed(id: string): void {
+        notifyWindowClosed(id);
+    }
+}
+
 export default class EntryAbility extends ComposeAbility {
-    protected readonly composeApplication: ComposeApplicationBridge = {
-        attachAbility, detachAbility, notifyMemoryPressure, bindWindowOrientation, bindWindowHost, notifyWindowClosed
-    };
+    protected readonly composeApplication: ComposeApplicationBridge = new EntryApplicationBridge();
 
     onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
         super.onCreate(want, launchParam);

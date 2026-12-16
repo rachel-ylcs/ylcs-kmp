@@ -165,6 +165,7 @@ jobs:
     name: Package HarmonyOS
     if: startsWith(github.ref, 'refs/tags/release')
     uses: ./.github/workflows/release_harmony.yml
+    secrets: inherit
 
   package-landpage:
     name: Package Landpage

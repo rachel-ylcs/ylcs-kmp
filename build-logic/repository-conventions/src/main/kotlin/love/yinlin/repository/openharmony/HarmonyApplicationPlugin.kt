@@ -85,10 +85,12 @@ class HarmonyApplicationPlugin : Plugin<Project> {
                 buildMode.set(mode)
                 val path = if (type == NativeBuildType.DEBUG) "hap" else "hap/release"
                 outputHap.set(project.layout.buildDirectory.file("$path/${project.name}-unsigned.hap"))
+                if (type == NativeBuildType.RELEASE) outputApp.set(project.layout.buildDirectory.file("$path/${project.name}-unsigned.app"))
             }
             val sign = project.tasks.register<SignHarmonyHap>(names.third) {
                 group = "build"
                 description = "Sign the $mode HAP with the configured certificate and provisioning profile"
+                signingMode.set(type.name)
                 inputHap.set(assemble.flatMap { it.outputHap })
                 sdkManifest.set(assemble.flatMap { it.sdkManifest })
                 localSigningDirectory.fileValue(signingDirectory)
@@ -102,6 +104,17 @@ class HarmonyApplicationPlugin : Plugin<Project> {
                 configureRunHarmonyHap(project, sign)
             }
             assemble
+        }
+        val releaseAssemble = buildTasks.getValue(NativeBuildType.RELEASE)
+        project.tasks.register<SignHarmonyHap>(HarmonyApplicationTasks.SignReleaseApp) {
+            group = "build"
+            description = "Sign the release HarmonyOS App Pack (.app) with the configured certificate and provisioning profile"
+            signingMode.set(NativeBuildType.RELEASE.name)
+            inputHap.set(releaseAssemble.flatMap { it.outputApp })
+            sdkManifest.set(releaseAssemble.flatMap { it.sdkManifest })
+            localSigningDirectory.fileValue(signingDirectory)
+            signedHap.set(project.layout.buildDirectory.file("hap/release/${project.name}-signed.app"))
+            outputs.upToDateWhen { false }
         }
 
         project.pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") {

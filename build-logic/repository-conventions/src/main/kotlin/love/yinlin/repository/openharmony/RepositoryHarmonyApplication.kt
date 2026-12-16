@@ -50,6 +50,7 @@ internal fun Project.configureRepositoryHarmonyTasks(repository: File, enabled: 
         HarmonyApplicationTasks.InstallRunRelease to "Install and run the HarmonyOS release HAP",
         HarmonyApplicationTasks.SignDebug to "Assemble and sign a HarmonyOS debug HAP",
         HarmonyApplicationTasks.SignRelease to "Assemble and sign a HarmonyOS release HAP",
+        HarmonyApplicationTasks.SignReleaseApp to "Assemble and sign a HarmonyOS release App Pack (.app)",
     ))
     for ((name, details) in operations) {
         val deploy = name == HarmonyApplicationTasks.InstallRunDebug || name == HarmonyApplicationTasks.InstallRunRelease

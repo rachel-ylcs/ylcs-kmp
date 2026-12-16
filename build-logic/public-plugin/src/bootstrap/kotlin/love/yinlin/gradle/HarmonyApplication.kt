@@ -49,6 +49,7 @@ object HarmonyApplicationTasks {
     const val InstallRunRelease = "runOhosArm64Release"
     const val SignDebug = "signOhosArm64Debug"
     const val SignRelease = "signOhosArm64Release"
+    const val SignReleaseApp = "signOhosArm64ReleaseApp"
 }
 
 class HarmonyDistribution(

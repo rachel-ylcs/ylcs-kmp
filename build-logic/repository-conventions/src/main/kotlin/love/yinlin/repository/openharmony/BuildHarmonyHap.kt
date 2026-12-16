@@ -118,6 +118,7 @@ abstract class BuildHarmonyHap @Inject constructor(
     @get:Internal abstract val managedCommandLineTools: DirectoryProperty
     @get:Internal abstract val offlineTools: Property<Boolean>
     @get:Optional @get:OutputFile abstract val outputHap: RegularFileProperty
+    @get:Optional @get:OutputFile abstract val outputApp: RegularFileProperty
     @get:Internal abstract val hvigorHome: DirectoryProperty
 
     private fun json(file: File): Map<*, *> = JsonSlurper().parse(file) as Map<*, *>
@@ -333,6 +334,12 @@ abstract class BuildHarmonyHap @Inject constructor(
         }
         hap.copyTo(artifact, overwrite = true)
         logger.lifecycle("Verified HAP at $artifact")
+        outputApp.orNull?.asFile?.let { appArtifact ->
+            process.harmonyCommand(hvigor + listOf("--mode", "project", "-p", "product=default", "-p", "buildMode=$mode", "assembleApp", "--no-daemon"), project, environment)
+            val app = project.resolve("build/outputs/default/project-default-unsigned.app")
+            app.copyTo(appArtifact, overwrite = true)
+            logger.lifecycle("Assembled APP at $appArtifact")
+        }
     }
 
     private fun verifyHapFile(zip: ZipFile, path: String, source: File) {
