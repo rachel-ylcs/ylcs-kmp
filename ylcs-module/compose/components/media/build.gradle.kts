@@ -32,6 +32,13 @@ rachel {
         }
 
         sources {
+            commonTest {
+                lib(
+                    libs.test,
+                    libs.kotlinx.coroutines.test
+                )
+            }
+
             commonMain {
                 lib(
                     libs.compose.resources,

@@ -97,20 +97,22 @@ val nativeBuiltIn = (nativeSpec["modules"] as Map<*, *>).map { (artifact, value)
 } + listOf("org.jetbrains.skiko:skiko", "org.jetbrains.skiko:skiko-skottie")
 val genericPorts = sortedMapOf<String, Pair<String, String>>()
 val nativePorts = sortedMapOf<String, List<String>>()
+fun File.hasFiles(): Boolean = walkTopDown().any(File::isFile)
+
 for (folder in repository.resolve("ylcs-adaptation").listFiles().orEmpty().filter { it.isDirectory && !it.name.startsWith('.') }) {
     val coordinate = "${folder.name.substringBeforeLast('.')}:${folder.name.substringAfterLast('.')}"
-    val desktopLeaves = desktopSources.filterKeys { folder.resolve("src/$it").isDirectory }.values.toList()
+    val desktopLeaves = desktopSources.filterKeys { folder.resolve("src/$it").hasFiles() }.values.toList()
     val native = when {
-        folder.resolve("src/nativeDesktopMain").isDirectory -> desktopSources.values.toList()
+        folder.resolve("src/nativeDesktopMain").hasFiles() -> desktopSources.values.toList()
         desktopLeaves.isNotEmpty() -> desktopLeaves
-        folder.resolve("patch/native").isDirectory -> desktopSources.values.toList()
+        folder.resolve("patch/native").hasFiles() -> desktopSources.values.toList()
         else -> emptyList()
     }
     val declaration = folder.resolve("build.gradle.kts").takeIf(File::isFile)?.readText().orEmpty()
     val harmony = Regex("""(?m)^\s*harmony\(\)\s*$""").containsMatchIn(declaration) ||
-        folder.resolve("src/harmonyMain").isDirectory || folder.resolve("patch/harmony").isDirectory
-    val sharedSource = folder.resolve("src/adaptationMain").isDirectory
-    val shared = sharedSource || (native.isEmpty() && !harmony && (folder.resolve("src/nativeMain").isDirectory || folder.resolve("patch/common").isDirectory))
+        folder.resolve("src/harmonyMain").hasFiles() || folder.resolve("patch/harmony").hasFiles()
+    val sharedSource = folder.resolve("src/adaptationMain").hasFiles()
+    val shared = sharedSource || (native.isEmpty() && !harmony && (folder.resolve("src/nativeMain").hasFiles() || folder.resolve("patch/common").hasFiles()))
     if ((harmony || shared) && coordinate !in builtIn && coordinate !in aliases && coordinate != "org.jetbrains.kotlin:kotlin-native-platform") {
         genericPorts[coordinate] = pinnedVersion(coordinate) to coordinate
     }

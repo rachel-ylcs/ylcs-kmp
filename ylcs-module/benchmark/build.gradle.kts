@@ -9,15 +9,22 @@ plugins {
 kotlin { jvmToolchain(25) }
 
 benchmarks {
-    module(projects.ylcsModule.core)
-    module(projects.ylcsModule.foundation.compression)
-    module(projects.ylcsModule.foundation.cryptography)
-    module(projects.ylcsModule.foundation.fts)
-    module(projects.ylcsModule.foundation.parser.arguments)
-    module(projects.ylcsModule.foundation.parser.lrc)
-    module(projects.ylcsModule.foundation.parser.markdown)
-    module(projects.ylcsModule.foundation.parser.toml)
-    module(projects.ylcsModule.foundation.parser.yaml)
+    module(
+        projects.ylcsModule.core,
+        projects.ylcsModule.foundation.compression,
+        projects.ylcsModule.foundation.cryptography,
+        projects.ylcsModule.foundation.fts,
+        projects.ylcsModule.foundation.parser.arguments,
+        projects.ylcsModule.foundation.parser.lrc,
+        projects.ylcsModule.foundation.parser.markdown,
+        projects.ylcsModule.foundation.parser.toml,
+        projects.ylcsModule.foundation.parser.yaml,
+    )
+    compose(
+        projects.ylcsModule.compose.core,
+        projects.ylcsModule.compose.components.dataTable,
+        projects.ylcsModule.compose.components.logOutput,
+    )
 
     profile {
         warmups = 3

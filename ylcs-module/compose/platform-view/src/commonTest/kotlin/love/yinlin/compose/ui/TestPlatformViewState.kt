@@ -334,4 +334,32 @@ class TestPlatformViewState {
         OwnedPlatformViewState(abandoned).onAbandoned()
         assertEquals(1, abandoned.releases)
     }
+
+    @Test
+    fun disposingAnOwningCompositionReleasesOnlyItsOwnState() {
+        val recomposer = Recomposer(Dispatchers.Main)
+        val firstComposition = Composition(Applier(), recomposer)
+        val secondComposition = Composition(Applier(), recomposer)
+        val first = State()
+        val second = State()
+        try {
+            firstComposition.setContent { rememberPlatformViewState { first } }
+            secondComposition.setContent { rememberPlatformViewState { second } }
+            assertEquals(0, first.releases)
+            assertEquals(0, second.releases)
+
+            firstComposition.dispose()
+            assertEquals(1, first.releases)
+            assertEquals(0, second.releases)
+            secondComposition.dispose()
+            assertEquals(1, second.releases)
+        }
+        finally {
+            firstComposition.dispose()
+            secondComposition.dispose()
+            recomposer.cancel()
+        }
+        assertEquals(1, first.releases)
+        assertEquals(1, second.releases)
+    }
 }

@@ -287,7 +287,7 @@ private class DelegateDpSizeState(initValue: DpSize) : MutableDpSizeState {
     val delegate = mutableLongStateOf(packFloats(initValue.width.value, initValue.height.value))
 
     override var value: DpSize
-        get() = delegate.value.let { DpSize(unpackFloat1(it).dp, unpackFloat1(it).dp) }
+        get() = delegate.value.let { DpSize(unpackFloat1(it).dp, unpackFloat2(it).dp) }
         set(initValue) { delegate.value = packFloats(initValue.width.value, initValue.height.value) }
 
     override fun component1(): DpSize = value

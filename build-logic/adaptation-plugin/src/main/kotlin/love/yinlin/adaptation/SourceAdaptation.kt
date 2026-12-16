@@ -54,7 +54,7 @@ internal fun Project.configureSourceAdaptation(adaptation: Adaptation, coordinat
         val common = kotlin.sourceSets.getByName("commonMain")
         configureUpstreamDependencies(common.apiConfigurationName, "$coordinate:$upstreamVersion")
         val native = kotlin.sourceSets.maybeCreate("nativeMain").apply { dependsOn(kotlin.sourceSets.getByName("commonMain")) }
-        val shared = if (adaptation.directory.resolve("src/adaptationMain").isDirectory) {
+        val shared = if (adaptation.directory.resolve("src/adaptationMain").walkTopDown().any(File::isFile)) {
             kotlin.sourceSets.maybeCreate("adaptationMain").apply { dependsOn(native) }
         } else native
         if ("ohos_arm64" in targets) kotlin.sourceSets.getByName("harmonyMain").dependsOn(shared)

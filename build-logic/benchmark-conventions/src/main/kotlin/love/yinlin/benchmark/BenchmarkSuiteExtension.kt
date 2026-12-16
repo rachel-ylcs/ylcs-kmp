@@ -4,6 +4,8 @@ import kotlinx.benchmark.gradle.BenchmarkConfiguration
 import kotlinx.benchmark.gradle.BenchmarksExtension
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.getByType
+import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
+import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 
 open class BenchmarkSuiteExtension internal constructor(private val project: Project) {
     internal val groups: MutableList<BenchmarkModuleGroup> = []
@@ -14,6 +16,25 @@ open class BenchmarkSuiteExtension internal constructor(private val project: Pro
 
     fun module(vararg dependencies: Any, jvm: Boolean = true, web: Boolean = true, native: Boolean = true) {
         groups += BenchmarkModuleGroup(dependencies.toList(), jvm, web, native)
+    }
+
+    fun compose(vararg dependencies: Any) {
+        val kotlin = project.extensions.getByType<KotlinMultiplatformExtension>()
+        val nativeCompose = project.gradle.extensions.extraProperties.properties["rachel.native.compose"] == true
+        if (nativeCompose && kotlin.targets.any { it.platformType == KotlinPlatformType.native }) {
+            // The benchmark project's own Native configurations resolve transitive Compose dependencies.
+            project.pluginManager.apply("love.yinlin.native-bridge")
+        }
+        val composeMain = kotlin.sourceSets.maybeCreate("composeMain")
+        composeMain.dependsOn(kotlin.sourceSets.getByName("commonMain"))
+        for (target in kotlin.targets) {
+            if (target.platformType == KotlinPlatformType.common) continue
+            if (target.platformType == KotlinPlatformType.native && !nativeCompose) continue
+            target.compilations.getByName("main").defaultSourceSet.dependsOn(composeMain)
+        }
+        for (dependency in dependencies) {
+            project.dependencies.add(composeMain.implementationConfigurationName, dependency)
+        }
     }
 
     fun profile(block: BenchmarkConfiguration.() -> Unit) = configure("main", block)

@@ -26,6 +26,10 @@ rachel {
                     projects.ylcsModule.foundation.kv,
                 )
             }
+
+            commonTest {
+                lib(libs.test)
+            }
         }
     }
 }

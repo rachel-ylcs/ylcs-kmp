@@ -17,6 +17,10 @@ rachel {
         harmonyTarget = true
 
         sources {
+            commonTest {
+                lib(libs.test)
+            }
+
             commonMain {
                 lib(
                     libs.compose.resources,

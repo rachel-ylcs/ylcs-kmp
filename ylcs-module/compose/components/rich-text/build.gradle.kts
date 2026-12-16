@@ -19,6 +19,10 @@ rachel {
         harmonyTarget = true
 
         sources {
+            commonTest {
+                lib(libs.test)
+            }
+
             commonMain {
                 lib(
                     ExportLib,
