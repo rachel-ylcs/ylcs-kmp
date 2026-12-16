@@ -41,7 +41,7 @@ TEST_TASKS = {
     "desktopTest": {"desktopTest", "test"}, "jsTest": {"jsBrowserTest", "jsNodeTest"},
     "wasmJsTest": {"wasmJsBrowserTest", "wasmJsNodeTest"},
     "windowsTest": {"windowsTest"}, "linuxTest": {"linuxTest"}, "macosTest": {"macosTest"},
-    "harmonyHostTest": {"desktopTest"},
+    "harmonyHostTest": {"desktopTest", "desktopHarmonyHostTest"},
 }
 
 

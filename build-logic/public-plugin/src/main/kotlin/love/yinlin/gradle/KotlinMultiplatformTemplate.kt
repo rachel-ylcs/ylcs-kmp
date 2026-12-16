@@ -2,11 +2,13 @@ package love.yinlin.gradle
 
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
 import love.yinlin.nativebridge.NativeApplicationExtension
+import love.yinlin.nativebridge.NativeBridgeExtension
 import love.yinlin.nativebridge.NativeDesktopDistribution
 import love.yinlin.nativeide.configureNativeForwardDeclarationsIde
 import org.gradle.api.NamedDomainObjectContainer
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.gradle.api.Project
+import org.gradle.api.artifacts.VersionCatalogsExtension
 import org.gradle.api.file.Directory
 import org.gradle.api.file.RegularFile
 import org.gradle.api.provider.Provider
@@ -168,6 +170,51 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
         }
     }
     internal fun KotlinMultiplatformSourceSetsScope.source() { sourceBlock(this) }
+
+    private fun Project.configureComposeTest(kotlin: KotlinMultiplatformExtension) {
+        val desktop = kotlin.targets.findByName("desktop") as? KotlinJvmTarget
+        val platformTests = listOf("desktop", "js", "wasmJs", "iosSimulatorArm64", "windows", "linux", "macos").mapNotNull { name ->
+            kotlin.targets.findByName(name)?.compilations?.findByName("test")?.defaultSourceSet
+        }
+        if (platformTests.isEmpty()) return
+
+        val catalog = extensions.getByType<VersionCatalogsExtension>().named("libs")
+        val commonTest = kotlin.sourceSets.getByName("commonTest")
+        val composeTest = kotlin.sourceSets.create("composeTest") {
+            dependsOn(commonTest)
+            dependencies {
+                implementation(catalog.findLibrary("test").get())
+                implementation(catalog.findLibrary("compose-ui-test").get())
+            }
+        }
+        if (desktop != null && harmonyTarget) configureHarmonyHostCompilation(desktop, commonTest)
+        for (platformTest in platformTests) platformTest.dependsOn(composeTest)
+    }
+
+    private fun Project.configureHarmonyHostCompilation(desktop: KotlinJvmTarget, commonTest: KotlinSourceSet) {
+        // Capture the ordinary JVM test sources before desktopTest inherits composeTest.
+        val desktopTest = desktop.compilations.getByName("test")
+        val ordinaryTests = setOf(commonTest, desktopTest.defaultSourceSet) + desktopTest.allKotlinSourceSets
+        val main = desktop.compilations.getByName("main")
+        val compilation = desktop.compilations.create("harmonyHostTest") { associateWith(main) }
+        val hostTest = compilation.defaultSourceSet
+        for (source in ordinaryTests) {
+            hostTest.kotlin.source(source.kotlin)
+            hostTest.resources.source(source.resources)
+        }
+        val dependencyConfigurations = listOf(
+            hostTest.apiConfigurationName to ordinaryTests.map { it.apiConfigurationName },
+            hostTest.implementationConfigurationName to ordinaryTests.map { it.implementationConfigurationName },
+            hostTest.compileOnlyConfigurationName to ordinaryTests.map { it.compileOnlyConfigurationName },
+            hostTest.runtimeOnlyConfigurationName to ordinaryTests.map { it.runtimeOnlyConfigurationName },
+        )
+        for ((destination, sources) in dependencyConfigurations) {
+            configurations.named(destination) {
+                extendsFrom(*sources.map(configurations::getByName).toTypedArray())
+            }
+        }
+        desktop.testRuns.create("harmonyHost") { setExecutionSourceFrom(compilation) }
+    }
 
     // Android
     private var androidBlock: KotlinMultiplatformAndroidLibraryTarget.() -> Unit = {}
@@ -366,11 +413,13 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
 
     final override fun Project.build(extension: KotlinMultiplatformExtension) {
         val exportResources = hasKMPResources
+        val composeTestsEnabled = file("src/composeTest").isDirectory
         val harmony = gradle.extensions.extraProperties
         val hasHarmonyApplication = file("hap/entry").isDirectory
         if (harmony.properties["rachel.harmony"] == true) configureNativeForwardDeclarationsIde()
         if (!inHarmonyWorkspace && (windowsTarget || linuxTarget || macosTarget) && harmony.properties["rachel.native.compose"] == true) {
             pluginManager.apply("love.yinlin.native-bridge")
+            if (composeTestsEnabled) extensions.getByType<NativeBridgeExtension>().skikoTests()
         }
         if (harmonyTarget && harmony.has("rachel.harmony.konanData") && harmony.get("rachel.harmony.enabled") == true) {
             pluginManager.apply("love.yinlin.harmony-bridge")
@@ -550,7 +599,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
                         tasks.register("harmonyHostTest") {
                             group = "verification"
                             description = "Run shared and Harmony host tests on the desktop JVM"
-                            dependsOn("desktopTest")
+                            dependsOn(if (composeTestsEnabled) "desktopHarmonyHostTest" else "desktopTest")
                         }
                     }
                 }
@@ -635,6 +684,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
                 configureNativeSources()
             }
 
+            if (composeTestsEnabled) this@build.configureComposeTest(this)
             action()
         }
 

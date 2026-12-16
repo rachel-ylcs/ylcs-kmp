@@ -78,7 +78,7 @@ jobs:
               - *native
               - 'ylcs-module/**/src/{appleMain,appleTest,posixMain,posixTest}/**'
             skiko: &skiko
-              - 'ylcs-module/**/src/{skikoMain,skikoTest}/**'
+              - 'ylcs-module/**/src/{skikoMain,skikoTest,composeTest}/**'
             web: &web
               - *common
               - *skiko

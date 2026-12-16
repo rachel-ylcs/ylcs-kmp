@@ -64,6 +64,31 @@
                 ]
             }
         },
+        "ui-test": {
+            "requiresSkiko": true,
+            "redirectTargets": [
+                "mingw_x64",
+                "linux_x64",
+                "macos_arm64"
+            ],
+            "metadataTargets": [
+                "mingw_x64",
+                "linux_x64",
+                "macos_arm64"
+            ],
+            "sourceSets": {
+                "commonMain": [
+                    "src/commonMain/kotlin"
+                ],
+                "skikoMain": [
+                    "src/skikoMain/kotlin"
+                ],
+                "nativeMain": [
+                    "src/nonJvmMain/kotlin",
+                    "src/nativeMain/kotlin"
+                ]
+            }
+        },
         "ui-backhandler": {
             "redirectTargets": [
                 "mingw_x64",

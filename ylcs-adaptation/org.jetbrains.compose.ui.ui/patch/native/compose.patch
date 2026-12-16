@@ -911,3 +911,14 @@ diff --git a/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/Hos
          NavigationEventDispatcherOwnerHostDefaultKey ->
              platformContext.architectureComponentsOwner.navigationEventDispatcherOwner
          ViewModelStoreOwnerHostDefaultKey ->
+diff --git a/compose/ui/ui-test/src/skikoMain/kotlin/androidx/compose/ui/test/platform/Synchronization.skiko.kt b/compose/ui/ui-test/src/skikoMain/kotlin/androidx/compose/ui/test/platform/Synchronization.skiko.kt
+--- a/compose/ui/ui-test/src/skikoMain/kotlin/androidx/compose/ui/test/platform/Synchronization.skiko.kt
++++ b/compose/ui/ui-test/src/skikoMain/kotlin/androidx/compose/ui/test/platform/Synchronization.skiko.kt
+@@ -19,6 +19,7 @@ import kotlin.contracts.ExperimentalContracts
+ import kotlin.contracts.InvocationKind
+ import kotlin.contracts.contract
+ 
++@PublishedApi
+ internal actual class SynchronizedObject : kotlinx.atomicfu.locks.SynchronizedObject()
+ 
+ internal actual inline fun makeSynchronizedObject(ref: Any?) = SynchronizedObject()
