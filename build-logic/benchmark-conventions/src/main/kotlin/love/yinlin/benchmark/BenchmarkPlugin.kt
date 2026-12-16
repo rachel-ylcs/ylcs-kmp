@@ -3,7 +3,6 @@ package love.yinlin.benchmark
 import kotlinx.benchmark.gradle.BenchmarksExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
-import org.gradle.api.artifacts.VersionCatalogsExtension
 import org.gradle.kotlin.dsl.getByType
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinJsTargetDsl
@@ -37,10 +36,6 @@ class BenchmarkPlugin : Plugin<Project> {
     }
 
     private fun registerBenchmarks(project: Project) {
-        val catalog = project.extensions.getByType<VersionCatalogsExtension>().named("libs")
-        val runtime = catalog.findLibrary("kotlinx-benchmark-runtime").orElseThrow().get()
-        project.dependencies.add("commonMainImplementation", runtime)
-
         val benchmark = project.extensions.getByType<BenchmarksExtension>()
         for (name in allTargetNames()) benchmark.targets.create(name)
 

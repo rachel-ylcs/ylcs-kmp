@@ -228,7 +228,7 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
      }
  
      sourceSets.commonTest.dependencies {
-@@ -385,23 +375,23 @@ kotlin {
+@@ -385,23 +375,19 @@ kotlin {
  
      skikoProjectContext.jvmMainSourceSet?.dependencies {
          implementation(kotlin("stdlib"))
@@ -246,18 +246,17 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
 +        implementation(rachelCatalog.findLibrary("jetbrainsRuntime-api").get())
      }
  
-     skikoProjectContext.awtTestSourceSet?.dependencies {
+-    skikoProjectContext.awtTestSourceSet?.dependencies {
 -        implementation(libs.kotlinx.benchmark.runtime)
-+        implementation(rachelCatalog.findLibrary("kotlinx-benchmark-runtime").get())
-     }
- 
+-    }
+-
      skikoProjectContext.androidMainSourceSet?.dependencies {
 -        implementation(libs.coroutines.android)
 +        implementation(rachelCatalog.findLibrary("coroutines-android").get())
      }
  
      if (supportAndroid && supportAwt) {
-@@ -411,7 +401,7 @@ kotlin {
+@@ -411,7 +397,7 @@ kotlin {
      }
  
      skikoProjectContext.jvmTestSourceSet?.dependencies {
@@ -266,7 +265,7 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
          implementation(kotlin("test-junit"))
          implementation(kotlin("test"))
      }
-@@ -434,44 +424,6 @@ kotlin {
+@@ -434,44 +420,6 @@ kotlin {
  /**
   * Setup JVM benchmarks
   */
@@ -311,7 +310,7 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
  
  afterEvaluate {
      tasks.named("clean").configure {
-@@ -503,23 +455,6 @@ fun configureSymbolsFor(os: OS, arch: Arch) {
+@@ -503,23 +451,6 @@ fun configureSymbolsFor(os: OS, arch: Arch) {
      }
  }
  
@@ -335,7 +334,7 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
  
  if (supportWeb) {
      skikoProjectContext.provideWasmTestResources()
-@@ -538,11 +473,55 @@ if (supportWeb) {
+@@ -538,11 +469,55 @@ if (supportWeb) {
  
  skikoProjectContext.declarePublications()
  
@@ -393,7 +392,7 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
      }
      configureSignAndPublishDependencies()
  }
-@@ -592,3 +571,47 @@ tasks.register("printSkiaVersion") {
+@@ -592,3 +567,47 @@ tasks.register("printSkiaVersion") {
  }
  
  configureKotlinCompilerOptions()
@@ -1950,7 +1949,7 @@ diff --git a/skiko/skiko-skottie/build.gradle.kts b/skiko/skiko-skottie/build.gr
  
      sourceSets.commonMain.dependencies {
          implementation(kotlin("stdlib"))
-@@ -242,24 +152,24 @@ kotlin {
+@@ -242,24 +152,21 @@ kotlin {
      }
  
      skikoSkottieProjectContext.jvmTestSourceSet?.dependencies {
@@ -1960,10 +1959,9 @@ diff --git a/skiko/skiko-skottie/build.gradle.kts b/skiko/skiko-skottie/build.gr
          implementation(kotlin("test"))
      }
  
-     skikoSkottieProjectContext.awtTestSourceSet?.dependencies {
+-    skikoSkottieProjectContext.awtTestSourceSet?.dependencies {
 -        implementation(libs.kotlinx.benchmark.runtime)
-+        implementation(rachelCatalog.findLibrary("kotlinx-benchmark-runtime").get())
-     }
+-    }
      skikoSkottieProjectContext.webMainSourceSet?.dependencies {
 -        implementation(libs.kotlinx.browser)
 +        implementation(rachelCatalog.findLibrary("kotlinx-browser").get())
@@ -1980,7 +1978,7 @@ diff --git a/skiko/skiko-skottie/build.gradle.kts b/skiko/skiko-skottie/build.gr
      }
  
      if (supportAndroid && supportAwt) {
-@@ -272,7 +182,7 @@ kotlin {
+@@ -272,7 +179,7 @@ kotlin {
          implementation(kotlin("test-wasm-js"))
      }
      skikoSkottieProjectContext.webTestSourceSet?.dependencies {
@@ -1989,7 +1987,7 @@ diff --git a/skiko/skiko-skottie/build.gradle.kts b/skiko/skiko-skottie/build.gr
      }
  
      skikoSkottieProjectContext.webTestSourceSet?.apply {
-@@ -292,69 +202,6 @@ kotlin {
+@@ -292,69 +199,6 @@ kotlin {
      }
  }
  
@@ -2059,7 +2057,7 @@ diff --git a/skiko/skiko-skottie/build.gradle.kts b/skiko/skiko-skottie/build.gr
  
  skikoSkottieProjectContext.declarePublications()
  
-@@ -368,3 +215,36 @@ if (skiko.isTeamcityCIBuild || mavenCentral.signArtifacts) {
+@@ -368,3 +212,36 @@ if (skiko.isTeamcityCIBuild || mavenCentral.signArtifacts) {
  }
  
  configureKotlinCompilerOptions()

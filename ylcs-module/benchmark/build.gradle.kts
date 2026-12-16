@@ -6,7 +6,12 @@ plugins {
     id("ylcs.benchmark")
 }
 
-kotlin { jvmToolchain(25) }
+kotlin {
+    jvmToolchain(25)
+    sourceSets.commonMain.dependencies {
+        implementation(libs.kotlinx.benchmark.runtime)
+    }
+}
 
 benchmarks {
     module(

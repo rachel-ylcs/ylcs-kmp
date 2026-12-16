@@ -42,6 +42,10 @@ extensions.extraProperties["rachel.skiko.configure"] = { context: SkikoProjectCo
 }
 apply(from = layout.projectDirectory.file("rachel-upstream.gradle.kts"))
 
+kotlin.sourceSets.findByName("awtTest")?.dependencies {
+    implementation(libs.kotlinx.benchmark.runtime)
+}
+
 if (publishKar) {
     publishing.repositories.maven {
         name = "AdaptationRelease"
