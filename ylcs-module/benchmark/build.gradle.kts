@@ -1,7 +1,11 @@
+import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsExec
+
 plugins {
     install(
         libs.plugins.kotlinMultiplatform,
         libs.plugins.kotlinxBenchmark,
+        libs.plugins.composeMultiplatform,
+        libs.plugins.composeCompiler,
     )
     id("ylcs.benchmark")
 }
@@ -10,6 +14,14 @@ kotlin {
     jvmToolchain(25)
     sourceSets.commonMain.dependencies {
         implementation(libs.kotlinx.benchmark.runtime)
+    }
+}
+
+val wasmSkikoPreload = layout.projectDirectory.file("gradle/skiko-node-preload.mjs")
+tasks.withType<NodeJsExec>().configureEach {
+    if (name.startsWith("wasmJs") && name.endsWith("Benchmark")) {
+        inputs.file(wasmSkikoPreload)
+        nodeArgs.add("--import=${wasmSkikoPreload.asFile.toURI().toASCIIString()}")
     }
 }
 
