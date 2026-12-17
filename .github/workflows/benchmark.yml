@@ -2,57 +2,44 @@ name: Benchmark
 
 on:
   workflow_call:
-  push:
-    branches:
-      - main
-    tags-ignore:
-      - '*'
-    paths-ignore:
-      - '**.md'
-      - 'ylcs-docs/**'
-      - 'design/**'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: workflow-benchmark
+  group: workflow-benchmark-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'latest' }}
   cancel-in-progress: true
 
 jobs:
   benchmark:
     name: Benchmark ${{ matrix.name }}
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 90
+    timeout-minutes: ${{ matrix.timeout }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - name: JVM
-            slug: jvm
+          - name: JVM, Web JS and Web Wasm
+            slug: linux-jvm-web
             runner: ubuntu-latest
-            task: jvmBenchmark
-          - name: Web JS
-            slug: web-js
-            runner: ubuntu-latest
-            task: jsBenchmark
-          - name: Web Wasm
-            slug: web-wasm
-            runner: ubuntu-latest
-            task: wasmJsBenchmark
+            timeout: 180
+            targets: jvm:jvmBenchmark web-js:jsBenchmark web-wasm:wasmJsBenchmark
           - name: Native Linux
             slug: linux
             runner: ubuntu-latest
-            task: linuxX64Benchmark
+            timeout: 90
+            targets: linux:linuxX64Benchmark
           - name: Native Windows
             slug: windows
             runner: windows-latest
-            task: mingwX64Benchmark
+            timeout: 90
+            targets: windows:mingwX64Benchmark
           - name: Native macOS
             slug: macos
             runner: macos-26
-            task: macosArm64Benchmark
+            timeout: 90
+            targets: macos:macosArm64Benchmark
     defaults:
       run:
         shell: bash
@@ -65,19 +52,27 @@ jobs:
       - name: Setup Build Environment
         uses: ./.github/actions/setup-build
 
-      - name: Run Benchmark
+      - name: Run Benchmarks
         env:
-          GRADLE_RETRY_LOG: build/benchmark-timing/gradle-${{ matrix.slug }}.log
+          BENCHMARK_TARGETS: ${{ matrix.targets }}
         run: |
-          start=$(date +%s)
-          bash .github/scripts/gradle_retry.sh ./gradlew ":ylcs-module:benchmark:${{ matrix.task }}" "-Prachel.native.compose=false" "-Prachel.harmony=false" --console=plain --stacktrace || status=$?
-          end=$(date +%s)
+          read -r -a targets <<< "$BENCHMARK_TARGETS"
           mkdir -p build/benchmark-timing
-          printf '{"target": "%s", "seconds": %s}\n' "${{ matrix.slug }}" "$((end - start))" > "build/benchmark-timing/${{ matrix.slug }}.timing.json"
-          exit ${status:-0}
+          status=0
+          for target in "${targets[@]}"; do
+            slug=${target%%:*}
+            task=${target#*:}
+            start=$(date +%s)
+            GRADLE_RETRY_LOG="build/benchmark-timing/gradle-$slug.log" \
+              bash .github/scripts/gradle_retry.sh ./gradlew ":ylcs-module:benchmark:$task" \
+                -Prachel.native.compose=false -Prachel.harmony=false --console=plain --stacktrace || status=$?
+            elapsed=$(( $(date +%s) - start ))
+            printf '{"target":"%s","seconds":%s}\n' "$slug" "$elapsed" > "build/benchmark-timing/$slug.timing.json"
+          done
+          exit "$status"
 
       - name: Upload Benchmark Results
-        if: ${{ always() }}
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
           name: benchmark-${{ matrix.slug }}
@@ -90,7 +85,7 @@ jobs:
   report:
     name: Benchmark Summary
     needs: benchmark
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -103,7 +98,7 @@ jobs:
 
       - name: Download Benchmark Results
         id: results
-        if: ${{ always() }}
+        if: ${{ !cancelled() }}
         continue-on-error: true
         uses: actions/download-artifact@v8
         with:
@@ -112,12 +107,12 @@ jobs:
           merge-multiple: true
 
       - name: Generate Benchmark Summary
-        if: ${{ always() }}
+        if: ${{ !cancelled() }}
         run: python .github/scripts/benchmark_report.py --input build/benchmark-input
 
       - name: Upload Combined Benchmark Report
         id: combined-report
-        if: ${{ always() }}
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
           name: benchmark-report
@@ -126,7 +121,7 @@ jobs:
           retention-days: 14
 
       - name: Link Combined Benchmark Report
-        if: ${{ always() && steps.combined-report.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.combined-report.outcome == 'success' }}
         env:
           REPORT_URL: ${{ steps.combined-report.outputs.artifact-url }}
         run: printf '\n[下载合并后的基准数据](%s)\n' "$REPORT_URL" >> "$GITHUB_STEP_SUMMARY"

@@ -1,6 +1,7 @@
 name: Release
 
 on:
+  workflow_dispatch:
   push:
     tags:
       - 'release*'
@@ -10,8 +11,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  invalid-ref:
+    name: Check release tag
+    if: github.event_name == 'workflow_dispatch' && !startsWith(github.ref, 'refs/tags/release')
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo '::error::Select an existing release* tag when dispatching this workflow.'
+          exit 1
+
   package-android:
     name: Package Android
+    if: startsWith(github.ref, 'refs/tags/release')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -40,6 +51,7 @@ jobs:
 
   package-ios:
     name: Package iOS
+    if: startsWith(github.ref, 'refs/tags/release')
     runs-on: macos-26
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -76,6 +88,7 @@ jobs:
 
   package-web:
     name: Package Web
+    if: startsWith(github.ref, 'refs/tags/release')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -102,6 +115,7 @@ jobs:
 
   package-server:
     name: Package Server
+    if: startsWith(github.ref, 'refs/tags/release')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -127,16 +141,18 @@ jobs:
 
   package-modManager:
     name: Package Mod Manager
+    if: startsWith(github.ref, 'refs/tags/release')
     uses: ./.github/workflows/desktop-build.yml
     with:
       task: :ylcs-app:mod-manager:modManagerPublish
       native: true
-      submodules: 'false'
+      submodules: ${{ 'false' }}
       artifact-name: ylcs-mod-manager-{0}
       artifact-path: outputs/*ModManager.zip
 
   package-nativeDesktop:
     name: Package Native Desktop
+    if: startsWith(github.ref, 'refs/tags/release')
     uses: ./.github/workflows/desktop-build.yml
     with:
       task: :ylcs-app:native-desktop-app:nativeDesktopPublish
@@ -147,10 +163,12 @@ jobs:
 
   package-harmony:
     name: Package HarmonyOS
+    if: startsWith(github.ref, 'refs/tags/release')
     uses: ./.github/workflows/release_harmony.yml
 
   package-landpage:
     name: Package Landpage
+    if: startsWith(github.ref, 'refs/tags/release')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -260,6 +278,7 @@ jobs:
         with:
           name: 银临茶舍 ${{ needs.package-ios.outputs.version }} 发布🎉🎉🎉
           body: ${{ steps.changelog.outputs.changelog }}
+          tag_name: ${{ github.ref_name }}
           draft: false
           prerelease: false
           preserve_order: true

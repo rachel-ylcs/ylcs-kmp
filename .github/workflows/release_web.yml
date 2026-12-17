@@ -1,5 +1,6 @@
 name: ReleaseWeb
 on:
+  workflow_dispatch:
   push:
     tags:
       - 'web*'

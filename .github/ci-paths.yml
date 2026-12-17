@@ -1,0 +1,285 @@
+# Path rules for the shared CI change detector.
+
+build-common: &build-common
+  - '.github/actions/**'
+  - '.github/workflows/build.yml'
+  - '.github/workflows/gradle-build.yml'
+  - '.github/scripts/gradle_retry.sh'
+  - '.gitmodules'
+  - 'gradlew'
+  - 'gradlew.bat'
+  - 'gradle/**'
+  - 'build-logic/**'
+  - 'ylcs-module/**/commonMain/**'
+  - 'ylcs-module/**/build.gradle.kts'
+  - 'ylcs-app/cs/**'
+  - 'ylcs-app/mod/**'
+  - 'gradle.properties'
+  - 'settings.gradle.kts'
+  - 'build.gradle.kts'
+  - 'libs.versions.toml'
+build-client: &build-client
+  - *build-common
+  - 'ylcs-app/app/**/commonMain/**'
+  - 'ylcs-app/app/**/build.gradle.kts'
+build-android: &build-android
+  - *build-client
+  - 'ylcs-module/**/jvmMain/**'
+  - 'ylcs-module/**/androidMain/**'
+  - 'ylcs-app/app/**/jvmMain/**'
+  - 'ylcs-app/app/**/androidMain/**'
+  - 'ylcs-app/android-app/**'
+build-ios: &build-ios
+  - *build-client
+  - 'ylcs-module/**/appleMain/**'
+  - 'ylcs-module/**/iosMain/**'
+  - 'ylcs-module/**/src/nativeMain/{kotlin,resources,composeResources,cinterop}/**'
+  - 'ylcs-module/compose/components/media/src/{audioMain,nativeAudioMain,nativeMain/cpp}/**'
+  - 'ylcs-app/app/**/appleMain/**'
+  - 'ylcs-app/app/**/iosMain/**'
+  - 'ylcs-app/app/**/src/nativeMain/{kotlin,resources,composeResources,cinterop}/**'
+  - 'ylcs-app/ios-app/**'
+build-desktop: &build-desktop
+  - *build-client
+  - 'ylcs-module/**/jvmMain/**'
+  - 'ylcs-module/**/desktopMain/**'
+  - 'ylcs-module/compose/components/media/src/{audioMain,pcMain,nativeMain/cpp}/**'
+  - 'ylcs-app/app/**/jvmMain/**'
+  - 'ylcs-app/app/**/desktopMain/**'
+  - 'ylcs-app/desktop-app/**'
+build-nativeDesktop: &build-nativeDesktop
+  - *build-client
+  - 'ylcs-module/compose/components/media/src/{audioMain,nativeAudioMain}/**'
+  - 'ylcs-module/**/src/{nativeMain,nativeDesktopMain,pcMain,skikoMain,posixMain,appleMain,nativeExceptionMain,windowsMain,linuxMain,macosMain}/**'
+  - 'ylcs-module/foundation/network/src/cioMain/**'
+  - 'ylcs-app/app/**/src/{nativeMain,nativeDesktopMain,pcMain,skikoMain,posixMain,appleMain,windowsMain,linuxMain,macosMain}/**'
+  - 'ylcs-adaptation/**'
+  - 'native-compose/upstream/**'
+  - 'native-compose/gradle/**'
+  - 'ylcs-app/native-desktop-app/**'
+build-web: &build-web
+  - *build-client
+  - 'ylcs-module/**/webMain/**'
+  - 'ylcs-module/**/jsMain/**'
+  - 'ylcs-module/**/wasmJsMain/**'
+  - 'ylcs-app/app/**/webMain/**'
+  - 'ylcs-app/app/**/jsMain/**'
+  - 'ylcs-app/app/**/wasmJsMain/**'
+  - 'ylcs-app/web-app/**'
+build-server: &build-server
+  - *build-common
+  - 'ylcs-module/cs/**/src/nativeDesktopMain/**'
+  - 'ylcs-module/foundation/exception/src/nativeExceptionMain/**'
+  - 'ylcs-app/server/**'
+build-modManager: &build-modManager
+  - *build-common
+  - 'ylcs-module/**/nativeMain/**'
+  - 'ylcs-module/**/src/{nativeDesktopMain,nativeExceptionMain}/**'
+  - 'ylcs-module/**/pcMain/**'
+  - 'ylcs-module/**/skikoMain/**'
+  - 'ylcs-module/**/windowsMain/**'
+  - 'ylcs-adaptation/**'
+  - 'native-compose/upstream/**'
+  - 'native-compose/gradle/**'
+  - 'ylcs-app/mod-manager/**'
+build-gallery: &build-gallery
+  - *build-common
+  - 'ylcs-app/gallery/**'
+build-modernScreen: &build-modernScreen
+  - *build-common
+  - 'ylcs-app/modern-screen/**'
+build-harmony: &build-harmony
+  - *build-common
+  - 'ylcs-module/**/harmonyMain/**'
+  - 'ylcs-module/**/src/harmonyMain/**'
+  - 'ylcs-module/**/src/nativeMain/**'
+  - 'ylcs-module/foundation/exception/src/nativeExceptionMain/**'
+  - 'ylcs-module/foundation/network/src/cioMain/**'
+  - 'ylcs-module/**/harmonyTest/**'
+  - 'ylcs-module/**/src/harmonyTest/**'
+  - 'ylcs-adaptation/**'
+  - 'open-harmony/**'
+  - 'ylcs-app/app/**/harmonyMain/**'
+  - 'ylcs-app/harmony-app/**'
+build:
+  - *build-android
+  - *build-ios
+  - *build-desktop
+  - *build-nativeDesktop
+  - *build-web
+  - *build-server
+  - *build-modManager
+  - *build-gallery
+  - *build-modernScreen
+  - *build-harmony
+
+test-common: &test-common
+  - '.github/actions/**'
+  - '.github/workflows/test.yml'
+  - '.github/workflows/gradle-test.yml'
+  - '.github/scripts/gradle_retry.sh'
+  - '.github/scripts/test_report.py'
+  - '.github/scripts/test-report.html'
+  - '.github/scripts/tests/**'
+  - '.gitmodules'
+  - 'gradle/**'
+  - 'build-logic/**'
+  - 'gradlew'
+  - 'gradlew.bat'
+  - 'gradle.properties'
+  - 'settings.gradle.kts'
+  - 'build.gradle.kts'
+  - 'libs.versions.toml'
+  - 'ylcs-module/**/build.gradle.kts'
+  - 'ylcs-module/**/config/**'
+  - 'ylcs-module/**/src/{commonMain,commonTest,clientMain,clientTest}/**'
+test-jvm: &test-jvm
+  - *test-common
+  - 'ylcs-module/**/src/{jvmMain,jvmTest}/**'
+test-native: &test-native
+  - *test-common
+  - 'ylcs-module/**/src/{nativeMain,nativeTest}/**'
+  - 'ylcs-module/compose/components/media/src/{audioMain,nativeAudioMain}/**'
+test-nativeDesktop: &test-nativeDesktop
+  - 'ylcs-module/**/src/{nativeDesktopMain,nativeDesktopTest}/**'
+test-apple: &test-apple
+  - *test-native
+  - 'ylcs-module/**/src/{appleMain,appleTest,posixMain,posixTest}/**'
+test-skiko: &test-skiko
+  - 'ylcs-module/**/src/{skikoMain,skikoTest,composeTest}/**'
+test-web: &test-web
+  - *test-common
+  - *test-skiko
+  - 'ylcs-module/**/src/{webMain,webTest}/**'
+test-android: &test-android
+  - *test-jvm
+  - 'ylcs-module/**/src/{androidMain,androidHostTest,androidUnitTest,androidTest}/**'
+test-ios: &test-ios
+  - *test-apple
+  - *test-skiko
+  - 'ylcs-module/**/src/{iosMain,iosTest,iosArm64Main,iosArm64Test,iosSimulatorArm64Main,iosSimulatorArm64Test}/**'
+test-desktop: &test-desktop
+  - *test-jvm
+  - *test-skiko
+  - 'ylcs-module/compose/components/media/src/{audioMain,pcMain,nativeMain/cpp}/**'
+  - 'ylcs-module/**/src/{desktopMain,desktopTest,main,test}/**'
+test-js: &test-js
+  - *test-web
+  - 'ylcs-module/**/src/{jsMain,jsTest}/**'
+test-wasmJs: &test-wasmJs
+  - *test-web
+  - 'ylcs-module/**/src/{wasmJsMain,wasmJsTest}/**'
+test-windows: &test-windows
+  - *test-native
+  - *test-nativeDesktop
+  - *test-skiko
+  - 'ylcs-module/**/src/{windowsMain,windowsTest,nativeExceptionMain}/**'
+test-linux: &test-linux
+  - *test-native
+  - *test-nativeDesktop
+  - *test-skiko
+  - 'ylcs-module/**/src/{linuxMain,linuxTest,posixMain,posixTest,nativeExceptionMain}/**'
+  - 'ylcs-module/foundation/network/src/cioMain/**'
+test-macos: &test-macos
+  - *test-apple
+  - *test-nativeDesktop
+  - *test-skiko
+  - 'ylcs-module/**/src/{macosMain,macosTest}/**'
+test-harmony-host: &test-harmony-host
+  - *test-jvm
+  - 'ylcs-module/**/src/{harmonyMain,harmonyHostTest}/**'
+test:
+  - *test-android
+  - *test-ios
+  - *test-desktop
+  - *test-js
+  - *test-wasmJs
+  - *test-windows
+  - *test-linux
+  - *test-macos
+  - *test-harmony-host
+
+native-maintenance:
+  - 'ylcs-adaptation/**'
+  - 'native-compose/upstream/**'
+  - 'native-compose/gradle/**'
+  - 'native-compose/verification/**'
+  - 'native-compose/build.gradle.kts'
+  - 'build-logic/native-bridge/**'
+  - 'build-logic/harmony-bridge/**'
+  - 'build-logic/adaptation-registry/**'
+  - 'build-logic/adaptation-plugin/**'
+  - 'build-logic/gradle/**'
+  - 'build-logic/verification/kar/**'
+  - 'build-logic/repository-conventions/**'
+  - 'build-logic/public-plugin/**'
+  - 'build-logic/build.gradle.kts'
+  - 'build-logic/settings.gradle.kts'
+  - 'settings.gradle.kts'
+  - 'gradle.properties'
+  - 'gradlew'
+  - 'gradlew.bat'
+  - '.gitattributes'
+  - 'gradle/wrapper/**'
+  - '.github/workflows/native-compose.yml'
+  - '.github/actions/setup-native/**'
+  - '.github/actions/setup-gradle-memory/**'
+  - '.github/actions/setup-gradle-java/**'
+  - '.github/actions/setup-gradle-wrapper/**'
+native-catalog:
+  - 'libs.versions.toml'
+
+benchmark:
+  - 'ylcs-module/benchmark/**'
+  - 'ylcs-module/core/**'
+  - 'ylcs-module/foundation/**'
+  - 'ylcs-module/compose/**'
+  - 'build-logic/**'
+  - 'gradle/**'
+  - 'gradlew'
+  - '.gitmodules'
+  - 'build.gradle.kts'
+  - 'settings.gradle.kts'
+  - 'gradle.properties'
+  - 'libs.versions.toml'
+  - '.github/actions/setup-build/**'
+  - '.github/actions/setup-gradle-memory/**'
+  - '.github/actions/setup-gradle-java/**'
+  - '.github/actions/setup-gradle-wrapper/**'
+  - '.github/scripts/benchmark_report.py'
+  - '.github/scripts/gradle_retry.sh'
+  - '.github/workflows/benchmark.yml'
+
+lint:
+  - '**/*.kt'
+  - '**/*.kts'
+  - '**/.editorconfig'
+  - '.gitattributes'
+  - 'ylcs-module/lint/**'
+  - 'build-logic/**'
+  - 'gradle/**'
+  - 'gradlew'
+  - 'gradle.properties'
+  - 'libs.versions.toml'
+  - '.github/actions/**'
+  - '.github/scripts/gradle_retry.sh'
+  - '.github/workflows/lint.yml'
+
+open-harmony:
+  - 'open-harmony/**'
+  - 'ylcs-adaptation/**'
+  - 'build-logic/**'
+  - 'libs.versions.toml'
+  - 'settings.gradle.kts'
+  - 'gradle.properties'
+  - 'gradlew'
+  - 'gradle/wrapper/**'
+  - '.github/actions/setup-open-harmony/**'
+  - '.github/actions/setup-gradle-memory/**'
+  - '.github/workflows/open-harmony.yml'
+
+pr-source:
+  - '**'
+  - '!**.md'
+  - '!ylcs-docs/**'
+  - '!design/**'

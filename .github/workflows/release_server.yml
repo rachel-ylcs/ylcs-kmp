@@ -1,6 +1,7 @@
 name: ReleaseServer
 
 on:
+  workflow_dispatch:
   push:
     tags:
       - 'server*'

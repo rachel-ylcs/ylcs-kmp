@@ -1,0 +1,27 @@
+name: Setup Java and Gradle Cache
+description: Use the same dependency cache inputs across Gradle CI jobs.
+
+inputs:
+  cache-read-only:
+    description: Restore caches without saving them.
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v6
+      with:
+        distribution: oracle
+        java-version: '25'
+        cache: gradle
+        cache-read-only: ${{ inputs.cache-read-only == 'true' || github.ref != 'refs/heads/main' }}
+        cache-dependency-path: |
+          ./*.gradle.kts
+          ./gradle.properties
+          ./libs.versions.toml
+          ./gradle/**/*.properties
+          ./gradle/**/*.toml
+          ./build-logic/**/*.gradle.kts
+          ./ylcs-app/**/*.gradle.kts
+          ./ylcs-module/**/*.gradle.kts
+          !./ylcs-module/**/src/**

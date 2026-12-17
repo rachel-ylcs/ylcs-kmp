@@ -8,7 +8,7 @@ on:
         type: string
         default: ubuntu-latest
       task:
-        description: A single fully qualified Gradle task.
+        description: Space-separated fully qualified Gradle tasks.
         type: string
         required: true
       submodules:
@@ -68,22 +68,22 @@ jobs:
           native-tools: ${{ inputs.native-tools }}
 
       - name: Build
-        if: ${{ runner.os != 'Linux' || !inputs.virtual-display }}
         shell: bash
         env:
           GRADLE_TASK: ${{ inputs.task }}
           GRADLE_RETRY_LOG: build/gradle-build.log
-        run: bash .github/scripts/gradle_retry.sh ./gradlew "$GRADLE_TASK" '-Prachel.native.compose=${{ inputs.native-tools }}' '-Prachel.harmony=false'
-
-      - name: Build with Virtual Display
-        if: ${{ runner.os == 'Linux' && inputs.virtual-display }}
-        shell: bash
-        env:
-          GRADLE_TASK: ${{ inputs.task }}
-          GRADLE_RETRY_LOG: build/gradle-build.log
-          SKIKO_RENDER_API: SOFTWARE_FAST
-        # AOT training launches the desktop app and needs an X11 display.
-        run: bash .github/scripts/gradle_retry.sh xvfb-run --auto-servernum --server-args="-screen 0 1280x800x24" ./gradlew "$GRADLE_TASK" '-Prachel.native.compose=${{ inputs.native-tools }}' '-Prachel.harmony=false'
+          USE_VIRTUAL_DISPLAY: ${{ runner.os == 'Linux' && inputs.virtual-display }}
+        run: |
+          read -r -a tasks <<< "$GRADLE_TASK"
+          command=(./gradlew)
+          if [[ "$USE_VIRTUAL_DISPLAY" == 'true' ]]; then
+            export SKIKO_RENDER_API=SOFTWARE_FAST
+            command=(xvfb-run --auto-servernum --server-args="-screen 0 1280x800x24" ./gradlew)
+          fi
+          if (( ${#tasks[@]} > 1 )); then
+            command+=(--continue)
+          fi
+          bash .github/scripts/gradle_retry.sh "${command[@]}" "${tasks[@]}" '-Prachel.native.compose=${{ inputs.native-tools }}' '-Prachel.harmony=false'
 
       - name: Upload Application
         if: ${{ inputs.artifact-path != '' }}

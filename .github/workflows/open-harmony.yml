@@ -10,39 +10,12 @@ on:
       stage-docs:
         type: boolean
         default: false
-  push:
-    branches: [main]
-    paths:
-      - 'open-harmony/**'
-      - 'ylcs-adaptation/**'
-      - 'build-logic/**'
-      - 'libs.versions.toml'
-      - 'settings.gradle.kts'
-      - 'gradle.properties'
-      - 'gradlew'
-      - 'gradle/wrapper/**'
-      - '.github/actions/setup-open-harmony/**'
-      - '.github/actions/setup-gradle-memory/**'
-      - '.github/workflows/open-harmony.yml'
-  pull_request:
-    paths:
-      - 'open-harmony/**'
-      - 'ylcs-adaptation/**'
-      - 'build-logic/**'
-      - 'libs.versions.toml'
-      - 'settings.gradle.kts'
-      - 'gradle.properties'
-      - 'gradlew'
-      - 'gradle/wrapper/**'
-      - '.github/actions/setup-open-harmony/**'
-      - '.github/actions/setup-gradle-memory/**'
-      - '.github/workflows/open-harmony.yml'
 
 permissions:
   contents: read
 
 concurrency:
-  group: open-harmony-${{ github.ref }}
+  group: open-harmony-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'latest' }}
   cancel-in-progress: true
 
 jobs:

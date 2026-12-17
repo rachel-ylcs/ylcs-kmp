@@ -2,21 +2,12 @@ name: Lint
 
 on:
   workflow_call:
-  push:
-    branches:
-      - main
-    tags-ignore:
-      - '*'
-    paths-ignore:
-      - '**.md'
-      - 'ylcs-docs/**'
-      - 'design/**'
 
 permissions:
   contents: read
 
 concurrency:
-  group: workflow-lint
+  group: workflow-lint-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'latest' }}
   cancel-in-progress: true
 
 jobs:

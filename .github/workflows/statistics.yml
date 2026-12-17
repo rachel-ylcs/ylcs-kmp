@@ -2,51 +2,9 @@ name: Repository Statistics
 
 on:
   push:
-    branches:
-      - main
-    paths:
-      - 'README.md'
-      - 'ylcs-app/**'
-      - 'ylcs-module/**'
-      - 'build-logic/**'
-      - 'ylcs-docs/**'
-      - 'ylcs-adaptation/**'
-      - 'open-harmony/verification/**'
-      - '.github/scripts/**'
-      - '.github/readme-credits.json'
-      - '.github/workflows/**'
-      - '.github/actions/**'
-      - 'gradle/**'
-      - 'build.gradle.kts'
-      - '.gitattributes'
-      - '.gitmodules'
-      - '.gitignore'
-      - 'settings.gradle.kts'
-      - 'libs.versions.toml'
-      - 'gradle.properties'
+    branches: ['**', '!readme-assets', '!gh-pages']
   pull_request:
-    branches:
-      - main
-    paths:
-      - 'README.md'
-      - 'ylcs-app/**'
-      - 'ylcs-module/**'
-      - 'build-logic/**'
-      - 'ylcs-docs/**'
-      - 'ylcs-adaptation/**'
-      - 'open-harmony/verification/**'
-      - '.github/scripts/**'
-      - '.github/readme-credits.json'
-      - '.github/workflows/**'
-      - '.github/actions/**'
-      - 'gradle/**'
-      - 'build.gradle.kts'
-      - '.gitattributes'
-      - '.gitmodules'
-      - '.gitignore'
-      - 'settings.gradle.kts'
-      - 'libs.versions.toml'
-      - 'gradle.properties'
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -58,14 +16,21 @@ concurrency:
 
 jobs:
   statistics:
-    name: Generate repository reports
+    name: Generate and render repository statistics
+    if: ${{ !(github.repository == 'rachel-ylcs/ylcs-kmp' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      actions: read
+      issues: read
+      pull-requests: read
+    steps: &statistics-steps
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Setup Python
         uses: actions/setup-python@v7
@@ -87,33 +52,6 @@ jobs:
           path: build/statistic/
           if-no-files-found: error
           retention-days: 30
-
-  readme-card:
-    name: Render README status card
-    needs: statistics
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      actions: read
-      contents: read
-      issues: read
-      pull-requests: read
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Setup Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.13'
-
-      - name: Download repository reports
-        uses: actions/download-artifact@v8
-        with:
-          name: repository-statistics
-          path: build/statistic
 
       - name: Install Playwright and fonts
         run: |
@@ -138,29 +76,30 @@ jobs:
           if-no-files-found: error
           compression-level: 0
 
-  publish-readme-card:
-    name: Publish README status card
-    needs: readme-card
-    if: github.repository == 'rachel-ylcs/ylcs-kmp' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      actions: read
-      contents: write
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Download the status card
-        uses: actions/download-artifact@v8
-        with:
-          name: readme-status
-          path: build/readme-status
-
       - name: Update readme-assets
+        if: github.repository == 'rachel-ylcs/ylcs-kmp' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
-        run: bash .github/scripts/publish_readme_status.sh build/readme-status/repository-status.webp "$GITHUB_SHA"
+        run: |
+          credential=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
+          echo "::add-mask::$credential"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="http.$GITHUB_SERVER_URL/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $credential"
+          bash .github/scripts/publish_readme_status.sh build/readme-status/repository-status.webp "$GITHUB_SHA"
+
+  statistics-and-publish:
+    name: Generate, render and publish repository statistics
+    if: github.repository == 'rachel-ylcs/ylcs-kmp' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+      issues: read
+      pull-requests: read
+    steps: *statistics-steps

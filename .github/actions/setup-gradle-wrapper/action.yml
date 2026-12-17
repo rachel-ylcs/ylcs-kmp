@@ -54,21 +54,11 @@ runs:
         mkdir -p "$DISTRIBUTION_DIRECTORY"
         tar -xf .gradle/ci-wrapper.tar -C "$DISTRIBUTION_DIRECTORY"
 
-    # The recursive checkout can reuse Wrapper caches already filled by Build and Test.
-    - name: Check out the Gradle cache inputs
-      if: ${{ inputs.prepare == 'true' && steps.cache.outputs.cache-hit != 'true' }}
-      uses: actions/checkout@v7
-      with:
-        submodules: recursive
-
     - name: Set up Java and restore the existing Gradle cache
       if: ${{ inputs.prepare == 'true' && steps.cache.outputs.cache-hit != 'true' }}
-      uses: actions/setup-java@v6
+      uses: ./.github/actions/setup-gradle-java
       with:
-        distribution: oracle
-        java-version: '25'
-        cache: gradle
-        cache-read-only: true
+        cache-read-only: 'true'
 
     - name: Validate the Gradle Wrapper
       if: ${{ inputs.prepare == 'true' && steps.cache.outputs.cache-hit != 'true' }}

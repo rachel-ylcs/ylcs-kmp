@@ -2,15 +2,11 @@ name: Test
 
 on:
   workflow_call:
-  push:
-    branches:
-      - main
-    tags-ignore:
-      - '*'
-    paths-ignore:
-      - '**.md'
-      - 'ylcs-docs/**'
-      - 'design/**'
+    inputs:
+      changed:
+        description: JSON array of path filters matched by the caller.
+        type: string
+        required: true
   workflow_dispatch:
 
 permissions:
@@ -18,119 +14,13 @@ permissions:
   pull-requests: read
 
 concurrency:
-  group: workflow-test
+  group: workflow-test-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'latest' }}
   cancel-in-progress: true
 
 jobs:
-  changes:
-    name: Detect Test Changes
-    runs-on: ubuntu-latest
-    concurrency:
-      group: gradle-distribution-${{ github.ref == 'refs/heads/main' && 'main' || github.run_id }}
-      queue: max
-    outputs:
-      android: ${{ steps.filter.outputs.android }}
-      ios: ${{ steps.filter.outputs.ios }}
-      desktop: ${{ steps.filter.outputs.desktop }}
-      js: ${{ steps.filter.outputs.js }}
-      wasmJs: ${{ steps.filter.outputs.wasmJs }}
-      windows: ${{ steps.filter.outputs.windows }}
-      linux: ${{ steps.filter.outputs.linux }}
-      macos: ${{ steps.filter.outputs.macos }}
-      harmony-host: ${{ steps.filter.outputs.harmony-host }}
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - name: Detect File Changes
-        uses: dorny/paths-filter@v4
-        id: filter
-        with:
-          filters: |
-            common: &common
-              - '.github/actions/**'
-              - '.github/workflows/**'
-              - '.github/scripts/**'
-              - '.gitmodules'
-              - 'gradle/**'
-              - 'build-logic/**'
-              - 'gradlew'
-              - 'gradlew.bat'
-              - 'gradle.properties'
-              - 'settings.gradle.kts'
-              - 'build.gradle.kts'
-              - 'libs.versions.toml'
-              - 'ylcs-module/**/build.gradle.kts'
-              - 'ylcs-module/**/config/**'
-              - 'ylcs-module/**/src/{commonMain,commonTest,clientMain,clientTest}/**'
-            jvm: &jvm
-              - *common
-              - 'ylcs-module/**/src/{jvmMain,jvmTest}/**'
-            native: &native
-              - *common
-              - 'ylcs-module/**/src/{nativeMain,nativeTest}/**'
-              - 'ylcs-module/compose/components/media/src/{audioMain,nativeAudioMain}/**'
-            nativeDesktop: &nativeDesktop
-              - 'ylcs-module/**/src/{nativeDesktopMain,nativeDesktopTest}/**'
-            apple: &apple
-              - *native
-              - 'ylcs-module/**/src/{appleMain,appleTest,posixMain,posixTest}/**'
-            skiko: &skiko
-              - 'ylcs-module/**/src/{skikoMain,skikoTest,composeTest}/**'
-            web: &web
-              - *common
-              - *skiko
-              - 'ylcs-module/**/src/{webMain,webTest}/**'
-            android:
-              - *jvm
-              - 'ylcs-module/**/src/{androidMain,androidHostTest,androidUnitTest,androidTest}/**'
-            ios:
-              - *apple
-              - *skiko
-              - 'ylcs-module/**/src/{iosMain,iosTest,iosArm64Main,iosArm64Test,iosSimulatorArm64Main,iosSimulatorArm64Test}/**'
-            desktop:
-              - *jvm
-              - *skiko
-              - 'ylcs-module/compose/components/media/src/{audioMain,pcMain,nativeMain/cpp}/**'
-              - 'ylcs-module/**/src/{desktopMain,desktopTest,main,test}/**'
-            js:
-              - *web
-              - 'ylcs-module/**/src/{jsMain,jsTest}/**'
-            wasmJs:
-              - *web
-              - 'ylcs-module/**/src/{wasmJsMain,wasmJsTest}/**'
-            windows:
-              - *native
-              - *nativeDesktop
-              - *skiko
-              - 'ylcs-module/**/src/{windowsMain,windowsTest,nativeExceptionMain}/**'
-            linux:
-              - *native
-              - *nativeDesktop
-              - *skiko
-              - 'ylcs-module/**/src/{linuxMain,linuxTest,posixMain,posixTest,nativeExceptionMain}/**'
-              - 'ylcs-module/foundation/network/src/cioMain/**'
-            macos:
-              - *apple
-              - *nativeDesktop
-              - *skiko
-              - 'ylcs-module/**/src/{macosMain,macosTest}/**'
-            harmony-host:
-              - *jvm
-              - 'ylcs-module/**/src/{harmonyMain,harmonyHostTest}/**'
-
-      - name: Prepare Gradle before the test jobs start
-        if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || steps.filter.outputs.changes != '[]') }}
-        uses: ./.github/actions/setup-gradle-wrapper
-        with:
-          prepare: 'true'
-
   test-android:
     name: Test Android
-    needs: changes
-    if: ${{ github.event_name == 'workflow_dispatch' || needs.changes.outputs.android == 'true' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(fromJSON(inputs.changed || '[]'), 'test-android') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
       runner: ubuntu-latest
@@ -139,8 +29,7 @@ jobs:
 
   test-ios:
     name: Test iOS
-    needs: changes
-    if: ${{ github.event_name == 'workflow_dispatch' || needs.changes.outputs.ios == 'true' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(fromJSON(inputs.changed || '[]'), 'test-ios') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
       runner: macos-26
@@ -148,8 +37,7 @@ jobs:
 
   test-desktop:
     name: Test Desktop
-    needs: changes
-    if: ${{ github.event_name == 'workflow_dispatch' || needs.changes.outputs.desktop == 'true' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(fromJSON(inputs.changed || '[]'), 'test-desktop') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
       runner: windows-latest
@@ -157,8 +45,7 @@ jobs:
 
   test-js:
     name: Test Web JS
-    needs: changes
-    if: ${{ github.event_name == 'workflow_dispatch' || needs.changes.outputs.js == 'true' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(fromJSON(inputs.changed || '[]'), 'test-js') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
       runner: ubuntu-latest
@@ -167,8 +54,7 @@ jobs:
 
   test-wasmJs:
     name: Test Web Wasm
-    needs: changes
-    if: ${{ github.event_name == 'workflow_dispatch' || needs.changes.outputs.wasmJs == 'true' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(fromJSON(inputs.changed || '[]'), 'test-wasmJs') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
       runner: ubuntu-latest
@@ -177,8 +63,7 @@ jobs:
 
   test-windows:
     name: Test Windows Native
-    needs: changes
-    if: ${{ github.event_name == 'workflow_dispatch' || needs.changes.outputs.windows == 'true' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(fromJSON(inputs.changed || '[]'), 'test-windows') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
       runner: windows-latest
@@ -187,8 +72,7 @@ jobs:
 
   test-linux:
     name: Test Linux Native
-    needs: changes
-    if: ${{ github.event_name == 'workflow_dispatch' || needs.changes.outputs.linux == 'true' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(fromJSON(inputs.changed || '[]'), 'test-linux') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
       runner: ubuntu-latest
@@ -197,8 +81,7 @@ jobs:
 
   test-macos:
     name: Test macOS Native
-    needs: changes
-    if: ${{ github.event_name == 'workflow_dispatch' || needs.changes.outputs.macos == 'true' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(fromJSON(inputs.changed || '[]'), 'test-macos') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
       runner: macos-26
@@ -206,8 +89,7 @@ jobs:
 
   test-harmony-host:
     name: Test Harmony shared code on JVM
-    needs: changes
-    if: ${{ github.event_name == 'workflow_dispatch' || needs.changes.outputs.harmony-host == 'true' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(fromJSON(inputs.changed || '[]'), 'test-harmony-host') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
       runner: ubuntu-latest
@@ -215,8 +97,8 @@ jobs:
 
   test-report:
     name: Test Summary
-    needs: [changes, test-android, test-ios, test-desktop, test-js, test-wasmJs, test-windows, test-linux, test-macos, test-harmony-host]
-    if: ${{ always() && needs.changes.result == 'success' }}
+    needs: [test-android, test-ios, test-desktop, test-js, test-wasmJs, test-windows, test-linux, test-macos, test-harmony-host]
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code

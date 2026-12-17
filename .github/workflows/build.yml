@@ -2,198 +2,52 @@ name: Build
 
 on:
   workflow_call:
-  push:
-    branches:
-      - main
-    tags-ignore:
-      - '*'
-    paths-ignore:
-      - '**.md'
-      - 'ylcs-docs/**'
-      - 'design/**'
+    inputs:
+      changed:
+        description: JSON array of path filters matched by the caller.
+        type: string
+        required: true
 
 permissions:
   contents: read
   pull-requests: read
 
 concurrency:
-  group: workflow-build
+  group: workflow-build-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'latest' }}
   cancel-in-progress: true
 
 jobs:
-  changes:
-    name: Detect Changes
-    runs-on: ubuntu-latest
-    concurrency:
-      group: gradle-distribution-${{ github.ref == 'refs/heads/main' && 'main' || github.run_id }}
-      queue: max
-    outputs:
-      android: ${{ steps.filter.outputs.android }}
-      ios: ${{ steps.filter.outputs.ios }}
-      desktop: ${{ steps.filter.outputs.desktop }}
-      nativeDesktop: ${{ steps.filter.outputs.nativeDesktop }}
-      web: ${{ steps.filter.outputs.web }}
-      server: ${{ steps.filter.outputs.server }}
-      modManager: ${{ steps.filter.outputs.modManager }}
-      gallery: ${{ steps.filter.outputs.gallery }}
-      modernScreen: ${{ steps.filter.outputs.modernScreen }}
-      harmony: ${{ steps.filter.outputs.harmony }}
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - name: Detect File Changes
-        uses: dorny/paths-filter@v4
-        id: filter
-        with:
-          filters: |
-            common: &common
-              - '.github/actions/**'
-              - '.github/workflows/**'
-              - 'gradle/**'
-              - 'build-logic/**'
-              - 'ylcs-module/**/commonMain/**'
-              - 'ylcs-module/**/build.gradle.kts'
-              - 'ylcs-app/cs/**'
-              - 'ylcs-app/mod/**'
-              - 'gradle.properties'
-              - 'settings.gradle.kts'
-              - 'build.gradle.kts'
-              - 'libs.versions.toml'
-            client: &client
-              - *common
-              - 'ylcs-app/app/**/commonMain/**'
-              - 'ylcs-app/app/**/build.gradle.kts'
-            android:
-              - *client
-              - 'ylcs-module/**/jvmMain/**'
-              - 'ylcs-module/**/androidMain/**'
-              - 'ylcs-app/app/**/jvmMain/**'
-              - 'ylcs-app/app/**/androidMain/**'
-              - 'ylcs-app/android-app/**'
-            ios:
-              - *client
-              - 'ylcs-module/**/appleMain/**'
-              - 'ylcs-module/**/iosMain/**'
-              - 'ylcs-module/**/src/nativeMain/{kotlin,resources,composeResources,cinterop}/**'
-              - 'ylcs-module/compose/components/media/src/{audioMain,nativeAudioMain,nativeMain/cpp}/**'
-              - 'ylcs-app/app/**/appleMain/**'
-              - 'ylcs-app/app/**/iosMain/**'
-              - 'ylcs-app/app/**/src/nativeMain/{kotlin,resources,composeResources,cinterop}/**'
-              - 'ylcs-app/ios-app/**'
-            desktop:
-              - *client
-              - 'ylcs-module/**/jvmMain/**'
-              - 'ylcs-module/**/desktopMain/**'
-              - 'ylcs-module/compose/components/media/src/{audioMain,pcMain,nativeMain/cpp}/**'
-              - 'ylcs-app/app/**/jvmMain/**'
-              - 'ylcs-app/app/**/desktopMain/**'
-              - 'ylcs-app/desktop-app/**'
-            nativeDesktop:
-              - *client
-              - 'ylcs-module/compose/components/media/src/{audioMain,nativeAudioMain}/**'
-              - 'ylcs-module/**/src/{nativeMain,nativeDesktopMain,pcMain,skikoMain,posixMain,appleMain,nativeExceptionMain,windowsMain,linuxMain,macosMain}/**'
-              - 'ylcs-module/foundation/network/src/cioMain/**'
-              - 'ylcs-app/app/**/src/{nativeMain,nativeDesktopMain,pcMain,skikoMain,posixMain,appleMain,windowsMain,linuxMain,macosMain}/**'
-              - 'ylcs-adaptation/**'
-              - 'native-compose/upstream/**'
-              - 'native-compose/gradle/**'
-              - 'ylcs-app/native-desktop-app/**'
-            web:
-              - *client
-              - 'ylcs-module/**/webMain/**'
-              - 'ylcs-module/**/jsMain/**'
-              - 'ylcs-module/**/wasmJsMain/**'
-              - 'ylcs-app/app/**/webMain/**'
-              - 'ylcs-app/app/**/jsMain/**'
-              - 'ylcs-app/app/**/wasmJsMain/**'
-              - 'ylcs-app/web-app/**'
-            server:
-              - *common
-              - 'ylcs-module/cs/**/src/nativeDesktopMain/**'
-              - 'ylcs-module/foundation/exception/src/nativeExceptionMain/**'
-              - 'ylcs-app/server/**'
-            modManager:
-              - *common
-              - 'ylcs-module/**/nativeMain/**'
-              - 'ylcs-module/**/src/{nativeDesktopMain,nativeExceptionMain}/**'
-              - 'ylcs-module/**/pcMain/**'
-              - 'ylcs-module/**/skikoMain/**'
-              - 'ylcs-module/**/windowsMain/**'
-              - 'ylcs-adaptation/**'
-              - 'native-compose/upstream/**'
-              - 'native-compose/gradle/**'
-              - 'ylcs-app/mod-manager/**'
-            gallery:
-              - *common
-              - 'ylcs-app/gallery/**'
-            modernScreen:
-              - *common
-              - 'ylcs-app/modern-screen/**'
-            harmony:
-              - *common
-              - 'ylcs-module/**/harmonyMain/**'
-              - 'ylcs-module/**/src/harmonyMain/**'
-              - 'ylcs-module/**/src/nativeMain/**'
-              - 'ylcs-module/foundation/exception/src/nativeExceptionMain/**'
-              - 'ylcs-module/foundation/network/src/cioMain/**'
-              - 'ylcs-module/**/harmonyTest/**'
-              - 'ylcs-module/**/src/harmonyTest/**'
-              - 'ylcs-adaptation/**'
-              - 'open-harmony/**'
-              - 'ylcs-app/app/**/harmonyMain/**'
-              - 'ylcs-app/harmony-app/**'
-
-      - name: Prepare Gradle before the build jobs start
-        if: ${{ github.ref == 'refs/heads/main' && steps.filter.outputs.changes != '[]' }}
-        uses: ./.github/actions/setup-gradle-wrapper
-        with:
-          prepare: 'true'
-
-  build-android:
-    name: Build Android
-    needs: changes
-    if: ${{ needs.changes.outputs.android == 'true' }}
+  build-linux:
+    name: Build Android, Desktop JVM, Web and Server
+    if: ${{ contains(fromJSON(inputs.changed), 'build-android') || contains(fromJSON(inputs.changed), 'build-desktop') || contains(fromJSON(inputs.changed), 'build-web') || contains(fromJSON(inputs.changed), 'build-server') }}
     uses: ./.github/workflows/gradle-build.yml
     with:
       runner: ubuntu-latest
-      task: ylcs-app:android-app:androidPackage
-      submodules: recursive
-      android: true
+      task: >-
+        ${{ contains(fromJSON(inputs.changed), 'build-android') && 'ylcs-app:android-app:androidPackage' || '' }}
+        ${{ contains(fromJSON(inputs.changed), 'build-desktop') && 'ylcs-app:desktop-app:desktopJar' || '' }}
+        ${{ contains(fromJSON(inputs.changed), 'build-web') && 'ylcs-app:web-app:wasmJsJar' || '' }}
+        ${{ contains(fromJSON(inputs.changed), 'build-server') && 'ylcs-app:server:linkDebugExecutableLinux' || '' }}
+      submodules: ${{ (contains(fromJSON(inputs.changed), 'build-android') || contains(fromJSON(inputs.changed), 'build-desktop') || contains(fromJSON(inputs.changed), 'build-web')) && 'recursive' || 'false' }}
+      android: ${{ contains(fromJSON(inputs.changed), 'build-android') }}
+      gtk: ${{ contains(fromJSON(inputs.changed), 'build-desktop') }}
 
   build-ios:
     name: Build iOS
-    needs: changes
-    if: ${{ needs.changes.outputs.ios == 'true' }}
+    if: ${{ contains(fromJSON(inputs.changed), 'build-ios') }}
     uses: ./.github/workflows/gradle-build.yml
     with:
       runner: macos-26
       task: ylcs-app:ios-app:linkDebugFrameworkIosArm64
       submodules: recursive
 
-  build-desktop:
-    name: Build Desktop
-    needs: changes
-    if: ${{ needs.changes.outputs.desktop == 'true' }}
-    uses: ./.github/workflows/gradle-build.yml
-    with:
-      runner: ubuntu-latest
-      task: ylcs-app:desktop-app:desktopJar
-      submodules: recursive
-      gtk: true
-
   build-nativeDesktop:
     name: Build Native Desktop / ${{ matrix.target }}
-    needs: changes
-    if: ${{ needs.changes.outputs.nativeDesktop == 'true' }}
+    if: ${{ contains(fromJSON(inputs.changed), 'build-nativeDesktop') }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - runner: windows-2025
-            target: Windows
           - runner: ubuntu-24.04
             target: Linux
           - runner: macos-26
@@ -203,61 +57,34 @@ jobs:
       runner: ${{ matrix.runner }}
       task: ylcs-app:native-desktop-app:linkDebugExecutable${{ matrix.target }}
       submodules: recursive
-      msvc: ${{ startsWith(matrix.runner, 'windows-') }}
       native-tools: true
 
-  build-web:
-    name: Build Web
-    needs: changes
-    if: ${{ needs.changes.outputs.web == 'true' }}
+  build-windows-native:
+    name: Build Windows Native Desktop and Mod Manager
+    if: ${{ contains(fromJSON(inputs.changed), 'build-nativeDesktop') || contains(fromJSON(inputs.changed), 'build-modManager') }}
     uses: ./.github/workflows/gradle-build.yml
     with:
-      runner: ubuntu-latest
-      task: ylcs-app:web-app:wasmJsJar
-      submodules: recursive
-
-  build-server:
-    name: Build Server
-    needs: changes
-    if: ${{ needs.changes.outputs.server == 'true' }}
-    uses: ./.github/workflows/gradle-build.yml
-    with:
-      runner: ubuntu-latest
-      task: ylcs-app:server:linkDebugExecutableLinux
-
-  build-modManager:
-    name: Build Mod Manager
-    needs: changes
-    if: ${{ needs.changes.outputs.modManager == 'true' }}
-    uses: ./.github/workflows/gradle-build.yml
-    with:
-      runner: windows-latest
-      task: ylcs-app:mod-manager:compileKotlinWindows
+      runner: windows-2025
+      task: >-
+        ${{ contains(fromJSON(inputs.changed), 'build-nativeDesktop') && 'ylcs-app:native-desktop-app:linkDebugExecutableWindows' || '' }}
+        ${{ contains(fromJSON(inputs.changed), 'build-modManager') && 'ylcs-app:mod-manager:compileKotlinWindows' || '' }}
+      submodules: ${{ contains(fromJSON(inputs.changed), 'build-nativeDesktop') && 'recursive' || 'false' }}
       msvc: true
       native-tools: true
 
-  build-gallery:
-    name: Build Rachel UI Gallery
-    needs: changes
-    if: ${{ needs.changes.outputs.gallery == 'true' }}
+  build-windows-jvm:
+    name: Build Gallery and Modern Screen
+    if: ${{ contains(fromJSON(inputs.changed), 'build-gallery') || contains(fromJSON(inputs.changed), 'build-modernScreen') }}
     uses: ./.github/workflows/gradle-build.yml
     with:
       runner: windows-latest
-      task: ylcs-app:gallery:desktopJar
-
-  build-modernScreen:
-    name: Build Rachel Modern Screen
-    needs: changes
-    if: ${{ needs.changes.outputs.modernScreen == 'true' }}
-    uses: ./.github/workflows/gradle-build.yml
-    with:
-      runner: windows-latest
-      task: ylcs-app:modern-screen:desktopJar
+      task: >-
+        ${{ contains(fromJSON(inputs.changed), 'build-gallery') && 'ylcs-app:gallery:desktopJar' || '' }}
+        ${{ contains(fromJSON(inputs.changed), 'build-modernScreen') && 'ylcs-app:modern-screen:desktopJar' || '' }}
 
   build-harmony:
     name: Build HarmonyOS ARM64
-    needs: changes
-    if: ${{ needs.changes.outputs.harmony == 'true' }}
+    if: ${{ contains(fromJSON(inputs.changed), 'build-harmony') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:

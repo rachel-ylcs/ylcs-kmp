@@ -1,28 +1,67 @@
-name: Pull Request CI
+name: CI
 
-# Only one workflow listens for PRs to main. A preview request runs the Gallery
-# screenshot job; other PRs delegate to Build, Test, Lint and Native workflows.
 concurrency:
-  group: workflow-gallery-preview
+  group: workflow-ci-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'latest' }}
   cancel-in-progress: true
 
 on:
+  push:
+    branches: ['**']
   pull_request:
-    branches: [main]
     types: [opened, synchronize, reopened, edited]
-    paths-ignore:
-      - '**.md'
-      - 'ylcs-docs/**'
-      - 'design/**'
 
 permissions:
   contents: read
   pull-requests: read
 
 jobs:
+  changes:
+    name: Detect CI Changes
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gradle-distribution-${{ github.ref == 'refs/heads/main' && 'main' || github.run_id }}
+      queue: max
+    outputs:
+      changed: ${{ steps.filter.outputs.changes }}
+      validate: >-
+        ${{ github.event_name == 'push' || (github.base_ref == 'main' &&
+          steps.filter.outputs.pr-source == 'true' && !contains(github.event.pull_request.body, 'gallery-preview:')) }}
+      preview: >-
+        ${{ github.event_name == 'pull_request' && github.base_ref == 'main' &&
+          steps.filter.outputs.pr-source == 'true' && contains(github.event.pull_request.body, 'gallery-preview:') }}
+      build: ${{ steps.filter.outputs.build }}
+      test: ${{ steps.filter.outputs.test }}
+      lint: ${{ steps.filter.outputs.lint }}
+      benchmark: ${{ steps.filter.outputs.benchmark }}
+      native: ${{ steps.filter.outputs.native-maintenance }}
+      native-catalog: ${{ steps.filter.outputs.native-catalog }}
+      open-harmony: ${{ steps.filter.outputs.open-harmony }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: ${{ github.event_name == 'push' && '0' || '1' }}
+      - name: Detect affected jobs
+        id: filter
+        uses: dorny/paths-filter@v4
+        with:
+          base: ${{ github.event_name == 'push' && github.ref || '' }}
+          filters: .github/ci-paths.yml
+          predicate-quantifier: some-with-excludes
+      - name: Prepare the shared Gradle distribution
+        if: >-
+          ${{ github.ref == 'refs/heads/main' &&
+            (steps.filter.outputs.build == 'true' || steps.filter.outputs.test == 'true' ||
+            steps.filter.outputs.native-maintenance == 'true' || steps.filter.outputs.native-catalog == 'true' ||
+            steps.filter.outputs.benchmark == 'true' || steps.filter.outputs.lint == 'true') }}
+        continue-on-error: true
+        uses: ./.github/actions/setup-gradle-wrapper
+        with:
+          prepare: 'true'
+
   preview:
     name: Capture JVM Gallery
-    if: contains(github.event.pull_request.body, 'gallery-preview:')
+    needs: changes
+    if: needs.changes.outputs.preview == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -176,20 +215,45 @@ jobs:
 
   full-build:
     name: Full Build
-    if: ${{ !contains(github.event.pull_request.body, 'gallery-preview:') }}
+    needs: changes
+    if: needs.changes.outputs.validate == 'true' && needs.changes.outputs.build == 'true'
     uses: ./.github/workflows/build.yml
+    with:
+      changed: ${{ needs.changes.outputs.changed }}
 
   full-test:
     name: Full Test
-    if: ${{ !contains(github.event.pull_request.body, 'gallery-preview:') }}
+    needs: changes
+    if: needs.changes.outputs.validate == 'true' && needs.changes.outputs.test == 'true'
     uses: ./.github/workflows/test.yml
+    with:
+      changed: ${{ needs.changes.outputs.changed }}
 
   full-lint:
     name: Full Lint
-    if: ${{ !contains(github.event.pull_request.body, 'gallery-preview:') }}
+    needs: changes
+    if: needs.changes.outputs.validate == 'true' && needs.changes.outputs.lint == 'true'
     uses: ./.github/workflows/lint.yml
 
   full-native:
     name: Native Maintenance
-    if: ${{ !contains(github.event.pull_request.body, 'gallery-preview:') }}
+    needs: changes
+    if: >-
+      ${{ needs.changes.outputs.validate == 'true' &&
+        (needs.changes.outputs.native == 'true' || needs.changes.outputs.native-catalog == 'true') }}
     uses: ./.github/workflows/native-compose.yml
+    with:
+      verify: ${{ needs.changes.outputs.native == 'true' }}
+      catalog: ${{ needs.changes.outputs.native-catalog == 'true' }}
+
+  benchmark:
+    name: Benchmarks
+    needs: changes
+    if: github.event_name == 'push' && needs.changes.outputs.benchmark == 'true'
+    uses: ./.github/workflows/benchmark.yml
+
+  open-harmony:
+    name: OpenHarmony Maintenance
+    needs: changes
+    if: needs.changes.outputs.open-harmony == 'true'
+    uses: ./.github/workflows/open-harmony.yml

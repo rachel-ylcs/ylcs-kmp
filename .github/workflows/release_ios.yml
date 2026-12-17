@@ -1,5 +1,6 @@
 name: ReleaseIOS
 on:
+  workflow_dispatch:
   push:
     tags:
       - 'ios*'

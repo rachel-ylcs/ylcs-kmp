@@ -1,6 +1,7 @@
 name: ReleaseModManager
 
 on:
+  workflow_dispatch:
   push:
     tags:
       - 'modManager*'
@@ -20,6 +21,6 @@ jobs:
     with:
       task: :ylcs-app:mod-manager:modManagerArtifact
       native: true
-      submodules: 'false'
+      submodules: ${{ 'false' }}
       artifact-name: ylcs-mod-manager-{0}
       artifact-path: outputs/ylcs-mod-manager-{0}.zip

@@ -28,11 +28,9 @@ REPOSITORY = "rachel-ylcs/ylcs-kmp"
 DOCS = "https://rachel-ylcs.github.io/ylcs-kmp"
 CHINA_TIME = timezone(timedelta(hours=8))
 WORKFLOWS = (
-    ("Build", "build", "main"),
+    ("CI", "gallery-preview", "main"),
     ("Release", "release", None),
     ("Publish", "publish", None),
-    ("Test", "test", "main"),
-    ("Benchmark", "benchmark", "main"),
     ("Docs", "docs", "main"),
 )
 PLATFORM_SPRITES = ("Android", "iOS", "HarmonyOS", "JVM", "Windows", "Linux", "macOS", "JS", "Wasm", "Server", "Compose", "Kotlin")
@@ -122,6 +120,8 @@ def workflow_tile(repo_path, workflow):
     filters = {"status": "completed", "per_page": 1}
     if branch:
         filters["branch"] = branch
+    if filename == "gallery-preview":
+        filters["event"] = "push"
     runs = github(f"{repo_path}/actions/workflows/{filename}.yml/runs", **filters)["workflow_runs"]
     conclusion = runs[0]["conclusion"] if runs else None
     style, label = {
