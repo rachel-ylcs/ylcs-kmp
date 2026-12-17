@@ -33,6 +33,7 @@ data class BlurParameters(
 
     internal fun radiusPx(density: Float, scale: Float = 1f): Float {
         val radius = blurRadius.value * scale * density
-        return if (radius.isFinite()) radius else 0f
+        // Kotlin/JS can keep a finite result beyond the Float range.
+        return if (radius in -Float.MAX_VALUE .. Float.MAX_VALUE) radius else 0f
     }
 }
