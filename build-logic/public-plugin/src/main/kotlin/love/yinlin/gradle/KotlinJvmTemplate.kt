@@ -5,9 +5,12 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.gradle.api.Project
 import org.gradle.api.plugins.JavaApplication
 import org.gradle.api.plugins.JavaPluginExtension
+import org.gradle.api.tasks.JavaExec
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.findByType
+import org.gradle.kotlin.dsl.getByType
 import org.gradle.kotlin.dsl.provideDelegate
+import org.gradle.kotlin.dsl.register
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
 
@@ -32,6 +35,13 @@ open class KotlinJvmTemplate : KotlinTemplate<KotlinJvmExtension>() {
         }
     }
     internal fun KotlinJvmSourceSetsScope.source() { sourceBlock(this) }
+
+    fun javaExec(name: String, mainClass: String, block: JavaExec.() -> Unit = {}) = owner.tasks.register<JavaExec>(name) {
+        val main = owner.extensions.getByType<JavaPluginExtension>().sourceSets.named("main")
+        classpath(main.map { it.runtimeClasspath })
+        this.mainClass.set(mainClass)
+        block()
+    }
 
     private var desktopBlock: KotlinJvmExtension.() -> Unit = {}
     fun desktop(block: KotlinJvmExtension.() -> Unit) {

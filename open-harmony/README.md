@@ -4,7 +4,11 @@
 
 ## 同步上游
 
+在 IDEA 导入 Rachel 仓库或直接配置 `gradle/harmony` 时，Gradle 会检查当前版本、补丁和准备结果。输入变化或缺少所需源码时，Gradle 会自动执行 `syncUpstream`，并在挂载鸿蒙模块前完成准备。
+
 Windows x64 和 Linux x64 使用根 Gradle Wrapper 和 JDK 25，Skia 构建使用本机 Python 3。根 `local.properties` 的 `rachel.harmony=false` 关闭环境检查和接入。启用时可以自动探测已安装的 DevEco Studio SDK，也可用 `harmony.sdk.dir` 或环境变量 `OHOS_NATIVE_SDK` 指定。缺少 SDK 时，准备任务可以下载并校验配置中的官方版本。
+
+单独维护移植工作区或在 CI 中提前准备时，可以执行同一个任务。
 
 ```bash
 ./gradlew -p open-harmony syncUpstream

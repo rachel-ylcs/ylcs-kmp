@@ -1,7 +1,8 @@
 @file:Suppress("warnings")
 
 import groovy.json.JsonSlurper
-import love.yinlin.nativebridge.NativeBridgeSourcesExtension
+import love.yinlin.adaptation.AdaptationModules
+import love.yinlin.adaptation.IncludedAdaptation
 import java.security.MessageDigest
 
 pluginManagement {
@@ -14,7 +15,7 @@ pluginManagement {
 }
 
 plugins {
-    id("love.yinlin.native-bridge.settings")
+    id("love.yinlin.adaptation.settings")
 }
 
 dependencyResolutionManagement {
@@ -51,15 +52,20 @@ val requiresSkiko = selectedModules.any { (modules[it] as Map<*, *>)["requiresSk
 if (requiresSkiko) {
     val skikoDirectory = generation.resolve("skiko/workspace/skiko")
     val lock = JsonSlurper().parse(generation.resolve("metadata/skiko.json")) as Map<*, *>
-    gradle.extensions.extraProperties.set("love.yinlin.nativeCompose.maintainer", true)
-    for (rule in listOf("skiko-core", "skiko-skottie")) {
-        gradle.extensions.extraProperties.set("love.yinlin.nativeBridge.version.$rule", lock["version"] as String)
+    val version = lock["version"] as String
+    val targets = setOf("mingw_x64", "linux_x64", "macos_arm64")
+    val sources = mapOf(
+        "skiko-core" to IncludedAdaptation("org.jetbrains.skiko:skiko", version, ":", targets, "love.yinlin.adaptation.native.org.jetbrains.skiko:skiko"),
+        "skiko-skottie" to IncludedAdaptation("org.jetbrains.skiko:skiko-skottie", version, ":skiko-skottie", targets, "love.yinlin.adaptation.native.org.jetbrains.skiko:skiko-skottie"),
+    )
+    val extras = gradle.extensions.extraProperties
+    extras.set("love.yinlin.nativeCompose.maintainer", true)
+    for (rule in sources.keys) extras.set("love.yinlin.nativeBridge.version.$rule", version)
+    val rules = sources.entries.associate { (rule, module) -> module.upstream to rule }
+    extensions.getByType<AdaptationModules>().includeBuild(skikoDirectory, "skiko", sources.values.toList()) { module, selector ->
+        val rule = rules.getValue(module.upstream)
+        extras.set("love.yinlin.nativeBridge.source.$rule", selector)
+        extras.set("love.yinlin.nativeBridge.sourceInfo.$rule", mapOf("build" to "skiko", "project" to module.projectPath,
+            "adaptation" to repositoryDirectory.resolve("ylcs-adaptation/${module.upstream.replace(':', '.')}/build.gradle.kts").invariantSeparatorsPath))
     }
-    extensions.getByType<NativeBridgeSourcesExtension>().include(skikoDirectory, "skiko", mapOf(
-        "skiko-core" to ("love.yinlin.adaptation.native.org.jetbrains.skiko:skiko" to ":"),
-        "skiko-skottie" to ("love.yinlin.adaptation.native.org.jetbrains.skiko:skiko-skottie" to ":skiko-skottie"),
-    ), mapOf(
-        "skiko-core" to repositoryDirectory.resolve("ylcs-adaptation/org.jetbrains.skiko.skiko"),
-        "skiko-skottie" to repositoryDirectory.resolve("ylcs-adaptation/org.jetbrains.skiko.skiko-skottie"),
-    ))
 }

@@ -15,6 +15,7 @@ plugins { id("love.yinlin.adaptation.settings") }
 
 rootProject.name = "rachel-harmony"
 val repository = settingsDir.resolve("../..").canonicalFile
+gradle.extensions.extraProperties.set("rachel.harmony.prepareOnDemand", true)
 useHarmonyWorkspace(repository)
 val reports = gradle.extensions.extraProperties
 if (reports.has("rachel.harmony.modules")) {

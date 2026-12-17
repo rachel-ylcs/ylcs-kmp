@@ -1,7 +1,9 @@
 import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsExec
+import org.jetbrains.kotlin.konan.target.HostManager
 
 plugins {
     install(
+        libs.plugins.rachel,
         libs.plugins.kotlinMultiplatform,
         libs.plugins.kotlinxBenchmark,
         libs.plugins.composeMultiplatform,
@@ -10,10 +12,33 @@ plugins {
     id("ylcs.benchmark")
 }
 
-kotlin {
-    jvmToolchain(25)
-    sourceSets.commonMain.dependencies {
-        implementation(libs.kotlinx.benchmark.runtime)
+rachel {
+    multiplatform {
+        iosTarget = false
+        webBrowser = false
+        webNodeJs = true
+
+        sources {
+            commonMain { lib(libs.kotlinx.benchmark.runtime) }
+        }
+
+        kotlin {
+            // The host benchmarks also run when Native Compose is disabled.
+            when (HostManager.host.name) {
+                "mingw_x64" -> mingwX64()
+                "linux_x64" -> linuxX64()
+                "macos_arm64" -> macosArm64()
+                else -> Unit
+            }
+        }
+
+        actions {
+            tasks.register("jvmBenchmark") {
+                group = "benchmark"
+                description = "Run the desktop JVM benchmarks"
+                dependsOn("desktopBenchmark")
+            }
+        }
     }
 }
 

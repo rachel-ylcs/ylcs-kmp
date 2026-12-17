@@ -5,39 +5,28 @@ import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.getByType
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
+import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
+import org.jetbrains.kotlin.gradle.plugin.KotlinTarget
 import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinJsTargetDsl
 import org.jetbrains.kotlin.gradle.targets.js.npm.NpmDependency
 
 class BenchmarkPlugin : Plugin<Project> {
-    private var nativeTarget: String? = null
-
     override fun apply(target: Project) {
         check(target.pluginManager.hasPlugin("org.jetbrains.kotlin.multiplatform"))
         check(target.pluginManager.hasPlugin("org.jetbrains.kotlinx.benchmark"))
 
         val suite = target.extensions.create("benchmarks", BenchmarkSuiteExtension::class.java, target)
-        declareTargets(target, target.extensions.getByType())
-        registerBenchmarks(target)
-        target.afterEvaluate { applyPlatformSelection(target, suite) }
+        val kotlin = target.extensions.getByType<KotlinMultiplatformExtension>()
+        registerBenchmarks(target, kotlin)
+        target.afterEvaluate { applyPlatformSelection(target, suite, kotlin) }
         target.afterEvaluate { dropDeprecatedNpmScopes(target) }
     }
 
-    private fun declareTargets(project: Project, kotlin: KotlinMultiplatformExtension) {
-        val languageFeatures = project.providers.gradleProperty("rachel.kotlin.compilerArgs").orNull
-        if (languageFeatures != null) {
-            val args = languageFeatures.split(',').filter(String::isNotEmpty)
-            kotlin.compilerOptions.freeCompilerArgs.addAll(args)
-        }
-
-        kotlin.jvm()
-        kotlin.js { nodejs() }
-        kotlin.wasmJs { nodejs() }
-        nativeTarget = hostNativeTarget(kotlin)
-    }
-
-    private fun registerBenchmarks(project: Project) {
+    private fun registerBenchmarks(project: Project, kotlin: KotlinMultiplatformExtension) {
         val benchmark = project.extensions.getByType<BenchmarksExtension>()
-        for (name in allTargetNames()) benchmark.targets.create(name)
+        kotlin.targets.all {
+            if (benchmarkPlatform != null) benchmark.targets.create(name)
+        }
 
         val className = project.providers.gradleProperty("rachel.benchmark.class").orNull?.trim()?.takeIf { it.isNotEmpty() }
         if (className != null) {
@@ -52,18 +41,19 @@ class BenchmarkPlugin : Plugin<Project> {
         }
     }
 
-    private fun applyPlatformSelection(project: Project, suite: BenchmarkSuiteExtension) {
-        val platforms = createdPlatforms()
+    private fun applyPlatformSelection(project: Project, suite: BenchmarkSuiteExtension, kotlin: KotlinMultiplatformExtension) {
+        val targets = kotlin.targets.mapNotNull { target -> target.benchmarkPlatform?.let { target to it } }
         for (group in suite.groups) {
-            val enabled = platforms.filter { group.enabledOn(it) }
-            if (enabled.size == platforms.size) addDependencies(project, ["commonMain"], group)
+            val enabled = targets.filter { (_, platform) -> group.enabledOn(platform) }
+            if (enabled.size == targets.size) addDependencies(project, ["commonMain"], group)
             else {
-                for (platform in enabled) addDependencies(project, sourceSetsOf(platform), group)
+                val sourceSets = enabled.map { (target, _) -> target.compilations.getByName("main").defaultSourceSet.name }
+                addDependencies(project, sourceSets, group)
             }
         }
 
-        val enabledNames = platforms.filter { suite.enabledOn(it) }.flatMap { targetNamesOf(it) }
-        disableBenchmarks(project, allTargetNames().filterNot { it in enabledNames })
+        val disabledTargets = targets.filterNot { (_, platform) -> suite.enabledOn(platform) }.map { (target, _) -> target.name }
+        disableBenchmarks(project, disabledTargets)
     }
 
     private fun disableBenchmarks(project: Project, targets: List<String>) {
@@ -105,44 +95,13 @@ class BenchmarkPlugin : Plugin<Project> {
         }
     }
 
-    private fun createdPlatforms(): List<BenchmarkPlatform> {
-        val platforms: MutableList<BenchmarkPlatform> = [BenchmarkPlatform.Jvm, BenchmarkPlatform.Web]
-        if (nativeTarget != null) platforms += BenchmarkPlatform.Native
-        return platforms
-    }
-
-    private fun sourceSetsOf(platform: BenchmarkPlatform): List<String> = when (platform) {
-        BenchmarkPlatform.Jvm -> ["jvmMain"]
-        BenchmarkPlatform.Web -> ["jsMain", "wasmJsMain"]
-        BenchmarkPlatform.Native -> ["${nativeTarget}Main"]
-    }
-
-    private fun targetNamesOf(platform: BenchmarkPlatform): List<String> = when (platform) {
-        BenchmarkPlatform.Jvm -> ["jvm"]
-        BenchmarkPlatform.Web -> ["js", "wasmJs"]
-        BenchmarkPlatform.Native -> [nativeTarget ?: "mingwX64"]
-    }
-
-    private fun allTargetNames(): List<String> = createdPlatforms().flatMap { targetNamesOf(it) }
-
-    private fun hostNativeTarget(kotlin: KotlinMultiplatformExtension): String? {
-        val os = System.getProperty("os.name").lowercase()
-        return when {
-            os.contains("win") -> {
-                kotlin.mingwX64()
-                "mingwX64"
-            }
-            os.contains("mac") -> {
-                kotlin.macosArm64()
-                "macosArm64"
-            }
-            os.contains("linux") -> {
-                kotlin.linuxX64()
-                "linuxX64"
-            }
+    private val KotlinTarget.benchmarkPlatform: BenchmarkPlatform?
+        get() = when (platformType) {
+            KotlinPlatformType.jvm -> BenchmarkPlatform.Jvm
+            KotlinPlatformType.js, KotlinPlatformType.wasm -> BenchmarkPlatform.Web
+            KotlinPlatformType.native -> BenchmarkPlatform.Native
             else -> null
         }
-    }
 
     private fun addDependencies(project: Project, sourceSets: List<String>, group: BenchmarkModuleGroup) {
         for (sourceSet in sourceSets) {

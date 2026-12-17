@@ -1,4 +1,5 @@
 import java.util.Properties
+import java.security.MessageDigest
 
 val directory = checkNotNull(buildscript.sourceFile).parentFile.parentFile
 apply(from = directory.resolve("gradle/workspace.settings.gradle.kts"))
@@ -15,9 +16,25 @@ val localProperties = Properties().apply {
     val file = directory.parentFile.resolve("local.properties")
     if (file.isFile) file.inputStream().use(::load)
 }
+val repository = directory.parentFile
+val sourceInputs = listOf(directory.resolve("build.gradle.kts")) + directory.resolve("upstream").walkTopDown().filter(File::isFile).toList() +
+    directory.resolve("gradle").walkTopDown().filter { it.isFile && it.name.endsWith(".settings.gradle.kts") }.toList() +
+    repository.resolve("ylcs-adaptation").walkTopDown().filter {
+        it.isFile && it.extension == "patch" && it.parentFile.name in setOf("common", "harmony")
+    }.toList()
+val sourceDigest = MessageDigest.getInstance("SHA-256")
+sourceDigest.update((gradle.extensions.extraProperties.get("rachel.adaptation.harmony.sha256") as String).encodeToByteArray())
+for (input in sourceInputs.sortedBy { it.relativeTo(repository).invariantSeparatorsPath }) {
+    sourceDigest.update(input.relativeTo(repository).invariantSeparatorsPath.encodeToByteArray())
+    sourceDigest.update(0)
+    sourceDigest.update(MessageDigest.getInstance("SHA-256").digest(input.readBytes()))
+}
+val sourceIdentity = sourceDigest.digest().joinToString("") { "%02x".format(it) }
+
 gradle.extensions.extraProperties.apply {
     set("rachel.harmony.directory", directory)
     set("rachel.harmony.vendor", vendor)
+    set("rachel.harmony.sourceIdentity", sourceIdentity)
     set("rachel.harmony.konanData", vendor.resolve(if (linux) "konan-data-linux-x64" else if (mac) "konan-data-macos-arm64" else "konan-data"))
     set("rachel.harmony.coroutines", version("coroutines"))
     set("rachel.harmony.atomicfu", version("atomicfu"))

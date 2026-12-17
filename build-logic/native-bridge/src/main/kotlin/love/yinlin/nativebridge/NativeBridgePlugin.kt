@@ -217,7 +217,7 @@ class NativeBridgePlugin : Plugin<Project> {
                         it.has("love.yinlin.nativeCompose.maintainer") && it.get("love.yinlin.nativeCompose.maintainer") == true
                     }
                     check(!maintainer || sourceSelector != null || rule.projectPath.isPresent) {
-                        "Native Compose maintainer mode requires a local project for ${rule.name}; Maven fallback is disabled. Register its source project in nativeBridgeSources."
+                        "Native Compose maintainer mode requires a local project for ${rule.name}; Maven fallback is disabled. Register its source project in adaptations."
                     }
                     val replacement = sourceSelector ?: if (rule.projectPath.isPresent) substitutions.project(rule.projectPath.get())
                     else substitutions.module(rule.module.get())

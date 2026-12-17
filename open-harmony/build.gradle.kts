@@ -341,7 +341,17 @@ if (sdk != null) {
         description = "Prepare the toolchain, platform bindings and upstream sources for Gradle import"
         dependsOn(preparePlatformLibraries, prepareKotlinxSources, prepareAndroidxSources, prepareKtor,
             prepareSkikoSources, prepareComposeUi, prepareComposeResources, prepareComposeMaterialSources)
-        doLast { logger.lifecycle(upstreamReport()) }
+        val sourceIdentity = extras.get("rachel.harmony.sourceIdentity") as String
+        doLast {
+            val marker = workspace.resolve(".sources-ready")
+            val staging = Files.createTempFile(workspace.toPath(), ".sources-ready-", ".tmp")
+            try {
+                Files.writeString(staging, sourceIdentity)
+                Files.move(staging, marker.toPath(), java.nio.file.StandardCopyOption.ATOMIC_MOVE, java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+            }
+            finally { Files.deleteIfExists(staging) }
+            logger.lifecycle(upstreamReport())
+        }
     }
     registerHarmonyGradle("stageHarmonyRelease", repositoryRoot, file("workspace"),
         "-Prachel.adaptation.publish=true", "publishPortsToReleaseRepository") {

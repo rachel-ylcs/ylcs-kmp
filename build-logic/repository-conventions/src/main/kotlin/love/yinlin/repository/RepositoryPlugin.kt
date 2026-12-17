@@ -47,9 +47,7 @@ class RepositoryPlugin @Inject constructor(private val objects: ObjectFactory) :
         }
         if (harmony) {
             target.apply(mapOf("from" to target.settingsDir.resolve("open-harmony/gradle/workspace.settings.gradle.kts")))
-            val workspace = extras.get("rachel.harmony.workspace") as File
-            val importHarmonyProjects = target.providers.systemProperty("idea.sync.active").orNull == "true" &&
-                workspace.resolve(".toolchain-ready").isFile && workspace.resolve("kotlin-native-utils.jar").isFile
+            val importHarmonyProjects = target.providers.systemProperty("idea.sync.active").orNull == "true"
             extras.set("rachel.harmony.ideaProjects", importHarmonyProjects)
             // Only the Harmony build owns the OHOS source roots during IDEA import.
             target.includeBuild(if (importHarmonyProjects) "gradle/harmony" else "open-harmony/workspace") {

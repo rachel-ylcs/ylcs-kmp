@@ -15,11 +15,7 @@ kotlin {
     sourceSets.main { kotlin.srcDirs("../public-plugin/src/nativeBinary/kotlin", "../public-plugin/src/nativeForwardDeclarationsIde/kotlin") }
 }
 
-val settingsSource = sourceSets.create("settings")
-
 dependencies {
-    add(settingsSource.compileOnlyConfigurationName, gradleApi())
-    add(settingsSource.compileOnlyConfigurationName, gradleKotlinDsl())
     implementation(libs.gradle.plugin.kotlin)
     compileOnly("org.jetbrains.kotlin:kotlin-gradle-plugin-idea:${libs.versions.kotlin.get()}")
     implementation(project(":adaptation-registry"))
@@ -56,16 +52,6 @@ val writeCompatibility = tasks.register<WriteProperties>("writeCompatibility") {
 }
 tasks.processResources { from(writeCompatibility) }
 
-val settingsJar = tasks.register<Jar>("settingsJar") {
-    description = "Repository Settings classes without the Kotlin Gradle Plugin runtime"
-    archiveClassifier.set("settings")
-    from(settingsSource.output)
-}
-configurations.create("settingsElements") {
-    isCanBeConsumed = true
-    isCanBeResolved = false
-    outgoing.artifact(settingsJar)
-}
 gradlePlugin {
     plugins {
         create("nativeBridge") {

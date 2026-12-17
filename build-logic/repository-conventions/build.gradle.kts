@@ -10,7 +10,6 @@ dependencies {
     implementation(kotlin("stdlib"))
     implementation(localGroovy())
     implementation(project(path = ":public-plugin", configuration = "bootstrapElements"))
-    implementation(project(path = ":native-bridge", configuration = "settingsElements"))
     implementation(project(":adaptation-registry"))
     compileOnly(libs.gradle.plugin.dokka)
     compileOnly(libs.gradle.plugin.kotlin.api)

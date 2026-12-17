@@ -283,6 +283,8 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
     fun browserDistribution(target: BrowserArtifactTarget): Provider<Directory> = owner.browserDistribution(target)
 
     var webTarget: Boolean = true
+    var webBrowser: Boolean = true
+    var webNodeJs: Boolean = false
     var webExecutable: Boolean? = null
     var webTestHeadless: Boolean = true
     private var wasmJsBlock: KotlinWasmJsTargetDsl.() -> Unit = {}
@@ -608,7 +610,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
             // Web
             if (webTarget) {
                 val useWebTestGradleProperty = providers.gradleProperty("rachel.web.test").orNull == "true"
-                val enableWebExecutable = (webExecutable ?: defaults.web.executableByDefault) || (useWebTestGradleProperty && pluginManager.hasPlugin("org.jetbrains.compose"))
+                val enableWebExecutable = (webExecutable ?: defaults.web.executableByDefault) || (webBrowser && useWebTestGradleProperty && pluginManager.hasPlugin("org.jetbrains.compose"))
 
                 wasmJs {
                     compilerOptions {
@@ -616,7 +618,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
                         useLanguageFeature()
                     }
 
-                    browser {
+                    if (webBrowser) browser {
                         testTask {
                             useKarma {
                                 if (webTestHeadless) useChromeHeadless()
@@ -632,6 +634,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
                             webpack()
                         }
                     }
+                    if (webNodeJs) nodejs()
                     if (enableWebExecutable) binaries.executable()
 
                     js()
@@ -644,7 +647,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
                         useLanguageFeature()
                     }
 
-                    browser {
+                    if (webBrowser) browser {
                         testTask {
                             useKarma {
                                 if (webTestHeadless) useChromeHeadless()
@@ -660,6 +663,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
                             webpack()
                         }
                     }
+                    if (webNodeJs) nodejs()
                     if (enableWebExecutable) binaries.executable()
 
                     js()

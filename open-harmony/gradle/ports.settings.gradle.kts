@@ -1,3 +1,7 @@
+import java.nio.channels.FileChannel
+import java.nio.file.Files
+import java.nio.file.StandardOpenOption
+
 val settingsScript = checkNotNull(buildscript.sourceFile)
 apply(from = settingsScript.resolveSibling("toolchain.settings.gradle.kts"))
 
@@ -25,7 +29,7 @@ val stdlib = workspace.resolve("dist/klib/common/stdlib/default/manifest")
 val platformLibraries = extras.get("rachel.harmony.platformLibraries") as List<String>
 val platform = workspace.resolve("dist/klib/platform/ohos_arm64")
 fun hasPlatformLibrary(name: String) = platform.resolve("org.jetbrains.kotlin.native.platform.harmony.$name/default/manifest").isFile
-val ktorPrepared = hasPlatformLibrary("tls") && ktorRoot.resolve(".prepared").isFile &&
+fun ktorPrepared() = hasPlatformLibrary("tls") && ktorRoot.resolve(".prepared").isFile &&
     ktorSources.values.all { it.resolve("common/src").isDirectory }
 val sources = vendor.resolve("kotlinx-sources")
 val skikoVersion = extras.get("rachel.harmony.skiko") as String
@@ -49,7 +53,7 @@ dependencyResolutionManagement.versionCatalogs.create("libs") {
     from(files(directory.parentFile.resolve("libs.versions.toml")))
 }
 
-if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFile &&
+fun portsPrepared() = workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFile &&
     platformLibraries.filter { it != "tls" }.all(::hasPlatformLibrary) &&
     androidxSources.values.all { it.resolve(".prepared").isFile && it.resolve("commonMain").isDirectory } &&
     skikoSources.resolve(".prepared").isFile && skikoSources.resolve("skiko/skiko-skottie/src/nativeMain").isDirectory &&
@@ -60,7 +64,51 @@ if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFil
         val root = sources.resolve("$key-${extras.get("rachel.harmony.$key")}")
         root.resolve(".prepared").isFile && root.resolve(tree).isDirectory
     } &&
-    stdlib.isFile && Regex("""(?m)^native_targets=.*\bohos_arm64\b""").containsMatchIn(stdlib.readText())) {
+    stdlib.isFile && Regex("""(?m)^native_targets=.*\bohos_arm64\b""").containsMatchIn(stdlib.readText())
+
+if (harmony && extras.properties["rachel.harmony.prepareOnDemand"] == true) {
+    val marker = workspace.resolve(".sources-ready")
+    val identity = extras.get("rachel.harmony.sourceIdentity") as String
+    fun ready() = marker.isFile && marker.readText() == identity && portsPrepared() && ktorPrepared()
+    fun prepareSources() {
+        val repository = directory.parentFile
+        val parameters = gradle.startParameter
+        val windows = System.getProperty("os.name").startsWith("Windows", ignoreCase = true)
+        val forwarded = setOf("harmony.sdk.dir", "harmony.sdk.archive", "harmony.python", "harmony.jdk17", "harmony.officialNative")
+        val command = buildList {
+            if (!windows) add("bash")
+            add(repository.resolve(if (windows) "gradlew.bat" else "gradlew").absolutePath)
+            addAll(listOf("-p", directory.absolutePath, "--console=plain", "--gradle-user-home", parameters.gradleUserHomeDir.absolutePath,
+                "-Prachel.harmony=true", "-Prachel.native.compose=false", "syncUpstream"))
+            if (parameters.isOffline) add("--offline")
+            if (parameters.isBuildCacheEnabled) add("--build-cache")
+            for ((key, value) in parameters.projectProperties) {
+                if (key in forwarded) add("-P$key=$value")
+            }
+        }
+        println("Preparing OpenHarmony sources and toolchain for the versions selected in libs.versions.toml")
+        val execution = providers.exec {
+            workingDir(repository)
+            commandLine(command)
+            isIgnoreExitValue = true
+        }
+        check(execution.result.get().exitValue == 0) {
+            "OpenHarmony syncUpstream failed:\n${execution.standardOutput.asText.get().takeLast(8000)}\n${execution.standardError.asText.get().takeLast(8000)}"
+        }
+        check(ready()) { "OpenHarmony syncUpstream completed without preparing all required sources and platform bindings in $workspace" }
+    }
+    if (!ready()) {
+        val lockFile = workspace.resolveSibling("${workspace.name}.sources.lock").toPath()
+        Files.createDirectories(lockFile.parent)
+        FileChannel.open(lockFile, StandardOpenOption.CREATE, StandardOpenOption.WRITE).use { channel ->
+            channel.lock().use {
+                if (!ready()) prepareSources()
+            }
+        }
+    }
+}
+
+if (harmony && portsPrepared()) {
     include("skiko")
     project(":skiko").apply {
         projectDir = workspace.resolve("port-projects/skiko").apply { mkdirs() }
@@ -96,7 +144,7 @@ if (harmony && workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFil
         include(module)
         project(":$module").projectDir = androidxSources.getValue(coordinate)
     }
-    val availableKtor = if (ktorPrepared) ktorSources else emptyMap()
+    val availableKtor = if (ktorPrepared()) ktorSources else emptyMap()
     availableKtor.forEach { (module, source) ->
         include(module)
         project(":$module").apply {
