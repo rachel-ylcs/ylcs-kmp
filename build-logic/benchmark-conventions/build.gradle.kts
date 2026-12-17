@@ -9,6 +9,7 @@ version = libs.versions.rachel.get()
 dependencies {
     implementation(kotlin("stdlib"))
     compileOnly(libs.gradle.plugin.benchmark)
+    compileOnly(libs.gradle.plugin.composeCompiler)
     compileOnly(libs.gradle.plugin.kotlin.api)
     compileOnly(libs.gradle.plugin.kotlin) { isTransitive = false }
 }

@@ -4,6 +4,7 @@ import kotlinx.benchmark.gradle.BenchmarkConfiguration
 import kotlinx.benchmark.gradle.BenchmarksExtension
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.getByType
+import org.jetbrains.kotlin.compose.compiler.gradle.ComposeCompilerGradlePluginExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 
@@ -21,7 +22,14 @@ open class BenchmarkSuiteExtension internal constructor(private val project: Pro
     fun compose(vararg dependencies: Any) {
         val kotlin = project.extensions.getByType<KotlinMultiplatformExtension>()
         val nativeCompose = project.gradle.extensions.extraProperties.properties["rachel.native.compose"] == true
-        if (nativeCompose && kotlin.targets.any { it.platformType == KotlinPlatformType.native }) {
+        if (!nativeCompose) {
+            // Native still compiles the common benchmarks without a Compose Runtime dependency.
+            project.pluginManager.withPlugin("org.jetbrains.kotlin.plugin.compose") {
+                val compiler = project.extensions.getByType<ComposeCompilerGradlePluginExtension>()
+                compiler.targetKotlinPlatforms.set(KotlinPlatformType.entries.filterNot { it == KotlinPlatformType.native }.toSet())
+            }
+        }
+        else if (kotlin.targets.any { it.platformType == KotlinPlatformType.native }) {
             // The benchmark project's own Native configurations resolve transitive Compose dependencies.
             project.pluginManager.apply("love.yinlin.native-bridge")
         }
