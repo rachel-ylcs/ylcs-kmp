@@ -36,7 +36,6 @@ rachel {
 | 插件 | 作用 |
 | --- | --- |
 | `nativeBridge` | 替换 Native Compose 依赖、窗口运行时与分发 |
-| `nativeBridgeSettings` | Settings 级配套，通常由仓库配置 |
 
 JVM 与 Android 目标继续使用官方 Compose；桥插件只影响 Native target。
 

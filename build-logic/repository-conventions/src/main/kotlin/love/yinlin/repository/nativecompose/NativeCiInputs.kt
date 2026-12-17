@@ -22,7 +22,7 @@ internal class NativeCiInputs(private val repository: File) {
                 value.first in setOf("org.jetbrains:annotations", "org.jetbrains.kotlinx:kotlinx-coroutines-core", "org.jetbrains.kotlinx:atomicfu")
         }.toSortedMap().mapValues { (_, value) -> listOf(value.first, value.second) }
         val plugins = catalog.plugins.filterKeys { referenced(it, "plugins.") }.toSortedMap().mapValues { (alias, value) ->
-            if (alias in setOf("rachel", "repository", "nativeBridge", "nativeBridgeSettings")) listOf(value.first)
+            if (alias in setOf("rachel", "repository", "nativeBridge")) listOf(value.first)
             else listOf(value.first, value.second)
         }
         return mapOf("versions" to versions, "libraries" to libraries, "plugins" to plugins)

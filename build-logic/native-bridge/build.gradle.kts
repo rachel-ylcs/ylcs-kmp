@@ -1,5 +1,4 @@
 import groovy.json.JsonSlurper
-import org.gradle.api.publish.maven.MavenPublication
 
 plugins {
     id("org.jetbrains.kotlin.jvm")
@@ -12,15 +11,11 @@ version = libs.versions.rachel.get()
 
 kotlin {
     jvmToolchain(25)
-    // Both public plugins embed the same binary tooling and remain independently usable.
+    // The bridge and Rachel templates each embed the binary tooling.
     sourceSets.main { kotlin.srcDirs("../public-plugin/src/nativeBinary/kotlin", "../public-plugin/src/nativeForwardDeclarationsIde/kotlin") }
 }
 
 val settingsSource = sourceSets.create("settings")
-sourceSets.main {
-    compileClasspath += settingsSource.output
-    runtimeClasspath += settingsSource.output
-}
 
 dependencies {
     add(settingsSource.compileOnlyConfigurationName, gradleApi())
@@ -62,38 +57,22 @@ val writeCompatibility = tasks.register<WriteProperties>("writeCompatibility") {
 tasks.processResources { from(writeCompatibility) }
 
 val settingsJar = tasks.register<Jar>("settingsJar") {
-    description = "Lightweight Settings entry without the Kotlin Gradle Plugin runtime"
+    description = "Repository Settings classes without the Kotlin Gradle Plugin runtime"
     archiveClassifier.set("settings")
     from(settingsSource.output)
-    from(tasks.pluginDescriptors) {
-        include("${libs.plugins.nativeBridgeSettings.get().pluginId}.properties")
-        into("META-INF/gradle-plugins")
-    }
 }
 configurations.create("settingsElements") {
     isCanBeConsumed = true
     isCanBeResolved = false
     outgoing.artifact(settingsJar)
 }
-tasks.jar { from(settingsSource.output) }
-
 gradlePlugin {
     plugins {
-        create("nativeForwardDeclarationsIde") {
-            id = "love.yinlin.native-forward-declarations-ide"
-            implementationClass = "love.yinlin.nativebridge.NativeForwardDeclarationsIdePlugin"
-        }
         create("nativeBridge") {
             id = libs.plugins.nativeBridge.get().pluginId
             implementationClass = "love.yinlin.nativebridge.NativeBridgePlugin"
             displayName = "Rachel Native Bridge"
             description = "Target-specific Native dependency routing and executable distributions"
-        }
-        create("nativeBridgeSettings") {
-            id = libs.plugins.nativeBridgeSettings.get().pluginId
-            implementationClass = "love.yinlin.nativebridge.NativeBridgeSettingsPlugin"
-            displayName = "Rachel Native Bridge Sources"
-            description = "Connect Native source builds during Settings evaluation"
         }
     }
 }
@@ -103,25 +82,6 @@ publishing {
         maven {
             name = "LocalVerification"
             url = uri(rootProject.layout.buildDirectory.dir("native-bridge-repository"))
-        }
-    }
-}
-
-tasks.withType<Jar>().matching { it.name == "sourcesJar" }.configureEach { from(settingsSource.allSource) }
-
-// Both entry IDs share one implementation GAV. Settings selects a small
-// classifier and excludes KGP, preserving the repository bootstrap boundary.
-afterEvaluate {
-    publishing.publications.named<MavenPublication>("pluginMaven") { artifact(settingsJar) }
-    publishing.publications.named<MavenPublication>("nativeBridgeSettingsPluginMarkerMaven") {
-        pom.withXml {
-            val dependencies = asNode().get("dependencies") as groovy.util.NodeList
-            for (dependency in dependencies.flatMap { (it as groovy.util.Node).children() }.filterIsInstance<groovy.util.Node>()) {
-                dependency.appendNode("classifier", "settings")
-                val exclusion = dependency.appendNode("exclusions").appendNode("exclusion")
-                exclusion.appendNode("groupId", "*")
-                exclusion.appendNode("artifactId", "*")
-            }
         }
     }
 }

@@ -3,6 +3,7 @@ package love.yinlin.repository.nativecompose
 import groovy.json.JsonSlurper
 import love.yinlin.adaptation.AdaptationModules
 import love.yinlin.adaptation.IncludedAdaptation
+import love.yinlin.nativebridge.NativeBridgeSettingsPlugin
 import love.yinlin.repository.RepositorySettings
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.initialization.Settings
@@ -60,7 +61,7 @@ private fun Settings.includePortSources(directory: File, name: String, root: Fil
 internal fun Settings.nativeComposeMaintainer(configuration: RepositorySettings): File {
     gradle.extensions.extraProperties.set("love.yinlin.nativeCompose.maintainer", true)
 
-    pluginManager.apply("love.yinlin.native-bridge.settings")
+    pluginManager.apply(NativeBridgeSettingsPlugin::class.java)
     configuration.modules {
         module("native-compose")
     }

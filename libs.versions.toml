@@ -66,7 +66,6 @@ windowsSdkCpp = "10.0.26100.4204"
 rachel = { id = "love.yinlin.rachel", version.ref = "rachel" }
 repository = { id = "ylcs.repository", version.ref = "rachel" }
 nativeBridge = { id = "love.yinlin.native-bridge", version.ref = "rachel" }
-nativeBridgeSettings = { id = "love.yinlin.native-bridge.settings", version.ref = "rachel" }
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlinSamWithReceiver = { id = "org.jetbrains.kotlin.plugin.sam.with.receiver", version.ref = "kotlin" }

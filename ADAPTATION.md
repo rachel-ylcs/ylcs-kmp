@@ -103,7 +103,7 @@ adaptations {
 }
 ```
 
-独立鸿蒙构建用 `love.yinlin.harmony-bridge.settings` 代替上例的 Settings 插件，并指定 Rachel 插件版本，例如 `id("love.yinlin.harmony-bridge.settings") version "3.7.3"`。继续用 `adaptations { directory("ylcs-adaptation") }` 登记本地适配。消费模块在 `plugins` 中声明 `org.jetbrains.kotlin.multiplatform` 和 `love.yinlin.harmony-bridge`，版本由 Settings 插件提供。插件解析和依赖解析仓库都需包含 Maven Central。
+独立鸿蒙构建用 `love.yinlin.harmony-bridge.settings` 代替上例的 Settings 插件，并指定提供鸿蒙桥的 Rachel 发行版本。继续用 `adaptations { directory("ylcs-adaptation") }` 登记本地适配。消费模块在 `plugins` 中声明 `org.jetbrains.kotlin.multiplatform` 和 `love.yinlin.harmony-bridge`，版本由 Settings 插件提供。插件解析和依赖解析仓库都需包含 Maven Central。
 
 工具链可先在对应版本的 Rachel 仓库执行 `./gradlew -p open-harmony prepareToolchain`。Settings 插件默认从消费工程的 `vendor/open-harmony/` 查找已准备的编译器及 Native SDK 数据。复用现有安装时，在消费工程的 `local.properties` 中用 `harmony.toolchain.dir` 指向包含 `dist/` 的工具链工作区，用 `harmony.konan.data.dir` 指向 Konan 数据目录。`rachel.harmony=false` 跳过鸿蒙工具链检查和目标接入。
 
@@ -156,6 +156,8 @@ Gradle Sync 在配置声明了上游源码的模块时准备目录。开启 Nati
 桌面 Native Picker 打开独立的系统文件对话框，因而可在没有 Compose 窗口的应用中使用。Maven 发布由 Windows 和 Linux runner 生成各自的静态库，macOS runner 将它们与本机生成的静态库一同用于发布。
 
 ## Maven 发布
+
+对外发布的 Project 插件包括 `love.yinlin.native-bridge`、`love.yinlin.harmony-bridge`、`love.yinlin.rachel` 和 `love.yinlin.adaptation`。独立构建的两个 Settings 入口 `love.yinlin.adaptation.settings` 与 `love.yinlin.harmony-bridge.settings` 由 `adaptation-registry` 提供。桌面源码构建和 IDE 的内部接线由仓库直接调用，不发布插件标记。
 
 移植工件坐标采用 `love.yinlin.adaptation.<平台>.<完整上游 groupId>:<上游 artifactId>:<rachel 版本>-<六码>`。
 
