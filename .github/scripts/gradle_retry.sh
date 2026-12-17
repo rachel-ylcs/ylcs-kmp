@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Run a Gradle command and retry it up to twice when the build failed while fetching
-# dependencies over the network. Every other failure fails the step immediately.
+# Run a Gradle command and retry it up to twice on transient download failures
+# or when a missing plugin marker can be found in a configured public repository.
 #
 # Usage: bash .github/scripts/gradle_retry.sh ./gradlew <tasks...>
 #
@@ -29,6 +29,34 @@ http_prefix='(Received status code |Server returned HTTP response code: |Source 
 http_failure="${http_prefix}(408|429|500|502|503|504)([^0-9]|$)"
 transport_failure='Read timed out|Connect timed out|Connection (reset|refused|timed out)|Remote host terminated the handshake|UnknownHostException|NoRouteToHostException|SocketTimeoutException|Http(Connect)?TimeoutException|Could not resolve host:|Temporary failure in name resolution|HTTP/1[.]1 header parser received no bytes|Premature end of (Content-Length delimited|chunk coded) message body|early EOF|unexpected end of stream|Remote host closed'
 
+retry_missing_plugin() {
+  local marker group artifact version path repository url code
+  local retryable=1
+  grep -Eq '^Plugin \[.*\] was not found in any of the following sources\.' "$log" || return 1
+  marker=$(sed -nE "s/.*could not resolve plugin artifact '([A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+:[A-Za-z0-9_.+-]+)'.*/\1/p" "$log")
+  [[ -n "$marker" ]] || return 1
+  IFS=: read -r group artifact version <<< "$marker"
+  path="${group//./\/}/$artifact/$version/$artifact-$version.pom"
+
+  # Only check public repositories Gradle actually searched. A 404/410 is
+  # evidence of absence there, while a timeout or server error is inconclusive.
+  while IFS= read -r repository; do
+    case "$repository" in
+      MavenRepo) url=https://repo.maven.apache.org/maven2 ;;
+      Google) url=https://dl.google.com/dl/android/maven2 ;;
+      'Gradle Central Plugin Repository') url=https://plugins.gradle.org/m2 ;;
+      *) continue ;;
+    esac
+    code=$(curl -q --silent --location --connect-timeout 5 --max-time 10 --output /dev/null --write-out '%{http_code}' "$url/$path") || code=000
+    echo "Gradle plugin marker $group:$artifact:$version in $repository: HTTP $code"
+    case "$code" in
+      200) return 0 ;;
+      000|408|429|500|502|503|504) retryable=0 ;;
+    esac
+  done < <(sed -nE 's/\r$//; s/^[[:space:]]+(MavenRepo|Google|Gradle Central Plugin Repository)[[:space:]]*$/\1/p' "$log" | sort -u)
+  return "$retryable"
+}
+
 attempt() {
   local label="$1"
   shift
@@ -50,20 +78,23 @@ for ((attempt_number = 1; attempt_number <= max_attempts; attempt_number++)); do
     exit 0
   fi
 
-  if ! grep -Eqi "$http_failure|$transport_failure" "$log"; then
-    echo '::error::Gradle failed without a transient network signature; not retrying.'
-    exit "$status"
-  fi
   if ((attempt_number == max_attempts)); then
-    echo "::error::Gradle still fails after $((max_attempts - 1)) network retries."
+    echo "::error::Gradle still fails after $((max_attempts - 1)) retries."
     exit "$status"
   fi
-
+  if grep -Eqi "$http_failure|$transport_failure" "$log"; then
+    reason='Gradle reported a transient download failure.'
+  elif retry_missing_plugin; then
+    reason='Gradle could not resolve a plugin marker that is published or could not be checked because of a network failure.'
+  else
+    echo '::error::Gradle failure did not qualify for a retry.'
+    exit "$status"
+  fi
   delay="${GRADLE_RETRY_DELAY:-30}"
   if grep -Eqi "${http_prefix}429([^0-9]|$)" "$log"; then
     delay="${GRADLE_RETRY_RATE_LIMIT_DELAY:-${GRADLE_RETRY_DELAY:-90}}"
   fi
 
-  echo "::warning::Gradle failed while downloading dependencies over the network. Retry ${attempt_number}/$((max_attempts - 1)) in ${delay}s."
+  echo "::warning::$reason Retry ${attempt_number}/$((max_attempts - 1)) in ${delay}s."
   sleep "$delay"
 done
