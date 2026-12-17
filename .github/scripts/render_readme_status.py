@@ -38,6 +38,7 @@ WORKFLOWS = (
 PLATFORM_SPRITES = ("Android", "iOS", "HarmonyOS", "JVM", "Windows", "Linux", "macOS", "JS", "Wasm", "Server", "Compose", "Kotlin")
 PLATFORMS = PLATFORM_SPRITES[:-2] + ("Kotlin", "Compose")
 MODULE_GROUPS = ("core", "foundation", "compose", "cs", "platform")
+HIDDEN_MODULE_GROUPS = {"benchmark", "build-tool", "dokka", "lint"}
 LANGUAGE_COLORS = ("#bca0ff", "#f4ad99", "#8fb0ff", "#79dbc9", "#f2ce81", "#ee9acb", "#8e819e")
 ICONS = {
     "eye": '<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/>',
@@ -265,8 +266,11 @@ def tree_children(tree):
 def module_rows(modules):
     tree = {}
     for module in modules:
+        parts = module["path"].removeprefix("ylcs-module/").split("/")
+        if parts[0] in HIDDEN_MODULE_GROUPS:
+            continue
         node = tree
-        for part in module["path"].removeprefix("ylcs-module/").split("/"):
+        for part in parts:
             node = node.setdefault(part, {})
     order = dict.fromkeys((*MODULE_GROUPS, *tree))
     rows = []
