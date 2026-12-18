@@ -1,7 +1,8 @@
 name: Test
-run-name: ${{ inputs.revision && format('Test {0}', inputs.revision) || '' }}
 
 on:
+  push:
+    branches: ['**', '!readme-assets', '!gh-pages']
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, edited]
@@ -11,33 +12,34 @@ on:
         description: Matched CI filters as JSON. Defaults to all test targets.
         type: string
         default: '["test-android","test-ios","test-desktop","test-js","test-wasmJs","test-windows","test-linux","test-macos","test-harmony-host"]'
-      revision:
-        description: Source commit supplied by Detect.
-        type: string
 
 permissions:
   contents: read
   pull-requests: read
 
 concurrency:
-  group: workflow-test-${{ github.ref }}-${{ inputs.revision || 'latest' }}
+  group: workflow-test-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'latest' }}
   cancel-in-progress: true
 
 jobs:
   changes:
-    name: Select affected pull request jobs
+    name: Detect affected jobs
     if: >-
-      ${{ github.event_name == 'pull_request' && !contains(github.event.pull_request.body, 'gallery-preview:') &&
-        (github.event.action != 'edited' || contains(github.event.changes.body.from, 'gallery-preview:')) }}
+      ${{ github.event_name == 'push' || (github.event_name == 'pull_request' &&
+        !contains(github.event.pull_request.body, 'gallery-preview:') &&
+        (github.event.action != 'edited' || contains(github.event.changes.body.from, 'gallery-preview:'))) }}
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.changes.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
         with:
+          fetch-depth: ${{ github.event_name == 'push' && '0' || '1' }}
           persist-credentials: false
       - uses: ./.github/actions/ci-changes
         id: changes
+        with:
+          skip-if-pull-request: 'true'
 
   test-android:
     name: Test Android
@@ -47,7 +49,6 @@ jobs:
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-android') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
-      revision: ${{ inputs.revision }}
       runner: ubuntu-latest
       task: androidTest
       android: true
@@ -60,7 +61,6 @@ jobs:
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-ios') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
-      revision: ${{ inputs.revision }}
       runner: macos-26
       task: iosTest
 
@@ -72,7 +72,6 @@ jobs:
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-desktop') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
-      revision: ${{ inputs.revision }}
       runner: windows-latest
       task: desktopTest
 
@@ -84,7 +83,6 @@ jobs:
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-js') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
-      revision: ${{ inputs.revision }}
       runner: ubuntu-latest
       task: jsTest
       web: true
@@ -97,7 +95,6 @@ jobs:
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-wasmJs') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
-      revision: ${{ inputs.revision }}
       runner: ubuntu-latest
       task: wasmJsTest
       web: true
@@ -110,7 +107,6 @@ jobs:
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-windows') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
-      revision: ${{ inputs.revision }}
       runner: windows-latest
       task: windowsTest
       msvc: true
@@ -123,7 +119,6 @@ jobs:
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-linux') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
-      revision: ${{ inputs.revision }}
       runner: ubuntu-latest
       task: linuxTest
       gtk: true
@@ -136,7 +131,6 @@ jobs:
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-macos') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
-      revision: ${{ inputs.revision }}
       runner: macos-26
       task: macosTest
 
@@ -148,7 +142,6 @@ jobs:
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-harmony-host') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
-      revision: ${{ inputs.revision }}
       runner: ubuntu-latest
       task: harmonyHostTest
 
@@ -162,8 +155,6 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
-        with:
-          ref: ${{ inputs.revision || github.sha }}
 
       - name: Setup Python
         uses: actions/setup-python@v7
@@ -186,7 +177,6 @@ jobs:
       - name: Generate Test Summary
         if: ${{ always() }}
         env:
-          TEST_REVISION: ${{ inputs.revision }}
           TEST_JOB_RESULTS: ${{ toJSON(needs) }}
           TEST_DOWNLOAD_OUTCOME: ${{ steps.results.outcome }}
         run: python .github/scripts/test_report.py merge --input build/test-input

@@ -1,13 +1,12 @@
 name: Lint and Repository Statistics
 
 on:
+  push:
+    branches: ['**', '!readme-assets', '!gh-pages']
   pull_request:
     branches: [main]
   workflow_dispatch:
     inputs:
-      revision:
-        description: Source commit supplied by Detect.
-        type: string
       lint:
         description: Run Kotlin lint before rendering repository statistics.
         type: boolean
@@ -17,13 +16,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: repository-statistics-${{ github.ref }}-${{ inputs.revision || github.event_name }}
+  group: repository-statistics-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || github.event_name }}
   cancel-in-progress: true
 
 jobs:
   checks:
     name: Lint and generate statistics
-    if: ${{ !(github.repository == 'rachel-ylcs/ylcs-kmp' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch') }}
+    if: ${{ !(github.repository == 'rachel-ylcs/ylcs-kmp' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request') }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
@@ -35,17 +34,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.revision || github.sha }}
           fetch-depth: 0
           persist-credentials: false
 
       - name: Detect lint changes
-        if: github.event_name == 'pull_request'
+        if: github.event_name != 'workflow_dispatch'
         id: changes
         uses: ./.github/actions/ci-changes
+        with:
+          skip-if-pull-request: 'true'
 
       - name: Prepare the shared Gradle distribution
-        if: github.ref == 'refs/heads/main' && inputs.lint
+        if: >-
+          ${{ github.ref == 'refs/heads/main' &&
+            (inputs.lint || contains(fromJSON(steps.changes.outputs.changed || '[]'), 'lint')) }}
         continue-on-error: true
         uses: ./.github/actions/setup-gradle-wrapper
         with:
@@ -53,7 +55,7 @@ jobs:
 
       - name: Setup Python
         id: python
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.changes.outputs.covered-by-pr != 'true' }}
         uses: actions/setup-python@v7
         with:
           python-version: '3.13'
@@ -169,7 +171,6 @@ jobs:
         if: ${{ !cancelled() && steps.status-card.outcome == 'success' && github.repository == 'rachel-ylcs/ylcs-kmp' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          STATUS_REVISION: ${{ inputs.revision || github.sha }}
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]
@@ -180,11 +181,11 @@ jobs:
           export GIT_CONFIG_COUNT=1
           export GIT_CONFIG_KEY_0="http.$GITHUB_SERVER_URL/.extraheader"
           export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $credential"
-          bash .github/scripts/publish_readme_status.sh build/readme-status/repository-status.webp "$STATUS_REVISION"
+          bash .github/scripts/publish_readme_status.sh build/readme-status/repository-status.webp "$GITHUB_SHA"
 
   checks-and-publish:
     name: Lint and publish statistics
-    if: github.repository == 'rachel-ylcs/ylcs-kmp' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    if: github.repository == 'rachel-ylcs/ylcs-kmp' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:

@@ -1,7 +1,8 @@
 name: Build
-run-name: ${{ inputs.revision && format('Build {0}', inputs.revision) || '' }}
 
 on:
+  push:
+    branches: ['**', '!readme-assets', '!gh-pages']
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, edited]
@@ -11,36 +12,34 @@ on:
         description: Matched CI filters as JSON. Defaults to all application targets.
         type: string
         default: '["build-android","build-desktop","build-web","build-server","build-ios","build-nativeDesktop","build-modManager","build-gallery","build-modernScreen","build-harmony"]'
-      revision:
-        description: Source commit supplied by Detect.
-        type: string
-      before:
-        description: Previous commit supplied by Detect.
-        type: string
 
 permissions:
   contents: read
   pull-requests: read
 
 concurrency:
-  group: workflow-build-${{ github.ref }}-${{ inputs.revision || 'latest' }}
+  group: workflow-build-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'latest' }}
   cancel-in-progress: true
 
 jobs:
   changes:
-    name: Select affected pull request jobs
+    name: Detect affected jobs
     if: >-
-      ${{ github.event_name == 'pull_request' && !contains(github.event.pull_request.body, 'gallery-preview:') &&
-        (github.event.action != 'edited' || contains(github.event.changes.body.from, 'gallery-preview:')) }}
+      ${{ github.event_name == 'push' || (github.event_name == 'pull_request' &&
+        !contains(github.event.pull_request.body, 'gallery-preview:') &&
+        (github.event.action != 'edited' || contains(github.event.changes.body.from, 'gallery-preview:'))) }}
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.changes.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
         with:
+          fetch-depth: ${{ github.event_name == 'push' && '0' || '1' }}
           persist-credentials: false
       - uses: ./.github/actions/ci-changes
         id: changes
+        with:
+          skip-if-pull-request: 'true'
 
   build-linux:
     name: Build Android, Desktop JVM, Web and Server
@@ -53,7 +52,6 @@ jobs:
           contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-server')) }}
     uses: ./.github/workflows/gradle-build.yml
     with:
-      revision: ${{ inputs.revision }}
       runner: ubuntu-latest
       task: >-
         ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-android') && 'ylcs-app:android-app:androidPackage' || '' }}
@@ -72,7 +70,6 @@ jobs:
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-ios') }}
     uses: ./.github/workflows/gradle-build.yml
     with:
-      revision: ${{ inputs.revision }}
       runner: macos-26
       task: ylcs-app:ios-app:linkDebugFrameworkIosArm64
       submodules: recursive
@@ -93,7 +90,6 @@ jobs:
             target: Macos
     uses: ./.github/workflows/gradle-build.yml
     with:
-      revision: ${{ inputs.revision }}
       runner: ${{ matrix.runner }}
       task: ylcs-app:native-desktop-app:linkDebugExecutable${{ matrix.target }}
       submodules: recursive
@@ -108,7 +104,6 @@ jobs:
           contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-modManager')) }}
     uses: ./.github/workflows/gradle-build.yml
     with:
-      revision: ${{ inputs.revision }}
       runner: windows-2025
       task: >-
         ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-nativeDesktop') && 'ylcs-app:native-desktop-app:linkDebugExecutableWindows' || '' }}
@@ -126,7 +121,6 @@ jobs:
           contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-modernScreen')) }}
     uses: ./.github/workflows/gradle-build.yml
     with:
-      revision: ${{ inputs.revision }}
       runner: windows-latest
       task: >-
         ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-gallery') && 'ylcs-app:gallery:desktopJar' || '' }}
@@ -140,8 +134,6 @@ jobs:
           contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'native-catalog')) }}
     uses: ./.github/workflows/native-compose.yml
     with:
-      revision: ${{ inputs.revision }}
-      before: ${{ inputs.before }}
       verify: ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'native-maintenance') }}
       catalog: ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'native-catalog') }}
 
@@ -154,6 +146,5 @@ jobs:
           contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'open-harmony')) }}
     uses: ./.github/workflows/open-harmony.yml
     with:
-      revision: ${{ inputs.revision }}
       build-app: ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-harmony') }}
       verify: ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'open-harmony') }}

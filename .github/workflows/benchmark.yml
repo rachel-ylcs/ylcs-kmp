@@ -1,7 +1,8 @@
 name: Benchmark
-run-name: ${{ inputs.revision && format('Benchmark {0}', inputs.revision) || '' }}
 
 on:
+  push:
+    branches: ['**', '!readme-assets', '!gh-pages']
   workflow_dispatch:
     inputs:
       profile:
@@ -9,20 +10,35 @@ on:
         type: choice
         options: [main, smoke]
         default: main
-      revision:
-        description: Source commit supplied by Detect.
-        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: workflow-benchmark-${{ github.ref }}-${{ inputs.revision || 'latest' }}
+  group: workflow-benchmark-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'latest' }}
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: Detect benchmark changes
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.changes.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/ci-changes
+        id: changes
+
   benchmark:
     name: Benchmark ${{ matrix.name }}
+    needs: changes
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'workflow_dispatch' ||
+        contains(fromJSON(needs.changes.outputs.changed || '[]'), 'benchmark')) }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: ${{ matrix.timeout }}
     strategy:
@@ -56,7 +72,6 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.revision || github.sha }}
           submodules: recursive
 
       - name: Setup Build Environment
@@ -64,7 +79,7 @@ jobs:
 
       - name: Run Benchmarks
         env:
-          BENCHMARK_PROFILE: ${{ inputs.profile == 'smoke' && 'Smoke' || '' }}
+          BENCHMARK_PROFILE: ${{ (github.event_name == 'push' || inputs.profile == 'smoke') && 'Smoke' || '' }}
           BENCHMARK_TARGETS: ${{ matrix.targets }}
         run: |
           read -r -a targets <<< "$BENCHMARK_TARGETS"
@@ -97,13 +112,11 @@ jobs:
   report:
     name: Benchmark Summary
     needs: benchmark
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.benchmark.result != 'skipped' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
-        with:
-          ref: ${{ inputs.revision || github.sha }}
 
       - name: Setup Python
         uses: actions/setup-python@v7
