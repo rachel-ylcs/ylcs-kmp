@@ -12,10 +12,10 @@ on:
         type: string
         default: '["build-android","build-desktop","build-web","build-server","build-ios","build-nativeDesktop","build-modManager","build-gallery","build-modernScreen","build-harmony"]'
       revision:
-        description: Source commit supplied by Repository Checks.
+        description: Source commit supplied by Detect.
         type: string
       before:
-        description: Previous commit supplied by Repository Checks.
+        description: Previous commit supplied by Detect.
         type: string
 
 permissions:

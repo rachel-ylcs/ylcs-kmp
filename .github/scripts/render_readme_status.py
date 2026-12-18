@@ -7,9 +7,11 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from html import escape
 from io import BytesIO
+from itertools import islice
 import json
 import os
 from pathlib import Path
+import re
 from string import Template
 from time import sleep
 import tomllib
@@ -28,10 +30,12 @@ REPOSITORY = "rachel-ylcs/ylcs-kmp"
 DOCS = "https://rachel-ylcs.github.io/ylcs-kmp"
 CHINA_TIME = timezone(timedelta(hours=8))
 WORKFLOWS = (
-    ("Checks", "statistics", "main"),
-    ("Release", "release", None),
+    ("Build", "build", "main"),
+    ("Test", "test", "main"),
+    ("Benchmark", "benchmark", "main"),
     ("Publish", "publish", None),
-    ("Docs", "docs", "main"),
+    ("Release", "release", None),
+    ("Docs", "docs", None),
 )
 PLATFORM_SPRITES = ("Android", "iOS", "HarmonyOS", "JVM", "Windows", "Linux", "macOS", "JS", "Wasm", "Server", "Compose", "Kotlin")
 PLATFORMS = PLATFORM_SPRITES[:-2] + ("Kotlin", "Compose")
@@ -120,8 +124,6 @@ def workflow_tile(repo_path, workflow):
     filters = {"status": "completed", "per_page": 1}
     if branch:
         filters["branch"] = branch
-    if filename == "statistics":
-        filters["event"] = "push"
     runs = github(f"{repo_path}/actions/workflows/{filename}.yml/runs", **filters)["workflow_runs"]
     conclusion = runs[0]["conclusion"] if runs else None
     style, label = {
@@ -132,6 +134,27 @@ def workflow_tile(repo_path, workflow):
         f'<div class="pipeline"><span class="field">{name}</span>'
         f'<span class="state {style}">{icon(style)}{escape(label)}</span></div>'
     )
+
+
+def lint_tile(report):
+    counts = None
+    if report is not None and report.is_file():
+        with report.open(encoding="utf-8") as lines:
+            for line in islice(lines, 6):
+                if match := re.fullmatch(r"一般 \d+ · 警告 (\d+) · 严重 (\d+)", line.strip()):
+                    counts = match.groups()
+                    break
+    if counts is None:
+        state = '<span class="state neutral" aria-label="无 Lint 报告">—</span>'
+    else:
+        warnings, errors = counts
+        state = (
+            '<div class="lint-counts">'
+            f'<span class="lint-warning">警告 <strong>{warnings}</strong></span>'
+            f'<span class="lint-error">严重 <strong>{errors}</strong></span>'
+            '</div>'
+        )
+    return f'<div class="pipeline lint-pipeline"><span class="field">Lint</span>{state}</div>'
 
 
 def metric(title, glyph, color, count):
@@ -356,7 +379,7 @@ def repository_fields(repository):
     }
 
 
-def render_card(stats, repository, output, html_output=None, browser_path=None, credits_path=CREDITS):
+def render_card(stats, repository, output, html_output=None, browser_path=None, credits_path=CREDITS, lint_report=None):
     summary = stats["summary"]
     catalog = tomllib.loads((ROOT / "libs.versions.toml").read_text(encoding="utf-8"))
     entries = json.loads(credits_path.read_text(encoding="utf-8"))
@@ -364,6 +387,7 @@ def render_card(stats, repository, output, html_output=None, browser_path=None, 
         credits = "".join(executor.map(credit, entries))
     fields = {
         **repository_fields(repository),
+        "lint": lint_tile(lint_report),
         **language_fields(stats.get("languages", [])),
         "banner": image_file(ROOT / "ylcs-docs/docs/assets/title.png", "image/png"),
         "platforms": image_file(ASSETS / "platforms.webp", "image/webp"),
@@ -415,9 +439,10 @@ def main():
     parser.add_argument("--credits", type=Path, default=CREDITS, help="Credits JSON with name, repository (owner/name), and optional HTTPS icon")
     parser.add_argument("--html", type=Path, help="Also save the rendered HTML for local preview")
     parser.add_argument("--browser", help="Optional path to a local Chromium-based browser")
+    parser.add_argument("--lint-report", type=Path, help="Markdown report from the most recent applicable Kotlin lint run")
     args = parser.parse_args()
     stats = json.loads(args.stats.read_text(encoding="utf-8"))
-    render_card(stats, args.repository, args.output, args.html, args.browser, args.credits)
+    render_card(stats, args.repository, args.output, args.html, args.browser, args.credits, args.lint_report)
 
 
 if __name__ == "__main__":

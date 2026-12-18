@@ -12,7 +12,7 @@ on:
         type: string
         default: '["test-android","test-ios","test-desktop","test-js","test-wasmJs","test-windows","test-linux","test-macos","test-harmony-host"]'
       revision:
-        description: Source commit supplied by Repository Checks.
+        description: Source commit supplied by Detect.
         type: string
 
 permissions:

@@ -1,92 +1,55 @@
-name: Repository Checks
+name: Lint and Repository Statistics
 
 on:
-  push:
-    branches: ['**', '!readme-assets', '!gh-pages']
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      revision:
+        description: Source commit supplied by Detect.
+        type: string
+      lint:
+        description: Run Kotlin lint before rendering repository statistics.
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
 concurrency:
-  group: repository-checks-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || github.event_name }}
+  group: repository-statistics-${{ github.ref }}-${{ inputs.revision || github.event_name }}
   cancel-in-progress: true
 
 jobs:
   checks:
-    name: Detect, lint and generate statistics
-    if: ${{ github.event_name != 'pull_request' && !(github.repository == 'rachel-ylcs/ylcs-kmp' && github.ref == 'refs/heads/main') }}
+    name: Lint and generate statistics
+    if: ${{ !(github.repository == 'rachel-ylcs/ylcs-kmp' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
       contents: read
-      actions: write
+      actions: read
       issues: read
       pull-requests: read
     steps: &checks
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.revision || github.sha }}
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Detect affected jobs
+      - name: Detect lint changes
+        if: github.event_name == 'pull_request'
         id: changes
-        if: github.event_name != 'workflow_dispatch'
         uses: ./.github/actions/ci-changes
 
-      - name: Check for pull request coverage
-        shell: bash
-        id: pull-request
-        continue-on-error: true
-        if: github.event_name == 'push' && github.ref_name != github.event.repository.default_branch
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          covered=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
-            -f state=open -f base=main -f head="$GITHUB_REPOSITORY_OWNER:$GITHUB_REF_NAME" \
-            | jq -r --arg sha "$GITHUB_SHA" '[.[] | select(.head.sha == $sha and ((.body // "") | contains("gallery-preview:") | not))] | length > 0')
-          echo "covered=$covered" >> "$GITHUB_OUTPUT"
-
       - name: Prepare the shared Gradle distribution
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.changes.outputs.changed != '[]' && steps.changes.outputs.changed != '["pr-source"]'
+        if: github.ref == 'refs/heads/main' && inputs.lint
         continue-on-error: true
         uses: ./.github/actions/setup-gradle-wrapper
         with:
           prepare: 'true'
-
-      - name: Start affected workflows
-        shell: bash
-        if: ${{ !cancelled() && github.event_name == 'push' && steps.changes.outcome == 'success' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          CHANGED: ${{ steps.changes.outputs.changed }}
-          BEFORE: ${{ github.event.before }}
-          PR_COVERED: ${{ steps.pull-request.outputs.covered }}
-        run: |
-          matches() {
-            jq -e --arg key "$1" 'index($key) != null' <<< "$CHANGED" > /dev/null
-          }
-          dispatch() {
-            local workflow="$1"
-            shift
-            gh workflow run "$workflow.yml" --ref "$GITHUB_REF_NAME" -f revision="$GITHUB_SHA" "$@"
-          }
-          status=0
-          if [[ "$PR_COVERED" != 'true' ]]; then
-            if matches build || matches native-maintenance || matches native-catalog || matches open-harmony; then
-              dispatch build -f changed="$CHANGED" -f before="$BEFORE" || status=1
-            fi
-            if matches test; then
-              dispatch test -f changed="$CHANGED" || status=1
-            fi
-          fi
-          if matches benchmark; then
-            dispatch benchmark -f profile=smoke || status=1
-          fi
-          exit "$status"
 
       - name: Setup Python
         id: python
@@ -96,7 +59,9 @@ jobs:
           python-version: '3.13'
 
       - name: Setup Build Environment
-        if: ${{ !cancelled() && steps.python.outcome == 'success' && steps.changes.outcome == 'success' && steps.pull-request.outputs.covered != 'true' && contains(fromJSON(steps.changes.outputs.changed || '[]'), 'lint') }}
+        if: >-
+          ${{ !cancelled() && steps.python.outcome == 'success' &&
+            (inputs.lint || contains(fromJSON(steps.changes.outputs.changed || '[]'), 'lint')) }}
         id: lint-setup
         uses: ./.github/actions/setup-build
         with:
@@ -119,6 +84,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ktlint-report
+          overwrite: true
           path: |
             ylcs-module/lint/build/reports/ktlint/ktlint.md
             ylcs-module/lint/build/reports/ktlint/ktlint.xlsx
@@ -133,7 +99,7 @@ jobs:
 
       - name: Generate Markdown, JSON and HTML reports
         id: statistics
-        if: ${{ !cancelled() && steps.python.outcome == 'success' && steps.pull-request.outputs.covered != 'true' }}
+        if: ${{ !cancelled() && steps.python.outcome == 'success' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
@@ -158,6 +124,26 @@ jobs:
           python -m playwright install --with-deps --only-shell chromium
           sudo apt-get install -y fonts-noto-cjk
 
+      - name: Restore the latest main-branch lint report
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' && github.ref == 'refs/heads/main' && hashFiles('ylcs-module/lint/build/reports/ktlint/ktlint.md') == '' }}
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" \
+            --paginate --slurp -f name=ktlint-report -F per_page=100 |
+            jq -r --argjson repo "$GITHUB_REPOSITORY_ID" '
+              [.[].artifacts[] | select(
+                .expired == false and .workflow_run.head_branch == "main"
+                and .workflow_run.head_repository_id == $repo
+              )] | max_by(.created_at).workflow_run.id // empty
+            ')
+          if [[ -n "$run_id" ]]; then
+            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name ktlint-report \
+              --dir ylcs-module/lint/build/reports/ktlint
+          fi
+
       - name: Render the status card
         id: status-card
         if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
@@ -167,6 +153,7 @@ jobs:
           python .github/scripts/render_readme_status.py \
             --stats build/statistic/statistic.json \
             --credits .github/readme-credits.json \
+            --lint-report ylcs-module/lint/build/reports/ktlint/ktlint.md \
             --output build/readme-status/repository-status.webp
 
       - name: Upload the status card
@@ -182,6 +169,7 @@ jobs:
         if: ${{ !cancelled() && steps.status-card.outcome == 'success' && github.repository == 'rachel-ylcs/ylcs-kmp' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          STATUS_REVISION: ${{ inputs.revision || github.sha }}
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]
@@ -192,27 +180,15 @@ jobs:
           export GIT_CONFIG_COUNT=1
           export GIT_CONFIG_KEY_0="http.$GITHUB_SERVER_URL/.extraheader"
           export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $credential"
-          bash .github/scripts/publish_readme_status.sh build/readme-status/repository-status.webp "$GITHUB_SHA"
+          bash .github/scripts/publish_readme_status.sh build/readme-status/repository-status.webp "$STATUS_REVISION"
 
   checks-and-publish:
-    name: Detect, lint and publish statistics
-    if: github.repository == 'rachel-ylcs/ylcs-kmp' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    name: Lint and publish statistics
+    if: github.repository == 'rachel-ylcs/ylcs-kmp' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
       contents: write
-      actions: write
-      issues: read
-      pull-requests: read
-    steps: *checks
-
-  pull-request:
-    name: Detect, lint and generate pull request statistics
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
-    permissions:
-      contents: read
       actions: read
       issues: read
       pull-requests: read

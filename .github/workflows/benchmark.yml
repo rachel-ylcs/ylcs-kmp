@@ -10,7 +10,7 @@ on:
         options: [main, smoke]
         default: main
       revision:
-        description: Source commit supplied by Repository Checks.
+        description: Source commit supplied by Detect.
         type: string
 
 permissions:

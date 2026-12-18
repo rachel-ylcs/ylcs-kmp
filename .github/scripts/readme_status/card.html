@@ -17,13 +17,18 @@
     .section-title small { margin-left: 7px; color: #c8badd; font-size: 12px; font-weight: 500; }
     .line-icon { width: 15px; height: 15px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 
-    .pipelines { display: grid; grid-template-columns: 1.14fr repeat(4, minmax(0, 1fr)); overflow: hidden; border: 1px solid #403850; border-radius: 13px; background: #11101b55; }
-    .pipeline { min-width: 0; padding: 12px 15px 13px; }
+    .pipelines { display: grid; grid-template-columns: .78fr repeat(6, minmax(0, 1fr)) 1.52fr; overflow: hidden; border: 1px solid #403850; border-radius: 13px; background: #11101b55; }
+    .pipeline { min-width: 0; padding: 12px 10px 13px; }
     .pipeline + .pipeline { border-left: 1px solid #383149; }
     .pipeline:first-child { background: linear-gradient(118deg, #aa89fa20, #aa89fa07); }
     .field { display: block; margin-bottom: 5px; color: #bdb7d1; font-size: 13px; font-weight: 550; }
-    .version { display: block; color: #efe3ff; font-size: 29px; font-weight: 650; line-height: 24px; letter-spacing: -.035em; }
+    .version { display: block; color: #efe3ff; font-size: 25px; font-weight: 650; line-height: 24px; letter-spacing: -.035em; }
     .state { display: flex; gap: 6px; align-items: center; min-height: 24px; font-size: 15px; font-weight: 620; }
+    .lint-pipeline { background: #271e2a60; }
+    .lint-counts { display: flex; align-items: center; gap: 9px; min-height: 24px; font-size: 11px; white-space: nowrap; }
+    .lint-counts strong { font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .lint-warning { color: #f3cf86; }
+    .lint-error { color: #ffaba9; }
     .success { color: #8de6b9; }
     .failure { color: #ffaba9; }
     .neutral { color: #d8c3a5; }
@@ -118,9 +123,10 @@
 <main class="card" aria-label="Rachel repository status">
     <img class="banner" src="$banner" alt="Rachel, modern cross-platform development framework">
     <div class="panel">
-        <section class="pipelines" aria-label="Version and latest completed workflows">
+        <section class="pipelines" aria-label="Version, latest completed workflows and lint findings">
             <div class="pipeline"><span class="field">Version</span><strong class="version">$version</strong></div>
             $workflows
+            $lint
         </section>
         <div class="row">
             <section class="tile activity" aria-label="Repository activity">$activity</section>
