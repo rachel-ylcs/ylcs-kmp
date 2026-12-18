@@ -53,6 +53,7 @@ class StartupMusicPlayer(pool: StartupPool) : AsyncStartup(pool) {
 
         override fun extractAudioUri(id: String): String? = DataSourceMusic.library[id]?.path(app.modPath, ModResourceType.Audio)?.path
         override fun extractCoverUri(id: String): String? = DataSourceMusic.library[id]?.path(app.modPath, ModResourceType.Record)?.path
+        override fun extractLyricUri(id: String): String? = DataSourceMusic.library[id]?.path(app.modPath, ModResourceType.LineLyrics)?.path
         override fun extractMetadata(id: String): MediaInfo? = DataSourceMusic.library[id]
 
         @LooseTyped
@@ -323,6 +324,7 @@ class StartupMusicPlayer(pool: StartupPool) : AsyncStartup(pool) {
     }
 
     override suspend fun initLater() {
+        controller.bind(pool)
         floatingLyrics.initDelay()
     }
 

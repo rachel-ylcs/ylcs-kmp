@@ -64,7 +64,11 @@ rachel {
             iosMain(nativeAudioMain)
 
             harmonyMain(commonMain) {
-                lib(projects.ylcsModule.platform.native.harmony.core)
+                lib(
+                    projects.ylcsModule.foundation.parser.lrc,
+                    projects.ylcsModule.platform.native.harmony.core,
+                    projects.ylcsModule.platform.native.harmony.arkts,
+                )
             }
 
             pcMain(audioMain)

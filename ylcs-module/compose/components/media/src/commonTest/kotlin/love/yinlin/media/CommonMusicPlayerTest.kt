@@ -17,6 +17,7 @@ class CommonMusicPlayerTest {
         override val androidMusicServiceClassName = ""
         override fun extractAudioUri(id: String): String? = id.takeUnless { it == "missing" }
         override fun extractCoverUri(id: String): String? = null
+        override fun extractLyricUri(id: String): String? = null
         override fun extractMetadata(id: String): MediaInfo? = null
     }) {
         val opened: MutableList<Pair<String, Boolean>> = []

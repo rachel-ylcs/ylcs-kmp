@@ -45,6 +45,7 @@ class HarmonyApplicationPlugin : Plugin<Project> {
             vendor.set(application.vendor)
             deviceTypes.set(application.deviceTypes)
             permissions.set(application.permissions)
+            backgroundModes.set(application.backgroundModes)
             pages.set(application.pages)
             deepLinks.set(application.deepLinks)
             devEcoModelVersion.set(application.devEcoModelVersion)

@@ -98,6 +98,11 @@ class HarmonyNapi internal constructor(internal val raw: RawHarmonyNapi) {
         return wrap(raw.objectValue())
     }
 
+    fun array(values: List<ArkValue>): ArkValue {
+        checkScope()
+        return wrap(raw.array(values.map(::unwrap)))
+    }
+
     fun strings(values: List<String>): ArkValue {
         checkScope()
         return wrap(raw.strings(values))

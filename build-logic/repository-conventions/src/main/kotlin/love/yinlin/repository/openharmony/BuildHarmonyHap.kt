@@ -83,6 +83,7 @@ abstract class BuildHarmonyHap @Inject constructor(
     @get:Input abstract val vendor: Property<String>
     @get:Input abstract val deviceTypes: ListProperty<String>
     @get:Input abstract val permissions: ListProperty<String>
+    @get:Input abstract val backgroundModes: ListProperty<String>
     @get:Input abstract val pages: ListProperty<String>
     @get:Input abstract val deepLinks: ListProperty<String>
     @get:Input abstract val devEcoModelVersion: Property<String>
@@ -214,7 +215,8 @@ abstract class BuildHarmonyHap @Inject constructor(
             "requestPermissions" to permissions.get().map { mapOf("name" to it) }, "pages" to "\$profile:main_pages",
             "abilities" to listOf(mapOf(
                 "name" to "EntryAbility", "srcEntry" to "./ets/entryability/EntryAbility.ets", "icon" to icon, "label" to label,
-                "startWindowIcon" to icon, "startWindowBackground" to "\$color:start_window_background", "exported" to true, "skills" to skills,
+                "startWindowIcon" to icon, "startWindowBackground" to "\$color:start_window_background", "exported" to true,
+                "skills" to skills, "backgroundModes" to backgroundModes.get(),
             )),
         )))
         val base = "entry/src/main/resources/base"

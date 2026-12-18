@@ -36,7 +36,7 @@ private val invokeCallback = staticCFunction { env: napi_env?, info: napi_callba
             val count = alloc<ULongVar> { value = callback.arity.toULong() }
             val arguments = allocArray<napi_valueVar>(callback.arity.coerceAtLeast(1))
             raw.checkStatus(napi_get_cb_info(env, info, count.ptr, arguments, null, null))
-            require(count.value == callback.arity.toULong()) { "Expected ${callback.arity} ArkTS arguments" }
+            require(count.value >= callback.arity.toULong()) { "Expected at least ${callback.arity} ArkTS arguments" }
             HarmonyNapi.withArkScope(raw) {
                 val values = List(callback.arity) { wrap(checkNotNull(arguments[it])) }
                 callback.call(this, values)?.let(::unwrap)

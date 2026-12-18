@@ -99,6 +99,12 @@ internal class RawHarmonyNapi(val env: napi_env) {
 
     fun objectValue(): napi_value = value { napi_create_object(env, it) }
 
+    fun array(values: List<napi_value>): napi_value {
+        val array = value { napi_create_array_with_length(env, values.size.toULong(), it) }
+        values.forEachIndexed { index, item -> checkStatus(napi_set_element(env, array, index.toUInt(), item)) }
+        return array
+    }
+
     fun strings(values: List<String>): napi_value {
         val array = value { napi_create_array_with_length(env, values.size.toULong(), it) }
         values.forEachIndexed { index, text -> checkStatus(napi_set_element(env, array, index.toUInt(), string(text))) }
