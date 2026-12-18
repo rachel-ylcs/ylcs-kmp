@@ -129,11 +129,13 @@ class TestReport(unittest.TestCase):
         jobs = {job: {"result": "skipped"} for _, job in report.PLATFORMS.values()}
         jobs["test-desktop"] = {"result": "failure"}
         jobs["test-ios"] = {"result": "failure"}
+        jobs["test-macos"] = {"result": "abandoned"}
         merged = report.merge(self.output, jobs, self.meta)
         platforms = {p["platform"]: p for p in merged["platforms"]}
         self.assertEqual(platforms["desktopTest"]["status"], "failed")
         self.assertEqual(platforms["androidTest"]["status"], "skipped")
         self.assertEqual(platforms["iosTest"]["status"], "missing")
+        self.assertEqual(platforms["macosTest"]["status"], "cancelled")
         self.assertEqual(merged["totals"]["total"], 1)
 
     def test_duplicate_or_foreign_commit_reports_are_not_double_counted(self):

@@ -1,0 +1,15 @@
+name: Detect CI Changes
+description: Match changed files against the shared CI path rules
+outputs:
+  changed:
+    description: JSON array of matching filters
+    value: ${{ steps.filter.outputs.changes }}
+runs:
+  using: composite
+  steps:
+  - id: filter
+    uses: dorny/paths-filter@v4
+    with:
+      base: ${{ github.event_name == 'push' && github.ref || '' }}
+      filters: .github/ci-paths.yml
+      predicate-quantifier: some-with-excludes

@@ -1,6 +1,9 @@
 name: Set up OpenHarmony
 description: Install and cache the pinned SDK and Kotlin/Native compiler
 inputs:
+  prepare-maven-sources:
+    description: Cache the upstream Maven sources used to build OpenHarmony modules
+    default: 'true'
   application-cache:
     description: Cache the cross-compiled Skiko archive and other application preparation outputs
     default: 'false'
@@ -22,11 +25,6 @@ runs:
   - uses: ./.github/actions/setup-gradle-memory
     with:
       gradle-user-home: vendor/open-harmony/gradle-home-linux-x64
-  - uses: actions/cache@v6
-    with:
-      path: vendor/upstream/maven
-      key: ohos-maven-sources-v1-${{ hashFiles('libs.versions.toml', 'open-harmony/upstream/sdk.properties') }}
-      restore-keys: ohos-maven-sources-v1-
   - uses: actions/cache@v6
     if: inputs.application-cache == 'true'
     with:
@@ -91,3 +89,29 @@ runs:
         vendor/open-harmony/g/*/kotlin-native-utils.jar
         vendor/open-harmony/konan-data-linux-x64
       key: ${{ steps.toolchain-cache.outputs.cache-primary-key }}
+  - name: Restore Maven source archives and verified receipts
+    id: maven-sources
+    if: inputs.prepare-maven-sources == 'true'
+    uses: actions/cache/restore@v6
+    with:
+      path: |
+        vendor/upstream/archives/maven-*
+        vendor/upstream/metadata/archives/maven-*.json
+      key: ohos-maven-sources-v2-${{ hashFiles('libs.versions.toml', 'open-harmony/upstream/sdk.properties', 'build-logic/repository-conventions/src/main/kotlin/love/yinlin/repository/upstream/UpstreamSourceInputs.kt') }}
+      restore-keys: ohos-maven-sources-v2-
+  - name: Prepare pinned Maven sources on a cache miss
+    if: inputs.prepare-maven-sources == 'true' && steps.maven-sources.outputs.cache-hit != 'true'
+    shell: bash
+    env:
+      GRADLE_RETRY_LOG: build/gradle-harmony-sources.log
+    run: |
+      bash .github/scripts/gradle_retry.sh ./gradlew -p open-harmony prepareComposeMaterialSources \
+        -Prachel.native.compose=false -Prachel.harmony=true --no-daemon --console=plain --max-workers=1
+  - name: Save Maven sources before application compilation
+    if: inputs.prepare-maven-sources == 'true' && steps.maven-sources.outputs.cache-hit != 'true'
+    uses: actions/cache/save@v6
+    with:
+      path: |
+        vendor/upstream/archives/maven-*
+        vendor/upstream/metadata/archives/maven-*.json
+      key: ${{ steps.maven-sources.outputs.cache-primary-key }}

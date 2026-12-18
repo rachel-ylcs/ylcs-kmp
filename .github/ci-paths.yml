@@ -2,6 +2,7 @@
 
 build-common: &build-common
   - '.github/actions/**'
+  - '.github/ci-paths.yml'
   - '.github/workflows/build.yml'
   - '.github/workflows/gradle-build.yml'
   - '.github/scripts/gradle_retry.sh'
@@ -99,6 +100,7 @@ build-harmony: &build-harmony
   - 'ylcs-module/**/src/harmonyTest/**'
   - 'ylcs-adaptation/**'
   - 'open-harmony/**'
+  - '.github/workflows/open-harmony.yml'
   - 'ylcs-app/app/**/harmonyMain/**'
   - 'ylcs-app/harmony-app/**'
 build:
@@ -115,6 +117,7 @@ build:
 
 test-common: &test-common
   - '.github/actions/**'
+  - '.github/ci-paths.yml'
   - '.github/workflows/test.yml'
   - '.github/workflows/gradle-test.yml'
   - '.github/scripts/gradle_retry.sh'
@@ -263,7 +266,7 @@ lint:
   - 'libs.versions.toml'
   - '.github/actions/**'
   - '.github/scripts/gradle_retry.sh'
-  - '.github/workflows/lint.yml'
+  - '.github/workflows/statistics.yml'
 
 open-harmony:
   - 'open-harmony/**'

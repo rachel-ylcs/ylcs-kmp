@@ -1,108 +1,169 @@
 name: Test
+run-name: ${{ inputs.revision && format('Test {0}', inputs.revision) || '' }}
 
 on:
-  workflow_call:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+  workflow_dispatch:
     inputs:
       changed:
-        description: JSON array of path filters matched by the caller.
+        description: Matched CI filters as JSON. Defaults to all test targets.
         type: string
-        required: true
-  workflow_dispatch:
+        default: '["test-android","test-ios","test-desktop","test-js","test-wasmJs","test-windows","test-linux","test-macos","test-harmony-host"]'
+      revision:
+        description: Source commit supplied by Repository Checks.
+        type: string
 
 permissions:
   contents: read
   pull-requests: read
 
 concurrency:
-  group: workflow-test-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'latest' }}
+  group: workflow-test-${{ github.ref }}-${{ inputs.revision || 'latest' }}
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: Select affected pull request jobs
+    if: >-
+      ${{ github.event_name == 'pull_request' && !contains(github.event.pull_request.body, 'gallery-preview:') &&
+        (github.event.action != 'edited' || contains(github.event.changes.body.from, 'gallery-preview:')) }}
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.changes.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/ci-changes
+        id: changes
+
   test-android:
     name: Test Android
-    if: ${{ github.event_name == 'workflow_dispatch' || contains(fromJSON(inputs.changed || '[]'), 'test-android') }}
+    needs: changes
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
+        contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-android') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
+      revision: ${{ inputs.revision }}
       runner: ubuntu-latest
       task: androidTest
       android: true
 
   test-ios:
     name: Test iOS
-    if: ${{ github.event_name == 'workflow_dispatch' || contains(fromJSON(inputs.changed || '[]'), 'test-ios') }}
+    needs: changes
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
+        contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-ios') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
+      revision: ${{ inputs.revision }}
       runner: macos-26
       task: iosTest
 
   test-desktop:
     name: Test Desktop
-    if: ${{ github.event_name == 'workflow_dispatch' || contains(fromJSON(inputs.changed || '[]'), 'test-desktop') }}
+    needs: changes
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
+        contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-desktop') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
+      revision: ${{ inputs.revision }}
       runner: windows-latest
       task: desktopTest
 
   test-js:
     name: Test Web JS
-    if: ${{ github.event_name == 'workflow_dispatch' || contains(fromJSON(inputs.changed || '[]'), 'test-js') }}
+    needs: changes
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
+        contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-js') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
+      revision: ${{ inputs.revision }}
       runner: ubuntu-latest
       task: jsTest
       web: true
 
   test-wasmJs:
     name: Test Web Wasm
-    if: ${{ github.event_name == 'workflow_dispatch' || contains(fromJSON(inputs.changed || '[]'), 'test-wasmJs') }}
+    needs: changes
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
+        contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-wasmJs') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
+      revision: ${{ inputs.revision }}
       runner: ubuntu-latest
       task: wasmJsTest
       web: true
 
   test-windows:
     name: Test Windows Native
-    if: ${{ github.event_name == 'workflow_dispatch' || contains(fromJSON(inputs.changed || '[]'), 'test-windows') }}
+    needs: changes
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
+        contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-windows') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
+      revision: ${{ inputs.revision }}
       runner: windows-latest
       task: windowsTest
       msvc: true
 
   test-linux:
     name: Test Linux Native
-    if: ${{ github.event_name == 'workflow_dispatch' || contains(fromJSON(inputs.changed || '[]'), 'test-linux') }}
+    needs: changes
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
+        contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-linux') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
+      revision: ${{ inputs.revision }}
       runner: ubuntu-latest
       task: linuxTest
       gtk: true
 
   test-macos:
     name: Test macOS Native
-    if: ${{ github.event_name == 'workflow_dispatch' || contains(fromJSON(inputs.changed || '[]'), 'test-macos') }}
+    needs: changes
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
+        contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-macos') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
+      revision: ${{ inputs.revision }}
       runner: macos-26
       task: macosTest
 
   test-harmony-host:
     name: Test Harmony shared code on JVM
-    if: ${{ github.event_name == 'workflow_dispatch' || contains(fromJSON(inputs.changed || '[]'), 'test-harmony-host') }}
+    needs: changes
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
+        contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-harmony-host') }}
     uses: ./.github/workflows/gradle-test.yml
     with:
+      revision: ${{ inputs.revision }}
       runner: ubuntu-latest
       task: harmonyHostTest
 
   test-report:
     name: Test Summary
-    needs: [test-android, test-ios, test-desktop, test-js, test-wasmJs, test-windows, test-linux, test-macos, test-harmony-host]
-    if: ${{ !cancelled() }}
+    needs: [changes, test-android, test-ios, test-desktop, test-js, test-wasmJs, test-windows, test-linux, test-macos, test-harmony-host]
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'workflow_dispatch' ||
+        contains(fromJSON(needs.changes.outputs.changed || '[]'), 'test')) }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.revision || github.sha }}
 
       - name: Setup Python
         uses: actions/setup-python@v7
@@ -125,6 +186,7 @@ jobs:
       - name: Generate Test Summary
         if: ${{ always() }}
         env:
+          TEST_REVISION: ${{ inputs.revision }}
           TEST_JOB_RESULTS: ${{ toJSON(needs) }}
           TEST_DOWNLOAD_OUTCOME: ${{ steps.results.outcome }}
         run: python .github/scripts/test_report.py merge --input build/test-input
@@ -134,6 +196,7 @@ jobs:
         if: ${{ always() }}
         uses: actions/upload-artifact@v7
         with:
+          overwrite: true
           name: unit-test-report
           path: build/test-report/index.html
           archive: false

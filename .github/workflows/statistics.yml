@@ -1,4 +1,4 @@
-name: Repository Statistics
+name: Repository Checks
 
 on:
   push:
@@ -11,33 +11,129 @@ permissions:
   contents: read
 
 concurrency:
-  group: workflow-statistics-${{ github.ref }}
+  group: repository-checks-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || github.event_name }}
   cancel-in-progress: true
 
 jobs:
-  statistics:
-    name: Generate and render repository statistics
-    if: ${{ !(github.repository == 'rachel-ylcs/ylcs-kmp' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request') }}
+  checks:
+    name: Detect, lint and generate statistics
+    if: ${{ github.event_name != 'pull_request' && !(github.repository == 'rachel-ylcs/ylcs-kmp' && github.ref == 'refs/heads/main') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     permissions:
       contents: read
-      actions: read
+      actions: write
       issues: read
       pull-requests: read
-    steps: &statistics-steps
+    steps: &checks
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Detect affected jobs
+        id: changes
+        if: github.event_name != 'workflow_dispatch'
+        uses: ./.github/actions/ci-changes
+
+      - name: Check for pull request coverage
+        shell: bash
+        id: pull-request
+        continue-on-error: true
+        if: github.event_name == 'push' && github.ref_name != github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          covered=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=open -f base=main -f head="$GITHUB_REPOSITORY_OWNER:$GITHUB_REF_NAME" \
+            | jq -r --arg sha "$GITHUB_SHA" '[.[] | select(.head.sha == $sha and ((.body // "") | contains("gallery-preview:") | not))] | length > 0')
+          echo "covered=$covered" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare the shared Gradle distribution
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.changes.outputs.changed != '[]' && steps.changes.outputs.changed != '["pr-source"]'
+        continue-on-error: true
+        uses: ./.github/actions/setup-gradle-wrapper
+        with:
+          prepare: 'true'
+
+      - name: Start affected workflows
+        shell: bash
+        if: ${{ !cancelled() && github.event_name == 'push' && steps.changes.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGED: ${{ steps.changes.outputs.changed }}
+          BEFORE: ${{ github.event.before }}
+          PR_COVERED: ${{ steps.pull-request.outputs.covered }}
+        run: |
+          matches() {
+            jq -e --arg key "$1" 'index($key) != null' <<< "$CHANGED" > /dev/null
+          }
+          dispatch() {
+            local workflow="$1"
+            shift
+            gh workflow run "$workflow.yml" --ref "$GITHUB_REF_NAME" -f revision="$GITHUB_SHA" "$@"
+          }
+          status=0
+          if [[ "$PR_COVERED" != 'true' ]]; then
+            if matches build || matches native-maintenance || matches native-catalog || matches open-harmony; then
+              dispatch build -f changed="$CHANGED" -f before="$BEFORE" || status=1
+            fi
+            if matches test; then
+              dispatch test -f changed="$CHANGED" || status=1
+            fi
+          fi
+          if matches benchmark; then
+            dispatch benchmark -f profile=smoke || status=1
+          fi
+          exit "$status"
+
       - name: Setup Python
+        id: python
+        if: ${{ !cancelled() }}
         uses: actions/setup-python@v7
         with:
           python-version: '3.13'
 
+      - name: Setup Build Environment
+        if: ${{ !cancelled() && steps.python.outcome == 'success' && steps.changes.outcome == 'success' && steps.pull-request.outputs.covered != 'true' && contains(fromJSON(steps.changes.outputs.changed || '[]'), 'lint') }}
+        id: lint-setup
+        uses: ./.github/actions/setup-build
+        with:
+          android: 'true'
+
+      - name: Install report dependency
+        id: lint-dependency
+        if: ${{ !cancelled() && steps.lint-setup.outcome == 'success' }}
+        run: python -m pip install -r ylcs-module/lint/requirements.txt
+
+      - name: Run ktlint
+        if: ${{ !cancelled() && steps.lint-dependency.outcome == 'success' }}
+        env:
+          GRADLE_RETRY_LOG: build/gradle-ktlint.log
+        run: bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=false :ylcs-module:lint:ktlintCheck
+
+      - name: Upload ktlint report
+        id: ktlint-report
+        if: ${{ !cancelled() && steps.lint-setup.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ktlint-report
+          path: |
+            ylcs-module/lint/build/reports/ktlint/ktlint.md
+            ylcs-module/lint/build/reports/ktlint/ktlint.xlsx
+
+      - name: Publish ktlint summary
+        if: ${{ !cancelled() && steps.ktlint-report.outputs.artifact-url != '' }}
+        env:
+          REPORT_URL: ${{ steps.ktlint-report.outputs.artifact-url }}
+        run: |
+          head -n 27 ylcs-module/lint/build/reports/ktlint/ktlint.md >> "$GITHUB_STEP_SUMMARY"
+          printf '\n[下载 Markdown 和 Excel 报告](%s)\n' "$REPORT_URL" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Generate Markdown, JSON and HTML reports
+        id: statistics
+        if: ${{ !cancelled() && steps.python.outcome == 'success' && steps.pull-request.outputs.covered != 'true' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
@@ -46,6 +142,7 @@ jobs:
             --step-summary "$GITHUB_STEP_SUMMARY"
 
       - name: Upload reports
+        if: ${{ !cancelled() && steps.statistics.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
           name: repository-statistics
@@ -54,12 +151,16 @@ jobs:
           retention-days: 30
 
       - name: Install Playwright and fonts
+        id: playwright
+        if: ${{ !cancelled() && steps.statistics.outcome == 'success' }}
         run: |
           python -m pip install playwright==1.65.2 Pillow==13.0.0
           python -m playwright install --with-deps --only-shell chromium
           sudo apt-get install -y fonts-noto-cjk
 
       - name: Render the status card
+        id: status-card
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
@@ -69,6 +170,7 @@ jobs:
             --output build/readme-status/repository-status.webp
 
       - name: Upload the status card
+        if: ${{ !cancelled() && steps.status-card.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
           name: readme-status
@@ -77,7 +179,7 @@ jobs:
           compression-level: 0
 
       - name: Update readme-assets
-        if: github.repository == 'rachel-ylcs/ylcs-kmp' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: ${{ !cancelled() && steps.status-card.outcome == 'success' && github.repository == 'rachel-ylcs/ylcs-kmp' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GIT_AUTHOR_NAME: github-actions[bot]
@@ -92,14 +194,26 @@ jobs:
           export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $credential"
           bash .github/scripts/publish_readme_status.sh build/readme-status/repository-status.webp "$GITHUB_SHA"
 
-  statistics-and-publish:
-    name: Generate, render and publish repository statistics
+  checks-and-publish:
+    name: Detect, lint and publish statistics
     if: github.repository == 'rachel-ylcs/ylcs-kmp' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     permissions:
       contents: write
+      actions: write
+      issues: read
+      pull-requests: read
+    steps: *checks
+
+  pull-request:
+    name: Detect, lint and generate pull request statistics
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
       actions: read
       issues: read
       pull-requests: read
-    steps: *statistics-steps
+    steps: *checks

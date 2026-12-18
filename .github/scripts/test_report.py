@@ -55,7 +55,7 @@ def totals(cases):
 
 def metadata():
     repository = os.environ.get("GITHUB_REPOSITORY", "")
-    sha = os.environ.get("GITHUB_SHA", "")
+    sha = os.environ.get("TEST_REVISION") or os.environ.get("GITHUB_SHA", "")
     server = os.environ.get("GITHUB_SERVER_URL", "https://github.com").rstrip("/")
     run = os.environ.get("GITHUB_RUN_ID", "")
     return {
@@ -223,6 +223,8 @@ def merge(directory, jobs, meta):
     platforms = []
     for key, (label, job) in PLATFORMS.items():
         job_result = jobs.get(job, {}).get("result")
+        if job_result == "abandoned":
+            job_result = "cancelled"
         item = results.get(key)
         if item is None:
             item = {

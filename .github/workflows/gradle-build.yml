@@ -3,6 +3,10 @@ name: Gradle Build
 on:
   workflow_call:
     inputs:
+      revision:
+        description: Source commit for the workflow.
+        type: string
+        default: ''
       runner:
         description: Runner used to execute the Gradle task.
         type: string
@@ -56,6 +60,7 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.revision || github.sha }}
           submodules: ${{ inputs.submodules }}
 
       - name: Setup Build Environment

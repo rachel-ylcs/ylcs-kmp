@@ -16,11 +16,10 @@ permissions:
 
 concurrency:
   group: ${{ github.event_name == 'workflow_dispatch' && format('workflow-publish-validation-{0}', github.ref) || 'workflow-publish' }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' }}
 
 jobs:
-  native-libraries:
-    if: inputs.core-only != true
+  native-hosts:
     name: Prepare Native Publications / ${{ matrix.target }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 120
@@ -29,14 +28,13 @@ jobs:
       matrix:
         include:
           - runner: windows-2025
+            picker: Windows
             target: mingw_x64
             workers: 2
           - runner: ubuntu-24.04
+            picker: Linux
             target: linux_x64
             workers: 2
-          - runner: macos-26
-            target: macos_arm64
-            workers: 1
     defaults:
       run:
         shell: bash
@@ -52,10 +50,26 @@ jobs:
         id: setup
         uses: ./.github/actions/setup-build
         with:
+          android: 'true'
           msvc: 'true'
-          native-tools: 'true'
+          native-tools: ${{ inputs.core-only != true || runner.os == 'Windows' }}
+
+      - name: Build Picker Native archive
+        run: |
+          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=false \
+            :ylcs-module:foundation:picker:build${{ matrix.picker }}Native \
+            --no-configuration-cache --build-cache --max-workers=${{ matrix.workers }}
+
+      - name: Upload Picker Native archive
+        uses: actions/upload-artifact@v7
+        with:
+          overwrite: true
+          name: picker-native-${{ matrix.picker }}
+          path: ylcs-module/foundation/picker/build/nativeCpp/*/lib/librachel_picker_sdl.a
+          if-no-files-found: error
 
       - name: Stage owned host KAR fragments
+        if: inputs.core-only != true
         run: |
           bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=true -Prachel.harmony=false :native-compose:stageNativeRelease --no-configuration-cache --build-cache \
             --max-workers=${{ matrix.workers }} --stacktrace \
@@ -64,8 +78,10 @@ jobs:
             -Pkotlin.native.enableKlibsCrossCompilation=false
 
       - name: Upload owned host publications
+        if: inputs.core-only != true
         uses: actions/upload-artifact@v7
         with:
+          overwrite: true
           name: adaptation-native-kar-${{ matrix.target }}
           path: ${{ steps.setup.outputs.native-generation }}/build/kar-host/repository/
           if-no-files-found: error
@@ -82,59 +98,30 @@ jobs:
         if: runner.os == 'Windows'
         uses: actions/upload-artifact@v7
         with:
+          overwrite: true
           name: maven-windows-native
           path: |
             ylcs-module/compose/components/media/build/nativeCpp/windows/lib/librachel_audio.a
             ylcs-module/compose/components/webview/build/nativeCpp/windows/lib/librachel_webview.a
           if-no-files-found: error
 
-  harmony-libraries:
-    if: inputs.core-only != true
-    uses: ./.github/workflows/open-harmony.yml
-    with:
-      stage-release: true
-
-  picker-native:
-    name: Build Picker Native Archive / ${{ matrix.target }}
-    runs-on: ${{ matrix.runner }}
-    strategy:
-      matrix:
-        include:
-          - runner: windows-2025
-            target: Windows
-          - runner: ubuntu-24.04
-            target: Linux
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          submodules: recursive
-      - uses: ./.github/actions/setup-build
-        with:
-          android: 'true'
-      - name: Compile Picker and its private SDL library
-        shell: bash
-        run: |
-          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=false \
-            :ylcs-module:foundation:picker:build${{ matrix.target }}Native \
-            --no-configuration-cache --max-workers=2
-      - uses: actions/upload-artifact@v7
-        with:
-          name: picker-native-${{ matrix.target }}
-          path: ylcs-module/foundation/picker/build/nativeCpp/*/lib/librachel_picker_sdl.a
-          if-no-files-found: error
-
-  framework-base:
-    name: Stage the framework archive on macOS
-    needs: picker-native
+  macos:
+    name: Prepare Native publications and framework base / macOS
+    needs: native-hosts
     runs-on: macos-26
+    timeout-minutes: 240
+    env:
+      NATIVE_TARGET: macos_arm64
     steps:
       - uses: actions/checkout@v7
         with:
           submodules: recursive
       - uses: ./.github/actions/setup-build
+        id: setup
         with:
           android: 'true'
           native-compose: 'true'
+          native-tools: 'true'
       - uses: actions/setup-node@v7
         with:
           node-version: 'lts/*'
@@ -144,43 +131,88 @@ jobs:
           pattern: picker-native-*
           merge-multiple: true
           path: ylcs-module/foundation/picker/build/nativeCpp
+      - name: Download Windows Native Libraries
+        uses: actions/download-artifact@v8
+        with:
+          name: maven-windows-native
+          path: ylcs-module/compose/components
+
       - name: Stage the framework archive
         run: |
+          test -s ylcs-module/compose/components/media/build/nativeCpp/windows/lib/librachel_audio.a
+          test -s ylcs-module/compose/components/webview/build/nativeCpp/windows/lib/librachel_webview.a
+          test -s ylcs-module/foundation/picker/build/nativeCpp/windows/lib/librachel_picker_sdl.a
+          test -s ylcs-module/foundation/picker/build/nativeCpp/linux/lib/librachel_picker_sdl.a
           bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=true -Prachel.harmony=false publishKotlinMultiplatformPublicationToFrameworkBaseRepository \
             -Prachel.adaptation.publish=true "-Padaptation.framework.baseRepository=$PWD/vendor/release/framework-base" \
             --no-configuration-cache --build-cache --max-workers=1 \
+            -x :ylcs-module:compose:components:media:buildWindowsNative \
+            -x :ylcs-module:compose:components:webview:buildWindowsNative \
             -x :ylcs-module:foundation:picker:buildWindowsNative \
             -x :ylcs-module:foundation:picker:buildLinuxNative
       - uses: actions/upload-artifact@v7
         with:
+          overwrite: true
           name: framework-base-kar
           path: vendor/release/framework-base/
           if-no-files-found: error
 
-  framework-harmony:
-    name: Assemble framework KARs and verify OpenHarmony Maven consumption
-    needs: [harmony-libraries, framework-base]
+      - name: Stage owned macOS KAR fragments
+        if: inputs.core-only != true
+        run: |
+          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=true -Prachel.harmony=false :native-compose:stageNativeRelease --no-configuration-cache --build-cache \
+            --max-workers=1 --stacktrace \
+            -Pkotlin.compiler.execution.strategy=in-process \
+            -Prachel.adaptation.publish=true -Pkotlin.allowIncompleteKotlinArchivePublication=true \
+            -Pkotlin.native.enableKlibsCrossCompilation=false
+
+      - name: Upload owned macOS publications
+        if: inputs.core-only != true
+        uses: actions/upload-artifact@v7
+        with:
+          overwrite: true
+          name: adaptation-native-kar-macos_arm64
+          path: ${{ steps.setup.outputs.native-generation }}/build/kar-host/repository/
+          if-no-files-found: error
+
+  harmony-libraries:
+    if: inputs.core-only != true
+    uses: ./.github/workflows/open-harmony.yml
+    with:
+      stage-release: true
+
+  archive:
+    name: Assemble and verify Native, OpenHarmony and framework KARs
+    if: inputs.core-only != true
+    needs: [native-hosts, macos, harmony-libraries]
     runs-on: ubuntu-24.04
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-open-harmony
-      - name: Prepare the framework's OpenHarmony dependencies
-        run: bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=true -p open-harmony syncUpstream --no-daemon --build-cache --max-workers=2
-      - name: Stage the OpenHarmony pieces
-        run: |
-          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=true -p gradle/harmony publishHarmonyFrameworkFragments \
-            -Prachel.adaptation.publish=true -Prachel.adaptation.framework.fragment=true -x dokkaGeneratePublicationHtml \
-            --no-daemon --build-cache --console=plain --max-workers=1
-      - name: Download assembled OpenHarmony KARs
+        with:
+          prepare-maven-sources: 'false'
+      - name: Download OpenHarmony KAR fragments
         uses: actions/download-artifact@v8
         with:
-          name: adaptation-harmony-kar
-          path: vendor/release/harmony
+          name: adaptation-harmony-fragments
+          path: vendor/release/harmony-host
+      - name: Download the framework OpenHarmony fragments
+        uses: actions/download-artifact@v8
+        with:
+          name: framework-harmony-fragments
+          path: vendor/release/framework-harmony
       - name: Download the framework base archive
         uses: actions/download-artifact@v8
         with:
           name: framework-base-kar
           path: vendor/release/framework-base
+      - name: Assemble OpenHarmony KARs
+        run: |
+          bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic :kar-release:mergeKarRepository --no-daemon --max-workers=1 \
+            "-Padaptation.kar.fragments=$PWD/vendor/release/harmony-host" \
+            -Padaptation.kar.targets=ohosArm64:ohos_arm64 \
+            "-Padaptation.kar.destination=$PWD/vendor/release/harmony"
       - name: Assemble framework archives with their OpenHarmony variants
         run: |
           bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic :kar-release:mergeFrameworkKarRepository --no-daemon --max-workers=1 \
@@ -195,16 +227,49 @@ jobs:
             -Pkar.platform=harmony -Pkar.role=release "-Pkar.run=publish-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
             "-Pkar.releaseRepository=$PWD/vendor/release/harmony" \
             "-Pkar.frameworkRepository=$PWD/vendor/release/framework-complete" --no-configuration-cache --build-cache --max-workers=1
-      - uses: actions/upload-artifact@v7
+      - name: Download owned host publications
+        uses: actions/download-artifact@v8
         with:
-          name: framework-complete-kar
-          path: vendor/release/framework-complete/
+          pattern: adaptation-native-kar-*
+          path: vendor/release/hosts
+
+      - name: Assemble and verify the complete three-target Native KARs
+        run: |
+          bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic :kar-release:mergeKarRepository \
+            --no-configuration-cache --build-cache --max-workers=1 --stacktrace \
+            "-Padaptation.kar.fragments=$PWD/vendor/release/hosts/adaptation-native-kar-mingw_x64,$PWD/vendor/release/hosts/adaptation-native-kar-linux_x64,$PWD/vendor/release/hosts/adaptation-native-kar-macos_arm64" \
+            -Padaptation.kar.targets=mingwX64:mingw_x64,linuxX64:linux_x64,macosArm64:macos_arm64 \
+            "-Padaptation.kar.destination=$PWD/vendor/release/native"
+
+      - name: Verify the publication importer using a local Maven repository
+        run: |
+          bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic :repository-conventions:publishAllPublicationsToReleaseVerificationRepository \
+            "-Padaptation.publishing.repositories=$PWD/vendor/release/native,$PWD/vendor/release/harmony" \
+            --no-configuration-cache --build-cache --max-workers=1
+
+      - name: Compile against the assembled Native Maven repository
+        run: |
+          bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic/verification/kar -Prachel.native.compose=true -Prachel.harmony=false :global-consumer:verifyReleaseKar \
+            -Pkar.platform=native -Pkar.role=release "-Pkar.run=publish-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            "-Pkar.releaseRepository=$PWD/vendor/release/native" --no-configuration-cache --build-cache --max-workers=1
+
+      - name: Upload verified KAR repositories
+        uses: actions/upload-artifact@v7
+        with:
+          overwrite: true
+          name: verified-kar-repositories
+          path: |
+            vendor/release/native/
+            vendor/release/harmony/
+            vendor/release/framework-complete/
           if-no-files-found: error
+          compression-level: 0
 
   publish:
-    if: inputs.core-only != true
+    if: startsWith(github.ref, 'refs/tags/maven')
     name: Upload Libraries and Plugins to Maven Central for Manual Release
-    needs: [native-libraries, harmony-libraries, framework-base, framework-harmony]
+    timeout-minutes: 180
+    needs: archive
     runs-on: macos-26
     steps:
       - name: Checkout Code
@@ -236,46 +301,13 @@ jobs:
           merge-multiple: true
           path: ylcs-module/foundation/picker/build/nativeCpp
 
-      - name: Download owned host publications
+      - name: Download verified KAR repositories
         uses: actions/download-artifact@v8
         with:
-          pattern: adaptation-native-kar-*
-          path: vendor/release/hosts
-
-      - name: Download verified OpenHarmony KARs
-        uses: actions/download-artifact@v8
-        with:
-          name: adaptation-harmony-kar
-          path: vendor/release/harmony
-
-      - name: Download the verified framework KARs
-        uses: actions/download-artifact@v8
-        with:
-          name: framework-complete-kar
-          path: vendor/release/framework-complete
-
-      - name: Assemble and verify the complete three-target Native KARs
-        run: |
-          bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic :kar-release:mergeKarRepository \
-            --no-configuration-cache --build-cache --max-workers=1 --stacktrace \
-            "-Padaptation.kar.fragments=$PWD/vendor/release/hosts/adaptation-native-kar-mingw_x64,$PWD/vendor/release/hosts/adaptation-native-kar-linux_x64,$PWD/vendor/release/hosts/adaptation-native-kar-macos_arm64" \
-            -Padaptation.kar.targets=mingwX64:mingw_x64,linuxX64:linux_x64,macosArm64:macos_arm64 \
-            "-Padaptation.kar.destination=$PWD/vendor/release/native"
-
-      - name: Verify the publication importer using a local Maven repository
-        run: |
-          bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic :repository-conventions:publishAllPublicationsToReleaseVerificationRepository \
-            "-Padaptation.publishing.repositories=$PWD/vendor/release/native,$PWD/vendor/release/harmony" \
-            --no-configuration-cache --build-cache --max-workers=1
-
-      - name: Compile against the assembled Native Maven repository
-        run: |
-          bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic/verification/kar -Prachel.native.compose=true -Prachel.harmony=false :global-consumer:verifyReleaseKar \
-            -Pkar.platform=native -Pkar.role=release "-Pkar.run=publish-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
-            "-Pkar.releaseRepository=$PWD/vendor/release/native" --no-configuration-cache --build-cache --max-workers=1
+          name: verified-kar-repositories
+          path: vendor/release
 
       - name: Upload Native Compose, OpenHarmony and public Gradle plugins
-        if: startsWith(github.ref, 'refs/tags/maven')
         env:
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
@@ -294,7 +326,6 @@ jobs:
             --no-configuration-cache --build-cache --max-workers=1 --stacktrace
 
       - name: Upload framework libraries
-        if: startsWith(github.ref, 'refs/tags/maven')
         env:
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}

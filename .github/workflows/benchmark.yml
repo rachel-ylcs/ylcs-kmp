@@ -1,14 +1,23 @@
 name: Benchmark
+run-name: ${{ inputs.revision && format('Benchmark {0}', inputs.revision) || '' }}
 
 on:
-  workflow_call:
   workflow_dispatch:
+    inputs:
+      profile:
+        description: Benchmark configuration.
+        type: choice
+        options: [main, smoke]
+        default: main
+      revision:
+        description: Source commit supplied by Repository Checks.
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: workflow-benchmark-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'latest' }}
+  group: workflow-benchmark-${{ github.ref }}-${{ inputs.revision || 'latest' }}
   cancel-in-progress: true
 
 jobs:
@@ -24,22 +33,22 @@ jobs:
             slug: linux-jvm-web
             runner: ubuntu-latest
             timeout: 180
-            targets: jvm:jvmBenchmark web-js:jsBenchmark web-wasm:wasmJsBenchmark
+            targets: jvm:desktop web-js:js web-wasm:wasmJs
           - name: Native Linux
             slug: linux
             runner: ubuntu-latest
             timeout: 90
-            targets: linux:linuxX64Benchmark
+            targets: linux:linuxX64
           - name: Native Windows
             slug: windows
             runner: windows-latest
             timeout: 90
-            targets: windows:mingwX64Benchmark
+            targets: windows:mingwX64
           - name: Native macOS
             slug: macos
             runner: macos-26
             timeout: 90
-            targets: macos:macosArm64Benchmark
+            targets: macos:macosArm64
     defaults:
       run:
         shell: bash
@@ -47,6 +56,7 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.revision || github.sha }}
           submodules: recursive
 
       - name: Setup Build Environment
@@ -54,6 +64,7 @@ jobs:
 
       - name: Run Benchmarks
         env:
+          BENCHMARK_PROFILE: ${{ inputs.profile == 'smoke' && 'Smoke' || '' }}
           BENCHMARK_TARGETS: ${{ matrix.targets }}
         run: |
           read -r -a targets <<< "$BENCHMARK_TARGETS"
@@ -64,7 +75,7 @@ jobs:
             task=${target#*:}
             start=$(date +%s)
             GRADLE_RETRY_LOG="build/benchmark-timing/gradle-$slug.log" \
-              bash .github/scripts/gradle_retry.sh ./gradlew ":ylcs-module:benchmark:$task" \
+              bash .github/scripts/gradle_retry.sh ./gradlew ":ylcs-module:benchmark:${task}${BENCHMARK_PROFILE}Benchmark" \
                 -Prachel.native.compose=false -Prachel.harmony=false --console=plain --stacktrace || status=$?
             elapsed=$(( $(date +%s) - start ))
             printf '{"target":"%s","seconds":%s}\n' "$slug" "$elapsed" > "build/benchmark-timing/$slug.timing.json"
@@ -75,6 +86,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
+          overwrite: true
           name: benchmark-${{ matrix.slug }}
           path: |
             ylcs-module/benchmark/build/reports/benchmarks/**/*.json
@@ -90,6 +102,8 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.revision || github.sha }}
 
       - name: Setup Python
         uses: actions/setup-python@v7
@@ -115,6 +129,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
+          overwrite: true
           name: benchmark-report
           path: build/benchmark-report/
           if-no-files-found: warn

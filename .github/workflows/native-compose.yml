@@ -4,6 +4,14 @@ on:
   workflow_dispatch:
   workflow_call:
     inputs:
+      revision:
+        description: Source commit for the workflow.
+        type: string
+        default: ''
+      before:
+        description: Base commit for a dispatched push.
+        type: string
+        default: ''
       verify:
         description: Native source or tooling paths changed.
         type: boolean
@@ -20,7 +28,7 @@ permissions:
 # Module changes use Build/Test; this workflow verifies the maintained Native stack.
 # Maven tasks write local verification files only; no public repository is configured.
 concurrency:
-  group: workflow-native-compose-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'latest' }}
+  group: workflow-native-compose-${{ github.ref }}-${{ inputs.revision || 'latest' }}
   cancel-in-progress: true
 
 jobs:
@@ -33,6 +41,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.revision || github.sha }}
           fetch-depth: 0
       - uses: ./.github/actions/setup-gradle-java
       - uses: gradle/actions/wrapper-validation@v6
@@ -43,7 +52,7 @@ jobs:
       - name: Compare Native dependencies in a catalog-only change
         id: catalog
         env:
-          BASE_REFERENCE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          BASE_REFERENCE: ${{ inputs.before || github.event.pull_request.base.sha || github.event.before }}
         run: |
           mkdir -p build/native-ci
           arguments=()
@@ -59,7 +68,7 @@ jobs:
     name: Native libraries and SDL host / ${{ matrix.target }}
     needs: catalog
     if: >-
-      ${{ !cancelled() && (github.event_name == 'workflow_dispatch' ||
+      ${{ !cancelled() && ((github.event_name == 'workflow_dispatch' && !inputs.catalog) ||
         inputs.verify || needs.catalog.outputs.changed == 'true') }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: ${{ matrix.timeout-minutes }}
@@ -91,6 +100,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.revision || github.sha }}
           submodules: false
       - uses: ./.github/actions/setup-gradle-java
       - uses: gradle/actions/wrapper-validation@v6

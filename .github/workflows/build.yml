@@ -1,49 +1,88 @@
 name: Build
+run-name: ${{ inputs.revision && format('Build {0}', inputs.revision) || '' }}
 
 on:
-  workflow_call:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+  workflow_dispatch:
     inputs:
       changed:
-        description: JSON array of path filters matched by the caller.
+        description: Matched CI filters as JSON. Defaults to all application targets.
         type: string
-        required: true
+        default: '["build-android","build-desktop","build-web","build-server","build-ios","build-nativeDesktop","build-modManager","build-gallery","build-modernScreen","build-harmony"]'
+      revision:
+        description: Source commit supplied by Repository Checks.
+        type: string
+      before:
+        description: Previous commit supplied by Repository Checks.
+        type: string
 
 permissions:
   contents: read
   pull-requests: read
 
 concurrency:
-  group: workflow-build-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'latest' }}
+  group: workflow-build-${{ github.ref }}-${{ inputs.revision || 'latest' }}
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: Select affected pull request jobs
+    if: >-
+      ${{ github.event_name == 'pull_request' && !contains(github.event.pull_request.body, 'gallery-preview:') &&
+        (github.event.action != 'edited' || contains(github.event.changes.body.from, 'gallery-preview:')) }}
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.changes.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/ci-changes
+        id: changes
+
   build-linux:
     name: Build Android, Desktop JVM, Web and Server
-    if: ${{ contains(fromJSON(inputs.changed), 'build-android') || contains(fromJSON(inputs.changed), 'build-desktop') || contains(fromJSON(inputs.changed), 'build-web') || contains(fromJSON(inputs.changed), 'build-server') }}
+    needs: changes
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
+        (contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-android') ||
+          contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-desktop') ||
+          contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-web') ||
+          contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-server')) }}
     uses: ./.github/workflows/gradle-build.yml
     with:
+      revision: ${{ inputs.revision }}
       runner: ubuntu-latest
       task: >-
-        ${{ contains(fromJSON(inputs.changed), 'build-android') && 'ylcs-app:android-app:androidPackage' || '' }}
-        ${{ contains(fromJSON(inputs.changed), 'build-desktop') && 'ylcs-app:desktop-app:desktopJar' || '' }}
-        ${{ contains(fromJSON(inputs.changed), 'build-web') && 'ylcs-app:web-app:wasmJsJar' || '' }}
-        ${{ contains(fromJSON(inputs.changed), 'build-server') && 'ylcs-app:server:linkDebugExecutableLinux' || '' }}
-      submodules: ${{ (contains(fromJSON(inputs.changed), 'build-android') || contains(fromJSON(inputs.changed), 'build-desktop') || contains(fromJSON(inputs.changed), 'build-web')) && 'recursive' || 'false' }}
-      android: ${{ contains(fromJSON(inputs.changed), 'build-android') }}
-      gtk: ${{ contains(fromJSON(inputs.changed), 'build-desktop') }}
+        ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-android') && 'ylcs-app:android-app:androidPackage' || '' }}
+        ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-desktop') && 'ylcs-app:desktop-app:desktopJar' || '' }}
+        ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-web') && 'ylcs-app:web-app:wasmJsJar' || '' }}
+        ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-server') && 'ylcs-app:server:linkDebugExecutableLinux' || '' }}
+      submodules: ${{ (contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-android') || contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-desktop') || contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-web')) && 'recursive' || 'false' }}
+      android: ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-android') }}
+      gtk: ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-desktop') }}
 
   build-ios:
     name: Build iOS
-    if: ${{ contains(fromJSON(inputs.changed), 'build-ios') }}
+    needs: changes
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
+        contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-ios') }}
     uses: ./.github/workflows/gradle-build.yml
     with:
+      revision: ${{ inputs.revision }}
       runner: macos-26
       task: ylcs-app:ios-app:linkDebugFrameworkIosArm64
       submodules: recursive
 
   build-nativeDesktop:
     name: Build Native Desktop / ${{ matrix.target }}
-    if: ${{ contains(fromJSON(inputs.changed), 'build-nativeDesktop') }}
+    needs: changes
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
+        contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-nativeDesktop') }}
     strategy:
       fail-fast: false
       matrix:
@@ -54,6 +93,7 @@ jobs:
             target: Macos
     uses: ./.github/workflows/gradle-build.yml
     with:
+      revision: ${{ inputs.revision }}
       runner: ${{ matrix.runner }}
       task: ylcs-app:native-desktop-app:linkDebugExecutable${{ matrix.target }}
       submodules: recursive
@@ -61,46 +101,59 @@ jobs:
 
   build-windows-native:
     name: Build Windows Native Desktop and Mod Manager
-    if: ${{ contains(fromJSON(inputs.changed), 'build-nativeDesktop') || contains(fromJSON(inputs.changed), 'build-modManager') }}
+    needs: changes
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
+        (contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-nativeDesktop') ||
+          contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-modManager')) }}
     uses: ./.github/workflows/gradle-build.yml
     with:
+      revision: ${{ inputs.revision }}
       runner: windows-2025
       task: >-
-        ${{ contains(fromJSON(inputs.changed), 'build-nativeDesktop') && 'ylcs-app:native-desktop-app:linkDebugExecutableWindows' || '' }}
-        ${{ contains(fromJSON(inputs.changed), 'build-modManager') && 'ylcs-app:mod-manager:compileKotlinWindows' || '' }}
-      submodules: ${{ contains(fromJSON(inputs.changed), 'build-nativeDesktop') && 'recursive' || 'false' }}
+        ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-nativeDesktop') && 'ylcs-app:native-desktop-app:linkDebugExecutableWindows' || '' }}
+        ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-modManager') && 'ylcs-app:mod-manager:compileKotlinWindows' || '' }}
+      submodules: ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-nativeDesktop') && 'recursive' || 'false' }}
       msvc: true
       native-tools: true
 
   build-windows-jvm:
     name: Build Gallery and Modern Screen
-    if: ${{ contains(fromJSON(inputs.changed), 'build-gallery') || contains(fromJSON(inputs.changed), 'build-modernScreen') }}
+    needs: changes
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
+        (contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-gallery') ||
+          contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-modernScreen')) }}
     uses: ./.github/workflows/gradle-build.yml
     with:
+      revision: ${{ inputs.revision }}
       runner: windows-latest
       task: >-
-        ${{ contains(fromJSON(inputs.changed), 'build-gallery') && 'ylcs-app:gallery:desktopJar' || '' }}
-        ${{ contains(fromJSON(inputs.changed), 'build-modernScreen') && 'ylcs-app:modern-screen:desktopJar' || '' }}
+        ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-gallery') && 'ylcs-app:gallery:desktopJar' || '' }}
+        ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-modernScreen') && 'ylcs-app:modern-screen:desktopJar' || '' }}
+
+  native-maintenance:
+    needs: changes
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
+        (contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'native-maintenance') ||
+          contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'native-catalog')) }}
+    uses: ./.github/workflows/native-compose.yml
+    with:
+      revision: ${{ inputs.revision }}
+      before: ${{ inputs.before }}
+      verify: ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'native-maintenance') }}
+      catalog: ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'native-catalog') }}
 
   build-harmony:
-    name: Build HarmonyOS ARM64
-    if: ${{ contains(fromJSON(inputs.changed), 'build-harmony') }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v7
-        with:
-          submodules: recursive
-
-      - name: Setup OpenHarmony Kotlin/Native Toolchain
-        uses: ./.github/actions/setup-open-harmony
-        with:
-          application-cache: 'true'
-
-      - name: Compile and link the OpenHarmony ARM64 debug application
-        env:
-          GRADLE_RETRY_LOG: build/gradle-harmony.log
-        run: |
-          bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=false -Prachel.harmony=true :ylcs-app:harmony-app:linkDebugSharedOhosArm64 \
-            --no-daemon --build-cache --console=plain --max-workers=2
+    name: Build and verify OpenHarmony
+    needs: changes
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
+        (contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-harmony') ||
+          contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'open-harmony')) }}
+    uses: ./.github/workflows/open-harmony.yml
+    with:
+      revision: ${{ inputs.revision }}
+      build-app: ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-harmony') }}
+      verify: ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'open-harmony') }}

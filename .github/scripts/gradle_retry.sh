@@ -32,7 +32,7 @@ transport_failure='Read timed out|Connect timed out|Connection (reset|refused|ti
 retry_missing_plugin() {
   local marker group artifact version path repository url code
   local retryable=1
-  grep -Eq '^Plugin \[.*\] was not found in any of the following sources\.' "$log" || return 1
+  grep -Eq '^Plugin \[.*\] was not found in any of the following sources[.:]' "$log" || return 1
   marker=$(sed -nE "s/.*could not resolve plugin artifact '([A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+:[A-Za-z0-9_.+-]+)'.*/\1/p" "$log")
   [[ -n "$marker" ]] || return 1
   IFS=: read -r group artifact version <<< "$marker"
