@@ -149,9 +149,9 @@ def lint_tile(report):
     else:
         warnings, errors = counts
         state = (
-            '<div class="lint-counts">'
-            f'<span class="lint-warning">警告 <strong>{warnings}</strong></span>'
-            f'<span class="lint-error">严重 <strong>{errors}</strong></span>'
+            f'<div class="lint-counts" role="img" aria-label="警告 {warnings}，严重 {errors}">'
+            f'<strong class="lint-warning" title="警告 {warnings}">{warnings}</strong>'
+            f'<strong class="lint-error" title="严重 {errors}">{errors}</strong>'
             '</div>'
         )
     return f'<div class="pipeline lint-pipeline"><span class="field">Lint</span>{state}</div>'

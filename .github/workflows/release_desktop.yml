@@ -16,9 +16,25 @@ concurrency:
 
 jobs:
   package-desktop:
-    name: Package JVM Desktop Artifact
-    uses: ./.github/workflows/desktop-build.yml
-    with:
-      task: :ylcs-app:desktop-app:desktopArtifact
-      artifact-name: ylcs-{0}
-      artifact-path: outputs/ylcs-{0}.zip
+    name: Package JVM Desktop / ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows
+            runner: windows-2025
+          - platform: linux
+            runner: ubuntu-22.04
+          - platform: macos
+            runner: macos-26
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/desktop-build
+        with:
+          task: :ylcs-app:desktop-app:desktopArtifact
+          artifact-name: ylcs-${{ matrix.platform }}
+          artifact-path: outputs/ylcs-${{ matrix.platform }}.zip

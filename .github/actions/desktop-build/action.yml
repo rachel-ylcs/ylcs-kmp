@@ -1,0 +1,56 @@
+name: Desktop Build
+description: Package a desktop application for the host runner.
+inputs:
+  task:
+    description: Fully qualified Gradle packaging task.
+    required: true
+  native:
+    description: Build a Kotlin Native desktop application.
+    default: 'false'
+  artifact-name:
+    description: Name of the uploaded artifact.
+    required: true
+  artifact-path:
+    description: Path or glob of the package to upload.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Setup Build Environment
+      uses: ./.github/actions/setup-build
+      with:
+        msvc: ${{ inputs.native == 'true' && runner.os == 'Windows' }}
+        native-tools: ${{ inputs.native }}
+        gtk: ${{ inputs.native != 'true' && runner.os == 'Linux' }}
+        virtual-display: ${{ inputs.native != 'true' && runner.os == 'Linux' }}
+
+    - name: Build
+      shell: bash
+      if: ${{ inputs.native == 'true' || runner.os != 'Linux' }}
+      env:
+        GRADLE_TASK: ${{ inputs.task }}
+        GRADLE_RETRY_LOG: build/gradle-build.log
+        GRADLE_OPTS: ${{ inputs.native == 'true' && runner.os == 'macOS' && '"-Dorg.gradle.jvmargs=-Xms1g -Xmx5g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED"' || '' }}
+      run: >-
+        bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=${{ inputs.native }} -Prachel.harmony=false "$GRADLE_TASK"
+        --no-daemon --build-cache --max-workers=${{ runner.os == 'macOS' && '1' || '2' }} --console=plain
+
+    - name: Build with Virtual Display
+      shell: bash
+      if: ${{ inputs.native != 'true' && runner.os == 'Linux' }}
+      env:
+        GRADLE_TASK: ${{ inputs.task }}
+        GRADLE_RETRY_LOG: build/gradle-build.log
+        SKIKO_RENDER_API: SOFTWARE_FAST
+      run: >-
+        bash .github/scripts/gradle_retry.sh xvfb-run --auto-servernum --server-args="-screen 0 1280x800x24"
+        ./gradlew -Prachel.native.compose=${{ inputs.native }} -Prachel.harmony=false "$GRADLE_TASK"
+        --no-daemon --build-cache --max-workers=2 --console=plain
+
+    - name: Upload Application
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ inputs.artifact-path }}
+        archive: false
+        if-no-files-found: error

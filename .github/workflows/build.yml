@@ -50,17 +50,20 @@ jobs:
           contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-desktop') ||
           contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-web') ||
           contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-server')) }}
-    uses: ./.github/workflows/gradle-build.yml
-    with:
-      runner: ubuntu-latest
-      task: >-
-        ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-android') && 'ylcs-app:android-app:androidPackage' || '' }}
-        ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-desktop') && 'ylcs-app:desktop-app:desktopJar' || '' }}
-        ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-web') && 'ylcs-app:web-app:wasmJsJar' || '' }}
-        ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-server') && 'ylcs-app:server:linkDebugExecutableLinux' || '' }}
-      submodules: ${{ (contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-android') || contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-desktop') || contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-web')) && 'recursive' || 'false' }}
-      android: ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-android') }}
-      gtk: ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-desktop') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: ${{ (contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-android') || contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-desktop') || contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-web')) && 'recursive' || 'false' }}
+      - uses: ./.github/actions/gradle-build
+        with:
+          task: >-
+            ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-android') && 'ylcs-app:android-app:androidPackage' || '' }}
+            ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-desktop') && 'ylcs-app:desktop-app:desktopJar' || '' }}
+            ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-web') && 'ylcs-app:web-app:wasmJsJar' || '' }}
+            ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-server') && 'ylcs-app:server:linkDebugExecutableLinux' || '' }}
+          android: ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-android') }}
+          gtk: ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-desktop') }}
 
   build-ios:
     name: Build iOS
@@ -68,11 +71,14 @@ jobs:
     if: >-
       ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-ios') }}
-    uses: ./.github/workflows/gradle-build.yml
-    with:
-      runner: macos-26
-      task: ylcs-app:ios-app:linkDebugFrameworkIosArm64
-      submodules: recursive
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/gradle-build
+        with:
+          task: ylcs-app:ios-app:linkDebugFrameworkIosArm64
 
   build-nativeDesktop:
     name: Build Native Desktop / ${{ matrix.target }}
@@ -88,12 +94,15 @@ jobs:
             target: Linux
           - runner: macos-26
             target: Macos
-    uses: ./.github/workflows/gradle-build.yml
-    with:
-      runner: ${{ matrix.runner }}
-      task: ylcs-app:native-desktop-app:linkDebugExecutable${{ matrix.target }}
-      submodules: recursive
-      native-tools: true
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/gradle-build
+        with:
+          task: ylcs-app:native-desktop-app:linkDebugExecutable${{ matrix.target }}
+          native-tools: 'true'
 
   build-windows-native:
     name: Build Windows Native Desktop and Mod Manager
@@ -102,15 +111,18 @@ jobs:
       ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
         (contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-nativeDesktop') ||
           contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-modManager')) }}
-    uses: ./.github/workflows/gradle-build.yml
-    with:
-      runner: windows-2025
-      task: >-
-        ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-nativeDesktop') && 'ylcs-app:native-desktop-app:linkDebugExecutableWindows' || '' }}
-        ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-modManager') && 'ylcs-app:mod-manager:compileKotlinWindows' || '' }}
-      submodules: ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-nativeDesktop') && 'recursive' || 'false' }}
-      msvc: true
-      native-tools: true
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-nativeDesktop') && 'recursive' || 'false' }}
+      - uses: ./.github/actions/gradle-build
+        with:
+          task: >-
+            ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-nativeDesktop') && 'ylcs-app:native-desktop-app:linkDebugExecutableWindows' || '' }}
+            ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-modManager') && 'ylcs-app:mod-manager:compileKotlinWindows' || '' }}
+          msvc: 'true'
+          native-tools: 'true'
 
   build-windows-jvm:
     name: Build Gallery and Modern Screen
@@ -119,12 +131,14 @@ jobs:
       ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
         (contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-gallery') ||
           contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-modernScreen')) }}
-    uses: ./.github/workflows/gradle-build.yml
-    with:
-      runner: windows-latest
-      task: >-
-        ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-gallery') && 'ylcs-app:gallery:desktopJar' || '' }}
-        ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-modernScreen') && 'ylcs-app:modern-screen:desktopJar' || '' }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/gradle-build
+        with:
+          task: >-
+            ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-gallery') && 'ylcs-app:gallery:desktopJar' || '' }}
+            ${{ contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-modernScreen') && 'ylcs-app:modern-screen:desktopJar' || '' }}
 
   native-maintenance:
     needs: changes

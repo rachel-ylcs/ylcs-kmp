@@ -6,20 +6,47 @@ on:
       - 'nativeDesktop*'
   workflow_dispatch:
   workflow_call:
+    inputs:
+      full-release:
+        description: Produce the package used by the combined Release workflow.
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: workflow-release_native_desktop
+  group: workflow-release_native_desktop-${{ github.workflow }}
   cancel-in-progress: true
 
 jobs:
   package-native-desktop:
-    name: Package Native Desktop Artifact
-    uses: ./.github/workflows/desktop-build.yml
-    with:
-      task: :ylcs-app:native-desktop-app:nativeDesktopArtifact
-      native: true
-      artifact-name: ylcs-native-{0}
-      artifact-path: outputs/ylcs-native-{0}.zip
+    name: Package Native Desktop / ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows
+            label: Windows
+            target: windows-x64
+            runner: windows-2025
+          - platform: linux
+            label: Linux
+            target: linux-x64
+            runner: ubuntu-24.04
+          - platform: macos
+            label: macOS
+            target: macos-arm64
+            runner: macos-26
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/desktop-build
+        with:
+          task: ${{ inputs.full-release && ':ylcs-app:native-desktop-app:nativeDesktopPublish' || ':ylcs-app:native-desktop-app:nativeDesktopArtifact' }}
+          native: 'true'
+          artifact-name: ${{ inputs.full-release && format('ylcs-{0}', matrix.platform) || format('ylcs-native-{0}', matrix.target) }}
+          artifact-path: ${{ inputs.full-release && format('outputs/*{0}*.zip', matrix.label) || format('outputs/ylcs-native-{0}.zip', matrix.platform) }}

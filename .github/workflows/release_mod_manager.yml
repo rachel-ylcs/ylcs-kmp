@@ -6,21 +6,42 @@ on:
     tags:
       - 'modManager*'
   workflow_call:
+    inputs:
+      full-release:
+        description: Produce the package used by the combined Release workflow.
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: workflow-release_mod_manager
+  group: workflow-release_mod_manager-${{ github.workflow }}
   cancel-in-progress: true
 
 jobs:
   package-mod-manager:
-    name: Package Mod Manager Artifact
-    uses: ./.github/workflows/desktop-build.yml
-    with:
-      task: :ylcs-app:mod-manager:modManagerArtifact
-      native: true
-      submodules: ${{ 'false' }}
-      artifact-name: ylcs-mod-manager-{0}
-      artifact-path: outputs/ylcs-mod-manager-{0}.zip
+    name: Package Mod Manager / ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows
+            target: windows-x64
+            runner: windows-2025
+          - platform: linux
+            target: linux-x64
+            runner: ubuntu-24.04
+          - platform: macos
+            target: macos-arm64
+            runner: macos-26
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/desktop-build
+        with:
+          task: ${{ inputs.full-release && ':ylcs-app:mod-manager:modManagerPublish' || ':ylcs-app:mod-manager:modManagerArtifact' }}
+          native: 'true'
+          artifact-name: ylcs-mod-manager-${{ matrix.target }}
+          artifact-path: ${{ inputs.full-release && 'outputs/*ModManager.zip' || format('outputs/ylcs-mod-manager-{0}.zip', matrix.platform) }}

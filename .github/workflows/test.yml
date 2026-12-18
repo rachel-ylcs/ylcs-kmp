@@ -13,6 +13,9 @@ on:
         type: string
         default: '["test-android","test-ios","test-desktop","test-js","test-wasmJs","test-windows","test-linux","test-macos","test-harmony-host"]'
 
+env:
+  PYTHONUTF8: '1'
+
 permissions:
   contents: read
   pull-requests: read
@@ -47,11 +50,17 @@ jobs:
     if: >-
       ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-android') }}
-    uses: ./.github/workflows/gradle-test.yml
-    with:
-      runner: ubuntu-latest
-      task: androidTest
-      android: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/gradle-test
+        with:
+          task: androidTest
+          android: 'true'
+          runner-label: ubuntu-latest
 
   test-ios:
     name: Test iOS
@@ -59,10 +68,16 @@ jobs:
     if: >-
       ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-ios') }}
-    uses: ./.github/workflows/gradle-test.yml
-    with:
-      runner: macos-26
-      task: iosTest
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/gradle-test
+        with:
+          task: iosTest
+          runner-label: macos-26
 
   test-desktop:
     name: Test Desktop
@@ -70,10 +85,16 @@ jobs:
     if: >-
       ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-desktop') }}
-    uses: ./.github/workflows/gradle-test.yml
-    with:
-      runner: windows-latest
-      task: desktopTest
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/gradle-test
+        with:
+          task: desktopTest
+          runner-label: windows-latest
 
   test-js:
     name: Test Web JS
@@ -81,11 +102,17 @@ jobs:
     if: >-
       ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-js') }}
-    uses: ./.github/workflows/gradle-test.yml
-    with:
-      runner: ubuntu-latest
-      task: jsTest
-      web: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/gradle-test
+        with:
+          task: jsTest
+          web: 'true'
+          runner-label: ubuntu-latest
 
   test-wasmJs:
     name: Test Web Wasm
@@ -93,11 +120,17 @@ jobs:
     if: >-
       ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-wasmJs') }}
-    uses: ./.github/workflows/gradle-test.yml
-    with:
-      runner: ubuntu-latest
-      task: wasmJsTest
-      web: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/gradle-test
+        with:
+          task: wasmJsTest
+          web: 'true'
+          runner-label: ubuntu-latest
 
   test-windows:
     name: Test Windows Native
@@ -105,11 +138,17 @@ jobs:
     if: >-
       ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-windows') }}
-    uses: ./.github/workflows/gradle-test.yml
-    with:
-      runner: windows-latest
-      task: windowsTest
-      msvc: true
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/gradle-test
+        with:
+          task: windowsTest
+          msvc: 'true'
+          runner-label: windows-latest
 
   test-linux:
     name: Test Linux Native
@@ -117,11 +156,17 @@ jobs:
     if: >-
       ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-linux') }}
-    uses: ./.github/workflows/gradle-test.yml
-    with:
-      runner: ubuntu-latest
-      task: linuxTest
-      gtk: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/gradle-test
+        with:
+          task: linuxTest
+          gtk: 'true'
+          runner-label: ubuntu-latest
 
   test-macos:
     name: Test macOS Native
@@ -129,10 +174,16 @@ jobs:
     if: >-
       ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-macos') }}
-    uses: ./.github/workflows/gradle-test.yml
-    with:
-      runner: macos-26
-      task: macosTest
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/gradle-test
+        with:
+          task: macosTest
+          runner-label: macos-26
 
   test-harmony-host:
     name: Test Harmony shared code on JVM
@@ -140,10 +191,16 @@ jobs:
     if: >-
       ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'test-harmony-host') }}
-    uses: ./.github/workflows/gradle-test.yml
-    with:
-      runner: ubuntu-latest
-      task: harmonyHostTest
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/gradle-test
+        with:
+          task: harmonyHostTest
+          runner-label: ubuntu-latest
 
   test-report:
     name: Test Summary

@@ -1,0 +1,78 @@
+name: Gradle Test
+description: Run a platform test suite and upload its reports after the caller checks out the repository.
+inputs:
+  task:
+    description: An aggregate test task in ylcs-module:build-tool.
+    required: true
+  android:
+    description: Install Android SDK packages.
+    default: 'false'
+  msvc:
+    description: Configure the MSVC toolchain on Windows.
+    default: 'false'
+  gtk:
+    description: Install GTK development dependencies on Linux.
+    default: 'false'
+  web:
+    description: Run browser tests with a virtual display on Linux.
+    default: 'false'
+  runner-label:
+    description: Runner label included in the test artifact name.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Setup Build Environment
+      uses: ./.github/actions/setup-build
+      with:
+        android: ${{ inputs.android }}
+        msvc: ${{ inputs.msvc }}
+        gtk: ${{ inputs.gtk }}
+        virtual-display: ${{ inputs.web }}
+        native-tools: ${{ inputs.task == 'windowsTest' || inputs.task == 'linuxTest' || inputs.task == 'macosTest' }}
+
+    - name: Setup Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.13'
+
+    - name: Test
+      id: tests
+      if: inputs.web != 'true'
+      shell: bash
+      env:
+        GRADLE_TASK: ylcs-module:build-tool:${{ inputs.task }}
+        GRADLE_RETRY_LOG: build/test-report/gradle-${{ inputs.task }}.log
+      run: bash .github/scripts/gradle_retry.sh ./gradlew "$GRADLE_TASK" '-Prachel.native.compose=${{ inputs.task == 'windowsTest' || inputs.task == 'linuxTest' || inputs.task == 'macosTest' }}' '-Prachel.harmony=false' --continue --console=plain --stacktrace
+
+    - name: Test in Chrome
+      id: browser-tests
+      if: inputs.web == 'true'
+      shell: bash
+      env:
+        GRADLE_TASK: ylcs-module:build-tool:${{ inputs.task }}
+        GRADLE_RETRY_LOG: build/test-report/gradle-${{ inputs.task }}.log
+      # Some modules use headed Chrome; Xvfb also supports those tests in CI.
+      run: |
+        export CHROME_BIN="$(command -v google-chrome)"
+        bash .github/scripts/gradle_retry.sh xvfb-run --auto-servernum ./gradlew "$GRADLE_TASK" -Prachel.native.compose=false -Prachel.harmony=false -Prachel.web.test=true --continue --console=plain --stacktrace
+
+    - name: Summarize Tests
+      if: ${{ always() }}
+      env:
+        TEST_PLATFORM: ${{ inputs.task }}
+        TEST_OUTCOME: ${{ inputs.web == 'true' && steps.browser-tests.outcome || steps.tests.outcome }}
+      shell: bash
+      run: python .github/scripts/test_report.py collect
+
+    - name: Upload Test Reports
+      if: ${{ always() }}
+      uses: actions/upload-artifact@v7
+      with:
+        overwrite: true
+        name: tests-${{ inputs.task }}-${{ inputs.runner-label }}
+        path: |
+          build/test-report/results-*.json
+          build/test-report/gradle-*.log
+          ylcs-module/**/build/test-results/**/TEST-*.xml
+        if-no-files-found: warn

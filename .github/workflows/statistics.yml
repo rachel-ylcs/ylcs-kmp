@@ -1,4 +1,4 @@
-name: Lint and Repository Statistics
+name: Prepare
 
 on:
   push:

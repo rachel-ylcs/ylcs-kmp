@@ -142,24 +142,16 @@ jobs:
   package-modManager:
     name: Package Mod Manager
     if: startsWith(github.ref, 'refs/tags/release')
-    uses: ./.github/workflows/desktop-build.yml
+    uses: ./.github/workflows/release_mod_manager.yml
     with:
-      task: :ylcs-app:mod-manager:modManagerPublish
-      native: true
-      submodules: ${{ 'false' }}
-      artifact-name: ylcs-mod-manager-{0}
-      artifact-path: outputs/*ModManager.zip
+      full-release: true
 
   package-nativeDesktop:
     name: Package Native Desktop
     if: startsWith(github.ref, 'refs/tags/release')
-    uses: ./.github/workflows/desktop-build.yml
+    uses: ./.github/workflows/release_native_desktop.yml
     with:
-      task: :ylcs-app:native-desktop-app:nativeDesktopPublish
-      native: true
-      artifact-name: ylcs-{0}
-      artifact-use-platform-names: true
-      artifact-path: outputs/*{1}*.zip
+      full-release: true
 
   package-harmony:
     name: Package HarmonyOS

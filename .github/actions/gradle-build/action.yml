@@ -1,0 +1,68 @@
+name: Gradle Build
+description: Build Gradle targets after the caller checks out the repository.
+inputs:
+  task:
+    description: Space-separated fully qualified Gradle tasks.
+    required: true
+  android:
+    description: Install Android SDK packages.
+    default: 'false'
+  msvc:
+    description: Configure the MSVC toolchain on Windows.
+    default: 'false'
+  gtk:
+    description: Install GTK development dependencies on Linux.
+    default: 'false'
+  virtual-display:
+    description: Run the Gradle task with Xvfb and software rendering on Linux.
+    default: 'false'
+  native-tools:
+    description: Install tools required by a desktop Native target.
+    default: 'false'
+  artifact-name:
+    description: Name of the uploaded artifact.
+    default: artifact
+  artifact-path:
+    description: Files to upload after building; leave empty to skip uploading.
+    default: ''
+  artifact-archive:
+    description: Whether to zip uploaded files; set false only for a single file.
+    default: 'true'
+runs:
+  using: composite
+  steps:
+    - name: Setup Build Environment
+      uses: ./.github/actions/setup-build
+      with:
+        android: ${{ inputs.android }}
+        msvc: ${{ inputs.msvc }}
+        gtk: ${{ inputs.gtk }}
+        virtual-display: ${{ inputs.virtual-display }}
+        native-tools: ${{ inputs.native-tools }}
+
+    - name: Build
+      shell: bash
+      env:
+        GRADLE_TASK: ${{ inputs.task }}
+        GRADLE_RETRY_LOG: build/gradle-build.log
+        USE_VIRTUAL_DISPLAY: ${{ runner.os == 'Linux' && inputs.virtual-display == 'true' }}
+      run: |
+        read -r -a tasks <<< "$GRADLE_TASK"
+        command=(./gradlew)
+        if [[ "$USE_VIRTUAL_DISPLAY" == 'true' ]]; then
+          export SKIKO_RENDER_API=SOFTWARE_FAST
+          command=(xvfb-run --auto-servernum --server-args="-screen 0 1280x800x24" ./gradlew)
+        fi
+        if (( ${#tasks[@]} > 1 )); then
+          command+=(--continue)
+        fi
+        bash .github/scripts/gradle_retry.sh "${command[@]}" "${tasks[@]}" '-Prachel.native.compose=${{ inputs.native-tools }}' '-Prachel.harmony=false'
+
+    - name: Upload Application
+      if: ${{ inputs.artifact-path != '' }}
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ inputs.artifact-path }}
+        archive: ${{ inputs.artifact-archive }}
+        if-no-files-found: error
