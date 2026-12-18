@@ -21,6 +21,7 @@ rachel {
                 lib(
                     libs.kotlinx.atomicfu,
                     ExportLib,
+                    projects.ylcsModule.runtime,
                     libs.androidx.annotation,
                     libs.androidx.collection,
 

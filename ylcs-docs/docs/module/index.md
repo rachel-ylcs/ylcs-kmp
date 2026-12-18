@@ -72,6 +72,7 @@ flowchart TB
 | 模块路径 | 组 | 工件 |
 | --- | --- | --- |
 | `ylcs-module/core` | `love.yinlin` | `core` |
+| `ylcs-module/runtime` | `love.yinlin` | `runtime` |
 | `ylcs-module/foundation/network` | `love.yinlin.foundation` | `network` |
 | `ylcs-module/compose/theme` | `love.yinlin.compose` | `theme` |
 | `ylcs-module/compose/components/image` | `love.yinlin.compose.components` | `image` |

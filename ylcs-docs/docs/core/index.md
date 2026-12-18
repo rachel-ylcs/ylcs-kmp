@@ -10,15 +10,18 @@ description: 理解 Rachel 核心库、Compose 核心与基础能力模块的分
 
 | 层 | 模块 | 依赖 | 适合放置 |
 | --- | --- | --- | --- |
-| 通用核心 | `ylcs-module/core` | 无 Compose | 平台识别、协程、序列化、URI、数据模型 |
+| 基础运行库 | `ylcs-module/runtime` | Kotlin 标准库 | 异常处理、原子值、依赖排序、基础类型 |
+| 通用核心 | `ylcs-module/core` | Runtime、Kotlinx、AndroidX | 平台识别、协程、序列化、URI |
 | Compose 核心 | `ylcs-module/compose/core` | Compose Runtime | 状态工厂、窗口生命周期、图形辅助 |
 | 基础能力 | `ylcs-module/foundation/*` | 按需 | 文件、网络、启动、压缩、加密、解析器 |
 
 ```text title="依赖方向"
-compose/ui、compose/screen  →  compose/core  →  core
+compose/ui、compose/screen  →  compose/core  →  core  →  runtime
 foundation/*               →  core
 cs/*                       →  core、foundation
 ```
+
+`ylcs-module/runtime` 提供无需第三方库的基础类型和工具。现有模块通过 `core` 使用这些 API，包名保持一致。
 
 !!! note "不要从分层推断平台支持"
     某个模块可能声明了多个目标，但部分平台实现仍可能是占位或空实现。以源集和模块构建脚本为准。
@@ -29,7 +32,7 @@ cs/*                       →  core、foundation
 | --- | --- |
 | 判断当前平台 | `core` 的 `Platform` |
 | 切换 I/O、CPU、主线程 | `core` 的 `Coroutines` |
-| 处理异常与清理 | `core` 的 `Catching` 系列 |
+| 处理异常与清理 | `runtime` 的 `Catching` 系列 |
 | JSON 编解码 | `core` 的 `JsonEx`、`SerializerEx` |
 | URI 解析与编码 | `core` 的 `Uri` |
 | 文件与目录 | `foundation:filesystem` |

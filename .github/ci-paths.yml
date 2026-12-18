@@ -233,6 +233,7 @@ native-catalog:
 benchmark:
   - 'ylcs-module/benchmark/**'
   - 'ylcs-module/core/**'
+  - 'ylcs-module/runtime/**'
   - 'ylcs-module/foundation/**'
   - 'ylcs-module/compose/**'
   - 'build-logic/**'

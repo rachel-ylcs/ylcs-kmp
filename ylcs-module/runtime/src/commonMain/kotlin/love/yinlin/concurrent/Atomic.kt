@@ -1,12 +1,7 @@
 @file:OptIn(ExperimentalAtomicApi::class)
 package love.yinlin.concurrent
 
-import love.yinlin.reflect.metaSimpleClassName
-import kotlin.concurrent.atomics.AtomicBoolean
-import kotlin.concurrent.atomics.AtomicInt
-import kotlin.concurrent.atomics.AtomicLong
-import kotlin.concurrent.atomics.AtomicReference
-import kotlin.concurrent.atomics.ExperimentalAtomicApi
+import kotlin.concurrent.atomics.*
 
 interface Atomic<T> {
     var value: T
@@ -68,6 +63,6 @@ inline fun <reified T> atomic(value: T) = object : Atomic<T> {
     override fun exchange(update: T): T = delegate.exchange(update)
     override fun compareAndSet(expect: T, update: T): Boolean = delegate.compareAndSet(expect, update)
     override fun compareAndExchange(expect: T, update: T): T = delegate.compareAndExchange(expect, update)
-    override fun incrementAndGet(): T = throw IllegalStateException("Atomic ${metaSimpleClassName<T>()} can not be increment")
-    override fun decrementAndGet(): T = throw IllegalStateException("Atomic ${metaSimpleClassName<T>()} can not be decrement")
+    override fun incrementAndGet(): T = throw IllegalStateException("Atomic ${T::class.simpleName!!} can not be increment")
+    override fun decrementAndGet(): T = throw IllegalStateException("Atomic ${T::class.simpleName!!} can not be decrement")
 }

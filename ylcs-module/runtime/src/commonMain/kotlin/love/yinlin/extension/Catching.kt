@@ -1,10 +1,10 @@
 @file:OptIn(ExperimentalContracts::class)
 package love.yinlin.extension
 
-import kotlinx.coroutines.CancellationException
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
+import kotlin.coroutines.cancellation.CancellationException
 
 /**
  * 无视异常

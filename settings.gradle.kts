@@ -106,7 +106,7 @@ repository {
 
             /* -----------------  库模块  ----------------- */
 
-            module("core")
+            module("runtime", "core")
 
             module("foundation") {
                 module("context", "libloader")

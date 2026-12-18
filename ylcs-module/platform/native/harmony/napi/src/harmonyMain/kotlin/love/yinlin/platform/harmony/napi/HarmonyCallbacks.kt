@@ -2,8 +2,8 @@
 package love.yinlin.platform.harmony.napi
 
 import kotlinx.cinterop.*
+import love.yinlin.extension.catching
 import platform.harmony.napi.*
-import kotlin.coroutines.cancellation.CancellationException
 
 private class ArkCallback(val arity: Int, val call: HarmonyNapi.(List<ArkValue>) -> ArkValue?)
 
@@ -62,9 +62,7 @@ internal fun installCleanup(raw: RawHarmonyNapi, action: () -> Unit) {
 
 private val invokeCleanup = staticCFunction { data: COpaquePointer? ->
     data?.asStableRef<() -> Unit>()?.let { callback ->
-        try { callback.get().invoke() }
-        catch (failure: CancellationException) { throw failure }
-        catch (_: Throwable) {}
+        try { catching { callback.get().invoke() } }
         finally { callback.dispose() }
     }
     Unit

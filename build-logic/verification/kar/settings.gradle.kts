@@ -97,7 +97,10 @@ dependencyResolutionManagement {
                             metadataSources { gradleMetadata() }
                         }
                     }
-                    filter { includeModule("love.yinlin.platform.native.harmony", "core") }
+                    filter {
+                        includeModule("love.yinlin.platform.native.harmony", "core")
+                        includeModule("love.yinlin", "runtime")
+                    }
                 }
             }
             google()

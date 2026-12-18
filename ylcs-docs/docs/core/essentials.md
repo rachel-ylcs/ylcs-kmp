@@ -57,7 +57,7 @@ Coroutines.timeout(3_000) {
 
 ## 异常处理
 
-异常辅助函数位于 `love.yinlin.extension`：
+异常辅助函数由 `runtime` 提供，包名为 `love.yinlin.extension`：
 
 | 函数 | 行为 |
 | --- | --- |
@@ -181,13 +181,14 @@ when (val result = loadProfile()) {
 
 | 源码 | 能力 |
 | --- | --- |
-| `collection/DependencyAnalyzer.kt` | 拓扑排序、传递依赖、未知依赖与依赖环检查 |
+| `runtime` 的 `DependencyAnalyzer` | 拓扑排序、传递依赖、未知依赖与依赖环检查 |
 | `extension/EnumEx.kt` | 枚举查找、默认值与集合操作 |
 | `extension/DateEx.kt` | 时间与格式辅助 |
 | `extension/Lazy.kt`、`Reference.kt` | 延迟引用与属性委托 |
 | `io/CRC32.kt`、`Adler32.kt` | 校验值计算 |
 | `encoding/*` | UTF、GBK、ASCII 等编码转换 |
-| `concurrent/*` | 原子值、锁与互斥封装 |
+| `runtime` 的 `Atomic` | 原子值 |
+| `core` 的 `Lock`、`Mutex` | 锁与互斥封装 |
 
 !!! tip "使用框架已有的语法糖"
     枚举、序列化、日期、字节读写与异常处理都有统一入口。新增通用工具前，先确认 `core` 是否已经提供。
