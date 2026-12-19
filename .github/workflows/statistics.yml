@@ -72,7 +72,7 @@ jobs:
       - name: Install report dependency
         id: lint-dependency
         if: ${{ !cancelled() && steps.lint-setup.outcome == 'success' }}
-        run: python -m pip install -r ylcs-module/lint/requirements.txt
+        run: python -m pip install -r ylcs-module/lint/src/main/python/requirements.txt
 
       - name: Run ktlint
         if: ${{ !cancelled() && steps.lint-dependency.outcome == 'success' }}

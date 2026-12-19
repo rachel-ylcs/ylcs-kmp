@@ -8,7 +8,7 @@ val kotlinSources = fileTree(repositoryDirectory) {
     exclude("**/build/**", "**/.gradle/**", "**/cpp/**")
 }
 val ktlintReports = layout.buildDirectory.dir("reports/ktlint")
-val xlsxWriter = layout.projectDirectory.file("write_ktlint_xlsx.py")
+val xlsxWriter = layout.projectDirectory.file("src/main/python/write_ktlint_xlsx.py")
 
 rachel {
     jvm {
