@@ -1,6 +1,6 @@
 package love.yinlin.foundation.cryptography
 
-import love.yinlin.extension.enumForEach
+import love.yinlin.enums.enumForEach
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals

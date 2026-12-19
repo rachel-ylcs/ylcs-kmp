@@ -29,8 +29,8 @@ import love.yinlin.data.rachel.follows.BlockedUserInfo
 import love.yinlin.data.rachel.follows.FollowInfo
 import love.yinlin.data.rachel.follows.FollowTabItem
 import love.yinlin.data.rachel.follows.FollowerInfo
-import love.yinlin.extension.enum
-import love.yinlin.extension.enumSize
+import love.yinlin.enums.enum
+import love.yinlin.enums.enumSize
 import love.yinlin.time.Clock
 import love.yinlin.time.TodayNum
 

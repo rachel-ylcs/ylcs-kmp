@@ -2,7 +2,7 @@ package love.yinlin.cs.user
 
 import kotlinx.cinterop.*
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.enumMap
+import love.yinlin.enums.enumMap
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 import love.yinlin.platform.Platform

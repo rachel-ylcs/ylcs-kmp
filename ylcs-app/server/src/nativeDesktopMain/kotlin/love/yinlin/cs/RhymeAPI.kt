@@ -6,6 +6,7 @@ import love.yinlin.cs.service.values
 import love.yinlin.data.rachel.rhyme.CharacterInfo
 import love.yinlin.data.rachel.rhyme.RhymeDifficulty
 import love.yinlin.data.rachel.rhyme.RhymeRepository
+import love.yinlin.enums.enumSize
 import love.yinlin.extension.*
 
 fun ServerScope.rhymeAPI() {

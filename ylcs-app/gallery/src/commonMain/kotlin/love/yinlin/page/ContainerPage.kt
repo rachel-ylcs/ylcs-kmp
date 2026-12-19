@@ -28,8 +28,8 @@ import love.yinlin.compose.ui.input.SliderDpConverter
 import love.yinlin.compose.ui.input.SliderFloatConverter
 import love.yinlin.compose.ui.input.SliderIntConverter
 import love.yinlin.compose.ui.text.Text
-import love.yinlin.extension.enum
-import love.yinlin.extension.enumSize
+import love.yinlin.enums.enum
+import love.yinlin.enums.enumSize
 import love.yinlin.gallery.resources.*
 
 @Stable

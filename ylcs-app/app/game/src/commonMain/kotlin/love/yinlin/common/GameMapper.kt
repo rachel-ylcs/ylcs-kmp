@@ -17,8 +17,8 @@ import love.yinlin.compose.ui.icon.Icons
 import love.yinlin.data.rachel.game.Game
 import love.yinlin.data.rachel.game.GameType
 import love.yinlin.data.rachel.profile.UserProfile
-import love.yinlin.extension.enumAssociateWith
-import love.yinlin.extension.enumSequence
+import love.yinlin.enums.enumAssociateWith
+import love.yinlin.enums.enumSequence
 import love.yinlin.screen.ScreenGameHall
 
 @Stable

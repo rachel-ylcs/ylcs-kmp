@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.util.*
 import love.yinlin.compose.graphics.HSV
-import love.yinlin.extension.enum
+import love.yinlin.enums.enum
 import kotlin.annotation.AnnotationTarget.CLASS
 import kotlin.annotation.AnnotationTarget.FUNCTION
 

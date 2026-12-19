@@ -6,7 +6,7 @@ import love.yinlin.cs.url
 import love.yinlin.data.rachel.rhyme.CharacterInfo
 import love.yinlin.data.rachel.rhyme.RhymeDifficulty
 import love.yinlin.data.rachel.rhyme.RhymeRank
-import love.yinlin.extension.enum
+import love.yinlin.enums.enum
 
 @Stable
 data class RhymeRankItem(

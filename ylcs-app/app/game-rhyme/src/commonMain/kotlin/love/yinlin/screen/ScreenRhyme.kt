@@ -86,8 +86,8 @@ import love.yinlin.data.rachel.rhyme.RhymePlayResult
 import love.yinlin.data.rachel.rhyme.RhymeRepository
 import love.yinlin.data.rachel.rhyme.RhymeUploadResult
 import love.yinlin.exception.catchingError
-import love.yinlin.extension.enum
-import love.yinlin.extension.enumSize
+import love.yinlin.enums.enum
+import love.yinlin.enums.enumSize
 import love.yinlin.extension.forever
 import love.yinlin.extension.parseJsonValue
 import love.yinlin.time.Clock

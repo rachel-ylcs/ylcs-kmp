@@ -68,6 +68,7 @@ import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
 import love.yinlin.data.rachel.song.Song
 import love.yinlin.data.rachel.song.SongComment
+import love.yinlin.enums.enumAssociateWith
 import love.yinlin.exception.catching
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.catchingNull

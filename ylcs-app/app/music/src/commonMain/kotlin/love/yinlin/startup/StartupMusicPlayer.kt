@@ -22,7 +22,7 @@ import love.yinlin.data.music.MusicInfo
 import love.yinlin.data.music.Playlist
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.enumNext
+import love.yinlin.enums.enumNext
 import love.yinlin.extension.then
 import love.yinlin.foundation.AsyncStartup
 import love.yinlin.foundation.AsyncStartupFactory

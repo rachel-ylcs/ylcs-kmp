@@ -1,4 +1,4 @@
-package love.yinlin.extension
+package love.yinlin.enums
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

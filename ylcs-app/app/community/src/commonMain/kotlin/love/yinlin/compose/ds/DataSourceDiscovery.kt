@@ -8,7 +8,7 @@ import love.yinlin.compose.ui.layout.PaginationArgs
 import love.yinlin.cs.APIConfig
 import love.yinlin.data.rachel.discovery.DiscoveryItem
 import love.yinlin.data.rachel.topic.Topic
-import love.yinlin.extension.enum
+import love.yinlin.enums.enum
 
 @Stable
 object DataSourceDiscovery {

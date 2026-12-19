@@ -15,6 +15,7 @@ import love.yinlin.data.rachel.lottery.LotteryRules
 import love.yinlin.data.rachel.lottery.LotteryState
 import love.yinlin.data.rachel.lottery.LotteryProof
 import love.yinlin.data.rachel.profile.UserPrivilege
+import love.yinlin.enums.enum
 import love.yinlin.extension.*
 import love.yinlin.foundation.cryptography.SecureEntropy
 import love.yinlin.time.Clock

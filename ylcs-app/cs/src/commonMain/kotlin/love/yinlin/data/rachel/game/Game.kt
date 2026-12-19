@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 import love.yinlin.annotation.CompatibleRachelApi
 import love.yinlin.cs.ServerRes
 import love.yinlin.extension.IntSerializer
-import love.yinlin.extension.enum
+import love.yinlin.enums.enum
 import love.yinlin.reflect.metaClassName
 
 @Stable

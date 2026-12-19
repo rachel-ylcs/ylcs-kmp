@@ -55,8 +55,8 @@ import love.yinlin.data.rachel.literal.APP_DESCRIPTION
 import love.yinlin.data.rachel.literal.APP_PRIVACY_POLICY
 import love.yinlin.data.rachel.profile.UserConstraint
 import love.yinlin.data.rachel.profile.UserProfile
-import love.yinlin.extension.enum
-import love.yinlin.extension.enumSize
+import love.yinlin.enums.enum
+import love.yinlin.enums.enumSize
 import love.yinlin.extension.fileSizeString
 import love.yinlin.extension.then
 import love.yinlin.fs.File

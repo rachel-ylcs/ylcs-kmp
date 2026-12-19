@@ -32,9 +32,9 @@ import love.yinlin.data.rachel.emoji.EmojiType
 import love.yinlin.compose.ui.image.WebImage
 import love.yinlin.compose.ui.input.TextButton
 import love.yinlin.compose.ui.navigation.TabBar
-import love.yinlin.extension.enum
-import love.yinlin.extension.enumForEachIndexed
-import love.yinlin.extension.enumSize
+import love.yinlin.enums.enum
+import love.yinlin.enums.enumForEachIndexed
+import love.yinlin.enums.enumSize
 
 @Stable
 private object RichEditorParser {

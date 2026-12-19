@@ -32,7 +32,7 @@ import love.yinlin.compose.game.traits.Layer
 import love.yinlin.compose.game.ui.StarPaths
 import love.yinlin.data.rachel.rhyme.RhymeDifficulty
 import love.yinlin.data.rachel.rhyme.RhymePlayResult
-import love.yinlin.extension.enumSize
+import love.yinlin.enums.enumSize
 import love.yinlin.extension.then
 
 @Stable

@@ -46,7 +46,7 @@ import love.yinlin.data.rachel.game.info.BTConfig
 import love.yinlin.data.rachel.game.info.BTResult
 import love.yinlin.extension.String
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.enumNext
+import love.yinlin.enums.enumNext
 import love.yinlin.extension.json
 import love.yinlin.extension.then
 import love.yinlin.extension.to

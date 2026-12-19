@@ -3,7 +3,7 @@ package love.yinlin.platform.native.win32
 
 import kotlinx.cinterop.*
 import love.yinlin.extension.Reference
-import love.yinlin.extension.enum
+import love.yinlin.enums.enum
 import love.yinlin.extension.then
 import platform.windows.*
 

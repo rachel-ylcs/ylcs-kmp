@@ -28,8 +28,8 @@ import love.yinlin.compose.ui.text.SimpleClipText
 import love.yinlin.compose.ui.text.SimpleEllipsisText
 import love.yinlin.data.music.MusicInfo
 import love.yinlin.data.rachel.rhyme.RhymeDifficulty
-import love.yinlin.extension.enum
-import love.yinlin.extension.enumSize
+import love.yinlin.enums.enum
+import love.yinlin.enums.enumSize
 
 @Composable
 internal fun GameRankLayout(

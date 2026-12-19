@@ -18,8 +18,8 @@ import androidx.media3.session.SessionResult
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import love.yinlin.compose.data.media.MediaPlayMode
-import love.yinlin.extension.enum
-import love.yinlin.extension.enumNext
+import love.yinlin.enums.enum
+import love.yinlin.enums.enumNext
 import kotlin.reflect.KClass
 
 @OptIn(UnstableApi::class)

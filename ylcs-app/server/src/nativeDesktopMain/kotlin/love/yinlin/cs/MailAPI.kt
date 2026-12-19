@@ -5,7 +5,7 @@ import love.yinlin.cs.service.throwExecuteSQL
 import love.yinlin.cs.service.throwQuerySQLSingle
 import love.yinlin.data.rachel.mail.Mail
 import love.yinlin.data.rachel.mail.MailEntry
-import love.yinlin.extension.enum
+import love.yinlin.enums.enum
 import love.yinlin.extension.to
 
 fun ServerScope.mailAPI() {

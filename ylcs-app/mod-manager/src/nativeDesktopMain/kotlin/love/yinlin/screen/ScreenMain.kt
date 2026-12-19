@@ -51,6 +51,8 @@ import love.yinlin.coroutines.Coroutines
 import love.yinlin.data.mod.ModItem
 import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
+import love.yinlin.enums.enum
+import love.yinlin.enums.enumForEach
 import love.yinlin.exception.catchingDefault
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning

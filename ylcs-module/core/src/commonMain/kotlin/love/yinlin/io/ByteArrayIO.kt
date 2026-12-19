@@ -4,7 +4,7 @@ package love.yinlin.io
 import love.yinlin.encoding.Encoding
 import love.yinlin.encoding.convert
 import love.yinlin.encoding.convertStringToUTF8
-import love.yinlin.extension.enum
+import love.yinlin.enums.enum
 
 /**
  * 读写共享的字节数组，负长度抛出 [IllegalArgumentException]，范围越界抛出 [IndexOutOfBoundsException]。
