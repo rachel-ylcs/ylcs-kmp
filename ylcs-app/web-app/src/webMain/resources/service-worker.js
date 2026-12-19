@@ -51,6 +51,12 @@ async function updateShares(change) {
 }
 
 async function acceptSharedMod(request, url) {
+    const origin = request.headers.get("Origin");
+    const site = request.headers.get("Sec-Fetch-Site");
+    if (site === "cross-site" || site === "same-site" || (origin && origin !== "null" && origin !== url.origin)) {
+        return new Response("不允许从其他网站分享 MOD。", { status: 403 });
+    }
+
     try {
         const form = await request.formData();
         const file = form.getAll("mods").find(part => part instanceof File && /\.rachel$/i.test(part.name));
