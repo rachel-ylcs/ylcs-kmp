@@ -31,7 +31,7 @@ import love.yinlin.compose.ui.text.rememberInputState
 import love.yinlin.data.douyin.DouyinUserInfo
 import love.yinlin.exception.catchingError
 import love.yinlin.extension.parseJsonValue
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.extension.toJsonString
 import love.yinlin.time.Clock
 import love.yinlin.time.TodayNum

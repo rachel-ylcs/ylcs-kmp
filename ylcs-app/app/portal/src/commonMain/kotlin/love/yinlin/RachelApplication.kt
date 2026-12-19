@@ -6,7 +6,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.ui.Modifier
 import love.yinlin.compose.screen.ScreenManager
 import love.yinlin.data.music.PlatformMusicType
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.screen.*
 import love.yinlin.startup.StartupMusicPlayer

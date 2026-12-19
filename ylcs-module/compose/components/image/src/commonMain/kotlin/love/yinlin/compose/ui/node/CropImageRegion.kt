@@ -43,7 +43,7 @@ import love.yinlin.compose.image.input.ImageSource
 import love.yinlin.compose.platform.inspector
 import love.yinlin.compose.ui.image.CropImageState
 import love.yinlin.compose.ui.image.ImageState
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 @Stable
 private enum class CropImageHandle {

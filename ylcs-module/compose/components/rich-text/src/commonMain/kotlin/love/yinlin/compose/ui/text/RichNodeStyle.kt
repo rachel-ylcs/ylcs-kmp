@@ -18,7 +18,7 @@ import love.yinlin.extension.Boolean
 import love.yinlin.extension.Float
 import love.yinlin.extension.Int
 import love.yinlin.extension.JsonObjectScope
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 @Stable
 class RichNodeStyle @PublishedApi internal constructor(

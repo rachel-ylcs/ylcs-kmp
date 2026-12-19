@@ -21,7 +21,7 @@ import love.yinlin.compose.extension.mutableRefStateOf
 import love.yinlin.compose.rememberDevice
 import love.yinlin.compose.ui.node.silentClick
 import love.yinlin.compose.ui.tool.NavigationBack
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 @Stable
 abstract class Floating<A : Any> {

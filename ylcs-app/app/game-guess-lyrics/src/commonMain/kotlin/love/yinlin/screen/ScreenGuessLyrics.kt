@@ -45,7 +45,7 @@ import love.yinlin.cs.openConnection
 import love.yinlin.cs.sockets.LyricsSockets
 import love.yinlin.cs.url
 import love.yinlin.data.rachel.game.Game
-import love.yinlin.extension.cast
+import love.yinlin.lang.cast
 import love.yinlin.exception.catchingNull
 import love.yinlin.extension.parseJsonValue
 import love.yinlin.extension.timeString

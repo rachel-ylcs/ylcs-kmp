@@ -5,7 +5,7 @@ import love.yinlin.compose.PlatformApplication
 import love.yinlin.compose.ToolingTheme
 import love.yinlin.compose.image.ImageManager
 import love.yinlin.compose.screen.ScreenManager
-import love.yinlin.extension.LazyReference
+import love.yinlin.lazy.LazyReference
 import love.yinlin.fs.File
 import love.yinlin.fs.PlatformFileSystem
 import love.yinlin.mod.ModFactory

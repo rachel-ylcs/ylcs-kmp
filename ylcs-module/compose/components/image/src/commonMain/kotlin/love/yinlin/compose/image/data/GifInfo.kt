@@ -3,7 +3,7 @@ package love.yinlin.compose.image.data
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.unit.IntSize
 import love.yinlin.compose.image.decoder.normalizedFrameDuration
-import love.yinlin.extension.forever
+import love.yinlin.lang.forever
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 

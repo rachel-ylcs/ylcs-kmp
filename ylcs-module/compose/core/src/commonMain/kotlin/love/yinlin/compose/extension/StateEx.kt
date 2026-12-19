@@ -1,7 +1,7 @@
 package love.yinlin.compose.extension
 
 import androidx.compose.runtime.*
-import love.yinlin.extension.BaseLazyReference
+import love.yinlin.lazy.BaseLazyReference
 import kotlin.jvm.JvmName
 import kotlin.reflect.KProperty
 

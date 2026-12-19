@@ -19,7 +19,7 @@ import love.yinlin.compose.ui.icon.Icons
 import love.yinlin.compose.ui.image.ColorIcon
 import love.yinlin.compose.ui.rememberPlatformViewState
 import love.yinlin.compose.ui.text.Text
-import love.yinlin.extension.cast
+import love.yinlin.lang.cast
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.catchingNull
 import love.yinlin.exception.cleaning

@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import love.yinlin.app
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.media.lyrics.LyricsEngineConfig
 
 // TODO: ios部分需要重新实现, 把 platform 相关的代码全部移入 swift

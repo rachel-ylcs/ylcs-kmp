@@ -4,7 +4,7 @@ import kotlinx.io.Sink
 import love.yinlin.app
 import love.yinlin.extension.fileSizeString
 import love.yinlin.extension.filenameOrRandom
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.foundation.NetClient
 
 typealias DialogDownload = DialogProgress<Boolean>

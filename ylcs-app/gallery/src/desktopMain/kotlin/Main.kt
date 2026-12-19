@@ -2,7 +2,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import love.yinlin.GalleryApplication
 import love.yinlin.Preview
-import love.yinlin.extension.LazyReference
+import love.yinlin.lazy.LazyReference
 import love.yinlin.foundation.PlatformContext
 
 private val applicationReference = LazyReference<DesktopGalleryApplication>()

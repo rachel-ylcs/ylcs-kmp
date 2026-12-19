@@ -7,7 +7,7 @@ import love.yinlin.foundation.kv.getJson
 import love.yinlin.foundation.kv.setJson
 import love.yinlin.extension.parseJsonValue
 import love.yinlin.extension.toJsonString
-import love.yinlin.extension.lazyName
+import love.yinlin.lazy.lazyName
 
 @Stable
 open class Config(@PublishedApi internal val kv: KV) {

@@ -23,8 +23,8 @@ import love.yinlin.compose.game.traits.Dynamic
 import love.yinlin.compose.game.traits.Visible
 import love.yinlin.data.music.RhymeAction
 import love.yinlin.data.rachel.rhyme.RhymeDifficulty
-import love.yinlin.extension.cast
-import love.yinlin.extension.then
+import love.yinlin.lang.cast
+import love.yinlin.lang.then
 import kotlin.jvm.JvmField
 
 @Stable

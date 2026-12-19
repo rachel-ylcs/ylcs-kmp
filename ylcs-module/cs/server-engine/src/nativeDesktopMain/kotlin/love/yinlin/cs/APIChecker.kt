@@ -1,6 +1,6 @@
 package love.yinlin.cs
 
-import love.yinlin.extension.lazyName
+import love.yinlin.lazy.lazyName
 import kotlin.properties.ReadOnlyProperty
 
 @Suppress("PropertyName", "FunctionName", "unused")

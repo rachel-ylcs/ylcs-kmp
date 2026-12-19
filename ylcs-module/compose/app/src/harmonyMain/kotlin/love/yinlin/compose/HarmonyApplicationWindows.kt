@@ -12,7 +12,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.platform.harmony.napi.HarmonyNapi
 import love.yinlin.platform.harmony.napi.ArkValue
 import kotlin.time.Duration.Companion.seconds

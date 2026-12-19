@@ -66,6 +66,7 @@ import love.yinlin.data.music.RhymeLyricsConfig
 import love.yinlin.exception.catchingError
 import love.yinlin.extension.*
 import love.yinlin.fs.*
+import love.yinlin.lang.then
 import love.yinlin.mod_manager.resources.Res
 import love.yinlin.mod_manager.resources.music
 import love.yinlin.uri.RegularUri

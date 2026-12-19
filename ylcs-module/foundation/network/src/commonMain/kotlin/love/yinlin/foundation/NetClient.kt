@@ -33,7 +33,7 @@ import love.yinlin.extension.Json
 import love.yinlin.exception.catchingDefault
 import love.yinlin.exception.catchingNull
 import love.yinlin.extension.parseJsonValue
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.foundation.http.NetCookie
 import love.yinlin.foundation.http.NetHeader
 import kotlin.coroutines.cancellation.CancellationException

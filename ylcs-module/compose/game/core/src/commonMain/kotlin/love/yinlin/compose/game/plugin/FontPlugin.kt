@@ -8,7 +8,7 @@ import love.yinlin.compose.game.font.FontProvider
 import love.yinlin.compose.game.drawer.LayerOrder
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.SyncFuture
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.FontResource
 

@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.Color
 import love.yinlin.compose.ColorSystem
 import love.yinlin.compose.PlatformApplication
 import love.yinlin.compose.ThemeMode
-import love.yinlin.extension.BaseLazyReference
+import love.yinlin.lazy.BaseLazyReference
 import love.yinlin.foundation.PlatformContext
 
 @Stable

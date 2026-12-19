@@ -23,7 +23,7 @@ import androidx.compose.ui.util.fastCoerceAtLeast
 import love.yinlin.compose.Colors
 import love.yinlin.compose.LocalColor
 import love.yinlin.compose.LocalStyle
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 /**
  * 高性能 Text

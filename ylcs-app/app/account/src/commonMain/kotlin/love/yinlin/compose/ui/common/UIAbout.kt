@@ -28,7 +28,7 @@ import love.yinlin.cs.url
 import love.yinlin.data.rachel.literal.AppContributor
 import love.yinlin.data.rachel.literal.AppContributorGroup
 import love.yinlin.data.rachel.literal.AppUpdateInfo
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.time.Clock
 import love.yinlin.time.StandardFormatter
 import love.yinlin.time.TodayNum

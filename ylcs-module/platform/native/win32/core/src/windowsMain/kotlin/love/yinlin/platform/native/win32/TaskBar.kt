@@ -2,7 +2,7 @@
 package love.yinlin.platform.native.win32
 
 import kotlinx.cinterop.*
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import platform.windows.*
 
 // 任务栏

@@ -1,11 +1,13 @@
-package love.yinlin.extension
-
-// mapString
+package love.yinlin.text
 
 inline fun CharSequence.mapString(transform: (Char) -> Char): String = buildString(length) {
-    for (ch in this@mapString) append(transform(ch))
+    for (ch in this@mapString) {
+        append(transform(ch))
+    }
 }
 
 inline fun CharSequence.mapStringIndexed(transform: (Int, Char) -> Char): String = buildString(length) {
-    for (i in indices) append(transform(i, this@mapStringIndexed[i]))
+    for (i in indices) {
+        append(transform(i, this@mapStringIndexed[i]))
+    }
 }

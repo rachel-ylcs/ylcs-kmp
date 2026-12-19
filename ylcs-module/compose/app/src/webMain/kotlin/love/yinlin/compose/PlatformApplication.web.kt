@@ -9,7 +9,7 @@ import kotlinx.browser.window
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.await
 import kotlinx.coroutines.cancel
-import love.yinlin.extension.BaseLazyReference
+import love.yinlin.lazy.BaseLazyReference
 import love.yinlin.exception.catchingDefault
 import love.yinlin.exception.cleaning
 import love.yinlin.exception.throwSuppressed

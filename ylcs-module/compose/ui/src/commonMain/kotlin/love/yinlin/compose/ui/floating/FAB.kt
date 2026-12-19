@@ -28,7 +28,7 @@ import love.yinlin.compose.ui.node.condition
 import love.yinlin.compose.ui.node.fastAnimateRectBackground
 import love.yinlin.compose.ui.node.silentClick
 import love.yinlin.compose.ui.tool.NavigationBack
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 @Stable
 open class FAB {

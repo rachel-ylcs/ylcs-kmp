@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import love.yinlin.compose.Theme
 import love.yinlin.compose.platform.inspector
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import kotlin.jvm.JvmName
 
 val NullFloatProvider: GraphicsLayerScope.() -> Float? = { null }

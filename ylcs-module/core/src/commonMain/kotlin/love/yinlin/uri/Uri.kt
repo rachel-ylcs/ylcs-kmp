@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 import love.yinlin.encoding.convertStringToUTF8
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 @Serializable
 data class Uri(

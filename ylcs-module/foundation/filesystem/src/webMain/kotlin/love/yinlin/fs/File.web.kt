@@ -14,7 +14,7 @@ import kotlinx.io.files.FileMetadata
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.extension.asArray
 import love.yinlin.exception.catchingError
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.io.ArrayBufferSource
 import love.yinlin.io.WebFileSink
 import love.yinlin.platform.unsupportedPlatform

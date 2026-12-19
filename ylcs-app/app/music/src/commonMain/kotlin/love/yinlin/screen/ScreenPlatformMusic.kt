@@ -45,7 +45,7 @@ import love.yinlin.data.music.PlatformMusicInfo
 import love.yinlin.data.music.PlatformMusicType
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.tpl.music.PlatformMusicManager
 import love.yinlin.uri.Uri
 

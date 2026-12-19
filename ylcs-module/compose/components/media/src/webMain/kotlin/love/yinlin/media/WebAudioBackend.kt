@@ -11,7 +11,7 @@ import love.yinlin.coroutines.Coroutines
 import love.yinlin.exception.cleaning
 import love.yinlin.extension.createElement
 import love.yinlin.extension.raw
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import org.w3c.dom.HTMLAudioElement
 
 internal class WebAudioBackend(

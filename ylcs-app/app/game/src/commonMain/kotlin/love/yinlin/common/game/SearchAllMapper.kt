@@ -43,7 +43,7 @@ import love.yinlin.data.rachel.game.info.SAResult
 import love.yinlin.extension.Int
 import love.yinlin.exception.catchingNull
 import love.yinlin.extension.json
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.extension.timeString
 import love.yinlin.extension.to
 import love.yinlin.extension.toJson

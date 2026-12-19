@@ -7,7 +7,7 @@ import love.yinlin.compose.PlatformApplication
 import love.yinlin.compose.ThemeMode
 import love.yinlin.compose.ToolingTheme
 import love.yinlin.compose.image.ImageManager
-import love.yinlin.extension.BaseLazyReference
+import love.yinlin.lazy.BaseLazyReference
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.gallery.resources.Res
 import love.yinlin.gallery.resources.font

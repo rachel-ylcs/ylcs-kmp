@@ -1,6 +1,6 @@
 package love.yinlin.foundation.compression
 
-import love.yinlin.extension.forever
+import love.yinlin.lang.forever
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 

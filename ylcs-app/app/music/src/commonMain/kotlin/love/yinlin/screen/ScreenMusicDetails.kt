@@ -75,6 +75,7 @@ import love.yinlin.exception.catchingNull
 import love.yinlin.extension.*
 import love.yinlin.foundation.parser.lrc.Lrc
 import love.yinlin.fs.*
+import love.yinlin.lang.then
 import love.yinlin.mod.ModFactory
 import love.yinlin.startup.StartupMusicPlayer
 import love.yinlin.time.Clock

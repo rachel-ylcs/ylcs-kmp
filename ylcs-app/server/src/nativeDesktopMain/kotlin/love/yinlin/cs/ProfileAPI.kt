@@ -11,6 +11,7 @@ import love.yinlin.data.rachel.profile.UserNotification
 import love.yinlin.data.rachel.profile.UserProfile
 import love.yinlin.exception.catchingError
 import love.yinlin.extension.*
+import love.yinlin.lang.then
 import love.yinlin.time.Clock
 import love.yinlin.time.CurrentString
 

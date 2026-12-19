@@ -2,7 +2,7 @@
 package love.yinlin.compose.ui.widget
 
 import kotlinx.coroutines.await
-import love.yinlin.extension.cast
+import love.yinlin.lang.cast
 import love.yinlin.exception.catching
 import love.yinlin.exception.catchingNull
 import love.yinlin.exception.cleaning

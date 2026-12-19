@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.consumeAsFlow
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 class WebSocketClient internal constructor(@PublishedApi internal val delegate: HttpClient) : AutoCloseable {
     abstract class Connection {

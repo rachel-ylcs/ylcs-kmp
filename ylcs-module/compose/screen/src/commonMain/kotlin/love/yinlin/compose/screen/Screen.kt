@@ -16,7 +16,7 @@ import love.yinlin.compose.ui.floating.Floating
 import love.yinlin.compose.ui.icon.Icons
 import love.yinlin.compose.ui.image.Icon
 import love.yinlin.compose.ui.text.SimpleEllipsisText
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 @Stable
 abstract class Screen : BasicScreen() {

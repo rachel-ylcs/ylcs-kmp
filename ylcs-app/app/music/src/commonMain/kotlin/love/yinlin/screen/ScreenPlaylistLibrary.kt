@@ -58,7 +58,7 @@ import love.yinlin.extension.Object
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.catchingNull
 import love.yinlin.extension.parseJsonValue
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.extension.to
 import love.yinlin.extension.toJson
 import love.yinlin.extension.toJsonString

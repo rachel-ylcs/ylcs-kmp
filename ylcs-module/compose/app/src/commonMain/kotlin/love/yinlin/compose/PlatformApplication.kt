@@ -1,7 +1,7 @@
 package love.yinlin.compose
 
 import androidx.compose.runtime.Stable
-import love.yinlin.extension.BaseLazyReference
+import love.yinlin.lazy.BaseLazyReference
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.uri.ImplicitUri
 import love.yinlin.uri.Uri

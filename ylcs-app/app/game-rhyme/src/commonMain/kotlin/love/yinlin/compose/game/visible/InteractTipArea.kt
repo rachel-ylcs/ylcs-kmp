@@ -14,7 +14,7 @@ import love.yinlin.compose.animation.Interpolator
 import love.yinlin.compose.game.drawer.Drawer
 import love.yinlin.compose.game.drawer.PrepareDrawer
 import love.yinlin.compose.game.drawer.TextGraph
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import kotlin.math.abs
 import kotlin.math.sin
 

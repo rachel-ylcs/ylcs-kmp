@@ -16,7 +16,7 @@ import love.yinlin.compose.ui.container.ThemeContainer
 import love.yinlin.compose.ui.image.Icon
 import love.yinlin.compose.ui.node.condition
 import love.yinlin.compose.ui.text.SimpleEllipsisText
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 @Stable
 abstract class DialogTemplate<R : Any> : Dialog<R>() {

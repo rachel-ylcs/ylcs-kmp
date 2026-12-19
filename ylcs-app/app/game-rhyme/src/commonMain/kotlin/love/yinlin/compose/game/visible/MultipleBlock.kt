@@ -27,7 +27,7 @@ import love.yinlin.compose.game.drawer.Drawer
 import love.yinlin.compose.game.layer.MapLayer
 import love.yinlin.data.music.RhymeAction
 import love.yinlin.data.rachel.rhyme.RhymeDifficulty
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 @Stable
 class MultipleBlock(

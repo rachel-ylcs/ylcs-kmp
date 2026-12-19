@@ -4,7 +4,7 @@ import android.content.Intent
 import android.os.Build
 import love.yinlin.compose.ComposeApplication
 import love.yinlin.compose.screen.DeepLink
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.uri.Scheme
 import love.yinlin.uri.Uri
 import love.yinlin.uri.toUri

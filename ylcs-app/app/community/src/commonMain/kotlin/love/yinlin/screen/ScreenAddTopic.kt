@@ -39,7 +39,7 @@ import love.yinlin.data.rachel.profile.UserProfile
 import love.yinlin.data.rachel.topic.Comment
 import love.yinlin.data.rachel.topic.EditedTopic
 import love.yinlin.data.rachel.topic.Topic
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.fs.File
 
 @Stable

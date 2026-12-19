@@ -28,7 +28,7 @@ import love.yinlin.cs.request
 import love.yinlin.data.rachel.game.GamePublicDetailsWithName
 import love.yinlin.data.rachel.game.GameResult
 import love.yinlin.data.rachel.game.PreflightResult
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 @Stable
 class ScreenPlayGame(private val gameDetails: GamePublicDetailsWithName) : Screen() {

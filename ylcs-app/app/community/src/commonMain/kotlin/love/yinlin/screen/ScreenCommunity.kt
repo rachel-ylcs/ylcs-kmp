@@ -42,7 +42,7 @@ import love.yinlin.data.rachel.topic.Comment
 import love.yinlin.data.rachel.topic.Topic
 import love.yinlin.enums.enum
 import love.yinlin.enums.enumSize
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.time.Clock
 import love.yinlin.time.TodayNum
 

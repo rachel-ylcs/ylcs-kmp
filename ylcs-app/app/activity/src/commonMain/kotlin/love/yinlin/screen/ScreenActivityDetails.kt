@@ -35,7 +35,7 @@ import love.yinlin.compose.ui.text.TextIconAdapter
 import love.yinlin.cs.url
 import love.yinlin.data.common.ThumbImage
 import love.yinlin.data.rachel.activity.Activity
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.platform.Platform
 import love.yinlin.uri.Uri
 import love.yinlin.uri.UriGenerator

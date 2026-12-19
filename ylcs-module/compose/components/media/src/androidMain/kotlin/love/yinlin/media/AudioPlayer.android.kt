@@ -6,7 +6,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.fs.File
 

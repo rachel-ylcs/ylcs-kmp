@@ -1,7 +1,7 @@
 @file:OptIn(ExperimentalContracts::class)
 package love.yinlin.exception
 
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract

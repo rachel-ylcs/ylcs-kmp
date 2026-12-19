@@ -5,7 +5,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.ImageBitmap
 import love.yinlin.exception.catchingError
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 /**
  * 从 [bitmap] 异步生成并记忆调色板

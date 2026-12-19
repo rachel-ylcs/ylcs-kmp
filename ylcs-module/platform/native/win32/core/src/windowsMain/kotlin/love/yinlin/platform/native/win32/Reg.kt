@@ -2,9 +2,9 @@
 package love.yinlin.platform.native.win32
 
 import kotlinx.cinterop.*
-import love.yinlin.extension.Reference
+import love.yinlin.lazy.Reference
 import love.yinlin.enums.enum
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import platform.windows.*
 
 // 注册表操作

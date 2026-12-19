@@ -17,7 +17,7 @@ import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.unit.IntSize
 import love.yinlin.compose.platform.inspector
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 private class SilentClickNode(
     var enabled: Boolean,

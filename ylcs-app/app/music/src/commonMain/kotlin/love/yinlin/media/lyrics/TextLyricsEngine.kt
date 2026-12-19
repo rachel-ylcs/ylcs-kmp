@@ -26,7 +26,7 @@ import love.yinlin.compose.ui.container.itemKey
 import love.yinlin.compose.ui.layout.Space
 import love.yinlin.compose.ui.node.condition
 import love.yinlin.compose.ui.node.verticalFade
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 private val FadeLyrics = [
     0.0f to 0f,

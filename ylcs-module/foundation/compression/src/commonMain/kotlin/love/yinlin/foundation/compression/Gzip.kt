@@ -1,6 +1,6 @@
 package love.yinlin.foundation.compression
 
-import love.yinlin.extension.loop
+import love.yinlin.lang.loop
 import love.yinlin.io.CRC32
 import love.yinlin.io.calculate
 

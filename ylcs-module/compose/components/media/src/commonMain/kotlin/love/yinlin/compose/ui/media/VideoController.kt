@@ -15,7 +15,7 @@ import love.yinlin.compose.Theme
 import love.yinlin.compose.ui.animation.AnimationVisibility
 import love.yinlin.compose.ui.container.ThemeContainer
 import love.yinlin.compose.ui.node.silentClick
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 

@@ -11,7 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import love.yinlin.exception.catching
 import love.yinlin.exception.cleaning
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 abstract class ComposeActivity : ComponentActivity() {
     private val instance by lazy { (application as ComposeApplication).instance }

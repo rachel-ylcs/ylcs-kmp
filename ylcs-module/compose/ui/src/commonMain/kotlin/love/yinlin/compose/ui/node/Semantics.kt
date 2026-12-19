@@ -9,7 +9,7 @@ import androidx.compose.ui.node.invalidateSemantics
 import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.semantics.*
 import love.yinlin.compose.platform.inspector
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 private class SemanticsNode(
     var role: Role?,

@@ -51,7 +51,7 @@ import love.yinlin.data.rachel.game.info.AQQuestion
 import love.yinlin.data.rachel.game.info.AQResult
 import love.yinlin.data.rachel.game.info.AQUserAnswer
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.extension.to
 import love.yinlin.extension.toJson
 

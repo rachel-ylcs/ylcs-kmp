@@ -49,6 +49,7 @@ import love.yinlin.data.rachel.activity.ActivityLink
 import love.yinlin.data.rachel.activity.ActivityPrice
 import love.yinlin.extension.*
 import love.yinlin.fs.File
+import love.yinlin.lang.then
 import love.yinlin.time.Clock
 import love.yinlin.time.StandardFormatter
 import love.yinlin.time.TodayString

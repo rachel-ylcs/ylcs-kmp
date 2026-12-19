@@ -35,7 +35,7 @@ import love.yinlin.cs.requestNull
 import love.yinlin.cs.url
 import love.yinlin.data.common.ThumbImage
 import love.yinlin.data.rachel.photo.PhotoAlbum
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 @Stable
 class ScreenPhotoAlbum : BasicScreen() {

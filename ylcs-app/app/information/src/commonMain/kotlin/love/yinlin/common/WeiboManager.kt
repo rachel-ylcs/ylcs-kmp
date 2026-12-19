@@ -5,7 +5,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import love.yinlin.app
 import love.yinlin.compose.screen.BasicScreen
 import love.yinlin.compose.ui.icon.Icons2
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.screen.ScreenWeiboSettings
 import love.yinlin.tpl.weibo.WeiboAPI
 

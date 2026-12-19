@@ -38,7 +38,7 @@ import love.yinlin.cs.*
 import love.yinlin.data.rachel.follows.FollowStatus
 import love.yinlin.data.rachel.profile.UserPublicProfile
 import love.yinlin.data.rachel.topic.Topic
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 @Stable
 class ScreenUserCard(private val uid: Int) : Screen() {

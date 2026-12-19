@@ -11,7 +11,7 @@ import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.extension.BaseLazyReference
+import love.yinlin.lazy.BaseLazyReference
 import love.yinlin.exception.catchingDefault
 import love.yinlin.exception.cleaning
 import love.yinlin.exception.throwClean

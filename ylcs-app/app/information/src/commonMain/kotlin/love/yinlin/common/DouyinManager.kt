@@ -23,7 +23,7 @@ import love.yinlin.data.information.UnifiedMedia
 import love.yinlin.data.information.UnifiedMessage
 import love.yinlin.data.information.UnifiedUserInfo
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.screen.ScreenDouyinDetails
 import love.yinlin.screen.ScreenDouyinSettings
 import love.yinlin.screen.ScreenDouyinUser

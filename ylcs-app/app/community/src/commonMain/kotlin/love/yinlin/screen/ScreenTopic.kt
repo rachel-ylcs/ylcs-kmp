@@ -63,7 +63,7 @@ import love.yinlin.data.rachel.topic.Comment
 import love.yinlin.data.rachel.topic.SubComment
 import love.yinlin.data.rachel.topic.Topic
 import love.yinlin.data.rachel.topic.TopicDetails
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.time.Clock
 import love.yinlin.time.CurrentString
 import love.yinlin.time.TodayNum

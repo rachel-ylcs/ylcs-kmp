@@ -1,7 +1,7 @@
 package love.yinlin.foundation
 
 import io.ktor.http.*
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.foundation.http.NetCookie
 import love.yinlin.foundation.http.NetHeader
 

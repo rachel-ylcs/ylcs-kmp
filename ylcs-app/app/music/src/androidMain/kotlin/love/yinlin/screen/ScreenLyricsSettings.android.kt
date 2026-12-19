@@ -11,7 +11,7 @@ import love.yinlin.compose.ui.input.Slider
 import love.yinlin.compose.ui.input.Switch
 import love.yinlin.compose.ui.text.SimpleEllipsisText
 import love.yinlin.compose.window.OffScreenWindowEffect
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.media.lyrics.LyricsEngineConfig
 
 @Composable

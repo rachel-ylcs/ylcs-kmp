@@ -18,7 +18,7 @@ import love.yinlin.compose.ui.lottie.Lottie
 import love.yinlin.data.rachel.emoji.Emoji
 import love.yinlin.data.rachel.emoji.EmojiType
 import love.yinlin.encoding.convert
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.foundation.NetClient
 
 @Stable

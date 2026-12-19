@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.MainScope
-import love.yinlin.extension.BaseLazyReference
+import love.yinlin.lazy.BaseLazyReference
 import love.yinlin.exception.catchingDefault
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.uri.ImplicitUri

@@ -13,6 +13,7 @@ import love.yinlin.data.rachel.game.GameRecord
 import love.yinlin.data.rachel.profile.UserPrivilege
 import love.yinlin.exception.catchingError
 import love.yinlin.extension.*
+import love.yinlin.lang.then
 import love.yinlin.time.Clock
 
 private suspend fun QueryExecutor.lockGameDetails(gid: Int): GameDetails = throwQuerySQLSingle("""

@@ -30,7 +30,7 @@ import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
 import love.yinlin.extension.makeArray
 import love.yinlin.extension.parseJsonValue
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.exception.throwAggregationSuppressedClear
 import love.yinlin.extension.to
 import love.yinlin.extension.toJson

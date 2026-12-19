@@ -1,6 +1,6 @@
 package love.yinlin.platform.ffi
 
-import love.yinlin.extension.lazyName
+import love.yinlin.lazy.lazyName
 import java.lang.foreign.Arena
 import java.lang.foreign.FunctionDescriptor
 import java.lang.foreign.Linker

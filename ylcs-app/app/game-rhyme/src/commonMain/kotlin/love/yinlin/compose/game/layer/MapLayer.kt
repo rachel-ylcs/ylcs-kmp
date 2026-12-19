@@ -19,7 +19,7 @@ import love.yinlin.compose.game.traits.Layer
 import love.yinlin.compose.game.viewport.Camera
 import love.yinlin.compose.game.visible.Block
 import love.yinlin.compose.game.visible.CornerTail
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 // 地图层
 @Stable

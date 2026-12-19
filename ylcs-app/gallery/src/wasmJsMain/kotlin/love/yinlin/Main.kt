@@ -1,6 +1,6 @@
 package love.yinlin
 
-import love.yinlin.extension.LazyReference
+import love.yinlin.lazy.LazyReference
 import love.yinlin.foundation.PlatformContext
 
 private val applicationReference = LazyReference<WebGalleryApplication>()

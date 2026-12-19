@@ -35,7 +35,7 @@ import love.yinlin.compose.ui.node.pointerIcon
 import love.yinlin.compose.ui.node.semantics
 import love.yinlin.compose.ui.text.SimpleClipText
 import love.yinlin.compose.ui.text.TextIconAdapter
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 private enum class SegmentMeasureId : MeasureId {
     Indicator, Item

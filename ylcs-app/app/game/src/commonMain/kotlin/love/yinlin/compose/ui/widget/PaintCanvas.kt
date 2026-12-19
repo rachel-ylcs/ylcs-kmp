@@ -33,7 +33,7 @@ import love.yinlin.compose.ui.icon.Icons2
 import love.yinlin.compose.ui.image.Icon
 import love.yinlin.compose.ui.node.condition
 import love.yinlin.data.rachel.game.info.PaintPath
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 private fun DrawScope.drawPaintPath(paths: List<Long>, ratio: Float, width: Float, color: Color) {
     val path = Path().apply {

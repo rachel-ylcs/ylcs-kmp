@@ -12,7 +12,7 @@ import love.yinlin.compose.extension.rememberRefNull
 import love.yinlin.compose.extension.rememberValueState
 import love.yinlin.compose.window.rememberOffScreenWindowState
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import org.jetbrains.skia.skottie.Animation
 import org.jetbrains.skia.sksg.InvalidationController
 import kotlin.time.Duration.Companion.milliseconds

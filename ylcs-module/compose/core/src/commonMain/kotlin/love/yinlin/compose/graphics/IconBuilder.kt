@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathBuilder
 import androidx.compose.ui.graphics.vector.PathNode
 import androidx.compose.ui.unit.dp
-import love.yinlin.extension.lazyName
+import love.yinlin.lazy.lazyName
 
 @Stable
 class IconBuilder @PublishedApi internal constructor(private val builder: ImageVector.Builder) {

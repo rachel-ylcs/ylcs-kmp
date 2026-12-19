@@ -6,7 +6,7 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.io.bytestring.buildByteString
 import love.yinlin.encoding.convert
 import love.yinlin.extension.merge64
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.extension.uint1
 import love.yinlin.extension.uint2
 import love.yinlin.time.toLocalDateTime

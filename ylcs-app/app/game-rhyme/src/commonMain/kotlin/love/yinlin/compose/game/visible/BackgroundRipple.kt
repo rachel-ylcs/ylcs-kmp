@@ -19,7 +19,7 @@ import love.yinlin.compose.game.drawer.PrepareDrawer
 import love.yinlin.compose.game.drawer.TextGraph
 import love.yinlin.compose.game.traits.Dynamic
 import love.yinlin.compose.game.traits.Visible
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random

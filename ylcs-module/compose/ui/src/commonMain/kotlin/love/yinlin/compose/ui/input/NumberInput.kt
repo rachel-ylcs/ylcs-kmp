@@ -46,7 +46,7 @@ import androidx.compose.ui.unit.isSpecified
 import love.yinlin.compose.Colors
 import love.yinlin.compose.Theme
 import love.yinlin.compose.ui.text.SimpleEllipsisText
-import love.yinlin.extension.forever
+import love.yinlin.lang.forever
 
 /**
  * 数字输入器

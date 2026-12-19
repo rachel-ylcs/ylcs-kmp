@@ -1,11 +1,9 @@
 @file:OptIn(ExperimentalContracts::class)
-package love.yinlin.extension
+package love.yinlin.lang
 
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
-
-// 语言高阶作用域函数
 
 /**
  * kotlin 2.4 起 let 的返回值必须要接受

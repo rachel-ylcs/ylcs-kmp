@@ -26,7 +26,7 @@ import love.yinlin.compose.ui.container.Surface
 import love.yinlin.compose.ui.container.itemKey
 import love.yinlin.data.weibo.Weibo
 import love.yinlin.data.weibo.WeiboComment
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.tpl.weibo.WeiboAPI
 
 @Stable

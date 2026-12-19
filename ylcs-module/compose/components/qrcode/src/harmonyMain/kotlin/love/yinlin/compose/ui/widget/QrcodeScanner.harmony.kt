@@ -18,7 +18,7 @@ import love.yinlin.compose.ui.text.Text
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.fs.File
 import love.yinlin.fs.PlatformFileSystem

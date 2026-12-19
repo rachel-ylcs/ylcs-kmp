@@ -51,7 +51,7 @@ import love.yinlin.cs.url
 import love.yinlin.data.rachel.game.Game
 import love.yinlin.data.rachel.game.GameRank
 import love.yinlin.data.rachel.game.GameType
-import love.yinlin.extension.then
+import love.yinlin.lang.then
 
 @Stable
 class ScreenGame : BasicScreen() {
