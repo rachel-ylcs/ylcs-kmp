@@ -49,22 +49,26 @@ jobs:
             slug: linux-jvm-web
             runner: ubuntu-latest
             timeout: 180
-            targets: jvm:desktop web-js:js web-wasm:wasmJs
+            native-compose: false
+            targets: desktop js wasmJs
           - name: Native Linux
             slug: linux
             runner: ubuntu-latest
             timeout: 90
-            targets: linux:linuxX64
+            native-compose: true
+            targets: linuxX64
           - name: Native Windows
             slug: windows
             runner: windows-latest
             timeout: 90
-            targets: windows:mingwX64
+            native-compose: true
+            targets: mingwX64
           - name: Native macOS
             slug: macos
             runner: macos-26
-            timeout: 90
-            targets: macos:macosArm64
+            timeout: 120
+            native-compose: true
+            targets: macosArm64
     defaults:
       run:
         shell: bash
@@ -76,24 +80,26 @@ jobs:
 
       - name: Setup Build Environment
         uses: ./.github/actions/setup-build
+        with:
+          msvc: ${{ matrix.native-compose && runner.os == 'Windows' }}
+          native-tools: ${{ matrix.native-compose }}
 
       - name: Run Benchmarks
         env:
           BENCHMARK_PROFILE: ${{ (github.event_name == 'push' || inputs.profile == 'smoke') && 'Smoke' || '' }}
           BENCHMARK_TARGETS: ${{ matrix.targets }}
+          NATIVE_COMPOSE: ${{ matrix.native-compose }}
         run: |
           read -r -a targets <<< "$BENCHMARK_TARGETS"
           mkdir -p build/benchmark-timing
           status=0
           for target in "${targets[@]}"; do
-            slug=${target%%:*}
-            task=${target#*:}
             start=$(date +%s)
-            GRADLE_RETRY_LOG="build/benchmark-timing/gradle-$slug.log" \
-              bash .github/scripts/gradle_retry.sh ./gradlew ":ylcs-module:benchmark:${task}${BENCHMARK_PROFILE}Benchmark" \
-                -Prachel.native.compose=false -Prachel.harmony=false --console=plain --stacktrace || status=$?
+            GRADLE_RETRY_LOG="build/benchmark-timing/gradle-$target.log" \
+              bash .github/scripts/gradle_retry.sh ./gradlew ":ylcs-module:benchmark:${target}${BENCHMARK_PROFILE}Benchmark" \
+                "-Prachel.native.compose=$NATIVE_COMPOSE" -Prachel.harmony=false --console=plain --stacktrace || status=$?
             elapsed=$(( $(date +%s) - start ))
-            printf '{"target":"%s","seconds":%s}\n' "$slug" "$elapsed" > "build/benchmark-timing/$slug.timing.json"
+            printf '{"target":"%s","seconds":%s}\n' "$target" "$elapsed" > "build/benchmark-timing/$target.timing.json"
           done
           exit "$status"
 

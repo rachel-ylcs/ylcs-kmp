@@ -1,7 +1,7 @@
 """Merge kotlinx-benchmark JSON reports into per-class cross-platform tables and summary.
 
 The raw files are `<run>/<target>.json` produced by every matrix job, so the same
-target can appear multiple times. Each matrix job also drops a `<slug>.timing.json`
+target can appear multiple times. Each matrix job also drops a `<target>.timing.json`
 recording its wall-clock seconds. Standard library only.
 """
 
@@ -11,7 +11,15 @@ import os
 from pathlib import Path
 import sys
 
-TARGET_ORDER = ["jvm", "js", "wasmJs", "mingwX64", "linuxX64", "macosArm64"]
+TARGET_ORDER = ["desktop", "js", "wasmJs", "mingwX64", "linuxX64", "macosArm64"]
+LEGACY_TIMING_TARGETS = {
+    "jvm": "desktop",
+    "web-js": "js",
+    "web-wasm": "wasmJs",
+    "windows": "mingwX64",
+    "linux": "linuxX64",
+    "macos": "macosArm64",
+}
 OUTPUT_DIR = Path("build/benchmark-report")
 SUMMARY_LIMIT = 900_000  # GitHub accepts at most 1 MiB per step summary.
 
@@ -48,7 +56,7 @@ def load_results(root: Path) -> dict:
 
 
 def load_timing(root: Path) -> dict:
-    """Return {target: wall-clock seconds} from the per-job `<slug>.timing.json` files."""
+    """Return {target: wall-clock seconds} from the per-job `<target>.timing.json` files."""
     timing = {}
     for path in sorted(root.rglob("*.timing.json")):
         try:
@@ -60,7 +68,11 @@ def load_timing(root: Path) -> dict:
         target = payload.get("target")
         seconds = payload.get("seconds")
         if isinstance(target, str) and isinstance(seconds, int) and seconds >= 0:
-            timing[target] = seconds
+            canonical = LEGACY_TIMING_TARGETS.get(target)
+            if canonical is None:
+                timing[target] = seconds
+            else:
+                timing.setdefault(canonical, seconds)
     return timing
 
 
@@ -97,7 +109,7 @@ def render_timing(targets: list, results: dict, timing: dict) -> list:
     total_cases = 0
     total_seconds = 0
     for target in targets:
-        cases = len(results[target])
+        cases = len(results.get(target, {}))
         total_cases += cases
         seconds = timing.get(target)
         if seconds is None:
@@ -131,7 +143,7 @@ def render(results: dict, timing: dict) -> str:
         for key, metric in results[target].items():
             grouped.setdefault(key[0].rsplit(".", 1)[0], {}).setdefault(key, {})[target] = metric
 
-    lines = render_timing(targets, results, timing)
+    lines = render_timing(sorted(results.keys() | timing.keys(), key=target_order), results, timing)
     for class_name in grouped:
         lines.append("")
         lines.extend(render_class(class_name.rsplit(".", 1)[-1], grouped[class_name], targets))
