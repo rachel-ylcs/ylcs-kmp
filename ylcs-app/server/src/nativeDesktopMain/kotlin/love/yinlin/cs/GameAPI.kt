@@ -175,5 +175,5 @@ fun ServerScope.gameAPI() {
         result(verification)
     }
 
-    LyricsSockets.connect { LyricsSocketsManager(mysql, AN, it) }
+    LyricsSockets.connect { LyricsSocketsManager(mysql, AN, logger, it) }
 }
