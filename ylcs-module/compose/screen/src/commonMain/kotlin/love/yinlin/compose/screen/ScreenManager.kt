@@ -24,7 +24,7 @@ import love.yinlin.annotation.CompatibleRachelApi
 import love.yinlin.annotation.LooseTyped
 import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.rememberImmersivePadding
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import love.yinlin.reflect.metaClassName
 import kotlin.time.ComparableTimeMark
 import kotlin.time.Duration.Companion.milliseconds

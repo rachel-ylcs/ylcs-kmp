@@ -1,5 +1,7 @@
 package love.yinlin.extension
 
+import love.yinlin.time.Clock
+
 // Bit Cast
 
 fun merge64(v1: Int, v2: Int): Long = (v1.toLong() shl 32) or (v2.toLong() and 0xFFFFFFFF)
@@ -60,4 +62,4 @@ fun String.filenameOrRandom(ext: String): String = this
     .substringBefore('?')
     .substringBefore('#')
     .replace(FileNameFilterRegex, "")
-    .ifBlank { "${DateEx.CurrentLong}$ext" }
+    .ifBlank { "${Clock.CurrentLong}$ext" }

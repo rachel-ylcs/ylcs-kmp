@@ -17,8 +17,8 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import love.yinlin.compose.extension.staticLocalComposition
-import love.yinlin.extension.cleaning
-import love.yinlin.extension.throwSuppressed
+import love.yinlin.exception.cleaning
+import love.yinlin.exception.throwSuppressed
 
 internal val LocalAndroidApplicationWindowHost = staticLocalComposition<AndroidApplicationWindowHost>()
 

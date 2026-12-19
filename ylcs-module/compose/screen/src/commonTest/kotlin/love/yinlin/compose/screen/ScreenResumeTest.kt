@@ -2,8 +2,8 @@ package love.yinlin.compose.screen
 
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.Serializable
-import love.yinlin.extension.catchingError
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.catchingError
+import love.yinlin.exception.cleaning
 import kotlin.test.*
 
 class ScreenResumeTest {

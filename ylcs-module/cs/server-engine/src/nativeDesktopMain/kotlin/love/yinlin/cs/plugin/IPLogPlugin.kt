@@ -3,7 +3,7 @@ package love.yinlin.cs.plugin
 import io.ktor.server.application.PipelineCall
 import io.ktor.server.request.uri
 import love.yinlin.cs.ServerPlugin
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 
 abstract class IPLogPlugin : ServerPlugin("IPLog") {
     override fun onPipelineCall(call: PipelineCall) {

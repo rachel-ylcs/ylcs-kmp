@@ -21,7 +21,7 @@ import love.yinlin.compose.screen.ScreenManager
 import love.yinlin.compose.screen.ScreenModel
 import love.yinlin.compose.ui.input.PrimaryButton
 import love.yinlin.compose.ui.input.SecondaryButton
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 import love.yinlin.reflect.metaClassName
 import love.yinlin.reflect.metaSimpleClassName
 

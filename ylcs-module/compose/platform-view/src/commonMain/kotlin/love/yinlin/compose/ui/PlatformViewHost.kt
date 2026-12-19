@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisallowComposableCalls
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import love.yinlin.extension.throwAggregationSuppressed
+import love.yinlin.exception.throwAggregationSuppressed
 
 internal fun platformViewCleanup(vararg actions: () -> Unit) {
     throwAggregationSuppressed(actions) { it.invoke() }

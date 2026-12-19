@@ -2,7 +2,7 @@ package love.yinlin.compose.ui
 
 import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.painter.BitmapPainter
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 
 @Stable
 actual class WebViewState actual constructor(initUrl: String) : PlatformViewState<HarmonyWebSession, WebViewParameters>() {

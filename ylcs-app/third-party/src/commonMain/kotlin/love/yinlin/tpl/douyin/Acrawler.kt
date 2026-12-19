@@ -2,6 +2,7 @@ package love.yinlin.tpl.douyin
 
 import love.yinlin.extension.DateEx
 import love.yinlin.third_party.resources.Res
+import love.yinlin.time.Clock
 import love.yinlin.tpl.douyin.vm.BrowserEnv
 import love.yinlin.tpl.douyin.vm.JsFunc
 import love.yinlin.tpl.douyin.vm.JsObject
@@ -32,7 +33,7 @@ class Acrawler private constructor(
     companion object {
         suspend fun create(
             userAgent: String,
-            clock: () -> Long = { DateEx.CurrentLong },
+            clock: () -> Long = { Clock.CurrentLong },
             random: () -> Double = { Random.nextDouble() },
         ): Acrawler {
             val env = BrowserEnv(userAgent, clock, random)

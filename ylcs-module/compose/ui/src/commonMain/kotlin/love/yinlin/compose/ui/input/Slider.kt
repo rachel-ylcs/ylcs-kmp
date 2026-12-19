@@ -38,7 +38,7 @@ import love.yinlin.compose.ui.layout.measureId
 import love.yinlin.compose.ui.layout.require
 import love.yinlin.compose.ui.node.pointerIcon
 import love.yinlin.compose.ui.node.shadow
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 
 @Stable
 private enum class SliderMeasureId : MeasureId {

@@ -1,6 +1,6 @@
 package love.yinlin.data.rachel.lottery
 
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 import love.yinlin.foundation.cryptography.SHA2
 import love.yinlin.io.ByteArrayIO
 

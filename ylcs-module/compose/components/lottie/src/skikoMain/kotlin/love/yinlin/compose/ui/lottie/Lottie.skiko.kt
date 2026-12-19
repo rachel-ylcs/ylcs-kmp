@@ -11,7 +11,7 @@ import kotlinx.coroutines.isActive
 import love.yinlin.compose.extension.rememberRefNull
 import love.yinlin.compose.extension.rememberValueState
 import love.yinlin.compose.window.rememberOffScreenWindowState
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.then
 import org.jetbrains.skia.skottie.Animation
 import org.jetbrains.skia.sksg.InvalidationController

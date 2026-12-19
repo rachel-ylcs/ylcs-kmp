@@ -3,14 +3,12 @@ package love.yinlin.extension
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
-import kotlinx.datetime.TimeZone
 import kotlinx.datetime.format.DateTimeFormat
 import kotlinx.datetime.format.char
-import kotlinx.datetime.toInstant
-import kotlinx.datetime.toLocalDateTime
+import love.yinlin.exception.catchingNull
+import love.yinlin.time.toLocalDateTime
 import kotlin.jvm.JvmInline
 import kotlin.time.Clock
-import kotlin.time.Instant
 
 object DateEx {
     @JvmInline
@@ -51,29 +49,13 @@ object DateEx {
         }
     }
 
-    val Zero: Instant = Instant.fromEpochMilliseconds(0L)
-
     val Current: LocalDateTime get() = Clock.System.now().toLocalDateTime!!
 
-    val CurrentInstant: Instant get() = Clock.System.now()
-
     val CurrentString: String get() = Formatter.standardDateTime.format(Current)!!
-
-    val CurrentLong: Long get() = Clock.System.now().toEpochMilliseconds()
 
     val Today: LocalDate get() = Current.date
 
     val TodayLong: Long get() = Today.toEpochDays()
 
     val TodayString: String get() = Formatter.standardDate.format(Today)!!
-
-    fun uniqueTimeId(id: Any? = null): String = "${Clock.System.now().toEpochMilliseconds()}${id}"
 }
-
-val Instant.toLocalDateTime: LocalDateTime? get() = catchingNull { this.toLocalDateTime(TimeZone.currentSystemDefault()) }
-val Long.toLocalDateTime: LocalDateTime? get() = Instant.fromEpochMilliseconds(this).toLocalDateTime
-val Long.toLocalDate: LocalDate? get() = this.toLocalDateTime?.date
-val Long.toLocalTime: LocalTime? get() = catchingNull { LocalTime.fromMillisecondOfDay(this.toInt()) }
-val LocalDateTime.toLong: Long get() = this.toInstant(TimeZone.currentSystemDefault()).toEpochMilliseconds()
-val LocalDate.toLong: Long get() = this.toLocalDateTime.toLong
-val LocalDate.toLocalDateTime: LocalDateTime get() = LocalDateTime(this, LocalTime(8, 0, 0))

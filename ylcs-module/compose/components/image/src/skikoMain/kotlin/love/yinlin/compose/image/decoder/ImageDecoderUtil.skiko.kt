@@ -4,8 +4,8 @@ import androidx.compose.ui.unit.IntSize
 import love.yinlin.compose.image.ImageManager
 import love.yinlin.compose.image.data.ImageDecodeOptions
 import love.yinlin.compose.image.data.PlatformImageAnimation
-import love.yinlin.extension.catchingError
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.catchingError
+import love.yinlin.exception.cleaning
 import love.yinlin.io.ByteArrayIO
 import org.jetbrains.skia.*
 

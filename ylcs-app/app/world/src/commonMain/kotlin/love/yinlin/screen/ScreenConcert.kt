@@ -63,7 +63,7 @@ import love.yinlin.cs.*
 import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.rachel.concert.Concert
 import love.yinlin.data.rachel.concert.ConcertSong
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import kotlin.math.roundToInt
 import kotlin.random.Random
 

@@ -3,7 +3,7 @@ package love.yinlin.compose.screen
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.CancellationException
-import love.yinlin.extension.throwAggregationSuppressedClear
+import love.yinlin.exception.throwAggregationSuppressedClear
 import kotlin.test.*
 
 class ScreenStoreTest {

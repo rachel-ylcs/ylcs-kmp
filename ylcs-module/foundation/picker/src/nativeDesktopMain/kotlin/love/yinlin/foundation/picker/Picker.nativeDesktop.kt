@@ -15,7 +15,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.io.Sink
 import kotlinx.io.Source
 import love.yinlin.concurrent.Lock
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.foundation.picker.interop.rachel_picker_error
 import love.yinlin.foundation.picker.interop.rachel_picker_show_dialog

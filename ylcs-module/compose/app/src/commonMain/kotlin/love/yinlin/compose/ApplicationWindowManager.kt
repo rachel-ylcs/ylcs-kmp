@@ -5,7 +5,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.extension.throwSuppressed
+import love.yinlin.exception.throwSuppressed
 
 internal class ApplicationWindowManager(private val application: Application<*>) {
     private val windows = mutableStateListOf<ApplicationWindow>()

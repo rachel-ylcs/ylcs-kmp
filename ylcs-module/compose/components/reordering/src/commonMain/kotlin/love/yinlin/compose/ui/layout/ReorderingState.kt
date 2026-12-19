@@ -16,7 +16,7 @@ import love.yinlin.compose.extension.mutableOffsetStateOf
 import love.yinlin.compose.extension.mutableRefStateOf
 import love.yinlin.compose.ui.layout.ReorderingLayout.Info
 import love.yinlin.compose.ui.layout.ReorderingLayout.Item
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import kotlin.math.min
 
 /**

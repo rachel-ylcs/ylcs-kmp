@@ -11,7 +11,9 @@ import love.yinlin.data.rachel.game.GameConfig
 import love.yinlin.data.rachel.game.GameDetails
 import love.yinlin.data.rachel.game.GameRecord
 import love.yinlin.data.rachel.profile.UserPrivilege
+import love.yinlin.exception.catchingError
 import love.yinlin.extension.*
+import love.yinlin.time.Clock
 
 private suspend fun QueryExecutor.lockGameDetails(gid: Int): GameDetails = throwQuerySQLSingle("""
     SELECT gid, uid, type, reward, num, cost, winner, info, question, answer, isCompleted
@@ -157,7 +159,7 @@ fun ServerScope.gameAPI() {
         }
 
         val uid = AN.throwExpireToken(token)
-        val submittedAt = DateEx.CurrentLong
+        val submittedAt = Clock.CurrentLong
         val verification = mysql.throwTransaction { transaction ->
             val details = transaction.lockGameDetails(gid)
             val record = transaction.throwQuerySQLSingle("""

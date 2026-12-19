@@ -14,9 +14,9 @@ import kotlinx.io.buffered
 import kotlinx.serialization.json.JsonArray
 import love.yinlin.annotation.CompatibleRachelApi
 import love.yinlin.encoding.convert
-import love.yinlin.extension.catchingDefault
-import love.yinlin.extension.catchingError
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingDefault
+import love.yinlin.exception.catchingError
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.to
 import love.yinlin.extension.toJsonString
 import love.yinlin.fs.File

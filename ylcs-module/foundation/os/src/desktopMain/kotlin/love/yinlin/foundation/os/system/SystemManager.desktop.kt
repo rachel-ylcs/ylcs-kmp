@@ -1,7 +1,7 @@
 package love.yinlin.foundation.os.system
 
 import java.lang.foreign.ValueLayout
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 import love.yinlin.fs.File
 import love.yinlin.platform.Platform
 import love.yinlin.platform.ffi.FFI

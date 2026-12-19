@@ -24,7 +24,8 @@ import love.yinlin.cs.request
 import love.yinlin.data.rachel.lottery.LotteryState
 import love.yinlin.data.rachel.lottery.LotterySummary
 import love.yinlin.extension.DateEx
-import love.yinlin.extension.toLocalDateTime
+import love.yinlin.time.Clock
+import love.yinlin.time.toLocalDateTime
 
 internal fun lotteryDate(time: Long): String = time.toLocalDateTime?.let(DateEx.Formatter.standardDateTime::format) ?: "—"
 
@@ -82,7 +83,7 @@ class ScreenLottery : Screen() {
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(Theme.padding.v)) {
                             Text(activity.title, style = Theme.typography.v6.bold)
-                            Text(lotteryStatus(activity.state, DateEx.CurrentLong >= activity.deadline))
+                            Text(lotteryStatus(activity.state, Clock.CurrentLong >= activity.deadline))
                             Text("报名截止 ${lotteryDate(activity.deadline)}")
                         }
                     }

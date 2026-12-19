@@ -1,7 +1,7 @@
 package love.yinlin.compose.ui.text
 
 import androidx.compose.runtime.Stable
-import love.yinlin.extension.catchingDefault
+import love.yinlin.exception.catchingDefault
 import love.yinlin.extension.parseJson
 
 @Stable

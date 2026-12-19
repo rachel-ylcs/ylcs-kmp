@@ -5,7 +5,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.geometry.Rect
 import kotlinx.cinterop.*
 import androidx.compose.ui.window.NativeWindowContext
-import love.yinlin.extension.throwClean
+import love.yinlin.exception.throwClean
 import platform.windows.*
 import kotlin.math.ceil
 import kotlin.math.floor

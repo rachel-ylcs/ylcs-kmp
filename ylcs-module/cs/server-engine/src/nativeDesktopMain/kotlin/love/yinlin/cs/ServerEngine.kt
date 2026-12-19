@@ -8,7 +8,7 @@ import io.ktor.server.engine.embeddedServer
 import io.ktor.server.routing.routing
 import kotlinx.serialization.json.JsonObject
 import love.yinlin.extension.Object
-import love.yinlin.extension.catching
+import love.yinlin.exception.catching
 import love.yinlin.extension.makeObject
 import love.yinlin.extension.parseJson
 import love.yinlin.foundation.PlatformContext

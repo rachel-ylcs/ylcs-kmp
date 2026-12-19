@@ -1,6 +1,6 @@
 package love.yinlin.concurrent
 
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract

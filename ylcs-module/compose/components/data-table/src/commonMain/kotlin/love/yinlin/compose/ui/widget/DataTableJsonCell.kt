@@ -6,7 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.parseJsonValue
 import love.yinlin.extension.toJsonString
 

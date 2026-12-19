@@ -3,7 +3,7 @@ package love.yinlin.media
 
 import kotlinx.coroutines.await
 import kotlinx.io.readByteArray
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 import love.yinlin.fs.File
 import love.yinlin.fs.browserSnapshot
 import org.khronos.webgl.ArrayBuffer

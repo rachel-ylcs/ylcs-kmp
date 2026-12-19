@@ -86,11 +86,12 @@ import love.yinlin.data.rachel.rhyme.RhymePlayResult
 import love.yinlin.data.rachel.rhyme.RhymeRepository
 import love.yinlin.data.rachel.rhyme.RhymeUploadResult
 import love.yinlin.extension.DateEx
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 import love.yinlin.extension.enum
 import love.yinlin.extension.enumSize
 import love.yinlin.extension.forever
 import love.yinlin.extension.parseJsonValue
+import love.yinlin.time.Clock
 import kotlin.time.Duration.Companion.seconds
 
 @Stable
@@ -178,7 +179,7 @@ class ScreenRhyme : BasicScreen() {
                     val uploadResult = RhymeUploadResult.build(
                         uid,
                         sid,
-                        DateEx.CurrentLong,
+                        Clock.CurrentLong,
                         playConfig.difficulty.ordinal,
                         playConfig.character.id,
                         result

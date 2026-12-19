@@ -9,6 +9,7 @@ import love.yinlin.data.rachel.follows.FollowStatus
 import love.yinlin.data.rachel.profile.UserConstraint
 import love.yinlin.data.rachel.profile.UserNotification
 import love.yinlin.data.rachel.profile.UserProfile
+import love.yinlin.exception.catchingError
 import love.yinlin.extension.*
 
 fun ServerScope.profileAPI() {
@@ -79,9 +80,11 @@ fun ServerScope.profileAPI() {
             if (transaction.throwQuerySQL("SELECT 1 FROM user WHERE name = ?", name).isNotEmpty()) failure(nameTaken)
             if (user == null || user["coin"].Int < cost) failure("你的银币不够哦")
             catchingError {
-                transaction.throwExecuteSQL("""
+                transaction.throwExecuteSQL(
+                    """
                     UPDATE user SET name = ?, coin = coin - ? WHERE uid = ? AND coin >= ?
-                """, name, cost, uid, cost)
+                """, name, cost, uid, cost
+                )
             }?.then { error ->
                 if (error is SQLError && error.nativeCode == 1062) failure(nameTaken)
                 throw error

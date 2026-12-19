@@ -3,6 +3,9 @@ package love.yinlin.concurrent
 
 import kotlin.concurrent.atomics.*
 
+/**
+ * 原子对象
+ */
 interface Atomic<T> {
     var value: T
     fun exchange(update: T): T
@@ -63,6 +66,6 @@ inline fun <reified T> atomic(value: T) = object : Atomic<T> {
     override fun exchange(update: T): T = delegate.exchange(update)
     override fun compareAndSet(expect: T, update: T): Boolean = delegate.compareAndSet(expect, update)
     override fun compareAndExchange(expect: T, update: T): T = delegate.compareAndExchange(expect, update)
-    override fun incrementAndGet(): T = throw IllegalStateException("Atomic ${T::class.simpleName!!} can not be increment")
-    override fun decrementAndGet(): T = throw IllegalStateException("Atomic ${T::class.simpleName!!} can not be decrement")
+    override fun incrementAndGet(): T = throw IllegalStateException("Atomic T can not be increment")
+    override fun decrementAndGet(): T = throw IllegalStateException("Atomic T can not be decrement")
 }

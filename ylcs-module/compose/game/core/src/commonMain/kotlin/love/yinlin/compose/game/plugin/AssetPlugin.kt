@@ -10,7 +10,7 @@ import love.yinlin.compose.game.asset.Asset
 import love.yinlin.compose.game.asset.AssetLoader
 import love.yinlin.compose.game.asset.AssetProvider
 import love.yinlin.compose.game.drawer.LayerOrder
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 
 @Stable
 class AssetPlugin private constructor(

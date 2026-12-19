@@ -3,7 +3,7 @@ package love.yinlin.compose.screen
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.ViewModelStoreProvider
 import androidx.lifecycle.viewmodel.viewModelFactory
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 
 internal class ScreenStore : AutoCloseable {
     private class Entry(

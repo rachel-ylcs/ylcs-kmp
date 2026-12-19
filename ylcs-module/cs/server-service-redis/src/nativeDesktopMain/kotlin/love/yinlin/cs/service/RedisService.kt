@@ -8,7 +8,7 @@ import eu.vendeli.rethis.shared.request.string.SetExpire
 import eu.vendeli.rethis.types.interfaces.LoggerFactory
 import love.yinlin.cs.APIScope
 import love.yinlin.cs.ServerService
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.to
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds

@@ -4,7 +4,7 @@ package love.yinlin.foundation.picker
 import kotlinx.cinterop.*
 import kotlinx.coroutines.CancellableContinuation
 import love.yinlin.concurrent.Lock
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import love.yinlin.foundation.picker.interop.rachel_picker_error
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException

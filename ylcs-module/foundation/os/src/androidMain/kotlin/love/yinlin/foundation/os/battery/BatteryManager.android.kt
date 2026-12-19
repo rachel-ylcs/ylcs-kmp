@@ -5,7 +5,7 @@ import android.content.IntentFilter
 import android.os.Build
 import android.os.PowerManager
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 import love.yinlin.foundation.PlatformContext
 import kotlin.time.Duration.Companion.milliseconds
 import android.os.BatteryManager as AndroidBatteryManager

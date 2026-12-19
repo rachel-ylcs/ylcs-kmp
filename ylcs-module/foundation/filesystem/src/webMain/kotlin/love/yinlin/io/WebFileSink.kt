@@ -4,7 +4,7 @@ import kotlinx.coroutines.await
 import kotlinx.io.Buffer
 import kotlinx.io.RawSink
 import kotlinx.io.readByteArray
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 import love.yinlin.fs.FileSystemWritableFileStream
 import org.khronos.webgl.toInt8Array
 import kotlin.js.ExperimentalWasmJsInterop

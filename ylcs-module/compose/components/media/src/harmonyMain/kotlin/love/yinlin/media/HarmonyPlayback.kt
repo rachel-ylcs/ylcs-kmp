@@ -7,7 +7,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 import love.yinlin.platform.harmony.core.HarmonyAVPlayer.AudioUsage
 import love.yinlin.platform.harmony.core.HarmonyAVPlayer.State
 import kotlin.time.Duration.Companion.milliseconds

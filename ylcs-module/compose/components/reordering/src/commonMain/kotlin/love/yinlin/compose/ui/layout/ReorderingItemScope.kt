@@ -10,7 +10,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 
 @Stable
 class ReorderingItemScope internal constructor(private val state: ReorderingState, private val key: Any) {

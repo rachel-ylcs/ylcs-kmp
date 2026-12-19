@@ -9,7 +9,7 @@ import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
 import love.yinlin.data.music.PlatformMusicInfo
 import love.yinlin.data.music.Playlist
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.parseJsonValue
 import love.yinlin.fs.File
 import love.yinlin.startup.StartupMusicPlayer

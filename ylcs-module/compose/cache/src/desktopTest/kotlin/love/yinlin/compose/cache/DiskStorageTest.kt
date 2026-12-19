@@ -9,7 +9,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeout
 import kotlinx.io.readByteArray
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import love.yinlin.fs.File
 import java.nio.file.Files
 import kotlin.test.Test

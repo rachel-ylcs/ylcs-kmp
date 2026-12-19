@@ -16,7 +16,7 @@ import love.yinlin.compose.ui.input.SecondaryButton
 import love.yinlin.compose.ui.input.TextButton
 import love.yinlin.compose.ui.text.Input
 import love.yinlin.compose.ui.text.InputState
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import kotlin.time.Duration.Companion.milliseconds
 
 @Stable

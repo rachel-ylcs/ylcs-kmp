@@ -9,8 +9,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import love.yinlin.compose.data.CropRegion
 import love.yinlin.compose.data.ImageFormat
 import love.yinlin.compose.data.ImageQuality
-import love.yinlin.extension.catching
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catching
+import love.yinlin.exception.catchingNull
 import java.io.ByteArrayOutputStream
 import androidx.core.graphics.scale
 

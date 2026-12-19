@@ -9,8 +9,8 @@ import love.yinlin.data.music.MusicInfo
 import love.yinlin.data.music.PlatformMusicInfo
 import love.yinlin.data.music.PlatformMusicType
 import love.yinlin.encoding.convert
-import love.yinlin.extension.catchingError
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.catchingError
+import love.yinlin.exception.cleaning
 import love.yinlin.extension.toJsonString
 import love.yinlin.foundation.NetClient
 import love.yinlin.foundation.http.NetHeader

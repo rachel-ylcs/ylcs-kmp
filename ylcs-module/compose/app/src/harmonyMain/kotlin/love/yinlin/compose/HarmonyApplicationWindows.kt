@@ -5,18 +5,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.IntOffset
 import kotlinx.cinterop.ExperimentalForeignApi
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import love.yinlin.extension.catchingError
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.catchingError
+import love.yinlin.exception.cleaning
 import love.yinlin.extension.then
 import love.yinlin.platform.harmony.napi.HarmonyNapi
 import love.yinlin.platform.harmony.napi.ArkValue
-import love.yinlin.platform.harmony.napi.promise
 import kotlin.time.Duration.Companion.seconds
 
 internal class HarmonyApplicationWindows(

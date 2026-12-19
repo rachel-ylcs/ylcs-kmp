@@ -1,7 +1,7 @@
 package love.yinlin.foundation.os.system
 
 import kotlinx.cinterop.*
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 import platform.windows.*
 
 @OptIn(ExperimentalForeignApi::class)

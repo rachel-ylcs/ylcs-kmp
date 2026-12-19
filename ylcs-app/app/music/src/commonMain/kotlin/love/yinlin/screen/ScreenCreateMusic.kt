@@ -37,21 +37,21 @@ import love.yinlin.coroutines.Coroutines
 import love.yinlin.data.MimeType
 import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
-import love.yinlin.extension.DateEx
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 import love.yinlin.extension.then
 import love.yinlin.extension.timeString
 import love.yinlin.extension.toJsonString
 import love.yinlin.foundation.parser.lrc.Lrc
 import love.yinlin.fs.*
 import love.yinlin.startup.StartupMusicPlayer
+import love.yinlin.time.Clock
 import love.yinlin.uri.ImplicitUri
 
 @Stable
 class ScreenCreateMusic : Screen() {
     @Stable
     private class MusicInfoState {
-        val id = InputState(DateEx.CurrentLong.toString(), maxLength = 32, imeAction = ImeAction.Next)
+        val id = InputState(Clock.CurrentLong.toString(), maxLength = 32, imeAction = ImeAction.Next)
         val name = InputState(maxLength = 32, imeAction = ImeAction.Next)
         val author = InputState(app.config.userProfile?.name ?: "", maxLength = 32, imeAction = ImeAction.Next)
         val singer = InputState(maxLength = 32, imeAction = ImeAction.Next)

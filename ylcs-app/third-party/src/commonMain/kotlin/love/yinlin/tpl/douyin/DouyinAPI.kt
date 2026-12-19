@@ -7,10 +7,13 @@ import io.ktor.http.HttpHeaders
 import kotlinx.coroutines.delay
 import kotlinx.serialization.json.JsonObject
 import love.yinlin.data.douyin.*
+import love.yinlin.exception.catching
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.*
 import love.yinlin.foundation.NetClient
 import love.yinlin.foundation.http.NetCookie
 import love.yinlin.foundation.http.NetHeader
+import love.yinlin.time.toLocalDateTime
 import kotlin.time.Duration.Companion.milliseconds
 
 @Stable
@@ -196,7 +199,7 @@ object DouyinAPI {
     } != null
 
     suspend fun generateCookie(): DouyinCookie? = catchingNull {
-        for (attempt in 0 ..< RETRY_COUNT) {
+        for (attempt in 0..<RETRY_COUNT) {
             val session = Session()
 
             // nonce

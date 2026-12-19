@@ -3,7 +3,7 @@ package love.yinlin.coroutines
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.test.runTest
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import java.util.concurrent.CyclicBarrier
 import java.util.concurrent.Executors
 import java.util.concurrent.Future

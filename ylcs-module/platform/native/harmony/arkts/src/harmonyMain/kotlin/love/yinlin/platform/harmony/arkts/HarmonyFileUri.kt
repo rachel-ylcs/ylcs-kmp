@@ -1,6 +1,6 @@
 package love.yinlin.platform.harmony.arkts
 
-import love.yinlin.extension.throwSuppressed
+import love.yinlin.exception.throwSuppressed
 import love.yinlin.platform.harmony.core.HarmonyFileDescriptor
 import love.yinlin.platform.harmony.napi.HarmonyNapi
 

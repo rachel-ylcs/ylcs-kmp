@@ -9,7 +9,7 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import love.yinlin.compose.image.data.GifInfo
 import love.yinlin.compose.image.data.ImageDecodeOptions
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
 

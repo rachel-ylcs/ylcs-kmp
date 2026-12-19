@@ -2,8 +2,8 @@ package love.yinlin.foundation.kv
 
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.SerializationStrategy
-import love.yinlin.extension.catching
-import love.yinlin.extension.catchingDefault
+import love.yinlin.exception.catching
+import love.yinlin.exception.catchingDefault
 import love.yinlin.extension.parseJsonValue
 import love.yinlin.extension.toJsonString
 

@@ -5,9 +5,9 @@ import kotlinx.io.Source
 import kotlinx.io.buffered
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.IOCoroutine
-import love.yinlin.extension.catchingNull
-import love.yinlin.extension.throwAggregationSuppressed
-import love.yinlin.extension.throwSuppressed
+import love.yinlin.exception.catchingNull
+import love.yinlin.exception.throwAggregationSuppressed
+import love.yinlin.exception.throwSuppressed
 import love.yinlin.fs.File
 
 class Sources<S : RawSource>(private val sources: MutableList<S> = []) : AutoCloseable, MutableList<S> by sources {

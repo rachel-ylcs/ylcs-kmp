@@ -4,7 +4,7 @@ import android.media.AudioAttributes
 import android.media.SoundPool
 import androidx.compose.ui.util.fastMap
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.extension.catching
+import love.yinlin.exception.catching
 import love.yinlin.extension.then
 import love.yinlin.fs.File
 

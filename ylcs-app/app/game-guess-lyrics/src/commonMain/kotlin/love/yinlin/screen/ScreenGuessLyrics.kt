@@ -46,7 +46,7 @@ import love.yinlin.cs.url
 import love.yinlin.data.rachel.game.Game
 import love.yinlin.extension.DateEx
 import love.yinlin.extension.cast
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.parseJsonValue
 import love.yinlin.extension.replaceAll
 import love.yinlin.extension.timeString

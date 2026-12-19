@@ -9,7 +9,7 @@ import love.yinlin.compose.image.data.ImageDecodeOptions
 import love.yinlin.compose.image.data.WebpInfo
 import java.nio.ByteBuffer
 import love.yinlin.compose.image.data.PlatformImageAnimation
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 
 internal actual fun ImageDecoder.platformAnimation(): PlatformImageAnimation? = if (this is AndroidSystemWebpDecoder) takePlatformAnimation() else null
 

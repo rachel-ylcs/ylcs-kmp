@@ -3,7 +3,7 @@ package love.yinlin.compose.screen
 import androidx.compose.runtime.saveable.SaveableStateRegistry
 import androidx.lifecycle.ViewModelStore
 import love.yinlin.annotation.CompatibleRachelApi
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import love.yinlin.reflect.metaClassName
 import kotlin.test.Test
 import kotlin.test.assertFalse

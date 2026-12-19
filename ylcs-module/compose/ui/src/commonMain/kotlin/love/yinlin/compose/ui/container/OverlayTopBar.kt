@@ -21,8 +21,8 @@ import love.yinlin.compose.ui.input.Button
 import love.yinlin.compose.ui.text.Text
 import love.yinlin.compose.ui.text.TextIconAdapter
 import love.yinlin.concurrent.Mutex
-import love.yinlin.extension.catching
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.catching
+import love.yinlin.exception.cleaning
 
 @Stable
 sealed interface OverlayAction {

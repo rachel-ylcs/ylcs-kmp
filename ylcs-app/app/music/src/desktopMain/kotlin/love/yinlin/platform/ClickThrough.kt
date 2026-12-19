@@ -1,6 +1,6 @@
 package love.yinlin.platform
 
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import love.yinlin.platform.ffi.*
 
 private object WindowsNativeWindow {

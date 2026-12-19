@@ -1,7 +1,7 @@
 package love.yinlin.fs
 
 import android.system.Os
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 import love.yinlin.foundation.PlatformContext
 
 actual object PlatformFileSystem {

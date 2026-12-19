@@ -6,6 +6,7 @@ import love.yinlin.extension.DateEx
 import love.yinlin.extension.makeObject
 import love.yinlin.extension.toJsonString
 import love.yinlin.foundation.cryptography.MD5
+import love.yinlin.time.Clock
 
 @Stable
 object BilibiliEncoder {
@@ -35,7 +36,7 @@ object BilibiliEncoder {
     }
 
     internal fun signWbi(params: Map<String, String>, visitor: BilibiliVisitor): String {
-        val timestamp = (DateEx.CurrentLong + visitor.serverTimeOffset) / 1000L
+        val timestamp = (Clock.CurrentLong + visitor.serverTimeOffset) / 1000L
         val keys = visitor.imgKey + visitor.subKey
         val mixinKey = buildString(32) {
             for (index in TABLE.take(32)) append(keys[index])

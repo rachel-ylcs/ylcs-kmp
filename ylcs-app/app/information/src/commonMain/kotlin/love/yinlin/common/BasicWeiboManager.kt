@@ -23,7 +23,7 @@ import love.yinlin.data.information.UnifiedUserInfo
 import love.yinlin.data.weibo.Weibo
 import love.yinlin.data.weibo.WeiboData
 import love.yinlin.data.weibo.WeiboMedia
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 import love.yinlin.screen.ScreenWebpage
 import love.yinlin.screen.ScreenWeiboDetails
 import love.yinlin.screen.ScreenWeiboUser

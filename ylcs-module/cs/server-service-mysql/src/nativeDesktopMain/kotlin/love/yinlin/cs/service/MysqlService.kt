@@ -8,8 +8,8 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import love.yinlin.cs.APIScope
 import love.yinlin.cs.ServerService
-import love.yinlin.extension.catchingNull
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.catchingNull
+import love.yinlin.exception.cleaning
 import love.yinlin.extension.to
 import org.intellij.lang.annotations.Language
 import kotlin.time.Duration.Companion.milliseconds

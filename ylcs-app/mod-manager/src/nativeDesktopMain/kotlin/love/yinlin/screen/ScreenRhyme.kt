@@ -63,6 +63,7 @@ import love.yinlin.data.music.MusicInfo
 import love.yinlin.data.music.RhymeAction
 import love.yinlin.data.music.RhymeLine
 import love.yinlin.data.music.RhymeLyricsConfig
+import love.yinlin.exception.catchingError
 import love.yinlin.extension.*
 import love.yinlin.fs.*
 import love.yinlin.mod_manager.resources.Res
@@ -152,7 +153,8 @@ class ScreenRhyme(private val path: String?) : Screen() {
             catchingError {
                 val [musicName, musicConfig] = Coroutines.io {
                     path?.let {
-                        val musicInfo = File(it, ModResourceType.Config.filename).readText()!!.parseJsonValue<MusicInfo>()
+                        val musicInfo =
+                            File(it, ModResourceType.Config.filename).readText()!!.parseJsonValue<MusicInfo>()
                         val rhymePath = File(it, ModResourceType.Rhyme.filename)
                         val newConfig = RhymeLyricsConfig(
                             id = musicInfo.id,

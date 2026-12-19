@@ -9,8 +9,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
-import love.yinlin.extension.catching
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.catching
+import love.yinlin.exception.cleaning
 import love.yinlin.extension.then
 
 abstract class ComposeActivity : ComponentActivity() {

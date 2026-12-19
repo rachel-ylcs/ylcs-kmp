@@ -17,7 +17,7 @@ import love.yinlin.compose.bold
 import love.yinlin.compose.ui.text.FastCenterText
 import love.yinlin.compose.ui.text.SimpleEllipsisText
 import love.yinlin.data.music.RhymeLyricsConfig
-import love.yinlin.extension.catchingDefault
+import love.yinlin.exception.catchingDefault
 import love.yinlin.extension.parseJsonValue
 import love.yinlin.fs.File
 

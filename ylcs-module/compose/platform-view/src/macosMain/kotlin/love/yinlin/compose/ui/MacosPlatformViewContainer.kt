@@ -5,7 +5,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.window.NativeWindowContext
 import kotlinx.cinterop.*
-import love.yinlin.extension.throwClean
+import love.yinlin.exception.throwClean
 import platform.AppKit.NSView
 import platform.AppKit.NSWindow
 import platform.AppKit.NSWindowBelow

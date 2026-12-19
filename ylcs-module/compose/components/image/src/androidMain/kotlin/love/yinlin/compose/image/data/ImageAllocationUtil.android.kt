@@ -3,7 +3,7 @@ package love.yinlin.compose.image.data
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 
 internal actual fun ImageBitmap.allocationBytes(): Long {
     val bitmap = asAndroidBitmap()

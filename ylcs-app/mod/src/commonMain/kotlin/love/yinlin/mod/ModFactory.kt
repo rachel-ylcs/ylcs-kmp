@@ -12,6 +12,7 @@ import love.yinlin.data.mod.ModMetadata
 import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
 import love.yinlin.encoding.convert
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.*
 import love.yinlin.fs.*
 import kotlin.random.Random

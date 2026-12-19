@@ -2,8 +2,8 @@
 package love.yinlin.media
 
 import kotlinx.cinterop.*
-import love.yinlin.extension.catching
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catching
+import love.yinlin.exception.catchingError
 import platform.AVFAudio.*
 import platform.Foundation.*
 

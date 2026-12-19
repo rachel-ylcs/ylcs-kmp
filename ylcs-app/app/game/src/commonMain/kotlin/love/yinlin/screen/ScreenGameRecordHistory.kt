@@ -41,7 +41,7 @@ import love.yinlin.cs.*
 import love.yinlin.data.rachel.game.GameRecordWithName
 import love.yinlin.data.rachel.game.GameResult
 import love.yinlin.extension.Array
-import love.yinlin.extension.catchingDefault
+import love.yinlin.exception.catchingDefault
 import love.yinlin.extension.makeArray
 import love.yinlin.extension.to
 

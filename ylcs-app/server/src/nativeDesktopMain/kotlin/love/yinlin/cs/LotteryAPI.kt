@@ -17,6 +17,7 @@ import love.yinlin.data.rachel.lottery.LotteryProof
 import love.yinlin.data.rachel.profile.UserPrivilege
 import love.yinlin.extension.*
 import love.yinlin.foundation.cryptography.SecureEntropy
+import love.yinlin.time.Clock
 
 private suspend fun <T> ServerScope.lotteryAdmin(token: String, block: suspend QueryExecutor.(Int) -> T): T {
     val uid = AN.throwExpireToken(token)
@@ -62,7 +63,7 @@ private suspend fun ServerScope.finalizeLottery(token: String, id: Long, target:
     if (state == target) return@lotteryAdmin row.lotteryFinalization(state)
     if (state != LotteryState.OPEN) throw FailureException("抽奖活动已结束")
 
-    val closedAt = DateEx.CurrentLong
+    val closedAt = Clock.CurrentLong
     val participants = lotteryParticipants(id)
     val privateSeed = row["private_seed"].String
     val sealedHash = LotteryProof.sealedHash(id, row["commitment"].String, target, closedAt, participants)
@@ -94,7 +95,7 @@ fun ServerScope.lotteryAPI() {
                 id = id,
                 rules = row.lotteryRules(),
                 createdAt = row["created_at"].Long,
-                serverTime = DateEx.CurrentLong,
+                serverTime = Clock.CurrentLong,
                 algorithm = row["algorithm"].Int,
                 publicSeed = row["public_seed"].String,
                 rulesHash = row["rules_hash"].String,
@@ -108,7 +109,7 @@ fun ServerScope.lotteryAPI() {
 
     ApiLotteryPublish.response { token, rules ->
         val published = lotteryAdmin(token) { uid ->
-            val now = DateEx.CurrentLong
+            val now = Clock.CurrentLong
             if (!rules.isValid) throw FailureException("抽奖配置无效")
             if (rules.deadline <= now) throw FailureException("报名截止时间必须晚于当前时间")
 
@@ -136,7 +137,7 @@ fun ServerScope.lotteryAPI() {
         val uid = AN.throwExpireToken(token)
         mysql.throwTransaction { transaction ->
             val row = transaction.lotteryRow(id)
-            val now = DateEx.CurrentLong
+            val now = Clock.CurrentLong
             if (row.lotteryState() != LotteryState.OPEN) throw FailureException("抽奖活动已结束")
             if (now >= row["deadline"].Long) throw FailureException("抽奖报名已截止")
             val inserted = transaction.throwInsertSQLDuplicateKey(

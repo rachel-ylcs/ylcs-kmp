@@ -3,7 +3,7 @@ package love.yinlin.compose
 import androidx.compose.runtime.*
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.window.openNativeWindow
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import org.jetbrains.skiko.window.NativeWindowEvent
 import org.jetbrains.skiko.window.NativeWindowScope
 

@@ -1,7 +1,7 @@
 package love.yinlin.foundation.compression
 
 import love.yinlin.encoding.convert
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.util.zip.Deflater

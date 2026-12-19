@@ -9,8 +9,8 @@ import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
-import love.yinlin.extension.catchingError
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.catchingError
+import love.yinlin.exception.cleaning
 import kotlin.uuid.Uuid
 
 internal class OverlayPermissionRequest(activity: ComponentActivity, onResult: (Boolean?) -> Unit) : LifecycleEventObserver {

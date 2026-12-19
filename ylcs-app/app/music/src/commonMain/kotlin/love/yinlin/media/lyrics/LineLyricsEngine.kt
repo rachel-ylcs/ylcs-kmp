@@ -14,7 +14,7 @@ import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
 import love.yinlin.compose.ui.text.FastCenterText
 import love.yinlin.compose.ui.text.SimpleEllipsisText
-import love.yinlin.extension.catchingDefault
+import love.yinlin.exception.catchingDefault
 import love.yinlin.foundation.parser.lrc.Lrc
 import love.yinlin.fs.File
 

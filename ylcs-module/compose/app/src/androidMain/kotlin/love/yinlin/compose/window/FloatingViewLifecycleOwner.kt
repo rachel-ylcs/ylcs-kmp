@@ -17,7 +17,7 @@ import androidx.lifecycle.viewmodel.MutableCreationExtras
 import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 
 internal class FloatingViewLifecycleOwner(context: Context) : SavedStateRegistryOwner, ViewModelStoreOwner, HasDefaultViewModelProviderFactory {
     override val lifecycle = LifecycleRegistry(this)

@@ -20,9 +20,9 @@ import love.yinlin.compose.ui.image.ColorIcon
 import love.yinlin.compose.ui.rememberPlatformViewState
 import love.yinlin.compose.ui.text.Text
 import love.yinlin.extension.cast
-import love.yinlin.extension.catchingError
-import love.yinlin.extension.catchingNull
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.catchingError
+import love.yinlin.exception.catchingNull
+import love.yinlin.exception.cleaning
 import love.yinlin.extension.createElement
 import org.w3c.dom.HTMLCanvasElement
 import org.w3c.dom.HTMLDivElement

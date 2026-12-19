@@ -10,9 +10,9 @@ import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.await
 import kotlinx.coroutines.cancel
 import love.yinlin.extension.BaseLazyReference
-import love.yinlin.extension.catchingDefault
-import love.yinlin.extension.cleaning
-import love.yinlin.extension.throwSuppressed
+import love.yinlin.exception.catchingDefault
+import love.yinlin.exception.cleaning
+import love.yinlin.exception.throwSuppressed
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.uri.ImplicitUri
 import love.yinlin.uri.Uri

@@ -23,7 +23,7 @@ import love.yinlin.compose.ui.layout.HorizontalDivider
 import love.yinlin.compose.ui.node.condition
 import love.yinlin.compose.ui.text.SimpleEllipsisText
 import love.yinlin.compose.ui.text.Text
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 
 internal val LocalSettingsThemeColor = localComposition<Color>()
 

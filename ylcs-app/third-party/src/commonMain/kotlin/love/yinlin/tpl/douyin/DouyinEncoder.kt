@@ -5,6 +5,7 @@ import io.ktor.http.encodeURLParameter
 import love.yinlin.concurrent.Mutex
 import love.yinlin.data.douyin.DouyinParameters
 import love.yinlin.extension.DateEx
+import love.yinlin.time.Clock
 
 @Stable
 object DouyinEncoder {
@@ -42,7 +43,7 @@ object DouyinEncoder {
     /** `s_v_web_id`（即 query 里的 fp / verifyFp）。 */
     fun buildFingerprint(): String {
         val base36 = buildString {
-            var current = DateEx.CurrentLong
+            var current = Clock.CurrentLong
             while (current > 0) {
                 append(BASE36_DIGITS[(current % 36).toInt()])
                 current /= 36

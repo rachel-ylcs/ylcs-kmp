@@ -29,7 +29,7 @@ import love.yinlin.compose.ui.icon.Icons
 import love.yinlin.compose.ui.image.Icon
 import love.yinlin.compose.ui.layout.PaginationStaggeredGrid
 import love.yinlin.compose.ui.node.condition
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 
 @Stable
 class ScreenInformation : BasicScreen() {

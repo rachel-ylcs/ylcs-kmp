@@ -24,7 +24,7 @@ import love.yinlin.compose.extension.rememberDerivedState
 import love.yinlin.compose.extension.rememberFalse
 import love.yinlin.compose.ui.icon.Icons
 import love.yinlin.compose.ui.layout.MeasurePolicies
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 
 /**
  * 输入框装饰

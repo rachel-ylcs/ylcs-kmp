@@ -2,7 +2,7 @@ package love.yinlin.compose.ui
 
 import kotlinx.coroutines.*
 import love.yinlin.coroutines.mainImmediateContext
-import love.yinlin.extension.throwSuppressed
+import love.yinlin.exception.throwSuppressed
 
 internal class PlatformViewBinding<V : Any, P : Any>(private val state: BasicPlatformViewState<V, P>, parameters: P) {
     var view: V? = null

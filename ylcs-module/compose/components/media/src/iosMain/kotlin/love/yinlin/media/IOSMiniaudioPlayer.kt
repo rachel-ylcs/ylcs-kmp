@@ -3,7 +3,7 @@ package love.yinlin.media
 
 import kotlinx.coroutines.launch
 import love.yinlin.coroutines.mainImmediateContext
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 import platform.AVFAudio.*
 import platform.Foundation.*
 import platform.UIKit.UIApplicationDidEnterBackgroundNotification

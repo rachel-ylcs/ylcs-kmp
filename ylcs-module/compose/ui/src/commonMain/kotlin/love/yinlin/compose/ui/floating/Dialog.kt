@@ -24,7 +24,7 @@ import love.yinlin.compose.Theme
 import love.yinlin.compose.ui.container.Surface
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.SyncFuture
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 
 @Stable
 abstract class Dialog<R : Any> : Floating<Unit>() {

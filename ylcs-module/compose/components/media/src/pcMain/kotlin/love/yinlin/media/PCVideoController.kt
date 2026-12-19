@@ -14,8 +14,8 @@ import love.yinlin.compose.ui.media.VideoController
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.mainContext
 import love.yinlin.coroutines.ioContext
-import love.yinlin.extension.catchingError
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.catchingError
+import love.yinlin.exception.cleaning
 import org.jetbrains.skia.*
 
 @Stable

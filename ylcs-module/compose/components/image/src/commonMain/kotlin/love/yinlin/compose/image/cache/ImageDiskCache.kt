@@ -5,7 +5,7 @@ import love.yinlin.compose.cache.DiskPolicy
 import love.yinlin.compose.cache.FileDiskStorage
 import love.yinlin.compose.image.data.ImageInputData
 import love.yinlin.compose.image.data.ImageOrigin
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 import love.yinlin.fs.File
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian

@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.ImageBitmap
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 import love.yinlin.extension.then
 
 /**

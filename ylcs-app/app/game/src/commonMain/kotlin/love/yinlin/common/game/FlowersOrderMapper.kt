@@ -46,7 +46,7 @@ import love.yinlin.data.rachel.game.info.FOInfo
 import love.yinlin.data.rachel.game.info.FOType
 import love.yinlin.extension.Int
 import love.yinlin.extension.String
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.json
 import love.yinlin.extension.then
 import love.yinlin.extension.to

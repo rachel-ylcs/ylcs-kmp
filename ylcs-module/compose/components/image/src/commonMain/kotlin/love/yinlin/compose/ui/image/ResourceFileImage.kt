@@ -7,7 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import love.yinlin.compose.image.data.ImageOptions
 import love.yinlin.compose.image.input.ImageSource
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 
 @Composable
 fun ResourceFileImage(

@@ -2,7 +2,7 @@ package love.yinlin.tpl.bilibili
 
 import love.yinlin.compose.ui.text.*
 import love.yinlin.data.bilibili.BilibiliRichNode
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.parseJsonValue
 
 fun bilibiliRichTextToRichString(richText: String): RichString = buildRichString {

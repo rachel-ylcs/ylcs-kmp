@@ -23,8 +23,8 @@ import kotlinx.coroutines.delay
 import love.yinlin.compose.extension.rememberDerivedState
 import love.yinlin.compose.ui.window.DragArea
 import love.yinlin.extension.BaseLazyReference
-import love.yinlin.extension.catchingDefault
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.catchingDefault
+import love.yinlin.exception.cleaning
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.uri.ImplicitUri
 import love.yinlin.uri.RegularUri

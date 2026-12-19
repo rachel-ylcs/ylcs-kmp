@@ -1,8 +1,8 @@
 package love.yinlin.tpl
 
 import kotlinx.coroutines.test.runTest
-import love.yinlin.extension.catchingError
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingError
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.toJsonString
 import kotlin.properties.ReadOnlyProperty
 import kotlin.reflect.KClass

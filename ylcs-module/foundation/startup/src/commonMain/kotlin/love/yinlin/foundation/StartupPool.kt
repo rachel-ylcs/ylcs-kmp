@@ -12,9 +12,9 @@ import love.yinlin.concurrent.Mutex
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.cpuContext
 import love.yinlin.coroutines.mainContext
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 import love.yinlin.extension.then
-import love.yinlin.extension.throwing
+import love.yinlin.exception.throwing
 import kotlin.reflect.KProperty
 import kotlin.uuid.Uuid
 

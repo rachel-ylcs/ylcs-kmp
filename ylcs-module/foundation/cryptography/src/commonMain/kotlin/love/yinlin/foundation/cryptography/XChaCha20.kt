@@ -1,7 +1,7 @@
 package love.yinlin.foundation.cryptography
 
 import love.yinlin.encoding.convert
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 

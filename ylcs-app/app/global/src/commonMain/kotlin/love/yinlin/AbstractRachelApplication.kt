@@ -13,13 +13,14 @@ import love.yinlin.compose.image.data.ImageConfiguration
 import love.yinlin.compose.screen.DeepLink
 import love.yinlin.cs.ClientEngine
 import love.yinlin.extension.DateEx
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.foundation.StartupID
 import love.yinlin.fs.File
 import love.yinlin.fs.PlatformFileSystem
 import love.yinlin.platform.Platform
 import love.yinlin.startup.*
+import love.yinlin.time.Clock
 import org.jetbrains.compose.resources.FontResource
 
 @Stable
@@ -83,12 +84,12 @@ abstract class AbstractRachelApplication(context: PlatformContext) : PlatformApp
     }
 
     suspend inline fun createTempFile(filename: String? = null, crossinline block: suspend (Sink) -> Boolean): File? = catchingNull {
-        val name = filename ?: DateEx.CurrentLong.toString()
+        val name = filename ?: Clock.CurrentLong.toString()
         File(cachePath, name).apply { write { require(block(it)) } }
     }
 
     suspend fun createTempFolder(filename: String? = null): File? = catchingNull {
-        val name = filename ?: DateEx.CurrentLong.toString()
+        val name = filename ?: Clock.CurrentLong.toString()
         File(cachePath, name).apply { mkdir() }
     }
 }

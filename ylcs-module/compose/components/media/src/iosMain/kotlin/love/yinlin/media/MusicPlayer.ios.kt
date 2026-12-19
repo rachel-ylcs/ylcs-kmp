@@ -9,7 +9,7 @@ import kotlinx.coroutines.launch
 import love.yinlin.compose.data.media.MediaPlayMode
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.mainImmediateContext
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 import love.yinlin.foundation.PlatformContext
 import platform.Foundation.*
 import platform.MediaPlayer.*

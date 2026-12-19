@@ -12,10 +12,10 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.extension.BaseLazyReference
-import love.yinlin.extension.catchingDefault
-import love.yinlin.extension.cleaning
-import love.yinlin.extension.throwClean
-import love.yinlin.extension.throwSuppressed
+import love.yinlin.exception.catchingDefault
+import love.yinlin.exception.cleaning
+import love.yinlin.exception.throwClean
+import love.yinlin.exception.throwSuppressed
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.platform.harmony.arkts.moveAbilityToBackground
 import love.yinlin.platform.harmony.arkts.initNativeResourceManager

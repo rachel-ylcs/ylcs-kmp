@@ -7,10 +7,8 @@ import love.yinlin.compose.data.media.MediaPlayMode
 import love.yinlin.concurrent.atomic
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.mainImmediateContext
-import love.yinlin.extension.catchingError
-import love.yinlin.extension.enumNext
+import love.yinlin.exception.catchingError
 import love.yinlin.foundation.PlatformContext
-import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.platform.harmony.core.HarmonyAVPlayer.AudioUsage
 import kotlin.time.TimeSource
 import kotlin.time.Duration.Companion.milliseconds
@@ -20,9 +18,6 @@ internal class HarmonyMusicPlayer(fetcher: MediaMetadataFetcher) : CommonMusicPl
     private val released = atomic(false)
     private var lastNotification = TimeSource.Monotonic.markNow()
     private var notifiedPosition = -1L
-    private var transitioning = false
-
-    private var avSession: HarmonyAVSession? = null
 
     private val playback = HarmonyPlayback(
         scope = scope,
@@ -39,27 +34,6 @@ internal class HarmonyMusicPlayer(fetcher: MediaMetadataFetcher) : CommonMusicPl
         }
     }
 
-    override suspend fun bind(context: PlatformContextProvider) = Coroutines.mainImmediate {
-        if (released.value) return@mainImmediate
-        val previous = avSession
-        avSession = null
-        previous?.release()
-
-        val session = HarmonyAVSession.create(
-            scope = scope,
-            context = context,
-            onPlay = ::play,
-            onPause = ::pause,
-            onStop = ::stop,
-            onNext = ::gotoNext,
-            onPrevious = ::gotoPrevious,
-            onSeek = ::seekTo,
-            onLoopMode = ::switchLoopMode,
-        ) ?: return@mainImmediate
-        avSession = session
-        syncSession(isPlaying)
-    }
-
     override suspend fun play() = Coroutines.mainImmediate {
         if (!released.value && isInit && isReady) playback.play()
     }
@@ -74,10 +48,8 @@ internal class HarmonyMusicPlayer(fetcher: MediaMetadataFetcher) : CommonMusicPl
 
     override suspend fun innerStop() = Coroutines.mainImmediate {
         if (!released.value) {
-            transitioning = false
             playback.stop()
             currentId = null
-            avSession?.onStopped()
         }
     }
 
@@ -86,49 +58,16 @@ internal class HarmonyMusicPlayer(fetcher: MediaMetadataFetcher) : CommonMusicPl
         val id = musicList.getOrNull(currentIndex) ?: return@mainImmediate false
         notifiedPosition = -1L
         error = null
-        transitioning = playing
 
         val failure = catchingError { playback.load(path, playing) }
-        transitioning = false
         if (failure != null) {
             error = failure
             return@mainImmediate false
         }
 
         currentId = id
-        syncSession(playing)
         listener?.onMusicChanged(id)
         true
-    }
-
-    private fun syncSession(
-        playing: Boolean = isPlaying,
-        withTrack: Boolean = true,
-        transitioning: Boolean = false,
-    ) {
-        val session = avSession ?: return
-        if (withTrack) {
-            val id = currentId ?: return
-            session.onTrackChanged(
-                id = id,
-                metadata = fetcher.extractMetadata(id),
-                coverUri = fetcher.extractCoverUri(id),
-                lyricUri = fetcher.extractLyricUri(id),
-                duration = duration,
-            )
-        }
-        session.onPlaybackChanged(
-            isPlaying = playing,
-            position = position,
-            duration = duration,
-            playMode = playMode,
-            transitioning = transitioning,
-        )
-    }
-
-    private suspend fun switchLoopMode() {
-        updatePlayMode(enumNext(playMode))
-        syncSession(withTrack = false)
     }
 
     private fun synchronize(state: HarmonyPlaybackState) {
@@ -139,8 +78,6 @@ internal class HarmonyMusicPlayer(fetcher: MediaMetadataFetcher) : CommonMusicPl
         duration = state.duration
 
         if (state.error != null) error = state.error
-
-        syncSession(withTrack = false, transitioning = transitioning)
 
         if (position != notifiedPosition &&
             (playbackChanged || position == duration || lastNotification.elapsedNow() >= fetcher.interval.coerceAtLeast(1L).milliseconds)) {
@@ -164,8 +101,6 @@ internal class HarmonyMusicPlayer(fetcher: MediaMetadataFetcher) : CommonMusicPl
         if (!released.compareAndSet(expect = false, update = true)) return
 
         Coroutines.dispatchUI {
-            avSession?.release()
-            avSession = null
             playback.close()
             scope.cancel()
             musicList.clear()

@@ -4,15 +4,16 @@ import love.yinlin.cs.APIFile
 import love.yinlin.cs.EmptyAPIFile
 import love.yinlin.cs.FailureException
 import love.yinlin.extension.DateEx
-import love.yinlin.extension.catching
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.catching
+import love.yinlin.exception.cleaning
 import love.yinlin.extension.toJsonString
 import love.yinlin.fs.File
+import love.yinlin.time.Clock
 
 // 九宫格图片上传
 class NineGridProcessor(pics: APIFile?) {
     val sourcePics: APIFile = pics ?: EmptyAPIFile
-    val actualPics: List<String> = if (sourcePics.files.size > 9) error("NineGrid invalid num") else List(sourcePics.files.size) { DateEx.uniqueTimeId(it) }
+    val actualPics: List<String> = if (sourcePics.files.size > 9) error("NineGrid invalid num") else List(sourcePics.files.size) { Clock.uniqueId(it) }
     val jsonString: String = actualPics.toJsonString()
 }
 

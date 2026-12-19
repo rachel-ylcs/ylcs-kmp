@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.layer.GraphicsLayer
 import love.yinlin.compose.graphics.LayerEffectFilters
 import love.yinlin.compose.graphics.ShaderLayerEffect
 import love.yinlin.compose.graphics.ShaderProgram
-import love.yinlin.extension.catchingDefault
+import love.yinlin.exception.catchingDefault
 import org.intellij.lang.annotations.Language
 
 internal class BackdropEffect(private val grainSource: BlurGrain) {

@@ -20,7 +20,7 @@ import love.yinlin.compose.ui.input.SecondaryButton
 import love.yinlin.compose.ui.input.TextButton
 import love.yinlin.compose.ui.text.Input
 import love.yinlin.compose.ui.text.InputState
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 
 @Stable
 internal class PolicyLabScreen(routes: GalleryRoutes) : GalleryScreen(routes, GallerySection.Policies) {

@@ -22,7 +22,7 @@ import love.yinlin.compose.ui.node.DropResult
 import love.yinlin.compose.ui.node.dragDrop
 import love.yinlin.compose.ui.text.Text
 import love.yinlin.data.MimeType
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 import love.yinlin.extension.then
 import love.yinlin.mod.ModFactory
 import love.yinlin.startup.StartupMusicPlayer

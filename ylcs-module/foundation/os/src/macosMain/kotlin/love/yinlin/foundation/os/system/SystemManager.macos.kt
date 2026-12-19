@@ -3,7 +3,7 @@ package love.yinlin.foundation.os.system
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.pointed
 import kotlinx.cinterop.toKString
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 import platform.Foundation.NSProcessInfo
 import platform.posix.geteuid
 import platform.posix.getpwuid

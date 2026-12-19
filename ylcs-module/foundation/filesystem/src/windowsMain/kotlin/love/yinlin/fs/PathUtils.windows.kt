@@ -7,10 +7,10 @@ import kotlinx.io.bytestring.buildByteString
 import love.yinlin.encoding.convert
 import love.yinlin.extension.merge64
 import love.yinlin.extension.then
-import love.yinlin.extension.toLocalDateTime
-import love.yinlin.extension.toLong
 import love.yinlin.extension.uint1
 import love.yinlin.extension.uint2
+import love.yinlin.time.toLocalDateTime
+import love.yinlin.time.toLong
 import platform.posix.wmemcpy
 import platform.windows.*
 import platform.windows.interop.LINKFILE_HEADER

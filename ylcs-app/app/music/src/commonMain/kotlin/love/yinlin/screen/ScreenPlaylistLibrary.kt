@@ -53,8 +53,8 @@ import love.yinlin.data.music.MusicInfo
 import love.yinlin.data.music.MusicPlaylist
 import love.yinlin.data.music.Playlist
 import love.yinlin.extension.Object
-import love.yinlin.extension.catchingError
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingError
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.moveItem
 import love.yinlin.extension.parseJsonValue
 import love.yinlin.extension.replaceAll

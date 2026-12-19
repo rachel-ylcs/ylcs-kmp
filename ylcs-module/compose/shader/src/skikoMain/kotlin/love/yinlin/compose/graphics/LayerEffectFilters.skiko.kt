@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.skiaImageFilter
 import androidx.compose.ui.graphics.skiaShader
 import androidx.compose.ui.graphics.toArgb
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import org.jetbrains.skia.BlendMode
 import org.jetbrains.skia.ColorFilter
 import org.jetbrains.skia.ColorMatrix

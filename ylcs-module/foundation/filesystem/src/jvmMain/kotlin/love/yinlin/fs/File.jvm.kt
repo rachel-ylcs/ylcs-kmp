@@ -8,7 +8,7 @@ import kotlinx.io.asSource
 import kotlinx.io.files.FileMetadata
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.IOCoroutine
-import love.yinlin.extension.catching
+import love.yinlin.exception.catching
 import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.nio.file.Files

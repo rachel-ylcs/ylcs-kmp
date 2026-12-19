@@ -2,6 +2,7 @@ package love.yinlin.tpl.douyin.vm
 
 import love.yinlin.extension.DateEx
 import love.yinlin.reflect.metaSimpleClassName
+import love.yinlin.time.Clock
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -17,7 +18,7 @@ import kotlin.random.Random
  */
 class BrowserEnv(
     private val userAgent: String,
-    private val clock: () -> Long = { DateEx.CurrentLong }, // 时间源（毫秒时间戳）
+    private val clock: () -> Long = { Clock.CurrentLong }, // 时间源（毫秒时间戳）
     private val random: () -> Double = { Random.nextDouble() }, // 随机源
 ) : HostEnv {
     private val noop = HostFn("noop") { _, _ -> null }

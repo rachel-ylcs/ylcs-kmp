@@ -21,7 +21,7 @@ import androidx.compose.ui.util.lerp
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 
 data object Ripple : IndicationNodeFactory {
     const val PRESSED_ALPHA = 0.15f

@@ -67,8 +67,8 @@ import love.yinlin.compose.window.rememberOffScreenWindowState
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.cpuContext
 import love.yinlin.coroutines.waitContext
-import love.yinlin.extension.catchingError
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.catchingError
+import love.yinlin.exception.cleaning
 import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.roundToInt

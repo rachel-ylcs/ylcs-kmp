@@ -3,7 +3,7 @@ package love.yinlin.compose
 import android.app.Application
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 
 abstract class ComposeApplication : Application() {
     abstract fun buildInstance(): PlatformApplication<*>

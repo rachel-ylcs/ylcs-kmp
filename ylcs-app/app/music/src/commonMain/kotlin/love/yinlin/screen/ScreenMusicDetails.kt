@@ -65,6 +65,9 @@ import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
 import love.yinlin.data.rachel.song.Song
 import love.yinlin.data.rachel.song.SongComment
+import love.yinlin.exception.catching
+import love.yinlin.exception.catchingError
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.*
 import love.yinlin.foundation.parser.lrc.Lrc
 import love.yinlin.fs.*
@@ -769,7 +772,9 @@ class ScreenMusicDetails(private val sid: String) : Screen() {
                         ++modifyFlag
                         // 写入文件
                         launch {
-                            catching { newInfo.path(app.modPath, ModResourceType.Config).writeText(newInfo.toJsonString()) }
+                            catching {
+                                newInfo.path(app.modPath, ModResourceType.Config).writeText(newInfo.toJsonString())
+                            }
                         }
                         // 关闭 sheet
                         close()

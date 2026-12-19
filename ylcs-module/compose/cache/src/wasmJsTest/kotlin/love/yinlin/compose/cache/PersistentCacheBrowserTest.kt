@@ -4,7 +4,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.io.readString
 import kotlinx.io.writeString
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import love.yinlin.fs.File
 import kotlin.random.Random
 import kotlin.test.Test

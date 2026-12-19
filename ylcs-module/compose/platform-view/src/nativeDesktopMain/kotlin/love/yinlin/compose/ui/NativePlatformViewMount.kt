@@ -3,7 +3,7 @@ package love.yinlin.compose.ui
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.viewinterop.NativeInteropView
-import love.yinlin.extension.throwSuppressed
+import love.yinlin.exception.throwSuppressed
 
 @OptIn(ExperimentalComposeUiApi::class)
 internal class NativePlatformViewMount<V : Any, P : Any>(private val slot: PlatformViewSlot<V, P>) : NativeInteropView {

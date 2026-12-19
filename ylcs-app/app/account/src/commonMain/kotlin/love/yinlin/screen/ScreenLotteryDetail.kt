@@ -137,7 +137,7 @@ class ScreenLotteryDetail(private val id: Long) : Screen() {
             }
         }
         if (state == LotteryState.DRAWN && joined) {
-            val prize = current.finalization?.winners?.firstOrNull { it.uid == profile?.uid }
+            val prize = current.finalization?.winners?.firstOrNull { it.uid == profile.uid }
             Text(if (prize == null) "你未中奖" else "你获得了 ${current.rules.prizes.getOrNull(prize.prizeIndex)?.name.orEmpty()}")
         }
     }

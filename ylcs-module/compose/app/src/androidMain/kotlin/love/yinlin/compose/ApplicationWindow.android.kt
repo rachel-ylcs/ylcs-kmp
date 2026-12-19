@@ -3,7 +3,7 @@ package love.yinlin.compose
 import android.provider.Settings
 import androidx.compose.runtime.*
 import love.yinlin.compose.window.FloatingView
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 
 /**
  * 创建应用管理的 Android 悬浮窗，自动请求悬浮窗权限并在窗口关闭时注销请求、释放 View。

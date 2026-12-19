@@ -2,18 +2,19 @@ package love.yinlin.cs.user
 
 import kotlinx.cinterop.*
 import love.yinlin.extension.DateEx
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.enumMap
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 import love.yinlin.platform.Platform
+import love.yinlin.time.Clock
 
 @OptIn(ExperimentalForeignApi::class)
 data class Token(
     val uid: Int,
     val platform: Platform,
     val magic: Int = MAGIC,
-    val timestamp: Long = DateEx.CurrentLong
+    val timestamp: Long = Clock.CurrentLong
 ) {
     companion object {
         const val MAGIC = 19911211

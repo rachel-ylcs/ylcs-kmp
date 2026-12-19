@@ -6,9 +6,12 @@ import io.ktor.http.fromHttpToGmtDate
 import kotlinx.coroutines.delay
 import kotlinx.serialization.json.JsonObject
 import love.yinlin.data.bilibili.*
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.*
 import love.yinlin.foundation.NetClient
 import love.yinlin.foundation.http.NetHeader
+import love.yinlin.time.Clock
+import love.yinlin.time.toLocalDateTime
 import kotlin.time.Duration.Companion.milliseconds
 
 @Stable
@@ -362,7 +365,7 @@ object BilibiliAPI {
 
     private suspend fun generateVisitor(): BilibiliVisitor? {
         val cached = visitor
-        if (cached != null && DateEx.CurrentLong < visitorExpireAt) return cached
+        if (cached != null && Clock.CurrentLong < visitorExpireAt) return cached
 
         return NetClient.Common.request<JsonObject, BilibiliVisitor>({
             url = BilibiliUrl.NAV
@@ -372,10 +375,10 @@ object BilibiliAPI {
             val imgKey = wbi["img_url"].String.substringBefore('?').substringAfterLast('/').substringBeforeLast('.')
             val subKey = wbi["sub_url"].String.substringBefore('?').substringAfterLast('/').substringBeforeLast('.')
             // 本地时钟可能不准，用响应头 Date 校正
-            val serverTime = headers[HttpHeaders.Date]?.fromHttpToGmtDate()?.timestamp ?: DateEx.CurrentLong
-            BilibiliVisitor(imgKey, subKey, serverTime - DateEx.CurrentLong).also {
+            val serverTime = headers[HttpHeaders.Date]?.fromHttpToGmtDate()?.timestamp ?: Clock.CurrentLong
+            BilibiliVisitor(imgKey, subKey, serverTime - Clock.CurrentLong).also {
                 visitor = it
-                visitorExpireAt = DateEx.CurrentLong + VISITOR_TTL
+                visitorExpireAt = Clock.CurrentLong + VISITOR_TTL
             }
         }
     }

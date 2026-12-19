@@ -1,8 +1,8 @@
 package love.yinlin.foundation.os.battery
 
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.extension.catchingDefault
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.catchingDefault
+import love.yinlin.exception.cleaning
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.platform.Platform
 import love.yinlin.platform.ffi.*

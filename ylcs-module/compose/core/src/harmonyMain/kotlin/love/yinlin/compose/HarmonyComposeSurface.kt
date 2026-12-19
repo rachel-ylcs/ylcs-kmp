@@ -16,8 +16,8 @@ import kotlinx.cinterop.*
 import kotlinx.coroutines.DisposableHandle
 import love.yinlin.compose.window.HarmonyWindowOrientation
 import love.yinlin.compose.window.harmonyWindowOrientations
-import love.yinlin.extension.catching
-import love.yinlin.extension.throwClean
+import love.yinlin.exception.catching
+import love.yinlin.exception.throwClean
 import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.platform.harmony.core.HarmonyDisplayManager
 import org.jetbrains.skiko.HarmonySkiaSurface

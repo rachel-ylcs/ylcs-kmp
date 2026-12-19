@@ -5,9 +5,9 @@ import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
 import kotlinx.serialization.json.JsonArray
-import love.yinlin.extension.catchingDefault
-import love.yinlin.extension.catchingError
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingDefault
+import love.yinlin.exception.catchingError
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.makeArray
 import love.yinlin.extension.to
 import love.yinlin.extension.toJson

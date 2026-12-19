@@ -45,12 +45,13 @@ import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
 import love.yinlin.data.music.Playlist
 import love.yinlin.extension.DateEx
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 import love.yinlin.extension.replaceAll
 import love.yinlin.extension.then
 import love.yinlin.fs.File
 import love.yinlin.mod.ModFactory
 import love.yinlin.startup.StartupMusicPlayer
+import love.yinlin.time.Clock
 
 @Stable
 class ScreenMusicLibrary : Screen() {
@@ -210,7 +211,7 @@ class ScreenMusicLibrary : Screen() {
         catchingError {
             slot.loading.open {
                 Coroutines.io {
-                    app.picker.savePath("${DateEx.CurrentLong}.rachel", MimeType.BINARY, "*.rachel")?.write { sink ->
+                    app.picker.savePath("${Clock.CurrentLong}.rachel", MimeType.BINARY, "*.rachel")?.write { sink ->
                         ModFactory.Merge(
                             mediaPaths = packageItems.fastMapNotNull { DataSourceMusic.library[it]?.path(app.modPath) },
                             sink = sink,

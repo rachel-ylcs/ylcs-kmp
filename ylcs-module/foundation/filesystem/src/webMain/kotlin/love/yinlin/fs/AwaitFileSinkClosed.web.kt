@@ -2,7 +2,7 @@ package love.yinlin.fs
 
 import kotlinx.io.RawSink
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 import love.yinlin.extension.then
 import love.yinlin.io.WebFileSink
 

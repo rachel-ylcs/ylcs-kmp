@@ -13,7 +13,7 @@ import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import kotlin.math.abs
 
 internal fun DrawScope.drawDividerTrack(

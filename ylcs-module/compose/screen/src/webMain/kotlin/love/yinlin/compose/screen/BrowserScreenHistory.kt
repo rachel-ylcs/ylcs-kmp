@@ -2,8 +2,8 @@
 package love.yinlin.compose.screen
 
 import kotlinx.browser.window
-import love.yinlin.extension.catching
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.catching
+import love.yinlin.exception.cleaning
 import org.w3c.dom.events.EventListener
 
 @Suppress("RedundantNullableReturnType")

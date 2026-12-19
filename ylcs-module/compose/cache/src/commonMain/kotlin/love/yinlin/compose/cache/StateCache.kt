@@ -5,7 +5,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import love.yinlin.compose.extension.rememberState
-import love.yinlin.extension.catching
+import love.yinlin.exception.catching
 
 class StateCache<S : Any, V : Any>(
     private val key: (S) -> Any = { it },

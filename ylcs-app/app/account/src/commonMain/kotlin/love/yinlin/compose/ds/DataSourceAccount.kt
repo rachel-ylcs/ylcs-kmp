@@ -8,8 +8,9 @@ import love.yinlin.cs.*
 import love.yinlin.data.rachel.profile.UserConstraint
 import love.yinlin.data.rachel.server.ServerStatus
 import love.yinlin.extension.DateEx
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import love.yinlin.fs.File
+import love.yinlin.time.Clock
 
 @Stable
 object DataSourceAccount {
@@ -30,7 +31,7 @@ object DataSourceAccount {
         val needUpdate = token.isNotEmpty() && isUpdateToken.compareAndSet(expect = false, update = true)
 
         return !needUpdate || cleaning({
-            val currentTime = DateEx.CurrentLong
+            val currentTime = Clock.CurrentLong
             val duration = currentTime - app.config.userShortToken
             val isExpired = if (duration > 7 * 24 * 3600 * 1000L) { // 更新 Token
                 ApiAccountUpdateToken.request(token) {

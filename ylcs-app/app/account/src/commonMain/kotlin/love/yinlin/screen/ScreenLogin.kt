@@ -30,6 +30,7 @@ import love.yinlin.cs.*
 import love.yinlin.data.rachel.profile.UserConstraint
 import love.yinlin.extension.DateEx
 import love.yinlin.platform.platform
+import love.yinlin.time.Clock
 
 @Stable
 class ScreenLogin : Screen() {
@@ -64,7 +65,7 @@ class ScreenLogin : Screen() {
             return
         }
         ApiAccountLogin.request(id, pwd, platform) { token ->
-            app.config.userShortToken = DateEx.CurrentLong
+            app.config.userShortToken = Clock.CurrentLong
             app.config.userToken = token
             ApiProfileGetProfile.request(token) { app.config.userProfile = it }
         }.errorTipOrPop()

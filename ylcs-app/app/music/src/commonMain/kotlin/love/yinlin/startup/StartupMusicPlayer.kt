@@ -20,8 +20,8 @@ import love.yinlin.coroutines.mainContext
 import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
 import love.yinlin.data.music.Playlist
-import love.yinlin.extension.catchingError
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingError
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.enumNext
 import love.yinlin.extension.then
 import love.yinlin.foundation.AsyncStartup

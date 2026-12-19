@@ -15,7 +15,7 @@ import androidx.compose.ui.node.invalidatePlacement
 import androidx.compose.ui.node.updateLayerBlock
 import androidx.compose.ui.unit.Constraints
 import kotlinx.coroutines.Job
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import kotlin.math.roundToInt
 
 internal class BlurSourceNode(private var state: BlurState) : BlurNode(), GlobalPositionAwareModifierNode, LayoutAwareModifierNode, LayoutModifierNode {

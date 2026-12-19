@@ -5,8 +5,8 @@ import kotlinx.io.Sink
 import kotlinx.io.Source
 import kotlinx.io.buffered
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.extension.catching
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.catching
+import love.yinlin.exception.cleaning
 import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.platform.harmony.arkts.UriOpenMode
 import love.yinlin.platform.harmony.arkts.deleteUri

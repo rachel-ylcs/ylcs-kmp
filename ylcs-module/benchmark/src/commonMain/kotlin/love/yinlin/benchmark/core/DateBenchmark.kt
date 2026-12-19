@@ -2,8 +2,8 @@ package love.yinlin.benchmark.core
 
 import kotlinx.benchmark.*
 import love.yinlin.extension.DateEx
-import love.yinlin.extension.toLocalDateTime
-import love.yinlin.extension.toLong
+import love.yinlin.time.toLocalDateTime
+import love.yinlin.time.toLong
 
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.AverageTime)

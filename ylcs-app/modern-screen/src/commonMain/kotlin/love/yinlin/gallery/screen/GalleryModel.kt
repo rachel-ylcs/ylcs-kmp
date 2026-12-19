@@ -9,7 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import love.yinlin.compose.screen.ScreenModel
 import love.yinlin.compose.screen.ScreenRegistry
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import kotlin.time.TimeSource
 
 @Stable

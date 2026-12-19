@@ -1,8 +1,8 @@
 package love.yinlin.util
 
 import androidx.compose.runtime.Stable
-import love.yinlin.extension.catchingDefault
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingDefault
+import love.yinlin.exception.catchingNull
 import love.yinlin.foundation.compression.CompressionInvalidDataException
 import love.yinlin.foundation.compression.Zlib
 

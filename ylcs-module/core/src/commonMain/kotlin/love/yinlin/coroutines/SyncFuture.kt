@@ -2,7 +2,7 @@ package love.yinlin.coroutines
 
 import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.InternalCoroutinesApi
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 
 @OptIn(InternalCoroutinesApi::class)
 class SyncFuture<T>(private val continuation: CancellableContinuation<T?>) {

@@ -33,7 +33,7 @@ import love.yinlin.compose.ui.image.Icon
 import love.yinlin.compose.ui.layout.HorizontalScrollContainer
 import love.yinlin.compose.ui.node.keepSize
 import love.yinlin.compose.window.rememberFocusWindowState
-import love.yinlin.extension.catching
+import love.yinlin.exception.catching
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable

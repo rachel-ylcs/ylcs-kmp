@@ -2,7 +2,7 @@
 package love.yinlin.platform.harmony.napi
 
 import kotlinx.cinterop.*
-import love.yinlin.extension.catching
+import love.yinlin.exception.catching
 import platform.harmony.napi.*
 
 private class ArkCallback(val arity: Int, val call: HarmonyNapi.(List<ArkValue>) -> ArkValue?)

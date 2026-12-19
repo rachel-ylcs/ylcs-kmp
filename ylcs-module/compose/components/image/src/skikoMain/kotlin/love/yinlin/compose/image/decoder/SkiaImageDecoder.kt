@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.asComposeImageBitmap
 import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import org.jetbrains.skia.AnimationDisposalMode
 import org.jetbrains.skia.AnimationFrameInfo
 import org.jetbrains.skia.Bitmap

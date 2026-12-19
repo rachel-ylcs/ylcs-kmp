@@ -64,7 +64,7 @@ import love.yinlin.compose.ui.text.TextIconAdapter
 import love.yinlin.compose.ui.text.TextIconBinder
 import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import love.yinlin.extension.then
 import love.yinlin.extension.timeString
 import love.yinlin.startup.StartupMusicPlayer

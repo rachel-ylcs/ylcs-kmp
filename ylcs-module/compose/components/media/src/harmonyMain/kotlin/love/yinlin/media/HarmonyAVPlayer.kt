@@ -9,8 +9,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.io.IOException
 import love.yinlin.concurrent.Lock
 import love.yinlin.concurrent.atomic
-import love.yinlin.extension.cleaning
-import love.yinlin.extension.throwClean
+import love.yinlin.exception.cleaning
+import love.yinlin.exception.throwClean
 import love.yinlin.platform.harmony.core.HarmonyAVPlayer as NativeAVPlayer
 import love.yinlin.platform.harmony.core.HarmonyAVPlayer.AudioUsage
 import love.yinlin.platform.harmony.core.HarmonyAVPlayer.InterruptMode

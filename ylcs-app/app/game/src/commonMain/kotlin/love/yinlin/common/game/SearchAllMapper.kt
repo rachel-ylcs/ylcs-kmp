@@ -41,7 +41,7 @@ import love.yinlin.data.rachel.game.info.SAConfig
 import love.yinlin.data.rachel.game.info.SAInfo
 import love.yinlin.data.rachel.game.info.SAResult
 import love.yinlin.extension.Int
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.json
 import love.yinlin.extension.then
 import love.yinlin.extension.timeString

@@ -2,7 +2,7 @@
 package love.yinlin.foundation.os.system
 
 import kotlinx.coroutines.await
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 import kotlin.js.ExperimentalWasmJsInterop
 import kotlin.js.JsAny
 import kotlin.js.Promise

@@ -7,8 +7,8 @@ import kotlinx.io.Sink
 import kotlinx.io.Source
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.data.MimeType
-import love.yinlin.extension.catchingError
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.catchingError
+import love.yinlin.exception.cleaning
 import love.yinlin.extension.createElement
 import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.fs.FileSystemFileHandle

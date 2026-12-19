@@ -39,7 +39,7 @@ import love.yinlin.compose.ui.node.cropImageRegion
 import love.yinlin.compose.ui.text.Input
 import love.yinlin.compose.ui.text.Text
 import love.yinlin.compose.ui.text.rememberInputState
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 import love.yinlin.fs.File
 import love.yinlin.fs.PlatformFileSystem
 import love.yinlin.gallery.resources.Res

@@ -6,7 +6,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import love.yinlin.compose.extension.rememberDerivedState
-import love.yinlin.extension.catching
+import love.yinlin.exception.catching
 
 /**
  * 可追踪状态的LruCache

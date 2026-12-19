@@ -4,6 +4,7 @@ import androidx.compose.runtime.MutableLongState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableLongStateOf
 import love.yinlin.extension.DateEx
+import love.yinlin.time.Clock
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
 
@@ -24,7 +25,7 @@ abstract class CacheState : ConfigState, ReadWriteProperty<Any?, Long> {
     }
 
     override fun setValue(thisRef: Any?, property: KProperty<*>, value: Long) {
-        val newCacheValue = DateEx.CurrentLong
+        val newCacheValue = Clock.CurrentLong
         if (state == null) state = mutableLongStateOf(newCacheValue)
         else state!!.value = newCacheValue
         kvSet(property.name, newCacheValue)

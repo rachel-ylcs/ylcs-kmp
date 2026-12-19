@@ -6,9 +6,9 @@ import kotlinx.io.Sink
 import kotlinx.io.Source
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.data.MimeType
-import love.yinlin.extension.catchingNull
-import love.yinlin.extension.cleaning
-import love.yinlin.extension.throwClean
+import love.yinlin.exception.catchingNull
+import love.yinlin.exception.cleaning
+import love.yinlin.exception.throwClean
 import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.io.Sources
 import love.yinlin.uri.HarmonyFileUri

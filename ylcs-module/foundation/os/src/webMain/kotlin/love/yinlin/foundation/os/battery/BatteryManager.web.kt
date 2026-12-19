@@ -2,7 +2,7 @@
 package love.yinlin.foundation.os.battery
 
 import kotlinx.coroutines.await
-import love.yinlin.extension.catchingDefault
+import love.yinlin.exception.catchingDefault
 import love.yinlin.foundation.PlatformContext
 import kotlin.js.JsAny
 import kotlin.js.Promise

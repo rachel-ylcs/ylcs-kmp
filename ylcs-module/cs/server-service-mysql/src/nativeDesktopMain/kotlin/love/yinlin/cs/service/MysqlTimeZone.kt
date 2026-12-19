@@ -4,9 +4,9 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.offsetAt
 import kotlinx.serialization.Serializable
 import love.yinlin.annotation.CompatibleRachelApi
-import love.yinlin.extension.DateEx
 import love.yinlin.extension.StringSerializer
 import love.yinlin.reflect.metaClassName
+import love.yinlin.time.Clock
 
 @Serializable(MysqlTimezone.Serializer::class)
 value class MysqlTimezone(val value: TimeZone) {
@@ -23,7 +23,7 @@ value class MysqlTimezone(val value: TimeZone) {
     }
 
     private val offset: String get() {
-        val totalSeconds = value.offsetAt(DateEx.CurrentInstant).totalSeconds
+        val totalSeconds = value.offsetAt(Clock.CurrentInstant).totalSeconds
         val totalMinutes = (if (totalSeconds < 0) -totalSeconds else totalSeconds) / 60 * (if (totalSeconds < 0) -1 else 1)
         return formatOffset(totalMinutes)
     }

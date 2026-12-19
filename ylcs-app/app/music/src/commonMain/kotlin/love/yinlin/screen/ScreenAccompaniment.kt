@@ -33,7 +33,7 @@ import love.yinlin.compose.window.rememberFocusWindowState
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 import love.yinlin.extension.then
 import love.yinlin.extension.timeString
 import love.yinlin.media.buildAudioPlayer

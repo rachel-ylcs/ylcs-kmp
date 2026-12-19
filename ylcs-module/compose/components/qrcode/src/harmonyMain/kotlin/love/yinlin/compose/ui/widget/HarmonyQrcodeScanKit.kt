@@ -1,6 +1,6 @@
 package love.yinlin.compose.ui.widget
 
-import love.yinlin.extension.throwSuppressed
+import love.yinlin.exception.throwSuppressed
 import love.yinlin.platform.harmony.napi.ArkReference
 import love.yinlin.platform.harmony.napi.ArkValue
 import love.yinlin.platform.harmony.napi.HarmonyNapi

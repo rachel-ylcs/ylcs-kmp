@@ -3,7 +3,7 @@ package love.yinlin.compose.image.input
 
 import kotlinx.cinterop.*
 import kotlinx.io.IOException
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import love.yinlin.fs.File
 import platform.posix.*
 

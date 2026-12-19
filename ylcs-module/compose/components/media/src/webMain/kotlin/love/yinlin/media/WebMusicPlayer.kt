@@ -10,7 +10,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import love.yinlin.compose.data.media.MediaPlayMode
 import love.yinlin.coroutines.mainContext
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 import love.yinlin.foundation.PlatformContext
 import kotlin.time.Duration.Companion.milliseconds
 

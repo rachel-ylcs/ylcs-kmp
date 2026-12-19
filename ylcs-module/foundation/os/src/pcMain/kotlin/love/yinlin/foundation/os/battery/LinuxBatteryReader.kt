@@ -1,7 +1,7 @@
 package love.yinlin.foundation.os.battery
 
-import love.yinlin.extension.catchingDefault
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingDefault
+import love.yinlin.exception.catchingNull
 import love.yinlin.fs.File
 import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.seconds

@@ -6,8 +6,8 @@ import io.github.smyrgeorge.sqlx4k.Statement
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import love.yinlin.extension.Object
-import love.yinlin.extension.catchingError
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingError
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.makeArray
 import org.intellij.lang.annotations.Language
 

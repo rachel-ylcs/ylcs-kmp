@@ -2,7 +2,7 @@ package love.yinlin.compose.graphics
 
 import android.opengl.GLES20
 import androidx.compose.ui.geometry.Size
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 
 internal class GlesShaderProgram(vertexSource: String, fragmentSource: String) {
     companion object {

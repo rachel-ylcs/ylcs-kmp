@@ -2,7 +2,7 @@ package love.yinlin.foundation.os.battery
 
 import kotlinx.cinterop.*
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import love.yinlin.foundation.PlatformContext
 import platform.CoreFoundation.*
 import platform.Foundation.NSProcessInfo

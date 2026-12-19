@@ -2,8 +2,8 @@ package love.yinlin.compose.ui
 
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.ui.geometry.Rect
-import love.yinlin.extension.cleaning
-import love.yinlin.extension.throwSuppressed
+import love.yinlin.exception.cleaning
+import love.yinlin.exception.throwSuppressed
 import love.yinlin.platform.harmony.napi.*
 
 fun installHarmonyWebViewHost(scope: HarmonyNapi, exports: ArkValue) = with(scope) {

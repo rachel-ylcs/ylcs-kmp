@@ -6,6 +6,7 @@ import love.yinlin.data.music.QQMusicInfo
 import love.yinlin.data.music.PlatformMusicInfo
 import love.yinlin.data.music.PlatformMusicType
 import love.yinlin.encoding.convert
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.*
 import love.yinlin.foundation.NetClient
 import love.yinlin.tpl.music.PlatformMusicRule.Kind

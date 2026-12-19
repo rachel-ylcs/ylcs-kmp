@@ -6,9 +6,9 @@ import love.yinlin.compose.image.data.ImageDecodeOptions
 import love.yinlin.compose.image.data.ImageOrigin
 import love.yinlin.compose.image.data.ImageResult
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.extension.cleaning
-import love.yinlin.extension.catchingNull
-import love.yinlin.extension.throwing
+import love.yinlin.exception.cleaning
+import love.yinlin.exception.catchingNull
+import love.yinlin.exception.throwing
 import love.yinlin.fs.File
 import org.jetbrains.skia.Data
 import java.io.FileInputStream

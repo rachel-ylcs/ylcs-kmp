@@ -12,7 +12,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.Serializable
 import love.yinlin.annotation.CompatibleRachelApi
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import love.yinlin.reflect.metaClassName
 import kotlin.test.*
 

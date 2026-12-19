@@ -1,9 +1,11 @@
 package love.yinlin.foundation.kv
 
 import kotlinx.browser.localStorage
+import love.yinlin.exception.catchingNull
 import love.yinlin.extension.*
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.fs.File
+import love.yinlin.time.Clock
 
 actual class KV actual constructor(context: PlatformContext, initPath: File) : AutoCloseable {
     private val keyPrefix = initPath.path.trimStart('/').let { "kv:${it.length}:$it:" }
@@ -13,7 +15,7 @@ actual class KV actual constructor(context: PlatformContext, initPath: File) : A
     private fun storageKey(key: String): String = keyPrefix + key
 
     private fun setItem(key: String, value: String, expire: Int) {
-        val time = if (expire == KVExpire.NEVER) expire else (DateEx.CurrentLong / 1000L).toInt() + expire
+        val time = if (expire == KVExpire.NEVER) expire else (Clock.CurrentLong / 1000L).toInt() + expire
         localStorage.setItem(storageKey(key), makeArray {
             add(time)
             add(value)
@@ -25,7 +27,7 @@ actual class KV actual constructor(context: PlatformContext, initPath: File) : A
             val arr = it.parseJson.Array
             val time = arr[0].Int
             val value = arr[1].String
-            val current = (DateEx.CurrentLong / 1000L).toInt()
+            val current = (Clock.CurrentLong / 1000L).toInt()
             if (time == KVExpire.NEVER || current <= time) value
             else {
                 remove(key)

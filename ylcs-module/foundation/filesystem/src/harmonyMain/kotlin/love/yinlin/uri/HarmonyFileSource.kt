@@ -2,7 +2,7 @@ package love.yinlin.uri
 
 import kotlinx.io.Buffer
 import kotlinx.io.RawSource
-import love.yinlin.extension.catching
+import love.yinlin.exception.catching
 import love.yinlin.platform.harmony.core.HarmonyFileDescriptor
 
 internal class HarmonyFileSource(private val descriptor: HarmonyFileDescriptor) : RawSource {

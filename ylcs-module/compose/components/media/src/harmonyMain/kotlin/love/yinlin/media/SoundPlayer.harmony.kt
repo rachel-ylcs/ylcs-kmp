@@ -4,8 +4,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.extension.catchingNull
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.catchingNull
+import love.yinlin.exception.cleaning
 import love.yinlin.fs.File
 import love.yinlin.platform.harmony.core.HarmonyAVPlayer.AudioUsage
 import love.yinlin.platform.harmony.core.HarmonyAVPlayer.State

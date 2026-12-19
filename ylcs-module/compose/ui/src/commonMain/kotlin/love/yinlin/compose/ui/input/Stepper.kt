@@ -25,7 +25,7 @@ import love.yinlin.compose.ui.image.Icon
 import love.yinlin.compose.ui.node.pointerIcon
 import love.yinlin.compose.ui.node.semantics
 import love.yinlin.compose.ui.text.SimpleEllipsisText
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable

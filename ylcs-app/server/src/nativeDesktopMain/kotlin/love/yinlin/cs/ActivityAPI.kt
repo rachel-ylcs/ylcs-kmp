@@ -13,6 +13,7 @@ import love.yinlin.cs.service.throwQuerySQLSingle
 import love.yinlin.cs.service.values
 import love.yinlin.data.rachel.profile.UserPrivilege
 import love.yinlin.extension.*
+import love.yinlin.time.Clock
 
 private val activityPhotoUploadMutex = Mutex()
 
@@ -60,7 +61,7 @@ fun ServerScope.activityAPI() {
         val aid = activityTransaction(token) {
             throwInsertSQLGeneratedKey("""
                 INSERT INTO activity(title, hide) ${values(2)}
-            """, DateEx.CurrentLong.toString(), hide).toInt()
+            """, Clock.CurrentLong.toString(), hide).toInt()
         }
         result(aid)
     }
@@ -84,7 +85,7 @@ fun ServerScope.activityAPI() {
 
         val picName = activityTransaction(token) {
             val photo = lockActivityPhoto(aid)
-            val name = DateEx.uniqueTimeId()
+            val name = Clock.uniqueId()
             photo[key] = name.json
             uploadActivityPhotos(aid, photo, pic, [name])
             name
@@ -140,7 +141,7 @@ fun ServerScope.activityAPI() {
                 Range(oldPics.indices) check index
             }
 
-            val name = DateEx.uniqueTimeId()
+            val name = Clock.uniqueId()
             oldPics[index] = name
             photo[key] = oldPics.toJson()
             uploadActivityPhotos(aid, photo, pic, [name])

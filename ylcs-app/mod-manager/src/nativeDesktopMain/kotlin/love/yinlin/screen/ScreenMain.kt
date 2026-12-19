@@ -49,9 +49,13 @@ import love.yinlin.coroutines.Coroutines
 import love.yinlin.data.mod.ModItem
 import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
+import love.yinlin.exception.catchingDefault
+import love.yinlin.exception.catchingError
+import love.yinlin.exception.cleaning
 import love.yinlin.extension.*
 import love.yinlin.fs.*
 import love.yinlin.mod.ModFactory
+import love.yinlin.time.Clock
 import love.yinlin.uri.ImplicitUri
 
 @Stable
@@ -82,7 +86,8 @@ class ScreenMain : BasicScreen() {
                         require(File(folder, ModResourceType.Background.filename).exists())
                         require(File(folder, ModResourceType.LineLyrics.filename).exists())
                         require(File(folder, ModResourceType.Audio.filename).exists())
-                        val musicInfo = File(folder, ModResourceType.Config.filename).readText()!!.parseJsonValue<MusicInfo>()
+                        val musicInfo =
+                            File(folder, ModResourceType.Config.filename).readText()!!.parseJsonValue<MusicInfo>()
                         ModItem(id = musicInfo.id, name = musicInfo.name, path = folder, enabled = true)
                     }
                 }.distinctBy { it.id }
@@ -137,7 +142,7 @@ class ScreenMain : BasicScreen() {
             val paths = selectedLibrary.filter { it.enabled }.map { it.path }
             // 生成随机名称文件
             mergeSingleMod(
-                filename = "Merge_${paths.size}_${DateEx.CurrentLong}.${ModResourceType.MOD_EXT}",
+                filename = "Merge_${paths.size}_${Clock.CurrentLong}.${ModResourceType.MOD_EXT}",
                 paths = paths,
                 filters = filters,
                 onProcess = onProcess

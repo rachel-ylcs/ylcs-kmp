@@ -15,7 +15,7 @@ import love.yinlin.compose.LocalColor
 import love.yinlin.compose.extension.rememberFalse
 import love.yinlin.compose.ui.animation.CircleLoading
 import love.yinlin.compose.ui.animation.IndeterminateLoadingAnimation
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 

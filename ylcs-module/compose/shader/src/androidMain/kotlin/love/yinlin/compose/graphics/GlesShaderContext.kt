@@ -4,7 +4,7 @@ import android.opengl.EGL14
 import android.opengl.EGLConfig
 import android.opengl.EGLContext
 import android.opengl.EGLSurface
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 
 internal class GlesShaderContext {
     private val display = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY)

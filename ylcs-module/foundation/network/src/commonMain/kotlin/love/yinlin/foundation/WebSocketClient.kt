@@ -12,8 +12,8 @@ import io.ktor.websocket.readText
 import io.ktor.websocket.send
 import kotlinx.coroutines.flow.consumeAsFlow
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.extension.catchingError
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.catchingError
+import love.yinlin.exception.cleaning
 import love.yinlin.extension.then
 
 class WebSocketClient internal constructor(@PublishedApi internal val delegate: HttpClient) : AutoCloseable {

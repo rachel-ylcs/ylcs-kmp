@@ -8,7 +8,7 @@ import kotlinx.coroutines.ensureActive
 import love.yinlin.annotation.CompatibleRachelApi
 import love.yinlin.compatible.ThrowableCompatible
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import love.yinlin.extension.createElement
 import love.yinlin.extension.raw
 import love.yinlin.extension.then

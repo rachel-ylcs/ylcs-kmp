@@ -30,7 +30,7 @@ import love.yinlin.compose.ui.text.SimpleEllipsisText
 import love.yinlin.compose.ui.text.rememberInputState
 import love.yinlin.data.douyin.DouyinUserInfo
 import love.yinlin.extension.DateEx
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 import love.yinlin.extension.parseJsonValue
 import love.yinlin.extension.then
 import love.yinlin.extension.toJsonString

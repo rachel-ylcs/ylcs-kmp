@@ -15,8 +15,8 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
-import love.yinlin.extension.cleaning
-import love.yinlin.extension.throwSuppressed
+import love.yinlin.exception.cleaning
+import love.yinlin.exception.throwSuppressed
 
 abstract class FloatingView {
     open val layoutInScreen: Boolean = true

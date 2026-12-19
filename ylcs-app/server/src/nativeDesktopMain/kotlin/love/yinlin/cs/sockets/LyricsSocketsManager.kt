@@ -19,6 +19,7 @@ import love.yinlin.extension.parseJsonValue
 import love.yinlin.extension.then
 import love.yinlin.extension.toJsonString
 import love.yinlin.fs.File
+import love.yinlin.time.Clock
 import kotlin.random.Random
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.uuid.Uuid
@@ -58,7 +59,7 @@ class LyricsSocketsManager(
     private class Room(val info1: LyricsSockets.PlayerInfo, val info2: LyricsSockets.PlayerInfo) {
         private val lyrics = run {
             val set: MutableSet<Int> = []
-            val random = Random(DateEx.CurrentLong)
+            val random = Random(Clock.CurrentLong)
             for (i in library.size - LyricsSockets.QUESTION_COUNT until library.size) {
                 val randomIndex = random.nextInt(i + 1)
                 if (!set.add(randomIndex)) set.add(i)
@@ -67,7 +68,7 @@ class LyricsSocketsManager(
         }
 
         val roomId: String = Uuid.generateV7().toString()
-        var createTime: Long = DateEx.CurrentLong
+        var createTime: Long = Clock.CurrentLong
         var submitTime1: Long? = null
         var submitTime2: Long? = null
         val questions: List<Pair<String, Int>> = lyrics.map { it.q to it.a.length }
@@ -100,7 +101,7 @@ class LyricsSocketsManager(
         // 启动准备计时
         delay(LyricsSockets.PREPARE_TIME.milliseconds)
         // 更新创建时间
-        val newCreateTime = DateEx.CurrentLong
+        val newCreateTime = Clock.CurrentLong
         room.submitTime1?.then { room.submitTime1 = it - room.createTime + newCreateTime + LyricsSockets.PLAYING_TIME }
         room.submitTime2?.then { room.submitTime2 = it - room.createTime + newCreateTime + LyricsSockets.PLAYING_TIME }
         room.createTime = newCreateTime
@@ -126,11 +127,11 @@ class LyricsSocketsManager(
 
     private suspend fun submitAnswers(room: Room, uid: Int) {
         if (room.info1.uid == uid && room.submitTime1 == null) {
-            room.submitTime1 = DateEx.CurrentLong
+            room.submitTime1 = Clock.CurrentLong
             if (room.submitTime2 != null) endGame(room)
         }
         else if (room.info2.uid == uid && room.submitTime2 == null) {
-            room.submitTime2 = DateEx.CurrentLong
+            room.submitTime2 = Clock.CurrentLong
             if (room.submitTime1 != null) endGame(room)
         }
     }
@@ -142,7 +143,7 @@ class LyricsSocketsManager(
         val answers1 = room.answers1
         val answers2 = room.answers2
         // 计算时长
-        val lastSubmitTime = DateEx.CurrentLong
+        val lastSubmitTime = Clock.CurrentLong
         val duration1 = ((room.submitTime1 ?: lastSubmitTime) - room.createTime).coerceIn(0L, LyricsSockets.PLAYING_TIME)
         val duration2 = ((room.submitTime2 ?: lastSubmitTime) - room.createTime).coerceIn(0L, LyricsSockets.PLAYING_TIME)
         // 计算正确数

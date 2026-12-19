@@ -25,7 +25,7 @@ import love.yinlin.compose.ui.icon.Icons
 import love.yinlin.compose.ui.image.Icon
 import love.yinlin.compose.ui.text.Text
 import love.yinlin.coroutines.mainContext
-import love.yinlin.extension.catching
+import love.yinlin.exception.catching
 import kotlin.time.Duration.Companion.milliseconds
 
 @Stable

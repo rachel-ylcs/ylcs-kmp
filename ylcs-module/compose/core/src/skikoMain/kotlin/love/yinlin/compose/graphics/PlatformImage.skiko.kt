@@ -6,8 +6,8 @@ import androidx.compose.ui.graphics.asSkiaBitmap
 import love.yinlin.compose.data.CropRegion
 import love.yinlin.compose.data.ImageFormat
 import love.yinlin.compose.data.ImageQuality
-import love.yinlin.extension.catching
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catching
+import love.yinlin.exception.catchingNull
 import org.jetbrains.skia.Bitmap
 import org.jetbrains.skia.Canvas
 import org.jetbrains.skia.EncodedImageFormat

@@ -10,7 +10,7 @@ import kotlinx.coroutines.ensureActive
 import love.yinlin.compose.image.data.ImageDecodeOptions
 import love.yinlin.compose.image.data.PlatformImageAnimation
 import love.yinlin.compose.image.data.WebpInfo
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 
 internal class AndroidSystemWebpDecoder(
     private val bytes: ByteArray,

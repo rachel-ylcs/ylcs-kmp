@@ -41,7 +41,7 @@ import love.yinlin.compose.Theme
 import love.yinlin.compose.extension.rememberFalse
 import love.yinlin.compose.extension.rememberIntState
 import love.yinlin.compose.extension.rememberOffsetState
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import kotlin.math.roundToInt
 
 private val HexViewByteTexts = Array(256) { it.toString(16).uppercase().padStart(2, '0') }

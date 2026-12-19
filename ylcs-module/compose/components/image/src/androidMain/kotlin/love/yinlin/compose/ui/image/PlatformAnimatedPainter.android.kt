@@ -10,7 +10,7 @@ import love.yinlin.compose.image.data.ImageResult
 import love.yinlin.compose.image.decoder.AndroidAnimationFactory
 import love.yinlin.compose.image.decoder.WebpImageFormat
 import love.yinlin.compose.window.rememberOffScreenWindowState
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingNull
 
 @Composable
 internal actual fun rememberPlatformAnimatedPainter(result: ImageResult, state: ImageState): Painter? {

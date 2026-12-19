@@ -13,7 +13,7 @@ import love.yinlin.compose.ui.PlatformViewEnvironment
 import love.yinlin.compose.ui.PlatformViewHost
 import love.yinlin.compose.ui.PlatformViewState
 import love.yinlin.coroutines.mainImmediateContext
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.media.IOSAVPlayer
 import love.yinlin.media.IOSPlayerLifetime

@@ -7,6 +7,7 @@ import love.yinlin.foundation.cryptography.RC4
 import love.yinlin.foundation.cryptography.SM3
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
+import love.yinlin.time.Clock
 import kotlin.random.Random
 
 object ABogus {
@@ -37,7 +38,7 @@ object ABogus {
      * @param query 完整 query string（不含 a_bogus 本身）
      * @param userAgent 必须与请求头里的 User-Agent 一致，否则 UA 摘要对不上
      */
-    fun sign(query: String, userAgent: String): String = sign(query, userAgent, { Random.nextDouble() }, { DateEx.CurrentLong })
+    fun sign(query: String, userAgent: String): String = sign(query, userAgent, { Random.nextDouble() }, { Clock.CurrentLong })
 
     /**
      * 冻结变异体：注入固定的时间与随机源，用于与 Python 参考实现逐字节对拍

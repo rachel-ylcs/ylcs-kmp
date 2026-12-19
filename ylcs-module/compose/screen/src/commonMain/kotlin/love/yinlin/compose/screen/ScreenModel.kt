@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import love.yinlin.annotation.LooseTyped
 import love.yinlin.coroutines.emptyContext
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import kotlin.coroutines.CoroutineContext
 
 @Stable

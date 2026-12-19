@@ -9,7 +9,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.viewModelFactory
 import kotlinx.coroutines.Job
 import love.yinlin.annotation.CompatibleRachelApi
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import love.yinlin.reflect.metaClassName
 import kotlin.test.*
 

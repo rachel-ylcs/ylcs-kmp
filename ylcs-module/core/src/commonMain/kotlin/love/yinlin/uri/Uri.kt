@@ -2,8 +2,8 @@ package love.yinlin.uri
 
 import kotlinx.serialization.Serializable
 import love.yinlin.encoding.convertStringToUTF8
-import love.yinlin.extension.catchingError
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.catchingError
+import love.yinlin.exception.cleaning
 import love.yinlin.extension.then
 
 @Serializable

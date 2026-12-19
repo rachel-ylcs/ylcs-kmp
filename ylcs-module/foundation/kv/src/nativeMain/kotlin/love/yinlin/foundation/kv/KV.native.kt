@@ -2,7 +2,7 @@
 package love.yinlin.foundation.kv
 
 import kotlinx.cinterop.*
-import love.yinlin.extension.cleaning
+import love.yinlin.exception.cleaning
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.fs.File
 import mmkv.interop.*

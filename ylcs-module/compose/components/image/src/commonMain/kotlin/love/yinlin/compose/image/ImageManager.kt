@@ -5,7 +5,7 @@ import androidx.compose.runtime.setValue
 import love.yinlin.compose.extension.mutableRefStateOf
 import love.yinlin.compose.image.data.ImageConfiguration
 import love.yinlin.concurrent.Lock
-import love.yinlin.extension.catchingError
+import love.yinlin.exception.catchingError
 import love.yinlin.foundation.NetClient
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.foundation.buildFileClient
