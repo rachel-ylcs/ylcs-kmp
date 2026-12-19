@@ -39,7 +39,7 @@ WORKFLOWS = (
 )
 PLATFORM_SPRITES = ("Android", "iOS", "HarmonyOS", "JVM", "Windows", "Linux", "macOS", "JS", "Wasm", "Server", "Compose", "Kotlin")
 PLATFORMS = PLATFORM_SPRITES[:-2] + ("Kotlin", "Compose")
-MODULE_GROUPS = ("core", "foundation", "compose", "cs", "platform")
+MODULE_ORDER = ("runtime", "core", "platform", "foundation", "cs", "compose")
 HIDDEN_MODULE_GROUPS = {"benchmark", "build-tool", "dokka", "lint"}
 LANGUAGE_COLORS = ("#bca0ff", "#f4ad99", "#8fb0ff", "#79dbc9", "#f2ce81", "#ee9acb", "#8e819e")
 ICONS = {
@@ -273,17 +273,23 @@ def format_size(size):
 
 
 def tree_children(tree):
-    leaves, groups = [], []
+    leaves, surfaces = [], []
     for name, subtree in tree.items():
         if subtree:
-            groups.append(
-                f'<div class="module-group"><span class="module-group-label">{escape(name)}</span>'
-                f'{tree_children(subtree)}</div>'
+            surfaces.append(
+                f'<li class="tree-surface"><span class="tree-surface-title">{escape(name)}</span>'
+                f'{tree_children(subtree)}</li>'
             )
         else:
-            leaves.append(f'<li>{escape(name)}</li>')
+            leaves.append(f'<li class="tree-leaf">{escape(name)}</li>')
     leaf_list = f'<ul class="tree-leaves">{"".join(leaves)}</ul>' if leaves else ""
-    return f'<div class="tree-children">{leaf_list}{"".join(groups)}</div>'
+    surface_list = f'<ul class="tree-surfaces">{"".join(surfaces)}</ul>' if surfaces else ""
+    return f'<div class="tree-children">{leaf_list}{surface_list}</div>'
+
+
+def module_label(name, subtree):
+    glyph = icon("folder" if subtree else "code")
+    return f'<span class="tree-row-label">{glyph}{escape(name)}</span>'
 
 
 def module_rows(modules):
@@ -295,14 +301,19 @@ def module_rows(modules):
         node = tree
         for part in parts:
             node = node.setdefault(part, {})
-    order = dict.fromkeys((*MODULE_GROUPS, *tree))
     rows = []
+    if all(name in tree and not tree[name] for name in ("runtime", "core")):
+        peers = "".join(f"<li>{module_label(name, tree.pop(name))}</li>" for name in ("runtime", "core"))
+        rows.append(f'<li class="tree-row"><ul class="tree-peers">{peers}</ul></li>')
+
+    order = dict.fromkeys((*MODULE_ORDER, *tree))
     for name in order:
         if name not in tree:
             continue
         subtree = tree[name]
-        glyph = icon("folder" if subtree else "code")
-        label = f'<span class="tree-row-label">{glyph}{escape(name)}</span>'
+        if name == "compose" and "game" in subtree:
+            subtree = {"game": subtree["game"], **subtree}
+        label = module_label(name, subtree)
         children = tree_children(subtree) if subtree else ""
         rows.append(f'<li class="tree-row">{label}{children}</li>')
     return "".join(rows)

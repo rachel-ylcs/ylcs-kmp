@@ -107,24 +107,32 @@
     .topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
     .topic { display: block; padding: 6px 11px; border: 1px solid #6d548c; border-radius: 999px; background: #9b79ca20; color: #ead9fe; font-size: 12px; font-weight: 550; line-height: 1.25; overflow-wrap: anywhere; text-decoration: none; }
 
-    .h-tree { margin-top: 12px; padding: 14px 16px 13px; }
-    .tree-root { display: flex; align-items: center; gap: 7px; width: max-content; padding: 7px 12px; border: 1px solid #735b97; border-radius: 8px; background: #34274c; color: #eee5ff; font: 13px Consolas, "DejaVu Sans Mono", monospace; }
+    .h-tree { --tree-connector: #685683; margin-top: 12px; padding: 15px 16px 16px; }
+    .tree-root { display: flex; align-items: center; gap: 8px; width: max-content; padding: 8px 12px; border: 1px solid #866bab; border-radius: 9px; background: #3a2b54; color: #f3eaff; font: 700 14px/1.15 Consolas, "DejaVu Sans Mono", monospace; }
     .tree-root .line-icon, .tree-row-label .line-icon { color: #c3aff4; }
     .tree-rows { margin: 0 0 0 14px; padding: 0; list-style: none; }
-    .tree-row { position: relative; display: grid; grid-template-columns: 121px minmax(0, 1fr); align-items: start; margin-left: 1px; padding: 7px 0 0 15px; border-left: 1px solid #66547f; }
+    .tree-row { position: relative; display: grid; grid-template-columns: 108px minmax(0, 1fr); column-gap: 14px; align-items: start; margin-left: 1px; padding: 9px 0 0 15px; border-left: 1px solid var(--tree-connector); }
     .tree-row:last-child { border-left-color: transparent; }
-    .tree-row::before { position: absolute; top: 0; left: -1px; width: 15px; height: 20px; border-left: 1px solid #66547f; border-bottom: 1px solid #66547f; border-bottom-left-radius: 4px; content: ""; }
-    .tree-row-label { position: relative; display: flex; align-items: center; gap: 6px; width: fit-content; height: 26px; padding: 5px 9px; border: 1px solid #544565; border-radius: 7px; background: #2b223c; color: #e4d4ff; font: 600 12px/1 Consolas, "DejaVu Sans Mono", monospace; }
+    .tree-row::before { position: absolute; top: 0; left: -1px; width: 16px; height: 23px; border-left: 1px solid var(--tree-connector); border-bottom: 1px solid var(--tree-connector); content: ""; }
+    .tree-row:last-child::before { border-bottom-left-radius: 5px; }
+    .tree-row-label { position: relative; display: flex; align-items: center; gap: 6px; width: 108px; height: 28px; padding: 5px 9px; border: 1px solid #64517e; border-radius: 7px; background: #302541; color: #efddff; font: 600 12px/1 Consolas, "DejaVu Sans Mono", monospace; }
     .tree-row-label .line-icon { width: 13px; height: 13px; }
-    .tree-row:not(:first-child) .tree-row-label { width: 107px; }
-    .tree-row:not(:first-child) .tree-row-label::after { position: absolute; left: 100%; top: 50%; width: 14px; border-top: 1px solid #66547f; content: ""; }
-    .tree-row > .tree-children, .module-group > .tree-children { border-left: 1px solid #66547f; }
-    .tree-children { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 5px 6px; min-width: 0; padding: 4px 0 4px 7px; }
-    .tree-leaves { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
-    .tree-leaves > li { padding: 3px 6px; border: 1px solid #463a55; border-radius: 5px; background: #181425; color: #e8ddf3; font: 11px/1.05 Consolas, "DejaVu Sans Mono", monospace; }
-    .tree-row > .tree-children > .tree-leaves { flex-basis: 100%; }
-    .module-group { display: flex; align-items: flex-start; min-width: 0; }
-    .module-group-label { padding: 4px 6px; color: #d1b7fa; font: 600 11px/1.15 Consolas, "DejaVu Sans Mono", monospace; }
+    .tree-peers, .tree-leaves, .tree-surfaces { display: flex; align-items: flex-start; margin: 0; padding: 0; list-style: none; }
+    .tree-peers { grid-column: 1 / -1; gap: 14px; }
+    .tree-peers > li + li { position: relative; }
+    .tree-peers > li + li::before, .tree-row-label:has(+ .tree-children)::after { position: absolute; top: 50%; width: 14px; border-top: 1px solid var(--tree-connector); content: ""; }
+    .tree-peers > li + li::before { right: 100%; }
+    .tree-row-label:has(+ .tree-children)::after { left: 100%; }
+    .tree-children { display: grid; gap: 6px; min-width: 0; }
+    .tree-leaves, .tree-surfaces { gap: 5px 6px; }
+    .tree-leaves { flex-wrap: wrap; }
+    .tree-row > .tree-children { min-height: 28px; padding: 3px 0 3px 8px; border-left: 1px solid var(--tree-connector); }
+    .tree-leaf { padding: 4px 7px; border: 1px solid #524465; border-radius: 6px; background: #211a30; color: #eee3f8; font: 11px/1.1 Consolas, "DejaVu Sans Mono", monospace; white-space: nowrap; }
+    .tree-surface { min-width: min-content; max-width: 100%; padding: 7px 8px 8px; border: 1px solid #5e4c74; border-radius: 9px; background: #2a213a; }
+    .tree-surface-title { display: block; margin-bottom: 6px; color: #d9c3f6; font: 600 11px/1.15 Consolas, "DejaVu Sans Mono", monospace; }
+    .tree-surface .tree-surface { border-color: #59476d; border-radius: 7px; background: #211a2f; }
+    .tree-surface .tree-leaf { padding: 3px 6px; border-color: #4a3d5d; border-radius: 4px; background: #352947; color: #e6d8f1; }
+    .tree-surface .tree-surface .tree-leaf { border-color: #594669; background: #3b2d4e; }
 </style>
 </head>
 <body>
