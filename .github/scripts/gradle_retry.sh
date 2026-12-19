@@ -71,7 +71,8 @@ attempt() {
 }
 
 for ((attempt_number = 1; attempt_number <= max_attempts; attempt_number++)); do
-  attempt "(attempt ${attempt_number})" "$@" "${retry_args[@]}"
+  # Bash 3.2 on macOS considers an empty array unset under nounset.
+  attempt "(attempt ${attempt_number})" "$@" ${retry_args[@]+"${retry_args[@]}"}
   status=$?
   retry_args=()
   if [[ "$status" -eq 0 ]]; then

@@ -17,8 +17,8 @@ import kotlinx.coroutines.sync.withLock
 import love.yinlin.compose.data.media.MediaInfo
 import love.yinlin.compose.data.media.MediaPlayMode
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.extension.catchingError
-import love.yinlin.extension.catchingNull
+import love.yinlin.exception.catchingError
+import love.yinlin.exception.catchingNull
 import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.foundation.parser.lrc.Lrc
 import love.yinlin.fs.File

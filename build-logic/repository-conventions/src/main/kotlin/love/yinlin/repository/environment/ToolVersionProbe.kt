@@ -1,19 +1,22 @@
 package love.yinlin.repository.environment
 
 import org.gradle.api.provider.ListProperty
+import org.gradle.api.provider.Property
 import org.gradle.api.provider.ProviderFactory
 import org.gradle.api.provider.ValueSource
 import org.gradle.api.provider.ValueSourceParameters
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
-internal fun ProviderFactory.probeTool(vararg command: String): String? = of(ToolVersionProbe::class.java) {
+internal fun ProviderFactory.probeTool(vararg command: String, timeoutSeconds: Long = 3): String? = of(ToolVersionProbe::class.java) {
     parameters.command.set(command.asList())
+    parameters.timeoutSeconds.set(timeoutSeconds)
 }.orNull
 
 internal abstract class ToolVersionProbe : ValueSource<String, ToolVersionProbe.Parameters> {
     interface Parameters : ValueSourceParameters {
         val command: ListProperty<String>
+        val timeoutSeconds: Property<Long>
     }
 
     override fun obtain(): String? {
@@ -23,7 +26,7 @@ internal abstract class ToolVersionProbe : ValueSource<String, ToolVersionProbe.
         catch (_: IOException) {
             return null
         }
-        if (!process.waitFor(3, TimeUnit.SECONDS)) {
+        if (!process.waitFor(parameters.timeoutSeconds.get(), TimeUnit.SECONDS)) {
             process.destroyForcibly()
             return null
         }

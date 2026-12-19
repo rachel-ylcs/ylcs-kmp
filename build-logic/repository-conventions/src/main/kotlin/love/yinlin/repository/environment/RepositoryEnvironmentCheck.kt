@@ -62,7 +62,8 @@ internal class RepositoryEnvironmentCheck(private val settings: Settings, privat
         for (candidate in paths.filter(File::isFile).distinct()) {
             candidates.add(candidate)
             val executable = candidate.canonicalFile
-            val output = quickOutput(executable.path, "--version") ?: continue
+            // Windows runners can spend several seconds starting a native tool for the first time.
+            val output = settings.providers.probeTool(executable.path, "--version", timeoutSeconds = if (win) 15 else 3) ?: continue
             val version = output.lineSequence().map(String::trim).firstOrNull { it.isNotEmpty() && it.startsWith(versionPrefix) } ?: continue
             report(name, "$version — ${executable.path}")
             return executable to version
