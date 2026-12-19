@@ -42,7 +42,8 @@ import love.yinlin.compose.ui.text.Text
 import love.yinlin.data.bilibili.Bilibili
 import love.yinlin.data.bilibili.BilibiliUser
 import love.yinlin.data.bilibili.BilibiliUserInfo
-import love.yinlin.extension.DateEx
+import love.yinlin.time.Clock
+import love.yinlin.time.TodayNum
 import love.yinlin.tpl.bilibili.BilibiliAPI
 
 @Stable
@@ -119,7 +120,7 @@ class ScreenBilibiliUser(private val userId: String) : Screen() {
         ) {
             WebImage(
                 source = user.user.avatar,
-                version = DateEx.TodayLong.toString(),
+                version = Clock.TodayNum.toString(),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.size(Theme.size.image8),
                 options = ImageOptions.Circular
@@ -184,7 +185,7 @@ class ScreenBilibiliUser(private val userId: String) : Screen() {
         if (user.background.isNotEmpty()) {
             WebImage(
                 source = user.background,
-                version = DateEx.TodayLong.toString(),
+                version = Clock.TodayNum.toString(),
                 modifier = Modifier.fillMaxWidth().aspectRatio(2f),
                 contentScale = ContentScale.Crop,
                 alpha = 0.75f

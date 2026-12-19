@@ -4,7 +4,6 @@ import androidx.compose.runtime.Stable
 import io.ktor.http.encodeURLParameter
 import love.yinlin.concurrent.Mutex
 import love.yinlin.data.douyin.DouyinParameters
-import love.yinlin.extension.DateEx
 import love.yinlin.time.Clock
 
 @Stable

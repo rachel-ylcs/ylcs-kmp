@@ -12,7 +12,8 @@ import kotlinx.datetime.number
 import kotlinx.datetime.plus
 import kotlinx.datetime.yearMonth
 import love.yinlin.compose.extension.mutableEnumStateOf
-import love.yinlin.extension.DateEx
+import love.yinlin.time.Clock
+import love.yinlin.time.Today
 
 @Stable
 class DatePickerState(initialDate: LocalDate? = null) {
@@ -20,7 +21,7 @@ class DatePickerState(initialDate: LocalDate? = null) {
         const val CENTER_PAGE = Int.MAX_VALUE / 2
     }
 
-    private val monthOrigin = (initialDate ?: DateEx.Today).yearMonth
+    private val monthOrigin = (initialDate ?: Clock.Today).yearMonth
 
     internal val monthPager = PagerState(currentPage = CENTER_PAGE) { Int.MAX_VALUE }
 

@@ -40,10 +40,11 @@ import love.yinlin.cs.url
 import love.yinlin.data.rachel.discovery.DiscoveryItem
 import love.yinlin.data.rachel.topic.Comment
 import love.yinlin.data.rachel.topic.Topic
-import love.yinlin.extension.DateEx
 import love.yinlin.extension.enum
 import love.yinlin.extension.enumSize
 import love.yinlin.extension.then
+import love.yinlin.time.Clock
+import love.yinlin.time.TodayNum
 
 @Stable
 class ScreenCommunity : Screen() {
@@ -119,7 +120,7 @@ class ScreenCommunity : Screen() {
                 ) {
                     WebImage(
                         source = topic.avatarPath.url,
-                        version = DateEx.TodayLong.toString(),
+                        version = Clock.TodayNum.toString(),
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxHeight().aspectRatio(1f),
                         options = ImageOptions.Circular,

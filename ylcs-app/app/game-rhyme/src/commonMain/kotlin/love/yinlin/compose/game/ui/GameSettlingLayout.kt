@@ -55,9 +55,10 @@ import love.yinlin.data.rachel.game.Game
 import love.yinlin.data.rachel.rhyme.CharacterInfo
 import love.yinlin.data.rachel.rhyme.RhymeDifficulty
 import love.yinlin.data.rachel.rhyme.RhymePlayResult
-import love.yinlin.extension.DateEx
 import love.yinlin.extension.enum
 import love.yinlin.extension.timeString
+import love.yinlin.time.Clock
+import love.yinlin.time.CurrentString
 import kotlin.math.sqrt
 
 @Composable
@@ -261,7 +262,7 @@ private fun SettlingResult(
                 }
             }
 
-            SimpleEllipsisText(text = remember { DateEx.CurrentString }, style = Theme.typography.v6.bold, modifier = Modifier.fillMaxWidth())
+            SimpleEllipsisText(text = remember { Clock.CurrentString }, style = Theme.typography.v6.bold, modifier = Modifier.fillMaxWidth())
         }
     }
 }

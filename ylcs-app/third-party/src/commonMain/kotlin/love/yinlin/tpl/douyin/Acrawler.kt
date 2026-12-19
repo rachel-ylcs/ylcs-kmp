@@ -1,6 +1,5 @@
 package love.yinlin.tpl.douyin
 
-import love.yinlin.extension.DateEx
 import love.yinlin.third_party.resources.Res
 import love.yinlin.time.Clock
 import love.yinlin.tpl.douyin.vm.BrowserEnv

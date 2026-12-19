@@ -25,7 +25,8 @@ import love.yinlin.compose.ui.text.SimpleClipText
 import love.yinlin.compose.ui.text.SimpleEllipsisText
 import love.yinlin.cs.ServerRes
 import love.yinlin.cs.url
-import love.yinlin.extension.DateEx
+import love.yinlin.time.Clock
+import love.yinlin.time.TodayNum
 
 @Stable
 private object UserLabelMeta {
@@ -99,7 +100,7 @@ fun UserBar(
     ) {
         WebImage(
             source = avatar,
-            version = DateEx.TodayLong.toString(),
+            version = Clock.TodayNum.toString(),
             contentScale = ContentScale.Crop,
             onClick = onAvatarClick,
             modifier = Modifier.fillMaxHeight().aspectRatio(1f),

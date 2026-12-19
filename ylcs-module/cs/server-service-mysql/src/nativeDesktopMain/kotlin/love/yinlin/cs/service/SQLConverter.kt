@@ -4,10 +4,10 @@ import io.github.smyrgeorge.sqlx4k.ResultSet
 import io.github.smyrgeorge.sqlx4k.impl.extensions.*
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
-import love.yinlin.extension.DateEx
 import love.yinlin.extension.json
 import love.yinlin.extension.parseJson
 import love.yinlin.extension.toJson
+import love.yinlin.time.StandardFormatter
 
 internal object SQLConverter {
     fun convertValue(type: String, value: ResultSet.Row.Column): JsonElement {
@@ -25,7 +25,7 @@ internal object SQLConverter {
             "CHAR", "TEXT", "LONGTEXT", "VARCHAR" -> value.asString().json
             "DATE" -> value.asString().json
             "TIME" -> value.asString().json
-            "DATETIME", "TIMESTAMP" -> DateEx.Formatter.standardDateTime.format(value.asLocalDateTime()).json
+            "DATETIME", "TIMESTAMP" -> StandardFormatter.DateTime.format(value.asLocalDateTime()).json
             "JSON" -> value.asString().parseJson
             else -> "[$type -> ${value.asString()}]".json
         }

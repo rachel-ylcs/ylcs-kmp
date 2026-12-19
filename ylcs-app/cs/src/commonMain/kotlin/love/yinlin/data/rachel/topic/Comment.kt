@@ -4,7 +4,7 @@ import androidx.compose.runtime.Stable
 import kotlinx.serialization.Serializable
 import love.yinlin.cs.ServerRes
 import love.yinlin.data.rachel.profile.UserLevel
-import love.yinlin.extension.DateEx
+import love.yinlin.time.StandardFormatter
 
 @Stable
 @Serializable
@@ -58,8 +58,8 @@ data class Comment(
 	override fun compareTo(other: Comment): Int {
 		val v1 = other.isTop.compareTo(this.isTop)
 		if (v1 != 0) return v1
-		val time1 = DateEx.Formatter.standardDateTime.parse(this.ts)
-		val time2 = DateEx.Formatter.standardDateTime.parse(other.ts)
+		val time1 = StandardFormatter.DateTime.parse(this.ts)
+		val time2 = StandardFormatter.DateTime.parse(other.ts)
 		if (time1 == null) return -1
 		if (time2 == null) return 1
 		return time1.compareTo(time2)

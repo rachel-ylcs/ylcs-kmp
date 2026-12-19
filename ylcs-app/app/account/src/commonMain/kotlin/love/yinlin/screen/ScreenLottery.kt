@@ -23,11 +23,11 @@ import love.yinlin.cs.ApiLotteryList
 import love.yinlin.cs.request
 import love.yinlin.data.rachel.lottery.LotteryState
 import love.yinlin.data.rachel.lottery.LotterySummary
-import love.yinlin.extension.DateEx
 import love.yinlin.time.Clock
+import love.yinlin.time.StandardFormatter
 import love.yinlin.time.toLocalDateTime
 
-internal fun lotteryDate(time: Long): String = time.toLocalDateTime?.let(DateEx.Formatter.standardDateTime::format) ?: "—"
+internal fun lotteryDate(time: Long): String = time.toLocalDateTime?.let(StandardFormatter.DateTime::format) ?: "—"
 
 internal fun lotteryStatus(state: LotteryState, deadlineReached: Boolean): String = when (state) {
     LotteryState.OPEN -> if (deadlineReached) "报名已截止 · 待开奖" else "报名中"

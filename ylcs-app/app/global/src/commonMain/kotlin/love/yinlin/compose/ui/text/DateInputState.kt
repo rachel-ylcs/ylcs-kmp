@@ -19,12 +19,12 @@ import love.yinlin.compose.ui.icon.Icons
 import love.yinlin.compose.ui.image.Icon
 import love.yinlin.compose.ui.input.DatePicker
 import love.yinlin.compose.ui.input.DatePickerState
-import love.yinlin.extension.DateEx
+import love.yinlin.time.StandardFormatter
 
 @Stable
 class DateInputState(initValue: LocalDate? = null) {
     private var currentValue by mutableStateOf(initValue)
-    internal val inputState = InputState(initText = initValue?.let(DateEx.Formatter.standardDate::format).orEmpty())
+    internal val inputState = InputState(initText = initValue?.let(StandardFormatter.Date::format).orEmpty())
 
     private var visible by mutableStateOf(false)
     private var selection: Pair<LocalDate?, DatePickerState>? by mutableStateOf(null)
@@ -33,7 +33,7 @@ class DateInputState(initValue: LocalDate? = null) {
         get() = currentValue
         set(newValue) {
             if (currentValue != newValue) {
-                inputState.text = newValue?.let(DateEx.Formatter.standardDate::format).orEmpty()
+                inputState.text = newValue?.let(StandardFormatter.Date::format).orEmpty()
                 currentValue = newValue
             }
         }

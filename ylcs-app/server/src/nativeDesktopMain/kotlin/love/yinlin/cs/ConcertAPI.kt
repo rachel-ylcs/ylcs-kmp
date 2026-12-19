@@ -11,11 +11,11 @@ import love.yinlin.data.rachel.concert.Concert
 import love.yinlin.data.rachel.concert.ConcertSong
 import love.yinlin.data.rachel.photo.PhotoAlbumList
 import love.yinlin.data.rachel.profile.UserPrivilege
-import love.yinlin.extension.DateEx
 import love.yinlin.extension.Int
 import love.yinlin.extension.Object
 import love.yinlin.extension.to
 import love.yinlin.extension.toJsonString
+import love.yinlin.time.StandardFormatter
 
 private suspend fun QueryExecutor.concerts(): List<Concert> = throwQuerySQL("SELECT cid, date, location, title, poster, songs FROM concert ORDER BY cid").to()
 
@@ -80,9 +80,9 @@ fun ServerScope.concertAPI() {
         val cid = request.cid
         val location = request.location?.takeIf { it.isNotEmpty() }
 
-        val date = DateEx.Formatter.standardDate.parse(request.date)
+        val date = StandardFormatter.Date.parse(request.date)
         if (date == null || date.year !in 1000 .. 9999) failure("请输入有效的演出日期")
-        val dateText = DateEx.Formatter.standardDate.format(date)!!
+        val dateText = StandardFormatter.Date.format(date)!!
 
         checker {
             NotEmpty check title

@@ -50,7 +50,6 @@ import love.yinlin.coroutines.Coroutines
 import love.yinlin.data.radio.Radio
 import love.yinlin.data.radio.RadioUser
 import love.yinlin.data.radio.RadioUserInfo
-import love.yinlin.extension.DateEx
 import love.yinlin.exception.catchingDefault
 import love.yinlin.exception.catchingNull
 import love.yinlin.exception.cleaning
@@ -60,6 +59,7 @@ import love.yinlin.extension.timeString
 import love.yinlin.extension.toJsonString
 import love.yinlin.fs.File
 import love.yinlin.media.buildAudioPlayer
+import love.yinlin.time.StandardFormatter
 import love.yinlin.tpl.radio.RadioAPI
 import kotlin.time.Duration.Companion.seconds
 
@@ -366,7 +366,7 @@ class ScreenRadio : Screen() {
                     RadioProgramUserCard(
                         modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                         user = program.user,
-                        time = DateEx.Formatter.standardDate.format(program.time.date),
+                        time = StandardFormatter.Date.format(program.time.date),
                         style = Theme.typography.v8
                     )
                 }
@@ -446,7 +446,7 @@ class ScreenRadio : Screen() {
                 RadioProgramUserCard(
                     modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                     user = radioUser?.user,
-                    time = radioUser?.updateTime?.date?.let(DateEx.Formatter.standardDate::format),
+                    time = radioUser?.updateTime?.date?.let(StandardFormatter.Date::format),
                     style = Theme.typography.v7
                 )
 

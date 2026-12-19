@@ -6,7 +6,8 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.number
-import love.yinlin.extension.DateEx
+import love.yinlin.time.Clock
+import love.yinlin.time.Today
 
 @Stable
 class CalendarState : PagerState(currentPage = 5) {
@@ -15,7 +16,7 @@ class CalendarState : PagerState(currentPage = 5) {
     val currentDate: LocalDate by derivedStateOf { indexShadowDate(settledPage) }
 
     companion object {
-        internal fun indexShadowDate(index: Int, today: LocalDate = DateEx.Today): LocalDate {
+        internal fun indexShadowDate(index: Int, today: LocalDate = Clock.Today): LocalDate {
             val value = index - 5 + today.month.number
             return if (value <= 0) LocalDate(year = today.year - 1, month = value + 12, day = 1)
             else if (value > 12) LocalDate(year = today.year + 1, month = value - 12, day = 1)

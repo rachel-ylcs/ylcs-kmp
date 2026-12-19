@@ -6,8 +6,10 @@ import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.datetime.LocalDate
 import love.yinlin.concurrent.Lock
-import love.yinlin.extension.DateEx
 import love.yinlin.fs.File
+import love.yinlin.time.Clock
+import love.yinlin.time.Current
+import love.yinlin.time.StandardFormatter
 import platform.posix.*
 
 @OptIn(ExperimentalForeignApi::class)
@@ -31,7 +33,7 @@ class ServerLogger(
             if (!rootPath.existsSync()) rootPath.mkdirSync()
 
             if (currentDate != date || fileHandle == null) {
-                val dateStr = DateEx.Formatter.standardDate.format(date)
+                val dateStr = StandardFormatter.Date.format(date)
 
                 if (dateStr != null) {
                     fileHandle?.let { fclose(it) }
@@ -50,9 +52,9 @@ class ServerLogger(
     private fun log(targetLevel: LogLevel, message: String, cause: Throwable? = null) {
         if (targetLevel.ordinal < level.ordinal) return
 
-        val datetime = DateEx.Current
+        val datetime = Clock.Current
         val date = datetime.date
-        val time = DateEx.Formatter.standardTime.format(datetime.time) ?: return
+        val time = StandardFormatter.Time.format(datetime.time) ?: return
 
         val fullMessage = buildString {
             append("[$time ${targetLevel.name}] $message")

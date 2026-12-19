@@ -42,7 +42,8 @@ import love.yinlin.compose.ui.text.SimpleEllipsisText
 import love.yinlin.compose.ui.text.Text
 import love.yinlin.data.douyin.Douyin
 import love.yinlin.data.douyin.DouyinUser
-import love.yinlin.extension.DateEx
+import love.yinlin.time.Clock
+import love.yinlin.time.TodayNum
 import love.yinlin.tpl.douyin.DouyinAPI
 
 @Stable
@@ -101,7 +102,7 @@ class ScreenDouyinUser(private val userId: String) : Screen() {
         ) {
             WebImage(
                 source = douyinUser.user.avatar,
-                version = DateEx.TodayLong.toString(),
+                version = Clock.TodayNum.toString(),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.size(Theme.size.image8),
                 options = ImageOptions.Circular
@@ -152,7 +153,7 @@ class ScreenDouyinUser(private val userId: String) : Screen() {
     private val userInfoLayout = movableComposable { douyinUser: DouyinUser ->
         WebImage(
             source = douyinUser.background,
-            version = DateEx.TodayLong.toString(),
+            version = Clock.TodayNum.toString(),
             modifier = Modifier.fillMaxWidth().aspectRatio(2f),
             contentScale = ContentScale.Crop,
             alpha = 0.75f

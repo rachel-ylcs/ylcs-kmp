@@ -5,17 +5,19 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlinx.datetime.LocalTime
-import love.yinlin.extension.DateEx
+import love.yinlin.time.Clock
+import love.yinlin.time.Current
+import love.yinlin.time.StandardFormatter
 
 @Stable
-open class DataTableTimeCell(initialValue: LocalTime = DateEx.Current.time) : DataTableCell(), DataTableSortableCell {
+open class DataTableTimeCell(initialValue: LocalTime = Clock.Current.time) : DataTableCell(), DataTableSortableCell {
     private var value by mutableStateOf(initialValue)
 
-    override val text: String get() = DateEx.Formatter.standardTime.format(value) ?: ""
+    override val text: String get() = StandardFormatter.Time.format(value) ?: ""
     override val sortType = DataTableTimeCell::class
 
     override fun update(value: String): Boolean {
-        this.value = DateEx.Formatter.standardTime.parse(value.trim()) ?: return false
+        this.value = StandardFormatter.Time.parse(value.trim()) ?: return false
         return true
     }
 

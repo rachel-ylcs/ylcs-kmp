@@ -37,8 +37,8 @@ import love.yinlin.compose.ui.input.TertiaryButton
 import love.yinlin.compose.ui.text.SelectionBox
 import love.yinlin.compose.ui.text.SimpleEllipsisText
 import love.yinlin.compose.ui.text.Text
-import love.yinlin.extension.DateEx
 import love.yinlin.exception.cleaning
+import love.yinlin.time.StandardFormatter
 import kotlin.math.roundToInt
 
 @Composable
@@ -146,7 +146,7 @@ fun LogOutput(
                                 append(entry.level.name.uppercase().padEnd(7))
                             }
                             if (entry.timestamp != null) {
-                                withStyle(SpanStyle(color = spanColor)) { append("${DateEx.Formatter.standardDateTime.format(entry.timestamp)}  ") }
+                                withStyle(SpanStyle(color = spanColor)) { append("${StandardFormatter.DateTime.format(entry.timestamp)}  ") }
                             }
                             if (entry.source.isNotEmpty()) {
                                 withStyle(SpanStyle(color = spanColor)) { append("${entry.source}  ") }

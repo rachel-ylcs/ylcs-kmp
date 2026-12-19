@@ -49,6 +49,9 @@ import love.yinlin.data.rachel.activity.ActivityLink
 import love.yinlin.data.rachel.activity.ActivityPrice
 import love.yinlin.extension.*
 import love.yinlin.fs.File
+import love.yinlin.time.Clock
+import love.yinlin.time.StandardFormatter
+import love.yinlin.time.TodayString
 
 @Stable
 class ScreenModifyActivity(private val aid: Int) : Screen() {
@@ -57,7 +60,7 @@ class ScreenModifyActivity(private val aid: Int) : Screen() {
     // 活动信息状态
     private val shortTitle = InputState(initText = activity.shortTitle ?: "", maxLength = 5, imeAction = ImeAction.Next)
     private val fullTitle = InputState(initText = activity.title ?: "", maxLength = 32, imeAction = ImeAction.Next)
-    private val date = DateInputState(initValue = activity.ts?.let(DateEx.Formatter.standardDate::parse))
+    private val date = DateInputState(initValue = activity.ts?.let(StandardFormatter.Date::parse))
     private val timeInfo = InputState(initText = activity.tsInfo ?: "", maxLength = 128, imeAction = ImeAction.Next)
     private val location = InputState(initText = activity.location ?: "", maxLength = 32, imeAction = ImeAction.Next)
     private val content = InputState(initText = activity.content ?: "", maxLength = 512, maxLines = 5)
@@ -75,7 +78,7 @@ class ScreenModifyActivity(private val aid: Int) : Screen() {
     private var photo by mutableRefStateOf(activity.photo)
 
     private suspend fun updateActivity() {
-        val ts = date.value?.let(DateEx.Formatter.standardDate::format)
+        val ts = date.value?.let(StandardFormatter.Date::format)
         val tsInfo = timeInfo.text
         val location = location.text
         val shortTitle = shortTitle.text
@@ -320,7 +323,7 @@ class ScreenModifyActivity(private val aid: Int) : Screen() {
                 }
             }
 
-            AdderLayout(list = saleTime, text = "开售时间") { DateEx.TodayString }
+            AdderLayout(list = saleTime, text = "开售时间") { Clock.TodayString }
             AdderLayout(list = lineup, text = "阵容艺人") { "" }
             AdderLayout(list = playlist, text = "歌单曲目") { "" }
 

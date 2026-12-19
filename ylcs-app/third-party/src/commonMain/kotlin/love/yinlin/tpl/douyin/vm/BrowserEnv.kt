@@ -1,6 +1,5 @@
 package love.yinlin.tpl.douyin.vm
 
-import love.yinlin.extension.DateEx
 import love.yinlin.reflect.metaSimpleClassName
 import love.yinlin.time.Clock
 import kotlin.math.abs

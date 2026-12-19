@@ -29,7 +29,8 @@ import love.yinlin.compose.ui.layout.HorizontalScrollContainer
 import love.yinlin.compose.ui.node.keepSize
 import love.yinlin.compose.ui.text.SimpleClipText
 import love.yinlin.compose.ui.text.measureTextHeight
-import love.yinlin.extension.DateEx
+import love.yinlin.time.Clock
+import love.yinlin.time.Today
 
 private val LocalCalendarDayTextStyle = localComposition<TextStyle>()
 private val LocalCalendarDayNumberStyle = localComposition<TextStyle>()
@@ -85,7 +86,7 @@ private fun CalendarDayGrid(
                 startDay + endOfMonth.day - 1
             }
             val startDate = currentDate.minus(startDay, DateTimeUnit.DAY)
-            val today = DateEx.Today
+            val today = Clock.Today
 
             Column {
                 repeat(6) { i ->

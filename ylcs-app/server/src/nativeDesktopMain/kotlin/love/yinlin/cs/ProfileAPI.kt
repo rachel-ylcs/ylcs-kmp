@@ -11,6 +11,8 @@ import love.yinlin.data.rachel.profile.UserNotification
 import love.yinlin.data.rachel.profile.UserProfile
 import love.yinlin.exception.catchingError
 import love.yinlin.extension.*
+import love.yinlin.time.Clock
+import love.yinlin.time.CurrentString
 
 fun ServerScope.profileAPI() {
     ApiProfileGetProfile.response { token ->
@@ -28,7 +30,7 @@ fun ServerScope.profileAPI() {
                 mailCount = mail["mailCount"].Int,
                 signinData = user["signin"]!!.to(SigninData.Serializer)
             ))
-            transaction.throwExecuteSQL("UPDATE user SET lastTime = ? WHERE uid = ?", DateEx.CurrentString, uid)
+            transaction.throwExecuteSQL("UPDATE user SET lastTime = ? WHERE uid = ?", Clock.CurrentString, uid)
             profile
         }
         result(profile)

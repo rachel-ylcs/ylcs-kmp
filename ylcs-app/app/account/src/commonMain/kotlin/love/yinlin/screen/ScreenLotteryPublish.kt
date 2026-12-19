@@ -26,8 +26,8 @@ import love.yinlin.cs.request
 import love.yinlin.data.rachel.lottery.LotteryPrize
 import love.yinlin.data.rachel.lottery.LotteryPublished
 import love.yinlin.data.rachel.lottery.LotteryRules
-import love.yinlin.extension.DateEx
 import love.yinlin.time.Clock
+import love.yinlin.time.StandardFormatter
 import love.yinlin.time.toLong
 
 @Stable
@@ -51,7 +51,7 @@ class ScreenLotteryPublish : Screen() {
 
     private fun publish() {
         if (submitting || published != null) return
-        val end = DateEx.Formatter.standardDateTime.parse(deadline.text.trim())?.toLong
+        val end = StandardFormatter.DateTime.parse(deadline.text.trim())?.toLong
         if (end == null || end <= Clock.CurrentLong) {
             slot.tip.warning("请输入晚于当前时间的截止时间，格式为 YYYY-MM-DD HH:mm:ss")
             return

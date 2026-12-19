@@ -28,8 +28,10 @@ import love.yinlin.cs.url
 import love.yinlin.data.rachel.literal.AppContributor
 import love.yinlin.data.rachel.literal.AppContributorGroup
 import love.yinlin.data.rachel.literal.AppUpdateInfo
-import love.yinlin.extension.DateEx
 import love.yinlin.extension.then
+import love.yinlin.time.Clock
+import love.yinlin.time.StandardFormatter
+import love.yinlin.time.TodayNum
 
 @Composable
 internal fun ContributorLayout(
@@ -71,7 +73,7 @@ internal fun ContributorLayout(
                                 ) {
                                     WebImage(
                                         source = ServerRes.Users.User(contributor.uid).avatar.url,
-                                        version = DateEx.TodayLong.toString(),
+                                        version = Clock.TodayNum.toString(),
                                         modifier = Modifier.size(Theme.size.image8),
                                         options = ImageOptions.Circular
                                     )
@@ -109,7 +111,7 @@ internal fun UpdateInfoLayout(updateInfo: AppUpdateInfo, modifier: Modifier = Mo
             }
 
             SimpleEllipsisText(
-                text = remember { DateEx.Formatter.standardDate.format(updateInfo.date) ?: "" },
+                text = remember { StandardFormatter.Date.format(updateInfo.date) ?: "" },
                 color = LocalColorVariant.current
             )
         }

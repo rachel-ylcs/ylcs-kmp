@@ -32,7 +32,7 @@ import love.yinlin.cs.*
 import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.rachel.song.Song
 import love.yinlin.data.rachel.song.SongFilter
-import love.yinlin.extension.DateEx
+import love.yinlin.time.StandardFormatter
 
 @Stable
 class ScreenModCenter : Screen() {
@@ -40,7 +40,7 @@ class ScreenModCenter : Screen() {
 
     private var baseLibrary: List<Song> by mutableStateOf([])
     private val latestLibrary: List<Song> by derivedStateOf {
-        baseLibrary.sortedByDescending { DateEx.Formatter.standardDate.parse(it.time) }.take(4)
+        baseLibrary.sortedByDescending { StandardFormatter.Date.parse(it.time) }.take(4)
     }
     private var currentLibrary: List<Song> by mutableStateOf([])
     private var currentFilter: SongFilter? by mutableStateOf(null)

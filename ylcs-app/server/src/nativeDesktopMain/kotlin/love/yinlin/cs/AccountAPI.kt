@@ -11,6 +11,8 @@ import love.yinlin.data.rachel.mail.Mail
 import love.yinlin.data.rachel.profile.UserPrivilege
 import love.yinlin.extension.*
 import love.yinlin.foundation.cryptography.MD5
+import love.yinlin.time.Clock
+import love.yinlin.time.CurrentString
 
 fun ServerScope.accountAPI() {
     ApiAccountGetInviters.response {
@@ -72,7 +74,7 @@ fun ServerScope.accountAPI() {
     }
 
     callMap[Mail.Filter.Register] = { transaction, (val inviterID = uid, val registerName = param1, val registerPwd = param2) ->
-        val createTime = DateEx.CurrentString
+        val createTime = Clock.CurrentString
         val registerID = transaction.throwInsertSQLGeneratedKey("""
             INSERT INTO user(name, pwd, inviter, createTime, lastTime) ${values(5)}
         """, registerName, registerPwd, inviterID, createTime, createTime).toInt()

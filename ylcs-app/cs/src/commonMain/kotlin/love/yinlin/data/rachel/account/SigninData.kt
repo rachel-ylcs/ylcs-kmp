@@ -6,13 +6,14 @@ import kotlinx.datetime.daysUntil
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import love.yinlin.extension.ByteArraySerializer
-import love.yinlin.extension.DateEx
 import love.yinlin.extension.DelegateSerializer
+import love.yinlin.time.Clock
+import love.yinlin.time.Current
 
 @Stable
 @Serializable(SigninData.Serializer::class)
 class SigninData(val data: ByteArray) {
-    val currentDate = DateEx.Current.date
+    val currentDate = Clock.Current.date
 
     companion object {
         const val YEAR_DAY_BYTE_COUNT = 46 // 46 * 8 = 368 > 365

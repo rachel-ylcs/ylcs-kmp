@@ -6,10 +6,11 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.structuralEqualityPolicy
 import kotlinx.datetime.LocalTime
-import love.yinlin.extension.DateEx
+import love.yinlin.time.Clock
+import love.yinlin.time.Current
 
 @Stable
-class TimePickerState(initialTime: LocalTime = DateEx.Current.time) {
+class TimePickerState(initialTime: LocalTime = Clock.Current.time) {
     internal companion object {
         private const val CENTER_PAGE = 1_000_000_080
         internal const val HOURS = 24

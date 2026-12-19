@@ -9,10 +9,10 @@ import love.yinlin.data.rachel.game.GameResult
 import love.yinlin.data.rachel.game.info.SAConfig
 import love.yinlin.data.rachel.game.info.SAInfo
 import love.yinlin.data.rachel.game.info.SAResult
-import love.yinlin.extension.DateEx
 import love.yinlin.extension.Int
 import love.yinlin.extension.to
 import love.yinlin.extension.toJson
+import love.yinlin.time.StandardFormatter
 
 // 词寻
 class SearchAllManager : SpeedGameManager() {
@@ -53,7 +53,7 @@ class SearchAllManager : SpeedGameManager() {
 
     override suspend fun generateResult(details: GameDetails, record: GameRecord, userAnswer: JsonElement, submittedAt: Long): GameResult {
         (val threshold, val timeLimit) = details.info.to<SAInfo>()
-        val startTime = DateEx.Formatter.standardDateTime.parse(record.ts)!!.toInstant(TimeZone.of("Asia/Shanghai")).toEpochMilliseconds()
+        val startTime = StandardFormatter.DateTime.parse(record.ts)!!.toInstant(TimeZone.of("Asia/Shanghai")).toEpochMilliseconds()
         val duration = ((submittedAt - startTime).coerceAtLeast(0L) / 1000).toInt()
         val saResult = verifyAnswer(details.answer, userAnswer, duration)
         val isCompleted = saResult.correctCount.toFloat() / saResult.totalCount >= threshold && duration <= timeLimit

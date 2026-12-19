@@ -42,9 +42,9 @@ import love.yinlin.data.rachel.concert.Concert
 import love.yinlin.data.rachel.concert.ConcertSaveRequest
 import love.yinlin.data.rachel.concert.ConcertSong
 import love.yinlin.data.rachel.photo.PhotoAlbum
-import love.yinlin.extension.DateEx
 import love.yinlin.exception.cleaning
 import love.yinlin.extension.then
+import love.yinlin.time.StandardFormatter
 
 @Stable
 class ScreenConcertEditor : Screen() {
@@ -57,7 +57,7 @@ class ScreenConcertEditor : Screen() {
     private class Draft(concert: Concert?) {
         val cid = concert?.cid
         val title = InputState(concert?.title.orEmpty())
-        val date = DateInputState(initValue = concert?.date?.let(DateEx.Formatter.standardDate::parse))
+        val date = DateInputState(initValue = concert?.date?.let(StandardFormatter.Date::parse))
         val location = InputState(concert?.location.orEmpty())
         val formScroll = LazyGridState()
 
@@ -69,7 +69,7 @@ class ScreenConcertEditor : Screen() {
 
         val asRequest get() = ConcertSaveRequest(
             cid = cid,
-            date = date.value?.let(DateEx.Formatter.standardDate::format).orEmpty(),
+            date = date.value?.let(StandardFormatter.Date::format).orEmpty(),
             location = location.text.trim().takeIf { it.isNotEmpty() },
             title = title.text.trim(),
             poster = poster,

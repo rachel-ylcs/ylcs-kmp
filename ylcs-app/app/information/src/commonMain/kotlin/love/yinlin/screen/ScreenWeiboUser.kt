@@ -41,7 +41,8 @@ import love.yinlin.compose.ui.text.Text
 import love.yinlin.data.weibo.Weibo
 import love.yinlin.data.weibo.WeiboAlbum
 import love.yinlin.data.weibo.WeiboUser
-import love.yinlin.extension.DateEx
+import love.yinlin.time.Clock
+import love.yinlin.time.TodayNum
 import love.yinlin.tpl.weibo.WeiboAPI
 
 @Stable
@@ -109,7 +110,7 @@ class ScreenWeiboUser(private val userId: String) : Screen() {
         ) {
             WebImage(
                 source = weiboUser.user.avatar,
-                version = DateEx.TodayLong.toString(),
+                version = Clock.TodayNum.toString(),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.size(Theme.size.image8),
                 options = ImageOptions.Circular
@@ -150,7 +151,7 @@ class ScreenWeiboUser(private val userId: String) : Screen() {
     private val userInfoLayout = movableComposable { weiboUser: WeiboUser ->
         WebImage(
             source = weiboUser.background,
-            version = DateEx.TodayLong.toString(),
+            version = Clock.TodayNum.toString(),
             modifier = Modifier.fillMaxWidth().aspectRatio(2f),
             contentScale = ContentScale.Crop,
             alpha = 0.75f

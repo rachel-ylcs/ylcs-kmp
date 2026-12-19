@@ -2,7 +2,9 @@ package love.yinlin.data.rachel.activity
 
 import androidx.compose.runtime.Stable
 import kotlinx.serialization.Serializable
-import love.yinlin.extension.DateEx
+import love.yinlin.time.Clock
+import love.yinlin.time.StandardFormatter
+import love.yinlin.time.TodayNum
 
 @Stable
 @Serializable
@@ -23,9 +25,9 @@ data class Activity(
 	val hide: Boolean = false, // [私密活动]
 ) : Comparable<Activity> {
 	override fun compareTo(other: Activity): Int {
-		val today = DateEx.TodayLong
-		val day1 = (this.ts?.let(DateEx.Formatter.standardDate::parse)?.toEpochDays() ?: Long.MAX_VALUE) - today
-		val day2 = (other.ts?.let(DateEx.Formatter.standardDate::parse)?.toEpochDays() ?: Long.MAX_VALUE) - today
+		val today = Clock.TodayNum
+		val day1 = (this.ts?.let(StandardFormatter.Date::parse)?.toEpochDays() ?: Long.MAX_VALUE) - today
+		val day2 = (other.ts?.let(StandardFormatter.Date::parse)?.toEpochDays() ?: Long.MAX_VALUE) - today
 		return if (day1 < 0L) {
 			if (day2 < 0L) (day2 - day1).toInt() else 1
 		}

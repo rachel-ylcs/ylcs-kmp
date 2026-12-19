@@ -61,9 +61,11 @@ import love.yinlin.data.rachel.topic.Comment
 import love.yinlin.data.rachel.topic.SubComment
 import love.yinlin.data.rachel.topic.Topic
 import love.yinlin.data.rachel.topic.TopicDetails
-import love.yinlin.extension.DateEx
 import love.yinlin.extension.findAssign
 import love.yinlin.extension.then
+import love.yinlin.time.Clock
+import love.yinlin.time.CurrentString
+import love.yinlin.time.TodayNum
 
 @Stable
 class ScreenTopic(currentTopic: Topic) : Screen() {
@@ -171,7 +173,7 @@ class ScreenTopic(currentTopic: Topic) : Screen() {
                     pageComments.items += Comment(
                         cid = cid,
                         uid = user.uid,
-                        ts = DateEx.CurrentString,
+                        ts = Clock.CurrentString,
                         content = content,
                         isTop = false,
                         subCommentNum = 0,
@@ -270,7 +272,7 @@ class ScreenTopic(currentTopic: Topic) : Screen() {
                     ) {
                         WebImage(
                             source = info.avatarPath,
-                            version = DateEx.TodayLong.toString(),
+                            version = Clock.TodayNum.toString(),
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.size(Theme.size.image10),
                             options = ImageOptions.Circular

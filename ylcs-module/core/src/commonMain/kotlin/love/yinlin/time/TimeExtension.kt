@@ -11,10 +11,10 @@ import love.yinlin.exception.catchingNull
 import kotlin.time.Instant
 
 @PublishedApi
-internal val DefaultTimeZone by lazy { catchingDefault(TimeZone.UTC) { TimeZone.currentSystemDefault() } }
+internal val DefaultTimeZone = catchingDefault(TimeZone.UTC) { TimeZone.currentSystemDefault() }
 
 @PublishedApi
-internal val DefaultTime by lazy { LocalTime(0, 0, 0) }
+internal val DefaultTime = LocalTime(0, 0, 0)
 
 inline val Instant.toLocalDateTime: LocalDateTime? get() = catchingNull { this.toLocalDateTime(DefaultTimeZone) }
 
@@ -37,3 +37,17 @@ inline val LocalDateTime.toLong: Long get() = this.toInstant.toEpochMilliseconds
 inline val LocalDate.toInstant: Instant get() = this.toLocalDateTime.toInstant
 
 inline val LocalDate.toLong: Long get() = this.toInstant.toEpochMilliseconds()
+
+inline val Clock.Current: LocalDateTime get() = CurrentInstant.toLocalDateTime!!
+
+inline val Clock.CurrentString: String get() = StandardFormatter.DateTime.format(Current)!!
+
+inline val Clock.Today: LocalDate get() = Current.date
+
+inline val Clock.TodayInstant: Instant get() = Today.toInstant
+
+inline val Clock.TodayLong: Long get() = Today.toLong
+
+inline val Clock.TodayString: String get() = StandardFormatter.Date.format(Today)!!
+
+inline val Clock.TodayNum: Long get() = Today.toEpochDays()

@@ -49,12 +49,14 @@ import love.yinlin.compose.ui.widget.Calendar
 import love.yinlin.compose.ui.widget.CalendarState
 import love.yinlin.cs.url
 import love.yinlin.data.mod.ModResourceType
-import love.yinlin.extension.DateEx
 import love.yinlin.extension.findSelf
 import love.yinlin.extension.then
 import love.yinlin.isAppInitialized
 import love.yinlin.platform.Platform
 import love.yinlin.startup.StartupMusicPlayer
+import love.yinlin.time.Clock
+import love.yinlin.time.Current
+import love.yinlin.time.StandardFormatter
 import love.yinlin.uri.UriGenerator
 
 @Stable
@@ -102,7 +104,7 @@ class ScreenMain : BasicScreen() {
             }
             else {
                 val helloText = remember(userProfile) {
-                    val time = when (DateEx.Current.hour) {
+                    val time = when (Clock.Current.hour) {
                         in 6 .. 10 -> "早上"
                         in 11 .. 13 -> "中午"
                         in 14 .. 17 -> "下午"
@@ -226,7 +228,7 @@ class ScreenMain : BasicScreen() {
                                     state = calendarState,
                                     events = DataSourceActivity.activityEvents,
                                     onEventClick = { date ->
-                                        DateEx.Formatter.standardDate.format(date)
+                                        StandardFormatter.Date.format(date)
                                             ?.findSelf(DataSourceActivity.activities) { it.ts }
                                             ?.then { navigate(::ScreenActivityDetails, it.aid) }
                                     }

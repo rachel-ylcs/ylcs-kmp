@@ -32,11 +32,12 @@ import love.yinlin.compose.ui.text.Input
 import love.yinlin.compose.ui.text.SimpleEllipsisText
 import love.yinlin.compose.ui.text.rememberInputState
 import love.yinlin.data.weibo.WeiboUserInfo
-import love.yinlin.extension.DateEx
 import love.yinlin.exception.catchingError
 import love.yinlin.extension.parseJsonValue
 import love.yinlin.extension.then
 import love.yinlin.extension.toJsonString
+import love.yinlin.time.Clock
+import love.yinlin.time.TodayNum
 import love.yinlin.tpl.weibo.WeiboAPI
 
 @Stable
@@ -107,7 +108,7 @@ class ScreenWeiboSettings : Screen() {
             else {
                 WebImage(
                     source = user.avatar,
-                    version = DateEx.TodayLong.toString(),
+                    version = Clock.TodayNum.toString(),
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.size(Theme.size.image9),
                     options = ImageOptions.Circular

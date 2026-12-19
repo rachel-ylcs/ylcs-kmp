@@ -17,7 +17,6 @@ import kotlinx.coroutines.sync.withLock
 import love.yinlin.compose.data.media.MediaInfo
 import love.yinlin.compose.data.media.MediaPlayMode
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.extension.DateEx
 import love.yinlin.extension.catchingError
 import love.yinlin.extension.catchingNull
 import love.yinlin.foundation.PlatformContextProvider
@@ -30,6 +29,7 @@ import love.yinlin.platform.harmony.napi.ArkReference
 import love.yinlin.platform.harmony.napi.ArkValue
 import love.yinlin.platform.harmony.napi.HarmonyNapi
 import love.yinlin.platform.harmony.napi.promise
+import love.yinlin.time.Clock
 import kotlin.math.abs
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TimeSource
@@ -273,7 +273,7 @@ internal class HarmonyAVSession private constructor(
             session.withValue { target ->
                 val playbackPosition = objectValue()
                 put(playbackPosition, "elapsedTime", number(position.coerceAtLeast(0L).toDouble()))
-                put(playbackPosition, "updateTime", number(DateEx.CurrentLong.toDouble()))
+                put(playbackPosition, "updateTime", number(Clock.CurrentLong.toDouble()))
 
                 val state = objectValue()
                 put(state, "state", number(stateCode))

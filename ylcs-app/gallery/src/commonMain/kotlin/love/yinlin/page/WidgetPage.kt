@@ -25,7 +25,8 @@ import love.yinlin.compose.ui.text.SimpleEllipsisText
 import love.yinlin.compose.ui.text.Text
 import love.yinlin.compose.ui.text.rememberInputState
 import love.yinlin.compose.ui.widget.*
-import love.yinlin.extension.DateEx
+import love.yinlin.time.Clock
+import love.yinlin.time.Current
 import kotlin.random.Random
 import kotlin.time.Duration.Companion.seconds
 
@@ -155,7 +156,7 @@ object WidgetPage : Page(
                                     2 -> log.append("\u001b[33mRetrying\u001b[0m connection $v", LogLevel.Warn, source = "network")
                                     else -> log.append(
                                         "\u001b[32mConnected\u001b[0m to local device · transport ready $v",
-                                        timestamp = DateEx.Current,
+                                        timestamp = Clock.Current,
                                         source = "console",
                                     )
                                 }

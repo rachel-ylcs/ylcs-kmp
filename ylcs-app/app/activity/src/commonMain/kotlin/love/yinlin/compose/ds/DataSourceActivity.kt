@@ -9,11 +9,13 @@ import love.yinlin.app
 import love.yinlin.cs.*
 import love.yinlin.data.activity.NearestActivity
 import love.yinlin.data.rachel.activity.Activity
-import love.yinlin.extension.DateEx
 import love.yinlin.extension.findAssign
 import love.yinlin.extension.findModify
 import love.yinlin.extension.replaceAll
 import love.yinlin.fs.File
+import love.yinlin.time.Clock
+import love.yinlin.time.StandardFormatter
+import love.yinlin.time.Today
 
 @Stable
 object DataSourceActivity {
@@ -21,12 +23,12 @@ object DataSourceActivity {
     val activities: List<Activity> field = mutableStateListOf<Activity>()
 
     val nearestActivity: NearestActivity by derivedStateOf {
-        val today = DateEx.Today
+        val today = Clock.Today
         var nearestFuture: NearestActivity.Item? = null
         var nearestPast: NearestActivity.Item? = null
 
         for (activity in activities) {
-            val date = activity.ts?.let(DateEx.Formatter.standardDate::parse) ?: continue
+            val date = activity.ts?.let(StandardFormatter.Date::parse) ?: continue
             val title = activity.shortTitle ?: activity.title ?: "未知活动"
 
             if (date >= today) {
@@ -47,7 +49,7 @@ object DataSourceActivity {
     // 当前展示活动
     val activityEvents by derivedStateOf {
         activities.asSequence().mapNotNull { (val ts, val shortTitle, val title) ->
-            val date = ts?.let(DateEx.Formatter.standardDate::parse)
+            val date = ts?.let(StandardFormatter.Date::parse)
             val actualTitle = shortTitle ?: title
             if (date != null && actualTitle != null) date.toEpochDays() to actualTitle else null
         }.toMap()

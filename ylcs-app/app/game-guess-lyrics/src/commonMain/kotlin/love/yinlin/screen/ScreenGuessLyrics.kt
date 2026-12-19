@@ -44,7 +44,6 @@ import love.yinlin.cs.openConnection
 import love.yinlin.cs.sockets.LyricsSockets
 import love.yinlin.cs.url
 import love.yinlin.data.rachel.game.Game
-import love.yinlin.extension.DateEx
 import love.yinlin.extension.cast
 import love.yinlin.exception.catchingNull
 import love.yinlin.extension.parseJsonValue
@@ -52,6 +51,8 @@ import love.yinlin.extension.replaceAll
 import love.yinlin.extension.timeString
 import love.yinlin.extension.toJsonString
 import love.yinlin.foundation.WebSocketClient
+import love.yinlin.time.Clock
+import love.yinlin.time.TodayNum
 import kotlin.time.Duration.Companion.seconds
 
 @Stable
@@ -203,7 +204,7 @@ class ScreenGuessLyrics(private val uid: Int, private val name: String) : Screen
             ) {
                 WebImage(
                     source = info.userAvatar.url,
-                    version = DateEx.TodayLong.toString(),
+                    version = Clock.TodayNum.toString(),
                     modifier = Modifier.fillMaxWidth().aspectRatio(1f),
                     options = ImageOptions.Circular
                 )
@@ -226,7 +227,7 @@ class ScreenGuessLyrics(private val uid: Int, private val name: String) : Screen
         ) {
             WebImage(
                 source = result.userAvatar.url,
-                version = DateEx.TodayLong.toString(),
+                version = Clock.TodayNum.toString(),
                 modifier = Modifier.size(Theme.size.image7),
                 options = ImageOptions.Circular
             )

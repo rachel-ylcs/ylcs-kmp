@@ -12,7 +12,6 @@ import love.yinlin.compose.ToolingTheme
 import love.yinlin.compose.image.data.ImageConfiguration
 import love.yinlin.compose.screen.DeepLink
 import love.yinlin.cs.ClientEngine
-import love.yinlin.extension.DateEx
 import love.yinlin.exception.catchingNull
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.foundation.StartupID
@@ -21,6 +20,7 @@ import love.yinlin.fs.PlatformFileSystem
 import love.yinlin.platform.Platform
 import love.yinlin.startup.*
 import love.yinlin.time.Clock
+import love.yinlin.time.CurrentString
 import org.jetbrains.compose.resources.FontResource
 
 @Stable
@@ -63,7 +63,7 @@ abstract class AbstractRachelApplication(context: PlatformContext) : PlatformApp
     val config get() = configService.instance
 
     val exceptionHandler by startup(StartupExceptionHandler.Factory("crash_key") { key, e, error ->
-        kv.set(key, "${DateEx.CurrentString}\n${error}")
+        kv.set(key, "${Clock.CurrentString}\n${error}")
         println(e.stackTraceToString())
     }, dependencies = [StartupID<StartupKV>()])
 

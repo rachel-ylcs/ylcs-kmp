@@ -7,11 +7,11 @@ import kotlinx.datetime.format.DateTimeComponents
 import kotlinx.datetime.format.DayOfWeekNames
 import kotlinx.datetime.format.MonthNames
 import kotlinx.datetime.format.char
-import love.yinlin.extension.DateEx
+import love.yinlin.time.StandardFormatter
 
 @Stable
 internal object WeiboDate {
-    private val weiboDateTime = DateEx.Formatter(DateTimeComponents.Format {
+    private val weiboDateTime = StandardFormatter(DateTimeComponents.Format {
         dayOfWeek(DayOfWeekNames.ENGLISH_ABBREVIATED)
         char(' ')
         monthName(MonthNames.ENGLISH_ABBREVIATED)

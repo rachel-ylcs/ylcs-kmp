@@ -21,7 +21,8 @@ import love.yinlin.compose.ui.text.SimpleEllipsisText
 import love.yinlin.compose.ui.text.Text
 import love.yinlin.cs.url
 import love.yinlin.data.rachel.profile.UserPublicProfile
-import love.yinlin.extension.DateEx
+import love.yinlin.time.Clock
+import love.yinlin.time.TodayNum
 
 private val FadeWallImage = [
     0.0f to 1f,
@@ -65,7 +66,7 @@ fun UserProfileCard(
             // 背景墙
             WebImage(
                 source = profile.wallPath.url,
-                version = (if (isOwner) app.config.cacheUserWall else DateEx.TodayLong).toString(),
+                version = (if (isOwner) app.config.cacheUserWall else Clock.TodayNum).toString(),
                 modifier = Modifier.fillMaxWidth()
                     .aspectRatio(1.77777f)
                     .verticalFade(if (topBar != null) FadeWallImageWithTopBar else FadeWallImage)
@@ -88,7 +89,7 @@ fun UserProfileCard(
             ) {
                 WebImage(
                     source = profile.avatarPath.url,
-                    version = (if (isOwner) app.config.cacheUserAvatar else DateEx.TodayLong).toString(),
+                    version = (if (isOwner) app.config.cacheUserAvatar else Clock.TodayNum).toString(),
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxHeight().aspectRatio(1f).border(Theme.border.v5, Colors.White, Theme.shape.circle),
                     onClick = onAvatarClick,

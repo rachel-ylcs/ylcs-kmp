@@ -73,6 +73,8 @@ import love.yinlin.foundation.parser.lrc.Lrc
 import love.yinlin.fs.*
 import love.yinlin.mod.ModFactory
 import love.yinlin.startup.StartupMusicPlayer
+import love.yinlin.time.Clock
+import love.yinlin.time.CurrentString
 
 @Stable
 class ScreenMusicDetails(private val sid: String) : Screen() {
@@ -212,7 +214,7 @@ class ScreenMusicDetails(private val sid: String) : Screen() {
             pageComments.items += SongComment(
                 cid = it,
                 uid = uid,
-                ts = DateEx.CurrentString,
+                ts = Clock.CurrentString,
                 content = content,
                 name = name,
                 label = label,

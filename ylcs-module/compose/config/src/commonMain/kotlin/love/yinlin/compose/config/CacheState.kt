@@ -3,7 +3,6 @@ package love.yinlin.compose.config
 import androidx.compose.runtime.MutableLongState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableLongStateOf
-import love.yinlin.extension.DateEx
 import love.yinlin.time.Clock
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty

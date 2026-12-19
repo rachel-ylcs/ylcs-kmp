@@ -32,9 +32,11 @@ import love.yinlin.data.information.UnifiedData
 import love.yinlin.data.information.UnifiedMedia
 import love.yinlin.data.information.UnifiedMessage
 import love.yinlin.data.information.UnifiedUserInfo
-import love.yinlin.extension.DateEx
 import love.yinlin.screen.ScreenImagePreview
 import love.yinlin.screen.ScreenVideo
+import love.yinlin.time.Clock
+import love.yinlin.time.StandardFormatter
+import love.yinlin.time.TodayNum
 
 @Stable
 sealed class MessageManager<T : UnifiedMessage> {
@@ -94,7 +96,7 @@ sealed class MessageManager<T : UnifiedMessage> {
         ) {
             WebImage(
                 source = user.avatar,
-                version = DateEx.TodayLong.toString(),
+                version = Clock.TodayNum.toString(),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxHeight().aspectRatio(1f),
                 onClick = { onAvatarClick(user) },
@@ -115,7 +117,7 @@ sealed class MessageManager<T : UnifiedMessage> {
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     SimpleEllipsisText(
-                        text = DateEx.Formatter.standardDateTime.format(message.time) ?: "未知时间",
+                        text = StandardFormatter.DateTime.format(message.time) ?: "未知时间",
                         style = Theme.typography.v8,
                         color = LocalColorVariant.current
                     )
