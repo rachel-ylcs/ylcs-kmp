@@ -1,6 +1,7 @@
 package love.yinlin.cs
 
 import io.github.smyrgeorge.sqlx4k.QueryExecutor
+import love.yinlin.cs.APIConfig.MAX_TOPIC_TITLE_LENGTH
 import love.yinlin.cs.APIConfig.coercePageNum
 import love.yinlin.cs.resource.NineGridProcessor
 import love.yinlin.cs.resource.copyNewPictures
@@ -9,6 +10,9 @@ import love.yinlin.data.rachel.profile.UserConstraint
 import love.yinlin.data.rachel.profile.UserPrivilege
 import love.yinlin.data.rachel.topic.Comment
 import love.yinlin.extension.*
+
+private const val MAX_TOPIC_CONTENT_LENGTH = 16 * 1024
+private const val MAX_TOPIC_COMMENT_LENGTH = 8 * 1024
 
 private suspend fun QueryExecutor.lockCommentModeration(uid: Int, tid: Int, rawSection: Int) {
     if (throwQuerySQL("SELECT uid FROM user WHERE uid = ? FOR SHARE", uid).isEmpty() ||
@@ -191,6 +195,8 @@ fun ServerScope.topicAPI() {
     }
 
     ApiTopicSendTopic.response { token, title, content, section, pics ->
+        if (title.length > MAX_TOPIC_TITLE_LENGTH) failure("帖子标题过长")
+        if (content.length > MAX_TOPIC_CONTENT_LENGTH) failure("帖子正文过长")
         checker {
             NotEmpty check [title, content]
             Section check section
@@ -290,6 +296,7 @@ fun ServerScope.topicAPI() {
     }
 
     ApiTopicSendComment.response { token, tid, rawSection, content ->
+        if (content.length > MAX_TOPIC_COMMENT_LENGTH) failure("评论内容过长")
         checker {
             ID check tid
             NotEmpty check content
@@ -312,6 +319,7 @@ fun ServerScope.topicAPI() {
     }
 
     ApiTopicSendSubComment.response { token, tid, cid, rawSection, content ->
+        if (content.length > MAX_TOPIC_COMMENT_LENGTH) failure("评论内容过长")
         checker {
             ID check [tid, cid]
             NotEmpty check content

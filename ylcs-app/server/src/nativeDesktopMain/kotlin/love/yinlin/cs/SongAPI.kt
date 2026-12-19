@@ -1,5 +1,6 @@
 package love.yinlin.cs
 
+import love.yinlin.cs.APIConfig.MAX_SONG_COMMENT_LENGTH
 import love.yinlin.cs.APIConfig.coercePageNum
 import love.yinlin.cs.service.throwExecuteSQL
 import love.yinlin.cs.service.throwQuerySQL
@@ -36,6 +37,7 @@ fun ServerScope.songAPI() {
     }
 
     ApiSongSendSongComment.response { token, sid, content ->
+        if (content.length > MAX_SONG_COMMENT_LENGTH) failure("评论内容过长")
         checker {
             NotEmpty check content
         }

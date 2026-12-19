@@ -64,6 +64,7 @@ import love.yinlin.compose.ui.text.SimpleEllipsisText
 import love.yinlin.compose.ui.text.Text
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.cs.*
+import love.yinlin.cs.APIConfig.MAX_SONG_COMMENT_LENGTH
 import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
 import love.yinlin.data.rachel.song.Song
@@ -796,7 +797,7 @@ class ScreenMusicDetails(private val sid: String) : Screen() {
         }
     }
 
-    private val commentDialog = this land DialogInput(hint = "留下你的足迹...", maxLength = 1024, maxLines = 5, minLines = 1)
+    private val commentDialog = this land DialogInput(hint = "留下你的足迹...", maxLength = MAX_SONG_COMMENT_LENGTH, maxLines = 5, minLines = 1)
 
     private val downloadDialog = this land DialogDownload()
 

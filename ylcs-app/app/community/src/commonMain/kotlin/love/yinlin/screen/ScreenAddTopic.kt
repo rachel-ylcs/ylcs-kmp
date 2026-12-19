@@ -32,6 +32,7 @@ import love.yinlin.compose.ui.text.RichEditor
 import love.yinlin.compose.ui.text.RichEditorState
 import love.yinlin.compose.ui.text.Text
 import love.yinlin.cs.ApiTopicSendTopic
+import love.yinlin.cs.APIConfig.MAX_TOPIC_TITLE_LENGTH
 import love.yinlin.cs.apiFile
 import love.yinlin.cs.request
 import love.yinlin.data.common.ThumbImage
@@ -46,7 +47,7 @@ import love.yinlin.fs.File
 class ScreenAddTopic : Screen() {
     @Stable
     private class TopicInputState {
-        val title = InputState(maxLength = 48, maxLines = 2, minLines = 1, imeAction = ImeAction.Next)
+        val title = InputState(maxLength = MAX_TOPIC_TITLE_LENGTH, maxLines = 2, minLines = 1, imeAction = ImeAction.Next)
         val content = RichEditorState(maxLength = 512)
         var section by mutableIntStateOf(Comment.Section.WATER)
         val pics = mutableStateListOf<ThumbImage>()

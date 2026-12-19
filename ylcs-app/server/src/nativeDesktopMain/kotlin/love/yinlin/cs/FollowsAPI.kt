@@ -1,5 +1,7 @@
 package love.yinlin.cs
 
+import love.yinlin.cs.APIConfig.coercePageNum
+
 import io.github.smyrgeorge.sqlx4k.QueryExecutor
 import love.yinlin.cs.service.*
 import love.yinlin.extension.*
@@ -129,7 +131,7 @@ fun ServerScope.followsAPI() {
             WHERE follows.uid2 = ? AND isBlocked = 1 AND fid > ?
             ORDER BY fid
             LIMIT ?
-        """, uid1, fid, num)
+        """, uid1, fid, num.coercePageNum)
         result(follows.to())
     }
 }
