@@ -3,11 +3,20 @@ package love.yinlin.compose.ui.floating
 import kotlinx.io.Sink
 import love.yinlin.app
 import love.yinlin.extension.fileSizeString
-import love.yinlin.extension.filenameOrRandom
 import love.yinlin.lang.then
 import love.yinlin.foundation.NetClient
+import love.yinlin.time.Clock
 
 typealias DialogDownload = DialogProgress<Boolean>
+
+private val FileNameFilterRegex = Regex("""[<>:"/\\|?*\u0000-\u001F]""")
+
+private fun prepareFilename(url: String, ext: String): String = url
+    .substringAfterLast('/')
+    .substringBefore('?')
+    .substringBefore('#')
+    .replace(FileNameFilterRegex, "")
+    .ifBlank { "${Clock.CurrentLong}$ext" }
 
 suspend fun DialogDownload.download(url: String, sink: Sink, onSave: suspend (Boolean) -> Unit): Boolean {
     return open("下载中...") {
@@ -28,7 +37,7 @@ suspend fun DialogDownload.download(url: String, sink: Sink, onSave: suspend (Bo
 
 suspend fun DialogDownload.downloadPhoto(url: String) {
     val picker = app.picker
-    val fn = url.filenameOrRandom(".webp")
+    val fn = prepareFilename(url, ".webp")
     val filename = if (fn.endsWith(".webp")) fn else "$fn.webp"
     picker.prepareSavePicture(filename)?.then { [origin, sink] ->
         val result = download(url, sink) {
@@ -40,7 +49,7 @@ suspend fun DialogDownload.downloadPhoto(url: String) {
 
 suspend fun DialogDownload.downloadVideo(url: String) {
     val picker = app.picker
-    val fn = url.filenameOrRandom(".mp4")
+    val fn = prepareFilename(url, ".mp4")
     val filename = if (fn.endsWith(".mp4")) fn else "$fn.mp4"
     picker.prepareSaveVideo(filename)?.then { [origin, sink] ->
         val result = download(url, sink) {
@@ -57,7 +66,7 @@ suspend fun DialogDownload.downloadPhotos(pics: List<String>) {
         this.total = pics.size.toString()
         for (index in pics.indices) {
             val pic = pics[index]
-            val fn = pic.filenameOrRandom(".webp")
+            val fn = prepareFilename(pic, ".webp")
             val filename = if (fn.endsWith(".webp")) fn else "$fn.webp"
             picker.prepareSavePicture(filename)?.then { [origin, sink] ->
                 sink.use {

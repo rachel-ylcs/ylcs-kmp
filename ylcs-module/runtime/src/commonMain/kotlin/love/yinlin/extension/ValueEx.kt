@@ -1,7 +1,5 @@
 package love.yinlin.extension
 
-import love.yinlin.time.Clock
-
 // Bit Cast
 
 fun merge64(v1: Int, v2: Int): Long = (v1.toLong() shl 32) or (v2.toLong() and 0xFFFFFFFF)
@@ -54,12 +52,3 @@ val Long.timeString: String get() {
         }
     }
 }
-
-private val FileNameFilterRegex = Regex("""[<>:"/\\|?*\u0000-\u001F]""")
-
-fun String.filenameOrRandom(ext: String): String = this
-    .substringAfterLast('/')
-    .substringBefore('?')
-    .substringBefore('#')
-    .replace(FileNameFilterRegex, "")
-    .ifBlank { "${Clock.CurrentLong}$ext" }
