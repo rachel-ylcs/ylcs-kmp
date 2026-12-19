@@ -47,7 +47,7 @@ import love.yinlin.compose.ui.input.SecondaryButton
 import love.yinlin.compose.ui.text.SimpleClipText
 import love.yinlin.compose.ui.text.SimpleEllipsisText
 import love.yinlin.compose.ui.text.StrokeText
-import love.yinlin.cs.ServerRes
+import love.yinlin.cs.ServerStaticRes
 import love.yinlin.cs.url
 import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
@@ -113,7 +113,7 @@ private fun SettlingIllustration(
         border = BorderStroke(Theme.border.v4, Theme.color.primary)
     ) {
         WebImage(
-            source = ServerRes.Game.Rhyme.CV.illustration(info.id).url,
+            source = ServerStaticRes.Game.Rhyme.CV.illustration(info.id).url,
             version = info.id.toString(),
             modifier = Modifier.fillMaxSize()
         )

@@ -23,7 +23,7 @@ import love.yinlin.compose.ui.node.pointerIcon
 import love.yinlin.compose.ui.node.silentClick
 import love.yinlin.compose.ui.text.SimpleClipText
 import love.yinlin.compose.ui.text.SimpleEllipsisText
-import love.yinlin.cs.ServerRes
+import love.yinlin.cs.ServerStaticRes
 import love.yinlin.cs.url
 import love.yinlin.time.Clock
 import love.yinlin.time.TodayNum
@@ -71,7 +71,7 @@ fun UserLabel(
             val labelName = if (label.isEmpty()) UserLabelMeta.image(level, Theme.darkMode) else UserLabelMeta.image(label)
 
             WebImage(
-                source = ServerRes.Assets.Label.pic(labelName).url,
+                source = ServerStaticRes.Assets.Label.pic(labelName).url,
                 modifier = Modifier.fillMaxSize().zIndex(1f)
             )
             SimpleClipText(

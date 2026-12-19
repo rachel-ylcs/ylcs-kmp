@@ -130,6 +130,8 @@ abstract class ServerEngine(cmdLine: Array<String>) {
                     routing {
                         // 静态目录
                         staticFiles(public, staticFilePath)
+                        // 静态内嵌资源
+                        staticResources()
                         // 接口
                         scope.setupAPI(this)
                     }

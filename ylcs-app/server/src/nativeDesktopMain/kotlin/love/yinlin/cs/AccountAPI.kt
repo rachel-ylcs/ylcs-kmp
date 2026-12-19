@@ -89,8 +89,8 @@ fun ServerScope.accountAPI() {
         // 创建用户图片目录
         userPath.Pics().mkdir()
         // 复制初始资源
-        ServerRes.Assets.DefaultAvatar.copy(userPath.avatar)
-        ServerRes.Assets.DefaultWall.copy(userPath.wall)
+        ServerStaticRes.Assets.DefaultAvatar.copy(userPath.avatar)
+        ServerStaticRes.Assets.DefaultWall.copy(userPath.wall)
         "注册用户\"${registerName}\"成功"
     }
 

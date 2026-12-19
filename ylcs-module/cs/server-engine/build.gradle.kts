@@ -23,6 +23,7 @@ rachel {
                     libs.ktor.server.websockets,
                     ExportLib,
                     libs.ktor.server,
+                    projects.ylcsModule.platform.native.resources,
                     projects.ylcsModule.foundation.filesystem,
                     projects.ylcsModule.cs.core,
                 )

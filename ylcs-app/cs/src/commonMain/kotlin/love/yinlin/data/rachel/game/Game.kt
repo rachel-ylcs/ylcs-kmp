@@ -3,7 +3,7 @@ package love.yinlin.data.rachel.game
 import androidx.compose.runtime.Stable
 import kotlinx.serialization.Serializable
 import love.yinlin.annotation.CompatibleRachelApi
-import love.yinlin.cs.ServerRes
+import love.yinlin.cs.ServerStaticRes
 import love.yinlin.extension.IntSerializer
 import love.yinlin.enums.enum
 import love.yinlin.reflect.metaClassName
@@ -75,7 +75,7 @@ enum class Game(
         type = GameType.SINGLE
     );
 
-    val logo by lazy { ServerRes.Game.res(this.ordinal) }
+    val logo by lazy { ServerStaticRes.Game.res(this.ordinal) }
 
     @OptIn(CompatibleRachelApi::class)
     object Serializer : IntSerializer<Game>(metaClassName<Game>()) {

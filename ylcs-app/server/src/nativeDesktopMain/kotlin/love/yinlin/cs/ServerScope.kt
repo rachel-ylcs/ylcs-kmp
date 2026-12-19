@@ -12,7 +12,7 @@ class ServerScope(engine: ServerEngine) : APIScope(engine) {
     val mysql: MysqlService = MysqlService(this)
     val redis: RedisService = RedisService(this)
 
-    override val services: List<ServerService> = [mysql]
+    override val services: List<ServerService> = [mysql, redis]
 
     val checker = ServerChecker()
 

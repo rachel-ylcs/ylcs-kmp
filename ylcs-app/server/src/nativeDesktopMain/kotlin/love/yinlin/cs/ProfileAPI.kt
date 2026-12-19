@@ -117,8 +117,8 @@ fun ServerScope.profileAPI() {
     ApiProfileResetPicture.response { token ->
         val uid = AN.throwExpireToken(token)
         val userPath = ServerRes.Users.User(uid)
-        ServerRes.Assets.DefaultAvatar.copy(userPath.avatar)
-        ServerRes.Assets.DefaultWall.copy(userPath.wall)
+        ServerStaticRes.Assets.DefaultAvatar.copy(userPath.avatar)
+        ServerStaticRes.Assets.DefaultWall.copy(userPath.wall)
     }
 
     ApiProfileSignin.response { token ->

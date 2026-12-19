@@ -127,7 +127,7 @@ class ScreenRhyme : BasicScreen() {
         CharacterInfo.Pool.map { [id, info] ->
             RhymeIllustration(
                 info = info,
-                url = ServerRes.Game.Rhyme.CV.illustration(id).url,
+                url = ServerStaticRes.Game.Rhyme.CV.illustration(id).url,
                 unlocked = if (info == CharacterInfo.Default) true else repository?.characters?.contains(id) == true
             )
         }
@@ -216,7 +216,7 @@ class ScreenRhyme : BasicScreen() {
                     require(characterFactory != null) { "未知角色" }
                     val character = characterFactory()
                     val characterImage = Coroutines.io {
-                        app.cache.loadByteArray(ServerRes.Game.Rhyme.CV.illustration(characterInfo.id).url)?.let(ImageBitmap::decode)
+                        app.cache.loadByteArray(ServerStaticRes.Game.Rhyme.CV.illustration(characterInfo.id).url)?.let(ImageBitmap::decode)
                     }
 
                     engine.plugin<RhymePlugin>().setupGame(

@@ -21,4 +21,6 @@ val bytes = NativeResources.readBytes("data/seed.bin")
 
 同一个模块可以同时使用 `resources` 和 `composeResources`。Compose 资源继续使用 Compose 的访问接口。
 
+Native 服务端的 `/resources/a/b/c` 读取内嵌键 `public/a/b/c`。例如，源码中的 `src/nativeDesktopMain/resources/public/a/b/c` 会通过这个 URL 提供。其他内嵌目录供服务端用 `NativeResources` 按键读取。磁盘上的 `public` 目录仍由 `/public` 路由提供。
+
 跨模块路径汇总适用于 Gradle 项目依赖，使用统一 API 的最终 Native 二进制由 Rachel 的模板链接。
