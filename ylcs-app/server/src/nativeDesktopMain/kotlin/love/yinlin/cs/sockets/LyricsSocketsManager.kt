@@ -1,12 +1,8 @@
 package love.yinlin.cs.sockets
 
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.*
 import kotlinx.serialization.Serializable
+import love.yinlin.collection.replaceAll
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.cpuContext
 import love.yinlin.cs.SocketsManager
@@ -14,10 +10,11 @@ import love.yinlin.cs.service.MysqlService
 import love.yinlin.cs.service.values
 import love.yinlin.cs.user.Authorization
 import love.yinlin.data.rachel.game.Game
+import love.yinlin.encoding.convert
 import love.yinlin.extension.parseJsonValue
 import love.yinlin.lang.then
 import love.yinlin.extension.toJsonString
-import love.yinlin.fs.File
+import love.yinlin.platform.native.resources.NativeResources
 import love.yinlin.time.Clock
 import kotlin.random.Random
 import kotlin.time.Duration.Companion.milliseconds
@@ -29,10 +26,12 @@ class LyricsSocketsManager(
     session: Any
 ) : SocketsManager(session) {
     companion object {
-        private var library: List<Lyrics> = []
+        internal val library: List<Lyrics> field = mutableListOf<Lyrics>()
 
-        suspend fun initLibrary(file: File): Int {
-            library = file.readText()!!.parseJsonValue<List<Lyrics>>()
+        fun initLibrary(): Int {
+            val lyricsGame = NativeResources.readBytes("data/lyrics_game.json")?.convert()?.parseJsonValue<List<Lyrics>>()
+            require(lyricsGame != null) { "lyrics library load failed" }
+            library.replaceAll(lyricsGame)
             return library.size
         }
 
@@ -70,7 +69,7 @@ class LyricsSocketsManager(
         var createTime: Long = Clock.CurrentLong
         var submitTime1: Long? = null
         var submitTime2: Long? = null
-        val questions: List<Pair<String, Int>> = lyrics.map { it.q to it.a.length }
+        val questions: List<Pair<String, Int>> = lyrics.map { (val q, val a) -> q to a.length }
         val answers: List<String> = lyrics.map { it.a }
         val answers1: MutableList<String?> = MutableList(LyricsSockets.QUESTION_COUNT) { null }
         val answers2: MutableList<String?> = MutableList(LyricsSockets.QUESTION_COUNT) { null }
@@ -168,13 +167,13 @@ class LyricsSocketsManager(
         // 超过 60% 正确率的胜者存入数据库
         Coroutines.io {
             val isWinner1 = count1 > count2 || count1 == count2 && duration1 <= duration2
-            val winnerResult = if (isWinner1) result1 else result2
+            (val player, val count, val duration) = if (isWinner1) result1 else result2
             val winnerAnswer = if (isWinner1) answers1 else answers2
-            if (winnerResult.count >= (LyricsSockets.QUESTION_COUNT * 0.6f).toInt()) {
+            if (count >= (LyricsSockets.QUESTION_COUNT * 0.6f).toInt()) {
                 mysql.throwInsertSQLGeneratedKey("INSERT INTO game_alone_record (type, uid, question, answer, result) ${values(5)}",
-                    Game.GuessLyrics.ordinal, winnerResult.player.uid,
+                    Game.GuessLyrics.ordinal, player.uid,
                     room.questions.toJsonString(), winnerAnswer.toJsonString(),
-                    LyricsSockets.StorageResult(winnerResult.count, winnerResult.duration).toJsonString()
+                    LyricsSockets.StorageResult(count, duration).toJsonString()
                 )
             }
         }
@@ -262,8 +261,8 @@ class LyricsSocketsManager(
                 }
             }
             LyricsSockets.CM.Submit -> {
-                currentPlayer?.then { player ->
-                    player.room?.then { submitAnswers(it, player.uid) }
+                currentPlayer?.then { (val uid, val room) ->
+                    room?.then { submitAnswers(it, uid) }
                 }
             }
             else -> {}
@@ -275,9 +274,9 @@ class LyricsSocketsManager(
     }
 
     override suspend fun onClose() {
-        currentPlayer?.then { player ->
-            player.room?.then { room -> submitAnswers(room, player.uid) }
-            players.remove(player.uid)
+        currentPlayer?.then { (val currentRoom = room, val uid) ->
+            currentRoom?.then { room -> submitAnswers(room, uid) }
+            players.remove(uid)
         }
         currentPlayer = null
     }

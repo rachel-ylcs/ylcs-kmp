@@ -1,0 +1,29 @@
+package = love.yinlin.platform.native.resources.cinterop
+---
+extern const unsigned char rachel_resources_index[];
+extern const signed char rachel_resources_data[];
+
+static unsigned int read_u32(const unsigned char *p) {
+    return (unsigned int)p[0] | (unsigned int)p[1] << 8 | (unsigned int)p[2] << 16 | (unsigned int)p[3] << 24;
+}
+
+static inline const signed char *rachel_resources_find(const char *path, int *size) {
+    const unsigned char *index = rachel_resources_index;
+    unsigned int start = 0;
+    unsigned int end = read_u32(index);
+    while (start < end) {
+        unsigned int mid = start + (end - start) / 2;
+        const unsigned char *entry = index + 4 + (unsigned long long)mid * 16;
+        int order = __builtin_strcmp(path, (const char *)(index + read_u32(entry)));
+        if (order < 0) {
+            end = mid;
+        } else if (order > 0) {
+            start = mid + 1;
+        } else {
+            unsigned long long offset = read_u32(entry + 8) | (unsigned long long)read_u32(entry + 12) << 32;
+            *size = (int)read_u32(entry + 4);
+            return rachel_resources_data + offset;
+        }
+    }
+    return 0;
+}

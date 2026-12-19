@@ -34,6 +34,7 @@ nav:
     - KMP 平台移植:
         - Native Compose 与 OpenHarmony: native/adaptation.md
         - 原生桌面: native/index.md
+        - 内嵌资源: native/resources.md
         - 桥接与窗口: native/bridge.md
         - 分发与维护: native/distribution.md
     - 深入模块:

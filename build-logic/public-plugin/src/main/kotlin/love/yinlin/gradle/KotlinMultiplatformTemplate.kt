@@ -792,6 +792,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
             }
         }
 
+        registerNativeResources(extension)
         configureActions()
         if (harmony.properties["rachel.harmony.ideaProjects"] == true && !inHarmonyWorkspace) {
             // Included builds can request a model without waiting for the root projectsEvaluated event.

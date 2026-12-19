@@ -18,6 +18,8 @@ rachel {
                 lib(
                     projects.ylcsApp.cs,
 
+                    projects.ylcsModule.platform.native.resources,
+
                     projects.ylcsModule.foundation.cryptography,
 
                     projects.ylcsModule.cs.serverEngine,

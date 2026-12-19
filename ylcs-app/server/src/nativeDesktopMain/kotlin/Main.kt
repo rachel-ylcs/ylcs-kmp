@@ -39,7 +39,7 @@ fun main(args: Array<String>) = runBlocking {
             apiScope.AN.init()
             logger.info("Resource | Get user token secret key successfully.")
             // 初始化歌词游戏歌词表
-            val librarySize = LyricsSocketsManager.initLibrary(File(currentDirectory, "lyrics_game.json"))
+            val librarySize = LyricsSocketsManager.initLibrary()
             logger.info("Resource | Lyrics game library initialized, size = $librarySize.")
         }
     }.run()

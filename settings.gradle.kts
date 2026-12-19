@@ -164,6 +164,7 @@ repository {
                 }
 
                 module("native") {
+                    module("resources")
                     module("win32") {
                         module("core")
                     }
