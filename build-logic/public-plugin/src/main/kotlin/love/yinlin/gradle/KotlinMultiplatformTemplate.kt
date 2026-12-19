@@ -441,6 +441,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
                 application.vendor.set(options.vendor)
                 application.deviceTypes.set(options.deviceTypes)
                 application.permissions.set(options.permissions)
+                application.backgroundModes.set(options.backgroundModes)
                 application.pages.set(options.pages)
                 application.deepLinks.set(options.deepLinks)
                 application.devEcoModelVersion.set(options.devEcoModelVersion)

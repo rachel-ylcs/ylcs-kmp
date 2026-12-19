@@ -29,6 +29,7 @@ object DataSourceMusic {
     // 初始化曲库
     suspend fun initLibrary() {
         val items = Coroutines.io {
+            modPath.mkdir()
             modPath.list().mapNotNull {
                 val configPath = File(modPath, it.name, ModResourceType.Config.filename)
                 catchingNull { configPath.readText()!!.parseJsonValue<MusicInfo>() }

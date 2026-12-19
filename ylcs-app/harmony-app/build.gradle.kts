@@ -21,7 +21,8 @@ rachel {
             bundleName = "${C.namespace}.rachel"
             displayName = C.app.displayName
             deviceTypes = listOf("phone", "tablet")
-            permissions = listOf("ohos.permission.INTERNET")
+            permissions = listOf("ohos.permission.INTERNET", "ohos.permission.KEEP_BACKGROUND_RUNNING")
+            backgroundModes = listOf("audioPlayback")
             pages = listOf("pages/Index", "pages/RachelWindow")
             deepLinks = listOf("rachel://yinlin.love")
         }

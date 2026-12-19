@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import love.yinlin.compose.data.media.MediaPlayMode
 import love.yinlin.foundation.PlatformContext
+import love.yinlin.foundation.PlatformContextProvider
 
 @Stable
 abstract class MusicPlayer(protected val fetcher: MediaMetadataFetcher) {
@@ -73,6 +74,11 @@ abstract class MusicPlayer(protected val fetcher: MediaMetadataFetcher) {
      * 初始化
      */
     abstract suspend fun init(context: PlatformContext)
+
+    /**
+     * 绑定平台上下文
+     */
+    open suspend fun bind(context: PlatformContextProvider) { }
 
     /**
      * 释放

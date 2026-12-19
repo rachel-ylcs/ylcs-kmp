@@ -128,7 +128,7 @@ internal class HarmonyPlayback(
     }
 
     private fun applyControls(current: HarmonyAVPlayer, state: State) {
-        if (state == State.Playing || state == State.Paused) {
+        if (state == State.Prepared || state == State.Playing || state == State.Paused || state == State.Completed) {
             pendingSeek?.let {
                 current.seek(it)
                 pendingSeek = null

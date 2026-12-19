@@ -27,6 +27,11 @@ interface MediaMetadataFetcher {
     fun extractCoverUri(id: String): String?
 
     /**
+     * 提取歌词
+     */
+    fun extractLyricUri(id: String): String?
+
+    /**
      * 提取元信息
      */
     fun extractMetadata(id: String): MediaInfo?

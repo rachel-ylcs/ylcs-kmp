@@ -17,6 +17,7 @@ class HarmonyApplicationTemplate {
     var vendor: String = "Rachel"
     var deviceTypes: List<String> = listOf("phone")
     var permissions: List<String> = emptyList()
+    var backgroundModes: List<String> = emptyList()
     var pages: List<String> = listOf("pages/Index")
     var deepLinks: List<String> = emptyList()
     var devEcoModelVersion: String = "6.26.22"
@@ -31,6 +32,7 @@ abstract class HarmonyApplication {
     abstract val vendor: Property<String>
     abstract val deviceTypes: ListProperty<String>
     abstract val permissions: ListProperty<String>
+    abstract val backgroundModes: ListProperty<String>
     abstract val pages: ListProperty<String>
     abstract val deepLinks: ListProperty<String>
     abstract val devEcoModelVersion: Property<String>
@@ -49,6 +51,7 @@ object HarmonyApplicationTasks {
     const val InstallRunRelease = "runOhosArm64Release"
     const val SignDebug = "signOhosArm64Debug"
     const val SignRelease = "signOhosArm64Release"
+    const val SignReleaseApp = "signOhosArm64ReleaseApp"
 }
 
 class HarmonyDistribution(
