@@ -8,6 +8,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import love.yinlin.app
+import love.yinlin.collection.replaceAll
 import love.yinlin.compose.Theme
 import love.yinlin.compose.extension.rememberFalse
 import love.yinlin.compose.ui.animation.ExpandableContent
@@ -24,7 +25,6 @@ import love.yinlin.coroutines.Coroutines
 import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
 import love.yinlin.exception.catching
-import love.yinlin.extension.replaceAll
 
 @Stable
 internal class DialogModFilter : DialogTemplate<DialogModFilter.ModFilter>() {

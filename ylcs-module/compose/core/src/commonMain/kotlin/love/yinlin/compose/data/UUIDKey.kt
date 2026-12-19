@@ -4,8 +4,8 @@ import androidx.compose.runtime.Stable
 import androidx.compose.ui.util.*
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
+import love.yinlin.collection.replaceAll
 import love.yinlin.extension.DelegateSerializer
-import love.yinlin.extension.replaceAll
 import kotlin.uuid.Uuid
 
 @Stable

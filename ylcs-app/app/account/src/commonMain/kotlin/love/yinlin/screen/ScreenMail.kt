@@ -11,6 +11,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import love.yinlin.app
+import love.yinlin.collection.findReplace
+import love.yinlin.collection.remove
 import love.yinlin.compose.LocalColor
 import love.yinlin.compose.LocalColorVariant
 import love.yinlin.compose.LocalImmersivePadding
@@ -36,7 +38,6 @@ import love.yinlin.compose.ui.text.RachelRichText
 import love.yinlin.compose.ui.text.SimpleEllipsisText
 import love.yinlin.cs.*
 import love.yinlin.data.rachel.mail.Mail
-import love.yinlin.extension.findAssign
 
 @Stable
 class ScreenMail : Screen() {
@@ -70,7 +71,7 @@ class ScreenMail : Screen() {
         if (slot.confirm.open(content = text)) {
             slot.loading.open {
                 ApiMailProcessMail.request(app.config.userToken, mid, value) { message ->
-                    page.items.findAssign(predicate = { it.mid == mid }) { it.copy(processed = true) }
+                    page.items.findReplace(predicate = { it.mid == mid }) { it.copy(processed = true) }
                     mailDetailsSheet.close()
                     slot.tip.info(message)
                 }.errorTip
@@ -82,7 +83,7 @@ class ScreenMail : Screen() {
         if (slot.confirm.open(content = "删除此邮件?")) {
             slot.loading.open {
                 ApiMailDeleteMail.request(app.config.userToken, mid) {
-                    page.items.removeAll { it.mid == mid }
+                    page.items.remove { it.mid == mid }
                     mailDetailsSheet.close()
                 }.errorTip
             }

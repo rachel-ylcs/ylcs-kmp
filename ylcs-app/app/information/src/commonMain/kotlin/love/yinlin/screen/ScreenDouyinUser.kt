@@ -62,7 +62,7 @@ class ScreenDouyinUser(private val userId: String) : Screen() {
         if (isFollow) {
             if (!douyinUsers.contains { it.id == douyinUser.user.id }) douyinUsers += douyinUser.user
         }
-        else douyinUsers.removeAll { it.id == douyinUser.user.id }
+        else douyinUsers.remove { it.id == douyinUser.user.id }
     }
 
     override val title: String = currentDouyinUser?.user?.name ?: ""

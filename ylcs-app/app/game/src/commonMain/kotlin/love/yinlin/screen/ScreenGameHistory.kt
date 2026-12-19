@@ -12,6 +12,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import love.yinlin.app
+import love.yinlin.collection.remove
 import love.yinlin.common.GameAnswerInfo
 import love.yinlin.common.GameMapper
 import love.yinlin.compose.LocalImmersivePadding
@@ -60,7 +61,7 @@ class ScreenGameHistory : Screen() {
 
     private suspend fun deleteGame(gid: Int) {
         ApiGameDeleteGame.request(app.config.userToken, gid) {
-            page.items.removeAll { it.gid == gid }
+            page.items.remove { it.gid == gid }
         }.errorTip
     }
 

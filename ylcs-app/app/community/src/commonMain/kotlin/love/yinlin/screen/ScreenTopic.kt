@@ -18,6 +18,8 @@ import androidx.compose.ui.util.fastMap
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import love.yinlin.app
+import love.yinlin.collection.findReplace
+import love.yinlin.collection.remove
 import love.yinlin.compose.Device
 import love.yinlin.compose.LocalColorVariant
 import love.yinlin.compose.LocalImmersivePadding
@@ -61,7 +63,6 @@ import love.yinlin.data.rachel.topic.Comment
 import love.yinlin.data.rachel.topic.SubComment
 import love.yinlin.data.rachel.topic.Topic
 import love.yinlin.data.rachel.topic.TopicDetails
-import love.yinlin.extension.findAssign
 import love.yinlin.extension.then
 import love.yinlin.time.Clock
 import love.yinlin.time.CurrentString
@@ -120,7 +121,7 @@ class ScreenTopic(currentTopic: Topic) : Screen() {
     private suspend fun onDeleteTopic() {
         if (slot.confirm.open(content = "删除主题?")) {
             ApiTopicDeleteTopic.request(app.config.userToken, topic.tid) {
-                DataSourceDiscovery.page.items.removeAll { it.tid == topic.tid }
+                DataSourceDiscovery.page.items.remove { it.tid == topic.tid }
                 pop()
             }.errorTip
         }
@@ -136,7 +137,7 @@ class ScreenTopic(currentTopic: Topic) : Screen() {
                     return@then
                 }
                 ApiTopicMoveTopic.request(app.config.userToken, topic.tid, newSection) {
-                    if (DataSourceDiscovery.currentSection == oldSection) DataSourceDiscovery.page.items.removeAll { it.tid == topic.tid }
+                    if (DataSourceDiscovery.currentSection == oldSection) DataSourceDiscovery.page.items.remove { it.tid == topic.tid }
                     currentDetails = oldDetails.copy(section = newSection)
                     slot.tip.success("移动成功")
                 }.errorTip
@@ -150,7 +151,7 @@ class ScreenTopic(currentTopic: Topic) : Screen() {
             return
         }
         ApiTopicSendCoin.request(app.config.userToken, topic.uid, topic.tid, num) {
-            DataSourceDiscovery.page.items.findAssign(predicate = { it.tid == topic.tid }) {
+            DataSourceDiscovery.page.items.findReplace(predicate = { it.tid == topic.tid }) {
                 it.copy(coinNum = it.coinNum + num)
             }
             app.config.userProfile?.then {
@@ -167,7 +168,7 @@ class ScreenTopic(currentTopic: Topic) : Screen() {
             val target = currentSendComment
             if (target == null) {
                 val err = ApiTopicSendComment.request(app.config.userToken, topic.tid, topic.rawSection, content) { cid ->
-                    DataSourceDiscovery.page.items.findAssign(predicate = { it.tid == topic.tid }) {
+                    DataSourceDiscovery.page.items.findReplace(predicate = { it.tid == topic.tid }) {
                         it.copy(commentNum = it.commentNum + 1)
                     }
                     pageComments.items += Comment(
@@ -187,7 +188,7 @@ class ScreenTopic(currentTopic: Topic) : Screen() {
             }
             else { // 回复评论
                 ApiTopicSendSubComment.request(app.config.userToken, topic.tid, target.cid, topic.rawSection, content) {
-                    pageComments.items.findAssign(predicate = { it.cid == target.cid }) {
+                    pageComments.items.findReplace(predicate = { it.cid == target.cid }) {
                         it.copy(subCommentNum = it.subCommentNum + 1)
                     }
                     currentSendComment = null
@@ -198,7 +199,7 @@ class ScreenTopic(currentTopic: Topic) : Screen() {
 
     private suspend fun onChangeCommentIsTop(cid: Int, isTop: Boolean) {
         ApiTopicUpdateCommentTop.request(app.config.userToken, topic.tid, cid, topic.rawSection, isTop) {
-            pageComments.items.findAssign(predicate = { it.cid == cid }) {
+            pageComments.items.findReplace(predicate = { it.cid == cid }) {
                 it.copy(isTop = isTop)
             }
             pageComments.items.sort()
@@ -209,10 +210,10 @@ class ScreenTopic(currentTopic: Topic) : Screen() {
     private suspend fun onDeleteComment(cid: Int) {
         if (slot.confirm.open(content = "删除回复(楼中楼会同步删除)")) {
             ApiTopicDeleteComment.request(app.config.userToken, topic.tid, cid, topic.rawSection) {
-                DataSourceDiscovery.page.items.findAssign(predicate = { it.tid == topic.tid }) {
+                DataSourceDiscovery.page.items.findReplace(predicate = { it.tid == topic.tid }) {
                     it.copy(commentNum = it.commentNum - 1)
                 }
-                pageComments.items.removeAll { it.cid == cid }
+                pageComments.items.remove { it.cid == cid }
             }.errorTip
         }
     }
@@ -649,7 +650,7 @@ class ScreenTopic(currentTopic: Topic) : Screen() {
                     modifier = Modifier.fillMaxWidth().padding(Theme.padding.value),
                     onDelete = {
                         page.items -= subComment
-                        pageComments.items.findAssign(predicate = { it.cid == args.cid }) {
+                        pageComments.items.findReplace(predicate = { it.cid == args.cid }) {
                             it.copy(subCommentNum = it.subCommentNum - 1)
                         }
                         // 楼中楼最后一条回复删除后隐藏楼中楼

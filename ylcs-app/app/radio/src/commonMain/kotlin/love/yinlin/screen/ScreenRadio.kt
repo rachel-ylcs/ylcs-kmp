@@ -20,6 +20,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.supervisorScope
 import kotlinx.io.writeString
 import love.yinlin.app
+import love.yinlin.collection.replaceAll
 import love.yinlin.compose.Colors
 import love.yinlin.compose.Device
 import love.yinlin.compose.LocalColor
@@ -54,7 +55,6 @@ import love.yinlin.exception.catchingDefault
 import love.yinlin.exception.catchingNull
 import love.yinlin.exception.cleaning
 import love.yinlin.extension.parseJsonValue
-import love.yinlin.extension.replaceAll
 import love.yinlin.extension.timeString
 import love.yinlin.extension.toJsonString
 import love.yinlin.fs.File

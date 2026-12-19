@@ -49,7 +49,6 @@ import love.yinlin.compose.ui.widget.Calendar
 import love.yinlin.compose.ui.widget.CalendarState
 import love.yinlin.cs.url
 import love.yinlin.data.mod.ModResourceType
-import love.yinlin.extension.findSelf
 import love.yinlin.extension.then
 import love.yinlin.isAppInitialized
 import love.yinlin.platform.Platform
@@ -228,9 +227,11 @@ class ScreenMain : BasicScreen() {
                                     state = calendarState,
                                     events = DataSourceActivity.activityEvents,
                                     onEventClick = { date ->
-                                        StandardFormatter.Date.format(date)
-                                            ?.findSelf(DataSourceActivity.activities) { it.ts }
-                                            ?.then { navigate(::ScreenActivityDetails, it.aid) }
+                                        StandardFormatter.Date.format(date)?.then { ts ->
+                                            DataSourceActivity.activities.find { it.ts == ts }?.then {
+                                                navigate(::ScreenActivityDetails, it.aid)
+                                            }
+                                        }
                                     }
                                 )
                             }

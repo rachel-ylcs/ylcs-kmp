@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import love.yinlin.app
+import love.yinlin.collection.remove
 import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.Theme
 import love.yinlin.compose.screen.Screen
@@ -48,7 +49,7 @@ class ScreenGameHall(private val game: Game) : Screen() {
 
     private suspend fun deleteGame(gid: Int) {
         ApiGameDeleteGame.request(app.config.userToken, gid) {
-            page.items.removeAll { it.gid == gid }
+            page.items.remove { it.gid == gid }
         }.errorTip
     }
 

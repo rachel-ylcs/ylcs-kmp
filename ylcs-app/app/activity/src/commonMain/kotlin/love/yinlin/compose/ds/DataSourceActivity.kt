@@ -6,12 +6,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import kotlinx.datetime.minus
 import love.yinlin.app
+import love.yinlin.collection.findReplace
+import love.yinlin.collection.remove
+import love.yinlin.collection.replaceAll
 import love.yinlin.cs.*
 import love.yinlin.data.activity.NearestActivity
 import love.yinlin.data.rachel.activity.Activity
-import love.yinlin.extension.findAssign
-import love.yinlin.extension.findModify
-import love.yinlin.extension.replaceAll
 import love.yinlin.fs.File
 import love.yinlin.time.Clock
 import love.yinlin.time.StandardFormatter
@@ -63,19 +63,19 @@ object DataSourceActivity {
 
     suspend fun deleteActivity(aid: Int): Throwable? {
         return ApiActivityDeleteActivity.request(app.config.userToken, aid) {
-            activities.findModify(predicate = { it.aid == aid }) { this -= it }
+            activities.remove { it.aid == aid }
         }
     }
 
     suspend fun updateActivity(aid: Int, newActivity: Activity, block: (Activity) -> Activity): Throwable? {
         return ApiActivityUpdateActivityInfo.request(app.config.userToken, newActivity) {
-            activities.findAssign(predicate = { it.aid == aid }, block)
+            activities.findReplace(predicate = { it.aid == aid }, block)
         }
     }
 
     suspend fun updateActivityPhoto(aid: Int, key: String, path: File, block: (String, Activity) -> Activity): Throwable? {
         return ApiActivityUpdateActivityPhoto.request(app.config.userToken, aid, key, apiFile(path)) { newPic ->
-            activities.findAssign(predicate = { it.aid == aid }) {
+            activities.findReplace(predicate = { it.aid == aid }) {
                 block(newPic, it)
             }
         }
@@ -83,13 +83,13 @@ object DataSourceActivity {
 
     suspend fun deleteActivityPhoto(aid: Int, key: String, block: (Activity) -> Activity): Throwable? {
         return ApiActivityDeleteActivityPhoto.request(app.config.userToken, aid, key) {
-            activities.findAssign(predicate = { it.aid == aid }, block)
+            activities.findReplace(predicate = { it.aid == aid }, block)
         }
     }
 
     suspend fun addActivityPhotos(aid: Int, key: String, files: List<File>, block: (List<String>, Activity) -> Activity): Throwable? {
         return ApiActivityAddActivityPhotos.request(app.config.userToken, aid, key, apiFile(files)!!) { newPics ->
-            activities.findAssign(predicate = { it.aid == aid }) {
+            activities.findReplace(predicate = { it.aid == aid }) {
                 block(newPics, it)
             }
         }
@@ -97,7 +97,7 @@ object DataSourceActivity {
 
     suspend fun updateActivityPhotos(aid: Int, key: String, index: Int, path: File, block: (String, Activity) -> Activity): Throwable? {
         return ApiActivityUpdateActivityPhotos.request(app.config.userToken, aid, key, index, apiFile(path)) { newPic ->
-            activities.findAssign(predicate = { it.aid == aid }) {
+            activities.findReplace(predicate = { it.aid == aid }) {
                 block(newPic, it)
             }
         }
@@ -105,7 +105,7 @@ object DataSourceActivity {
 
     suspend fun deleteActivityPhotos(aid: Int, key: String, index: Int, block: (Activity) -> Activity): Throwable? {
         return ApiActivityDeleteActivityPhotos.request(app.config.userToken, aid, key, index) {
-            activities.findAssign(predicate = { it.aid == aid }, block)
+            activities.findReplace(predicate = { it.aid == aid }, block)
         }
     }
 

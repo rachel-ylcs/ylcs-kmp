@@ -17,6 +17,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.util.fastForEachIndexed
 import androidx.compose.ui.zIndex
 import app
+import love.yinlin.collection.remove
+import love.yinlin.collection.replaceAll
 import love.yinlin.compose.Colors
 import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
@@ -202,7 +204,7 @@ class ScreenMain : BasicScreen() {
                 launch {
                     if (slot.confirm.open(content = "真的要删除 ${item.name} 吗")) {
                         item.path.deleteRecursively()
-                        library.removeAll { it == item }
+                        library.remove { it == item }
                     }
                 }
             }

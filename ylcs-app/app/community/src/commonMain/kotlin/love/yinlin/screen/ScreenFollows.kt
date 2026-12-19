@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.util.fastMap
 import love.yinlin.app
+import love.yinlin.collection.remove
 import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.Theme
 import love.yinlin.compose.extension.mutableRefStateOf
@@ -116,7 +117,7 @@ class ScreenFollows(initTabItem: FollowTabItem) : Screen() {
 
     private suspend fun unBlockUser(item: FollowItem) {
         ApiFollowsUnblockUser.request(app.config.userToken, item.uid) {
-            pageBlockUsers.items.removeAll { it.fid == item.fid }
+            pageBlockUsers.items.remove { it.fid == item.fid }
         }.errorTip
     }
 

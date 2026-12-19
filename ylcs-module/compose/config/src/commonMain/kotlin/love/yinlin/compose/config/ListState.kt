@@ -6,11 +6,12 @@ import androidx.compose.ui.util.fastAny
 import androidx.compose.ui.util.fastMap
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.ListSerializer
-import love.yinlin.extension.replaceAll
+import love.yinlin.compose.collection.remove
+import love.yinlin.collection.replaceAll
 import love.yinlin.foundation.kv.KV
 
 @Stable
-open class ListState<T>(
+open class ListState<T : Any>(
     kv: KV,
     name: String,
     version: String?,
@@ -53,6 +54,12 @@ open class ListState<T>(
     operator fun minusAssign(item: T) {
         state -= item
         save()
+    }
+
+    fun remove(predicate: (T) -> Boolean): Boolean {
+        val result = state.remove(predicate)
+        if (result != null) save()
+        return true
     }
 
     fun removeAll(predicate: (T) -> Boolean): Boolean {

@@ -6,7 +6,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.util.fastFilter
-import love.yinlin.extension.replaceAll
+import love.yinlin.collection.replaceAll
 
 // 分页数据实现
 @Stable

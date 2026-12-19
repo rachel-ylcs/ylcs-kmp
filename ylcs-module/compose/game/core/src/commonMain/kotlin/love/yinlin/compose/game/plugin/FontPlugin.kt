@@ -2,12 +2,12 @@ package love.yinlin.compose.game.plugin
 
 import androidx.compose.runtime.*
 import androidx.compose.ui.text.font.FontFamily
+import love.yinlin.collection.replaceAll
 import love.yinlin.compose.game.Engine
 import love.yinlin.compose.game.font.FontProvider
 import love.yinlin.compose.game.drawer.LayerOrder
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.SyncFuture
-import love.yinlin.extension.replaceAll
 import love.yinlin.extension.then
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.FontResource

@@ -61,7 +61,7 @@ class ScreenWeiboUser(private val userId: String) : Screen() {
         if (isFollow) {
             if (!weiboUsers.contains { it.id == weiboUser.user.id }) weiboUsers += weiboUser.user
         }
-        else weiboUsers.removeAll { it.id == weiboUser.user.id }
+        else weiboUsers.remove { it.id == weiboUser.user.id }
     }
 
     private fun onAlbumClick(album: WeiboAlbum) {

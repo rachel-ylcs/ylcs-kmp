@@ -69,7 +69,7 @@ class ScreenBilibiliUser(private val userId: String) : Screen() {
         if (isFollow) {
             if (!bilibiliUsers.contains { it.id == user.id }) bilibiliUsers += user
         }
-        else bilibiliUsers.removeAll { it.id == user.id }
+        else bilibiliUsers.remove { it.id == user.id }
     }
 
     override val title: String get() = currentUser?.user?.name ?: ""

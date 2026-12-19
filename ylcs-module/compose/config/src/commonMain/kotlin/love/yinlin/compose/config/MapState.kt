@@ -4,12 +4,12 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.snapshots.SnapshotStateMap
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.MapSerializer
+import love.yinlin.collection.replaceAll
 import love.yinlin.compose.extension.toMutableStateMap
-import love.yinlin.extension.replaceAll
 import love.yinlin.foundation.kv.KV
 
 @Stable
-open class MapState<K, V>(
+open class MapState<K, V : Any>(
     kv: KV,
     name: String,
     version: String?,

@@ -15,6 +15,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.style.TextAlign
 import kotlinx.coroutines.delay
 import love.yinlin.app
+import love.yinlin.collection.replaceAll
 import love.yinlin.common.GLStatus
 import love.yinlin.compose.Colors
 import love.yinlin.compose.LocalColor
@@ -47,7 +48,6 @@ import love.yinlin.data.rachel.game.Game
 import love.yinlin.extension.cast
 import love.yinlin.exception.catchingNull
 import love.yinlin.extension.parseJsonValue
-import love.yinlin.extension.replaceAll
 import love.yinlin.extension.timeString
 import love.yinlin.extension.toJsonString
 import love.yinlin.foundation.WebSocketClient

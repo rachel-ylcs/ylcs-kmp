@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.util.fastCoerceIn
 import love.yinlin.app
+import love.yinlin.collection.moveItem
 import love.yinlin.compose.*
 import love.yinlin.compose.extension.mutableRefStateOf
 import love.yinlin.compose.screen.BasicScreen
@@ -26,7 +27,6 @@ import love.yinlin.compose.ui.input.Switch
 import love.yinlin.compose.ui.layout.ReorderingColumn
 import love.yinlin.compose.ui.node.condition
 import love.yinlin.compose.ui.text.SimpleEllipsisText
-import love.yinlin.extension.moveItem
 import love.yinlin.media.lyrics.FloatingLyrics
 import love.yinlin.media.lyrics.LyricsEngineConfig
 import love.yinlin.startup.StartupMusicPlayer

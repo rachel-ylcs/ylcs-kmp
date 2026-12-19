@@ -17,6 +17,8 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.util.fastMap
 import love.yinlin.app
+import love.yinlin.collection.moveItem
+import love.yinlin.collection.replaceAll
 import love.yinlin.compose.LocalColor
 import love.yinlin.compose.LocalColorVariant
 import love.yinlin.compose.LocalImmersivePadding
@@ -55,9 +57,7 @@ import love.yinlin.data.music.Playlist
 import love.yinlin.extension.Object
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.moveItem
 import love.yinlin.extension.parseJsonValue
-import love.yinlin.extension.replaceAll
 import love.yinlin.extension.then
 import love.yinlin.extension.to
 import love.yinlin.extension.toJson

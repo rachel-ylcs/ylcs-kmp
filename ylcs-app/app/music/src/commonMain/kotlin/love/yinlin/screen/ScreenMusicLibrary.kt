@@ -16,6 +16,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.util.*
 import androidx.compose.ui.zIndex
 import love.yinlin.app
+import love.yinlin.collection.replaceAll
 import love.yinlin.compose.Colors
 import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.Theme
@@ -45,7 +46,6 @@ import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
 import love.yinlin.data.music.Playlist
 import love.yinlin.exception.catchingError
-import love.yinlin.extension.replaceAll
 import love.yinlin.extension.then
 import love.yinlin.fs.File
 import love.yinlin.mod.ModFactory

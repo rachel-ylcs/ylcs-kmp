@@ -17,6 +17,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import love.yinlin.annotation.LooseTyped
 import love.yinlin.app
+import love.yinlin.collection.findReplace
+import love.yinlin.collection.remove
+import love.yinlin.collection.replaceAll
 import love.yinlin.compose.*
 import love.yinlin.compose.data.ImageQuality
 import love.yinlin.compose.ds.DataSourceMusic
@@ -228,7 +231,7 @@ class ScreenMusicDetails(private val sid: String) : Screen() {
     private suspend fun onDeleteComment(cid: Long) {
         if (slot.confirm.open(content = "删除评论")) {
             ApiSongDeleteSongComment.request(app.config.userToken, cid) {
-                pageComments.items.removeAll { it.cid == cid }
+                pageComments.items.remove { it.cid == cid }
             }.errorTip
         }
     }
@@ -290,8 +293,8 @@ class ScreenMusicDetails(private val sid: String) : Screen() {
                                 image.crop(region)
                                 song.clientPath(item.type).writeByteArray(image.encode(quality = ImageQuality.Full)!!)
                             }
-                            DataSourceMusic.library.findAssign(sid) { it.copy(modification = it.modification + 1) }
-                            clientResources.findAssign(item) {
+                            DataSourceMusic.library.findReplace(sid) { it.copy(modification = it.modification + 1) }
+                            clientResources.findReplace(item) {
                                 it.copy(type = it.type, size = song.clientPath(it.type).fileSize())
                             }
                             ++modifyFlag
@@ -770,7 +773,7 @@ class ScreenMusicDetails(private val sid: String) : Screen() {
                             album = album.text,
                             modification = args.modification + 1
                         )
-                        DataSourceMusic.library.findAssign(sid) { newInfo }
+                        DataSourceMusic.library.findReplace(sid) { newInfo }
                         ++modifyFlag
                         // 写入文件
                         launch {

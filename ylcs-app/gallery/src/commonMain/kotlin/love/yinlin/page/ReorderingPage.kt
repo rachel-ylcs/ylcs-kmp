@@ -14,6 +14,7 @@ import love.yinlin.GalleryActions
 import love.yinlin.GalleryCaption
 import love.yinlin.Page
 import love.yinlin.PageGroup
+import love.yinlin.collection.moveItem
 import love.yinlin.compose.Theme
 import love.yinlin.compose.extension.rememberFalse
 import love.yinlin.compose.extension.rememberState
@@ -28,7 +29,6 @@ import love.yinlin.compose.ui.layout.ReorderingItemScope
 import love.yinlin.compose.ui.layout.ReorderingRow
 import love.yinlin.compose.ui.layout.rememberReorderingState
 import love.yinlin.compose.ui.text.Text
-import love.yinlin.extension.moveItem
 
 @Stable
 object ReorderingPage : Page(

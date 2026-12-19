@@ -4,9 +4,10 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
+import love.yinlin.collection.moveItem
+import love.yinlin.collection.remove
+import love.yinlin.collection.replaceAll
 import love.yinlin.compose.data.media.MediaPlayMode
-import love.yinlin.extension.moveItem
-import love.yinlin.extension.replaceAll
 
 @Stable
 abstract class CommonMusicPlayer(fetcher: MediaMetadataFetcher) : MusicPlayer(fetcher) {
@@ -134,7 +135,7 @@ abstract class CommonMusicPlayer(fetcher: MediaMetadataFetcher) : MusicPlayer(fe
                         else {
                             // 如果删除了随机序的起点则重新令当前播放的为起点
                             val rest = shuffledList.indices.toMutableList()
-                            rest.removeAll { it == index }
+                            rest.remove { it == index }
                             // 随机序中超过被删除索引的索引都要自减1
                             for ([i, item] in rest.withIndex()) {
                                 if (item > index) rest[i] -= 1

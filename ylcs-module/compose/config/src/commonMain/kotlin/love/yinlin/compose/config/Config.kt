@@ -80,7 +80,7 @@ open class Config(@PublishedApi internal val kv: KV) {
         override fun kvSet(key: String, value: Long) { kv.set(key, value) }
     }
 
-    inline fun <reified T> listState(
+    inline fun <reified T : Any> listState(
         version: String? = null,
         noinline defaultFactory: () -> List<T> = { [] }
     ) = lazyName { name ->
@@ -93,7 +93,7 @@ open class Config(@PublishedApi internal val kv: KV) {
         )
     }
 
-    inline fun <reified K, reified V> mapState(
+    inline fun <reified K, reified V : Any> mapState(
         version: String? = null,
         noinline defaultFactory: () -> Map<K, V> = { emptyMap() }
     ) = lazyName { name ->
