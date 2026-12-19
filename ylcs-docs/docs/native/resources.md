@@ -24,3 +24,9 @@ val bytes = NativeResources.readBytes("data/seed.bin")
 Native 服务端的 `/resources/a/b/c` 读取内嵌键 `public/a/b/c`。例如，源码中的 `src/nativeDesktopMain/resources/public/a/b/c` 会通过这个 URL 提供。其他内嵌目录供服务端用 `NativeResources` 按键读取。磁盘上的 `public` 目录仍由 `/public` 路由提供。
 
 跨模块路径汇总适用于 Gradle 项目依赖，使用统一 API 的最终 Native 二进制由 Rachel 的模板链接。
+
+模块可以在 Native 模板中设置 `resources { compress = true }`，将自己提供的资源打入压缩载荷。默认保留原始字节，依赖模块各自决定压缩策略。最终链接保留一份统一索引，并分别保存原始载荷和压缩载荷。
+
+使用压缩资源的程序须在启动时调用 `NativeResources.init()`，再让其他代码读取资源。初始化将压缩载荷一次性解压到原生内存，之后 `read` 和 `readBytes` 沿用原有接口。只有原始载荷的程序调用 `init()` 时无需解压。
+
+压缩载荷使用原始 DEFLATE 格式，Native 解压器沿用 [zlib v1.3.1 中的 Puff](https://github.com/madler/zlib/tree/v1.3.1/contrib/puff)。

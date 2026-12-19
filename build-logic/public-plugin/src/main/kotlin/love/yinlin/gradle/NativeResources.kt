@@ -31,8 +31,12 @@ import java.io.File
 private const val ResourceUsage = "rachel-native-resources"
 private val ResourceTarget = Attribute.of("love.yinlin.native-resources.target", String::class.java)
 
+class NativeResourcesOptions {
+    var compress: Boolean = false
+}
+
 @Suppress("UnstableApiUsage")
-internal fun Project.registerNativeResources(extension: KotlinMultiplatformExtension) {
+internal fun Project.registerNativeResources(extension: KotlinMultiplatformExtension, options: NativeResourcesOptions) {
     val output = layout.buildDirectory.dir("nativeResources")
     val targets = extension.targets.withType(KotlinNativeTarget::class.java)
 
@@ -53,6 +57,7 @@ internal fun Project.registerNativeResources(extension: KotlinMultiplatformExten
             }
             val collect = tasks.register<CollectNativeResourcesTask>("collect${taskPrefix}NativeResources") {
                 resourceSources.set(sources)
+                compress.set(options.compress)
                 outputDirectory.set(targetOutput.map { it.dir("own") })
             }
             configurations.consumable("${targetName}RachelNativeResourcesElements") {

@@ -6,6 +6,7 @@ import io.ktor.server.engine.EngineConnectorBuilder
 import io.ktor.server.engine.applicationEnvironment
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.routing.routing
+import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonObject
 import love.yinlin.extension.Object
 import love.yinlin.exception.catching
@@ -82,7 +83,7 @@ abstract class ServerEngine(cmdLine: Array<String>) {
     /**
      * 运行
      */
-    suspend fun run() {
+    fun run() = runBlocking {
         // 日志目录
         val logPath = File(currentDirectory, "logs")
         if (!logPath.exists()) logPath.mkdir()

@@ -148,6 +148,9 @@ class KotlinMultiplatformSourceSetsScope(
 }
 
 open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExtension>() {
+    private val resourceOptions = NativeResourcesOptions()
+    fun resources(block: NativeResourcesOptions.() -> Unit) { resourceOptions.block() }
+
     private val inHarmonyWorkspace: Boolean
         get() = owner.gradle.extensions.extraProperties.has("rachel.harmony.projects")
 
@@ -792,7 +795,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
             }
         }
 
-        registerNativeResources(extension)
+        registerNativeResources(extension, resourceOptions)
         configureActions()
         if (harmony.properties["rachel.harmony.ideaProjects"] == true && !inHarmonyWorkspace) {
             // Included builds can request a model without waiting for the root projectsEvaluated event.

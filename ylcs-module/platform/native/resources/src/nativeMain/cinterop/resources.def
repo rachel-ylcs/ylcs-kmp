@@ -1,19 +1,49 @@
 package = love.yinlin.platform.native.resources.cinterop
 ---
-extern const unsigned char rachel_resources_index[];
+#include <stdlib.h>
+
+// Mark Adler's puff from zlib v1.3.1. Give its symbol a resource-specific name.
+#define puff rachel_resources_inflate
+#include "puff/puff.c"
+#undef puff
+
+extern const unsigned char rachel_resources_index_v2[];
 extern const signed char rachel_resources_data[];
+extern const unsigned char rachel_resources_compressed[];
+
+static signed char *rachel_resources_expanded;
 
 static unsigned int read_u32(const unsigned char *p) {
     return (unsigned int)p[0] | (unsigned int)p[1] << 8 | (unsigned int)p[2] << 16 | (unsigned int)p[3] << 24;
 }
 
+static inline int rachel_resources_init(void) {
+    const unsigned char *index = rachel_resources_index_v2;
+    unsigned long packed_size = read_u32(index + 4);
+    unsigned long expanded_size = read_u32(index + 8);
+    if (expanded_size == 0 || rachel_resources_expanded != NULL) return 0;
+
+    signed char *expanded = (signed char *)malloc(expanded_size);
+    if (expanded == NULL) return 1;
+    unsigned long consumed = packed_size;
+    unsigned long produced = expanded_size;
+    if (rachel_resources_inflate((unsigned char *)expanded, &produced, rachel_resources_compressed, &consumed) != 0 ||
+        consumed != packed_size || produced != expanded_size) {
+        free(expanded);
+        return 2;
+    }
+    rachel_resources_expanded = expanded;
+    return 0;
+}
+
 static inline const signed char *rachel_resources_find(const char *path, int *size) {
-    const unsigned char *index = rachel_resources_index;
+    *size = 0;
+    const unsigned char *index = rachel_resources_index_v2;
     unsigned int start = 0;
     unsigned int end = read_u32(index);
     while (start < end) {
         unsigned int mid = start + (end - start) / 2;
-        const unsigned char *entry = index + 4 + (unsigned long long)mid * 16;
+        const unsigned char *entry = index + 12 + (unsigned long long)mid * 20;
         int order = __builtin_strcmp(path, (const char *)(index + read_u32(entry)));
         if (order < 0) {
             end = mid;
@@ -21,8 +51,13 @@ static inline const signed char *rachel_resources_find(const char *path, int *si
             start = mid + 1;
         } else {
             unsigned long long offset = read_u32(entry + 8) | (unsigned long long)read_u32(entry + 12) << 32;
+            const signed char *data = read_u32(entry + 16) == 0 ? rachel_resources_data : rachel_resources_expanded;
+            if (data == NULL) {
+                *size = -1;
+                return NULL;
+            }
             *size = (int)read_u32(entry + 4);
-            return rachel_resources_data + offset;
+            return data + offset;
         }
     }
     return 0;

@@ -6,6 +6,7 @@ import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.FileSystemOperations
 import org.gradle.api.file.FileTree
 import org.gradle.api.provider.ListProperty
+import org.gradle.api.provider.Property
 import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputFiles
@@ -25,6 +26,7 @@ data class NativeResourceSource(
 
 @CacheableTask
 abstract class CollectNativeResourcesTask : DefaultTask() {
+    @get:Input abstract val compress: Property<Boolean>
     @get:Nested abstract val resourceSources: ListProperty<NativeResourceSource>
     @get:OutputDirectory abstract val outputDirectory: DirectoryProperty
     @get:Inject protected abstract val fileSystem: FileSystemOperations
@@ -46,7 +48,10 @@ abstract class CollectNativeResourcesTask : DefaultTask() {
             }
             winners.single().second
         }
-        writeNativeResources(fileSystem, outputDirectory.get().asFile, resources)
+        val directory = outputDirectory.get().asFile
+        fileSystem.delete { delete(directory) }
+        writeNativeResources(fileSystem, directory.resolve("files"), resources)
+        directory.resolve("compress.txt").writeText(compress.get().toString())
     }
 }
 

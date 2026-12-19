@@ -1,5 +1,4 @@
 import io.ktor.util.logging.LogLevel
-import kotlinx.coroutines.runBlocking
 import love.yinlin.cs.*
 import love.yinlin.cs.plugin.JsonPlugin
 import love.yinlin.cs.plugin.WebSocketPlugin
@@ -7,10 +6,13 @@ import love.yinlin.cs.sockets.LyricsSocketsManager
 import love.yinlin.extension.IntNull
 import love.yinlin.extension.ObjectNull
 import love.yinlin.fs.File
+import love.yinlin.platform.native.resources.NativeResources
 import kotlin.Long
 import kotlin.time.Duration.Companion.seconds
 
-fun main(args: Array<String>) = runBlocking {
+fun main(args: Array<String>) {
+    NativeResources.init()
+
     object : ServerEngine(args) {
         override val port: Int get() = config["server"].ObjectNull?.get("port")?.IntNull ?: 1211
 

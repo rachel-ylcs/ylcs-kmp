@@ -28,6 +28,9 @@ class KotlinNativeSourceSetsScope(
 }
 
 open class KotlinNativeTemplate : KotlinTemplate<KotlinMultiplatformExtension>() {
+    private val resourceOptions = NativeResourcesOptions()
+    fun resources(block: NativeResourcesOptions.() -> Unit) { resourceOptions.block() }
+
     internal val interopSettings = KotlinNativeInterop()
     fun interop(block: KotlinNativeInterop.() -> Unit) { interopSettings.block() }
 
@@ -132,7 +135,7 @@ open class KotlinNativeTemplate : KotlinTemplate<KotlinMultiplatformExtension>()
             }
         }
 
-        registerNativeResources(extension)
+        registerNativeResources(extension, resourceOptions)
         configureActions()
         extension.targets.withType(KotlinNativeTarget::class.java).configureEach {
             configureSourceSetCInterops(this)

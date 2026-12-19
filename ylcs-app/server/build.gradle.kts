@@ -13,6 +13,10 @@ rachel {
     nativeExecutable {
         nativeDesktopTarget = true
 
+        resources {
+            compress = true
+        }
+
         sources {
             nativeDesktopMain(commonMain) {
                 lib(
