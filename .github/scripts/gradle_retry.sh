@@ -21,6 +21,7 @@ fi
 
 log="${GRADLE_RETRY_LOG:-build/gradle-retry.log}"
 max_attempts=3
+retry_args=()
 mkdir -p "$(dirname "$log")"
 
 # Match the status emitted by Gradle or a repository downloader, or a transport
@@ -32,6 +33,7 @@ transport_failure='Read timed out|Connect timed out|Connection (reset|refused|ti
 retry_missing_plugin() {
   local marker group artifact version path repository url code
   local retryable=1
+  marker_available=false
   grep -Eq '^Plugin \[.*\] was not found in any of the following sources[.:]' "$log" || return 1
   marker=$(sed -nE "s/.*could not resolve plugin artifact '([A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+:[A-Za-z0-9_.+-]+)'.*/\1/p" "$log")
   [[ -n "$marker" ]] || return 1
@@ -50,7 +52,7 @@ retry_missing_plugin() {
     code=$(curl -q --silent --location --connect-timeout 5 --max-time 10 --output /dev/null --write-out '%{http_code}' "$url/$path") || code=000
     echo "Gradle plugin marker $group:$artifact:$version in $repository: HTTP $code"
     case "$code" in
-      200) return 0 ;;
+      200) marker_available=true; return 0 ;;
       000|408|429|500|502|503|504) retryable=0 ;;
     esac
   done < <(sed -nE 's/\r$//; s/^[[:space:]]+(MavenRepo|Google|Gradle Central Plugin Repository)[[:space:]]*$/\1/p' "$log" | sort -u)
@@ -69,8 +71,9 @@ attempt() {
 }
 
 for ((attempt_number = 1; attempt_number <= max_attempts; attempt_number++)); do
-  attempt "(attempt ${attempt_number})" "$@"
+  attempt "(attempt ${attempt_number})" "$@" "${retry_args[@]}"
   status=$?
+  retry_args=()
   if [[ "$status" -eq 0 ]]; then
     if ((attempt_number > 1)); then
       echo '::notice::The retried Gradle command passed.'
@@ -86,6 +89,10 @@ for ((attempt_number = 1; attempt_number <= max_attempts; attempt_number++)); do
     reason='Gradle reported a transient download failure.'
   elif retry_missing_plugin; then
     reason='Gradle could not resolve a plugin marker that is published or could not be checked because of a network failure.'
+    if [[ "$marker_available" == true ]]; then
+      # A published marker can still have a cached missing entry after a failed resolve.
+      retry_args=(--refresh-dependencies)
+    fi
   else
     echo '::error::Gradle failure did not qualify for a retry.'
     exit "$status"

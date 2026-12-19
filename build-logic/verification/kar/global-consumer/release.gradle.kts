@@ -12,7 +12,13 @@ val platform = kar.get("kar.platform") as String
 val cmpVersion = kar.get("kar.cmp") as String
 val portVersion = kar.get("rachel.adaptation.$platform.version") as String
 val material = "org.jetbrains.compose.material:material"
-val target = extensions.getByType<KotlinMultiplatformExtension>().targets.withType<KotlinNativeTarget>().single()
+val kotlin = extensions.getByType<KotlinMultiplatformExtension>()
+if (platform == "harmony") {
+    @Suppress("UNCHECKED_CAST")
+    val compilerArgs = kar.get("rachel.harmony.compilerArgs") as List<String>
+    kotlin.compilerOptions.freeCompilerArgs.addAll(compilerArgs)
+}
+val target = kotlin.targets.withType<KotlinNativeTarget>().single()
 val main = target.compilations.getByName("main")
 main.defaultSourceSet.kotlin.srcDir(layout.projectDirectory.dir("release"))
 main.defaultSourceSet.dependencies { implementation("$material:$cmpVersion") }

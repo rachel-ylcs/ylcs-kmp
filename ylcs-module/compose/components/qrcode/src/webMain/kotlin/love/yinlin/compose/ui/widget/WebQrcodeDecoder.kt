@@ -2,10 +2,10 @@
 package love.yinlin.compose.ui.widget
 
 import kotlinx.coroutines.await
-import love.yinlin.lang.cast
 import love.yinlin.exception.catching
 import love.yinlin.exception.catchingNull
 import love.yinlin.exception.cleaning
+import love.yinlin.extension.cast
 import love.yinlin.extension.createElement
 import org.khronos.webgl.Int8Array
 import org.khronos.webgl.Uint8ClampedArray

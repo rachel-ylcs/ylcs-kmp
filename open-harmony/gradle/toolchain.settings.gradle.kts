@@ -17,6 +17,9 @@ val localProperties = Properties().apply {
     if (file.isFile) file.inputStream().use(::load)
 }
 val repository = directory.parentFile
+val compilerArgs = Properties().apply {
+    repository.resolve("gradle.properties").inputStream().use(::load)
+}.getProperty("rachel.kotlin.compilerArgs").split(',')
 val sourceInputs = listOf(directory.resolve("build.gradle.kts")) + directory.resolve("upstream").walkTopDown().filter(File::isFile).toList() +
     directory.resolve("gradle").walkTopDown().filter { it.isFile && it.name.endsWith(".settings.gradle.kts") }.toList() +
     repository.resolve("ylcs-adaptation").walkTopDown().filter {
@@ -35,6 +38,7 @@ gradle.extensions.extraProperties.apply {
     set("rachel.harmony.directory", directory)
     set("rachel.harmony.vendor", vendor)
     set("rachel.harmony.sourceIdentity", sourceIdentity)
+    set("rachel.harmony.compilerArgs", compilerArgs)
     set("rachel.harmony.konanData", vendor.resolve(if (linux) "konan-data-linux-x64" else if (mac) "konan-data-macos-arm64" else "konan-data"))
     set("rachel.harmony.coroutines", version("coroutines"))
     set("rachel.harmony.atomicfu", version("atomicfu"))

@@ -64,6 +64,8 @@ val konanData = gradle.extensions.extraProperties.get("rachel.harmony.konanData"
 val mirror = gradle.extensions.extraProperties.get("rachel.harmony.mirror") as? String
 val kotlinVersion = gradle.extensions.extraProperties.get("rachel.harmony.kotlin") as String
 @Suppress("UNCHECKED_CAST")
+val harmonyCompilerArgs = gradle.extensions.extraProperties.get("rachel.harmony.compilerArgs") as List<String>
+@Suppress("UNCHECKED_CAST")
 val ports = gradle.extensions.extraProperties.get("rachel.harmony.modules") as Map<String, String>
 @Suppress("UNCHECKED_CAST")
 val androidx = gradle.extensions.extraProperties.get("rachel.harmony.androidx") as Map<String, String>
@@ -326,9 +328,7 @@ subprojects {
             namespace = "love.yinlin"
             stripFirstPathSegment = true
             publishing.version = libs.versions.rachel.get()
-            languageFeatures = repository.resolve("gradle.properties").useLines { lines ->
-                lines.first { it.startsWith("rachel.kotlin.compilerArgs=") }.substringAfter('=').split(',')
-            }
+            languageFeatures = harmonyCompilerArgs
         }
         if (path.startsWith(":ylcs-app:")) {
             val configuration = RepositorySettings().apply {
@@ -341,6 +341,8 @@ subprojects {
     if (path in allPorts) {
         pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") {
             extensions.configure<KotlinMultiplatformExtension> {
+                // The Harmony platform core and its consumers must agree on experimental language features.
+                compilerOptions.freeCompilerArgs.addAll(harmonyCompilerArgs)
                 sourceSets.matching { it.name == "harmonyMain" }.configureEach {
                     dependencies { implementation(project(":ylcs-module:platform:native:harmony:core")) }
                 }
@@ -415,7 +417,6 @@ subprojects {
         }
         if (ktor) {
             compilerOptions {
-                freeCompilerArgs.add("-Xexpect-actual-classes")
                 optIn.addAll("kotlinx.cinterop.ExperimentalForeignApi", "kotlin.experimental.ExperimentalNativeApi")
             }
             val commonMain = sourceSets.getByName("commonMain") {
@@ -446,7 +447,6 @@ subprojects {
         }
         if (androidxVersion != null) {
             compilerOptions {
-                freeCompilerArgs.add("-Xexpect-actual-classes")
                 optIn.add("kotlin.contracts.ExperimentalContracts")
                 if (name == "collection") optIn.add("kotlinx.cinterop.ExperimentalForeignApi")
                 if (name == "lifecycle-runtime") optIn.add("kotlin.experimental.ExperimentalNativeApi")
@@ -479,7 +479,6 @@ subprojects {
             val module = project.name
             version = composeMavenModules[module]?.second ?: cmpVersion
             compilerOptions {
-                freeCompilerArgs.addAll("-Xexpect-actual-classes", "-Xcollection-literals")
                 optIn.addAll("androidx.compose.ui.ExperimentalComposeUiApi", "androidx.compose.ui.InternalComposeUiApi",
                     "kotlin.contracts.ExperimentalContracts")
                 if (module in setOf("ui", "ui-graphics", "ui-text", "ui-skiko")) optIn.add("androidx.compose.ui.graphics.ExperimentalGraphicsApi")
