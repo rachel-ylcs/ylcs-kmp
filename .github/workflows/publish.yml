@@ -105,8 +105,8 @@ jobs:
             ylcs-module/compose/components/webview/build/nativeCpp/windows/lib/librachel_webview.a
           if-no-files-found: error
 
-  macos:
-    name: Prepare Native publications and framework base / macOS
+  framework-base:
+    name: Prepare Framework Base / macOS
     needs: native-hosts
     runs-on: macos-26
     timeout-minutes: 240
@@ -117,7 +117,6 @@ jobs:
         with:
           submodules: recursive
       - uses: ./.github/actions/setup-build
-        id: setup
         with:
           android: 'true'
           native-compose: 'true'
@@ -157,8 +156,27 @@ jobs:
           path: vendor/release/framework-base/
           if-no-files-found: error
 
+  native-macos:
+    name: Prepare Native Publications / macOS
+    if: inputs.core-only != true
+    runs-on: macos-26
+    timeout-minutes: 240
+    env:
+      NATIVE_TARGET: macos_arm64
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/setup-build
+        id: setup
+        with:
+          android: 'true'
+          native-compose: 'true'
+          native-tools: 'true'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 'lts/*'
       - name: Stage owned macOS KAR fragments
-        if: inputs.core-only != true
         run: |
           bash .github/scripts/gradle_retry.sh ./gradlew -Prachel.native.compose=true -Prachel.harmony=false :native-compose:stageNativeRelease --no-configuration-cache --build-cache \
             --max-workers=1 --stacktrace \
@@ -167,7 +185,6 @@ jobs:
             -Pkotlin.native.enableKlibsCrossCompilation=false
 
       - name: Upload owned macOS publications
-        if: inputs.core-only != true
         uses: actions/upload-artifact@v7
         with:
           overwrite: true
@@ -184,7 +201,7 @@ jobs:
   archive:
     name: Assemble and verify Native, OpenHarmony and framework KARs
     if: inputs.core-only != true
-    needs: [native-hosts, macos, harmony-libraries]
+    needs: [native-hosts, framework-base, native-macos, harmony-libraries]
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -265,12 +282,49 @@ jobs:
           if-no-files-found: error
           compression-level: 0
 
+  publish-adaptations:
+    if: startsWith(github.ref, 'refs/tags/maven')
+    name: Upload Adaptation Libraries and Gradle Plugins to Maven Central
+    needs: archive
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Setup Build Environment
+        uses: ./.github/actions/setup-build
+
+      - name: Download verified KAR repositories
+        uses: actions/download-artifact@v8
+        with:
+          name: verified-kar-repositories
+          path: vendor/release
+
+      - name: Upload Native Compose, OpenHarmony and public Gradle plugins
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyId: ${{ secrets.SIGNING_KEY_ID }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.GPG_KEY_CONTENTS }}
+        run: |
+          bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic \
+            :repository-conventions:publishToMavenCentral \
+            :native-bridge:publishToMavenCentral \
+            :harmony-bridge:publishToMavenCentral \
+            :adaptation-registry:publishToMavenCentral \
+            :adaptation-plugin:publishToMavenCentral \
+            :public-plugin:publishToMavenCentral \
+            "-Padaptation.publishing.repositories=$PWD/vendor/release/native,$PWD/vendor/release/harmony" \
+            --no-configuration-cache --build-cache --max-workers=1 --stacktrace
+
   publish:
     if: startsWith(github.ref, 'refs/tags/maven')
-    name: Upload Libraries and Plugins to Maven Central for Manual Release
-    timeout-minutes: 180
-    needs: archive
+    name: Upload Framework Libraries to Maven Central for Manual Release
+    needs: publish-adaptations
     runs-on: macos-26
+    timeout-minutes: 180
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
@@ -306,24 +360,6 @@ jobs:
         with:
           name: verified-kar-repositories
           path: vendor/release
-
-      - name: Upload Native Compose, OpenHarmony and public Gradle plugins
-        env:
-          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
-          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
-          ORG_GRADLE_PROJECT_signingInMemoryKeyId: ${{ secrets.SIGNING_KEY_ID }}
-          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
-          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.GPG_KEY_CONTENTS }}
-        run: |
-          bash .github/scripts/gradle_retry.sh ./gradlew -p build-logic \
-            :repository-conventions:publishToMavenCentral \
-            :native-bridge:publishToMavenCentral \
-            :harmony-bridge:publishToMavenCentral \
-            :adaptation-registry:publishToMavenCentral \
-            :adaptation-plugin:publishToMavenCentral \
-            :public-plugin:publishToMavenCentral \
-            "-Padaptation.publishing.repositories=$PWD/vendor/release/native,$PWD/vendor/release/harmony" \
-            --no-configuration-cache --build-cache --max-workers=1 --stacktrace
 
       - name: Upload framework libraries
         env:
