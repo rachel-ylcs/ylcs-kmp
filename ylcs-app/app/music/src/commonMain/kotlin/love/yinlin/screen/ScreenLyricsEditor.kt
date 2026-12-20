@@ -40,7 +40,7 @@ import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
 import love.yinlin.exception.catchingError
 import love.yinlin.lang.then
-import love.yinlin.extension.timeString
+import love.yinlin.text.facade.MediaDuration
 import love.yinlin.foundation.parser.lrc.Lrc
 import love.yinlin.foundation.parser.lrc.LrcLine
 import love.yinlin.foundation.parser.lrc.LrcMetadata
@@ -148,7 +148,7 @@ class ScreenLyricsEditor(private val musicInfo: MusicInfo) : BasicScreen() {
                     isPlayingFlow.value = !isPlaying
                 }
             )
-            FastFixedText("00:00", { position.timeString })
+            FastFixedText("00:00", { MediaDuration(position) })
             Slider(
                 value = if (duration == 0L) 0f else position / duration.toFloat(),
                 onValueChangeFinished = { newProgress ->
@@ -165,7 +165,7 @@ class ScreenLyricsEditor(private val musicInfo: MusicInfo) : BasicScreen() {
                 showThumb = false,
                 modifier = Modifier.weight(1f)
             )
-            FastFixedText("00:00", { duration.timeString })
+            FastFixedText("00:00", { MediaDuration(duration) })
         }
     }
 
@@ -211,7 +211,7 @@ class ScreenLyricsEditor(private val musicInfo: MusicInfo) : BasicScreen() {
                             verticalArrangement = Arrangement.spacedBy(Theme.padding.v)
                         ) {
                             SimpleEllipsisText(
-                                text = "${item.position.timeString}.${(item.position % 1000).toString().padStart(3, '0')}",
+                                text = "${MediaDuration(item.position)}.${(item.position % 1000).toString().padStart(3, '0')}",
                                 color = LocalColorVariant.current
                             )
                             SimpleEllipsisText(

@@ -18,7 +18,7 @@ import love.yinlin.compose.ui.container.Surface
 import love.yinlin.compose.ui.container.itemKey
 import love.yinlin.compose.ui.layout.Space
 import love.yinlin.compose.ui.text.Text
-import love.yinlin.extension.fileSizeString
+import love.yinlin.text.facade.FileSize
 import love.yinlin.mod.ModFactory.Preview.PreviewResult
 
 @Composable
@@ -89,7 +89,7 @@ fun ModPreviewLayout(modifier: Modifier = Modifier, result: PreviewResult) {
                                     text = "${resource.description} (${resource.type})",
                                     modifier = Modifier.weight(1f)
                                 )
-                                Text(text = length.toLong().fileSizeString)
+                                Text(text = FileSize(length.toLong()))
                             }
                         }
                     }

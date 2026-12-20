@@ -35,7 +35,7 @@ import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
 import love.yinlin.exception.catchingError
 import love.yinlin.lang.then
-import love.yinlin.extension.timeString
+import love.yinlin.text.facade.MediaDuration
 import love.yinlin.media.buildAudioPlayer
 import love.yinlin.media.lyrics.LyricsEngine
 import love.yinlin.media.lyrics.LyricsEngineHost
@@ -147,7 +147,7 @@ class ScreenAccompaniment(private val music: MusicInfo, engineType: LyricsEngine
                     isPlayingFlow.value = !isPlaying
                 }
             )
-            FastFixedText("00:00", { position.timeString })
+            FastFixedText("00:00", { MediaDuration(position) })
             Slider(
                 value = if (duration == 0L) 0f else position / duration.toFloat(),
                 onValueChangeFinished = { newProgress ->
@@ -164,7 +164,7 @@ class ScreenAccompaniment(private val music: MusicInfo, engineType: LyricsEngine
                 showThumb = false,
                 modifier = Modifier.weight(1f)
             )
-            FastFixedText("00:00", { duration.timeString })
+            FastFixedText("00:00", { MediaDuration(duration) })
         }
     }
 

@@ -79,6 +79,7 @@ import love.yinlin.fs.*
 import love.yinlin.lang.then
 import love.yinlin.mod.ModFactory
 import love.yinlin.startup.StartupMusicPlayer
+import love.yinlin.text.facade.FileSize
 import love.yinlin.time.Clock
 import love.yinlin.time.CurrentString
 
@@ -495,7 +496,7 @@ class ScreenMusicDetails(private val sid: String) : Screen() {
             ) {
                 SimpleEllipsisText(text = item.type.description, style = Theme.typography.v7.bold, color = Theme.color.onSurface)
                 item.size?.let {
-                    SimpleEllipsisText(text = it.fileSizeString, style = Theme.typography.v8, color = Theme.color.onSurfaceVariant)
+                    SimpleEllipsisText(text = FileSize(it), style = Theme.typography.v8, color = Theme.color.onSurfaceVariant)
                 }
             }
 

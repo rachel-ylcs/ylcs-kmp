@@ -39,7 +39,7 @@ import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
 import love.yinlin.exception.catchingError
 import love.yinlin.lang.then
-import love.yinlin.extension.timeString
+import love.yinlin.text.facade.MediaDuration
 import love.yinlin.extension.toJsonString
 import love.yinlin.foundation.parser.lrc.Lrc
 import love.yinlin.fs.*
@@ -101,7 +101,7 @@ class ScreenCreateMusic : Screen() {
         val step = (60000L / items.size).fastCoerceAtLeast(100L) // 假定歌曲为 1 分钟
         val newLyrics = items.fastJoinToString("\n") { text ->
             currentTime += step
-            "[${currentTime.timeString}.00]$text"
+            "[${MediaDuration(currentTime)}.00]$text"
         }
         val customParser = Lrc.parse(newLyrics)
         require(customParser.isNotEmpty) { "歌词文件非法" }

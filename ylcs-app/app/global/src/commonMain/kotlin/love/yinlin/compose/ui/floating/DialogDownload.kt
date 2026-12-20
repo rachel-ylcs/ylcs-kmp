@@ -2,7 +2,7 @@ package love.yinlin.compose.ui.floating
 
 import kotlinx.io.Sink
 import love.yinlin.app
-import love.yinlin.extension.fileSizeString
+import love.yinlin.text.facade.FileSize
 import love.yinlin.lang.then
 import love.yinlin.foundation.NetClient
 import love.yinlin.time.Clock
@@ -25,9 +25,9 @@ suspend fun DialogDownload.download(url: String, sink: Sink, onSave: suspend (Bo
                 url = url,
                 sink = it,
                 isCancel = { !this.isOpen },
-                onGetSize = { total -> this.total = total.fileSizeString },
+                onGetSize = { total -> this.total = FileSize(total) },
                 onTick = { current, total ->
-                    this.current = current.fileSizeString
+                    this.current = FileSize(current)
                     if (total != 0L) this.progress = current / total.toFloat()
                 }
             ).also { result -> onSave(result) }

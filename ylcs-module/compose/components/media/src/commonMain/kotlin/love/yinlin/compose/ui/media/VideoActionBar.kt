@@ -15,7 +15,7 @@ import love.yinlin.compose.ui.image.Icon
 import love.yinlin.compose.ui.input.Slider
 import love.yinlin.compose.ui.text.SimpleEllipsisText
 import love.yinlin.compose.window.OrientationController
-import love.yinlin.extension.timeString
+import love.yinlin.text.facade.MediaDuration
 import love.yinlin.foundation.PlatformContextProvider
 
 @Stable
@@ -50,9 +50,9 @@ interface VideoActionBar {
             )
 
             Row(horizontalArrangement = Arrangement.spacedBy(Theme.padding.h / 2)) {
-                SimpleEllipsisText(text = state.position.timeString)
+                SimpleEllipsisText(text = MediaDuration(state.position))
                 SimpleEllipsisText(text = "/")
-                SimpleEllipsisText(text = state.duration.timeString)
+                SimpleEllipsisText(text = MediaDuration(state.duration))
             }
         }
     }

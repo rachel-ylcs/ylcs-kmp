@@ -48,7 +48,7 @@ import love.yinlin.data.rachel.game.Game
 import love.yinlin.lang.cast
 import love.yinlin.exception.catchingNull
 import love.yinlin.extension.parseJsonValue
-import love.yinlin.extension.timeString
+import love.yinlin.text.facade.MediaDuration
 import love.yinlin.extension.toJsonString
 import love.yinlin.foundation.WebSocketClient
 import love.yinlin.time.Clock
@@ -237,7 +237,7 @@ class ScreenGuessLyrics(private val uid: Int, private val name: String) : Screen
                     SimpleEllipsisText(text = result.player.name, style = Theme.typography.v6.bold, modifier = Modifier.idText())
                 }
                 SimpleEllipsisText(text = "正确率: ${result.count} / ${LyricsSockets.QUESTION_COUNT}")
-                SimpleEllipsisText(text = "时间: ${result.duration.timeString}")
+                SimpleEllipsisText(text = "时间: ${MediaDuration(result.duration)}")
             }
         }
     }
@@ -282,7 +282,7 @@ class ScreenGuessLyrics(private val uid: Int, private val name: String) : Screen
         ) {
             UserItem(info = status.info, modifier = Modifier.width(Theme.size.image7))
             SimpleEllipsisText(text = "等待对方回应")
-            SimpleEllipsisText(text = status.time.timeString, style = Theme.typography.v4.bold)
+            SimpleEllipsisText(text = MediaDuration(status.time), style = Theme.typography.v4.bold)
         }
     }
 
@@ -299,7 +299,7 @@ class ScreenGuessLyrics(private val uid: Int, private val name: String) : Screen
         ) {
             UserItem(info = status.info, modifier = Modifier.width(Theme.size.image7))
             SimpleEllipsisText(text = "是否接受对战")
-            SimpleEllipsisText(text = status.time.timeString, style = Theme.typography.v4.bold)
+            SimpleEllipsisText(text = MediaDuration(status.time), style = Theme.typography.v4.bold)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceEvenly,
@@ -330,7 +330,7 @@ class ScreenGuessLyrics(private val uid: Int, private val name: String) : Screen
                 UserItem(info = status.info1, modifier = Modifier.width(Theme.size.image7))
                 UserItem(info = status.info2, modifier = Modifier.width(Theme.size.image7))
             }
-            SimpleEllipsisText(text = status.time.timeString, style = Theme.typography.v4.bold)
+            SimpleEllipsisText(text = MediaDuration(status.time), style = Theme.typography.v4.bold)
             SimpleEllipsisText(text = "准备时间")
         }
     }
@@ -422,7 +422,7 @@ class ScreenGuessLyrics(private val uid: Int, private val name: String) : Screen
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(Theme.padding.v9)
                     ) {
-                        SimpleEllipsisText(text = status.time.timeString, style = Theme.typography.v4.bold)
+                        SimpleEllipsisText(text = MediaDuration(status.time), style = Theme.typography.v4.bold)
                         PrimaryLoadingButton(text = "提交", icon = Icons.Check, onClick = {
                             val blankCount = status.answers.count { it == null }
                             val submit = if (blankCount > 0) slot.confirm.open(content = "还有${blankCount}题未填写, 是否提交?") else true

@@ -44,7 +44,7 @@ import love.yinlin.extension.Int
 import love.yinlin.exception.catchingNull
 import love.yinlin.extension.json
 import love.yinlin.lang.then
-import love.yinlin.extension.timeString
+import love.yinlin.text.facade.MediaDuration
 import love.yinlin.extension.to
 import love.yinlin.extension.toJson
 import kotlin.time.Duration.Companion.seconds
@@ -61,7 +61,7 @@ object SearchAllMapper : GameMapper(), GameItemExtraInfo, GameAnswerInfo, GameRe
             }
             TextIconAdapter { idIcon, idText ->
                 Icon(icon = Icons.Alarm, modifier = Modifier.idIcon())
-                SimpleEllipsisText(text = "时间限制: ${(info.timeLimit * 1000).toLong().timeString}", style = Theme.typography.v8, modifier = Modifier.idText())
+                SimpleEllipsisText(text = "时间限制: ${MediaDuration((info.timeLimit * 1000).toLong())}", style = Theme.typography.v8, modifier = Modifier.idText())
             }
         }
     }
@@ -99,7 +99,7 @@ object SearchAllMapper : GameMapper(), GameItemExtraInfo, GameAnswerInfo, GameRe
             }
             TextIconAdapter { idIcon, idText ->
                 Icon(icon = Icons.Timer, modifier = Modifier.idIcon())
-                SimpleEllipsisText(text = "用时: ${(actualResult.duration.toLong() * 1000).timeString}", modifier = Modifier.idText())
+                SimpleEllipsisText(text = "用时: ${MediaDuration(actualResult.duration.toLong() * 1000)}", modifier = Modifier.idText())
             }
 
             TagView(
@@ -236,7 +236,7 @@ object SearchAllMapper : GameMapper(), GameItemExtraInfo, GameAnswerInfo, GameRe
 
                 TextIconAdapter(modifier = Modifier.align(Alignment.CenterHorizontally).padding(Theme.padding.value)) { idIcon, idText ->
                     Icon(icon = Icons.Timer, modifier = Modifier.idIcon())
-                    SimpleEllipsisText(text = time.timeString, modifier = Modifier.idText())
+                    SimpleEllipsisText(text = MediaDuration(time), modifier = Modifier.idText())
                 }
 
                 Input(
@@ -273,7 +273,7 @@ object SearchAllMapper : GameMapper(), GameItemExtraInfo, GameAnswerInfo, GameRe
                 }
                 TextIconAdapter { idIcon, idText ->
                     Icon(icon = Icons.Timer, modifier = Modifier.idIcon())
-                    SimpleEllipsisText(text = "用时: ${(duration.toLong() * 1000).timeString}", modifier = Modifier.idText())
+                    SimpleEllipsisText(text = "用时: ${MediaDuration(duration.toLong() * 1000)}", modifier = Modifier.idText())
                 }
             }
         }

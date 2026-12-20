@@ -55,7 +55,7 @@ import love.yinlin.exception.catchingDefault
 import love.yinlin.exception.catchingNull
 import love.yinlin.exception.cleaning
 import love.yinlin.extension.parseJsonValue
-import love.yinlin.extension.timeString
+import love.yinlin.text.facade.MediaDuration
 import love.yinlin.extension.toJsonString
 import love.yinlin.fs.File
 import love.yinlin.media.buildAudioPlayer
@@ -262,7 +262,7 @@ class ScreenRadio : Screen() {
                     }
                 }
             )
-            FastFixedText("00:00", { position.timeString })
+            FastFixedText("00:00", { MediaDuration(position) })
             Slider(
                 value = if (duration == 0L) 0f else position / duration.toFloat(),
                 onValueChangeFinished = { newProgress ->
@@ -279,7 +279,7 @@ class ScreenRadio : Screen() {
                 showThumb = false,
                 modifier = Modifier.weight(1f)
             )
-            FastFixedText("00:00", { duration.timeString })
+            FastFixedText("00:00", { MediaDuration(duration) })
         }
     }
 
@@ -499,7 +499,7 @@ class ScreenRadio : Screen() {
                             launch {
                                 if (id in localMap) playProgram(program)
                                 else if (canDownload) {
-                                    if (slot.confirm.open("下载该电台节目吗?", title = "时长: ${program.duration.timeString}")) {
+                                    if (slot.confirm.open("下载该电台节目吗?", title = "时长: ${MediaDuration(program.duration)}")) {
                                         val result = Coroutines.io {
                                             downloadRadioProgram(program)
                                         }

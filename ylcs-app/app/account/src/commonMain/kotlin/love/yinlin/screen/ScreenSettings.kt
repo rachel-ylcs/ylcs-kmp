@@ -57,7 +57,7 @@ import love.yinlin.data.rachel.profile.UserConstraint
 import love.yinlin.data.rachel.profile.UserProfile
 import love.yinlin.enums.enum
 import love.yinlin.enums.enumSize
-import love.yinlin.extension.fileSizeString
+import love.yinlin.text.facade.FileSize
 import love.yinlin.lang.then
 import love.yinlin.fs.File
 
@@ -285,7 +285,7 @@ class ScreenSettings : Screen() {
             var cacheSizeText: String? by rememberNull()
 
             LaunchedEffect(Unit) {
-                cacheSizeText = Coroutines.io { app.calcCacheSize().fileSizeString }
+                cacheSizeText = FileSize(Coroutines.io { app.calcCacheSize() })
             }
 
             ItemExpanderSuspend(
@@ -298,7 +298,7 @@ class ScreenSettings : Screen() {
                         Coroutines.io {
                             app.image.clearCache()
                             app.clearCache()
-                            cacheSizeText = app.calcCacheSize().fileSizeString
+                            cacheSizeText = FileSize(app.calcCacheSize())
                         }
                     }
                 }

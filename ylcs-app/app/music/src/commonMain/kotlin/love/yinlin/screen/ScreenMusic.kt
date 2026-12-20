@@ -66,7 +66,7 @@ import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
 import love.yinlin.exception.cleaning
 import love.yinlin.lang.then
-import love.yinlin.extension.timeString
+import love.yinlin.text.facade.MediaDuration
 import love.yinlin.startup.StartupMusicPlayer
 
 @Stable
@@ -346,7 +346,7 @@ class ScreenMusic : BasicScreen() {
 
                 if (timer.isRunning) {
                     SimpleEllipsisText(
-                        text = (timer.remainSeconds * 1000L).timeString,
+                        text = MediaDuration(timer.remainSeconds * 1000L),
                         style = Theme.typography.v5.bold,
                         color = Theme.color.secondary,
                         modifier = Modifier.align(Alignment.CenterHorizontally)
@@ -518,9 +518,9 @@ class ScreenMusic : BasicScreen() {
             horizontalArrangement = Arrangement.spacedBy(Theme.padding.h),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            FastFixedText("00:00", { player.showCurrentTime.timeString })
+            FastFixedText("00:00", { MediaDuration(player.showCurrentTime) })
             MusicProgressSlider(player, musicInfo, modifier = Modifier.weight(1f).height(6.dp).pointerIcon(PointerIcon.Hand))
-            FastFixedText("00:00", { player.duration.timeString })
+            FastFixedText("00:00", { MediaDuration(player.duration) })
         }
     }
 
