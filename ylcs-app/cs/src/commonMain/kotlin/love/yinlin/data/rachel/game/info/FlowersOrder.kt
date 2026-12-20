@@ -2,6 +2,7 @@ package love.yinlin.data.rachel.game.info
 
 import androidx.compose.runtime.Stable
 import kotlinx.serialization.Serializable
+import love.yinlin.bit.anyFlag
 import love.yinlin.data.rachel.game.ExplorationConfig
 
 @Stable
@@ -52,6 +53,6 @@ enum class FOType {
             }
         }
 
-        fun verify(value: Int): Boolean = value and 0x0FFFFFFF == 0
+        fun verify(value: Int): Boolean = !value.anyFlag(0x0FFFFFFF)
     }
 }

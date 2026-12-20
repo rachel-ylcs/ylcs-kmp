@@ -1,5 +1,9 @@
 package love.yinlin.encoding
 
+import love.yinlin.bit.bitMask
+import love.yinlin.bit.byte0
+import love.yinlin.bit.byte1
+
 private object GBKMapping {
     private var index = 0
     private var buffer = 0
@@ -17,7 +21,7 @@ private object GBKMapping {
             buffer = buffer or (pair shl available)
             available += if (pair and 8191 > 88) 13 else 14
         }
-        val value = buffer and ((1 shl count) - 1)
+        val value = buffer and count.bitMask
         buffer = buffer ushr count
         available -= count
         return value
@@ -45,7 +49,7 @@ private object GBKMapping {
         val bits = read(4)
         val limit = read(4) + 1
         val chars = CharArray(size)
-        val zeroRun = (1 shl width) - 1
+        val zeroRun = width.bitMask
         val incrementRun = zeroRun - 1
         var output = 0
         var previous = 0
@@ -127,8 +131,8 @@ internal fun convertStringToGBK(data: String): ByteArray {
                 val packed = GBKMapping.encode[code].code
                 if (packed == 0) bytes[output++] = 0x3F
                 else {
-                    bytes[output++] = (packed shr 8).toByte()
-                    bytes[output++] = packed.toByte()
+                    bytes[output++] = packed.byte1
+                    bytes[output++] = packed.byte0
                 }
             }
         }
@@ -146,12 +150,12 @@ internal fun convertGBKToString(data: ByteArray): String {
     var input = asciiLength
     var output = asciiLength
     while (input < data.size) {
-        val lead = data[input++].toInt() and 0xFF
+        val lead = data[input++].toUByte().toInt()
         when {
             lead < 0x80 -> chars[output++] = lead.toChar()
             lead == 0x80 -> chars[output++] = '\u20AC'
             lead in 0x81 .. 0xFE && input < data.size -> {
-                val trail = data[input].toInt() and 0xFF
+                val trail = data[input].toUByte().toInt()
                 if (trail in 0x40 .. 0xFE && trail != 0x7F) {
                     val column = trail - 0x40 - if (trail > 0x7F) 1 else 0
                     val char = GBKMapping.decode[(lead - 0x81) * 190 + column]

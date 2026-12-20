@@ -1,6 +1,7 @@
 package love.yinlin.compose.graphics.qrcode
 
 import androidx.compose.runtime.Stable
+import love.yinlin.bit.bitMask
 import love.yinlin.encoding.convert
 import love.yinlin.io.ByteArrayIO
 import kotlin.math.abs
@@ -63,7 +64,7 @@ internal object QrcodeEncoder {
                 }
                 if (index < length) buffer.put(ALPHABET.indexOf(text[index]), 6)
             }
-            else -> for (byte in bytes) buffer.put(byte.toInt() and 0xff, 8)
+            else -> for (byte in bytes) buffer.put(byte.toUByte().toInt(), 8)
         }
 
         buffer.put(0, minOf(4, buffer.bytes.size * 8 - buffer.size))
@@ -251,7 +252,7 @@ internal object QrcodeEncoder {
             while (remaining > 0) {
                 val free = 8 - size % 8
                 val bits = minOf(free, remaining)
-                val part = (value ushr (remaining - bits) and ((1 shl bits) - 1)) shl (free - bits)
+                val part = (value ushr (remaining - bits) and bits.bitMask) shl (free - bits)
                 val index = size / 8
                 io.writeByte(index, (io.readUByte(index).toInt() or part).toByte())
                 size += bits

@@ -2,6 +2,7 @@ package love.yinlin.compose.image.data
 
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.unit.IntSize
+import love.yinlin.bit.anyFlag
 import love.yinlin.compose.image.decoder.normalizedFrameDuration
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
@@ -66,7 +67,7 @@ internal class WebpInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
             when (tag) {
                 "VP8X" -> {
                     require(length == 10L && canvas == IntSize.Zero)
-                    animated = input.readUByte(begin).toInt() and 2 != 0
+                    animated = input.readUByte(begin).toInt().anyFlag(2)
                     canvas = IntSize(input.readUInt24(begin + 4) + 1, input.readUInt24(begin + 7) + 1)
                 }
                 "ANIM" -> {
@@ -86,10 +87,10 @@ internal class WebpInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
                     val height = input.readUInt24(begin + 9) + 1
                     val duration = normalizedFrameDuration(input.readUInt24(begin + 12))
                     val flags = input.readUByte(begin + 15).toInt()
-                    require(flags and 0xfc == 0 && width <= canvas.width - x && height <= canvas.height - y)
+                    require(!flags.anyFlag(0xfc) && width <= canvas.width - x && height <= canvas.height - y)
 
                     validateWebpFrame(input, begin + 16, begin + length.toInt())
-                    result += WebpFrame(x, y, width, height, duration, flags and 1 != 0, flags and 2 == 0, begin + 16, length.toInt() - 16)
+                    result += WebpFrame(x, y, width, height, duration, flags.anyFlag(1), !flags.anyFlag(2), begin + 16, length.toInt() - 16)
 
                     if (firstFrameOnly) break
 

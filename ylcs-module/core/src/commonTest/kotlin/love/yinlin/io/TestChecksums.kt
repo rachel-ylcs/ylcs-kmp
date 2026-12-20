@@ -24,7 +24,7 @@ class TestChecksums {
             val data = ByteArray(size + 6) { (it * 73 + 19).toByte() }
             var expected = -1
             for (index in 3 ..< size + 3) {
-                expected = expected xor (data[index].toInt() and 0xff)
+                expected = expected xor data[index].toUByte().toInt()
                 repeat(8) { expected = (expected ushr 1) xor (if ((expected and 1) == 0) 0 else 0xedb88320u.toInt()) }
             }
             expected = expected.inv()
@@ -47,7 +47,7 @@ class TestChecksums {
             var a = 1L
             var b = 0L
             for (byte in data) {
-                a = (a + (byte.toInt() and 0xff)) % 65521
+                a = (a + byte.toUByte().toInt()) % 65521
                 b = (b + a) % 65521
             }
             assertEquals(((b shl 16) or a).toInt(), Adler32().calculate(data), "size=$size")

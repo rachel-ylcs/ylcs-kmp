@@ -26,11 +26,11 @@ actual fun Modifier.dragDrop(
                 override fun onDrop(event: DragAndDropEvent): Boolean {
                     val data = event.transferData
                     val text = data.text
-                    if (data.files.isNotEmpty() && (currentFlag and DragFlag.File == DragFlag.File)) {
+                    if (data.files.isNotEmpty() && currentFlag.hasFlag(DragFlag.File)) {
                         onDropFunc(DropResult.File(data.files.map(::RegularUri)))
                         return true
                     }
-                    else if (text != null && (currentFlag and DragFlag.Text == DragFlag.Text)) {
+                    else if (text != null && currentFlag.hasFlag(DragFlag.Text)) {
                         onDropFunc(DropResult.Text(text))
                         return true
                     }
@@ -42,7 +42,7 @@ actual fun Modifier.dragDrop(
         this.dragAndDropTarget(
             shouldStartDragAndDrop = { event ->
                 val data = event.transferData
-                (data.hasFiles && (currentFlag and DragFlag.File == DragFlag.File)) || (data.hasText && (currentFlag and DragFlag.Text == DragFlag.Text))
+                (data.hasFiles && currentFlag.hasFlag(DragFlag.File)) || (data.hasText && currentFlag.hasFlag(DragFlag.Text))
             },
             target = target
         )

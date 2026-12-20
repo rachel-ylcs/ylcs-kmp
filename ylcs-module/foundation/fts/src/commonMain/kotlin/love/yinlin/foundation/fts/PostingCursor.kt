@@ -1,5 +1,7 @@
 package love.yinlin.foundation.fts
 
+import love.yinlin.bit.clearLowestSetBit
+
 internal class PostingCursor(val posting: PostingList) : DocumentCursor {
     override val estimate: Int get() = posting.size
     override var current: Int = -1
@@ -21,7 +23,7 @@ internal class PostingCursor(val posting: PostingList) : DocumentCursor {
                 remaining = posting.data[position]
             }
             current = (position shl 5) + remaining.countTrailingZeroBits()
-            remaining = remaining and (remaining - 1)
+            remaining = remaining.clearLowestSetBit
         }
         return current
     }
@@ -37,7 +39,7 @@ internal class PostingCursor(val posting: PostingList) : DocumentCursor {
             remaining = posting.data[position] and (-1 shl (target and 31))
             if (remaining != 0) {
                 current = (position shl 5) + remaining.countTrailingZeroBits()
-                remaining = remaining and (remaining - 1)
+                remaining = remaining.clearLowestSetBit
                 return current
             }
             // next() 从下一 word 开始，不能重新读取已经排除的目标 word。

@@ -3,6 +3,7 @@ package love.yinlin.compose.image.decoder
 import android.graphics.ColorSpace
 import android.graphics.ImageDecoder as AndroidDecoder
 import androidx.compose.ui.unit.IntSize
+import love.yinlin.bit.anyFlag
 import love.yinlin.compose.image.ImageManager
 import love.yinlin.compose.image.data.GifInfo
 import love.yinlin.compose.image.data.ImageDecodeOptions
@@ -19,7 +20,7 @@ internal actual fun openPlatformImageDecoder(bytes: ByteArray, request: ImageDec
     val maxDecodePixels = ImageManager.configuration.maxDecodePixels
 
     val gif = bytes.size >= 6 && bytes.decodeToString(0, 3) == "GIF"
-    val webp = bytes.size >= 30 && bytes.decodeToString(0, 4) == "RIFF" && bytes.decodeToString(8, 16) == "WEBPVP8X" && bytes[20].toInt() and 2 != 0
+    val webp = bytes.size >= 30 && bytes.decodeToString(0, 4) == "RIFF" && bytes.decodeToString(8, 16) == "WEBPVP8X" && bytes[20].toInt().anyFlag(2)
 
     return when {
         gif -> {

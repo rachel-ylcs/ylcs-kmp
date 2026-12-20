@@ -7,7 +7,7 @@ class KotlinAdler32 {
     val value: Int get() = (b shl 16) or a
 
     fun update(v: Byte): KotlinAdler32 {
-        a += v.toInt() and 0xFF
+        a += v.toUByte().toInt()
         if (a >= MODULUS) a -= MODULUS
         b += a
         if (b >= MODULUS) b -= MODULUS
@@ -15,11 +15,11 @@ class KotlinAdler32 {
     }
 
     fun update(v1: Byte, v2: Byte): KotlinAdler32 {
-        a += v1.toInt() and 0xFF
+        a += v1.toUByte().toInt()
         if (a >= MODULUS) a -= MODULUS
         b += a
         if (b >= MODULUS) b -= MODULUS
-        a += v2.toInt() and 0xFF
+        a += v2.toUByte().toInt()
         if (a >= MODULUS) a -= MODULUS
         b += a
         if (b >= MODULUS) b -= MODULUS
@@ -27,15 +27,15 @@ class KotlinAdler32 {
     }
 
     fun update(v1: Byte, v2: Byte, v3: Byte): KotlinAdler32 {
-        a += v1.toInt() and 0xFF
+        a += v1.toUByte().toInt()
         if (a >= MODULUS) a -= MODULUS
         b += a
         if (b >= MODULUS) b -= MODULUS
-        a += v2.toInt() and 0xFF
+        a += v2.toUByte().toInt()
         if (a >= MODULUS) a -= MODULUS
         b += a
         if (b >= MODULUS) b -= MODULUS
-        a += v3.toInt() and 0xFF
+        a += v3.toUByte().toInt()
         if (a >= MODULUS) a -= MODULUS
         b += a
         if (b >= MODULUS) b -= MODULUS
@@ -44,7 +44,7 @@ class KotlinAdler32 {
 
     fun update(vararg arr: Byte): KotlinAdler32 {
         for (v in arr) {
-            a += v.toInt() and 0xFF
+            a += v.toUByte().toInt()
             if (a >= MODULUS) a -= MODULUS
             b += a
             if (b >= MODULUS) b -= MODULUS
@@ -64,7 +64,7 @@ class KotlinAdler32 {
         while (position < end) {
             val blockEnd = position + minOf(end - position, BLOCK_SIZE)
             while (position < blockEnd) {
-                sumA += data[position++].toInt() and 0xFF
+                sumA += data[position++].toUByte().toInt()
                 sumB += sumA
             }
 

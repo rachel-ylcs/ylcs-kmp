@@ -184,11 +184,11 @@ class AES(
         val lastOffset = data.size - BLOCK_SIZE
         decryptBlock(data, lastOffset, lastBlock, 0)
 
-        val padSize = lastBlock[BLOCK_SIZE - 1].toInt() and 0xff
+        val padSize = lastBlock[BLOCK_SIZE - 1].toUByte().toInt()
         var invalidPadding = if (padSize in 1 .. BLOCK_SIZE) 0 else 1
         for (i in 0 until BLOCK_SIZE) {
             val mask = if (i < padSize) 0xff else 0
-            invalidPadding = invalidPadding or (((lastBlock[BLOCK_SIZE - 1 - i].toInt() and 0xff) xor padSize) and mask)
+            invalidPadding = invalidPadding or ((lastBlock[BLOCK_SIZE - 1 - i].toUByte().toInt() xor padSize) and mask)
         }
         require(invalidPadding == 0) { "Invalid AES PKCS#7 padding" }
 

@@ -201,7 +201,7 @@ object WidgetPage : Page(
                     val selectionText = if (selection.isEmpty()) "未选择" else {
                         val start = selection.first.toString(16).uppercase().padStart(8, '0')
                         val end = selection.last.toString(16).uppercase().padStart(8, '0')
-                        val value = (state[state.selectedIndex].toInt() and 0xFF).toString(16).uppercase().padStart(2, '0')
+                        val value = state[state.selectedIndex].toUByte().toInt().toString(16).uppercase().padStart(2, '0')
                         "$start – $end · ${selection.last - selection.first + 1} 字节 · 当前 ${state.selectedIndex} / $value"
                     }
 

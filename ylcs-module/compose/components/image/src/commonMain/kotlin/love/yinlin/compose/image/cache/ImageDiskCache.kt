@@ -56,7 +56,7 @@ internal class ImageDiskCache(
             val tail = IntArray(4)
             for (index in blockEnd ..< value.size) {
                 val offset = index - blockEnd
-                tail[offset / 4] = tail[offset / 4] xor ((value[index].toInt() and 0xFF) shl (offset % 4 * 8))
+                tail[offset / 4] = tail[offset / 4] xor (value[index].toUByte().toInt() shl (offset % 4 * 8))
             }
 
             val remaining = value.size - blockEnd

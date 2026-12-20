@@ -17,7 +17,7 @@ internal fun convertStringToLatin1(data: String): ByteArray {
 
 internal fun convertLatin1ToString(data: ByteArray): String {
     val chars = CharArray(data.size) { index ->
-        (data[index].toInt() and 0xFF).toChar()
+        data[index].toUByte().toInt().toChar()
     }
     return chars.concatToString()
 }

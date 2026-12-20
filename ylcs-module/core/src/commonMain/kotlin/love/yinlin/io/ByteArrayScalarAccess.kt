@@ -1,5 +1,11 @@
 package love.yinlin.io
 
+import love.yinlin.bit.byte0
+import love.yinlin.bit.byte1
+import love.yinlin.bit.byte2
+import love.yinlin.bit.byte3
+import love.yinlin.bit.pack
+
 @PublishedApi
 @Suppress("NOTHING_TO_INLINE")
 internal class ByteArrayScalarAccess(@PublishedApi internal val bytes: ByteArray) {
@@ -12,19 +18,13 @@ internal class ByteArrayScalarAccess(@PublishedApi internal val bytes: ByteArray
         fun throwIntegerRange(size: Int, index: Int, width: Int): Nothing = throw IndexOutOfBoundsException("index=$index, length=$width, size=$size")
 
         inline fun ByteArray.readShortScalar(index: Int, endian: Endian): Short {
-            val b0 = this[index].toInt() and 0xFF
-            val b1 = this[index + 1].toInt() and 0xFF
+            val b0 = this[index].toUByte().toInt()
+            val b1 = this[index + 1].toUByte().toInt()
             val value = if (endian === Endian.BIG) (b0 shl 8) or b1 else (b1 shl 8) or b0
             return value.toShort()
         }
 
-        inline fun ByteArray.readIntScalar(index: Int, endian: Endian): Int {
-            val b0 = this[index].toInt() and 0xFF
-            val b3 = this[index + 3].toInt() and 0xFF
-            val b1 = this[index + 1].toInt() and 0xFF
-            val b2 = this[index + 2].toInt() and 0xFF
-            return if (endian === Endian.BIG) (b0 shl 24) or (b1 shl 16) or (b2 shl 8) or b3 else (b3 shl 24) or (b2 shl 16) or (b1 shl 8) or b0
-        }
+        inline fun ByteArray.readIntScalar(index: Int, endian: Endian): Int = if (endian === Endian.BIG) this[index].pack(this[index + 1], this[index + 2], this[index + 3]) else this[index + 3].pack(this[index + 2], this[index + 1], this[index])
 
         inline fun ByteArray.readLongScalar(index: Int, endian: Endian): Long {
             val b0 = this[index].toLong() and 0xFFL
@@ -42,28 +42,28 @@ internal class ByteArrayScalarAccess(@PublishedApi internal val bytes: ByteArray
             checkIntegerRange(size, index, Short.SIZE_BYTES)
             val bits = value.toInt()
             if (endian === Endian.BIG) {
-                this[index] = (bits ushr 8).toByte()
-                this[index + 1] = bits.toByte()
+                this[index] = bits.byte1
+                this[index + 1] = bits.byte0
             }
             else {
-                this[index] = bits.toByte()
-                this[index + 1] = (bits ushr 8).toByte()
+                this[index] = bits.byte0
+                this[index + 1] = bits.byte1
             }
         }
 
         fun ByteArray.writeIntScalar(index: Int, value: Int, endian: Endian) {
             checkIntegerRange(size, index, Int.SIZE_BYTES)
             if (endian === Endian.BIG) {
-                this[index] = (value ushr 24).toByte()
-                this[index + 1] = (value ushr 16).toByte()
-                this[index + 2] = (value ushr 8).toByte()
-                this[index + 3] = value.toByte()
+                this[index] = value.byte3
+                this[index + 1] = value.byte2
+                this[index + 2] = value.byte1
+                this[index + 3] = value.byte0
             }
             else {
-                this[index] = value.toByte()
-                this[index + 1] = (value ushr 8).toByte()
-                this[index + 2] = (value ushr 16).toByte()
-                this[index + 3] = (value ushr 24).toByte()
+                this[index] = value.byte0
+                this[index + 1] = value.byte1
+                this[index + 2] = value.byte2
+                this[index + 3] = value.byte3
             }
         }
 

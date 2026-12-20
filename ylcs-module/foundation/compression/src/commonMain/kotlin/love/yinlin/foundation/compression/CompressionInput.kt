@@ -13,7 +13,7 @@ internal class CompressionInput(val bytes: ByteArray, var position: Int = 0, val
 
     fun readByte(): Int {
         requireBytes(1)
-        return bytes[position++].toInt() and 0xFF
+        return bytes[position++].toUByte().toInt()
     }
 
     fun readShortLE(): Int {

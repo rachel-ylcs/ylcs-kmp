@@ -25,7 +25,7 @@ class RC4(private val key: ByteArray) : Cipher() {
 
         i = 0
         while (i < 256) {
-            j = (j + state[i] + (key[keyIndex].toInt() and 0xFF)) and 0xFF
+            j = (j + state[i] + key[keyIndex].toUByte().toInt()) and 0xFF
 
             val temp = state[i]
             state[i] = state[j]

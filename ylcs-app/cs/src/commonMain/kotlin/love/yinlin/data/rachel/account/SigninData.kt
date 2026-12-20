@@ -42,7 +42,7 @@ class SigninData(val data: ByteArray) {
         val startOfYear = LocalDate(year, 1, 1)
         val startOfNextYear = LocalDate(year + 1, 1, 1)
         var count = 0
-        for (b in data) count += (b.toInt() and 0xFF).countOneBits()
+        for (b in data) count += b.toUByte().toInt().countOneBits()
         return count to startOfYear.daysUntil(startOfNextYear)
     }
 

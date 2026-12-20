@@ -1,5 +1,6 @@
 package love.yinlin.io
 
+import love.yinlin.bit.pack
 import org.khronos.webgl.DataView
 import org.khronos.webgl.Int8Array
 
@@ -24,7 +25,7 @@ internal actual class ByteArrayAccess actual constructor(private val bytes: Byte
         val second = view.getInt32(index + Int.SIZE_BYTES, little)
         val high = if (little) second else first
         val low = if (little) first else second
-        return (high.toLong() shl 32) or (low.toLong() and 0xFFFFFFFFL)
+        return high pack low
     }
 
     actual fun writeShort(index: Int, value: Short, endian: Endian) = with(ByteArrayScalarAccess) { bytes.writeShortScalar(index, value, endian) }

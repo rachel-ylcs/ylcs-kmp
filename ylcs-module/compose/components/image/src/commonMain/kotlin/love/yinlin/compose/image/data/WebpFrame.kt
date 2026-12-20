@@ -1,6 +1,9 @@
 package love.yinlin.compose.image.data
 
 import androidx.compose.runtime.Stable
+import love.yinlin.bit.byte0
+import love.yinlin.bit.byte1
+import love.yinlin.bit.byte2
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 
@@ -21,9 +24,9 @@ internal class WebpFrame(
         private val WEBP_VP8X: ByteArray = [0x57, 0x45, 0x42, 0x50, 0x56, 0x50, 0x38, 0x58]
 
         private fun ByteArrayIO.writeUInt24(offset: Int, value: Int) {
-            writeByte(offset, value.toByte())
-            writeByte(offset + 1, (value ushr 8).toByte())
-            writeByte(offset + 2, (value ushr 16).toByte())
+            writeByte(offset, value.byte0)
+            writeByte(offset + 1, value.byte1)
+            writeByte(offset + 2, value.byte2)
         }
     }
 

@@ -1,5 +1,7 @@
 package love.yinlin.foundation.fts
 
+import love.yinlin.bit.clearLowestSetBit
+
 /**
  * 多字段、内存全文检索索引
  *
@@ -113,7 +115,7 @@ class FullTextSearch<T>(
                     var bits = posting.data[word]
                     while (bits != 0) {
                         val document = (word shl 5) + bits.countTrailingZeroBits()
-                        bits = bits and (bits - 1)
+                        bits = bits.clearLowestSetBit
                         if (matches(document)) {
                             result.add(items[document])
                             if (result.size == limit) return result

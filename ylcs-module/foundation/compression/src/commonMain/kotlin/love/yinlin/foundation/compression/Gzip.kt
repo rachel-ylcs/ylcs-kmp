@@ -1,5 +1,6 @@
 package love.yinlin.foundation.compression
 
+import love.yinlin.bit.anyFlag
 import love.yinlin.lang.loop
 import love.yinlin.io.CRC32
 import love.yinlin.io.calculate
@@ -40,12 +41,12 @@ class Gzip(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION
             if (input.readShortLE() != 0x8B1F) throw CompressionInvalidDataException("Invalid Gzip signature", offset = headerStart)
             if (input.readByte() != 8) throw CompressionUnsupportedFormatException("Unsupported Gzip compression method", headerStart + 2)
             val flags = input.readByte()
-            if (flags and 0xE0 != 0) throw CompressionInvalidDataException("Reserved Gzip flags", offset = headerStart + 3)
+            if (flags.anyFlag(0xE0)) throw CompressionInvalidDataException("Reserved Gzip flags", offset = headerStart + 3)
             input.skip(6)
-            if (flags and 4 != 0) input.skip(input.readShortLE())
-            if (flags and 8 != 0) skipString(input)
-            if (flags and 16 != 0) skipString(input)
-            if (flags and 2 != 0) {
+            if (flags.anyFlag(4)) input.skip(input.readShortLE())
+            if (flags.anyFlag(8)) skipString(input)
+            if (flags.anyFlag(16)) skipString(input)
+            if (flags.anyFlag(2)) {
                 val crc = crc32.update(data, headerStart, input.position).reset() and 0xFFFF
                 if (input.readShortLE() != crc) throw CompressionChecksumMismatchException("Gzip header CRC16 mismatch", input.position - 2)
             }

@@ -1,5 +1,7 @@
 package love.yinlin.foundation.fts
 
+import love.yinlin.bit.clearLowestSetBit
+
 /** 所有输入都是 bitmap 时，按 word 求交，查询只保留一个 word 的状态。 */
 internal class BitmapIntersectionCursor(private val lists: List<PostingList>) : DocumentCursor {
     private val end = lists.minOf { it.data.size }
@@ -21,7 +23,7 @@ internal class BitmapIntersectionCursor(private val lists: List<PostingList>) : 
             remaining = bits
         }
         current = (word shl 5) + remaining.countTrailingZeroBits()
-        remaining = remaining and (remaining - 1)
+        remaining = remaining.clearLowestSetBit
         return current
     }
 
@@ -37,7 +39,7 @@ internal class BitmapIntersectionCursor(private val lists: List<PostingList>) : 
         remaining = bits
         if (bits != 0) {
             current = (word shl 5) + bits.countTrailingZeroBits()
-            remaining = bits and (bits - 1)
+            remaining = bits.clearLowestSetBit
             return current
         }
         return next()

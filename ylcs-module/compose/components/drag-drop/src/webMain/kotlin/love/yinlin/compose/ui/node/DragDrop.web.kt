@@ -36,7 +36,7 @@ actual fun Modifier.dragDrop(
                     val transferData = event.transferData?.domDataTransferOrNull
                     if (transferData != null) {
                         val types = transferData.types.asArray { s: JsString -> s.cast.lowercase() }
-                        if ("files" in types && (currentFlag and DragFlag.File == DragFlag.File)) {
+                        if ("files" in types && currentFlag.hasFlag(DragFlag.File)) {
                             val files = transferData.files
                             val dropped = (0 ..< files.length).mapNotNull { files[it]?.let(::WebFileUri) }
                             if (dropped.isNotEmpty()) {
@@ -45,7 +45,7 @@ actual fun Modifier.dragDrop(
                             }
                         }
 
-                        if (MimeType.TEXT in types && (currentFlag and DragFlag.Text == DragFlag.Text)) {
+                        if (MimeType.TEXT in types && currentFlag.hasFlag(DragFlag.Text)) {
                             onDropFunc(DropResult.Text(transferData.getData(MimeType.TEXT)))
                             return true
                         }
@@ -63,7 +63,7 @@ actual fun Modifier.dragDrop(
                 types?.let {
                     val acceptText = MimeType.TEXT in types
                     val acceptFile = "files" in types
-                    (acceptText && (currentFlag and DragFlag.Text == DragFlag.Text)) || (acceptFile && (currentFlag and DragFlag.File == DragFlag.File))
+                    (acceptText && currentFlag.hasFlag(DragFlag.Text)) || (acceptFile && currentFlag.hasFlag(DragFlag.File))
                 } ?: false
             },
             target = target

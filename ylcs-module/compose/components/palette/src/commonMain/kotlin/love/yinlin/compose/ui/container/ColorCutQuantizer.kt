@@ -15,6 +15,8 @@
  */
 package love.yinlin.compose.ui.container
 
+import love.yinlin.bit.bitMask
+
 /**
  * 基于 AndroidX Palette ColorCutQuantizer 的 5-bit RGB 中值切分量化器
  *
@@ -223,7 +225,7 @@ internal class ColorCutQuantizer(
     private fun modifyWordWidth(value: Int, currentWidth: Int): Int {
         val shifted = if (WORD_WIDTH > currentWidth) value shl (WORD_WIDTH - currentWidth)
         else value shr (currentWidth - WORD_WIDTH)
-        return shifted and ((1 shl WORD_WIDTH) - 1)
+        return shifted and WORD_WIDTH.bitMask
     }
 
     private fun quantizedRed(color: Int): Int = (color shr (QUANTIZE_WORD_WIDTH * 2)) and QUANTIZE_WORD_MASK

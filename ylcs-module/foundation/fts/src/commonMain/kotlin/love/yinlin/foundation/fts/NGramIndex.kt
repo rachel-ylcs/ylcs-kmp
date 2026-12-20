@@ -1,6 +1,7 @@
 package love.yinlin.foundation.fts
 
 import kotlin.text.iterator
+import love.yinlin.bit.pack
 
 internal class NGramIndex(fields: IndexedFields<*>, interner: PostingInterner) {
     private val table: GramTable
@@ -26,8 +27,8 @@ internal class NGramIndex(fields: IndexedFields<*>, interner: PostingInterner) {
 
     fun candidates(text: String): DocumentCursor {
         if (text.length == 1) return table.get(1, text[0].code)?.cursor() ?: EmptyCursor
-        if (text.length == 2) return table.get(2, (text[0].code shl 16) or text[1].code)?.cursor() ?: EmptyCursor
-        if (text.length == 3) return table.get((text[0].code shl 2) or 3, (text[1].code shl 16) or text[2].code)?.cursor() ?: EmptyCursor
+        if (text.length == 2) return table.get(2, text[0] pack text[1])?.cursor() ?: EmptyCursor
+        if (text.length == 3) return table.get((text[0].code shl 2) or 3, text[1] pack text[2])?.cursor() ?: EmptyCursor
 
         // 原字段还会核验，因此只需保留最多六个最有区分力的 gram，不为长查询构建 HashSet 或长排序表。
         val selected = ArrayList<PostingList>(6)

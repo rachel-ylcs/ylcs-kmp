@@ -1,6 +1,7 @@
 package love.yinlin.foundation.os.battery
 
 import kotlin.time.Duration.Companion.seconds
+import love.yinlin.bit.anyFlag
 
 internal object WindowsBatteryReader {
     fun readInfo(ac: Int, flag: Int, percent: Int, saver: Int, seconds: UInt): BatteryInfo {
@@ -9,7 +10,7 @@ internal object WindowsBatteryReader {
             level = level,
             chargingState = when {
                 flag == 255 || level == BatteryLevel.NoBattery -> null
-                (flag and 8) != 0 -> BatteryChargingState.Charging
+                flag.anyFlag(8) -> BatteryChargingState.Charging
                 ac == 0 -> BatteryChargingState.Discharging
                 ac == 1 -> BatteryChargingState.NotCharging
                 else -> null

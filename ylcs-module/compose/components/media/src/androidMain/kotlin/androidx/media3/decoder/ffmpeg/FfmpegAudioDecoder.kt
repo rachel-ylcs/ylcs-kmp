@@ -12,6 +12,8 @@ import androidx.media3.decoder.SimpleDecoderOutputBuffer
 import com.google.common.base.Preconditions
 import java.nio.ByteBuffer
 import kotlin.concurrent.Volatile
+import love.yinlin.bit.byte0
+import love.yinlin.bit.byte1
 
 @UnstableApi
 @Suppress("UNCHECKED_CAST")
@@ -197,13 +199,13 @@ class FfmpegAudioDecoder(
             val header0 = initializationData[0]
             val header1 = initializationData[1]
             val extraData = ByteArray(header0.size + header1.size + 6)
-            extraData[0] = (header0.size shr 8).toByte()
-            extraData[1] = (header0.size and 0xFF).toByte()
+            extraData[0] = header0.size.byte1
+            extraData[1] = header0.size.byte0
             System.arraycopy(header0, 0, extraData, 2, header0.size)
             extraData[header0.size + 2] = 0
             extraData[header0.size + 3] = 0
-            extraData[header0.size + 4] = (header1.size shr 8).toByte()
-            extraData[header0.size + 5] = (header1.size and 0xFF).toByte()
+            extraData[header0.size + 4] = header1.size.byte1
+            extraData[header0.size + 5] = header1.size.byte0
             System.arraycopy(header1, 0, extraData, header0.size + 6, header1.size)
             return extraData
         }
@@ -228,9 +230,9 @@ class FfmpegAudioDecoder(
 
             if (data.size >= offset + FLAC_METADATA_BLOCK_HEADER_SIZE) {
                 val type = data[offset].toInt() and 0x7F
-                val length = (((data[offset + 1].toInt() and 0xFF) shl 16)
-                        or ((data[offset + 2].toInt() and 0xFF) shl 8)
-                        or (data[offset + 3].toInt() and 0xFF))
+                val length = ((data[offset + 1].toUByte().toInt() shl 16)
+                        or (data[offset + 2].toUByte().toInt() shl 8)
+                        or data[offset + 3].toUByte().toInt())
 
                 if (type == FLAC_METADATA_TYPE_STREAM_INFO && length == FLAC_STREAM_INFO_DATA_SIZE && data.size >= offset + FLAC_METADATA_BLOCK_HEADER_SIZE + FLAC_STREAM_INFO_DATA_SIZE) {
                     val streamInfo = ByteArray(FLAC_STREAM_INFO_DATA_SIZE)

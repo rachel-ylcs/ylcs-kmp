@@ -1,5 +1,7 @@
 package love.yinlin.compose.image.decoder
 
+import love.yinlin.bit.bitMask
+
 internal class GifCodeReader(private val bytes: ByteArray, private var offset: Int) {
     private var remaining = 0
     private var buffer = 0
@@ -10,18 +12,18 @@ internal class GifCodeReader(private val bytes: ByteArray, private var offset: I
         while (bitCount < bits) {
             if (ended || offset >= bytes.size) return -1
             if (remaining == 0) {
-                remaining = bytes[offset++].toInt() and 0xff
+                remaining = bytes[offset++].toUByte().toInt()
                 if (remaining == 0) {
                     ended = true
                     return -1
                 }
             }
             require(offset < bytes.size)
-            buffer = buffer or ((bytes[offset++].toInt() and 0xff) shl bitCount)
+            buffer = buffer or (bytes[offset++].toUByte().toInt() shl bitCount)
             remaining--
             bitCount += 8
         }
-        val value = buffer and ((1 shl bits) - 1)
+        val value = buffer and bits.bitMask
         buffer = buffer ushr bits
         bitCount -= bits
         return value

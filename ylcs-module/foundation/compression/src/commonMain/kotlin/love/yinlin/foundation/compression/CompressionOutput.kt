@@ -1,5 +1,9 @@
 package love.yinlin.foundation.compression
 
+import love.yinlin.bit.byte0
+import love.yinlin.bit.byte1
+import love.yinlin.bit.byte2
+import love.yinlin.bit.byte3
 import love.yinlin.io.ByteArrayIO
 
 internal class CompressionOutput private constructor(
@@ -45,28 +49,28 @@ internal class CompressionOutput private constructor(
     fun writeShortLE(value: Int) {
         ensure(2)
         val target = position
-        bytes[target] = value.toByte()
-        bytes[target + 1] = (value ushr 8).toByte()
+        bytes[target] = value.byte0
+        bytes[target + 1] = value.byte1
         position = target + 2
     }
 
     fun writeIntLE(value: Int) {
         ensure(4)
         val target = position
-        bytes[target] = value.toByte()
-        bytes[target + 1] = (value ushr 8).toByte()
-        bytes[target + 2] = (value ushr 16).toByte()
-        bytes[target + 3] = (value ushr 24).toByte()
+        bytes[target] = value.byte0
+        bytes[target + 1] = value.byte1
+        bytes[target + 2] = value.byte2
+        bytes[target + 3] = value.byte3
         position = target + 4
     }
 
     fun writeIntBE(value: Int) {
         ensure(4)
         val target = position
-        bytes[target] = (value ushr 24).toByte()
-        bytes[target + 1] = (value ushr 16).toByte()
-        bytes[target + 2] = (value ushr 8).toByte()
-        bytes[target + 3] = value.toByte()
+        bytes[target] = value.byte3
+        bytes[target + 1] = value.byte2
+        bytes[target + 2] = value.byte1
+        bytes[target + 3] = value.byte0
         position = target + 4
     }
 

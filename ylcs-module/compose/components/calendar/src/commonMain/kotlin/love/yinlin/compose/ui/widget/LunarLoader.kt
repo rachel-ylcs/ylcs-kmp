@@ -3,6 +3,7 @@ package love.yinlin.compose.ui.widget
 import androidx.compose.runtime.*
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.number
+import love.yinlin.bit.anyFlag
 import love.yinlin.compose.components.calendar.resources.Res
 import love.yinlin.compose.extension.mutableRefStateOf
 import love.yinlin.concurrent.Mutex
@@ -62,11 +63,11 @@ internal object LunarLoader {
         val solarMonth = date.month.number
         val solarDay = date.day
         val index = ((solarYear - 2000) * 12 * 31 + (solarMonth - 1) * 31 + (solarDay - 1)) * 2
-        val byte0 = lunarTable[index].toInt() and 0xFF
-        val byte1 = lunarTable[index + 1].toInt() and 0xFF
+        val byte0 = lunarTable[index].toUByte().toInt()
+        val byte1 = lunarTable[index + 1].toUByte().toInt()
         val combined = (byte1 shl 8) or byte0
-        val isTerm = (combined and 0x01) != 0
-        val isLeap = (combined and 0x02) != 0
+        val isTerm = combined.anyFlag(0x01)
+        val isLeap = combined.anyFlag(0x02)
         // val isCurrentYear = (combined and 0x04) != 0
         val lunarMonth = ((combined ushr 3) and 0x0F) + 1
         val lunarDay = ((combined ushr 7) and 0x1F) + 1

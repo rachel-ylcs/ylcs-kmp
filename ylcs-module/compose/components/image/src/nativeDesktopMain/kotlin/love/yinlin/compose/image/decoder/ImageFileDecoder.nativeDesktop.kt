@@ -4,6 +4,7 @@ package love.yinlin.compose.image.decoder
 import kotlinx.cinterop.*
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import love.yinlin.bit.anyFlag
 import love.yinlin.compose.image.data.ImageDecodeOptions
 import love.yinlin.compose.image.data.ImageOrigin
 import love.yinlin.compose.image.data.ImageResult
@@ -28,7 +29,7 @@ internal actual suspend fun decodePlatformImageFile(file: File, request: ImageDe
                 val header = ByteArray(minOf(input.size, 32))
                 if (input.read(header) != header.size) return@use false
                 if (!PngImageFormat.matches(header) && !WebpImageFormat.matches(header)) return@use false
-                if (request.animated && WebpImageFormat.matches(header) && header.size >= 30 && header.matchesImageSignature(12, "VP8X") && header[20].toInt() and 2 != 0) return@use false
+                if (request.animated && WebpImageFormat.matches(header) && header.size >= 30 && header.matchesImageSignature(12, "VP8X") && header[20].toInt().anyFlag(2)) return@use false
                 if (!input.rewind()) return@use false
 
                 val data = Data.makeUninitialized(input.size)

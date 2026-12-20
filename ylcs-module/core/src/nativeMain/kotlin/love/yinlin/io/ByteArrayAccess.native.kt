@@ -4,6 +4,9 @@ package love.yinlin.io
 
 import kotlin.experimental.ExperimentalNativeApi
 import kotlin.native.*
+import love.yinlin.bit.highInt
+import love.yinlin.bit.lowInt
+import love.yinlin.bit.pack
 
 @PublishedApi
 internal actual class ByteArrayAccess actual constructor(private val bytes: ByteArray) {
@@ -17,7 +20,7 @@ internal actual class ByteArrayAccess actual constructor(private val bytes: Byte
 
         private inline fun Int.swapBytes(): Int = (this ushr 24) or ((this ushr 8) and 0xFF00) or ((this shl 8) and 0xFF0000) or (this shl 24)
 
-        private inline fun Long.swapBytes(): Long = (toInt().swapBytes().toLong() shl 32) or ((this ushr 32).toInt().swapBytes().toLong() and 0xFFFFFFFFL)
+        private inline fun Long.swapBytes(): Long = lowInt.swapBytes() pack highInt.swapBytes()
     }
 
     actual fun readShort(index: Int, endian: Endian): Short {

@@ -179,7 +179,7 @@ internal class GifFrames(private val bytes: ByteArray, private val info: GifInfo
 
         for (column in 0 ..< frame.width) {
             if (column and 0x3FF == 0) context.ensureActive()
-            val color = indices[input + column].toInt() and 0xff
+            val color = indices[input + column].toUByte().toInt()
             if (color != frame.transparent) {
                 require(color < frame.palette.size) { "GIF palette index out of bounds" }
                 pixels[output + column] = frame.palette[color]

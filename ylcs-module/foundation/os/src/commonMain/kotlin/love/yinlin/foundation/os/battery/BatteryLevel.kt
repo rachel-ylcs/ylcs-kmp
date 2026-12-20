@@ -2,6 +2,7 @@ package love.yinlin.foundation.os.battery
 
 import androidx.annotation.IntRange
 import kotlin.math.roundToInt
+import love.yinlin.bit.anyFlag
 
 /**
  * 电量
@@ -38,6 +39,6 @@ sealed interface BatteryLevel {
     companion object {
         internal fun fromPercentage(percent: Int): BatteryLevel = if (percent in 0 .. 100) Value(percent) else Unknown
         internal fun fromFraction(fraction: Double): BatteryLevel = if (fraction in 0.0 .. 1.0) Value((fraction * 100).roundToInt()) else Unknown
-        internal fun fromWindows(flag: Int, percent: Int): BatteryLevel = if (flag != 255 && (flag and 128) != 0) NoBattery else fromPercentage(percent)
+        internal fun fromWindows(flag: Int, percent: Int): BatteryLevel = if (flag != 255 && flag.anyFlag(128)) NoBattery else fromPercentage(percent)
     }
 }

@@ -11,6 +11,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.util.fastForEach
 import androidx.compose.ui.zIndex
 import kotlinx.serialization.json.JsonElement
+import love.yinlin.bit.anyFlag
+import love.yinlin.bit.lowChar
 import love.yinlin.common.CreateGameState
 import love.yinlin.common.GameAnswerInfo
 import love.yinlin.common.GameMapper
@@ -61,9 +63,9 @@ object BlockTextMapper : GameMapper(), GameAnswerInfo, GameRecordInfo {
     private value class BlockCharacter(val value: Int) {
         constructor(ch: Char, hide: Boolean) : this(ch.code or (if (hide) 1 shl 16 else 0))
 
-        val ch: Char get() = (value and 0xFFFF).toChar()
+        val ch: Char get() = value.lowChar
 
-        inline fun <R> decode(block: (Char, Boolean) -> R) = block((value and 0xFFFF).toChar(), (value and 0x10000) != 0)
+        inline fun <R> decode(block: (Char, Boolean) -> R) = block(value.lowChar, value.anyFlag(0x10000))
 
         companion object {
             val Empty = BlockCharacter(BTConfig.CHAR_EMPTY, false)

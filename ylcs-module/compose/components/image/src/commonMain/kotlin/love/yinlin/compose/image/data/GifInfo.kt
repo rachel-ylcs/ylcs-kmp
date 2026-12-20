@@ -2,6 +2,8 @@ package love.yinlin.compose.image.data
 
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.unit.IntSize
+import love.yinlin.bit.anyFlag
+import love.yinlin.bit.pack
 import love.yinlin.compose.image.decoder.normalizedFrameDuration
 import love.yinlin.lang.forever
 import love.yinlin.io.ByteArrayIO
@@ -12,7 +14,7 @@ internal class GifInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
     companion object {
         private fun readGifPalette(input: ByteArrayIO, start: Int, count: Int): IntArray = IntArray(count) { index ->
             val offset = start + index * 3
-            (0xff000000u.toInt()) or (input.readUByte(offset).toInt() shl 16) or (input.readUByte(offset + 1).toInt() shl 8) or input.readUByte(offset + 2).toInt()
+            0xFFu.toUByte().pack(input.readUByte(offset), input.readUByte(offset + 1), input.readUByte(offset + 2))
         }
 
         private fun skipGifBlocks(input: ByteArrayIO, start: Int): Int {
@@ -39,9 +41,9 @@ internal class GifInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
         size = IntSize(input.readUShort(6, Endian.LITTLE).toInt(), input.readUShort(8, Endian.LITTLE).toInt())
         require(size.width > 0 && size.height > 0)
         val flags = input.readUByte(10).toInt()
-        val globalPalette = if (flags and 0x80 != 0) readGifPalette(input, 13, 2 shl (flags and 7)) else IntArray(0)
+        val globalPalette = if (flags.anyFlag(0x80)) readGifPalette(input, 13, 2 shl (flags and 7)) else IntArray(0)
         val backgroundIndex = input.readUByte(11).toInt()
-        var offset = 13 + if (flags and 0x80 != 0) 3 * (2 shl (flags and 7)) else 0
+        var offset = 13 + if (flags.anyFlag(0x80)) 3 * (2 shl (flags and 7)) else 0
         var delay = 0
         var repeats = 0
         var disposal = 0
@@ -61,7 +63,7 @@ internal class GifInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
 
                     val local = input.readUByte(offset + 8).toInt()
                     offset += 9
-                    val palette = if (local and 0x80 != 0) {
+                    val palette = if (local.anyFlag(0x80)) {
                         val count = 2 shl (local and 7)
                         readGifPalette(input, offset, count).also { offset += count * 3 }
                     } else globalPalette
@@ -72,7 +74,7 @@ internal class GifInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
 
                     val dataOffset = offset
                     offset = skipGifBlocks(input, dataOffset)
-                    result += GifFrame(x, y, width, height, normalizedFrameDuration(delay), disposal, transparent, local and 0x40 != 0, palette, codeSize, dataOffset)
+                    result += GifFrame(x, y, width, height, normalizedFrameDuration(delay), disposal, transparent, local.anyFlag(0x40), palette, codeSize, dataOffset)
                     if (firstFrameOnly) {
                         ended = true
                         break
@@ -93,7 +95,7 @@ internal class GifInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
                             disposal = (control ushr 2) and 7
                             require(disposal <= 3)
 
-                            transparent = if (control and 1 != 0) input.readUByte(offset + 4).toInt() else -1
+                            transparent = if (control.anyFlag(1)) input.readUByte(offset + 4).toInt() else -1
                             delay = input.readUShort(offset + 2, Endian.LITTLE).toInt() * 10
                             require(input.readUByte(offset + 5).toInt() == 0)
 

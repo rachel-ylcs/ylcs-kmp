@@ -270,7 +270,7 @@ object QrcDecrypter {
         expanded[4] = (t2 shr 16) and 0xFF
         expanded[5] = (t2 shr 8) and 0xFF
         for (i in 0 .. 5) {
-            expanded[i] = expanded[i] xor (roundKey[i].toInt() and 0xFF)
+            expanded[i] = expanded[i] xor roundKey[i].toUByte().toInt()
         }
         val sboxInputs = IntArray(8)
         sboxInputs[0] = (expanded[0] shr 2)

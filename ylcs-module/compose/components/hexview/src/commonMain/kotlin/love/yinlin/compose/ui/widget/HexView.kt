@@ -97,9 +97,9 @@ private fun HexViewRow(
         val offset = row * metrics.columns
         val count = minOf(metrics.columns, state.size - offset)
         val offsetText = measurer.measure(offset.toString(16).uppercase().padStart(8, '0'), style, maxLines = 1)
-        val hexTexts = Array(count) { measurer.measure(HexViewByteTexts[state[offset + it].toInt() and 0xFF], style, maxLines = 1) }
+        val hexTexts = Array(count) { measurer.measure(HexViewByteTexts[state[offset + it].toUByte().toInt()], style, maxLines = 1) }
         val asciiTexts = if (metrics.showAscii) Array(count) {
-            measurer.measure(HexViewAsciiTexts[state[offset + it].toInt() and 0xFF], style, maxLines = 1)
+            measurer.measure(HexViewAsciiTexts[state[offset + it].toUByte().toInt()], style, maxLines = 1)
         } else null
 
         onDrawBehind {
@@ -126,7 +126,7 @@ private fun HexViewRow(
 
                 drawHexViewText(hexTexts[column], if (selected) primary else color, hexX, metrics.hexCellWidth)
                 if (asciiTexts != null) {
-                    val value = state[index].toInt() and 0xFF
+                    val value = state[index].toUByte().toInt()
                     val asciiColor = if (selected) primary else if (value in 0x20 .. 0x7E) color else variantColor
                     drawHexViewText(asciiTexts[column], asciiColor, asciiX, metrics.asciiCellWidth)
                 }

@@ -1,6 +1,8 @@
 package love.yinlin.uri
 
 import kotlinx.serialization.Serializable
+import love.yinlin.bit.highNibble
+import love.yinlin.bit.lowNibble
 import love.yinlin.encoding.convertStringToUTF8
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
@@ -174,8 +176,8 @@ data class Uri(
                     val bytesLength = bytes.size
                     for(i in 0 ..< bytesLength) {
                         encoded.append('%')
-                        encoded.append(hexDigits[bytes[i].toInt() and 0xf0 shr 4])
-                        encoded.append(hexDigits[bytes[i].toInt() and 0xf])
+                        encoded.append(hexDigits[bytes[i].highNibble])
+                        encoded.append(hexDigits[bytes[i].lowNibble])
                     }
                 }?.then { return str }
                 current = nextAllowed

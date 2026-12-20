@@ -1,5 +1,7 @@
 package love.yinlin.foundation.compression
 
+import love.yinlin.bit.bitMask
+
 /**
  * RFC 1951 原始 Deflate。编码使用哈希 LZ77、固定 Huffman 和不可压缩块回退；
  * 解码支持 stored、fixed、dynamic 全部三种块格式。
@@ -69,7 +71,7 @@ class Deflate(private val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DE
         fun read(width: Int): Int {
             fill(width)
             if (bitCount < width) throw CompressionTruncatedInputException("Truncated Deflate bit stream", byteOffset)
-            val value = buffer and ((1 shl width) - 1)
+            val value = buffer and width.bitMask
             drop(width)
             return value
         }
@@ -105,7 +107,7 @@ class Deflate(private val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DE
             private set
 
         fun write(value: Int, width: Int) {
-            buffer = buffer or ((value and ((1 shl width) - 1)) shl bitCount)
+            buffer = buffer or ((value and width.bitMask) shl bitCount)
             bitCount += width
             while (bitCount >= 8) {
                 output.writeByte(buffer)
@@ -178,7 +180,7 @@ class Deflate(private val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DE
     override fun maxCompressedSize(sourceSize: Int): Int = CompressionCodec.compressedBound(sourceSize, maxOf(1L, (sourceSize.toLong() + 65534) / 65535) * 5)
 
     private fun hash(data: ByteArray, offset: Int): Int {
-        val value = (data[offset].toInt() and 0xFF) or ((data[offset + 1].toInt() and 0xFF) shl 8) or ((data[offset + 2].toInt() and 0xFF) shl 16)
+        val value = data[offset].toUByte().toInt() or (data[offset + 1].toUByte().toInt() shl 8) or (data[offset + 2].toUByte().toInt() shl 16)
         return (value * -1640531535) ushr 17
     }
 
@@ -230,7 +232,7 @@ class Deflate(private val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DE
                     }
                 }
                 else {
-                    val literal = data[position++].toInt() and 0xFF
+                    val literal = data[position++].toUByte().toInt()
                     tokens[tokenCount++] = literal
                     fixedCost += FIXED_LENGTHS[literal]
                 }

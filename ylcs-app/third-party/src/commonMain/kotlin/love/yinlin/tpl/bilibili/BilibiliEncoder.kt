@@ -1,6 +1,8 @@
 package love.yinlin.tpl.bilibili
 
 import androidx.compose.runtime.Stable
+import love.yinlin.bit.highNibble
+import love.yinlin.bit.lowNibble
 import love.yinlin.encoding.convert
 import love.yinlin.extension.makeObject
 import love.yinlin.extension.toJsonString
@@ -21,15 +23,15 @@ object BilibiliEncoder {
     internal fun percentEncode(value: String): String = buildString {
         val hex = "0123456789ABCDEF"
         for (byte in value.convert()) {
-            val number = byte.toInt() and 0xff
+            val number = byte.toUByte().toInt()
             if (number in 0x41 .. 0x5a || number in 0x61 .. 0x7a || number in 0x30 .. 0x39 ||
                 number == 0x2d || number == 0x2e || number == 0x5f || number == 0x7e) {
                 append(number.toChar())
             }
             else {
                 append('%')
-                append(hex[number ushr 4])
-                append(hex[number and 0xf])
+                append(hex[byte.highNibble])
+                append(hex[byte.lowNibble])
             }
         }
     }

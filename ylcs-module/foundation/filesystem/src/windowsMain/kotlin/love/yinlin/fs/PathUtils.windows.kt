@@ -4,11 +4,12 @@ package love.yinlin.fs
 import kotlinx.cinterop.*
 import kotlinx.datetime.LocalDateTime
 import kotlinx.io.bytestring.buildByteString
+import love.yinlin.bit.anyFlag
+import love.yinlin.bit.highUInt
+import love.yinlin.bit.lowUInt
+import love.yinlin.bit.pack
 import love.yinlin.encoding.convert
-import love.yinlin.extension.merge64
 import love.yinlin.lang.then
-import love.yinlin.extension.uint1
-import love.yinlin.extension.uint2
 import love.yinlin.time.toLocalDateTime
 import love.yinlin.time.toLong
 import platform.posix.wmemcpy
@@ -85,7 +86,7 @@ private inline fun File.fileTime(block: (WIN32_FIND_DATAW) -> FILETIME): LocalDa
     GetFileAttributesExW(path, GET_FILEEX_INFO_LEVELS.GetFileExInfoStandard, data.ptr)
     if (data.dwFileAttributes != INVALID_FILE_ATTRIBUTES) {
         val ft = block(data)
-        val value = merge64(ft.dwHighDateTime, ft.dwLowDateTime)
+        val value = ft.dwHighDateTime pack ft.dwLowDateTime
         ((value.toULong() - 116444736000000000UL) / 10000UL).toLong().toLocalDateTime
     }
     else null
@@ -94,13 +95,13 @@ private inline fun File.fileTime(block: (WIN32_FIND_DATAW) -> FILETIME): LocalDa
 private fun File.fileTime(time: LocalDateTime, index: Int) = memScoped {
     val pathStr = path
     val attr = GetFileAttributesW(pathStr)
-    val flag = if (attr != INVALID_FILE_ATTRIBUTES && (attr.toInt() and FILE_ATTRIBUTE_DIRECTORY) != 0) 0x02000000U else 0U
+    val flag = if (attr != INVALID_FILE_ATTRIBUTES && attr.toInt().anyFlag(FILE_ATTRIBUTE_DIRECTORY)) 0x02000000U else 0U
     val hFile = CreateFileW(pathStr, GENERIC_WRITE.convert(), 0U, null, OPEN_EXISTING.convert(), flag, null)
     if (hFile != INVALID_HANDLE_VALUE) {
         val value = (time.toLong.toULong() * 10000UL + 116444736000000000UL).toLong()
         val ft = alloc<FILETIME>()
-        ft.dwHighDateTime = value.uint1
-        ft.dwLowDateTime = value.uint2
+        ft.dwHighDateTime = value.highUInt
+        ft.dwLowDateTime = value.lowUInt
         SetFileTime(hFile, if (index == 0) ft.ptr else null, if (index == 1) ft.ptr else null, if (index == 2) ft.ptr else null)
     }
 }
@@ -137,7 +138,7 @@ val File.shortcutTarget: File? get() = memScoped {
         CloseHandle(hFile)
         return null
     }
-    val shortcutSize = merge64(vFileSize.HighPart.toUInt(), vFileSize.LowPart)
+    val shortcutSize = vFileSize.HighPart.toUInt() pack vFileSize.LowPart
     val headerSize = sizeOf<LINKFILE_HEADER>()
     if (shortcutSize !in headerSize .. 8192L) {
         CloseHandle(hFile)

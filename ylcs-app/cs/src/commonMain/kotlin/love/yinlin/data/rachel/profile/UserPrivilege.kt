@@ -1,5 +1,7 @@
 package love.yinlin.data.rachel.profile
 
+import love.yinlin.bit.anyFlag
+
 object UserPrivilege {
 	const val BACKUP = 1 // 备份
 	const val GAME = 2 // 游戏
@@ -9,7 +11,7 @@ object UserPrivilege {
 	const val VIP_TOPIC = 32 // 主题管理
 	const val VIP_CALENDAR = 64 // 日历管理
 
-	fun has(privilege: Int, mask: Int): Boolean = (privilege and mask) != 0
+	fun has(privilege: Int, mask: Int): Boolean = privilege.anyFlag(mask)
 	fun backup(privilege: Int): Boolean = has(privilege, BACKUP)
 	fun game(privilege: Int): Boolean = has(privilege, GAME)
 	fun topic(privilege: Int): Boolean = has(privilege, TOPIC)

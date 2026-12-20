@@ -1,5 +1,6 @@
 package love.yinlin.foundation.compression
 
+import love.yinlin.bit.anyFlag
 import love.yinlin.io.Adler32
 import love.yinlin.io.calculate
 
@@ -28,7 +29,7 @@ class Zlib(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION
         val flags = input.readByte()
         if (method and 15 != 8 || method ushr 4 > 7) throw CompressionUnsupportedFormatException("Unsupported Zlib compression method", 0)
         if (((method shl 8) or flags) % 31 != 0) throw CompressionInvalidDataException("Invalid Zlib header check", offset = 1)
-        if (flags and 0x20 != 0) throw CompressionUnsupportedFormatException("Zlib preset dictionaries are not supported", 1)
+        if (flags.anyFlag(0x20)) throw CompressionUnsupportedFormatException("Zlib preset dictionaries are not supported", 1)
         val begin = output.position
         input.position = deflate.decode(data, output, input.position, windowSize = 1 shl ((method ushr 4) + 8))
         val expected = input.readIntBE()

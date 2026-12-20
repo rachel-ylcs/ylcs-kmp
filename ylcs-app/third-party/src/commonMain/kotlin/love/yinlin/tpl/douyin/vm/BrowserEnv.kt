@@ -1,5 +1,6 @@
 package love.yinlin.tpl.douyin.vm
 
+import love.yinlin.bit.lowChar
 import love.yinlin.reflect.metaSimpleClassName
 import love.yinlin.time.Clock
 import kotlin.math.abs
@@ -136,7 +137,7 @@ class BrowserEnv(
 
         stringObj["fromCharCode"] = HostFn("String.fromCharCode") { _, args ->
             val sb = StringBuilder(args.size)
-            for (a in args) sb.append((((a as? Number)?.toInt() ?: 0) and 0xFFFF).toChar())
+            for (a in args) sb.append(((a as? Number)?.toInt() ?: 0).lowChar)
             sb.toString()
         }
 

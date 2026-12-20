@@ -29,12 +29,12 @@ actual fun Modifier.dragDrop(
             object : DragAndDropTarget {
                 override fun onDrop(event: DragAndDropEvent): Boolean {
                     val transferable = event.awtTransferable
-                    if ((currentFlag and DragFlag.File == DragFlag.File) && transferable.isDataFlavorSupported(DataFlavor.javaFileListFlavor)) {
+                    if (currentFlag.hasFlag(DragFlag.File) && transferable.isDataFlavorSupported(DataFlavor.javaFileListFlavor)) {
                         val list = transferable.getTransferData(DataFlavor.javaFileListFlavor) as List<*>
                         onDropFunc(DropResult.File(list.map { RegularUri((it as java.io.File).absolutePath) }))
                         return true
                     }
-                    else if ((currentFlag and DragFlag.Text == DragFlag.Text) && transferable.isDataFlavorSupported(DataFlavor.stringFlavor)) {
+                    else if (currentFlag.hasFlag(DragFlag.Text) && transferable.isDataFlavorSupported(DataFlavor.stringFlavor)) {
                         val text = transferable.getTransferData(DataFlavor.stringFlavor) as String
                         onDropFunc(DropResult.Text(text))
                         return true
@@ -49,7 +49,7 @@ actual fun Modifier.dragDrop(
                 val transferable = event.awtTransferable
                 val acceptText = transferable.isDataFlavorSupported(DataFlavor.stringFlavor)
                 val acceptFile = transferable.isDataFlavorSupported(DataFlavor.javaFileListFlavor)
-                (acceptText && (currentFlag and DragFlag.Text == DragFlag.Text)) || (acceptFile && (currentFlag and DragFlag.File == DragFlag.File))
+                (acceptText && currentFlag.hasFlag(DragFlag.Text)) || (acceptFile && currentFlag.hasFlag(DragFlag.File))
             },
             target = target
         )
