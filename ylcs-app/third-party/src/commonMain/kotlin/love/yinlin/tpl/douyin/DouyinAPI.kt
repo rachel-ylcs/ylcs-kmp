@@ -210,7 +210,7 @@ object DouyinAPI {
     } != null
 
     suspend fun generateCookie(): DouyinCookie? = catchingNull {
-        for (attempt in 0..<RETRY_COUNT) {
+        for (attempt in 0 ..< RETRY_COUNT) {
             val session = Session()
 
             // nonce

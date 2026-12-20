@@ -8,11 +8,11 @@ import love.yinlin.serialization.StringSerializer
 import love.yinlin.reflect.metaClassName
 import love.yinlin.time.Clock
 
-@Serializable(MysqlTimezone.Serializer::class)
-value class MysqlTimezone(val value: TimeZone) {
+@Serializable(MysqlTimeZone.Serializer::class)
+value class MysqlTimeZone(val value: TimeZone) {
     companion {
-        val UTC = MysqlTimezone(TimeZone.UTC)
-        val Default = MysqlTimezone(TimeZone.of("Asia/Shanghai"))
+        val UTC = MysqlTimeZone(TimeZone.UTC)
+        val Default = MysqlTimeZone(TimeZone.of("Asia/Shanghai"))
 
         // MySQL 时区格式：±HH:MM
         private fun formatOffset(totalMinutes: Int): String {
@@ -33,11 +33,11 @@ value class MysqlTimezone(val value: TimeZone) {
     override fun toString(): String = offset
 
     @OptIn(CompatibleRachelApi::class)
-    object Serializer : StringSerializer<MysqlTimezone>(metaClassName<MysqlTimezone>()) {
+    object Serializer : StringSerializer<MysqlTimeZone>(metaClassName<MysqlTimeZone>()) {
         private val OffsetRegex = Regex("""^([+-]?)(\d{1,2})(?::?(\d{2}))?$""")
 
-        override fun encode(value: MysqlTimezone): String = value.toString()
-        override fun decode(value: String): MysqlTimezone {
+        override fun encode(value: MysqlTimeZone): String = value.toString()
+        override fun decode(value: String): MysqlTimeZone {
             val normalized = value.trim()
             if (normalized.isEmpty()) return Default
 
@@ -49,10 +49,10 @@ value class MysqlTimezone(val value: TimeZone) {
                 val [sign, hourText, minuteText] = result.destructured
                 val minutes = hourText.toInt() * 60 + minuteText.ifEmpty { "0" }.toInt()
                 val totalMinutes = if (sign == "-") -minutes else minutes
-                return if (totalMinutes !in -839 .. 840) Default else MysqlTimezone(TimeZone.of(formatOffset(totalMinutes)))
+                return if (totalMinutes !in -839 .. 840) Default else MysqlTimeZone(TimeZone.of(formatOffset(totalMinutes)))
             }
 
-            return MysqlTimezone(TimeZone.of(normalized))
+            return MysqlTimeZone(TimeZone.of(normalized))
         }
     }
 }

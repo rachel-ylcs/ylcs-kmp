@@ -72,6 +72,7 @@ class HarmonyComposeScene(
         override val windowInsets: PlatformWindowInsets get() = insets
         override val textInputService get() = textInput
         override suspend fun startInputMethod(request: PlatformTextInputMethodRequest): Nothing = textInput.startInputMethod(request)
+        @Suppress("PropertyName")
         override val taskDispatchers: TaskDispatchers = object : TaskDispatchers {
             override val Default = Dispatchers.Default
             override val IO = Dispatchers.IO

@@ -64,6 +64,7 @@ internal class NativeSceneHost(private val onCloseRequest: () -> Boolean = { tru
         override val architectureComponentsOwner: PlatformArchitectureComponentsOwner get() = owner
         override val windowInfo: WindowInfo get() = info
         override val localeList: LocaleList get() = locales.value
+        @Suppress("PropertyName")
         override val taskDispatchers: TaskDispatchers = object : TaskDispatchers {
             override val Default = Dispatchers.Default
             override val IO = Dispatchers.IO

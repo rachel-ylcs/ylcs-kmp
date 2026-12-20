@@ -124,7 +124,7 @@ internal class HarmonyAVSession private constructor(
             lastReportedDuration = currentDuration
             lastReportedAt = now
             playbackState.value = PlaybackStateRequest(
-                stateCode = if (isPlaying) PlaybackStatePlay else PlaybackStatePause,
+                stateCode = if (isPlaying) PLAYBACK_STATE_PLAY else PLAYBACK_STATE_PAUSE,
                 position = position,
                 duration = currentDuration,
                 playMode = playMode,
@@ -141,7 +141,7 @@ internal class HarmonyAVSession private constructor(
         lastReportedDuration = -1L
         backgroundTarget.value = BackgroundTarget.Stopped
         playbackState.value = PlaybackStateRequest(
-            stateCode = PlaybackStateStop,
+            stateCode = PLAYBACK_STATE_STOP,
             position = 0L,
             duration = 0L,
             playMode = lastReportedMode ?: MediaPlayMode.Order,
@@ -228,7 +228,7 @@ internal class HarmonyAVSession private constructor(
                     promise(call(target, "setAVMetadata", metadata)) {}
                 }.await()
             }
-            if (failure != null) HarmonyLog.warn(Tag, "Failed to update AVMetadata: ${failure.message}")
+            if (failure != null) HarmonyLog.warn(TAG, "Failed to update AVMetadata: ${failure.message}")
         }
         finally {
             pixelMapRef?.let { ref ->
@@ -245,7 +245,7 @@ internal class HarmonyAVSession private constructor(
             session.withValue { target -> promise(call(target, "activate")) {} }.await()
         }
         if (failure != null) {
-            HarmonyLog.warn(Tag, "Failed to activate AVSession: ${failure.message}")
+            HarmonyLog.warn(TAG, "Failed to activate AVSession: ${failure.message}")
             false
         }
         else {
@@ -259,7 +259,7 @@ internal class HarmonyAVSession private constructor(
         sessionActive = false
         catchingError {
             session.withValue { target -> promise(call(target, "deactivate")) {} }.await()
-        }?.let { HarmonyLog.warn(Tag, "Failed to deactivate AVSession: ${it.message}") }
+        }?.let { HarmonyLog.warn(TAG, "Failed to deactivate AVSession: ${it.message}") }
     }
 
     private suspend fun updatePlaybackState(
@@ -284,7 +284,7 @@ internal class HarmonyAVSession private constructor(
                 promise(call(target, "setAVPlaybackState", state)) {}
             }.await()
         }
-        if (failure != null) HarmonyLog.warn(Tag, "Failed to update AVPlaybackState: ${failure.message}")
+        if (failure != null) HarmonyLog.warn(TAG, "Failed to update AVPlaybackState: ${failure.message}")
     }
 
     private suspend fun startBackgroundRunning() = backgroundLock.withLock {
@@ -296,7 +296,7 @@ internal class HarmonyAVSession private constructor(
                 promise(call(bgModule, "startBackgroundRunning", abilityContext, audioMode, resolve(wantAgent))) {}
             }.await()
         }
-        if (failure != null) HarmonyLog.warn(Tag, "Failed to start audio background task: ${failure.message}")
+        if (failure != null) HarmonyLog.warn(TAG, "Failed to start audio background task: ${failure.message}")
         else backgroundRunning = true
     }
 
@@ -308,7 +308,7 @@ internal class HarmonyAVSession private constructor(
                 val bgModule = loadArkExports(BackgroundTaskModule)
                 promise(call(bgModule, "stopBackgroundRunning", abilityContext)) {}
             }.await()
-        }?.let { HarmonyLog.warn(Tag, "Failed to stop audio background task: ${it.message}") }
+        }?.let { HarmonyLog.warn(TAG, "Failed to stop audio background task: ${it.message}") }
     }
 
     private suspend fun loadCoverPixelMap(path: String): ArkReference? {
@@ -358,7 +358,7 @@ internal class HarmonyAVSession private constructor(
             val line = "[$minutes:$seconds.$centiseconds]${item.text}"
             val lineBytes = line.encodeToByteArray().size
             val separatorBytes = if (builder.isNotEmpty()) 1 else 0
-            if (bytes + separatorBytes + lineBytes > MaxLyricBytes) break
+            if (bytes + separatorBytes + lineBytes > MAX_LYRICS_BYTES) break
             if (separatorBytes > 0) builder.append('\n')
             builder.append(line)
             bytes += separatorBytes + lineBytes
@@ -422,27 +422,27 @@ internal class HarmonyAVSession private constructor(
     }
 
     private fun resolveLoopMode(mode: MediaPlayMode): Int = when (mode) {
-        MediaPlayMode.Order -> LoopModeList
-        MediaPlayMode.Loop -> LoopModeSingle
-        MediaPlayMode.Random -> LoopModeShuffle
+        MediaPlayMode.Order -> LOOP_MODE_LIST
+        MediaPlayMode.Loop -> LOOP_MODE_SINGLE
+        MediaPlayMode.Random -> LOOP_MODE_SHUFFLE
     }
 
     companion {
-        private const val Tag = "RachelMusic"
-        private const val MaxLyricBytes = 40960
+        private const val TAG = "RachelMusic"
+        private const val MAX_LYRICS_BYTES = 40960
 
         private val AVSessionModule = ArkModuleSource.System("@ohos.multimedia.avsession")
         private val BackgroundTaskModule = ArkModuleSource.System("@ohos.resourceschedule.backgroundTaskManager")
         private val WantAgentModule = ArkModuleSource.System("@ohos.app.ability.wantAgent")
         private val ImageModule = ArkModuleSource.System("@ohos.multimedia.image")
 
-        private const val PlaybackStatePlay = 2
-        private const val PlaybackStatePause = 3
-        private const val PlaybackStateStop = 6
+        private const val PLAYBACK_STATE_PLAY = 2
+        private const val PLAYBACK_STATE_PAUSE = 3
+        private const val PLAYBACK_STATE_STOP = 6
 
-        private const val LoopModeSingle = 1
-        private const val LoopModeList = 2
-        private const val LoopModeShuffle = 3
+        private const val LOOP_MODE_SINGLE = 1
+        private const val LOOP_MODE_LIST = 2
+        private const val LOOP_MODE_SHUFFLE = 3
 
         suspend fun create(
             scope: CoroutineScope,
