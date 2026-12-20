@@ -1,0 +1,1254 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>androidx.compose.ui.input.pointer</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ui/commonMain">common</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ui/nonJvmMain">nonJvm</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ui/skikoMain">skiko</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ui/commonMain" data-filter=":ui/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ui/nonJvmMain" data-filter=":ui/nonJvmMain">
+                                <span class="checkbox--icon"></span>
+                                nonJvm
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ui/skikoMain" data-filter=":ui/skikoMain">
+                                <span class="checkbox--icon"></span>
+                                skiko
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="org.jetbrains.compose.ui:ui::androidx.compose.ui.input.pointer////PointingToDeclaration//1312147929">
+  <div class="breadcrumbs"><a href="../index.html">org.jetbrains.compose.ui:ui</a><span class="delimiter">/</span><span class="current">androidx.compose.ui.input.pointer</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button><button class="section-tab" data-togglable="PROPERTY,EXTENSION_PROPERTY">Properties</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-1857943711%2FClasslikes%2F-56983821" anchor-label="AwaitPointerEventScope" id="-1857943711%2FClasslikes%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-await-pointer-event-scope/index.html"><span>Await</span><wbr><span>Pointer</span><wbr><span>Event</span><wbr><span><span>Scope</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1857943711%2FClasslikes%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-await-pointer-event-scope/index.html">AwaitPointerEventScope</a> : <a href="../../ui-unit/androidx.compose.ui.unit/-density/index.html">Density</a></div><div class="brief "><p class="paragraph">Receiver scope for awaiting pointer events in a call to <a href="-pointer-input-scope/await-pointer-event-scope.html">PointerInputScope.awaitPointerEventScope</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="609599824%2FClasslikes%2F-56983821" anchor-label="ConsumedData" id="609599824%2FClasslikes%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-consumed-data/index.html"><span>Consumed</span><wbr><span><span>Data</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="609599824%2FClasslikes%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-consumed-data/index.html"><strike>ConsumedData</strike></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">positionChange<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">downChange<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Describes what aspects of a change has been consumed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="399625320%2FClasslikes%2F-56983821" anchor-label="HistoricalChange" id="399625320%2FClasslikes%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-historical-change/index.html"><span>Historical</span><wbr><span><span>Change</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="399625320%2FClasslikes%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">class </span><a href="-historical-change/index.html">HistoricalChange</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>uptimeMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>position<span class="token operator">: </span><a href="../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>scaleFactor<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">1.0f</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>panOffset<span class="token operator">: </span><a href="../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token operator"> = </span>Offset.Zero</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Data structure for "historical" pointer moves.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1310514385%2FClasslikes%2F1781689067" anchor-label="PointerButton" id="1310514385%2FClasslikes%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pointer-button/index.html"><span>Pointer</span><wbr><span><span>Button</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1310514385%2FClasslikes%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-inline/index.html"><span class="token annotation builtin">JvmInline</span></a></div></div><span class="token keyword">value </span><span class="token keyword">class </span><a href="-pointer-button/index.html">PointerButton</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Represents the index of a pointer button. See <a href="-pointer-event/button.html">PointerEvent.button</a>, where <a href="-pointer-button/index.html">PointerButton</a> is used.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1890122366%2FClasslikes%2F-56983821" anchor-label="PointerButtons" id="1890122366%2FClasslikes%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pointer-buttons/index.html"><span>Pointer</span><wbr><span><span>Buttons</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1890122366%2FClasslikes%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-inline/index.html"><span class="token annotation builtin">JvmInline</span></a></div></div><span class="token keyword">value </span><span class="token keyword">class </span><a href="-pointer-buttons/index.html">PointerButtons</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">packedValue<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Contains the state of pointer buttons (e.g. mouse and stylus buttons).</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-878044923%2FClasslikes%2F623232466" anchor-label="PointerEvent" id="-878044923%2FClasslikes%2F623232466" data-filterable-set=":ui/commonMain,:ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain,:ui/skikoMain" data-filterable-set=":ui/commonMain,:ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pointer-event/index.html"><span>Pointer</span><wbr><span><span>Event</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-878044923%2FClasslikes%2F623232466"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">class </span><a href="-pointer-event/index.html">PointerEvent</a></div><div class="brief "><p class="paragraph">Describes a pointer input change event that has occurred at a particular point in time.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">class </span><a href="-pointer-event/index.html">PointerEvent</a></div><div class="brief "><p class="paragraph">Describes a pointer input change event that has occurred at a particular point in time.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1239064564%2FClasslikes%2F-56983821" anchor-label="PointerEventPass" id="1239064564%2FClasslikes%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pointer-event-pass/index.html"><span>Pointer</span><wbr><span>Event</span><wbr><span><span>Pass</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1239064564%2FClasslikes%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">enum class </span><a href="-pointer-event-pass/index.html">PointerEventPass</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="-pointer-event-pass/index.html">PointerEventPass</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">The enumeration of passes where <a href="-pointer-input-change/index.html">PointerInputChange</a> traverses up and down the UI tree.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2130204058%2FClasslikes%2F-1935758982" anchor-label="PointerEventTimeoutCancellationException" id="2130204058%2FClasslikes%2F-1935758982" data-filterable-set=":ui/commonMain,:ui/nonJvmMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain,:ui/nonJvmMain" data-filterable-set=":ui/commonMain,:ui/nonJvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pointer-event-timeout-cancellation-exception/index.html"><span>Pointer</span><wbr><span>Event</span><wbr><span>Timeout</span><wbr><span>Cancellation</span><wbr><span><span>Exception</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2130204058%2FClasslikes%2F-1935758982"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/nonJvmMain" data-filterable-set=":ui/nonJvmMain" data-toggle=":ui/nonJvmMain">nonJvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">class </span><a href="-pointer-event-timeout-cancellation-exception/index.html">PointerEventTimeoutCancellationException</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">time<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines.cancellation/-cancellation-exception/index.html">CancellationException</a></div><div class="brief "><p class="paragraph">An exception thrown from <a href="-await-pointer-event-scope/with-timeout.html">AwaitPointerEventScope.withTimeout</a> when the execution time of the coroutine is too long.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/nonJvmMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">class </span><a href="-pointer-event-timeout-cancellation-exception/index.html">PointerEventTimeoutCancellationException</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">time<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines.cancellation/-cancellation-exception/index.html">CancellationException</a></div><div class="brief "><p class="paragraph">An exception thrown from <a href="../../ui/androidx.compose.ui.input.pointer/-await-pointer-event-scope/with-timeout.html">AwaitPointerEventScope.withTimeout</a> when the execution time of the coroutine is too long.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1126357781%2FClasslikes%2F-56983821" anchor-label="PointerEventType" id="-1126357781%2FClasslikes%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pointer-event-type/index.html"><span>Pointer</span><wbr><span>Event</span><wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1126357781%2FClasslikes%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-inline/index.html"><span class="token annotation builtin">JvmInline</span></a></div></div><span class="token keyword">value </span><span class="token keyword">class </span><a href="-pointer-event-type/index.html">PointerEventType</a></div><div class="brief "><p class="paragraph">Indicates the primary reason that the <a href="-pointer-event/index.html">PointerEvent</a> was sent.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-947867158%2FClasslikes%2F-56983821" anchor-label="PointerIcon" id="-947867158%2FClasslikes%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pointer-icon/index.html"><span>Pointer</span><wbr><span><span>Icon</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-947867158%2FClasslikes%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">interface </span><a href="-pointer-icon/index.html">PointerIcon</a></div><div class="brief "><p class="paragraph">Represents a pointer icon to use in <a href="pointer-hover-icon.html">Modifier.pointerHoverIcon</a> or <a href="stylus-hover-icon.html">Modifier.stylusHoverIcon</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1860360200%2FClasslikes%2F-56983821" anchor-label="PointerId" id="1860360200%2FClasslikes%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pointer-id/index.html"><span>Pointer</span><wbr><span><span>Id</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1860360200%2FClasslikes%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-inline/index.html"><span class="token annotation builtin">JvmInline</span></a></div></div><span class="token keyword">value </span><span class="token keyword">class </span><a href="-pointer-id/index.html">PointerId</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">An ID for a given pointer.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-570914555%2FClasslikes%2F-56983821" anchor-label="PointerInputChange" id="-570914555%2FClasslikes%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pointer-input-change/index.html"><span>Pointer</span><wbr><span>Input</span><wbr><span><span>Change</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-570914555%2FClasslikes%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">class </span><a href="-pointer-input-change/index.html">PointerInputChange</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>id<span class="token operator">: </span><a href="-pointer-id/index.html">PointerId</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>uptimeMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>position<span class="token operator">: </span><a href="../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>pressed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>pressure<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>previousUptimeMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>previousPosition<span class="token operator">: </span><a href="../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>previousPressed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">isInitiallyConsumed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>type<span class="token operator">: </span><a href="-pointer-type/index.html">PointerType</a><span class="token operator"> = </span>PointerType.Touch<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>scrollDelta<span class="token operator">: </span><a href="../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token operator"> = </span>Offset.Zero<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>scaleFactor<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">1.0f</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>panOffset<span class="token operator">: </span><a href="../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token operator"> = </span>Offset.Zero</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Describes a change that has occurred for a particular pointer, as well as how much of the change has been consumed (meaning, used by a node in the UI).</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1474675301%2FClasslikes%2F-56983821" anchor-label="PointerInputEventHandler" id="1474675301%2FClasslikes%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pointer-input-event-handler/index.html"><span>Pointer</span><wbr><span>Input</span><wbr><span>Event</span><wbr><span><span>Handler</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1474675301%2FClasslikes%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token keyword">interface </span><a href="-pointer-input-event-handler/index.html">PointerInputEventHandler</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="773562941%2FClasslikes%2F-56983821" anchor-label="PointerInputFilter" id="773562941%2FClasslikes%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pointer-input-filter/index.html"><span>Pointer</span><wbr><span>Input</span><wbr><span><span>Filter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="773562941%2FClasslikes%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="-pointer-input-filter/index.html">PointerInputFilter</a></div><div class="brief "><p class="paragraph">A PointerInputFilter represents a single entity that receives <a href="-pointer-input-change/index.html">PointerInputChange</a>s), interprets them, and consumes the aspects of the changes that it is react to such that other PointerInputFilters don't also react to them.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-66579778%2FClasslikes%2F-56983821" anchor-label="PointerInputModifier" id="-66579778%2FClasslikes%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pointer-input-modifier/index.html"><span>Pointer</span><wbr><span>Input</span><wbr><span><span>Modifier</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-66579778%2FClasslikes%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-pointer-input-modifier/index.html">PointerInputModifier</a> : <a href="../androidx.compose.ui/-modifier/-element/index.html">Modifier.Element</a></div><div class="brief "><p class="paragraph">A <a href="../androidx.compose.ui/-modifier/-element/index.html">Modifier.Element</a> that can interact with pointer input.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1943323303%2FClasslikes%2F-56983821" anchor-label="PointerInputScope" id="-1943323303%2FClasslikes%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pointer-input-scope/index.html"><span>Pointer</span><wbr><span>Input</span><wbr><span><span>Scope</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1943323303%2FClasslikes%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-pointer-input-scope/index.html">PointerInputScope</a> : <a href="../../ui-unit/androidx.compose.ui.unit/-density/index.html">Density</a></div><div class="brief "><p class="paragraph">Receiver scope for <a href="pointer-input.html">Modifier.pointerInput</a> that permits <a href="-pointer-input-scope/await-pointer-event-scope.html">handling pointer input</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-157641046%2FClasslikes%2F-56983821" anchor-label="PointerKeyboardModifiers" id="-157641046%2FClasslikes%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pointer-keyboard-modifiers/index.html"><span>Pointer</span><wbr><span>Keyboard</span><wbr><span><span>Modifiers</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-157641046%2FClasslikes%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-inline/index.html"><span class="token annotation builtin">JvmInline</span></a></div></div><span class="token keyword">value </span><span class="token keyword">class </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">packedValue<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Contains the state of modifier keys, such as Shift, Control, and Alt, as well as the state of the lock keys, such as Caps Lock and Num Lock.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1754483273%2FClasslikes%2F-56983821" anchor-label="PointerType" id="1754483273%2FClasslikes%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pointer-type/index.html"><span>Pointer</span><wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1754483273%2FClasslikes%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-inline/index.html"><span class="token annotation builtin">JvmInline</span></a></div></div><span class="token keyword">value </span><span class="token keyword">class </span><a href="-pointer-type/index.html">PointerType</a></div><div class="brief "><p class="paragraph">The device type that produces a <a href="-pointer-input-change/index.html">PointerInputChange</a>, such as a mouse or stylus.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="394573206%2FClasslikes%2F-56983821" anchor-label="SuspendingPointerInputModifierNode" id="394573206%2FClasslikes%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-suspending-pointer-input-modifier-node/index.html"><span>Suspending</span><wbr><span>Pointer</span><wbr><span>Input</span><wbr><span>Modifier</span><wbr><span><span>Node</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="394573206%2FClasslikes%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">interface </span><a href="-suspending-pointer-input-modifier-node/index.html">SuspendingPointerInputModifierNode</a> : <a href="../androidx.compose.ui.node/-pointer-input-modifier-node/index.html">PointerInputModifierNode</a></div><div class="brief "><p class="paragraph">Extends <a href="../androidx.compose.ui.node/-pointer-input-modifier-node/index.html">PointerInputModifierNode</a> with a handler to execute asynchronously when an event occurs and a function to reset that handler (cancels the existing coroutine and essentially resets the handler's execution). Note: The handler still executes lazily, meaning nothing will be done until a new event comes in.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2064300027%2FClasslikes%2F1781689067" anchor-label="TestPointerInputEventData" id="2064300027%2FClasslikes%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-test-pointer-input-event-data/index.html"><span>Test</span><wbr><span>Pointer</span><wbr><span>Input</span><wbr><span>Event</span><wbr><span><span>Data</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2064300027%2FClasslikes%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-test-pointer-input-event-data/index.html"><strike>TestPointerInputEventData</strike></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>id<span class="token operator">: </span><a href="-pointer-id/index.html">PointerId</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>uptime<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>position<span class="token operator">: </span><a href="../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>down<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">This exposes PointerInputEventData for testing purposes.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="EXTENSION_PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="1986307365%2FProperties%2F623232466" anchor-label="areAnyPressed" id="1986307365%2FProperties%2F623232466" data-filterable-set=":ui/commonMain,:ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain,:ui/skikoMain" data-filterable-set=":ui/commonMain,:ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="are-any-pressed.html"><span>are</span><wbr><span>Any</span><wbr><span><span>Pressed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1986307365%2FProperties%2F623232466"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="-pointer-buttons/index.html">PointerButtons</a><span class="token punctuation">.</span><a href="are-any-pressed.html">areAnyPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if any button is pressed or <code class="lang-kotlin">false</code> if all buttons are released.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="-pointer-buttons/index.html">PointerButtons</a><span class="token punctuation">.</span><a href="are-any-pressed.html">areAnyPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if any button is pressed or <code class="lang-kotlin">false</code> if all buttons are released.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1606530768%2FProperties%2F623232466" anchor-label="isAltGraphPressed" id="-1606530768%2FProperties%2F623232466" data-filterable-set=":ui/commonMain,:ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain,:ui/skikoMain" data-filterable-set=":ui/commonMain,:ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-alt-graph-pressed.html"><span>is</span><wbr><span>Alt</span><wbr><span>Graph</span><wbr><span><span>Pressed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1606530768%2FProperties%2F623232466"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">.</span><a href="is-alt-graph-pressed.html">isAltGraphPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the AltGraph key is pressed.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">.</span><a href="is-alt-graph-pressed.html">isAltGraphPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the AltGraph key is pressed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="98127392%2FProperties%2F623232466" anchor-label="isAltPressed" id="98127392%2FProperties%2F623232466" data-filterable-set=":ui/commonMain,:ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain,:ui/skikoMain" data-filterable-set=":ui/commonMain,:ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-alt-pressed.html"><span>is</span><wbr><span>Alt</span><wbr><span><span>Pressed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="98127392%2FProperties%2F623232466"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">.</span><a href="is-alt-pressed.html">isAltPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the Alt key is pressed. This is commonly associated with the Option key on some keyboards.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">.</span><a href="is-alt-pressed.html">isAltPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the Alt key is pressed. This is commonly associated with the Option key on some keyboards.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1686980330%2FProperties%2F1781689067" anchor-label="isBack" id="1686980330%2FProperties%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-back.html"><span>is</span><wbr><span><span>Back</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1686980330%2FProperties%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-pointer-button/index.html">PointerButton</a><span class="token operator">?</span><span class="token punctuation">.</span><a href="is-back.html">isBack</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="715797854%2FProperties%2F623232466" anchor-label="isBackPressed" id="715797854%2FProperties%2F623232466" data-filterable-set=":ui/commonMain,:ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain,:ui/skikoMain" data-filterable-set=":ui/commonMain,:ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-back-pressed.html"><span>is</span><wbr><span>Back</span><wbr><span><span>Pressed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="715797854%2FProperties%2F623232466"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="-pointer-buttons/index.html">PointerButtons</a><span class="token punctuation">.</span><a href="is-back-pressed.html">isBackPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the back button (mouse back button) is pressed or <code class="lang-kotlin">false</code> when it isn't pressed or there is no mouse button assigned to "back."</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="-pointer-buttons/index.html">PointerButtons</a><span class="token punctuation">.</span><a href="is-back-pressed.html">isBackPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the back button (mouse back button) is pressed or <code class="lang-kotlin">false</code> when it isn't pressed or there is no mouse button assigned to "back."</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1805618066%2FProperties%2F623232466" anchor-label="isCapsLockOn" id="-1805618066%2FProperties%2F623232466" data-filterable-set=":ui/commonMain,:ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain,:ui/skikoMain" data-filterable-set=":ui/commonMain,:ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-caps-lock-on.html"><span>is</span><wbr><span>Caps</span><wbr><span>Lock</span><wbr><span><span>On</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1805618066%2FProperties%2F623232466"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">.</span><a href="is-caps-lock-on.html">isCapsLockOn</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the keyboard's Caps Lock is on.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">.</span><a href="is-caps-lock-on.html">isCapsLockOn</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the keyboard's Caps Lock is on.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1208493066%2FProperties%2F623232466" anchor-label="isCtrlPressed" id="-1208493066%2FProperties%2F623232466" data-filterable-set=":ui/commonMain,:ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain,:ui/skikoMain" data-filterable-set=":ui/commonMain,:ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-ctrl-pressed.html"><span>is</span><wbr><span>Ctrl</span><wbr><span><span>Pressed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1208493066%2FProperties%2F623232466"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">.</span><a href="is-ctrl-pressed.html">isCtrlPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the Control key is pressed.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">.</span><a href="is-ctrl-pressed.html">isCtrlPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the Control key is pressed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="237800416%2FProperties%2F1781689067" anchor-label="isForward" id="237800416%2FProperties%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-forward.html"><span>is</span><wbr><span><span>Forward</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="237800416%2FProperties%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-pointer-button/index.html">PointerButton</a><span class="token operator">?</span><span class="token punctuation">.</span><a href="is-forward.html">isForward</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-495480920%2FProperties%2F623232466" anchor-label="isForwardPressed" id="-495480920%2FProperties%2F623232466" data-filterable-set=":ui/commonMain,:ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain,:ui/skikoMain" data-filterable-set=":ui/commonMain,:ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-forward-pressed.html"><span>is</span><wbr><span>Forward</span><wbr><span><span>Pressed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-495480920%2FProperties%2F623232466"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="-pointer-buttons/index.html">PointerButtons</a><span class="token punctuation">.</span><a href="is-forward-pressed.html">isForwardPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the forward button (mouse forward button) is pressed or <code class="lang-kotlin">false</code> when it isn't pressed or there is no button assigned to "forward."</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="-pointer-buttons/index.html">PointerButtons</a><span class="token punctuation">.</span><a href="is-forward-pressed.html">isForwardPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the forward button (mouse forward button) is pressed or <code class="lang-kotlin">false</code> when it isn't pressed or there is no button assigned to "forward."</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-923540957%2FProperties%2F623232466" anchor-label="isFunctionPressed" id="-923540957%2FProperties%2F623232466" data-filterable-set=":ui/commonMain,:ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain,:ui/skikoMain" data-filterable-set=":ui/commonMain,:ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-function-pressed.html"><span>is</span><wbr><span>Function</span><wbr><span><span>Pressed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-923540957%2FProperties%2F623232466"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">.</span><a href="is-function-pressed.html">isFunctionPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the Function key is pressed.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">.</span><a href="is-function-pressed.html">isFunctionPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the Function key is pressed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-622284016%2FProperties%2F623232466" anchor-label="isMetaPressed" id="-622284016%2FProperties%2F623232466" data-filterable-set=":ui/commonMain,:ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain,:ui/skikoMain" data-filterable-set=":ui/commonMain,:ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-meta-pressed.html"><span>is</span><wbr><span>Meta</span><wbr><span><span>Pressed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-622284016%2FProperties%2F623232466"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">.</span><a href="is-meta-pressed.html">isMetaPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the Meta key is pressed. This is commonly associated with the Windows or Command key on some keyboards.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">.</span><a href="is-meta-pressed.html">isMetaPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the Meta key is pressed. This is commonly associated with the Windows or Command key on some keyboards.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1370692227%2FProperties%2F623232466" anchor-label="isNumLockOn" id="-1370692227%2FProperties%2F623232466" data-filterable-set=":ui/commonMain,:ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain,:ui/skikoMain" data-filterable-set=":ui/commonMain,:ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-num-lock-on.html"><span>is</span><wbr><span>Num</span><wbr><span>Lock</span><wbr><span><span>On</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1370692227%2FProperties%2F623232466"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">.</span><a href="is-num-lock-on.html">isNumLockOn</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the keyboard's Num Lock is on.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">.</span><a href="is-num-lock-on.html">isNumLockOn</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the keyboard's Num Lock is on.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="290508099%2FProperties%2F1781689067" anchor-label="isPrimary" id="290508099%2FProperties%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-primary.html"><span>is</span><wbr><span><span>Primary</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="290508099%2FProperties%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-pointer-button/index.html">PointerButton</a><span class="token operator">?</span><span class="token punctuation">.</span><a href="is-primary.html">isPrimary</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="659327205%2FProperties%2F623232466" anchor-label="isPrimaryPressed" id="659327205%2FProperties%2F623232466" data-filterable-set=":ui/commonMain,:ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain,:ui/skikoMain" data-filterable-set=":ui/commonMain,:ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-primary-pressed.html"><span>is</span><wbr><span>Primary</span><wbr><span><span>Pressed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="659327205%2FProperties%2F623232466"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="-pointer-buttons/index.html">PointerButtons</a><span class="token punctuation">.</span><a href="is-primary-pressed.html">isPrimaryPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the primary button (left mouse button) is pressed or <code class="lang-kotlin">false</code> when it isn't pressed.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="-pointer-buttons/index.html">PointerButtons</a><span class="token punctuation">.</span><a href="is-primary-pressed.html">isPrimaryPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the primary button (left mouse button) is pressed or <code class="lang-kotlin">false</code> when it isn't pressed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2082331778%2FProperties%2F623232466" anchor-label="isScrollLockOn" id="2082331778%2FProperties%2F623232466" data-filterable-set=":ui/commonMain,:ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain,:ui/skikoMain" data-filterable-set=":ui/commonMain,:ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-scroll-lock-on.html"><span>is</span><wbr><span>Scroll</span><wbr><span>Lock</span><wbr><span><span>On</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2082331778%2FProperties%2F623232466"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">.</span><a href="is-scroll-lock-on.html">isScrollLockOn</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the keyboard's Scroll Lock is on.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">.</span><a href="is-scroll-lock-on.html">isScrollLockOn</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the keyboard's Scroll Lock is on.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1695758225%2FProperties%2F1781689067" anchor-label="isSecondary" id="1695758225%2FProperties%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-secondary.html"><span>is</span><wbr><span><span>Secondary</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1695758225%2FProperties%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-pointer-button/index.html">PointerButton</a><span class="token operator">?</span><span class="token punctuation">.</span><a href="is-secondary.html">isSecondary</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1484425943%2FProperties%2F623232466" anchor-label="isSecondaryPressed" id="1484425943%2FProperties%2F623232466" data-filterable-set=":ui/commonMain,:ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain,:ui/skikoMain" data-filterable-set=":ui/commonMain,:ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-secondary-pressed.html"><span>is</span><wbr><span>Secondary</span><wbr><span><span>Pressed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1484425943%2FProperties%2F623232466"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="-pointer-buttons/index.html">PointerButtons</a><span class="token punctuation">.</span><a href="is-secondary-pressed.html">isSecondaryPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the secondary button (right mouse button) is pressed or <code class="lang-kotlin">false</code> when it isn't pressed.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="-pointer-buttons/index.html">PointerButtons</a><span class="token punctuation">.</span><a href="is-secondary-pressed.html">isSecondaryPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the secondary button (right mouse button) is pressed or <code class="lang-kotlin">false</code> when it isn't pressed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1709514297%2FProperties%2F623232466" anchor-label="isShiftPressed" id="1709514297%2FProperties%2F623232466" data-filterable-set=":ui/commonMain,:ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain,:ui/skikoMain" data-filterable-set=":ui/commonMain,:ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-shift-pressed.html"><span>is</span><wbr><span>Shift</span><wbr><span><span>Pressed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1709514297%2FProperties%2F623232466"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">.</span><a href="is-shift-pressed.html">isShiftPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the Shift key is pressed.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">.</span><a href="is-shift-pressed.html">isShiftPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the Shift key is pressed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1246668354%2FProperties%2F623232466" anchor-label="isSymPressed" id="-1246668354%2FProperties%2F623232466" data-filterable-set=":ui/commonMain,:ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain,:ui/skikoMain" data-filterable-set=":ui/commonMain,:ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-sym-pressed.html"><span>is</span><wbr><span>Sym</span><wbr><span><span>Pressed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1246668354%2FProperties%2F623232466"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">.</span><a href="is-sym-pressed.html">isSymPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the Sym key is pressed.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a><span class="token punctuation">.</span><a href="is-sym-pressed.html">isSymPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the Sym key is pressed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1675294497%2FProperties%2F1781689067" anchor-label="isTertiary" id="-1675294497%2FProperties%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-tertiary.html"><span>is</span><wbr><span><span>Tertiary</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1675294497%2FProperties%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-pointer-button/index.html">PointerButton</a><span class="token operator">?</span><span class="token punctuation">.</span><a href="is-tertiary.html">isTertiary</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1199094327%2FProperties%2F623232466" anchor-label="isTertiaryPressed" id="-1199094327%2FProperties%2F623232466" data-filterable-set=":ui/commonMain,:ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain,:ui/skikoMain" data-filterable-set=":ui/commonMain,:ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-tertiary-pressed.html"><span>is</span><wbr><span>Tertiary</span><wbr><span><span>Pressed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1199094327%2FProperties%2F623232466"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="-pointer-buttons/index.html">PointerButtons</a><span class="token punctuation">.</span><a href="is-tertiary-pressed.html">isTertiaryPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the tertiary button (middle mouse button) is pressed or <code class="lang-kotlin">false</code> when it isn't pressed.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="-pointer-buttons/index.html">PointerButtons</a><span class="token punctuation">.</span><a href="is-tertiary-pressed.html">isTertiaryPressed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">true</code> when the tertiary button (middle mouse button) is pressed or <code class="lang-kotlin">false</code> when it isn't pressed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-2125994172%2FFunctions%2F-56983821" anchor-label="anyChangeConsumed" id="-2125994172%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="any-change-consumed.html"><span>any</span><wbr><span>Change</span><wbr><span><span>Consumed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2125994172%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-pointer-input-change/index.html">PointerInputChange</a><span class="token punctuation">.</span><a href="any-change-consumed.html"><span class="token function"><strike>anyChangeConsumed</strike></span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True if any aspect of this <a href="-pointer-input-change/index.html">PointerInputChange</a> has been consumed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1598148503%2FFunctions%2F-56983821" anchor-label="changedToDown" id="1598148503%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="changed-to-down.html"><span>changed</span><wbr><span>To</span><wbr><span><span>Down</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1598148503%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-pointer-input-change/index.html">PointerInputChange</a><span class="token punctuation">.</span><a href="changed-to-down.html"><span class="token function">changedToDown</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True if this <a href="-pointer-input-change/index.html">PointerInputChange</a> represents a pointer coming in contact with the screen and that change has not been consumed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1911851107%2FFunctions%2F-56983821" anchor-label="changedToDownIgnoreConsumed" id="-1911851107%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="changed-to-down-ignore-consumed.html"><span>changed</span><wbr><span>To</span><wbr><span>Down</span><wbr><span>Ignore</span><wbr><span><span>Consumed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1911851107%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-pointer-input-change/index.html">PointerInputChange</a><span class="token punctuation">.</span><a href="changed-to-down-ignore-consumed.html"><span class="token function">changedToDownIgnoreConsumed</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True if this <a href="-pointer-input-change/index.html">PointerInputChange</a> represents a pointer coming in contact with the screen, whether or not that change has been consumed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1933612418%2FFunctions%2F-56983821" anchor-label="changedToUp" id="-1933612418%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="changed-to-up.html"><span>changed</span><wbr><span>To</span><wbr><span><span>Up</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1933612418%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-pointer-input-change/index.html">PointerInputChange</a><span class="token punctuation">.</span><a href="changed-to-up.html"><span class="token function">changedToUp</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True if this <a href="-pointer-input-change/index.html">PointerInputChange</a> represents a pointer breaking contact with the screen and that change has not been consumed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-273649084%2FFunctions%2F-56983821" anchor-label="changedToUpIgnoreConsumed" id="-273649084%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="changed-to-up-ignore-consumed.html"><span>changed</span><wbr><span>To</span><wbr><span>Up</span><wbr><span>Ignore</span><wbr><span><span>Consumed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-273649084%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-pointer-input-change/index.html">PointerInputChange</a><span class="token punctuation">.</span><a href="changed-to-up-ignore-consumed.html"><span class="token function">changedToUpIgnoreConsumed</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True if this <a href="-pointer-input-change/index.html">PointerInputChange</a> represents a pointer breaking contact with the screen, whether or not that change has been consumed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="86819658%2FFunctions%2F-56983821" anchor-label="consumeAllChanges" id="86819658%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="consume-all-changes.html"><span>consume</span><wbr><span>All</span><wbr><span><span>Changes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="86819658%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-pointer-input-change/index.html">PointerInputChange</a><span class="token punctuation">.</span><a href="consume-all-changes.html"><span class="token function"><strike>consumeAllChanges</strike></span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Consumes all changes associated with the <a href="-pointer-input-change/index.html">PointerInputChange</a></p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1906019270%2FFunctions%2F-56983821" anchor-label="consumeDownChange" id="-1906019270%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="consume-down-change.html"><span>consume</span><wbr><span>Down</span><wbr><span><span>Change</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1906019270%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-pointer-input-change/index.html">PointerInputChange</a><span class="token punctuation">.</span><a href="consume-down-change.html"><span class="token function"><strike>consumeDownChange</strike></span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Consume the up or down change of this <a href="-pointer-input-change/index.html">PointerInputChange</a> if there is an up or down change to consume.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1981923923%2FFunctions%2F-56983821" anchor-label="consumePositionChange" id="1981923923%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="consume-position-change.html"><span>consume</span><wbr><span>Position</span><wbr><span><span>Change</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1981923923%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-pointer-input-change/index.html">PointerInputChange</a><span class="token punctuation">.</span><a href="consume-position-change.html"><span class="token function"><strike>consumePositionChange</strike></span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Consume position change if there is any</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1879797228%2FFunctions%2F623232466" anchor-label="indexOfFirstPressed" id="-1879797228%2FFunctions%2F623232466" data-filterable-set=":ui/commonMain,:ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/commonMain,:ui/skikoMain" data-filterable-set=":ui/commonMain,:ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index-of-first-pressed.html"><span>index</span><wbr><span>Of</span><wbr><span>First</span><wbr><span><span>Pressed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1879797228%2FFunctions%2F623232466"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="-pointer-buttons/index.html">PointerButtons</a><span class="token punctuation">.</span><a href="index-of-first-pressed.html"><span class="token function">indexOfFirstPressed</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the index of first button pressed as used in <a href="is-pressed.html">isPressed</a> or <code class="lang-kotlin">-1</code> if no button is pressed.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="-pointer-buttons/index.html">PointerButtons</a><span class="token punctuation">.</span><a href="index-of-first-pressed.html"><span class="token function">indexOfFirstPressed</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the index of first button pressed as used in <a href="is-pressed.html">isPressed</a> or <code class="lang-kotlin">-1</code> if no button is pressed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1681188332%2FFunctions%2F623232466" anchor-label="indexOfLastPressed" id="1681188332%2FFunctions%2F623232466" data-filterable-set=":ui/commonMain,:ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/commonMain,:ui/skikoMain" data-filterable-set=":ui/commonMain,:ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index-of-last-pressed.html"><span>index</span><wbr><span>Of</span><wbr><span>Last</span><wbr><span><span>Pressed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1681188332%2FFunctions%2F623232466"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="-pointer-buttons/index.html">PointerButtons</a><span class="token punctuation">.</span><a href="index-of-last-pressed.html"><span class="token function">indexOfLastPressed</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the index of last button pressed as used in <a href="is-pressed.html">isPressed</a> or <code class="lang-kotlin">-1</code> if no button is pressed.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="-pointer-buttons/index.html">PointerButtons</a><span class="token punctuation">.</span><a href="index-of-last-pressed.html"><span class="token function">indexOfLastPressed</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the index of last button pressed as used in <a href="is-pressed.html">isPressed</a> or <code class="lang-kotlin">-1</code> if no button is pressed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1512872723%2FFunctions%2F-56983821" anchor-label="isOutOfBounds" id="-1512872723%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-out-of-bounds.html"><span>is</span><wbr><span>Out</span><wbr><span>Of</span><wbr><span><span>Bounds</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1512872723%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-pointer-input-change/index.html">PointerInputChange</a><span class="token punctuation">.</span><a href="is-out-of-bounds.html"><span class="token function"><strike>isOutOfBounds</strike></span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">size<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-int-size/index.html">IntSize</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if the pointer has moved outside of the region of <code class="lang-kotlin">(0, 0, size.width, size.height)</code> or <code class="lang-kotlin">false</code> if the current pointer is up or it is inside the given bounds.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-pointer-input-change/index.html">PointerInputChange</a><span class="token punctuation">.</span><a href="is-out-of-bounds.html"><span class="token function">isOutOfBounds</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">size<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-int-size/index.html">IntSize</a><span class="token punctuation">, </span></span><span class="parameter ">extendedTouchPadding<span class="token operator">: </span><a href="../../ui-geometry/androidx.compose.ui.geometry/-size/index.html">Size</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if the pointer has moved outside of the pointer region. For Touch events, this is (-extendedTouchPadding.width, -extendedTouchPadding.height, size.width + extendedTouchPadding.width, size.height + extendedTouchPadding.height) and for other events, this is <code class="lang-kotlin">(0, 0, size.width, size.height)</code>. Returns<code class="lang-kotlin">false</code> if the current pointer is up or it is inside the pointer region.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="530362421%2FFunctions%2F623232466" anchor-label="isPressed" id="530362421%2FFunctions%2F623232466" data-filterable-set=":ui/commonMain,:ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/commonMain,:ui/skikoMain" data-filterable-set=":ui/commonMain,:ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-pressed.html"><span>is</span><wbr><span><span>Pressed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="530362421%2FFunctions%2F623232466"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="-pointer-buttons/index.html">PointerButtons</a><span class="token punctuation">.</span><a href="is-pressed.html"><span class="token function">isPressed</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">buttonIndex<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> when the button at <a href="is-pressed.html">buttonIndex</a> is pressed and <code class="lang-kotlin">false</code> when it isn't pressed. This method can handle buttons that haven't been assigned a designated purpose like <a href="is-primary-pressed.html">isPrimaryPressed</a> and <a href="is-secondary-pressed.html">isSecondaryPressed</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="-pointer-buttons/index.html">PointerButtons</a><span class="token punctuation">.</span><a href="is-pressed.html"><span class="token function">isPressed</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">buttonIndex<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> when the button at <a href="is-pressed.html">buttonIndex</a> is pressed and <code class="lang-kotlin">false</code> when it isn't pressed. This method can handle buttons that haven't been assigned a designated purpose like <a href="is-primary-pressed.html">isPrimaryPressed</a> and <a href="is-secondary-pressed.html">isSecondaryPressed</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="869733308%2FFunctions%2F1781689067" anchor-label="onPointerEvent" id="869733308%2FFunctions%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="on-pointer-event.html"><span>on</span><wbr><span>Pointer</span><wbr><span><span>Event</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="869733308%2FFunctions%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../androidx.compose.ui/-modifier/index.html">Modifier</a><span class="token punctuation">.</span><a href="on-pointer-event.html"><span class="token function">onPointerEvent</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">eventType<span class="token operator">: </span><a href="-pointer-event-type/index.html">PointerEventType</a><span class="token punctuation">, </span></span><span class="parameter ">pass<span class="token operator">: </span><a href="-pointer-event-pass/index.html">PointerEventPass</a><span class="token operator"> = </span>PointerEventPass.Main<span class="token punctuation">, </span></span><span class="parameter ">onEvent<span class="token operator">: </span><a href="-await-pointer-event-scope/index.html">AwaitPointerEventScope</a><span class="token punctuation">.</span><span class="token punctuation">(</span>event<span class="token operator">: </span><a href="-pointer-event/index.html">PointerEvent</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../androidx.compose.ui/-modifier/index.html">Modifier</a></div><div class="brief "><p class="paragraph">Create a modifier for processing pointer input within the region of the modified element.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="199129022%2FFunctions%2F1781689067" anchor-label="PointerButtons" id="199129022%2FFunctions%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pointer-buttons.html"><span>Pointer</span><wbr><span><span>Buttons</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="199129022%2FFunctions%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-pointer-buttons.html"><span class="token function">PointerButtons</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">isPrimaryPressed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">isSecondaryPressed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">isTertiaryPressed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">isBackPressed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">isForwardPressed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-pointer-buttons/index.html">PointerButtons</a></div><div class="brief "><p class="paragraph">Creates <a href="-pointer-buttons.html">PointerButtons</a> with the specified state of the pressed buttons.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-367457793%2FFunctions%2F-56983821" anchor-label="pointerHoverIcon" id="-367457793%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="pointer-hover-icon.html"><span>pointer</span><wbr><span>Hover</span><wbr><span><span>Icon</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-367457793%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="../androidx.compose.ui/-modifier/index.html">Modifier</a><span class="token punctuation">.</span><a href="pointer-hover-icon.html"><span class="token function">pointerHoverIcon</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">icon<span class="token operator">: </span><a href="-pointer-icon/index.html">PointerIcon</a><span class="token punctuation">, </span></span><span class="parameter ">overrideDescendants<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../androidx.compose.ui/-modifier/index.html">Modifier</a></div><div class="brief "><p class="paragraph">Modifier that lets a developer define a pointer icon to display when the cursor is hovered over the element. When <a href="pointer-hover-icon.html">overrideDescendants</a> is set to true, descendants cannot override the pointer icon using this modifier.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1656455318%2FFunctions%2F-56983821" anchor-label="pointerInput" id="-1656455318%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="pointer-input.html"><span>pointer</span><wbr><span><span>Input</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1656455318%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../androidx.compose.ui/-modifier/index.html">Modifier</a><span class="token punctuation">.</span><a href="pointer-input.html"><span class="token function"><strike>pointerInput</strike></span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">block<span class="token operator">: </span><span class="token keyword">suspend </span><a href="-pointer-input-scope/index.html">PointerInputScope</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../androidx.compose.ui/-modifier/index.html">Modifier</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="../androidx.compose.ui/-modifier/index.html">Modifier</a><span class="token punctuation">.</span><a href="pointer-input.html"><span class="token function">pointerInput</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key1<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><a href="-pointer-input-event-handler/index.html">PointerInputEventHandler</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../androidx.compose.ui/-modifier/index.html">Modifier</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="../androidx.compose.ui/-modifier/index.html">Modifier</a><span class="token punctuation">.</span><a href="pointer-input.html"><span class="token function">pointerInput</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>keys<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><a href="-pointer-input-event-handler/index.html">PointerInputEventHandler</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../androidx.compose.ui/-modifier/index.html">Modifier</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="../androidx.compose.ui/-modifier/index.html">Modifier</a><span class="token punctuation">.</span><a href="pointer-input.html"><span class="token function">pointerInput</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key1<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">key2<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><a href="-pointer-input-event-handler/index.html">PointerInputEventHandler</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../androidx.compose.ui/-modifier/index.html">Modifier</a></div><div class="brief "><p class="paragraph">Create a modifier for processing pointer input within the region of the modified element.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-756070374%2FFunctions%2F1781689067" anchor-label="PointerKeyboardModifiers" id="-756070374%2FFunctions%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pointer-keyboard-modifiers.html"><span>Pointer</span><wbr><span>Keyboard</span><wbr><span><span>Modifiers</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-756070374%2FFunctions%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-pointer-keyboard-modifiers.html"><span class="token function">PointerKeyboardModifiers</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">isCtrlPressed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">isMetaPressed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">isAltPressed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">isShiftPressed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">isAltGraphPressed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">isSymPressed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">isFunctionPressed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">isCapsLockOn<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">isScrollLockOn<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">isNumLockOn<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-pointer-keyboard-modifiers/index.html">PointerKeyboardModifiers</a></div><div class="brief "><p class="paragraph">Creates <a href="-pointer-keyboard-modifiers.html">PointerKeyboardModifiers</a> with the specified state of the pressed keyboard modifiers.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-426442449%2FFunctions%2F-56983821" anchor-label="positionChange" id="-426442449%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="position-change.html"><span>position</span><wbr><span><span>Change</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-426442449%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-pointer-input-change/index.html">PointerInputChange</a><span class="token punctuation">.</span><a href="position-change.html"><span class="token function">positionChange</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a></div><div class="brief "><p class="paragraph">The distance that the pointer has moved on the screen minus any distance that has been consumed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1368281305%2FFunctions%2F-56983821" anchor-label="positionChangeConsumed" id="-1368281305%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="position-change-consumed.html"><span>position</span><wbr><span>Change</span><wbr><span><span>Consumed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1368281305%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-pointer-input-change/index.html">PointerInputChange</a><span class="token punctuation">.</span><a href="position-change-consumed.html"><span class="token function"><strike>positionChangeConsumed</strike></span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True if this <a href="-pointer-input-change/index.html">PointerInputChange</a>'s movement has been consumed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1236263395%2FFunctions%2F-56983821" anchor-label="positionChanged" id="-1236263395%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="position-changed.html"><span>position</span><wbr><span><span>Changed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1236263395%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-pointer-input-change/index.html">PointerInputChange</a><span class="token punctuation">.</span><a href="position-changed.html"><span class="token function">positionChanged</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True if this <a href="-pointer-input-change/index.html">PointerInputChange</a> represents a pointer moving on the screen and some of that movement has not been consumed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1473438627%2FFunctions%2F-56983821" anchor-label="positionChangedIgnoreConsumed" id="1473438627%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="position-changed-ignore-consumed.html"><span>position</span><wbr><span>Changed</span><wbr><span>Ignore</span><wbr><span><span>Consumed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1473438627%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-pointer-input-change/index.html">PointerInputChange</a><span class="token punctuation">.</span><a href="position-changed-ignore-consumed.html"><span class="token function">positionChangedIgnoreConsumed</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True if this <a href="-pointer-input-change/index.html">PointerInputChange</a> represents a pointer moving on the screen ignoring how much of that movement may have been consumed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1581514955%2FFunctions%2F-56983821" anchor-label="positionChangeIgnoreConsumed" id="-1581514955%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="position-change-ignore-consumed.html"><span>position</span><wbr><span>Change</span><wbr><span>Ignore</span><wbr><span><span>Consumed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1581514955%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-pointer-input-change/index.html">PointerInputChange</a><span class="token punctuation">.</span><a href="position-change-ignore-consumed.html"><span class="token function">positionChangeIgnoreConsumed</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a></div><div class="brief "><p class="paragraph">The distance that the pointer has moved on the screen, ignoring the fact that it might have been consumed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-534680458%2FFunctions%2F-56983821" anchor-label="stylusHoverIcon" id="-534680458%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="stylus-hover-icon.html"><span>stylus</span><wbr><span>Hover</span><wbr><span><span>Icon</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-534680458%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../androidx.compose.ui/-modifier/index.html">Modifier</a><span class="token punctuation">.</span><a href="stylus-hover-icon.html"><span class="token function">stylusHoverIcon</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">icon<span class="token operator">: </span><a href="-pointer-icon/index.html">PointerIcon</a><span class="token punctuation">, </span></span><span class="parameter ">overrideDescendants<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">touchBoundsExpansion<span class="token operator">: </span><a href="../androidx.compose.ui.node/-dp-touch-bounds-expansion/index.html">DpTouchBoundsExpansion</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../androidx.compose.ui/-modifier/index.html">Modifier</a></div><div class="brief "><p class="paragraph">Modifier that lets a developer define a pointer icon to display when a stylus is hovered over the element. When <a href="stylus-hover-icon.html">overrideDescendants</a> is set to true, descendants cannot override the pointer icon using this modifier.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="594329382%2FFunctions%2F-56983821" anchor-label="SuspendingPointerInputModifierNode" id="594329382%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-suspending-pointer-input-modifier-node.html"><span>Suspending</span><wbr><span>Pointer</span><wbr><span>Input</span><wbr><span>Modifier</span><wbr><span><span>Node</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="594329382%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-suspending-pointer-input-modifier-node.html"><span class="token function">SuspendingPointerInputModifierNode</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pointerInputEventHandler<span class="token operator">: </span><a href="-pointer-input-event-handler/index.html">PointerInputEventHandler</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-suspending-pointer-input-modifier-node/index.html">SuspendingPointerInputModifierNode</a></div><div class="brief "><p class="paragraph">Supports suspending pointer event handling. This is used by <a href="pointer-input.html">pointerInput</a>, so in most cases you should just use <a href="pointer-input.html">pointerInput</a> for suspending pointer input. Creating a <a href="-suspending-pointer-input-modifier-node.html">SuspendingPointerInputModifierNode</a> should only be needed when you want to delegate to suspending pointer input as part of the implementation of a complex <a href="../androidx.compose.ui/-modifier/-node/index.html">Modifier.Node</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

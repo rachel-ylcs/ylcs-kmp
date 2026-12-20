@@ -1,0 +1,871 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>org.jetbrains.compose.resources</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":components-resources/blockingMain">blocking</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":components-resources/commonMain">common</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":components-resources/harmonyMain">harmony</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":components-resources/skikoMain">skiko</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":components-resources/blockingMain" data-filter=":components-resources/blockingMain">
+                                <span class="checkbox--icon"></span>
+                                blocking
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":components-resources/commonMain" data-filter=":components-resources/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":components-resources/harmonyMain" data-filter=":components-resources/harmonyMain">
+                                <span class="checkbox--icon"></span>
+                                harmony
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":components-resources/skikoMain" data-filter=":components-resources/skikoMain">
+                                <span class="checkbox--icon"></span>
+                                skiko
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="org.jetbrains.compose.components:components-resources::org.jetbrains.compose.resources////PointingToDeclaration//-2049453406">
+  <div class="breadcrumbs"><a href="../index.html">org.jetbrains.compose.components:components-resources</a><span class="delimiter">/</span><span class="current">org.jetbrains.compose.resources</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button><button class="section-tab" data-togglable="PROPERTY,EXTENSION_PROPERTY">Properties</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-1567942521%2FClasslikes%2F1477684557" anchor-label="DensityQualifier" id="-1567942521%2FClasslikes%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-density-qualifier/index.html"><span>Density</span><wbr><span><span>Qualifier</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1567942521%2FClasslikes%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">enum class </span><a href="-density-qualifier/index.html">DensityQualifier</a> : <a href="-qualifier/index.html">Qualifier</a>, <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="-density-qualifier/index.html">DensityQualifier</a><span class="token operator">&gt; </span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-31501923%2FClasslikes%2F1477684557" anchor-label="DrawableResource" id="-31501923%2FClasslikes%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-drawable-resource/index.html"><span>Drawable</span><wbr><span><span>Resource</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-31501923%2FClasslikes%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">class </span><a href="-drawable-resource/index.html">DrawableResource</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">id<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">items<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-set/index.html">Set</a><span class="token operator">&lt;</span><a href="-resource-item/index.html">ResourceItem</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span> : <a href="-resource/index.html">Resource</a></div><div class="brief "><p class="paragraph">Represents a drawable resource.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-965609003%2FClasslikes%2F1477684557" anchor-label="ExperimentalResourceApi" id="-965609003%2FClasslikes%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-experimental-resource-api/index.html"><span>Experimental</span><wbr><span>Resource</span><wbr><span><span>Api</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-965609003%2FClasslikes%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-requires-opt-in/index.html"><span class="token annotation builtin">RequiresOptIn</span></a><span class="token punctuation">(</span><span>message<span class="token operator"> = </span><span class="breakable-word"><span class="token string">"This API is experimental and is likely to change in the future."</span></span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="-experimental-resource-api/index.html">ExperimentalResourceApi</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1591794700%2FClasslikes%2F1477684557" anchor-label="FontResource" id="1591794700%2FClasslikes%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-font-resource/index.html"><span>Font</span><wbr><span><span>Resource</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1591794700%2FClasslikes%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">class </span><a href="-font-resource/index.html">FontResource</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">id<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">items<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-set/index.html">Set</a><span class="token operator">&lt;</span><a href="-resource-item/index.html">ResourceItem</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span> : <a href="-resource/index.html">Resource</a></div><div class="brief "><p class="paragraph">Represents a font resource.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1763229994%2FClasslikes%2F1477684557" anchor-label="InternalResourceApi" id="1763229994%2FClasslikes%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-internal-resource-api/index.html"><span>Internal</span><wbr><span>Resource</span><wbr><span><span>Api</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1763229994%2FClasslikes%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-requires-opt-in/index.html"><span class="token annotation builtin">RequiresOptIn</span></a><span class="token punctuation">(</span><span>message<span class="token operator"> = </span><span class="breakable-word"><span class="token string">"This is internal API of the Compose gradle plugin."</span></span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="-internal-resource-api/index.html">InternalResourceApi</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1022705799%2FClasslikes%2F1477684557" anchor-label="LanguageQualifier" id="1022705799%2FClasslikes%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-language-qualifier/index.html"><span>Language</span><wbr><span><span>Qualifier</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1022705799%2FClasslikes%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-language-qualifier/index.html">LanguageQualifier</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>language<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-qualifier/index.html">Qualifier</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1052055598%2FClasslikes%2F1477684557" anchor-label="MissingResourceException" id="1052055598%2FClasslikes%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-missing-resource-exception/index.html"><span>Missing</span><wbr><span>Resource</span><wbr><span><span>Exception</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1052055598%2FClasslikes%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-missing-resource-exception/index.html">MissingResourceException</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">path<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-exception/index.html">Exception</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="468591718%2FClasslikes%2F1477684557" anchor-label="PluralStringResource" id="468591718%2FClasslikes%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-plural-string-resource/index.html"><span>Plural</span><wbr><span>String</span><wbr><span><span>Resource</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="468591718%2FClasslikes%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">class </span><a href="-plural-string-resource/index.html">PluralStringResource</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">id<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">items<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-set/index.html">Set</a><span class="token operator">&lt;</span><a href="-resource-item/index.html">ResourceItem</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span> : <a href="-resource/index.html">Resource</a></div><div class="brief "><p class="paragraph">Represents a quantity string resource in the application.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-78328049%2FClasslikes%2F1477684557" anchor-label="Qualifier" id="-78328049%2FClasslikes%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-qualifier/index.html"><span><span>Qualifier</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-78328049%2FClasslikes%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-qualifier/index.html">Qualifier</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="791797539%2FClasslikes%2F1477684557" anchor-label="RegionQualifier" id="791797539%2FClasslikes%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-region-qualifier/index.html"><span>Region</span><wbr><span><span>Qualifier</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="791797539%2FClasslikes%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-region-qualifier/index.html">RegionQualifier</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>region<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-qualifier/index.html">Qualifier</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="72908443%2FClasslikes%2F1477684557" anchor-label="Resource" id="72908443%2FClasslikes%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-resource/index.html"><span><span>Resource</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="72908443%2FClasslikes%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">sealed </span><span class="token keyword">class </span><a href="-resource/index.html">Resource</a></div><div class="brief "><p class="paragraph">Represents a resource with an ID and a set of resource items.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-717961494%2FClasslikes%2F1477684557" anchor-label="ResourceCaches" id="-717961494%2FClasslikes%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-resource-caches/index.html"><span>Resource</span><wbr><span><span>Caches</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-717961494%2FClasslikes%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-resource-caches/index.html">ResourceCaches</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-792895392%2FClasslikes%2F1477684557" anchor-label="ResourceContentHash" id="-792895392%2FClasslikes%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-resource-content-hash/index.html"><span>Resource</span><wbr><span>Content</span><wbr><span><span>Hash</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-792895392%2FClasslikes%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">annotation class </span><a href="-resource-content-hash/index.html">ResourceContentHash</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>hash<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph"><code class="lang-kotlin">@ResourceContentHash</code> annotation is used to mark resource accessors with the resource content hash. It can be used by a client to determine if the resource content is changed or not.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2116627212%2FClasslikes%2F1477684557" anchor-label="ResourceEnvironment" id="-2116627212%2FClasslikes%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-resource-environment/index.html"><span>Resource</span><wbr><span><span>Environment</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2116627212%2FClasslikes%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-resource-environment/index.html">ResourceEnvironment</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1545750072%2FClasslikes%2F1477684557" anchor-label="ResourceItem" id="-1545750072%2FClasslikes%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-resource-item/index.html"><span>Resource</span><wbr><span><span>Item</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1545750072%2FClasslikes%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">data </span><span class="token keyword">class </span><a href="-resource-item/index.html">ResourceItem</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">qualifiers<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-set/index.html">Set</a><span class="token operator">&lt;</span><a href="-qualifier/index.html">Qualifier</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">path<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">offset<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">size<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Represents a resource item with qualifiers and a path.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-103942248%2FClasslikes%2F1477684557" anchor-label="ResourceReader" id="-103942248%2FClasslikes%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-resource-reader/index.html"><span>Resource</span><wbr><span><span>Reader</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-103942248%2FClasslikes%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-resource-reader/index.html">ResourceReader</a></div><div class="brief "><p class="paragraph">Interface for reading resource files.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="3035962%2FClasslikes%2F1477684557" anchor-label="ScriptQualifier" id="3035962%2FClasslikes%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-script-qualifier/index.html"><span>Script</span><wbr><span><span>Qualifier</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="3035962%2FClasslikes%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-script-qualifier/index.html">ScriptQualifier</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>script<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-qualifier/index.html">Qualifier</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1778208323%2FClasslikes%2F1477684557" anchor-label="StringArrayResource" id="1778208323%2FClasslikes%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-string-array-resource/index.html"><span>String</span><wbr><span>Array</span><wbr><span><span>Resource</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1778208323%2FClasslikes%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">class </span><a href="-string-array-resource/index.html">StringArrayResource</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">id<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">items<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-set/index.html">Set</a><span class="token operator">&lt;</span><a href="-resource-item/index.html">ResourceItem</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span> : <a href="-resource/index.html">Resource</a></div><div class="brief "><p class="paragraph">Represents a string array resource in the application.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1906719370%2FClasslikes%2F1477684557" anchor-label="StringResource" id="1906719370%2FClasslikes%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-string-resource/index.html"><span>String</span><wbr><span><span>Resource</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1906719370%2FClasslikes%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">class </span><a href="-string-resource/index.html">StringResource</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">id<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">items<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-set/index.html">Set</a><span class="token operator">&lt;</span><a href="-resource-item/index.html">ResourceItem</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span> : <a href="-resource/index.html">Resource</a></div><div class="brief "><p class="paragraph">Represents a string resource in the application.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1025683672%2FClasslikes%2F1477684557" anchor-label="ThemeQualifier" id="-1025683672%2FClasslikes%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-theme-qualifier/index.html"><span>Theme</span><wbr><span><span>Qualifier</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1025683672%2FClasslikes%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">enum class </span><a href="-theme-qualifier/index.html">ThemeQualifier</a> : <a href="-qualifier/index.html">Qualifier</a>, <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="-theme-qualifier/index.html">ThemeQualifier</a><span class="token operator">&gt; </span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-1186579672%2FProperties%2F1477684557" anchor-label="LocalResourceReader" id="-1186579672%2FProperties%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-local-resource-reader.html"><span>Local</span><wbr><span>Resource</span><wbr><span><span>Reader</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1186579672%2FProperties%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-local-resource-reader.html">LocalResourceReader</a><span class="token operator">: </span><a href="../../compose-runtime/androidx.compose.runtime/-providable-composition-local/index.html">ProvidableCompositionLocal</a><span class="token operator">&lt;</span><a href="-resource-reader/index.html">ResourceReader</a><span class="token operator">&gt;</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="2128502539%2FFunctions%2F2053046222" anchor-label="awaitPendingResourceStateLoads" id="2128502539%2FFunctions%2F2053046222" data-filterable-set=":components-resources/commonMain,:components-resources/blockingMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain,:components-resources/blockingMain" data-filterable-set=":components-resources/commonMain,:components-resources/blockingMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="await-pending-resource-state-loads.html"><span>await</span><wbr><span>Pending</span><wbr><span>Resource</span><wbr><span>State</span><wbr><span><span>Loads</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2128502539%2FFunctions%2F2053046222"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/blockingMain" data-filterable-set=":components-resources/blockingMain" data-active="" data-toggle=":components-resources/blockingMain">blocking</button><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":components-resources/blockingMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="await-pending-resource-state-loads.html"><span class="token function">awaitPendingResourceStateLoads</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Suspends until all currently pending asynchronous resource state loads complete.</p></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="await-pending-resource-state-loads.html"><span class="token function">awaitPendingResourceStateLoads</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Suspends until all currently pending asynchronous resource state loads complete.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1282025689%2FFunctions%2F1477684557" anchor-label="decodeToImageBitmap" id="-1282025689%2FFunctions%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="decode-to-image-bitmap.html"><span>decode</span><wbr><span>To</span><wbr><span>Image</span><wbr><span><span>Bitmap</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1282025689%2FFunctions%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a><span class="token punctuation">.</span><a href="decode-to-image-bitmap.html"><span class="token function">decodeToImageBitmap</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-image-bitmap/index.html">ImageBitmap</a></div><div class="brief "><p class="paragraph">Decodes a byte array of a Bitmap to an ImageBitmap. Supports JPEG, PNG, BMP, WEBP</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1369188452%2FFunctions%2F1477684557" anchor-label="decodeToImageVector" id="-1369188452%2FFunctions%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="decode-to-image-vector.html"><span>decode</span><wbr><span>To</span><wbr><span>Image</span><wbr><span><span>Vector</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1369188452%2FFunctions%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a><span class="token punctuation">.</span><a href="decode-to-image-vector.html"><span class="token function">decodeToImageVector</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">density<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-density/index.html">Density</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui/androidx.compose.ui.graphics.vector/-image-vector/index.html">ImageVector</a></div><div class="brief "><p class="paragraph">Decodes a byte array of a vector XML file to an ImageVector.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-978627245%2FFunctions%2F-487102523" anchor-label="decodeToSvgPainter" id="-978627245%2FFunctions%2F-487102523" data-filterable-set=":components-resources/skikoMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":components-resources/skikoMain" data-filterable-set=":components-resources/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="decode-to-svg-painter.html"><span>decode</span><wbr><span>To</span><wbr><span>Svg</span><wbr><span><span>Painter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-978627245%2FFunctions%2F-487102523"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/skikoMain" data-filterable-set=":components-resources/skikoMain" data-active="" data-toggle=":components-resources/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/skikoMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a><span class="token punctuation">.</span><a href="decode-to-svg-painter.html"><span class="token function">decodeToSvgPainter</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">density<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-density/index.html">Density</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics.painter/-painter/index.html">Painter</a></div><div class="brief "><p class="paragraph">Decodes a byte array of an SVG file to a compose Painter.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1998015163%2FFunctions%2F2145637318" anchor-label="Font" id="-1998015163%2FFunctions%2F2145637318" data-filterable-set=":components-resources/commonMain,:components-resources/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain,:components-resources/skikoMain" data-filterable-set=":components-resources/commonMain,:components-resources/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-font.html"><span><span>Font</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1998015163%2FFunctions%2F2145637318"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":components-resources/skikoMain" data-filterable-set=":components-resources/skikoMain" data-toggle=":components-resources/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="-font.html"><span class="token function">Font</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">resource<span class="token operator">: </span><a href="-font-resource/index.html">FontResource</a><span class="token punctuation">, </span></span><span class="parameter ">weight<span class="token operator">: </span><a href="../../ui-text/androidx.compose.ui.text.font/-font-weight/index.html">FontWeight</a><span class="token operator"> = </span>FontWeight.Normal<span class="token punctuation">, </span></span><span class="parameter ">style<span class="token operator">: </span><a href="../../ui-text/androidx.compose.ui.text.font/-font-style/index.html">FontStyle</a><span class="token operator"> = </span>FontStyle.Normal<span class="token punctuation">, </span></span><span class="parameter ">variationSettings<span class="token operator">: </span><a href="../../ui-text/androidx.compose.ui.text.font/-font-variation/-settings/index.html">FontVariation.Settings</a><span class="token operator"> = </span>FontVariation.Settings(weight, style)</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui-text/androidx.compose.ui.text.font/-font/index.html">Font</a></div><div class="brief "><p class="paragraph">Creates a font using the specified font resource, weight, and style.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":components-resources/skikoMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="-font.html"><span class="token function">Font</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">resource<span class="token operator">: </span><a href="-font-resource/index.html">FontResource</a><span class="token punctuation">, </span></span><span class="parameter ">weight<span class="token operator">: </span><a href="../../ui-text/androidx.compose.ui.text.font/-font-weight/index.html">FontWeight</a><span class="token punctuation">, </span></span><span class="parameter ">style<span class="token operator">: </span><a href="../../ui-text/androidx.compose.ui.text.font/-font-style/index.html">FontStyle</a><span class="token punctuation">, </span></span><span class="parameter ">variationSettings<span class="token operator">: </span><a href="../../ui-text/androidx.compose.ui.text.font/-font-variation/-settings/index.html">FontVariation.Settings</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui-text/androidx.compose.ui.text.font/-font/index.html">Font</a></div><div class="brief "><p class="paragraph">Creates a font using the specified font resource, weight, and style.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1757289461%2FFunctions%2F1477684557" anchor-label="getDrawableResourceBytes" id="1757289461%2FFunctions%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-drawable-resource-bytes.html"><span>get</span><wbr><span>Drawable</span><wbr><span>Resource</span><wbr><span><span>Bytes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1757289461%2FFunctions%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="get-drawable-resource-bytes.html"><span class="token function">getDrawableResourceBytes</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">environment<span class="token operator">: </span><a href="-resource-environment/index.html">ResourceEnvironment</a><span class="token punctuation">, </span></span><span class="parameter ">resource<span class="token operator">: </span><a href="-drawable-resource/index.html">DrawableResource</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a></div><div class="brief "><p class="paragraph">Retrieves the byte array of the drawable resource.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2018567317%2FFunctions%2F1477684557" anchor-label="getFontResourceBytes" id="2018567317%2FFunctions%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-font-resource-bytes.html"><span>get</span><wbr><span>Font</span><wbr><span>Resource</span><wbr><span><span>Bytes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2018567317%2FFunctions%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="get-font-resource-bytes.html"><span class="token function">getFontResourceBytes</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">environment<span class="token operator">: </span><a href="-resource-environment/index.html">ResourceEnvironment</a><span class="token punctuation">, </span></span><span class="parameter ">resource<span class="token operator">: </span><a href="-font-resource/index.html">FontResource</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a></div><div class="brief "><p class="paragraph">Retrieves the byte array of the font resource.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="263753580%2FFunctions%2F1477684557" anchor-label="getPluralString" id="263753580%2FFunctions%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-plural-string.html"><span>get</span><wbr><span>Plural</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="263753580%2FFunctions%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="get-plural-string.html"><span class="token function">getPluralString</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">resource<span class="token operator">: </span><a href="-plural-string-resource/index.html">PluralStringResource</a><span class="token punctuation">, </span></span><span class="parameter ">quantity<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="get-plural-string.html"><span class="token function">getPluralString</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">resource<span class="token operator">: </span><a href="-plural-string-resource/index.html">PluralStringResource</a><span class="token punctuation">, </span></span><span class="parameter ">quantity<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">vararg </span>formatArgs<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="get-plural-string.html"><span class="token function">getPluralString</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">environment<span class="token operator">: </span><a href="-resource-environment/index.html">ResourceEnvironment</a><span class="token punctuation">, </span></span><span class="parameter ">resource<span class="token operator">: </span><a href="-plural-string-resource/index.html">PluralStringResource</a><span class="token punctuation">, </span></span><span class="parameter ">quantity<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="get-plural-string.html"><span class="token function">getPluralString</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">environment<span class="token operator">: </span><a href="-resource-environment/index.html">ResourceEnvironment</a><span class="token punctuation">, </span></span><span class="parameter ">resource<span class="token operator">: </span><a href="-plural-string-resource/index.html">PluralStringResource</a><span class="token punctuation">, </span></span><span class="parameter ">quantity<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">vararg </span>formatArgs<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Loads a string using the specified string resource.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1415232310%2FFunctions%2F1477684557" anchor-label="getResourceUri" id="1415232310%2FFunctions%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-resource-uri.html"><span>get</span><wbr><span>Resource</span><wbr><span><span>Uri</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1415232310%2FFunctions%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-resource-uri.html"><span class="token function">getResourceUri</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">path<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Provides the platform dependent URI for a given resource path.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="403092758%2FFunctions%2F1477684557" anchor-label="getString" id="403092758%2FFunctions%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-string.html"><span>get</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="403092758%2FFunctions%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="get-string.html"><span class="token function">getString</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">resource<span class="token operator">: </span><a href="-string-resource/index.html">StringResource</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="get-string.html"><span class="token function">getString</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">environment<span class="token operator">: </span><a href="-resource-environment/index.html">ResourceEnvironment</a><span class="token punctuation">, </span></span><span class="parameter ">resource<span class="token operator">: </span><a href="-string-resource/index.html">StringResource</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Loads a string using the specified string resource.</p></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="get-string.html"><span class="token function">getString</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">resource<span class="token operator">: </span><a href="-string-resource/index.html">StringResource</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">vararg </span>formatArgs<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="get-string.html"><span class="token function">getString</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">environment<span class="token operator">: </span><a href="-resource-environment/index.html">ResourceEnvironment</a><span class="token punctuation">, </span></span><span class="parameter ">resource<span class="token operator">: </span><a href="-string-resource/index.html">StringResource</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">vararg </span>formatArgs<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Loads a formatted string using the specified string resource and arguments.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1119135001%2FFunctions%2F1477684557" anchor-label="getStringArray" id="-1119135001%2FFunctions%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-string-array.html"><span>get</span><wbr><span>String</span><wbr><span><span>Array</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1119135001%2FFunctions%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="get-string-array.html"><span class="token function">getStringArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">resource<span class="token operator">: </span><a href="-string-array-resource/index.html">StringArrayResource</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="get-string-array.html"><span class="token function">getStringArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">environment<span class="token operator">: </span><a href="-resource-environment/index.html">ResourceEnvironment</a><span class="token punctuation">, </span></span><span class="parameter ">resource<span class="token operator">: </span><a href="-string-array-resource/index.html">StringArrayResource</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Loads a list of strings using the specified string array resource.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1637973674%2FFunctions%2F1477684557" anchor-label="getSystemResourceEnvironment" id="-1637973674%2FFunctions%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-system-resource-environment.html"><span>get</span><wbr><span>System</span><wbr><span>Resource</span><wbr><span><span>Environment</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1637973674%2FFunctions%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-system-resource-environment.html"><span class="token function">getSystemResourceEnvironment</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-resource-environment/index.html">ResourceEnvironment</a></div><div class="brief "><p class="paragraph">Provides the resource environment for non-composable access to resources. It is an expensive operation! Don't use it in composable functions with no cache!</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1783584424%2FFunctions%2F1477684557" anchor-label="imageResource" id="1783584424%2FFunctions%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="image-resource.html"><span>image</span><wbr><span><span>Resource</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1783584424%2FFunctions%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="image-resource.html"><span class="token function">imageResource</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">resource<span class="token operator">: </span><a href="-drawable-resource/index.html">DrawableResource</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-image-bitmap/index.html">ImageBitmap</a></div><div class="brief "><p class="paragraph">Retrieves an ImageBitmap using the specified drawable resource.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-410342728%2FFunctions%2F1477684557" anchor-label="painterResource" id="-410342728%2FFunctions%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="painter-resource.html"><span>painter</span><wbr><span><span>Resource</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-410342728%2FFunctions%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="painter-resource.html"><span class="token function">painterResource</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">resource<span class="token operator">: </span><a href="-drawable-resource/index.html">DrawableResource</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics.painter/-painter/index.html">Painter</a></div><div class="brief "><p class="paragraph">Retrieves a <a href="../../ui-graphics/androidx.compose.ui.graphics.painter/-painter/index.html">Painter</a> using the specified drawable resource. Automatically select a type of the Painter depending on the file extension.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1529652890%2FFunctions%2F1477684557" anchor-label="pluralStringResource" id="-1529652890%2FFunctions%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="plural-string-resource.html"><span>plural</span><wbr><span>String</span><wbr><span><span>Resource</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1529652890%2FFunctions%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="plural-string-resource.html"><span class="token function">pluralStringResource</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">resource<span class="token operator">: </span><a href="-plural-string-resource/index.html">PluralStringResource</a><span class="token punctuation">, </span></span><span class="parameter ">quantity<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="plural-string-resource.html"><span class="token function">pluralStringResource</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">resource<span class="token operator">: </span><a href="-plural-string-resource/index.html">PluralStringResource</a><span class="token punctuation">, </span></span><span class="parameter ">quantity<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">vararg </span>formatArgs<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Retrieves the string for the pluralization for the given quantity using the specified quantity string resource.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="984223047%2FFunctions%2F1477684557" anchor-label="readResourceBytes" id="984223047%2FFunctions%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="read-resource-bytes.html"><span>read</span><wbr><span>Resource</span><wbr><span><span>Bytes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="984223047%2FFunctions%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="read-resource-bytes.html"><span class="token function">readResourceBytes</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">path<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a></div><div class="brief "><p class="paragraph">Reads the content of the resource file at the specified path and returns it as a byte array.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-755032852%2FFunctions%2F1477684557" anchor-label="rememberResourceEnvironment" id="-755032852%2FFunctions%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="remember-resource-environment.html"><span>remember</span><wbr><span>Resource</span><wbr><span><span>Environment</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-755032852%2FFunctions%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="remember-resource-environment.html"><span class="token function">rememberResourceEnvironment</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-resource-environment/index.html">ResourceEnvironment</a></div><div class="brief "><p class="paragraph">Returns an instance of <a href="-resource-environment/index.html">ResourceEnvironment</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-385366306%2FFunctions%2F1067252583" anchor-label="setHarmonyResourceManager" id="-385366306%2FFunctions%2F1067252583" data-filterable-set=":components-resources/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/harmonyMain" data-filterable-set=":components-resources/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-harmony-resource-manager.html"><span>set</span><wbr><span>Harmony</span><wbr><span>Resource</span><wbr><span><span>Manager</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-385366306%2FFunctions%2F1067252583"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/harmonyMain" data-filterable-set=":components-resources/harmonyMain" data-active="" data-toggle=":components-resources/harmonyMain">harmony</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/harmonyMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-harmony-resource-manager.html"><span class="token function">setHarmonyResourceManager</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">manager<span class="token operator">: </span><a href="../../ylcs-module/platform/native/harmony/core/love.yinlin.platform.harmony.core/-harmony-resource-manager/index.html">HarmonyResourceManager</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1835275461%2FFunctions%2F1477684557" anchor-label="stringArrayResource" id="1835275461%2FFunctions%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="string-array-resource.html"><span>string</span><wbr><span>Array</span><wbr><span><span>Resource</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1835275461%2FFunctions%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="string-array-resource.html"><span class="token function">stringArrayResource</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">resource<span class="token operator">: </span><a href="-string-array-resource/index.html">StringArrayResource</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves a list of strings using the specified string array resource.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2078582558%2FFunctions%2F1477684557" anchor-label="stringResource" id="-2078582558%2FFunctions%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="string-resource.html"><span>string</span><wbr><span><span>Resource</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2078582558%2FFunctions%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="string-resource.html"><span class="token function">stringResource</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">resource<span class="token operator">: </span><a href="-string-resource/index.html">StringResource</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Retrieves a string using the specified string resource.</p></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="string-resource.html"><span class="token function">stringResource</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">resource<span class="token operator">: </span><a href="-string-resource/index.html">StringResource</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">vararg </span>formatArgs<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Retrieves a formatted string using the specified string resource and arguments.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1162309906%2FFunctions%2F1477684557" anchor-label="vectorResource" id="1162309906%2FFunctions%2F1477684557" data-filterable-set=":components-resources/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="vector-resource.html"><span>vector</span><wbr><span><span>Resource</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1162309906%2FFunctions%2F1477684557"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":components-resources/commonMain" data-filterable-set=":components-resources/commonMain" data-active="" data-toggle=":components-resources/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":components-resources/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="vector-resource.html"><span class="token function">vectorResource</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">resource<span class="token operator">: </span><a href="-drawable-resource/index.html">DrawableResource</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui/androidx.compose.ui.graphics.vector/-image-vector/index.html">ImageVector</a></div><div class="brief "><p class="paragraph">Retrieves an ImageVector using the specified drawable resource.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

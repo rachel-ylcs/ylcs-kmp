@@ -1,0 +1,595 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>SavedStateWriter</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":savedstate/commonMain">common</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":savedstate/nonAndroidMain">nonAndroid</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":savedstate/commonMain" data-filter=":savedstate/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":savedstate/nonAndroidMain" data-filter=":savedstate/nonAndroidMain">
+                                <span class="checkbox--icon"></span>
+                                nonAndroid
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="androidx.savedstate:savedstate::androidx.savedstate/SavedStateWriter///PointingToDeclaration//-970504602">
+  <div class="breadcrumbs"><a href="../../index.html">androidx.savedstate:savedstate</a><span class="delimiter">/</span><a href="../index.html">androidx.savedstate</a><span class="delimiter">/</span><span class="current">SavedStateWriter</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Saved</span><wbr><span>State</span><wbr><span><span>Writer</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-inline/index.html"><span class="token annotation builtin">JvmInline</span></a></div></div><span class="token keyword">expect </span><span class="token keyword">value </span><span class="token keyword">class </span><a href="index.html">SavedStateWriter</a></div><p class="paragraph">An inline class that encapsulates an opaque <a href="../-saved-state/index.html">SavedState</a>, and provides an API for writing the platform specific state.</p><h4 class="tableheader">See also</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../write.html"><span>SavedState.</span><wbr><span>write</span></a></div></span></div><div></div></div></div></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-inline/index.html"><span class="token annotation builtin">JvmInline</span></a></div></div><span class="token keyword">actual </span><span class="token keyword">value </span><span class="token keyword">class </span><a href="index.html">SavedStateWriter</a></div><p class="paragraph">An inline class that encapsulates an opaque <a href="../-saved-state/index.html">SavedState</a>, and provides an API for writing the platform specific state.</p><h4 class="tableheader">See also</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../write.html"><span>SavedState.</span><wbr><span>write</span></a></div></span></div><div></div></div></div></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-1125734814%2FFunctions%2F-970504602" anchor-label="clear" id="-1125734814%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="clear.html"><span><span>clear</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1125734814%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="clear.html"><span class="token function">clear</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Removes all key-value pairs from the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="clear.html"><span class="token function">clear</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Removes all key-value pairs from the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-320126576%2FFunctions%2F-970504602" anchor-label="putAll" id="-320126576%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-all.html"><span>put</span><wbr><span><span>All</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-320126576%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-all.html"><span class="token function">putAll</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">from<span class="token operator">: </span><a href="../-saved-state/index.html">SavedState</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores all key-value pairs from the provided <a href="../-saved-state/index.html">SavedState</a> into this <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-all.html"><span class="token function">putAll</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">from<span class="token operator">: </span><a href="../-saved-state/index.html">SavedState</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores all key-value pairs from the provided <a href="../-saved-state/index.html">SavedState</a> into this <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="430216626%2FFunctions%2F-970504602" anchor-label="putBoolean" id="430216626%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-boolean.html"><span>put</span><wbr><span><span>Boolean</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="430216626%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-boolean.html"><span class="token function">putBoolean</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a> value associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-boolean.html"><span class="token function">putBoolean</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a> value associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-284198598%2FFunctions%2F-970504602" anchor-label="putBooleanArray" id="-284198598%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-boolean-array.html"><span>put</span><wbr><span>Boolean</span><wbr><span><span>Array</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-284198598%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-boolean-array.html"><span class="token function">putBooleanArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean-array/index.html">BooleanArray</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean-array/index.html">BooleanArray</a> associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-boolean-array.html"><span class="token function">putBooleanArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean-array/index.html">BooleanArray</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean-array/index.html">BooleanArray</a> associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="804530010%2FFunctions%2F-970504602" anchor-label="putChar" id="804530010%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-char.html"><span>put</span><wbr><span><span>Char</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="804530010%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-char.html"><span class="token function">putChar</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a> value associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-char.html"><span class="token function">putChar</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a> value associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1569278588%2FFunctions%2F-970504602" anchor-label="putCharArray" id="1569278588%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-char-array.html"><span>put</span><wbr><span>Char</span><wbr><span><span>Array</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1569278588%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-char-array.html"><span class="token function">putCharArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-array/index.html">CharArray</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-array/index.html">CharArray</a> associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-char-array.html"><span class="token function">putCharArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-array/index.html">CharArray</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-array/index.html">CharArray</a> associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1966910726%2FFunctions%2F-970504602" anchor-label="putCharSequence" id="-1966910726%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-char-sequence.html"><span>put</span><wbr><span>Char</span><wbr><span><span>Sequence</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1966910726%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-char-sequence.html"><span class="token function">putCharSequence</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a> value associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-char-sequence.html"><span class="token function">putCharSequence</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a> value associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2092810727%2FFunctions%2F-970504602" anchor-label="putCharSequenceArray" id="2092810727%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-char-sequence-array.html"><span>put</span><wbr><span>Char</span><wbr><span>Sequence</span><wbr><span><span>Array</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2092810727%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-char-sequence-array.html"><span class="token function">putCharSequenceArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores an <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a> of <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a> values associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-char-sequence-array.html"><span class="token function">putCharSequenceArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores an <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a> of <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a> values associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1116478890%2FFunctions%2F-970504602" anchor-label="putCharSequenceList" id="-1116478890%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-char-sequence-list.html"><span>put</span><wbr><span>Char</span><wbr><span>Sequence</span><wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1116478890%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-char-sequence-list.html"><span class="token function">putCharSequenceList</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a> of <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a> values associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-char-sequence-list.html"><span class="token function">putCharSequenceList</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a> of <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a> values associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1731762566%2FFunctions%2F-970504602" anchor-label="putDouble" id="-1731762566%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-double.html"><span>put</span><wbr><span><span>Double</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1731762566%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-double.html"><span class="token function">putDouble</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a> value associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-double.html"><span class="token function">putDouble</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a> value associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1428010766%2FFunctions%2F-970504602" anchor-label="putDoubleArray" id="-1428010766%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-double-array.html"><span>put</span><wbr><span>Double</span><wbr><span><span>Array</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1428010766%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-double-array.html"><span class="token function">putDoubleArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double-array/index.html">DoubleArray</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double-array/index.html">DoubleArray</a> associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-double-array.html"><span class="token function">putDoubleArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double-array/index.html">DoubleArray</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double-array/index.html">DoubleArray</a> associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="110853066%2FFunctions%2F-970504602" anchor-label="putFloat" id="110853066%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-float.html"><span>put</span><wbr><span><span>Float</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="110853066%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-float.html"><span class="token function">putFloat</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a> value associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-float.html"><span class="token function">putFloat</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a> value associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1875598982%2FFunctions%2F-970504602" anchor-label="putFloatArray" id="-1875598982%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-float-array.html"><span>put</span><wbr><span>Float</span><wbr><span><span>Array</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1875598982%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-float-array.html"><span class="token function">putFloatArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float-array/index.html">FloatArray</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float-array/index.html">FloatArray</a> associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-float-array.html"><span class="token function">putFloatArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float-array/index.html">FloatArray</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float-array/index.html">FloatArray</a> associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="208163876%2FFunctions%2F-970504602" anchor-label="putInt" id="208163876%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-int.html"><span>put</span><wbr><span><span>Int</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="208163876%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-int.html"><span class="token function">putInt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores an <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a> value associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-int.html"><span class="token function">putInt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores an <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a> value associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-426802214%2FFunctions%2F-970504602" anchor-label="putIntArray" id="-426802214%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-int-array.html"><span>put</span><wbr><span>Int</span><wbr><span><span>Array</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-426802214%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-int-array.html"><span class="token function">putIntArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int-array/index.html">IntArray</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores an <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int-array/index.html">IntArray</a> associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-int-array.html"><span class="token function">putIntArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int-array/index.html">IntArray</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores an <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int-array/index.html">IntArray</a> associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1459290870%2FFunctions%2F-970504602" anchor-label="putIntList" id="1459290870%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-int-list.html"><span>put</span><wbr><span>Int</span><wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1459290870%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-int-list.html"><span class="token function">putIntList</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a> of <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a> values associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-int-list.html"><span class="token function">putIntList</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a> of <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a> values associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1039289165%2FFunctions%2F-319131447" anchor-label="putKotlinSerializable" id="-1039289165%2FFunctions%2F-319131447" data-filterable-set=":savedstate/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../put-kotlin-serializable.html"><span>put</span><wbr><span>Kotlin</span><wbr><span><span>Serializable</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1039289165%2FFunctions%2F-319131447"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="../put-kotlin-serializable.html">T</a><span class="token operator">&gt; </span><a href="index.html">SavedStateWriter</a><span class="token punctuation">.</span><a href="../put-kotlin-serializable.html"><span class="token function">putKotlinSerializable</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="../put-kotlin-serializable.html">T</a><span class="token punctuation">, </span></span><span class="parameter ">configuration<span class="token operator">: </span><a href="../../androidx.savedstate.serialization/-saved-state-configuration/index.html">SavedStateConfiguration</a><span class="token operator"> = </span>SavedStateConfiguration.DEFAULT</span></span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../put-kotlin-serializable.html">T</a><span class="token operator">&gt; </span><a href="index.html">SavedStateWriter</a><span class="token punctuation">.</span><a href="../put-kotlin-serializable.html"><span class="token function">putKotlinSerializable</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">serializer<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../put-kotlin-serializable.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="../put-kotlin-serializable.html">T</a><span class="token punctuation">, </span></span><span class="parameter ">configuration<span class="token operator">: </span><a href="../../androidx.savedstate.serialization/-saved-state-configuration/index.html">SavedStateConfiguration</a><span class="token operator"> = </span>SavedStateConfiguration.DEFAULT</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="../../../kotlinx-serialization-core/kotlinx.serialization/-serializable/index.html">kotlinx.serialization.Serializable</a> value associated with the specified <a href="../put-kotlin-serializable.html">key</a> in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1471784730%2FFunctions%2F-970504602" anchor-label="putLong" id="1471784730%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-long.html"><span>put</span><wbr><span><span>Long</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1471784730%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-long.html"><span class="token function">putLong</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a> value associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-long.html"><span class="token function">putLong</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a> value associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1704825144%2FFunctions%2F-970504602" anchor-label="putLongArray" id="-1704825144%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-long-array.html"><span>put</span><wbr><span>Long</span><wbr><span><span>Array</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1704825144%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-long-array.html"><span class="token function">putLongArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long-array/index.html">LongArray</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long-array/index.html">LongArray</a> associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-long-array.html"><span class="token function">putLongArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long-array/index.html">LongArray</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long-array/index.html">LongArray</a> associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1203079541%2FFunctions%2F-970504602" anchor-label="putNull" id="-1203079541%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-null.html"><span>put</span><wbr><span><span>Null</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1203079541%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-null.html"><span class="token function">putNull</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <code class="lang-kotlin">null</code> reference associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-null.html"><span class="token function">putNull</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <code class="lang-kotlin">null</code> reference associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1419572568%2FFunctions%2F-970504602" anchor-label="putSavedState" id="-1419572568%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-saved-state.html"><span>put</span><wbr><span>Saved</span><wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1419572568%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-saved-state.html"><span class="token function">putSavedState</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="../-saved-state/index.html">SavedState</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="../-saved-state/index.html">SavedState</a> object associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-saved-state.html"><span class="token function">putSavedState</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="../-saved-state/index.html">SavedState</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="../-saved-state/index.html">SavedState</a> object associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1058195073%2FFunctions%2F-970504602" anchor-label="putSavedStateArray" id="1058195073%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-saved-state-array.html"><span>put</span><wbr><span>Saved</span><wbr><span>State</span><wbr><span><span>Array</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1058195073%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-saved-state-array.html"><span class="token function">putSavedStateArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a><span class="token operator">&lt;</span><a href="../-saved-state/index.html">SavedState</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores an <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a> of <a href="../-saved-state/index.html">SavedState</a> values associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-saved-state-array.html"><span class="token function">putSavedStateArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a><span class="token operator">&lt;</span><a href="../-saved-state/index.html">SavedState</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores an <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a> of <a href="../-saved-state/index.html">SavedState</a> values associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1904447218%2FFunctions%2F-970504602" anchor-label="putSavedStateList" id="1904447218%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-saved-state-list.html"><span>put</span><wbr><span>Saved</span><wbr><span>State</span><wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1904447218%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-saved-state-list.html"><span class="token function">putSavedStateList</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-saved-state/index.html">SavedState</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a> of <a href="../-saved-state/index.html">SavedState</a> values associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-saved-state-list.html"><span class="token function">putSavedStateList</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-saved-state/index.html">SavedState</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a> of <a href="../-saved-state/index.html">SavedState</a> values associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2079523206%2FFunctions%2F-970504602" anchor-label="putString" id="-2079523206%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-string.html"><span>put</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2079523206%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-string.html"><span class="token function">putString</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a> value associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-string.html"><span class="token function">putString</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a> value associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="79941095%2FFunctions%2F-970504602" anchor-label="putStringArray" id="79941095%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-string-array.html"><span>put</span><wbr><span>String</span><wbr><span><span>Array</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="79941095%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-string-array.html"><span class="token function">putStringArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores an <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a> of <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a> values associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-string-array.html"><span class="token function">putStringArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores an <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a> of <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a> values associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="803976726%2FFunctions%2F-970504602" anchor-label="putStringList" id="803976726%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-string-list.html"><span>put</span><wbr><span>String</span><wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="803976726%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="put-string-list.html"><span class="token function">putStringList</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a> of <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a> values associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="put-string-list.html"><span class="token function">putStringList</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stores a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a> of <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a> values associated with the specified key in the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-710435139%2FFunctions%2F-970504602" anchor-label="remove" id="-710435139%2FFunctions%2F-970504602" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":savedstate/commonMain,:savedstate/nonAndroidMain" data-filterable-set=":savedstate/commonMain,:savedstate/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="remove.html"><span><span>remove</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-710435139%2FFunctions%2F-970504602"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":savedstate/commonMain" data-filterable-set=":savedstate/commonMain" data-active="" data-toggle=":savedstate/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":savedstate/nonAndroidMain" data-filterable-set=":savedstate/nonAndroidMain" data-toggle=":savedstate/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="remove.html"><span class="token function">remove</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Removes the value associated with the specified key from the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":savedstate/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="remove.html"><span class="token function">remove</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Removes the value associated with the specified key from the <a href="../-saved-state/index.html">SavedState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

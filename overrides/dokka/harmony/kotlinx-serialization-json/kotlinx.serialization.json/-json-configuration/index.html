@@ -1,0 +1,451 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>JsonConfiguration</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":kotlinx-serialization-json/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kotlinx-serialization-json/commonMain" data-filter=":kotlinx-serialization-json/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.kotlinx:kotlinx-serialization-json::kotlinx.serialization.json/JsonConfiguration///PointingToDeclaration//-528426630">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.kotlinx:kotlinx-serialization-json</a><span class="delimiter">/</span><a href="../index.html">kotlinx.serialization.json</a><span class="delimiter">/</span><span class="current">JsonConfiguration</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Json</span><wbr><span><span>Configuration</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">JsonConfiguration</a></div><p class="paragraph">Configuration of the current <a href="../-json/index.html">Json</a> instance available through <a href="../-json/configuration.html">Json.configuration</a> and configured with <a href="../-json-builder/index.html">JsonBuilder</a> constructor.</p><p class="paragraph">Can be used for debug purposes and for custom Json-specific serializers via <a href="../-json-encoder/index.html">JsonEncoder</a> and <a href="../-json-decoder/index.html">JsonDecoder</a>.</p><p class="paragraph">Standalone configuration object is meaningless and can nor be used outside the <a href="../-json/index.html">Json</a>, neither new <a href="../-json/index.html">Json</a> instance can be created from it.</p><p class="paragraph">Detailed description of each property is available in <a href="../-json-builder/index.html">JsonBuilder</a> class.</p></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-1235483565%2FProperties%2F-528426630" anchor-label="allowComments" id="-1235483565%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="allow-comments.html"><span>allow</span><wbr><span><span>Comments</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1235483565%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="allow-comments.html">allowComments</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1724552396%2FProperties%2F-528426630" anchor-label="allowSpecialFloatingPointValues" id="-1724552396%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="allow-special-floating-point-values.html"><span>allow</span><wbr><span>Special</span><wbr><span>Floating</span><wbr><span>Point</span><wbr><span><span>Values</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1724552396%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="allow-special-floating-point-values.html">allowSpecialFloatingPointValues</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-34967308%2FProperties%2F-528426630" anchor-label="allowStructuredMapKeys" id="-34967308%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="allow-structured-map-keys.html"><span>allow</span><wbr><span>Structured</span><wbr><span>Map</span><wbr><span><span>Keys</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-34967308%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="allow-structured-map-keys.html">allowStructuredMapKeys</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2037317626%2FProperties%2F-528426630" anchor-label="allowTrailingComma" id="2037317626%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="allow-trailing-comma.html"><span>allow</span><wbr><span>Trailing</span><wbr><span><span>Comma</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2037317626%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="allow-trailing-comma.html">allowTrailingComma</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2120531514%2FProperties%2F-528426630" anchor-label="classDiscriminator" id="-2120531514%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="class-discriminator.html"><span>class</span><wbr><span><span>Discriminator</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2120531514%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="class-discriminator.html">classDiscriminator</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1859299101%2FProperties%2F-528426630" anchor-label="classDiscriminatorMode" id="-1859299101%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="class-discriminator-mode.html"><span>class</span><wbr><span>Discriminator</span><wbr><span><span>Mode</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1859299101%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../kotlinx-serialization-core/kotlinx.serialization/-experimental-serialization-api/index.html"><span class="token annotation builtin">ExperimentalSerializationApi</span></a></div></div><span class="token keyword">var </span><a href="class-discriminator-mode.html">classDiscriminatorMode</a><span class="token operator">: </span><a href="../-class-discriminator-mode/index.html">ClassDiscriminatorMode</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="805305183%2FProperties%2F-528426630" anchor-label="coerceInputValues" id="805305183%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="coerce-input-values.html"><span>coerce</span><wbr><span>Input</span><wbr><span><span>Values</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="805305183%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="coerce-input-values.html">coerceInputValues</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1636161523%2FProperties%2F-528426630" anchor-label="decodeEnumsCaseInsensitive" id="-1636161523%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="decode-enums-case-insensitive.html"><span>decode</span><wbr><span>Enums</span><wbr><span>Case</span><wbr><span><span>Insensitive</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1636161523%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="decode-enums-case-insensitive.html">decodeEnumsCaseInsensitive</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-24281534%2FProperties%2F-528426630" anchor-label="encodeDefaults" id="-24281534%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="encode-defaults.html"><span>encode</span><wbr><span><span>Defaults</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-24281534%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="encode-defaults.html">encodeDefaults</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-292050343%2FProperties%2F-528426630" anchor-label="exceptionsWithDebugInfo" id="-292050343%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="exceptions-with-debug-info.html"><span>exceptions</span><wbr><span>With</span><wbr><span>Debug</span><wbr><span><span>Info</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-292050343%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../kotlinx-serialization-core/kotlinx.serialization/-experimental-serialization-api/index.html"><span class="token annotation builtin">ExperimentalSerializationApi</span></a></div></div><span class="token keyword">var </span><a href="exceptions-with-debug-info.html">exceptionsWithDebugInfo</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1549315864%2FProperties%2F-528426630" anchor-label="explicitNulls" id="1549315864%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="explicit-nulls.html"><span>explicit</span><wbr><span><span>Nulls</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1549315864%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="explicit-nulls.html">explicitNulls</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1551825380%2FProperties%2F-528426630" anchor-label="ignoreUnknownKeys" id="1551825380%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="ignore-unknown-keys.html"><span>ignore</span><wbr><span>Unknown</span><wbr><span><span>Keys</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1551825380%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="ignore-unknown-keys.html">ignoreUnknownKeys</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1442847043%2FProperties%2F-528426630" anchor-label="isLenient" id="1442847043%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-lenient.html"><span>is</span><wbr><span><span>Lenient</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1442847043%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="is-lenient.html">isLenient</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2023529965%2FProperties%2F-528426630" anchor-label="maxNestingDepth" id="-2023529965%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="max-nesting-depth.html"><span>max</span><wbr><span>Nesting</span><wbr><span><span>Depth</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2023529965%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../kotlinx-serialization-core/kotlinx.serialization/-experimental-serialization-api/index.html"><span class="token annotation builtin">ExperimentalSerializationApi</span></a></div></div><span class="token keyword">val </span><a href="max-nesting-depth.html">maxNestingDepth</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1619154959%2FProperties%2F-528426630" anchor-label="namingStrategy" id="1619154959%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="naming-strategy.html"><span>naming</span><wbr><span><span>Strategy</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1619154959%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="naming-strategy.html">namingStrategy</a><span class="token operator">: </span><a href="../-json-naming-strategy/index.html">JsonNamingStrategy</a><span class="token operator">?</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1097847513%2FProperties%2F-528426630" anchor-label="prettyPrint" id="1097847513%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="pretty-print.html"><span>pretty</span><wbr><span><span>Print</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1097847513%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="pretty-print.html">prettyPrint</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="453897869%2FProperties%2F-528426630" anchor-label="prettyPrintIndent" id="453897869%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="pretty-print-indent.html"><span>pretty</span><wbr><span>Print</span><wbr><span><span>Indent</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="453897869%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="pretty-print-indent.html">prettyPrintIndent</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2103395022%2FProperties%2F-528426630" anchor-label="useAlternativeNames" id="2103395022%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="use-alternative-names.html"><span>use</span><wbr><span>Alternative</span><wbr><span><span>Names</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2103395022%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="use-alternative-names.html">useAlternativeNames</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="560736177%2FProperties%2F-528426630" anchor-label="useArrayPolymorphism" id="560736177%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="use-array-polymorphism.html"><span>use</span><wbr><span>Array</span><wbr><span><span>Polymorphism</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="560736177%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="use-array-polymorphism.html">useArrayPolymorphism</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

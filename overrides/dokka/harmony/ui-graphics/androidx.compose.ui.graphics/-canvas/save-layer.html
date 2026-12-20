@@ -1,0 +1,119 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>saveLayer</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ui-graphics/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ui-graphics/commonMain" data-filter=":ui-graphics/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="member" id="content" pageids="org.jetbrains.compose.ui:ui-graphics::androidx.compose.ui.graphics/Canvas/saveLayer/#androidx.compose.ui.geometry.Rect#androidx.compose.ui.graphics.Paint/PointingToDeclaration//-1939877519">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.ui:ui-graphics</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.ui.graphics</a><span class="delimiter">/</span><a href="index.html">Canvas</a><span class="delimiter">/</span><span class="current">saveLayer</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>save</span><wbr><span><span>Layer</span></span></h1>
+  </div>
+  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain" data-active="" data-toggle=":ui-graphics/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="save-layer.html"><span class="token function">saveLayer</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">bounds<span class="token operator">: </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-rect/index.html">Rect</a><span class="token punctuation">, </span></span><span class="parameter ">paint<span class="token operator">: </span><a href="../-paint/index.html">Paint</a></span></span><span class="token punctuation">)</span></div><p class="paragraph">Saves a copy of the current transform and clip on the save stack, and then creates a new group which subsequent calls will become a part of. When the save stack is later popped, the group will be flattened into a layer and have the given <code class="lang-kotlin">paint</code>'s <a href="../-paint/color-filter.html">Paint.colorFilter</a> and <a href="../-paint/blend-mode.html">Paint.blendMode</a> applied.</p><p class="paragraph">This lets you create composite effects, for example making a group of drawing commands semi-transparent. Without using <a href="save-layer.html">saveLayer</a>, each part of the group would be painted individually, so where they overlap would be darker than where they do not. By using <a href="save-layer.html">saveLayer</a> to group them together, they can be drawn with an opaque color at first, and then the entire group can be made transparent using the <a href="save-layer.html">saveLayer</a>'s paint.</p><p class="paragraph">Call <a href="restore.html">restore</a> to pop the save stack and apply the paint to the group.</p><h2 class="">Using saveLayer with clips</h2><p class="paragraph">When a rectangular clip operation (from <a href="clip-rect.html">clipRect</a>) is not axis-aligned with the raster buffer, or when the clip operation is not rectalinear (e.g. because it is a rounded rectangle clip created by <a href="clip-path.html">clipPath</a>, the edge of the clip needs to be anti-aliased.</p><p class="paragraph">If two draw calls overlap at the edge of such a clipped region, without using <a href="save-layer.html">saveLayer</a>, the first drawing will be anti-aliased with the background first, and then the second will be anti-aliased with the result of blending the first drawing and the background. On the other hand, if <a href="save-layer.html">saveLayer</a> is used immediately after establishing the clip, the second drawing will cover the first in the layer, and thus the second alone will be anti-aliased with the background when the layer is clipped and composited (when <a href="restore.html">restore</a> is called).</p><p class="paragraph">(Incidentally, rather than using <a href="clip-path.html">clipPath</a> with a rounded rectangle defined in a path to draw rounded rectangles like this, prefer the <a href="draw-round-rect.html">drawRoundRect</a> method.</p><h2 class="">Performance considerations</h2><p class="paragraph">Generally speaking, <a href="save-layer.html">saveLayer</a> is relatively expensive.</p><p class="paragraph">There are a several different hardware architectures for GPUs (graphics processing units, the hardware that handles graphics), but most of them involve batching commands and reordering them for performance. When layers are used, they cause the rendering pipeline to have to switch render target (from one layer to another). Render target switches can flush the GPU's command buffer, which typically means that optimizations that one could get with larger batching are lost. Render target switches also generate a lot of memory churn because the GPU needs to copy out the current frame buffer contents from the part of memory that's optimized for writing, and then needs to copy it back in once the previous render target (layer) is restored.</p><p class="paragraph">See also:</p><ul><li><p class="paragraph"><a href="save.html">save</a>, which saves the current state, but does not create a new layer for subsequent commands.</p></li><li><p class="paragraph"><a href="../-blend-mode/index.html">BlendMode</a>, which discusses the use of <a href="../-paint/blend-mode.html">Paint.blendMode</a> with <a href="save-layer.html">saveLayer</a>.</p></li></ul></div>  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

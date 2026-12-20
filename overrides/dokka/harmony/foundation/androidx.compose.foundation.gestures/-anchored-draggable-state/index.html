@@ -1,0 +1,505 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>AnchoredDraggableState</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":foundation/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":foundation/commonMain" data-filter=":foundation/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.foundation:foundation::androidx.compose.foundation.gestures/AnchoredDraggableState///PointingToDeclaration//155949458">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.foundation:foundation</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.foundation.gestures</a><span class="delimiter">/</span><span class="current">AnchoredDraggableState</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Anchored</span><wbr><span>Draggable</span><wbr><span><span>State</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">class </span><a href="index.html">AnchoredDraggableState</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">initialValue<span class="token operator">: </span><a href="index.html">T</a></span></span><span class="token punctuation">)</span></div><p class="paragraph">State of the <a href="../anchored-draggable.html">anchoredDraggable</a> modifier. Use the constructor overload with anchors if the anchors are defined in composition, or update the anchors using <a href="update-anchors.html">updateAnchors</a>.</p><p class="paragraph">This contains necessary information about any ongoing drag or animation and provides methods to change the state either immediately or by starting an animation.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>initial</span><wbr><span><span>Value</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The initial value of the state.</p></div></div></div></div></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="1576462074%2FConstructors%2F155949458" anchor-label="AnchoredDraggableState" id="1576462074%2FConstructors%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-anchored-draggable-state.html"><span>Anchored</span><wbr><span>Draggable</span><wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1576462074%2FConstructors%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">initialValue<span class="token operator">: </span><a href="index.html">T</a></span></span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">initialValue<span class="token operator">: </span><a href="index.html">T</a><span class="token punctuation">, </span></span><span class="parameter ">anchors<span class="token operator">: </span><a href="../-draggable-anchors/index.html">DraggableAnchors</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Construct an <a href="index.html">AnchoredDraggableState</a> instance with anchors.</p></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">initialValue<span class="token operator">: </span><a href="index.html">T</a><span class="token punctuation">, </span></span><span class="parameter ">confirmValueChange<span class="token operator">: </span><span class="token punctuation">(</span>newValue<span class="token operator">: </span><a href="index.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Construct an <a href="index.html">AnchoredDraggableState</a> instance with anchors.</p></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">initialValue<span class="token operator">: </span><a href="index.html">T</a><span class="token punctuation">, </span></span><span class="parameter ">anchors<span class="token operator">: </span><a href="../-draggable-anchors/index.html">DraggableAnchors</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">confirmValueChange<span class="token operator">: </span><span class="token punctuation">(</span>newValue<span class="token operator">: </span><a href="index.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span>{ true }</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Construct an <a href="index.html">AnchoredDraggableState</a> instance with anchors.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="1644272144%2FClasslikes%2F155949458" anchor-label="Companion" id="1644272144%2FClasslikes%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-companion/index.html"><span><span>Companion</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1644272144%2FClasslikes%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-1220014805%2FProperties%2F155949458" anchor-label="anchors" id="-1220014805%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="anchors.html"><span><span>anchors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1220014805%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="anchors.html">anchors</a><span class="token operator">: </span><a href="../-draggable-anchors/index.html">DraggableAnchors</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token operator">&gt;</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="166478521%2FProperties%2F155949458" anchor-label="currentValue" id="166478521%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="current-value.html"><span>current</span><wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="166478521%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="current-value.html">currentValue</a><span class="token operator">: </span><a href="index.html">T</a></div><div class="brief "><p class="paragraph">The current value of the <a href="index.html">AnchoredDraggableState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1177888780%2FProperties%2F155949458" anchor-label="decayAnimationSpec" id="1177888780%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="decay-animation-spec.html"><span>decay</span><wbr><span>Animation</span><wbr><span><span>Spec</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1177888780%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">lateinit </span><span class="token keyword">var </span><a href="decay-animation-spec.html"><strike>decayAnimationSpec</strike></a><span class="token operator">: </span><a href="../../../animation-core/androidx.compose.animation.core/-decay-animation-spec/index.html">DecayAnimationSpec</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator">&gt;</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-336005908%2FProperties%2F155949458" anchor-label="isAnimationRunning" id="-336005908%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-animation-running.html"><span>is</span><wbr><span>Animation</span><wbr><span><span>Running</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-336005908%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="is-animation-running.html">isAnimationRunning</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Whether an animation is currently in progress.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="856748286%2FProperties%2F155949458" anchor-label="lastVelocity" id="856748286%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="last-velocity.html"><span>last</span><wbr><span><span>Velocity</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="856748286%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="last-velocity.html">lastVelocity</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">The velocity of the last known animation. Gets reset to 0f when an animation completes successfully, but does not get reset when an animation gets interrupted. You can use this value to provide smooth reconciliation behavior when re-targeting an animation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-835497730%2FProperties%2F155949458" anchor-label="offset" id="-835497730%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="offset.html"><span><span>offset</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-835497730%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../runtime-annotation/androidx.compose.runtime.annotation/-frequently-changing-value/index.html"><span class="token annotation builtin">FrequentlyChangingValue</span></a></div></div><span class="token keyword">var </span><a href="offset.html">offset</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">The current offset, or <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/-companion/-na-n.html">Float.NaN</a> if it has not been initialized yet.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1258866596%2FProperties%2F155949458" anchor-label="progress" id="1258866596%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="progress.html"><span><span>progress</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1258866596%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../runtime-annotation/androidx.compose.runtime.annotation/-frequently-changing-value/index.html"><span class="token annotation builtin">FrequentlyChangingValue</span></a></div><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../annotation/androidx.annotation/-float-range/index.html"><span class="token annotation builtin">FloatRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0.0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">1.0</span></span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">val </span><a href="progress.html"><strike>progress</strike></a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">The fraction of the progress going from <a href="settled-value.html">settledValue</a> to <a href="target-value.html">targetValue</a>, within 0f..1f bounds, or 1f if the <a href="index.html">AnchoredDraggableState</a> is in a settled state.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1592894023%2FProperties%2F155949458" anchor-label="settledValue" id="-1592894023%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="settled-value.html"><span>settled</span><wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1592894023%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="settled-value.html">settledValue</a><span class="token operator">: </span><a href="index.html">T</a></div><div class="brief "><p class="paragraph">The value the <a href="index.html">AnchoredDraggableState</a> is currently settled at.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2143845196%2FProperties%2F155949458" anchor-label="snapAnimationSpec" id="-2143845196%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="snap-animation-spec.html"><span>snap</span><wbr><span>Animation</span><wbr><span><span>Spec</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2143845196%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">lateinit </span><span class="token keyword">var </span><a href="snap-animation-spec.html"><strike>snapAnimationSpec</strike></a><span class="token operator">: </span><a href="../../../animation-core/androidx.compose.animation.core/-animation-spec/index.html">AnimationSpec</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator">&gt;</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1135829143%2FProperties%2F155949458" anchor-label="targetValue" id="-1135829143%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="target-value.html"><span>target</span><wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1135829143%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="target-value.html">targetValue</a><span class="token operator">: </span><a href="index.html">T</a></div><div class="brief "><p class="paragraph">The target value. This is the closest value to the current offset. If no interactions like animations or drags are in progress, this will be the current value.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="151199794%2FFunctions%2F155949458" anchor-label="anchoredDrag" id="151199794%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="anchored-drag.html"><span>anchored</span><wbr><span><span>Drag</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="151199794%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="anchored-drag.html"><span class="token function">anchoredDrag</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">dragPriority<span class="token operator">: </span><a href="../../androidx.compose.foundation/-mutate-priority/index.html">MutatePriority</a><span class="token operator"> = </span>MutatePriority.Default<span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><span class="token keyword">suspend </span><a href="../-anchored-drag-scope/index.html">AnchoredDragScope</a><span class="token punctuation">.</span><span class="token punctuation">(</span>anchors<span class="token operator">: </span><a href="../-draggable-anchors/index.html">DraggableAnchors</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Call this function to take control of drag logic and perform anchored drag with the latest anchors.</p></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="anchored-drag.html"><span class="token function">anchoredDrag</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">targetValue<span class="token operator">: </span><a href="index.html">T</a><span class="token punctuation">, </span></span><span class="parameter ">dragPriority<span class="token operator">: </span><a href="../../androidx.compose.foundation/-mutate-priority/index.html">MutatePriority</a><span class="token operator"> = </span>MutatePriority.Default<span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><span class="token keyword">suspend </span><a href="../-anchored-drag-scope/index.html">AnchoredDragScope</a><span class="token punctuation">.</span><span class="token punctuation">(</span>anchor<span class="token operator">: </span><a href="../-draggable-anchors/index.html">DraggableAnchors</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">, </span>targetValue<span class="token operator">: </span><a href="index.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Call this function to take control of drag logic and perform anchored drag with the latest anchors and target.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2121791644%2FFunctions%2F155949458" anchor-label="animateTo" id="2121791644%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../animate-to.html"><span>animate</span><wbr><span><span>To</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2121791644%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../animate-to.html">T</a><span class="token operator">&gt; </span><a href="index.html">AnchoredDraggableState</a><span class="token operator">&lt;</span><a href="../animate-to.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../animate-to.html"><span class="token function">animateTo</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">targetValue<span class="token operator">: </span><a href="../animate-to.html">T</a><span class="token punctuation">, </span></span><span class="parameter ">animationSpec<span class="token operator">: </span><a href="../../../animation-core/androidx.compose.animation.core/-animation-spec/index.html">AnimationSpec</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator">&gt;</span><span class="token operator"> = </span>if (usePreModifierChangeBehavior) {
+            @Suppress("DEPRECATION") this.snapAnimationSpec
+        } else AnchoredDraggableDefaults.SnapAnimationSpec</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Animate to a <a href="../animate-to.html">targetValue</a>. If the <a href="../animate-to.html">targetValue</a> is not in the set of anchors, the <a href="current-value.html">AnchoredDraggableState.currentValue</a> will be updated to the <a href="../animate-to.html">targetValue</a> without updating the offset.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="155712393%2FFunctions%2F155949458" anchor-label="animateToWithDecay" id="155712393%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../animate-to-with-decay.html"><span>animate</span><wbr><span>To</span><wbr><span>With</span><wbr><span><span>Decay</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="155712393%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../animate-to-with-decay.html">T</a><span class="token operator">&gt; </span><a href="index.html">AnchoredDraggableState</a><span class="token operator">&lt;</span><a href="../animate-to-with-decay.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../animate-to-with-decay.html"><span class="token function">animateToWithDecay</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">targetValue<span class="token operator">: </span><a href="../animate-to-with-decay.html">T</a><span class="token punctuation">, </span></span><span class="parameter ">velocity<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">snapAnimationSpec<span class="token operator">: </span><a href="../../../animation-core/androidx.compose.animation.core/-animation-spec/index.html">AnimationSpec</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator">&gt;</span><span class="token operator"> = </span>if (usePreModifierChangeBehavior) {
+            @Suppress("DEPRECATION") this.snapAnimationSpec
+        } else AnchoredDraggableDefaults.SnapAnimationSpec<span class="token punctuation">, </span></span><span class="parameter ">decayAnimationSpec<span class="token operator">: </span><a href="../../../animation-core/androidx.compose.animation.core/-decay-animation-spec/index.html">DecayAnimationSpec</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator">&gt;</span><span class="token operator"> = </span>if (usePreModifierChangeBehavior) {
+            @Suppress("DEPRECATION") this.decayAnimationSpec
+        } else AnchoredDraggableDefaults.DecayAnimationSpec</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Attempt to animate using decay Animation to a <a href="../animate-to-with-decay.html">targetValue</a>. If the <a href="../animate-to-with-decay.html">velocity</a> is high enough to get to the target offset, we'll use <a href="../animate-to-with-decay.html">decayAnimationSpec</a> to get to that offset and return the consumed velocity. If the <a href="../animate-to-with-decay.html">velocity</a> is not high enough, we'll use <a href="../animate-to-with-decay.html">snapAnimationSpec</a> to reach the target offset.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1119676296%2FFunctions%2F155949458" anchor-label="dispatchRawDelta" id="-1119676296%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="dispatch-raw-delta.html"><span>dispatch</span><wbr><span>Raw</span><wbr><span><span>Delta</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1119676296%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="dispatch-raw-delta.html"><span class="token function">dispatchRawDelta</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">delta<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Drag by the <a href="dispatch-raw-delta.html">delta</a>, coerce it in the bounds and dispatch it to the <a href="index.html">AnchoredDraggableState</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1610551673%2FFunctions%2F155949458" anchor-label="progress" id="1610551673%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="progress.html"><span><span>progress</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1610551673%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime.annotation/-frequently-changing-value/index.html"><span class="token annotation builtin">FrequentlyChangingValue</span></a></div><div class="block"><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-float-range/index.html"><span class="token annotation builtin">FloatRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0.0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">1.0</span></span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">fun </span><a href="progress.html"><span class="token function">progress</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">from<span class="token operator">: </span><a href="index.html">T</a><span class="token punctuation">, </span></span><span class="parameter ">to<span class="token operator">: </span><a href="index.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">The fraction of the offset between <a href="progress.html">from</a> and <a href="progress.html">to</a>, as a fraction between 0f..1f, or 1f if <a href="progress.html">from</a> is equal to <a href="progress.html">to</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1426080625%2FFunctions%2F155949458" anchor-label="requireOffset" id="1426080625%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="require-offset.html"><span>require</span><wbr><span><span>Offset</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1426080625%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime.annotation/-frequently-changing-value/index.html"><span class="token annotation builtin">FrequentlyChangingValue</span></a></div></div><span class="token keyword">fun </span><a href="require-offset.html"><span class="token function">requireOffset</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Require the current offset.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1903672139%2FFunctions%2F155949458" anchor-label="settle" id="-1903672139%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="settle.html"><span><span>settle</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1903672139%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="settle.html"><span class="token function">settle</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">animationSpec<span class="token operator">: </span><a href="../../../animation-core/androidx.compose.animation.core/-animation-spec/index.html">AnimationSpec</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Find the closest anchor and settle at it with the given <a href="settle.html">animationSpec</a>.</p></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="settle.html"><span class="token function"><strike>settle</strike></span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">velocity<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Find the closest anchor, taking into account the velocityThreshold and positionalThreshold, and settle at it with an animation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1356280824%2FFunctions%2F155949458" anchor-label="snapTo" id="1356280824%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../snap-to.html"><span>snap</span><wbr><span><span>To</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1356280824%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../snap-to.html">T</a><span class="token operator">&gt; </span><a href="index.html">AnchoredDraggableState</a><span class="token operator">&lt;</span><a href="../snap-to.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../snap-to.html"><span class="token function">snapTo</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">targetValue<span class="token operator">: </span><a href="../snap-to.html">T</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Snap to a <a href="../snap-to.html">targetValue</a> without any animation. If the <a href="../snap-to.html">targetValue</a> is not in the set of anchors, the <a href="current-value.html">AnchoredDraggableState.currentValue</a> will be updated to the <a href="../snap-to.html">targetValue</a> without updating the offset.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1644841446%2FFunctions%2F155949458" anchor-label="updateAnchors" id="-1644841446%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="update-anchors.html"><span>update</span><wbr><span><span>Anchors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1644841446%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="update-anchors.html"><span class="token function">updateAnchors</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">newAnchors<span class="token operator">: </span><a href="../-draggable-anchors/index.html">DraggableAnchors</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">newTarget<span class="token operator">: </span><a href="index.html">T</a><span class="token operator"> = </span>if (!offset.isNaN()) {
+                newAnchors.closestAnchor(offset) ?: targetValue
+            } else targetValue</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Update the anchors. If there is no ongoing <a href="anchored-drag.html">anchoredDrag</a> operation, snap to the <a href="update-anchors.html">newTarget</a>, otherwise restart the ongoing <a href="anchored-drag.html">anchoredDrag</a> operation (e.g. an animation) with the new anchors.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

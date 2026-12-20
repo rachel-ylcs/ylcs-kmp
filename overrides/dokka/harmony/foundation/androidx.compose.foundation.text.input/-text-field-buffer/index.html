@@ -1,0 +1,629 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>TextFieldBuffer</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":foundation/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":foundation/commonMain" data-filter=":foundation/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.foundation:foundation::androidx.compose.foundation.text.input/TextFieldBuffer///PointingToDeclaration//155949458">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.foundation:foundation</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.foundation.text.input</a><span class="delimiter">/</span><span class="current">TextFieldBuffer</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Text</span><wbr><span>Field</span><wbr><span><span>Buffer</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">TextFieldBuffer</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/-appendable/index.html">Appendable</a></div><p class="paragraph">A text buffer that can be edited, similar to <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/-string-builder/index.html">StringBuilder</a>.</p><p class="paragraph">This class provides methods for changing the text, such as:</p><ul><li><p class="paragraph"><a href="replace.html">replace</a></p></li><li><p class="paragraph"><a href="append.html">append</a></p></li><li><p class="paragraph"><a href="../insert.html">insert</a></p></li><li><p class="paragraph"><a href="../delete.html">delete</a></p></li></ul><p class="paragraph">This class also stores and tracks the cursor position or selection range. The cursor position is just a selection range with zero length. The cursor and selection can be changed using methods such as:</p><ul><li><p class="paragraph"><a href="place-cursor-after-char-at.html">placeCursorAfterCharAt</a></p></li><li><p class="paragraph"><a href="place-cursor-before-char-at.html">placeCursorBeforeCharAt</a></p></li><li><p class="paragraph"><a href="../place-cursor-at-end.html">placeCursorAtEnd</a></p></li><li><p class="paragraph"><a href="../select-all.html">selectAll</a></p></li></ul><p class="paragraph">To get one of these, and for usage samples, see <a href="../-text-field-state/edit.html">TextFieldState.edit</a>. Every change to the buffer is tracked in a <a href="-change-list/index.html">ChangeList</a> which you can access via the <a href="changes.html">changes</a> property.</p></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="299813750%2FClasslikes%2F155949458" anchor-label="ChangeList" id="299813750%2FClasslikes%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-change-list/index.html"><span>Change</span><wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="299813750%2FClasslikes%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-change-list/index.html">ChangeList</a></div><div class="brief "><p class="paragraph">The ordered list of non-overlapping and discontinuous changes performed on a <a href="index.html">TextFieldBuffer</a> during the current <a href="../-text-field-state/edit.html">edit</a> or <a href="../-input-transformation/transform-input.html">filter</a> operation. Changes are listed in the order they appear in the text, not the order in which they were made. Overlapping changes are represented as a single change.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-819009240%2FProperties%2F155949458" anchor-label="changes" id="-819009240%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="changes.html"><span><span>changes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-819009240%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="changes.html">changes</a><span class="token operator">: </span><a href="-change-list/index.html">TextFieldBuffer.ChangeList</a></div><div class="brief "><p class="paragraph">The <a href="-change-list/index.html">ChangeList</a> represents the changes made to this <a href="index.html">TextFieldBuffer</a> and is inherently mutable. This means that the returned <a href="-change-list/index.html">ChangeList</a> always reflects the complete list of changes made to this <a href="index.html">TextFieldBuffer</a> at any given time, even those made after reading this property.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1637814323%2FProperties%2F155949458" anchor-label="expandPolicy" id="1637814323%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="expand-policy.html"><span>expand</span><wbr><span><span>Policy</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1637814323%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="../-tracked-range/index.html">TrackedRange</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="expand-policy.html">expandPolicy</a><span class="token operator">: </span><a href="../-expand-policy/index.html">ExpandPolicy</a></div><div class="brief "><p class="paragraph">The <a href="../-expand-policy/index.html">ExpandPolicy</a> defining how the style range expands when text is inserted at its boundaries.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="611297757%2FProperties%2F155949458" anchor-label="hasSelection" id="611297757%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="has-selection.html"><span>has</span><wbr><span><span>Selection</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="611297757%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-name/index.html"><span class="token annotation builtin">JvmName</span></a><span class="token punctuation">(</span><span>name<span class="token operator"> = </span><span class="breakable-word"><span class="token string">"hasSelection"</span></span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">val </span><a href="has-selection.html">hasSelection</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True if the selection range has non-zero length. If this is false, then the selection represents the cursor.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1012734665%2FProperties%2F155949458" anchor-label="isValid" id="1012734665%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-valid.html"><span>is</span><wbr><span><span>Valid</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1012734665%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../-tracked-range/index.html">TrackedRange</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="is-valid.html">isValid</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Whether this <a href="../-tracked-range/index.html">TrackedRange</a> is still valid in the buffer.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="664022793%2FProperties%2F155949458" anchor-label="length" id="664022793%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="length.html"><span><span>length</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="664022793%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="length.html">length</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">The number of characters in the text field.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2072020656%2FProperties%2F155949458" anchor-label="originalSelection" id="2072020656%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="original-selection.html"><span>original</span><wbr><span><span>Selection</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2072020656%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="original-selection.html">originalSelection</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-range/index.html">TextRange</a></div><div class="brief "><p class="paragraph">Original selection before the changes. Calling <a href="revert-all-changes.html">revertAllChanges</a> will set the selection to this value.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="68958417%2FProperties%2F155949458" anchor-label="originalText" id="68958417%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="original-text.html"><span>original</span><wbr><span><span>Text</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="68958417%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="original-text.html">originalText</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a></div><div class="brief "><p class="paragraph">Original text content of the buffer before any changes were applied. Calling <a href="revert-all-changes.html">revertAllChanges</a> will set the contents of this buffer to this value.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-309923493%2FProperties%2F155949458" anchor-label="paragraphStyle" id="-309923493%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="paragraph-style.html"><span>paragraph</span><wbr><span><span>Style</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-309923493%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="../-tracked-range/index.html">TrackedRange</a><span class="token operator">&lt;</span><a href="../../../ui-text/androidx.compose.ui.text/-paragraph-style/index.html">ParagraphStyle</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="paragraph-style.html">paragraphStyle</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-paragraph-style/index.html">ParagraphStyle</a></div><div class="brief "><p class="paragraph">The <a href="../../../ui-text/androidx.compose.ui.text/-paragraph-style/index.html">ParagraphStyle</a> object associated with this <a href="../-tracked-range/index.html">TrackedRange</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-215653633%2FProperties%2F155949458" anchor-label="selection" id="-215653633%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="selection.html"><span><span>selection</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-215653633%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="selection.html">selection</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-range/index.html">TextRange</a></div><div class="brief "><p class="paragraph">The selected range of characters.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="765840057%2FProperties%2F155949458" anchor-label="spanStyle" id="765840057%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="span-style.html"><span>span</span><wbr><span><span>Style</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="765840057%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="../-tracked-range/index.html">TrackedRange</a><span class="token operator">&lt;</span><a href="../../../ui-text/androidx.compose.ui.text/-span-style/index.html">SpanStyle</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="span-style.html">spanStyle</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-span-style/index.html">SpanStyle</a></div><div class="brief "><p class="paragraph">The <a href="../../../ui-text/androidx.compose.ui.text/-span-style/index.html">SpanStyle</a> object associated with this <a href="../-tracked-range/index.html">TrackedRange</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1830300565%2FProperties%2F155949458" anchor-label="textRange" id="-1830300565%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="text-range.html"><span>text</span><wbr><span><span>Range</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1830300565%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="../-tracked-range/index.html">TrackedRange</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="text-range.html">textRange</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-range/index.html">TextRange</a></div><div class="brief "><p class="paragraph">The <a href="../../../ui-text/androidx.compose.ui.text/-text-range/index.html">TextRange</a> of this style. This range will reflect the up-to-date style range as the text is edited.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="1796883338%2FFunctions%2F155949458" anchor-label="addStyle" id="1796883338%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="add-style.html"><span>add</span><wbr><span><span>Style</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1796883338%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="add-style.html"><span class="token function">addStyle</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">paragraphStyle<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-paragraph-style/index.html">ParagraphStyle</a><span class="token punctuation">, </span></span><span class="parameter ">range<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-range/index.html">TextRange</a><span class="token punctuation">, </span></span><span class="parameter ">expandPolicy<span class="token operator">: </span><a href="../-expand-policy/index.html">ExpandPolicy</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-tracked-range/index.html">TrackedRange</a><span class="token operator">&lt;</span><a href="../../../ui-text/androidx.compose.ui.text/-paragraph-style/index.html">ParagraphStyle</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Adds the given <a href="add-style.html">paragraphStyle</a> to the text within the <a href="add-style.html">range</a> on this buffer.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="add-style.html"><span class="token function">addStyle</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">paragraphStyle<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-paragraph-style/index.html">ParagraphStyle</a><span class="token punctuation">, </span></span><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adds the given <a href="add-style.html">paragraphStyle</a> to the text between <a href="add-style.html">start</a> and <a href="add-style.html">end</a> on this buffer.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="add-style.html"><span class="token function">addStyle</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">spanStyle<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-span-style/index.html">SpanStyle</a><span class="token punctuation">, </span></span><span class="parameter ">range<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-range/index.html">TextRange</a><span class="token punctuation">, </span></span><span class="parameter ">expandPolicy<span class="token operator">: </span><a href="../-expand-policy/index.html">ExpandPolicy</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-tracked-range/index.html">TrackedRange</a><span class="token operator">&lt;</span><a href="../../../ui-text/androidx.compose.ui.text/-span-style/index.html">SpanStyle</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Adds the given <a href="add-style.html">spanStyle</a> to the text within the <a href="add-style.html">range</a> on this buffer.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="add-style.html"><span class="token function">addStyle</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">spanStyle<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-span-style/index.html">SpanStyle</a><span class="token punctuation">, </span></span><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adds the given <a href="add-style.html">spanStyle</a> to the text between <a href="add-style.html">start</a> and <a href="add-style.html">end</a> on this buffer.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1991745318%2FFunctions%2F155949458" anchor-label="append" id="1991745318%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="append.html"><span><span>append</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1991745318%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="append.html"><span class="token function">append</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">char<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/-appendable/index.html">Appendable</a></div><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="append.html"><span class="token function">append</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">text<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/-appendable/index.html">Appendable</a></div><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="append.html"><span class="token function">append</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">text<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/-appendable/index.html">Appendable</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="753780422%2FFunctions%2F155949458" anchor-label="asCharSequence" id="753780422%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="as-char-sequence.html"><span>as</span><wbr><span>Char</span><wbr><span><span>Sequence</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="753780422%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="as-char-sequence.html"><span class="token function">asCharSequence</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a></div><div class="brief "><p class="paragraph">Returns a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a> backed by this buffer. Any subsequent changes to this buffer will be visible in the returned sequence as well.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1280683844%2FFunctions%2F155949458" anchor-label="charAt" id="1280683844%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="char-at.html"><span>char</span><wbr><span><span>At</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1280683844%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="char-at.html"><span class="token function">charAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a></div><div class="brief "><p class="paragraph">Returns the <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a> at <a href="char-at.html">index</a> in this buffer.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1196631794%2FFunctions%2F155949458" anchor-label="delete" id="-1196631794%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../delete.html"><span><span>delete</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1196631794%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="index.html">TextFieldBuffer</a><span class="token punctuation">.</span><a href="../delete.html"><span class="token function">delete</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Delete the text between <a href="../delete.html">start</a> (inclusive) and <a href="../delete.html">end</a> (exclusive). Pass 0 as <a href="../delete.html">start</a> and <a href="length.html">TextFieldBuffer.length</a> as <a href="../delete.html">end</a> to delete everything in this buffer.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-744489523%2FFunctions%2F155949458" anchor-label="getParagraphStyles" id="-744489523%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-paragraph-styles.html"><span>get</span><wbr><span>Paragraph</span><wbr><span><span>Styles</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-744489523%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-paragraph-styles.html"><span class="token function">getParagraphStyles</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">range<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-range/index.html">TextRange</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-tracked-range/index.html">TrackedRange</a><span class="token operator">&lt;</span><a href="../../../ui-text/androidx.compose.ui.text/-paragraph-style/index.html">ParagraphStyle</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns the <a href="../../../ui-text/androidx.compose.ui.text/-paragraph-style/index.html">ParagraphStyle</a>s that intersect with the given <a href="get-paragraph-styles.html">range</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2036217183%2FFunctions%2F155949458" anchor-label="getSpanStyles" id="-2036217183%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-span-styles.html"><span>get</span><wbr><span>Span</span><wbr><span><span>Styles</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2036217183%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-span-styles.html"><span class="token function">getSpanStyles</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">range<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-range/index.html">TextRange</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-tracked-range/index.html">TrackedRange</a><span class="token operator">&lt;</span><a href="../../../ui-text/androidx.compose.ui.text/-span-style/index.html">SpanStyle</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns the <a href="../../../ui-text/androidx.compose.ui.text/-span-style/index.html">SpanStyle</a>s that intersect with the given <a href="get-span-styles.html">range</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-929858874%2FFunctions%2F155949458" anchor-label="insert" id="-929858874%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../insert.html"><span><span>insert</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-929858874%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="index.html">TextFieldBuffer</a><span class="token punctuation">.</span><a href="../insert.html"><span class="token function">insert</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">text<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Insert <a href="../insert.html">text</a> at the given <a href="../insert.html">index</a> in this value. Pass 0 to insert <a href="../insert.html">text</a> at the beginning of this buffer, and pass <a href="length.html">TextFieldBuffer.length</a> to insert <a href="../insert.html">text</a> at the end of this buffer.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1665027429%2FFunctions%2F155949458" anchor-label="placeCursorAfterCharAt" id="1665027429%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="place-cursor-after-char-at.html"><span>place</span><wbr><span>Cursor</span><wbr><span>After</span><wbr><span>Char</span><wbr><span><span>At</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1665027429%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="place-cursor-after-char-at.html"><span class="token function">placeCursorAfterCharAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Places the cursor after the character at the given index.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="946232209%2FFunctions%2F155949458" anchor-label="placeCursorAtEnd" id="946232209%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../place-cursor-at-end.html"><span>place</span><wbr><span>Cursor</span><wbr><span>At</span><wbr><span><span>End</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="946232209%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="index.html">TextFieldBuffer</a><span class="token punctuation">.</span><a href="../place-cursor-at-end.html"><span class="token function">placeCursorAtEnd</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Places the cursor at the end of the text.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1239228956%2FFunctions%2F155949458" anchor-label="placeCursorBeforeCharAt" id="-1239228956%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="place-cursor-before-char-at.html"><span>place</span><wbr><span>Cursor</span><wbr><span>Before</span><wbr><span>Char</span><wbr><span><span>At</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1239228956%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="place-cursor-before-char-at.html"><span class="token function">placeCursorBeforeCharAt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Places the cursor before the character at the given index.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-573086802%2FFunctions%2F155949458" anchor-label="removeStyle" id="-573086802%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="remove-style.html"><span>remove</span><wbr><span><span>Style</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-573086802%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="remove-style.html"><span class="token function">removeStyle</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">trackedRange<span class="token operator">: </span><a href="../-tracked-range/index.html">TrackedRange</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Removes the exact style represented by the given <a href="remove-style.html">trackedRange</a> from this buffer. This method only removes the specific style range tied to this <a href="../-tracked-range/index.html">TrackedRange</a> object. Since <a href="remove-style.html">trackedRange</a> uniquely identifies a style range, it does not remove other styles that happen to occupy the same text range.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1951823943%2FFunctions%2F155949458" anchor-label="replace" id="1951823943%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="replace.html"><span><span>replace</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1951823943%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="replace.html"><span class="token function">replace</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">text<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Replaces the text between <a href="replace.html">start</a> (inclusive) and <a href="replace.html">end</a> (exclusive) in this value with <a href="replace.html">text</a>, and records the change in <a href="changes.html">changes</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="577630345%2FFunctions%2F155949458" anchor-label="revertAllChanges" id="577630345%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="revert-all-changes.html"><span>revert</span><wbr><span>All</span><wbr><span><span>Changes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="577630345%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="revert-all-changes.html"><span class="token function">revertAllChanges</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Revert all changes made to this value since it was created.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1177256995%2FFunctions%2F155949458" anchor-label="selectAll" id="-1177256995%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../select-all.html"><span>select</span><wbr><span><span>All</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1177256995%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="index.html">TextFieldBuffer</a><span class="token punctuation">.</span><a href="../select-all.html"><span class="token function">selectAll</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Places the selection around all the text.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1125292605%2FFunctions%2F155949458" anchor-label="toString" id="-1125292605%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-string.html"><span>to</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1125292605%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="to-string.html"><span class="token function">toString</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="470211671%2FFunctions%2F155949458" anchor-label="transformInput" id="470211671%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-input-transformation/-companion/transform-input.html"><span>transform</span><wbr><span><span>Input</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="470211671%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="index.html">TextFieldBuffer</a><span class="token punctuation">.</span><a href="../-input-transformation/-companion/transform-input.html"><span class="token function">transformInput</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">The transform operation. For more information see the documentation on <a href="../-input-transformation/index.html">InputTransformation</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

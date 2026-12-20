@@ -1,0 +1,340 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>Snapshot</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":compose-runtime/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":compose-runtime/commonMain" data-filter=":compose-runtime/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="androidx.compose.runtime:runtime::androidx.compose.runtime.snapshots/Snapshot///PointingToDeclaration//364704106">
+  <div class="breadcrumbs"><a href="../../index.html">androidx.compose.runtime:runtime</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.runtime.snapshots</a><span class="delimiter">/</span><span class="current">Snapshot</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Snapshot</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">class </span><a href="index.html">Snapshot</a></div><p class="paragraph">A snapshot of the values return by mutable states and other state objects. All state object will have the same value in the snapshot as they had when the snapshot was created unless they are explicitly changed in the snapshot.</p><p class="paragraph">To enter a snapshot call <a href="enter.html">enter</a>. The snapshot is the current snapshot as returned by <a href="../../../compose-runtime/androidx.compose.runtime.snapshots/current-snapshot.html">currentSnapshot</a> until the control returns from the lambda (or until a nested <a href="enter.html">enter</a> is called). All state objects will return the values associated with this snapshot, locally in the thread, until <a href="enter.html">enter</a> returns. All other threads are unaffected.</p><p class="paragraph">Snapshots can be nested by calling <a href="take-nested-snapshot.html">takeNestedSnapshot</a>.</p><h4 class="tableheader">See also</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="-companion/take-snapshot.html"><span>take</span><wbr><span><span>Snapshot</span></span></a></div></span></div><div></div></div></div><div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="-companion/take-mutable-snapshot.html"><span>take</span><wbr><span>Mutable</span><wbr><span><span>Snapshot</span></span></a></div></span></div><div></div></div></div><div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../../androidx.compose.runtime/mutable-state-of.html"><span>mutable</span><wbr><span>State</span><wbr><span><span>Of</span></span></a></div></span></div><div></div></div></div><div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../../androidx.compose.runtime/mutable-state-list-of.html"><span>mutable</span><wbr><span>State</span><wbr><span>List</span><wbr><span><span>Of</span></span></a></div></span></div><div></div></div></div><div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../../androidx.compose.runtime/mutable-state-map-of.html"><span>mutable</span><wbr><span>State</span><wbr><span>Map</span><wbr><span><span>Of</span></span></a></div></span></div><div></div></div></div></div><h4 class="tableheader">Inheritors</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-mutable-snapshot/index.html">MutableSnapshot</a></div></span></div><div></div></div></div></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="764132088%2FClasslikes%2F364704106" anchor-label="Companion" id="764132088%2FClasslikes%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-companion/index.html"><span><span>Companion</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="764132088%2FClasslikes%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="239386510%2FProperties%2F364704106" anchor-label="id" id="239386510%2FProperties%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="id.html"><span><span>id</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="239386510%2FProperties%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">val </span><a href="id.html"><strike>id</strike></a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">The snapshot id of the snapshot. This is a unique number from a monotonically increasing value for each snapshot taken.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="747351847%2FProperties%2F364704106" anchor-label="readOnly" id="747351847%2FProperties%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="read-only.html"><span>read</span><wbr><span><span>Only</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="747351847%2FProperties%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="read-only.html">readOnly</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True if any change to a state object in this snapshot will throw.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="618092199%2FProperties%2F364704106" anchor-label="root" id="618092199%2FProperties%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="root.html"><span><span>root</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="618092199%2FProperties%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="root.html">root</a><span class="token operator">: </span><a href="index.html">Snapshot</a></div><div class="brief "><p class="paragraph">The root snapshot for this snapshot. For non-nested snapshots this is always <code class="lang-kotlin">this</code>. For nested snapshot it is the parent's <a href="root.html">root</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="75303722%2FProperties%2F364704106" anchor-label="snapshotId" id="75303722%2FProperties%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="snapshot-id.html"><span>snapshot</span><wbr><span><span>Id</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="75303722%2FProperties%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">var </span><a href="snapshot-id.html">snapshotId</a><span class="token operator">: </span><a href="../-snapshot-id/index.html">SnapshotId</a></div><div class="brief "><p class="paragraph">The snapshot id of the snapshot. This is a unique number from a monotonically increasing value for each snapshot taken.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-205377904%2FFunctions%2F364704106" anchor-label="asContextElement" id="-205377904%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../as-context-element.html"><span>as</span><wbr><span>Context</span><wbr><span><span>Element</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-205377904%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="index.html">Snapshot</a><span class="token punctuation">.</span><a href="../as-context-element.html"><span class="token function">asContextElement</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-snapshot-context-element/index.html">SnapshotContextElement</a></div><div class="brief "><p class="paragraph">Return a <a href="../-snapshot-context-element/index.html">SnapshotContextElement</a> that will <a href="enter.html">enter</a> this <a href="index.html">Snapshot</a> whenever the associated coroutine is resumed and leave this snapshot when it suspends. The snapshot still must be <a href="dispose.html">disposed</a> separately when it will no longer be used.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-302874254%2FFunctions%2F364704106" anchor-label="dispose" id="-302874254%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="dispose.html"><span><span>dispose</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-302874254%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="dispose.html"><span class="token function">dispose</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Dispose the snapshot. Neglecting to dispose a snapshot will result in difficult to diagnose memory leaks as it indirectly causes all state objects to maintain its value for the un-disposed snapshot.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1152709920%2FFunctions%2F364704106" anchor-label="enter" id="-1152709920%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="enter.html"><span><span>enter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1152709920%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="enter.html">T</a><span class="token operator">&gt; </span><a href="enter.html"><span class="token function">enter</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">block<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="enter.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="enter.html">T</a></div><div class="brief "><p class="paragraph">Enter the snapshot. In <a href="enter.html">block</a> all state objects have the value associated with this snapshot. The value of <a href="../../../compose-runtime/androidx.compose.runtime.snapshots/current-snapshot.html">currentSnapshot</a> will be this snapshot until this <a href="enter.html">block</a> returns or a nested call to <a href="enter.html">enter</a> is called. When <a href="enter.html">block</a> returns, the previous current snapshot is restored if there was one.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1294696971%2FFunctions%2F364704106" anchor-label="hasPendingChanges" id="1294696971%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="has-pending-changes.html"><span>has</span><wbr><span>Pending</span><wbr><span><span>Changes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1294696971%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="has-pending-changes.html"><span class="token function">hasPendingChanges</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Whether there are any pending changes in this snapshot. These changes are not visible until the snapshot is applied.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-640903546%2FFunctions%2F364704106" anchor-label="takeNestedSnapshot" id="-640903546%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="take-nested-snapshot.html"><span>take</span><wbr><span>Nested</span><wbr><span><span>Snapshot</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-640903546%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="take-nested-snapshot.html"><span class="token function">takeNestedSnapshot</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">readObserver<span class="token operator">: </span><span class="token punctuation">(</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">Snapshot</a></div><div class="brief "><p class="paragraph">Take a snapshot of the state values in this snapshot. The resulting <a href="index.html">Snapshot</a> is read-only. All nested snapshots need to be disposed by calling <a href="dispose.html">dispose</a> before resources associated with this snapshot can be collected. Nested snapshots are still valid after the parent has been disposed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="717789215%2FFunctions%2F364704106" anchor-label="unsafeEnter" id="717789215%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="unsafe-enter.html"><span>unsafe</span><wbr><span><span>Enter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="717789215%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="unsafe-enter.html"><span class="token function">unsafeEnter</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">Snapshot</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Enter the snapshot, returning the previous <a href="index.html">Snapshot</a> for leaving this snapshot later using <a href="unsafe-leave.html">unsafeLeave</a>. Prefer <a href="enter.html">enter</a> or <a href="../as-context-element.html">asContextElement</a> instead of using <a href="unsafe-enter.html">unsafeEnter</a> directly to prevent mismatched <a href="unsafe-enter.html">unsafeEnter</a>/<a href="unsafe-leave.html">unsafeLeave</a> calls.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1130390757%2FFunctions%2F364704106" anchor-label="unsafeLeave" id="-1130390757%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="unsafe-leave.html"><span>unsafe</span><wbr><span><span>Leave</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1130390757%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="unsafe-leave.html"><span class="token function">unsafeLeave</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">oldSnapshot<span class="token operator">: </span><a href="index.html">Snapshot</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Leave the snapshot, restoring the <a href="unsafe-leave.html">oldSnapshot</a> before returning. See <a href="unsafe-enter.html">unsafeEnter</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

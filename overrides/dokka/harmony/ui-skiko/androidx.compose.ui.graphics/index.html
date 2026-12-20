@@ -1,0 +1,508 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>androidx.compose.ui.graphics</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ui-skiko/nonAndroidMain">nonAndroid</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ui-skiko/nonAndroidMain" data-filter=":ui-skiko/nonAndroidMain">
+                                <span class="checkbox--icon"></span>
+                                nonAndroid
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="org.jetbrains.compose.ui:ui-skiko::androidx.compose.ui.graphics////PointingToDeclaration//-726818693">
+  <div class="breadcrumbs"><a href="../index.html">org.jetbrains.compose.ui:ui-skiko</a><span class="delimiter">/</span><span class="current">androidx.compose.ui.graphics</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button><button class="section-tab" data-togglable="PROPERTY,EXTENSION_PROPERTY">Properties</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-105810350%2FClasslikes%2F-726818693" anchor-label="SkiaCanvasHolder" id="-105810350%2FClasslikes%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-skia-canvas-holder/index.html"><span>Skia</span><wbr><span>Canvas</span><wbr><span><span>Holder</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-105810350%2FClasslikes%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-skia-canvas-holder/index.html">SkiaCanvasHolder</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">skiaCanvas<span class="token operator">: </span><a href="../../skiko/org.jetbrains.skia/-canvas/index.html">Canvas</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Holder class that is used to issue scoped calls to a <a href="../../ui-graphics/androidx.compose.ui.graphics/-canvas/index.html">Canvas</a> without having to allocate a SkiaBackedCanvas on each draw call.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1767192792%2FClasslikes%2F-726818693" anchor-label="SkiaGraphicsContext" id="-1767192792%2FClasslikes%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-skia-graphics-context/index.html"><span>Skia</span><wbr><span>Graphics</span><wbr><span><span>Context</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1767192792%2FClasslikes%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-skia-graphics-context/index.html">SkiaGraphicsContext</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">measureDrawBounds<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">snapshotCache<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">true</span></span></span><span class="token punctuation">)</span> : <a href="../../ui-graphics/androidx.compose.ui.graphics.platform/-platform-graphics-context/index.html">PlatformGraphicsContext</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="EXTENSION_PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-1717657516%2FProperties%2F-726818693" anchor-label="nativeCanvas" id="-1717657516%2FProperties%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="native-canvas.html"><span>native</span><wbr><span><span>Canvas</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1717657516%2FProperties%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-canvas/index.html">Canvas</a><span class="token punctuation">.</span><a href="native-canvas.html"><strike>nativeCanvas</strike></a><span class="token operator">: </span><a href="../../skiko/org.jetbrains.skia/-canvas/index.html">Canvas</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1186534509%2FProperties%2F-726818693" anchor-label="skiaCanvas" id="1186534509%2FProperties%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="skia-canvas.html"><span>skia</span><wbr><span><span>Canvas</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1186534509%2FProperties%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-canvas/index.html">Canvas</a><span class="token punctuation">.</span><a href="skia-canvas.html">skiaCanvas</a><span class="token operator">: </span><a href="../../skiko/org.jetbrains.skia/-canvas/index.html">Canvas</a></div><div class="brief "><p class="paragraph">Provides access to the underlying <a href="../../skiko/org.jetbrains.skia/-canvas/index.html">org.jetbrains.skia.Canvas</a> instance.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="704833103%2FProperties%2F-726818693" anchor-label="skiaImageFilter" id="704833103%2FProperties%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="skia-image-filter.html"><span>skia</span><wbr><span>Image</span><wbr><span><span>Filter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="704833103%2FProperties%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-render-effect/index.html">RenderEffect</a><span class="token punctuation">.</span><a href="skia-image-filter.html">skiaImageFilter</a><span class="token operator">: </span><a href="../../skiko/org.jetbrains.skia/-image-filter/index.html">ImageFilter</a></div><div class="brief "><p class="paragraph">Provides access to the underlying <a href="../../skiko/org.jetbrains.skia/-image-filter/index.html">org.jetbrains.skia.ImageFilter</a> instance.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-932568921%2FProperties%2F-726818693" anchor-label="skiaPaint" id="-932568921%2FProperties%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="skia-paint.html"><span>skia</span><wbr><span><span>Paint</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-932568921%2FProperties%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-paint/index.html">Paint</a><span class="token punctuation">.</span><a href="skia-paint.html">skiaPaint</a><span class="token operator">: </span><a href="../../skiko/org.jetbrains.skia/-paint/index.html">Paint</a></div><div class="brief "><p class="paragraph">Provides access to the underlying <a href="../../skiko/org.jetbrains.skia/-paint/index.html">org.jetbrains.skia.Paint</a> instance.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2108954361%2FProperties%2F-726818693" anchor-label="skiaShader" id="-2108954361%2FProperties%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="skia-shader.html"><span>skia</span><wbr><span><span>Shader</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2108954361%2FProperties%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-shader/index.html">Shader</a><span class="token punctuation">.</span><a href="skia-shader.html">skiaShader</a><span class="token operator">: </span><a href="../../skiko/org.jetbrains.skia/-shader/index.html">Shader</a></div><div class="brief "><p class="paragraph">Provides access to the underlying <a href="../../skiko/org.jetbrains.skia/-shader/index.html">org.jetbrains.skia.Shader</a> instance.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="EXTENSION_FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-31285785%2FFunctions%2F-726818693" anchor-label="asComposeCanvas" id="-31285785%2FFunctions%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="as-compose-canvas.html"><span>as</span><wbr><span>Compose</span><wbr><span><span>Canvas</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-31285785%2FFunctions%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../skiko/org.jetbrains.skia/-canvas/index.html">Canvas</a><span class="token punctuation">.</span><a href="as-compose-canvas.html"><span class="token function">asComposeCanvas</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-canvas/index.html">Canvas</a></div><div class="brief "><p class="paragraph">Convert the <a href="../../skiko/org.jetbrains.skia/-canvas/index.html">org.jetbrains.skia.Canvas</a> instance into a Compose-compatible Canvas</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1053292131%2FFunctions%2F-726818693" anchor-label="asComposeColorFilter" id="-1053292131%2FFunctions%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="as-compose-color-filter.html"><span>as</span><wbr><span>Compose</span><wbr><span>Color</span><wbr><span><span>Filter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1053292131%2FFunctions%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../skiko/org.jetbrains.skia/-color-filter/index.html">ColorFilter</a><span class="token punctuation">.</span><a href="as-compose-color-filter.html"><span class="token function">asComposeColorFilter</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-color-filter/index.html">ColorFilter</a></div><div class="brief "><p class="paragraph">Create a <a href="../../ui-graphics/androidx.compose.ui.graphics/-color-filter/index.html">ColorFilter</a> from the given <a href="../../skiko/org.jetbrains.skia/-color-filter/index.html">org.jetbrains.skia.ColorFilter</a> instance</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-795823400%2FFunctions%2F-726818693" anchor-label="asComposeImageBitmap" id="-795823400%2FFunctions%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="as-compose-image-bitmap.html"><span>as</span><wbr><span>Compose</span><wbr><span>Image</span><wbr><span><span>Bitmap</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-795823400%2FFunctions%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../skiko/org.jetbrains.skia/-bitmap/index.html">Bitmap</a><span class="token punctuation">.</span><a href="as-compose-image-bitmap.html"><span class="token function">asComposeImageBitmap</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-image-bitmap/index.html">ImageBitmap</a></div><div class="brief "><p class="paragraph">Create an <a href="../../ui-graphics/androidx.compose.ui.graphics/-image-bitmap/index.html">ImageBitmap</a> from the given <a href="../../skiko/org.jetbrains.skia/-bitmap/index.html">Bitmap</a>. Note this does not create a copy of the original <a href="../../skiko/org.jetbrains.skia/-bitmap/index.html">Bitmap</a> and changes to it will modify the returned <a href="../../ui-graphics/androidx.compose.ui.graphics/-image-bitmap/index.html">ImageBitmap</a></p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2134805763%2FFunctions%2F-726818693" anchor-label="asComposePaint" id="-2134805763%2FFunctions%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="as-compose-paint.html"><span>as</span><wbr><span>Compose</span><wbr><span><span>Paint</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2134805763%2FFunctions%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../skiko/org.jetbrains.skia/-paint/index.html">Paint</a><span class="token punctuation">.</span><a href="as-compose-paint.html"><span class="token function">asComposePaint</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-paint/index.html">Paint</a></div><div class="brief "><p class="paragraph">Convert the <a href="../../skiko/org.jetbrains.skia/-paint/index.html">org.jetbrains.skia.Paint</a> instance into a Compose-compatible Paint</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="944837057%2FFunctions%2F-726818693" anchor-label="asComposePath" id="944837057%2FFunctions%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="as-compose-path.html"><span>as</span><wbr><span>Compose</span><wbr><span><span>Path</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="944837057%2FFunctions%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../skiko/org.jetbrains.skia/-path/index.html">Path</a><span class="token punctuation">.</span><a href="as-compose-path.html"><span class="token function">asComposePath</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-path/index.html">Path</a></div><div class="brief "><p class="paragraph">Convert the <a href="../../skiko/org.jetbrains.skia/-path/index.html">org.jetbrains.skia.Path</a> instance into a Compose-compatible Path</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="641272127%2FFunctions%2F-726818693" anchor-label="asComposePathEffect" id="641272127%2FFunctions%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="as-compose-path-effect.html"><span>as</span><wbr><span>Compose</span><wbr><span>Path</span><wbr><span><span>Effect</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="641272127%2FFunctions%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../skiko/org.jetbrains.skia/-path-effect/index.html">PathEffect</a><span class="token punctuation">.</span><a href="as-compose-path-effect.html"><span class="token function">asComposePathEffect</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-path-effect/index.html">PathEffect</a></div><div class="brief "><p class="paragraph">Convert the <a href="../../skiko/org.jetbrains.skia/-path-effect/index.html">org.jetbrains.skia.PathEffect</a> instance into a Compose-compatible PathEffect</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../skiko/org.jetbrains.skia/-path-measure/index.html">PathMeasure</a><span class="token punctuation">.</span><a href="as-compose-path-effect.html"><span class="token function">asComposePathEffect</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-path-measure/index.html">PathMeasure</a></div><div class="brief "><p class="paragraph">Convert the <a href="../../skiko/org.jetbrains.skia/-path-measure/index.html">org.jetbrains.skia.PathMeasure</a> instance into a Compose-compatible PathMeasure</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-232987759%2FFunctions%2F-726818693" anchor-label="asComposeRenderEffect" id="-232987759%2FFunctions%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="as-compose-render-effect.html"><span>as</span><wbr><span>Compose</span><wbr><span>Render</span><wbr><span><span>Effect</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-232987759%2FFunctions%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../skiko/org.jetbrains.skia/-image-filter/index.html">ImageFilter</a><span class="token punctuation">.</span><a href="as-compose-render-effect.html"><span class="token function">asComposeRenderEffect</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-render-effect/index.html">RenderEffect</a></div><div class="brief "><p class="paragraph">Convert the <a href="../../skiko/org.jetbrains.skia/-image-filter/index.html">org.jetbrains.skia.ImageFilter</a> instance into a Compose-compatible <a href="../../ui-graphics/androidx.compose.ui.graphics/-render-effect/index.html">RenderEffect</a></p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-771363135%2FFunctions%2F-726818693" anchor-label="asComposeShader" id="-771363135%2FFunctions%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="as-compose-shader.html"><span>as</span><wbr><span>Compose</span><wbr><span><span>Shader</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-771363135%2FFunctions%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../skiko/org.jetbrains.skia/-shader/index.html">Shader</a><span class="token punctuation">.</span><a href="as-compose-shader.html"><span class="token function">asComposeShader</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-shader/index.html">Shader</a></div><div class="brief "><p class="paragraph">Convert the <a href="../../skiko/org.jetbrains.skia/-shader/index.html">org.jetbrains.skia.Shader</a> instance into a Compose-compatible Shader</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-510970040%2FFunctions%2F-726818693" anchor-label="asSkiaBitmap" id="-510970040%2FFunctions%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="as-skia-bitmap.html"><span>as</span><wbr><span>Skia</span><wbr><span><span>Bitmap</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-510970040%2FFunctions%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-image-bitmap/index.html">ImageBitmap</a><span class="token punctuation">.</span><a href="as-skia-bitmap.html"><span class="token function">asSkiaBitmap</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../skiko/org.jetbrains.skia/-bitmap/index.html">Bitmap</a></div><div class="brief "><p class="paragraph">Obtain a reference to the <a href="../../skiko/org.jetbrains.skia/-bitmap/index.html">org.jetbrains.skia.Bitmap</a></p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1897062745%2FFunctions%2F-726818693" anchor-label="asSkiaColorFilter" id="1897062745%2FFunctions%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="as-skia-color-filter.html"><span>as</span><wbr><span>Skia</span><wbr><span>Color</span><wbr><span><span>Filter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1897062745%2FFunctions%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-color-filter/index.html">ColorFilter</a><span class="token punctuation">.</span><a href="as-skia-color-filter.html"><span class="token function">asSkiaColorFilter</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../skiko/org.jetbrains.skia/-color-filter/index.html">ColorFilter</a></div><div class="brief "><p class="paragraph">Obtain a <a href="../../skiko/org.jetbrains.skia/-color-filter/index.html">org.jetbrains.skia.ColorFilter</a> instance from this <a href="../../ui-graphics/androidx.compose.ui.graphics/-color-filter/index.html">ColorFilter</a></p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1765188007%2FFunctions%2F-726818693" anchor-label="asSkiaPath" id="-1765188007%2FFunctions%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="as-skia-path.html"><span>as</span><wbr><span>Skia</span><wbr><span><span>Path</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1765188007%2FFunctions%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-path/index.html">Path</a><span class="token punctuation">.</span><a href="as-skia-path.html"><span class="token function">asSkiaPath</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../skiko/org.jetbrains.skia/-path/index.html">Path</a></div><div class="brief "><p class="paragraph">Obtain a reference to the underlying <a href="../../skiko/org.jetbrains.skia/-path/index.html">org.jetbrains.skia.Path</a> instance.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="302165563%2FFunctions%2F-726818693" anchor-label="asSkiaPathEffect" id="302165563%2FFunctions%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="as-skia-path-effect.html"><span>as</span><wbr><span>Skia</span><wbr><span>Path</span><wbr><span><span>Effect</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="302165563%2FFunctions%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-path-effect/index.html">PathEffect</a><span class="token punctuation">.</span><a href="as-skia-path-effect.html"><span class="token function">asSkiaPathEffect</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../skiko/org.jetbrains.skia/-path-effect/index.html">PathEffect</a></div><div class="brief "><p class="paragraph">Obtain a reference the underlying <a href="../../skiko/org.jetbrains.skia/-path-effect/index.html">org.jetbrains.skia.PathEffect</a> instance.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1200590617%2FFunctions%2F-726818693" anchor-label="asSkiaPathMeasure" id="1200590617%2FFunctions%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="as-skia-path-measure.html"><span>as</span><wbr><span>Skia</span><wbr><span>Path</span><wbr><span><span>Measure</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1200590617%2FFunctions%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-path-measure/index.html">PathMeasure</a><span class="token punctuation">.</span><a href="as-skia-path-measure.html"><span class="token function">asSkiaPathMeasure</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../skiko/org.jetbrains.skia/-path-measure/index.html">PathMeasure</a></div><div class="brief "><p class="paragraph">Obtain a reference the underlying <a href="../../skiko/org.jetbrains.skia/-path-measure/index.html">org.jetbrains.skia.PathMeasure</a> instance.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="992051052%2FFunctions%2F-726818693" anchor-label="materializeSkiaPath" id="992051052%2FFunctions%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="materialize-skia-path.html"><span>materialize</span><wbr><span>Skia</span><wbr><span><span>Path</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="992051052%2FFunctions%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-path/index.html">Path</a><span class="token punctuation">.</span><a href="materialize-skia-path.html"><span class="token function">materializeSkiaPath</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../skiko/org.jetbrains.skia/-path/index.html">Path</a></div><div class="brief "><p class="paragraph">Obtain a reference to the underlying <a href="../../skiko/org.jetbrains.skia/-path/index.html">org.jetbrains.skia.Path</a> instance without marking that native path as externally observed.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1481805691%2FFunctions%2F-726818693" anchor-label="toComposeImageBitmap" id="-1481805691%2FFunctions%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-compose-image-bitmap.html"><span>to</span><wbr><span>Compose</span><wbr><span>Image</span><wbr><span><span>Bitmap</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1481805691%2FFunctions%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../skiko/org.jetbrains.skia/-image/index.html">Image</a><span class="token punctuation">.</span><a href="to-compose-image-bitmap.html"><span class="token function">toComposeImageBitmap</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-image-bitmap/index.html">ImageBitmap</a></div><div class="brief "><p class="paragraph">Create an <a href="../../ui-graphics/androidx.compose.ui.graphics/-image-bitmap/index.html">ImageBitmap</a> from the given <a href="../../skiko/org.jetbrains.skia/-image/index.html">Image</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="684003926%2FFunctions%2F-726818693" anchor-label="toComposeRect" id="684003926%2FFunctions%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-compose-rect.html"><span>to</span><wbr><span>Compose</span><wbr><span><span>Rect</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="684003926%2FFunctions%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../skiko/org.jetbrains.skia/-rect/index.html">Rect</a><span class="token punctuation">.</span><a href="to-compose-rect.html"><span class="token function">toComposeRect</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui-geometry/androidx.compose.ui.geometry/-rect/index.html">Rect</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1312707687%2FFunctions%2F-726818693" anchor-label="toSkiaRect" id="-1312707687%2FFunctions%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-skia-rect.html"><span>to</span><wbr><span>Skia</span><wbr><span><span>Rect</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1312707687%2FFunctions%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../ui-geometry/androidx.compose.ui.geometry/-rect/index.html">Rect</a><span class="token punctuation">.</span><a href="to-skia-rect.html"><span class="token function">toSkiaRect</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../skiko/org.jetbrains.skia/-rect/index.html">Rect</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="515025413%2FFunctions%2F-726818693" anchor-label="toSkiaRRect" id="515025413%2FFunctions%2F-726818693" data-filterable-set=":ui-skiko/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-skiko/nonAndroidMain" data-filterable-set=":ui-skiko/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-skia-r-rect.html"><span>to</span><wbr><span>Skia</span><wbr><span><span>RRect</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="515025413%2FFunctions%2F-726818693"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-skiko/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../../ui-geometry/androidx.compose.ui.geometry/-round-rect/index.html">RoundRect</a><span class="token punctuation">.</span><a href="to-skia-r-rect.html"><span class="token function">toSkiaRRect</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../skiko/org.jetbrains.skia/-r-rect/index.html">RRect</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>MultiContentMeasurePolicy</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ui/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ui/commonMain" data-filter=":ui/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.ui:ui::androidx.compose.ui.layout/MultiContentMeasurePolicy///PointingToDeclaration//-56983821">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.ui:ui</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.ui.layout</a><span class="delimiter">/</span><span class="current">MultiContentMeasurePolicy</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Multi</span><wbr><span>Content</span><wbr><span>Measure</span><wbr><span><span>Policy</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><span class="token keyword">interface </span><a href="index.html">MultiContentMeasurePolicy</a></div><p class="paragraph">Defines the measure and layout behavior of a <a href="../-layout.html">Layout</a> overload which accepts a list of multiple composable content lambdas.</p><p class="paragraph">This interface is identical to <a href="../-measure-policy/index.html">MeasurePolicy</a>, but provides you with a list of lists of <a href="../-measurable/index.html">Measurable</a>s which allows to threat children put into different content lambdas differently. Such list has the same size as the list of contents passed into <a href="../-layout.html">Layout</a> and contains the list of <a href="../-measurable/index.html">Measurable</a>s of the corresponding content lambda in the same order.</p><p class="paragraph">Intrinsic measurement methods define the intrinsic size of the layout. These can be queried by the layout's parent in order to obtain, in specific cases, more information about the size of the layout in the absence of specific constraints:</p><ul><li><p class="paragraph"><a href="min-intrinsic-width.html">minIntrinsicWidth</a> defines the minimum width this layout can take, given a specific height, such that the content of the layout will be painted correctly</p></li><li><p class="paragraph"><a href="min-intrinsic-height.html">minIntrinsicHeight</a> defines the minimum height this layout can take, given a specific width, such that the content of the layout will be painted correctly</p></li><li><p class="paragraph"><a href="max-intrinsic-width.html">maxIntrinsicWidth</a> defines the minimum width such that increasing it further will not decrease the minimum intrinsic height</p></li><li><p class="paragraph"><a href="max-intrinsic-height.html">maxIntrinsicHeight</a> defines the minimum height such that increasing it further will not decrease the minimum intrinsic width Most layout scenarios do not require querying intrinsic measurements. Therefore, when writing a custom layout, it is common to only define the actual measurement, as most of the times the intrinsic measurements of the layout will not be queried. Moreover, intrinsic measurement methods have default implementations that make a best effort attempt to calculate the intrinsic measurements by reusing the <a href="measure.html">measure</a> method. Note this will not be correct for all layouts, but can be a convenient approximation. Intrinsic measurements can be useful when the layout system enforcement of no more than one measurement per child is limiting. Layouts that use them are the <code class="lang-kotlin">preferredWidth(IntrinsicSize)</code> and <code class="lang-kotlin">preferredHeight(IntrinsicSize)</code> modifiers. See their samples for when they can be useful.</p></li></ul><h4 class="tableheader">See also</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-layout.html"><span><span>Layout</span></span></a></div></span></div><div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-measure-policy/index.html"><span>Measure</span><wbr><span><span>Policy</span></span></a></div></span></div><div></div></div></div></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="342421868%2FFunctions%2F-56983821" anchor-label="maxIntrinsicHeight" id="342421868%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="max-intrinsic-height.html"><span>max</span><wbr><span>Intrinsic</span><wbr><span><span>Height</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="342421868%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="../-intrinsic-measure-scope/index.html">IntrinsicMeasureScope</a><span class="token punctuation">.</span><a href="max-intrinsic-height.html"><span class="token function">maxIntrinsicHeight</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">measurables<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-intrinsic-measurable/index.html">IntrinsicMeasurable</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">width<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">The function used to calculate <a href="../-intrinsic-measurable/max-intrinsic-height.html">IntrinsicMeasurable.maxIntrinsicHeight</a>. It represents the minimum height such that increasing it further will not decrease the minimum intrinsic width.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-612808845%2FFunctions%2F-56983821" anchor-label="maxIntrinsicWidth" id="-612808845%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="max-intrinsic-width.html"><span>max</span><wbr><span>Intrinsic</span><wbr><span><span>Width</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-612808845%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="../-intrinsic-measure-scope/index.html">IntrinsicMeasureScope</a><span class="token punctuation">.</span><a href="max-intrinsic-width.html"><span class="token function">maxIntrinsicWidth</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">measurables<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-intrinsic-measurable/index.html">IntrinsicMeasurable</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">height<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">The function used to calculate <a href="../-intrinsic-measurable/max-intrinsic-width.html">IntrinsicMeasurable.maxIntrinsicWidth</a>. It represents the minimum width such that increasing it further will not decrease the minimum intrinsic height.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1832408407%2FFunctions%2F-56983821" anchor-label="measure" id="-1832408407%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="measure.html"><span><span>measure</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1832408407%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="../-measure-scope/index.html">MeasureScope</a><span class="token punctuation">.</span><a href="measure.html"><span class="token function">measure</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">measurables<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-measurable/index.html">Measurable</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">constraints<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-constraints/index.html">Constraints</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-measure-result/index.html">MeasureResult</a></div><div class="brief "><p class="paragraph">The function that defines the measurement and layout. Each <a href="../-measurable/index.html">Measurable</a> in the <a href="measure.html">measurables</a> lists corresponds to a layout child of the layout, and children can be measured using the <a href="../-measurable/measure.html">Measurable.measure</a> method. This method takes the <a href="../../../ui-unit/androidx.compose.ui.unit/-constraints/index.html">Constraints</a> which the child should respect; different children can be measured with different constraints. Measuring a child returns a <a href="../-placeable/index.html">Placeable</a>, which reveals the size chosen by the child as a result of its own measurement. According to the children sizes, the parent defines the position of the children, by <a href="../-placeable/-placement-scope/place.html">placing</a> the <a href="../-placeable/index.html">Placeable</a>s in the <a href="../-measure-result/place-children.html">MeasureResult.placeChildren</a> of the returned <a href="../-measure-result/index.html">MeasureResult</a>. Therefore the parent needs to measure its children with appropriate <a href="../../../ui-unit/androidx.compose.ui.unit/-constraints/index.html">Constraints</a>, such that whatever valid sizes children choose, they can be laid out correctly according to the parent's layout algorithm. This is because there is no measurement negotiation between the parent and children: once a child chooses its size, the parent needs to handle it correctly.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-875400770%2FFunctions%2F-56983821" anchor-label="minIntrinsicHeight" id="-875400770%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="min-intrinsic-height.html"><span>min</span><wbr><span>Intrinsic</span><wbr><span><span>Height</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-875400770%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="../-intrinsic-measure-scope/index.html">IntrinsicMeasureScope</a><span class="token punctuation">.</span><a href="min-intrinsic-height.html"><span class="token function">minIntrinsicHeight</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">measurables<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-intrinsic-measurable/index.html">IntrinsicMeasurable</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">width<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">The function used to calculate <a href="../-intrinsic-measurable/min-intrinsic-height.html">IntrinsicMeasurable.minIntrinsicHeight</a>. It represents the minimum height this layout can take, given a specific width, such that the content of the layout will be painted correctly.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1483377439%2FFunctions%2F-56983821" anchor-label="minIntrinsicWidth" id="-1483377439%2FFunctions%2F-56983821" data-filterable-set=":ui/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="min-intrinsic-width.html"><span>min</span><wbr><span>Intrinsic</span><wbr><span><span>Width</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1483377439%2FFunctions%2F-56983821"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="../-intrinsic-measure-scope/index.html">IntrinsicMeasureScope</a><span class="token punctuation">.</span><a href="min-intrinsic-width.html"><span class="token function">minIntrinsicWidth</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">measurables<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-intrinsic-measurable/index.html">IntrinsicMeasurable</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">height<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">The function used to calculate <a href="../-intrinsic-measurable/min-intrinsic-width.html">IntrinsicMeasurable.minIntrinsicWidth</a>. It represents the minimum width this layout can take, given a specific height, such that the content of the layout can be painted correctly.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

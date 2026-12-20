@@ -1,0 +1,119 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>CoroutineScope</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":kotlinx-coroutines-core/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kotlinx-coroutines-core/commonMain" data-filter=":kotlinx-coroutines-core/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="member" id="content" pageids="org.jetbrains.kotlinx:kotlinx-coroutines-core::kotlinx.coroutines//CoroutineScope/#kotlin.coroutines.CoroutineContext/PointingToDeclaration//701562408">
+  <div class="breadcrumbs"><a href="../index.html">org.jetbrains.kotlinx:kotlinx-coroutines-core</a><span class="delimiter">/</span><a href="index.html">kotlinx.coroutines</a><span class="delimiter">/</span><span class="current">CoroutineScope</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Coroutine</span><wbr><span><span>Scope</span></span></h1>
+  </div>
+  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-coroutine-scope.html"><span class="token function">CoroutineScope</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">context<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-coroutine-scope/index.html">CoroutineScope</a></div><p class="paragraph">Creates a <a href="-coroutine-scope.html">CoroutineScope</a> with the given coroutine <a href="-coroutine-scope.html">context</a>.</p><p class="paragraph">The provided <a href="-coroutine-scope.html">context</a> should contain a <a href="-job/index.html">Job</a>, which will represent the lifecycle of the scope and become the parent of any coroutines launched in this scope.</p><p class="paragraph">If a <a href="-job/index.html">Job</a> is not passed, a new <code class="lang-kotlin">Job()</code> is created and added to the context. This is error-prone and should be avoided; it is only provided for backward compatibility.</p><h2 class="">Intended usage</h2><h3 class="">Non-lexically-scoped <a href="supervisor-scope.html">supervisorScope</a></h3><p class="paragraph">The most common pattern of the <code class="lang-kotlin">CoroutineScope()</code> builder function usage is to obtain a scope whose lifetime matches the lifetime of some object, with child coroutines performing operations on that object. Once the object gets destroyed, the coroutines in this scope must be cancelled. This is achieved with this pattern:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">class ThingWithItsOwnLifetime(scope: CoroutineScope? = null): AutoCloseable {<br>    private val scope = scope ?: CoroutineScope(<br>        SupervisorJob() + Dispatchers.Main +<br>        CoroutineExceptionHandler { _, e -&gt;<br>            // handle uncaught coroutine exceptions appropriately<br>        }<br>    )<br><br>    fun doSomethingWithThing() = scope.launch {<br>        // this computation gets cancelled when the thing gets destroyed<br>    }<br><br>    override fun close() {<br>        // the computations should all stop running<br>        scope.cancel()<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">The <code class="lang-kotlin">scope</code> parameter is needed to support injecting coroutine scopes for testing.</p><h3 class="">Non-lexically-scoped <a href="coroutine-scope.html">coroutineScope</a></h3><p class="paragraph">An equivalent to <a href="coroutine-scope.html">coroutineScope</a> represents a group of tasks that work together to achieve one goal and should succeed or fail together.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">class SubtaskPool(scope: CoroutineScope? = null) {<br>    private val job = CompletableDeferred&lt;Unit&gt;()<br>    private val scope = scope ?: CoroutineScope(job + Dispatchers.IO)<br><br>    fun addPieceOfWork() = scope.launch {<br>        // this coroutine will be cancelled when the pool is closed.<br>        // if this coroutine fails, the pool will fail too<br>    }<br><br>    fun cancel() {<br>        // this will cancel all the coroutines launched in this scope<br>        job.cancel()<br>    }<br><br>    suspend fun await() {<br>        job.complete(Unit)<br>        job.await()<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h2 class="">Pitfalls</h2><h3 class="">No memoization</h3><p class="paragraph">Every call to this function creates a new instance of <a href="-coroutine-scope.html">CoroutineScope</a>. If a <a href="-job/index.html">Job</a> instance is passed in the <a href="-coroutine-scope.html">context</a>, it is less efficient, but is not a bug, as then, the different <a href="-coroutine-scope.html">CoroutineScope</a> instances will still represent the same lifecycle and will be cancelled together. However, if the <a href="-coroutine-scope.html">context</a> does not contain a <a href="-job/index.html">Job</a>, then every created <a href="-coroutine-scope.html">CoroutineScope</a> will be unrelated to the previous ones.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">// // 1) ANTIPATTERN! DO NOT WRITE: creates an independent scope every time<br>// val myScope: CoroutineScope get() = CoroutineScope(Dispatchers.Main)<br>// // 2) Write this instead:<br>// val myScope: CoroutineScope       = CoroutineScope(Dispatchers.Main)<br>myScope.launch {<br>    try {<br>        awaitCancellation()<br>    } finally {<br>        println("This line will only be printed in scenario 2)")<br>    }<br>}<br>myScope.cancel()</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h3 class="">Forgetting to propagate or handle exceptions</h3><p class="paragraph">Every <a href="-coroutine-scope.html">CoroutineScope</a> without an explicit <a href="-job/index.html">Job</a> in its context is a potential source of crashes or degraded performance due to logging unhandled exceptions. <code class="lang-kotlin">CoroutineScope(Dispatchers.Default).launch { error("") }</code> is enough to crash an Android or Kotlin/Native application. The reason for this is that the <a href="-job/index.html">Job</a> created for this scope does not have a parent, and therefore, there is no way to propagate the exception up the ancestry chain or to the caller of some function.</p><p class="paragraph">One way to avoid this is to use a <a href="-coroutine-exception-handler/index.html">CoroutineExceptionHandler</a> in the context of the scope:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val scope = CoroutineScope(<br>    Dispatchers.Default +<br>    CoroutineExceptionHandler { _, e -&gt;<br>        // handle uncaught coroutine exceptions appropriately<br>    }<br>)<br><br>scope.launch {<br>    error("This is okay") // this will not crash the application<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">Another way is to provide a <a href="-job/index.html">Job</a> that knows how to propagate the exception. See <a href="-coroutine-exception-handler/index.html">CoroutineExceptionHandler</a> for details of how exceptions are propagated. Here is an example of using a <a href="-completable-deferred/index.html">CompletableDeferred</a> in the scope's <a href="-coroutine-scope.html">context</a> to properly handle exceptions:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val myDeferred = CompletableDeferred&lt;Unit&gt;()<br>try {<br>    val scope = CoroutineScope(myDeferred + Dispatchers.Default)<br>    scope.launch {<br>        error("This is okay") // this will not crash the application<br>    }<br>} finally {<br>    // Do not forget to complete and await the deferred to check for exceptions!<br>    myDeferred.complete(Unit)<br>    // The exceptions from child coroutines will be thrown here:<br>    myDeferred.await()<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">This specific example is not recommended, as it is easier to use <a href="coroutine-scope.html">coroutineScope</a> to achieve a similar effect. However, it is more flexible, as it allows invoking the <code class="lang-kotlin">finally</code> block separately.</p><h3 class="">Surprising interactions between failing children</h3><p class="paragraph">If a <a href="-job/index.html">Job</a> is not passed in the context of this function explicitly, one is created using the <code class="lang-kotlin">Job()</code> constructor function. As opposed to a <a href="-supervisor-job.html">SupervisorJob</a>, this <a href="-job/index.html">Job</a> will fail if any of its children fail.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val scope = CoroutineScope(Dispatchers.Main + CoroutineExceptionHandler { _, e -&gt;<br>   println("Coroutine failed with exception $e")<br>})<br>scope.launch {<br>    updateUI("Operation started!")<br>    // this coroutine will be cancelled<br>    // when the other coroutine fails<br>    delay(2.seconds)<br>    // this line will not be executed<br>    updateUI("Operation finished!")<br>}<br>scope.launch {<br>    error("This will cancel the other coroutines")<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">This behavior is suitable for cases where one task is decomposed into several subtasks, so one failure means the whole operation can no longer succeed and will have to be cancelled. However, in the far more common scenarios where <code class="lang-kotlin">CoroutineScope()</code> represents the lifecycle of some entity that supports multiple independent concurrent operations, this is not the desired behavior.</p><p class="paragraph">Explicitly using a <a href="-supervisor-job.html">SupervisorJob</a> in the context of the scope is the recommended way to avoid this.</p><h3 class="">Unintentionally passing a <a href="-job/index.html">Job</a> in the context</h3><p class="paragraph">Sometimes, a <a href="-job/index.html">Job</a> is passed in the context of this function unintentionally, leading to unpredictable interactions between several scopes.</p><p class="paragraph">Examples of this include <code class="lang-kotlin">CoroutineScope(currentCoroutineContext())</code>, <code class="lang-kotlin">CoroutineScope(coroutineContext)</code>, <code class="lang-kotlin">CoroutineScope(scope.coroutineContext)</code>, or any variations thereof that add new elements or remove existing ones.</p><p class="paragraph">In all of these cases, the <a href="-job/index.html">Job</a> passed in the argument will become the <a href="-job/index.html">Job</a> of the newly created <a href="-coroutine-scope.html">CoroutineScope</a>, meaning this scope will essentially be a view of some other scope, similar to what the <a href="plus.html">CoroutineScope.plus</a> operation produces.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">// ANTIPATTERN! DO NOT WRITE SUCH CODE<br>suspend fun foo() {<br>    val scope = CoroutineScope(currentCoroutineContext())<br>    scope.launch {<br>        delay(1.seconds)<br>        println("foo()'s child coroutine finished")<br>    }<br>}<br><br>suspend fun bar() {<br>    coroutineScope {<br>        foo()<br>        println("foo() finished, but the new coroutine is still running")<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">In this example, the new coroutine will be launched in the scope <em>of the caller</em>, and <code class="lang-kotlin">foo()</code> will not await the completion of this coroutine. To await the completion, use <a href="coroutine-scope.html">coroutineScope</a> instead:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">suspend fun foo() = coroutineScope {<br>    launch {<br>        delay(1.seconds)<br>        println("foo()'s child coroutine finished")<br>    }<br>} // `foo()` will only return when the child coroutine completes<br><br>suspend fun bar() {<br>    coroutineScope {<br>        foo()<br>        println("foo() finished, along with its child coroutine")<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">If launching a coroutine in the context of the caller is the desired behavior, make it explicit by passing the outer scope as a parameter:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">fun foo(scope: CoroutineScope) {<br>    scope.launch {<br>        delay(1.seconds)<br>        println("foo()'s child coroutine finished")<br>    }<br>}<br><br>suspend fun bar() {<br>    coroutineScope {<br>        foo(this)<br>        println("foo() created a child coroutine in `this` scope")<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div></div>  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

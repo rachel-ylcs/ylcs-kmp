@@ -1,0 +1,336 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>DrawTransform</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ui-graphics/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ui-graphics/commonMain" data-filter=":ui-graphics/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.ui:ui-graphics::androidx.compose.ui.graphics.drawscope/DrawTransform///PointingToDeclaration//-1939877519">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.ui:ui-graphics</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.ui.graphics.drawscope</a><span class="delimiter">/</span><span class="current">DrawTransform</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Draw</span><wbr><span><span>Transform</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain" data-active="" data-toggle=":ui-graphics/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="index.html">DrawTransform</a></div><p class="paragraph">Defines transformations that can be applied to a drawing environment</p></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-1396494856%2FProperties%2F-1939877519" anchor-label="center" id="-1396494856%2FProperties%2F-1939877519" data-filterable-set=":ui-graphics/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="center.html"><span><span>center</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1396494856%2FProperties%2F-1939877519"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain" data-active="" data-toggle=":ui-graphics/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">val </span><a href="center.html">center</a><span class="token operator">: </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a></div><div class="brief "><p class="paragraph">Convenience method to obtain the current position of the current transformation</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1234816972%2FProperties%2F-1939877519" anchor-label="size" id="1234816972%2FProperties%2F-1939877519" data-filterable-set=":ui-graphics/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="size.html"><span><span>size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1234816972%2FProperties%2F-1939877519"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain" data-active="" data-toggle=":ui-graphics/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="size.html">size</a><span class="token operator">: </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-size/index.html">Size</a></div><div class="brief "><p class="paragraph">Get the current size of the CanvasTransform</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="1376502627%2FFunctions%2F-1939877519" anchor-label="clipPath" id="1376502627%2FFunctions%2F-1939877519" data-filterable-set=":ui-graphics/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="clip-path.html"><span>clip</span><wbr><span><span>Path</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1376502627%2FFunctions%2F-1939877519"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain" data-active="" data-toggle=":ui-graphics/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="clip-path.html"><span class="token function">clipPath</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">path<span class="token operator">: </span><a href="../../androidx.compose.ui.graphics/-path/index.html">Path</a><span class="token punctuation">, </span></span><span class="parameter ">clipOp<span class="token operator">: </span><a href="../../androidx.compose.ui.graphics/-clip-op/index.html">ClipOp</a><span class="token operator"> = </span>ClipOp.Intersect</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Reduces the clip region to the intersection of the current clip and the given rounded rectangle. After this method is invoked, this clip is no longer applied</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2135434738%2FFunctions%2F-1939877519" anchor-label="clipRect" id="-2135434738%2FFunctions%2F-1939877519" data-filterable-set=":ui-graphics/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="clip-rect.html"><span>clip</span><wbr><span><span>Rect</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2135434738%2FFunctions%2F-1939877519"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain" data-active="" data-toggle=":ui-graphics/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="clip-rect.html"><span class="token function">clipRect</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">left<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">top<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">right<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span>size.width<span class="token punctuation">, </span></span><span class="parameter ">bottom<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span>size.height<span class="token punctuation">, </span></span><span class="parameter ">clipOp<span class="token operator">: </span><a href="../../androidx.compose.ui.graphics/-clip-op/index.html">ClipOp</a><span class="token operator"> = </span>ClipOp.Intersect</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Reduces the clip region to the intersection of the current clip and the given rectangle indicated by the given left, top, right and bottom bounds. After this method is invoked, this clip is no longer applied.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1974337679%2FFunctions%2F-1939877519" anchor-label="inset" id="1974337679%2FFunctions%2F-1939877519" data-filterable-set=":ui-graphics/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="inset.html"><span><span>inset</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1974337679%2FFunctions%2F-1939877519"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain" data-active="" data-toggle=":ui-graphics/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="inset.html"><span class="token function">inset</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">left<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">top<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">right<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">bottom<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Simultaneously translate the coordinate space by <a href="inset.html">left</a> and <a href="inset.html">top</a> as well as modify the dimensions of the current painting area. This provides a callback to issue more drawing instructions within the modified coordinate space. This method modifies the width to be equivalent to width - (left + right) as well as height to height - (top + bottom)</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="608779364%2FFunctions%2F-1939877519" anchor-label="inset" id="608779364%2FFunctions%2F-1939877519" data-filterable-set=":ui-graphics/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../inset.html"><span><span>inset</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="608779364%2FFunctions%2F-1939877519"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain" data-active="" data-toggle=":ui-graphics/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="index.html">DrawTransform</a><span class="token punctuation">.</span><a href="../inset.html"><span class="token function">inset</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">inset<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Convenience method modifies the <a href="../-draw-scope/index.html">DrawScope</a> bounds to inset both left, top, right and bottom bounds by <a href="../inset.html">inset</a>. After this method is invoked, the coordinate space is returned to the state before this inset was applied.</p></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="index.html">DrawTransform</a><span class="token punctuation">.</span><a href="../inset.html"><span class="token function">inset</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">horizontal<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">vertical<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Convenience method modifies the <a href="index.html">DrawTransform</a> bounds to inset both left and right bounds by <a href="../inset.html">horizontal</a> as well as the top and bottom by <a href="../inset.html">vertical</a>. After this method is invoked, the coordinate space is returned to the state before the inset was applied</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1353871984%2FFunctions%2F-1939877519" anchor-label="rotate" id="-1353871984%2FFunctions%2F-1939877519" data-filterable-set=":ui-graphics/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="rotate.html"><span><span>rotate</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1353871984%2FFunctions%2F-1939877519"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain" data-active="" data-toggle=":ui-graphics/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="rotate.html"><span class="token function">rotate</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">degrees<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">pivot<span class="token operator">: </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token operator"> = </span>center</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Add a rotation (in degrees clockwise) to the current transform at the given pivot point. The pivot coordinate remains unchanged by the rotation transformation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="669030343%2FFunctions%2F-1939877519" anchor-label="rotateRad" id="669030343%2FFunctions%2F-1939877519" data-filterable-set=":ui-graphics/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../rotate-rad.html"><span>rotate</span><wbr><span><span>Rad</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="669030343%2FFunctions%2F-1939877519"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain" data-active="" data-toggle=":ui-graphics/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="index.html">DrawTransform</a><span class="token punctuation">.</span><a href="../rotate-rad.html"><span class="token function">rotateRad</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">radians<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">pivot<span class="token operator">: </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token operator"> = </span>center</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Add a rotation (in radians clockwise) to the current transform at the given pivot point. The pivot coordinate remains unchanged by the rotation transformation</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="364880137%2FFunctions%2F-1939877519" anchor-label="scale" id="364880137%2FFunctions%2F-1939877519" data-filterable-set=":ui-graphics/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="scale.html"><span><span>scale</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="364880137%2FFunctions%2F-1939877519"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain" data-active="" data-toggle=":ui-graphics/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="scale.html"><span class="token function">scale</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">scaleX<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">scaleY<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">pivot<span class="token operator">: </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token operator"> = </span>center</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Add an axis-aligned scale to the current transform, scaling by the first argument in the horizontal direction and the second in the vertical direction at the given pivot coordinate. The pivot coordinate remains unchanged by the scale transformation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2052797385%2FFunctions%2F-1939877519" anchor-label="scale" id="-2052797385%2FFunctions%2F-1939877519" data-filterable-set=":ui-graphics/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../scale.html"><span><span>scale</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2052797385%2FFunctions%2F-1939877519"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain" data-active="" data-toggle=":ui-graphics/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="index.html">DrawTransform</a><span class="token punctuation">.</span><a href="../scale.html"><span class="token function">scale</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">scale<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">pivot<span class="token operator">: </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token operator"> = </span>center</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Add an axis-aligned scale to the current transform, scaling uniformly in both directions by the provided scale factor at the pivot coordinate. The pivot coordinate remains unchanged by the scale transformation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-356651370%2FFunctions%2F-1939877519" anchor-label="transform" id="-356651370%2FFunctions%2F-1939877519" data-filterable-set=":ui-graphics/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="transform.html"><span><span>transform</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-356651370%2FFunctions%2F-1939877519"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain" data-active="" data-toggle=":ui-graphics/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="transform.html"><span class="token function">transform</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">matrix<span class="token operator">: </span><a href="../../androidx.compose.ui.graphics/-matrix/index.html">Matrix</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Transform the drawing environment by the given matrix</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="270882112%2FFunctions%2F-1939877519" anchor-label="translate" id="270882112%2FFunctions%2F-1939877519" data-filterable-set=":ui-graphics/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="translate.html"><span><span>translate</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="270882112%2FFunctions%2F-1939877519"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/commonMain" data-filterable-set=":ui-graphics/commonMain" data-active="" data-toggle=":ui-graphics/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="translate.html"><span class="token function">translate</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">left<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">top<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Translate the coordinate space by the given delta in pixels in both the x and y coordinates respectively</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

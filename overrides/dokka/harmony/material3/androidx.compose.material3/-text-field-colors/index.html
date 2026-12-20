@@ -1,0 +1,1122 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>TextFieldColors</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":material3/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":material3/commonMain" data-filter=":material3/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.material3:material3::androidx.compose.material3/TextFieldColors///PointingToDeclaration//343393657">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.material3:material3</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.material3</a><span class="delimiter">/</span><span class="current">TextFieldColors</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Text</span><wbr><span>Field</span><wbr><span><span>Colors</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">class </span><a href="index.html">TextFieldColors</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>focusedTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>unfocusedTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>disabledTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>errorTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>focusedContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>unfocusedContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>errorContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>cursorColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>errorCursorColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>textSelectionColors<span class="token operator">: </span><a href="../../../foundation/androidx.compose.foundation.text.selection/-text-selection-colors/index.html">TextSelectionColors</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>focusedIndicatorColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>unfocusedIndicatorColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>disabledIndicatorColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>errorIndicatorColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>focusedLeadingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>unfocusedLeadingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>disabledLeadingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>errorLeadingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>focusedTrailingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>unfocusedTrailingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>disabledTrailingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>errorTrailingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>focusedLabelColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>unfocusedLabelColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>disabledLabelColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>errorLabelColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>focusedPlaceholderColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>unfocusedPlaceholderColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>disabledPlaceholderColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>errorPlaceholderColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>focusedSupportingTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>unfocusedSupportingTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>disabledSupportingTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>errorSupportingTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>focusedPrefixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>unfocusedPrefixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>disabledPrefixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>errorPrefixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>focusedSuffixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>unfocusedSuffixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>disabledSuffixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>errorSuffixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></span></span><span class="token punctuation">)</span></div><p class="paragraph">Represents the colors of the input text, container, and content (including label, placeholder, leading and trailing icons) used in a text field in different states.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>focused</span><wbr><span>Text</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the color used for the input text of this text field when focused</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>unfocused</span><wbr><span>Text</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the color used for the input text of this text field when not focused</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>disabled</span><wbr><span>Text</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the color used for the input text of this text field when disabled</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>error</span><wbr><span>Text</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the color used for the input text of this text field when in error state</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>focused</span><wbr><span>Container</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the container color for this text field when focused</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>unfocused</span><wbr><span>Container</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the container color for this text field when not focused</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>disabled</span><wbr><span>Container</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the container color for this text field when disabled</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>error</span><wbr><span>Container</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the container color for this text field when in error state</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>cursor</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the cursor color for this text field</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>error</span><wbr><span>Cursor</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the cursor color for this text field when in error state</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>text</span><wbr><span>Selection</span><wbr><span><span>Colors</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the colors used when the input text of this text field is selected</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>focused</span><wbr><span>Indicator</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the indicator color for this text field when focused</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>unfocused</span><wbr><span>Indicator</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the indicator color for this text field when not focused</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>disabled</span><wbr><span>Indicator</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the indicator color for this text field when disabled</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>error</span><wbr><span>Indicator</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the indicator color for this text field when in error state</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>focused</span><wbr><span>Leading</span><wbr><span>Icon</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the leading icon color for this text field when focused</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>unfocused</span><wbr><span>Leading</span><wbr><span>Icon</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the leading icon color for this text field when not focused</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>disabled</span><wbr><span>Leading</span><wbr><span>Icon</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the leading icon color for this text field when disabled</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>error</span><wbr><span>Leading</span><wbr><span>Icon</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the leading icon color for this text field when in error state</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>focused</span><wbr><span>Trailing</span><wbr><span>Icon</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the trailing icon color for this text field when focused</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>unfocused</span><wbr><span>Trailing</span><wbr><span>Icon</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the trailing icon color for this text field when not focused</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>disabled</span><wbr><span>Trailing</span><wbr><span>Icon</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the trailing icon color for this text field when disabled</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>error</span><wbr><span>Trailing</span><wbr><span>Icon</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the trailing icon color for this text field when in error state</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>focused</span><wbr><span>Label</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the label color for this text field when focused</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>unfocused</span><wbr><span>Label</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the label color for this text field when not focused</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>disabled</span><wbr><span>Label</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the label color for this text field when disabled</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>error</span><wbr><span>Label</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the label color for this text field when in error state</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>focused</span><wbr><span>Placeholder</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the placeholder color for this text field when focused</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>unfocused</span><wbr><span>Placeholder</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the placeholder color for this text field when not focused</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>disabled</span><wbr><span>Placeholder</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the placeholder color for this text field when disabled</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>error</span><wbr><span>Placeholder</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the placeholder color for this text field when in error state</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>focused</span><wbr><span>Supporting</span><wbr><span>Text</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the supporting text color for this text field when focused</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>unfocused</span><wbr><span>Supporting</span><wbr><span>Text</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the supporting text color for this text field when not focused</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>disabled</span><wbr><span>Supporting</span><wbr><span>Text</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the supporting text color for this text field when disabled</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>error</span><wbr><span>Supporting</span><wbr><span>Text</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the supporting text color for this text field when in error state</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>focused</span><wbr><span>Prefix</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the prefix color for this text field when focused</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>unfocused</span><wbr><span>Prefix</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the prefix color for this text field when not focused</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>disabled</span><wbr><span>Prefix</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the prefix color for this text field when disabled</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>error</span><wbr><span>Prefix</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the prefix color for this text field when in error state</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>focused</span><wbr><span>Suffix</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the suffix color for this text field when focused</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>unfocused</span><wbr><span>Suffix</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the suffix color for this text field when not focused</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>disabled</span><wbr><span>Suffix</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the suffix color for this text field when disabled</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>error</span><wbr><span>Suffix</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the suffix color for this text field when in error state</p></div></div></div></div></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="-334572592%2FConstructors%2F343393657" anchor-label="TextFieldColors" id="-334572592%2FConstructors%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-text-field-colors.html"><span>Text</span><wbr><span>Field</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-334572592%2FConstructors%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">focusedTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">unfocusedTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">disabledTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">errorTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">focusedContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">unfocusedContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">errorContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">cursorColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">errorCursorColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">textSelectionColors<span class="token operator">: </span><a href="../../../foundation/androidx.compose.foundation.text.selection/-text-selection-colors/index.html">TextSelectionColors</a><span class="token punctuation">, </span></span><span class="parameter ">focusedIndicatorColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">unfocusedIndicatorColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">disabledIndicatorColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">errorIndicatorColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">focusedLeadingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">unfocusedLeadingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">disabledLeadingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">errorLeadingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">focusedTrailingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">unfocusedTrailingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">disabledTrailingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">errorTrailingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">focusedLabelColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">unfocusedLabelColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">disabledLabelColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">errorLabelColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">focusedPlaceholderColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">unfocusedPlaceholderColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">disabledPlaceholderColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">errorPlaceholderColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">focusedSupportingTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">unfocusedSupportingTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">disabledSupportingTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">errorSupportingTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">focusedPrefixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">unfocusedPrefixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">disabledPrefixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">errorPrefixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">focusedSuffixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">unfocusedSuffixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">disabledSuffixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token punctuation">, </span></span><span class="parameter ">errorSuffixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">create an instance with arbitrary colors. See <a href="../-text-field-defaults/colors.html">TextFieldDefaults.colors</a> for the default colors used in <a href="../-text-field.html">TextField</a>. See <a href="../-outlined-text-field-defaults/colors.html">OutlinedTextFieldDefaults.colors</a> for the default colors used in <a href="../-outlined-text-field.html">OutlinedTextField</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-1685302842%2FProperties%2F343393657" anchor-label="cursorColor" id="-1685302842%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="cursor-color.html"><span>cursor</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1685302842%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="cursor-color.html">cursorColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1272031145%2FProperties%2F343393657" anchor-label="disabledContainerColor" id="1272031145%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="disabled-container-color.html"><span>disabled</span><wbr><span>Container</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1272031145%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="disabled-container-color.html">disabledContainerColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="115567799%2FProperties%2F343393657" anchor-label="disabledIndicatorColor" id="115567799%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="disabled-indicator-color.html"><span>disabled</span><wbr><span>Indicator</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="115567799%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="disabled-indicator-color.html">disabledIndicatorColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="998966748%2FProperties%2F343393657" anchor-label="disabledLabelColor" id="998966748%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="disabled-label-color.html"><span>disabled</span><wbr><span>Label</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="998966748%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="disabled-label-color.html">disabledLabelColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="953282503%2FProperties%2F343393657" anchor-label="disabledLeadingIconColor" id="953282503%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="disabled-leading-icon-color.html"><span>disabled</span><wbr><span>Leading</span><wbr><span>Icon</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="953282503%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="disabled-leading-icon-color.html">disabledLeadingIconColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1970086299%2FProperties%2F343393657" anchor-label="disabledPlaceholderColor" id="1970086299%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="disabled-placeholder-color.html"><span>disabled</span><wbr><span>Placeholder</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1970086299%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="disabled-placeholder-color.html">disabledPlaceholderColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="124570270%2FProperties%2F343393657" anchor-label="disabledPrefixColor" id="124570270%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="disabled-prefix-color.html"><span>disabled</span><wbr><span>Prefix</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="124570270%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="disabled-prefix-color.html">disabledPrefixColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-707496163%2FProperties%2F343393657" anchor-label="disabledSuffixColor" id="-707496163%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="disabled-suffix-color.html"><span>disabled</span><wbr><span>Suffix</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-707496163%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="disabled-suffix-color.html">disabledSuffixColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1021733644%2FProperties%2F343393657" anchor-label="disabledSupportingTextColor" id="1021733644%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="disabled-supporting-text-color.html"><span>disabled</span><wbr><span>Supporting</span><wbr><span>Text</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1021733644%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="disabled-supporting-text-color.html">disabledSupportingTextColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2131500935%2FProperties%2F343393657" anchor-label="disabledTextColor" id="-2131500935%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="disabled-text-color.html"><span>disabled</span><wbr><span>Text</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2131500935%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="disabled-text-color.html">disabledTextColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1440697857%2FProperties%2F343393657" anchor-label="disabledTrailingIconColor" id="1440697857%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="disabled-trailing-icon-color.html"><span>disabled</span><wbr><span>Trailing</span><wbr><span>Icon</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1440697857%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="disabled-trailing-icon-color.html">disabledTrailingIconColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="520717449%2FProperties%2F343393657" anchor-label="errorContainerColor" id="520717449%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="error-container-color.html"><span>error</span><wbr><span>Container</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="520717449%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="error-container-color.html">errorContainerColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="532663170%2FProperties%2F343393657" anchor-label="errorCursorColor" id="532663170%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="error-cursor-color.html"><span>error</span><wbr><span>Cursor</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="532663170%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="error-cursor-color.html">errorCursorColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-635745897%2FProperties%2F343393657" anchor-label="errorIndicatorColor" id="-635745897%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="error-indicator-color.html"><span>error</span><wbr><span>Indicator</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-635745897%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="error-indicator-color.html">errorIndicatorColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="804541116%2FProperties%2F343393657" anchor-label="errorLabelColor" id="804541116%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="error-label-color.html"><span>error</span><wbr><span>Label</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="804541116%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="error-label-color.html">errorLabelColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="495326375%2FProperties%2F343393657" anchor-label="errorLeadingIconColor" id="495326375%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="error-leading-icon-color.html"><span>error</span><wbr><span>Leading</span><wbr><span>Icon</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="495326375%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="error-leading-icon-color.html">errorLeadingIconColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1512130171%2FProperties%2F343393657" anchor-label="errorPlaceholderColor" id="1512130171%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="error-placeholder-color.html"><span>error</span><wbr><span>Placeholder</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1512130171%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="error-placeholder-color.html">errorPlaceholderColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1607657026%2FProperties%2F343393657" anchor-label="errorPrefixColor" id="-1607657026%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="error-prefix-color.html"><span>error</span><wbr><span>Prefix</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1607657026%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="error-prefix-color.html">errorPrefixColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1855243837%2FProperties%2F343393657" anchor-label="errorSuffixColor" id="1855243837%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="error-suffix-color.html"><span>error</span><wbr><span>Suffix</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1855243837%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="error-suffix-color.html">errorSuffixColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1133143508%2FProperties%2F343393657" anchor-label="errorSupportingTextColor" id="-1133143508%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="error-supporting-text-color.html"><span>error</span><wbr><span>Supporting</span><wbr><span>Text</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1133143508%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="error-supporting-text-color.html">errorSupportingTextColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="633173913%2FProperties%2F343393657" anchor-label="errorTextColor" id="633173913%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="error-text-color.html"><span>error</span><wbr><span>Text</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="633173913%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="error-text-color.html">errorTextColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="128959777%2FProperties%2F343393657" anchor-label="errorTrailingIconColor" id="128959777%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="error-trailing-icon-color.html"><span>error</span><wbr><span>Trailing</span><wbr><span>Icon</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="128959777%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="error-trailing-icon-color.html">errorTrailingIconColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-942592326%2FProperties%2F343393657" anchor-label="focusedContainerColor" id="-942592326%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="focused-container-color.html"><span>focused</span><wbr><span>Container</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-942592326%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="focused-container-color.html">focusedContainerColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2099055672%2FProperties%2F343393657" anchor-label="focusedIndicatorColor" id="-2099055672%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="focused-indicator-color.html"><span>focused</span><wbr><span>Indicator</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2099055672%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="focused-indicator-color.html">focusedIndicatorColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-800932499%2FProperties%2F343393657" anchor-label="focusedLabelColor" id="-800932499%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="focused-label-color.html"><span>focused</span><wbr><span>Label</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-800932499%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="focused-label-color.html">focusedLabelColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1291061608%2FProperties%2F343393657" anchor-label="focusedLeadingIconColor" id="-1291061608%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="focused-leading-icon-color.html"><span>focused</span><wbr><span>Leading</span><wbr><span>Icon</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1291061608%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="focused-leading-icon-color.html">focusedLeadingIconColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-274257812%2FProperties%2F343393657" anchor-label="focusedPlaceholderColor" id="-274257812%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="focused-placeholder-color.html"><span>focused</span><wbr><span>Placeholder</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-274257812%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="focused-placeholder-color.html">focusedPlaceholderColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="162268461%2FProperties%2F343393657" anchor-label="focusedPrefixColor" id="162268461%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="focused-prefix-color.html"><span>focused</span><wbr><span>Prefix</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="162268461%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="focused-prefix-color.html">focusedPrefixColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-669797972%2FProperties%2F343393657" anchor-label="focusedSuffixColor" id="-669797972%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="focused-suffix-color.html"><span>focused</span><wbr><span>Suffix</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-669797972%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="focused-suffix-color.html">focusedSuffixColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-477780325%2FProperties%2F343393657" anchor-label="focusedSupportingTextColor" id="-477780325%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="focused-supporting-text-color.html"><span>focused</span><wbr><span>Supporting</span><wbr><span>Text</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-477780325%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="focused-supporting-text-color.html">focusedSupportingTextColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1081183544%2FProperties%2F343393657" anchor-label="focusedTextColor" id="-1081183544%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="focused-text-color.html"><span>focused</span><wbr><span>Text</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1081183544%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="focused-text-color.html">focusedTextColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="585507152%2FProperties%2F343393657" anchor-label="focusedTrailingIconColor" id="585507152%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="focused-trailing-icon-color.html"><span>focused</span><wbr><span>Trailing</span><wbr><span>Icon</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="585507152%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="focused-trailing-icon-color.html">focusedTrailingIconColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1620988284%2FProperties%2F343393657" anchor-label="textSelectionColors" id="-1620988284%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="text-selection-colors.html"><span>text</span><wbr><span>Selection</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1620988284%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="text-selection-colors.html">textSelectionColors</a><span class="token operator">: </span><a href="../../../foundation/androidx.compose.foundation.text.selection/-text-selection-colors/index.html">TextSelectionColors</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2030826477%2FProperties%2F343393657" anchor-label="unfocusedContainerColor" id="-2030826477%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="unfocused-container-color.html"><span>unfocused</span><wbr><span>Container</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2030826477%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="unfocused-container-color.html">unfocusedContainerColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1107677473%2FProperties%2F343393657" anchor-label="unfocusedIndicatorColor" id="1107677473%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="unfocused-indicator-color.html"><span>unfocused</span><wbr><span>Indicator</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1107677473%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="unfocused-indicator-color.html">unfocusedIndicatorColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1536438086%2FProperties%2F343393657" anchor-label="unfocusedLabelColor" id="1536438086%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="unfocused-label-color.html"><span>unfocused</span><wbr><span>Label</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1536438086%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="unfocused-label-color.html">unfocusedLabelColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="887939505%2FProperties%2F343393657" anchor-label="unfocusedLeadingIconColor" id="887939505%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="unfocused-leading-icon-color.html"><span>unfocused</span><wbr><span>Leading</span><wbr><span>Icon</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="887939505%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="unfocused-leading-icon-color.html">unfocusedLeadingIconColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1904743301%2FProperties%2F343393657" anchor-label="unfocusedPlaceholderColor" id="1904743301%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="unfocused-placeholder-color.html"><span>unfocused</span><wbr><span>Placeholder</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1904743301%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="unfocused-placeholder-color.html">unfocusedPlaceholderColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-393687436%2FProperties%2F343393657" anchor-label="unfocusedPrefixColor" id="-393687436%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="unfocused-prefix-color.html"><span>unfocused</span><wbr><span>Prefix</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-393687436%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="unfocused-prefix-color.html">unfocusedPrefixColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1225753869%2FProperties%2F343393657" anchor-label="unfocusedSuffixColor" id="-1225753869%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="unfocused-suffix-color.html"><span>unfocused</span><wbr><span>Suffix</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1225753869%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="unfocused-suffix-color.html">unfocusedSuffixColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="8665314%2FProperties%2F343393657" anchor-label="unfocusedSupportingTextColor" id="8665314%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="unfocused-supporting-text-color.html"><span>unfocused</span><wbr><span>Supporting</span><wbr><span>Text</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="8665314%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="unfocused-supporting-text-color.html">unfocusedSupportingTextColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1144331825%2FProperties%2F343393657" anchor-label="unfocusedTextColor" id="-1144331825%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="unfocused-text-color.html"><span>unfocused</span><wbr><span>Text</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1144331825%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="unfocused-text-color.html">unfocusedTextColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-584935081%2FProperties%2F343393657" anchor-label="unfocusedTrailingIconColor" id="-584935081%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="unfocused-trailing-icon-color.html"><span>unfocused</span><wbr><span>Trailing</span><wbr><span>Icon</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-584935081%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="unfocused-trailing-icon-color.html">unfocusedTrailingIconColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="995556426%2FFunctions%2F343393657" anchor-label="containerColor" id="995556426%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="container-color.html"><span>container</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="995556426%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="container-color.html"><span class="token function">containerColor</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">isError<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">focused<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div><div class="brief "><p class="paragraph">Represents the container color for this text field.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2135136759%2FFunctions%2F343393657" anchor-label="copy" id="2135136759%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="copy.html"><span><span>copy</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2135136759%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="copy.html"><span class="token function">copy</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">focusedTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.focusedTextColor<span class="token punctuation">, </span></span><span class="parameter ">unfocusedTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.unfocusedTextColor<span class="token punctuation">, </span></span><span class="parameter ">disabledTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.disabledTextColor<span class="token punctuation">, </span></span><span class="parameter ">errorTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.errorTextColor<span class="token punctuation">, </span></span><span class="parameter ">focusedContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.focusedContainerColor<span class="token punctuation">, </span></span><span class="parameter ">unfocusedContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.unfocusedContainerColor<span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.disabledContainerColor<span class="token punctuation">, </span></span><span class="parameter ">errorContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.errorContainerColor<span class="token punctuation">, </span></span><span class="parameter ">cursorColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.cursorColor<span class="token punctuation">, </span></span><span class="parameter ">errorCursorColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.errorCursorColor<span class="token punctuation">, </span></span><span class="parameter ">textSelectionColors<span class="token operator">: </span><a href="../../../foundation/androidx.compose.foundation.text.selection/-text-selection-colors/index.html">TextSelectionColors</a><span class="token operator">?</span><span class="token operator"> = </span>this.textSelectionColors<span class="token punctuation">, </span></span><span class="parameter ">focusedIndicatorColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.focusedIndicatorColor<span class="token punctuation">, </span></span><span class="parameter ">unfocusedIndicatorColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.unfocusedIndicatorColor<span class="token punctuation">, </span></span><span class="parameter ">disabledIndicatorColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.disabledIndicatorColor<span class="token punctuation">, </span></span><span class="parameter ">errorIndicatorColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.errorIndicatorColor<span class="token punctuation">, </span></span><span class="parameter ">focusedLeadingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.focusedLeadingIconColor<span class="token punctuation">, </span></span><span class="parameter ">unfocusedLeadingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.unfocusedLeadingIconColor<span class="token punctuation">, </span></span><span class="parameter ">disabledLeadingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.disabledLeadingIconColor<span class="token punctuation">, </span></span><span class="parameter ">errorLeadingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.errorLeadingIconColor<span class="token punctuation">, </span></span><span class="parameter ">focusedTrailingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.focusedTrailingIconColor<span class="token punctuation">, </span></span><span class="parameter ">unfocusedTrailingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.unfocusedTrailingIconColor<span class="token punctuation">, </span></span><span class="parameter ">disabledTrailingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.disabledTrailingIconColor<span class="token punctuation">, </span></span><span class="parameter ">errorTrailingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.errorTrailingIconColor<span class="token punctuation">, </span></span><span class="parameter ">focusedLabelColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.focusedLabelColor<span class="token punctuation">, </span></span><span class="parameter ">unfocusedLabelColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.unfocusedLabelColor<span class="token punctuation">, </span></span><span class="parameter ">disabledLabelColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.disabledLabelColor<span class="token punctuation">, </span></span><span class="parameter ">errorLabelColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.errorLabelColor<span class="token punctuation">, </span></span><span class="parameter ">focusedPlaceholderColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.focusedPlaceholderColor<span class="token punctuation">, </span></span><span class="parameter ">unfocusedPlaceholderColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.unfocusedPlaceholderColor<span class="token punctuation">, </span></span><span class="parameter ">disabledPlaceholderColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.disabledPlaceholderColor<span class="token punctuation">, </span></span><span class="parameter ">errorPlaceholderColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.errorPlaceholderColor<span class="token punctuation">, </span></span><span class="parameter ">focusedSupportingTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.focusedSupportingTextColor<span class="token punctuation">, </span></span><span class="parameter ">unfocusedSupportingTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.unfocusedSupportingTextColor<span class="token punctuation">, </span></span><span class="parameter ">disabledSupportingTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.disabledSupportingTextColor<span class="token punctuation">, </span></span><span class="parameter ">errorSupportingTextColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.errorSupportingTextColor<span class="token punctuation">, </span></span><span class="parameter ">focusedPrefixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.focusedPrefixColor<span class="token punctuation">, </span></span><span class="parameter ">unfocusedPrefixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.unfocusedPrefixColor<span class="token punctuation">, </span></span><span class="parameter ">disabledPrefixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.disabledPrefixColor<span class="token punctuation">, </span></span><span class="parameter ">errorPrefixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.errorPrefixColor<span class="token punctuation">, </span></span><span class="parameter ">focusedSuffixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.focusedSuffixColor<span class="token punctuation">, </span></span><span class="parameter ">unfocusedSuffixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.unfocusedSuffixColor<span class="token punctuation">, </span></span><span class="parameter ">disabledSuffixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.disabledSuffixColor<span class="token punctuation">, </span></span><span class="parameter ">errorSuffixColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.errorSuffixColor</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">TextFieldColors</a></div><div class="brief "><p class="paragraph">Returns a copy of this ChipColors, optionally overriding some of the values. This uses the Color.Unspecified to mean “use the value from the source”</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="113944203%2FFunctions%2F343393657" anchor-label="cursorColor" id="113944203%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="cursor-color.html"><span>cursor</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="113944203%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="cursor-color.html"><span class="token function">cursorColor</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">isError<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div><div class="brief "><p class="paragraph">Represents the color used for the cursor of this text field.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2537210%2FFunctions%2F343393657" anchor-label="equals" id="2537210%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="equals.html"><span><span>equals</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2537210%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">operator override </span><span class="token keyword">fun </span><a href="equals.html"><span class="token function">equals</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1140404052%2FFunctions%2F343393657" anchor-label="hashCode" id="-1140404052%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="hash-code.html"><span>hash</span><wbr><span><span>Code</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1140404052%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="hash-code.html"><span class="token function">hashCode</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1956649896%2FFunctions%2F343393657" anchor-label="indicatorColor" id="-1956649896%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="indicator-color.html"><span>indicator</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1956649896%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="indicator-color.html"><span class="token function">indicatorColor</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">isError<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">focused<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div><div class="brief "><p class="paragraph">Represents the color used for the border indicator of this text field.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-718174211%2FFunctions%2F343393657" anchor-label="labelColor" id="-718174211%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="label-color.html"><span>label</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-718174211%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="label-color.html"><span class="token function">labelColor</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">isError<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">focused<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div><div class="brief "><p class="paragraph">Represents the color used for the label of this text field.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1299646360%2FFunctions%2F343393657" anchor-label="leadingIconColor" id="-1299646360%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="leading-icon-color.html"><span>leading</span><wbr><span>Icon</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1299646360%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="leading-icon-color.html"><span class="token function">leadingIconColor</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">isError<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">focused<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div><div class="brief "><p class="paragraph">Represents the color used for the leading icon of this text field.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2063614916%2FFunctions%2F343393657" anchor-label="placeholderColor" id="-2063614916%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="placeholder-color.html"><span>placeholder</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2063614916%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="placeholder-color.html"><span class="token function">placeholderColor</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">isError<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">focused<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div><div class="brief "><p class="paragraph">Represents the color used for the placeholder of this text field.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="226807047%2FFunctions%2F343393657" anchor-label="prefixColor" id="226807047%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="prefix-color.html"><span>prefix</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="226807047%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="prefix-color.html"><span class="token function">prefixColor</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">isError<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">focused<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div><div class="brief "><p class="paragraph">Represents the color used for the prefix of this text field.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-707070202%2FFunctions%2F343393657" anchor-label="suffixColor" id="-707070202%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="suffix-color.html"><span>suffix</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-707070202%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="suffix-color.html"><span class="token function">suffixColor</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">isError<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">focused<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div><div class="brief "><p class="paragraph">Represents the color used for the suffix of this text field.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="673078389%2FFunctions%2F343393657" anchor-label="supportingTextColor" id="673078389%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="supporting-text-color.html"><span>supporting</span><wbr><span>Text</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="673078389%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="supporting-text-color.html"><span class="token function">supportingTextColor</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">isError<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">focused<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div><div class="brief "><p class="paragraph">Represents the colors used for the supporting text of this text field.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="421220194%2FFunctions%2F343393657" anchor-label="textColor" id="421220194%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="text-color.html"><span>text</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="421220194%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="text-color.html"><span class="token function">textColor</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">isError<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">focused<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div><div class="brief "><p class="paragraph">Represents the color used for the input field of this text field.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-383652630%2FFunctions%2F343393657" anchor-label="trailingIconColor" id="-383652630%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="trailing-icon-color.html"><span>trailing</span><wbr><span>Icon</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-383652630%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="trailing-icon-color.html"><span class="token function">trailingIconColor</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">isError<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">focused<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div><div class="brief "><p class="paragraph">Represents the color used for the trailing icon of this text field.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>OverscrollEffect</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":foundation/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":foundation/commonMain" data-filter=":foundation/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.foundation:foundation::androidx.compose.foundation/OverscrollEffect///PointingToDeclaration//155949458">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.foundation:foundation</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.foundation</a><span class="delimiter">/</span><span class="current">OverscrollEffect</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Overscroll</span><wbr><span><span>Effect</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">interface </span><a href="index.html">OverscrollEffect</a></div><p class="paragraph">An OverscrollEffect represents a visual effect that displays when the edges of a scrolling container have been reached with a scroll or fling. To create an instance of the default / currently provided <a href="../-overscroll-factory/index.html">OverscrollFactory</a>, use <a href="../remember-overscroll-effect.html">rememberOverscrollEffect</a>.</p><p class="paragraph">To implement, make sure to override <a href="node.html">node</a> - this has a default implementation for compatibility reasons, but is required for an OverscrollEffect to render.</p><p class="paragraph">OverscrollEffect conceptually 'decorates' scroll / fling events: consuming some of the delta or velocity before and/or after the event is consumed by the scrolling container. <a href="apply-to-scroll.html">applyToScroll</a> applies overscroll to a scroll event, and <a href="apply-to-fling.html">applyToFling</a> applies overscroll to a fling.</p><p class="paragraph">Higher level components such as <a href="../../androidx.compose.foundation.lazy/-lazy-column.html">androidx.compose.foundation.lazy.LazyColumn</a> will automatically configure an OverscrollEffect for you. To use a custom OverscrollEffect you first need to provide it with scroll and/or fling events - usually by providing it to a <a href="../../androidx.compose.foundation.gestures/scrollable.html">androidx.compose.foundation.gestures.scrollable</a>. Then you can draw the effect on top of the scrolling content using <a href="../overscroll.html">Modifier.overscroll</a>.</p><h4 class="">Samples</h4>androidx.compose.foundation.samples.OverscrollSample</div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="985071315%2FProperties%2F155949458" anchor-label="effectModifier" id="985071315%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="effect-modifier.html"><span>effect</span><wbr><span><span>Modifier</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="985071315%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">val </span><a href="effect-modifier.html"><strike>effectModifier</strike></a><span class="token operator">: </span><a href="../../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a></div><div class="brief "><p class="paragraph">A <a href="../../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a> that will draw this OverscrollEffect</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-899980001%2FProperties%2F155949458" anchor-label="isInProgress" id="-899980001%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-in-progress.html"><span>is</span><wbr><span>In</span><wbr><span><span>Progress</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-899980001%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="is-in-progress.html">isInProgress</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Whether this OverscrollEffect is currently displaying overscroll.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="640514841%2FProperties%2F155949458" anchor-label="node" id="640514841%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="node.html"><span><span>node</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="640514841%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">val </span><a href="node.html">node</a><span class="token operator">: </span><a href="../../../ui/androidx.compose.ui.node/-delegatable-node/index.html">DelegatableNode</a></div><div class="brief "><p class="paragraph">The <a href="../../../ui/androidx.compose.ui.node/-delegatable-node/index.html">DelegatableNode</a> that will render this OverscrollEffect and provide any required size or other information to this effect.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="1121856010%2FFunctions%2F155949458" anchor-label="applyToFling" id="1121856010%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="apply-to-fling.html"><span>apply</span><wbr><span>To</span><wbr><span><span>Fling</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1121856010%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="apply-to-fling.html"><span class="token function">applyToFling</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">velocity<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-velocity/index.html">Velocity</a><span class="token punctuation">, </span></span><span class="parameter ">performFling<span class="token operator">: </span><span class="token keyword">suspend </span><span class="token punctuation">(</span><a href="../../../ui-unit/androidx.compose.ui.unit/-velocity/index.html">Velocity</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../../../ui-unit/androidx.compose.ui.unit/-velocity/index.html">Velocity</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Applies overscroll to <a href="apply-to-fling.html">performFling</a>. <a href="apply-to-fling.html">performFling</a> should represent a fling (the release of a drag or scroll), and returns the amount of <a href="../../../ui-unit/androidx.compose.ui.unit/-velocity/index.html">Velocity</a> consumed, so in simple cases the amount of overscroll to show should be equal to <code class="lang-kotlin">velocity - performFling(velocity)</code>. The OverscrollEffect can optionally consume some <a href="../../../ui-unit/androidx.compose.ui.unit/-velocity/index.html">Velocity</a> before calling <a href="apply-to-fling.html">performFling</a>, such as to release any existing tension. The implementation <em>must</em> call <a href="apply-to-fling.html">performFling</a> exactly once.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1305278865%2FFunctions%2F155949458" anchor-label="applyToScroll" id="1305278865%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="apply-to-scroll.html"><span>apply</span><wbr><span>To</span><wbr><span><span>Scroll</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1305278865%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="apply-to-scroll.html"><span class="token function">applyToScroll</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">delta<span class="token operator">: </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token punctuation">, </span></span><span class="parameter ">source<span class="token operator">: </span><a href="../../../ui/androidx.compose.ui.input.nestedscroll/-nested-scroll-source/index.html">NestedScrollSource</a><span class="token punctuation">, </span></span><span class="parameter ">performScroll<span class="token operator">: </span><span class="token punctuation">(</span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a></div><div class="brief "><p class="paragraph">Applies overscroll to <a href="apply-to-scroll.html">performScroll</a>. <a href="apply-to-scroll.html">performScroll</a> should represent a drag / scroll, and returns the amount of delta consumed, so in simple cases the amount of overscroll to show should be equal to <code class="lang-kotlin">delta - performScroll(delta)</code>. The OverscrollEffect can optionally consume some delta before calling <a href="apply-to-scroll.html">performScroll</a>, such as to release any existing tension. The implementation <em>must</em> call <a href="apply-to-scroll.html">performScroll</a> exactly once. This function should return the sum of all the delta that was consumed during this operation - both by the overscroll and <a href="apply-to-scroll.html">performScroll</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1087934078%2FFunctions%2F155949458" anchor-label="withoutEventHandling" id="1087934078%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../without-event-handling.html"><span>without</span><wbr><span>Event</span><wbr><span><span>Handling</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1087934078%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="index.html">OverscrollEffect</a><span class="token punctuation">.</span><a href="../without-event-handling.html"><span class="token function">withoutEventHandling</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">OverscrollEffect</a></div><div class="brief "><p class="paragraph">Returns a wrapped version of <a href="index.html">this</a> <a href="index.html">OverscrollEffect</a> that will not handle any incoming events. This means that calls to <a href="apply-to-scroll.html">OverscrollEffect.applyToScroll</a> / <a href="apply-to-fling.html">OverscrollEffect.applyToFling</a> will directly execute the provided performScroll / performFling lambdas, without the <a href="index.html">OverscrollEffect</a> ever seeing the incoming values. <a href="node.html">OverscrollEffect.node</a> will still be attached, so that overscroll can render.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="561203268%2FFunctions%2F155949458" anchor-label="withoutVisualEffect" id="561203268%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../without-visual-effect.html"><span>without</span><wbr><span>Visual</span><wbr><span><span>Effect</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="561203268%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="index.html">OverscrollEffect</a><span class="token punctuation">.</span><a href="../without-visual-effect.html"><span class="token function">withoutVisualEffect</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">OverscrollEffect</a></div><div class="brief "><p class="paragraph">Returns a wrapped version of <a href="index.html">this</a> <a href="index.html">OverscrollEffect</a> with an empty <a href="node.html">OverscrollEffect.node</a>. This prevents the overscroll effect from applying any visual effect, but it will still handle events.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>LazyGridState</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":foundation/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":foundation/commonMain" data-filter=":foundation/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.foundation:foundation::androidx.compose.foundation.lazy.grid/LazyGridState///PointingToDeclaration//155949458">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.foundation:foundation</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.foundation.lazy.grid</a><span class="delimiter">/</span><span class="current">LazyGridState</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Lazy</span><wbr><span>Grid</span><wbr><span><span>State</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">class </span><a href="index.html">LazyGridState</a> : <a href="../../androidx.compose.foundation.gestures/-scrollable-state/index.html">ScrollableState</a></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="1859804810%2FConstructors%2F155949458" anchor-label="LazyGridState" id="1859804810%2FConstructors%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-lazy-grid-state.html"><span>Lazy</span><wbr><span>Grid</span><wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1859804810%2FConstructors%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">firstVisibleItemIndex<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter ">firstVisibleItemScrollOffset<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter ">prefetchStrategy<span class="token operator">: </span><a href="../-lazy-grid-prefetch-strategy/index.html">LazyGridPrefetchStrategy</a><span class="token operator"> = </span>LazyGridPrefetchStrategy()</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">A state object that can be hoisted to control and observe scrolling.</p></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cacheWindow<span class="token operator">: </span><a href="../../androidx.compose.foundation.lazy.layout/-lazy-layout-cache-window/index.html">LazyLayoutCacheWindow</a><span class="token punctuation">, </span></span><span class="parameter ">firstVisibleItemIndex<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter ">firstVisibleItemScrollOffset<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span></span></span><span class="token punctuation">)</span></div><div class="brief "></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">firstVisibleItemIndex<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter ">firstVisibleItemScrollOffset<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span></span></span><span class="token punctuation">)</span></div><div class="brief "></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-515555195%2FClasslikes%2F155949458" anchor-label="Companion" id="-515555195%2FClasslikes%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-companion/index.html"><span><span>Companion</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-515555195%2FClasslikes%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="916946046%2FProperties%2F155949458" anchor-label="canScrollBackward" id="916946046%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="can-scroll-backward.html"><span>can</span><wbr><span>Scroll</span><wbr><span><span>Backward</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="916946046%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">var </span><a href="can-scroll-backward.html">canScrollBackward</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Whether this <a href="../../androidx.compose.foundation.gestures/-scrollable-state/index.html">ScrollableState</a> can scroll backward (consume a negative delta). This is typically false if the scroll position is equal to its minimum value, and true otherwise.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="406634708%2FProperties%2F155949458" anchor-label="canScrollForward" id="406634708%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="can-scroll-forward.html"><span>can</span><wbr><span>Scroll</span><wbr><span><span>Forward</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="406634708%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">var </span><a href="can-scroll-forward.html">canScrollForward</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Whether this <a href="../../androidx.compose.foundation.gestures/-scrollable-state/index.html">ScrollableState</a> can scroll forward (consume a positive delta). This is typically false if the scroll position is equal to its maximum value, and true otherwise.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-470858655%2FProperties%2F155949458" anchor-label="firstVisibleItemIndex" id="-470858655%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="first-visible-item-index.html"><span>first</span><wbr><span>Visible</span><wbr><span>Item</span><wbr><span><span>Index</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-470858655%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../runtime-annotation/androidx.compose.runtime.annotation/-frequently-changing-value/index.html"><span class="token annotation builtin">FrequentlyChangingValue</span></a></div></div><span class="token keyword">val </span><a href="first-visible-item-index.html">firstVisibleItemIndex</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">The index of the first item that is visible within the scrollable viewport area, this means, not including items in the content padding region. For the first visible item that includes items in the content padding please use <a href="../-lazy-grid-layout-info/visible-items-info.html">LazyGridLayoutInfo.visibleItemsInfo</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="388804615%2FProperties%2F155949458" anchor-label="firstVisibleItemScrollOffset" id="388804615%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="first-visible-item-scroll-offset.html"><span>first</span><wbr><span>Visible</span><wbr><span>Item</span><wbr><span>Scroll</span><wbr><span><span>Offset</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="388804615%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../runtime-annotation/androidx.compose.runtime.annotation/-frequently-changing-value/index.html"><span class="token annotation builtin">FrequentlyChangingValue</span></a></div></div><span class="token keyword">val </span><a href="first-visible-item-scroll-offset.html">firstVisibleItemScrollOffset</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">The scroll offset of the first visible item. Scrolling forward is positive - i.e., the amount that the item is offset backwards</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="888185361%2FProperties%2F155949458" anchor-label="interactionSource" id="888185361%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="interaction-source.html"><span>interaction</span><wbr><span><span>Source</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="888185361%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="interaction-source.html">interactionSource</a><span class="token operator">: </span><a href="../../androidx.compose.foundation.interaction/-interaction-source/index.html">InteractionSource</a></div><div class="brief "><p class="paragraph"><a href="../../androidx.compose.foundation.interaction/-interaction-source/index.html">InteractionSource</a> that will be used to dispatch drag events when this grid is being dragged. If you want to know whether the fling (or animated scroll) is in progress, use <a href="is-scroll-in-progress.html">isScrollInProgress</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="520105747%2FProperties%2F155949458" anchor-label="isScrollInProgress" id="520105747%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-scroll-in-progress.html"><span>is</span><wbr><span>Scroll</span><wbr><span>In</span><wbr><span><span>Progress</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="520105747%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="is-scroll-in-progress.html">isScrollInProgress</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Whether this <a href="../../androidx.compose.foundation.gestures/-scrollable-state/index.html">ScrollableState</a> is currently scrolling by gesture, fling or programmatically or not.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-993442217%2FProperties%2F155949458" anchor-label="lastScrolledBackward" id="-993442217%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="last-scrolled-backward.html"><span>last</span><wbr><span>Scrolled</span><wbr><span><span>Backward</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-993442217%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="last-scrolled-backward.html">lastScrolledBackward</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">The value of this property is true under the following scenarios, otherwise it's false.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-901916709%2FProperties%2F155949458" anchor-label="lastScrolledForward" id="-901916709%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="last-scrolled-forward.html"><span>last</span><wbr><span>Scrolled</span><wbr><span><span>Forward</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-901916709%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="last-scrolled-forward.html">lastScrolledForward</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">The value of this property is true under the following scenarios, otherwise it's false.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="522215524%2FProperties%2F155949458" anchor-label="layoutInfo" id="522215524%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="layout-info.html"><span>layout</span><wbr><span><span>Info</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="522215524%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../runtime-annotation/androidx.compose.runtime.annotation/-frequently-changing-value/index.html"><span class="token annotation builtin">FrequentlyChangingValue</span></a></div></div><span class="token keyword">val </span><a href="layout-info.html">layoutInfo</a><span class="token operator">: </span><a href="../-lazy-grid-layout-info/index.html">LazyGridLayoutInfo</a></div><div class="brief "><p class="paragraph">The object of <a href="../-lazy-grid-layout-info/index.html">LazyGridLayoutInfo</a> calculated during the last layout pass. For example, you can use it to calculate what items are currently visible.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1572599949%2FProperties%2F155949458" anchor-label="scrollIndicatorState" id="1572599949%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="scroll-indicator-state.html"><span>scroll</span><wbr><span>Indicator</span><wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1572599949%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="scroll-indicator-state.html">scrollIndicatorState</a><span class="token operator">: </span><a href="../../androidx.compose.foundation/-scroll-indicator-state/index.html">ScrollIndicatorState</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph"><a href="../../androidx.compose.foundation/-scroll-indicator-state/index.html">ScrollIndicatorState</a> used for drawing a scroll indicator (e.g., a scrollbar).</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="668786434%2FFunctions%2F155949458" anchor-label="animateScrollBy" id="668786434%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../androidx.compose.foundation.gestures/animate-scroll-by.html"><span>animate</span><wbr><span>Scroll</span><wbr><span><span>By</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="668786434%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../../androidx.compose.foundation.gestures/-scrollable-state/index.html">ScrollableState</a><span class="token punctuation">.</span><a href="../../androidx.compose.foundation.gestures/animate-scroll-by.html"><span class="token function">animateScrollBy</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">animationSpec<span class="token operator">: </span><a href="../../../animation-core/androidx.compose.animation.core/-animation-spec/index.html">AnimationSpec</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator">&gt;</span><span class="token operator"> = </span>spring()</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Scroll by <a href="../../androidx.compose.foundation.gestures/animate-scroll-by.html">value</a> pixels with animation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="359909277%2FFunctions%2F155949458" anchor-label="animateScrollToItem" id="359909277%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="animate-scroll-to-item.html"><span>animate</span><wbr><span>Scroll</span><wbr><span>To</span><wbr><span><span>Item</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="359909277%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="animate-scroll-to-item.html"><span class="token function">animateScrollToItem</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">scrollOffset<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Animate (smooth scroll) to the given item.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-954684445%2FFunctions%2F155949458" anchor-label="dispatchRawDelta" id="-954684445%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="dispatch-raw-delta.html"><span>dispatch</span><wbr><span>Raw</span><wbr><span><span>Delta</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-954684445%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="dispatch-raw-delta.html"><span class="token function">dispatchRawDelta</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">delta<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Dispatch scroll delta in pixels avoiding all scroll related mechanisms.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-357895733%2FFunctions%2F155949458" anchor-label="requestScrollToItem" id="-357895733%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="request-scroll-to-item.html"><span>request</span><wbr><span>Scroll</span><wbr><span>To</span><wbr><span><span>Item</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-357895733%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="request-scroll-to-item.html"><span class="token function">requestScrollToItem</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">scrollOffset<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Requests the item at <a href="request-scroll-to-item.html">index</a> to be at the start of the viewport during the next remeasure, offset by <a href="request-scroll-to-item.html">scrollOffset</a>, and schedules a remeasure.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-827954831%2FFunctions%2F155949458" anchor-label="scroll" id="-827954831%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="scroll.html"><span><span>scroll</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-827954831%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">suspend override </span><span class="token keyword">fun </span><a href="scroll.html"><span class="token function">scroll</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">scrollPriority<span class="token operator">: </span><a href="../../androidx.compose.foundation/-mutate-priority/index.html">MutatePriority</a><span class="token operator"> = </span>MutatePriority.Default<span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><span class="token keyword">suspend </span><a href="../../androidx.compose.foundation.gestures/-scroll-scope/index.html">ScrollScope</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Call this function to take control of scrolling and gain the ability to send scroll events via <a href="../../androidx.compose.foundation.gestures/-scroll-scope/scroll-by.html">ScrollScope.scrollBy</a>. All actions that change the logical scroll position must be performed within a <a href="scroll.html">scroll</a> block (even if they don't call any other methods on this object) in order to guarantee that mutual exclusion is enforced.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1248017018%2FFunctions%2F155949458" anchor-label="scrollBy" id="-1248017018%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../androidx.compose.foundation.gestures/scroll-by.html"><span>scroll</span><wbr><span><span>By</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1248017018%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../../androidx.compose.foundation.gestures/-scrollable-state/index.html">ScrollableState</a><span class="token punctuation">.</span><a href="../../androidx.compose.foundation.gestures/scroll-by.html"><span class="token function">scrollBy</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Jump instantly by <a href="../../androidx.compose.foundation.gestures/scroll-by.html">value</a> pixels.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-172713986%2FFunctions%2F155949458" anchor-label="scrollToItem" id="-172713986%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="scroll-to-item.html"><span>scroll</span><wbr><span>To</span><wbr><span><span>Item</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-172713986%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="scroll-to-item.html"><span class="token function">scrollToItem</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">scrollOffset<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Instantly brings the item at <a href="scroll-to-item.html">index</a> to the top of the viewport, offset by <a href="scroll-to-item.html">scrollOffset</a> pixels.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="81213830%2FFunctions%2F155949458" anchor-label="stopScroll" id="81213830%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../androidx.compose.foundation.gestures/stop-scroll.html"><span>stop</span><wbr><span><span>Scroll</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="81213830%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../../androidx.compose.foundation.gestures/-scrollable-state/index.html">ScrollableState</a><span class="token punctuation">.</span><a href="../../androidx.compose.foundation.gestures/stop-scroll.html"><span class="token function">stopScroll</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">scrollPriority<span class="token operator">: </span><a href="../../androidx.compose.foundation/-mutate-priority/index.html">MutatePriority</a><span class="token operator"> = </span>MutatePriority.Default</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Stop and suspend until any ongoing animation, smooth scrolling, fling, or any other scroll occurring via <a href="../../androidx.compose.foundation.gestures/-scrollable-state/scroll.html">ScrollableState.scroll</a> is terminated.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

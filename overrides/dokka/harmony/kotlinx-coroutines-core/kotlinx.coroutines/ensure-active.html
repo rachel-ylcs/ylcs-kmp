@@ -1,0 +1,119 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>ensureActive</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":kotlinx-coroutines-core/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kotlinx-coroutines-core/commonMain" data-filter=":kotlinx-coroutines-core/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="member" id="content" pageids="org.jetbrains.kotlinx:kotlinx-coroutines-core::kotlinx.coroutines//ensureActive/kotlinx.coroutines.CoroutineScope#/PointingToDeclaration//701562408">
+  <div class="breadcrumbs"><a href="../index.html">org.jetbrains.kotlinx:kotlinx-coroutines-core</a><span class="delimiter">/</span><a href="index.html">kotlinx.coroutines</a><span class="delimiter">/</span><span class="current">ensureActive</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>ensure</span><wbr><span><span>Active</span></span></h1>
+  </div>
+  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-coroutine-scope/index.html">CoroutineScope</a><span class="token punctuation">.</span><a href="ensure-active.html"><span class="token function">ensureActive</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><p class="paragraph">Throws the <a href="-cancellation-exception/index.html">CancellationException</a> that was the scope's cancellation cause if the scope is no longer <a href="is-active.html">active</a>.</p><p class="paragraph">Coroutine cancellation <a href="https://kotlinlang.org/docs/cancellation-and-timeouts.html#cancellation-is-cooperative">is cooperative</a>, and normally, it's checked if a coroutine is cancelled when it <em>suspends</em>, for example, when trying to <a href="-deferred/await.html">await</a> a <a href="-deferred/index.html">Deferred</a> that has not yet completed.</p><p class="paragraph">Sometimes, a coroutine does not need to perform suspending operations but still wants to be cooperative and respect cancellation.</p><p class="paragraph"><a href="ensure-active.html">ensureActive</a> function is intended to be used for these scenarios and immediately bubble up the cancellation exception:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">fun backgroundWork() {<br>    println("Doing bookkeeping in the background in a non-suspending manner")<br>    Thread.sleep(100L) // Sleep 100ms<br>}<br>fun postBackgroundCleanup() = println("Doing something else")<br>// Part of some non-trivial CoroutineScope-confined lifecycle<br>launch(Dispatchers.IO) {<br>    while (true) {<br>        // Repeatedly do some background work that is non-suspending<br>        backgroundWork()<br>        ensureActive() // Bail out if the scope was cancelled<br>        postBackgroundCleanup() // Won't be invoked if the scope was cancelled<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">This function does not do anything if there is no <a href="-job/index.html">Job</a> in the scope's <a href="-coroutine-scope/coroutine-context.html">coroutineContext</a>.</p><p class="paragraph">For ensuring that the <a href="current-coroutine-context.html">current coroutine context</a> and not some scope's context <a href="is-active.html">is active</a>, the following form can be used instead:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">suspend fun doSomething() {<br>    // throw if we are not allowed to suspend<br>    currentCoroutineContext().ensureActive()<br>    // ...<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">Alternatively, <a href="yield.html">yield</a> can be used to both ensure that <a href="current-coroutine-context.html">currentCoroutineContext</a> is active and give other coroutines a chance to run on this thread:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">suspend fun doSomething() {<br>    // yield the thread to other coroutines<br>    yield()<br>    // ...<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h4 class="tableheader">See also</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="yield.html"><span><span>yield</span></span></a></div></span></div><div><div class="title"><p class="paragraph">for a version that gives other coroutines a chance to run on this thread.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="is-active.html"><span>Coroutine</span><wbr><span>Scope.</span><wbr><span>isActive</span></a></div></span></div><div><div class="title"><p class="paragraph">for a version that returns a boolean value instead of throwing an exception.</p></div></div></div></div></div><hr><div class="symbol monospace"><span class="token keyword">fun </span><a href="-job/index.html">Job</a><span class="token punctuation">.</span><a href="ensure-active.html"><span class="token function">ensureActive</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><p class="paragraph">Ensures that current job is <a href="-job/is-active.html">active</a>. If the job is no longer active, throws <a href="-cancellation-exception/index.html">CancellationException</a>. If the job was cancelled, thrown exception contains the original cancellation cause.</p><p class="paragraph">This method is a drop-in replacement for the following code, but with more precise exception:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">if (!job.isActive) {<br>    throw CancellationException()<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><hr><div class="symbol monospace"><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">.</span><a href="ensure-active.html"><span class="token function">ensureActive</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><p class="paragraph">Ensures that job in the current context is <a href="-job/is-active.html">active</a>.</p><p class="paragraph">If the job is no longer active, throws <a href="-cancellation-exception/index.html">CancellationException</a>. If the job was cancelled, thrown exception contains the original cancellation cause. This function does not do anything if there is no <a href="-job/index.html">Job</a> in the context, since such a coroutine cannot be cancelled.</p><p class="paragraph">This method is a drop-in replacement for the following code, but with more precise exception:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">if (!isActive) {<br>    throw CancellationException()<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div></div>  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

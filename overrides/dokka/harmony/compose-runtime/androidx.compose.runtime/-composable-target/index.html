@@ -1,0 +1,145 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>ComposableTarget</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":compose-runtime/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":compose-runtime/commonMain" data-filter=":compose-runtime/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="androidx.compose.runtime:runtime::androidx.compose.runtime/ComposableTarget///PointingToDeclaration//364704106">
+  <div class="breadcrumbs"><a href="../../index.html">androidx.compose.runtime:runtime</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.runtime</a><span class="delimiter">/</span><span class="current">ComposableTarget</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Composable</span><wbr><span><span>Target</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-target/index.html"><span class="token annotation builtin">Target</span></a><span class="token punctuation">(</span><span>allowedTargets<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-f-i-l-e/index.html">AnnotationTarget.FILE</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-c-l-a-s-s/index.html">AnnotationTarget.CLASS</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-f-u-n-c-t-i-o-n/index.html">AnnotationTarget.FUNCTION</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-p-r-o-p-e-r-t-y_-g-e-t-t-e-r/index.html">AnnotationTarget.PROPERTY_GETTER</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-t-y-p-e/index.html">AnnotationTarget.TYPE</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-t-y-p-e_-p-a-r-a-m-e-t-e-r/index.html">AnnotationTarget.TYPE_PARAMETER</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="index.html">ComposableTarget</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>applier<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><p class="paragraph">This annotation may be applied to a <a href="../-composable/index.html">Composable</a> function one or more times to declare that the function expects an applier whose name is the <span data-unresolved-link="androidx.compose.runtime/ComposableTarget/ComposableTarget/#kotlin.String/PointingToCallableParameters(0)/">applier</span> argument of any of the <a href="index.html">ComposableTarget</a> annotations marking the function.</p><p class="paragraph">Beware that only version 2.5.0 and newer of the Compose compiler plugin correctly acknowledge multiple applications of this annotation on a single function. Older versions of the Compose compiler plugin will only acknowledge the <a href="index.html">ComposableTarget</a> annotation on a function that comes earliest in the file.</p><p class="paragraph">The <span data-unresolved-link="androidx.compose.runtime/ComposableTarget/ComposableTarget/#kotlin.String/PointingToCallableParameters(0)/">applier</span> name can be an arbitrary string but is expected to be the fully qualified name of a class that is annotated by <a href="../-composable-target-marker/index.html">ComposableTargetMarker</a>. The <span data-unresolved-link="androidx.compose.runtime/ComposableTarget/ComposableTarget/#kotlin.String/PointingToCallableParameters(0)/">applier</span> name is used in diagnostic messages unless it refers to a class annotated by <a href="../-composable-target-marker/index.html">ComposableTargetMarker</a>, then the corresponding <a href="../-composable-target-marker/description.html">ComposableTargetMarker.description</a> is used instead.</p><p class="paragraph">The Compose compiler plugin can, in most cases, infer the necessary <a href="index.html">ComposableTarget</a> annotations, or equivalent pair of <a href="../-composable-inferred-target/index.html">ComposableInferredTarget</a> and <a href="../-composable-inferred-target-constraints/index.html">ComposableInferredTargetConstraints</a> annotations, to apply to a composable function. Some insight into how this inference works is provided below.</p><p class="paragraph">If it has been declared or inferred that a composable function expects an applier with precisely one allowed name, then that function is considered to be in the group of functions corresponding to that name. If a composable function calls another composable function, then both must be of the same group of composable functions. This means that if it has been determined that a called function is part of a certain group, then the function that calls it must also be in the same group. If a function calls another function of a different group, then the Compose compiler plugin will generate a diagnostic message describing which group was received and which group was expected.</p><p class="paragraph">If it has been declared or inferred that a composable function expects an applier whose name is in a set of allowed names, then that function is considered to be constrained to that set of names. As mentioned above, if a composable function calls another composable function then both must be of the same group of composable functions. This means that if it has been determined that a called function is constrained to a set of names, then the function that calls it must be 1) part of the group of functions corresponding to one of the names in that set, or 2) constrained to a set of names that has at least one name in common with that set. If the calling function does not fit in either of those two categories, then the Compose compiler plugin will generate a diagnostic message describing the incompatibility between the appliers expected by the two functions.</p><p class="paragraph">If an <a href="../-applier/index.html">Applier</a> is supplied to a composable function at runtime that the function did not expect, an error will be reported. This annotation, and the corresponding validation performed by the Compose compiler plugin, can detect incompatibilities at compile time, and issue a diagnostic message when calling a <a href="../-composable/index.html">Composable</a> function will result in the <a href="../-applier/index.html">Applier</a> check failing. This makes it possible to eliminate the possibility of encountering runtime <a href="../-applier/index.html">Applier</a> incompatibilities.</p><p class="paragraph">The Compose compiler plugin can infer the necessary annotations to apply to a composable function in most cases. However, there are certain categories of functions that need to be annotated explicitly by the user to indicate that they are part of a certain group or constrained to a certain set of names. They are listed below:</p><ul><li><p class="paragraph"><a href="../-composable/index.html">Composable</a> functions that call <a href="../-compose-node.html">ComposeNode</a> directly</p></li><li><p class="paragraph">Abstract methods, such as interface functions (which do not contain a body from which the plugin can infer the necessary annotations)</p></li><li><p class="paragraph"><a href="../-composable/index.html">Composable</a> lambdas used in sub-composition</p></li><li><p class="paragraph"><a href="../-composable/index.html">Composable</a> lambdas that are stored in class fields or global variables</p></li></ul><p class="paragraph">Functions in the above categories that are not explicitly annotated will be ignored by the Compose compiler plugin, and diagnostics will not be emitted when those functions are called incorrectly.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>applier</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The applier name used during composable call checking. This can be an arbitrary string value but is expected to be a fully qualified name of a class that is marked with <a href="../-composable-target-marker/index.html">ComposableTargetMarker</a>.</p></div></div></div></div></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-1864396853%2FProperties%2F364704106" anchor-label="applier" id="-1864396853%2FProperties%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="applier.html"><span><span>applier</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1864396853%2FProperties%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="applier.html">applier</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

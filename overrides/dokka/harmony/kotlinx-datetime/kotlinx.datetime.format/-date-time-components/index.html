@@ -1,0 +1,663 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>DateTimeComponents</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":kotlinx-datetime/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kotlinx-datetime/commonMain" data-filter=":kotlinx-datetime/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.kotlinx:kotlinx-datetime::kotlinx.datetime.format/DateTimeComponents///PointingToDeclaration//-353707504">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.kotlinx:kotlinx-datetime</a><span class="delimiter">/</span><a href="../index.html">kotlinx.datetime.format</a><span class="delimiter">/</span><span class="current">DateTimeComponents</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Date</span><wbr><span>Time</span><wbr><span><span>Components</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">DateTimeComponents</a></div><p class="paragraph">A collection of datetime fields used specifically for parsing and formatting.</p><p class="paragraph">Its main purpose is to support complex datetime formats that don't correspond to any of the standard entities in the library. For example, a format that includes only the month and the day of the month but not the year cannot be represented and parsed as a <a href="../../kotlinx.datetime/-local-date/index.html">LocalDate</a>, but it is valid for a <a href="index.html">DateTimeComponents</a>. See sample 1.</p><p class="paragraph">Another purpose is to support parsing and formatting data with out-of-bounds values. For example, parsing <code class="lang-kotlin">23:59:60</code> as a <a href="../../kotlinx.datetime/-local-time/index.html">LocalTime</a> is not possible, but it is possible to parse it as a <a href="index.html">DateTimeComponents</a>, adjust the value by setting <a href="second.html">second</a> to <code class="lang-kotlin">59</code>, and then convert it to a <a href="../../kotlinx.datetime/-local-time/index.html">LocalTime</a> via <a href="to-local-time.html">toLocalTime</a>. See sample 2.</p><p class="paragraph">Because this class has limited applications, constructing it directly is not possible. For formatting, use the <a href="../format.html">format</a> overload that accepts a lambda with a <a href="index.html">DateTimeComponents</a> receiver. See sample 3.</p><p class="paragraph">Accessing the fields of this class is not thread-safe. Make sure to apply proper synchronization if you are using a single instance from multiple threads.</p><h4 class="">Samples</h4>kotlinx.datetime.test.samples.format.DateTimeComponentsSamples.parsingComplexInputkotlinx.datetime.test.samples.format.DateTimeComponentsSamples.parsingInvalidInputkotlinx.datetime.test.samples.format.DateTimeComponentsSamples.simpleFormatting</div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-395099386%2FClasslikes%2F-353707504" anchor-label="Companion" id="-395099386%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-companion/index.html"><span><span>Companion</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-395099386%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2127150326%2FClasslikes%2F-353707504" anchor-label="Formats" id="2127150326%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-formats/index.html"><span><span>Formats</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2127150326%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-formats/index.html">Formats</a></div><div class="brief "><p class="paragraph">A collection of formats for parsing and formatting <a href="index.html">DateTimeComponents</a> values.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-445647534%2FProperties%2F-353707504" anchor-label="amPm" id="-445647534%2FProperties%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="am-pm.html"><span>am</span><wbr><span><span>Pm</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-445647534%2FProperties%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="am-pm.html">amPm</a><span class="token operator">: </span><a href="../-am-pm-marker/index.html">AmPmMarker</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The AM/PM state of the time component.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2085085405%2FProperties%2F-353707504" anchor-label="day" id="-2085085405%2FProperties%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="day.html"><span><span>day</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2085085405%2FProperties%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="day.html">day</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The day-of-month component of the date.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1979552376%2FProperties%2F-353707504" anchor-label="dayOfWeek" id="1979552376%2FProperties%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="day-of-week.html"><span>day</span><wbr><span>Of</span><wbr><span><span>Week</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1979552376%2FProperties%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="day-of-week.html">dayOfWeek</a><span class="token operator">: </span><a href="../../kotlinx.datetime/-day-of-week/index.html">DayOfWeek</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The day-of-week component of the date.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-263561649%2FProperties%2F-353707504" anchor-label="dayOfYear" id="-263561649%2FProperties%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="day-of-year.html"><span>day</span><wbr><span>Of</span><wbr><span><span>Year</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-263561649%2FProperties%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="day-of-year.html">dayOfYear</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The day-of-year component of the date.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="976703255%2FProperties%2F-353707504" anchor-label="hour" id="976703255%2FProperties%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="hour.html"><span><span>hour</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="976703255%2FProperties%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="hour.html">hour</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The hour-of-day (0..23) time component.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="189061559%2FProperties%2F-353707504" anchor-label="hourOfAmPm" id="189061559%2FProperties%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="hour-of-am-pm.html"><span>hour</span><wbr><span>Of</span><wbr><span>Am</span><wbr><span><span>Pm</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="189061559%2FProperties%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="hour-of-am-pm.html">hourOfAmPm</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The 12-hour (1..12) time component.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1781988711%2FProperties%2F-353707504" anchor-label="minute" id="1781988711%2FProperties%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="minute.html"><span><span>minute</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1781988711%2FProperties%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="minute.html">minute</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The minute-of-hour component.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="906063935%2FProperties%2F-353707504" anchor-label="month" id="906063935%2FProperties%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="month.html"><span><span>month</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="906063935%2FProperties%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="month.html">month</a><span class="token operator">: </span><a href="../../kotlinx.datetime/-month/index.html">Month</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The month (<a href="../../kotlinx.datetime/-month/index.html">Month</a>) component of the date.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-335169674%2FProperties%2F-353707504" anchor-label="monthNumber" id="-335169674%2FProperties%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="month-number.html"><span>month</span><wbr><span><span>Number</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-335169674%2FProperties%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="month-number.html">monthNumber</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The number-of-month (1..12) component of the date.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="139438803%2FProperties%2F-353707504" anchor-label="nanosecond" id="139438803%2FProperties%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="nanosecond.html"><span><span>nanosecond</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="139438803%2FProperties%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="nanosecond.html">nanosecond</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The nanosecond-of-second component.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1355603587%2FProperties%2F-353707504" anchor-label="offsetHours" id="1355603587%2FProperties%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="offset-hours.html"><span>offset</span><wbr><span><span>Hours</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1355603587%2FProperties%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="offset-hours.html">offsetHours</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The total amount of full hours in the UTC offset, in the range 0; 18.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-24388791%2FProperties%2F-353707504" anchor-label="offsetIsNegative" id="-24388791%2FProperties%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="offset-is-negative.html"><span>offset</span><wbr><span>Is</span><wbr><span><span>Negative</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-24388791%2FProperties%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="offset-is-negative.html">offsetIsNegative</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">True if the offset is negative.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="148404440%2FProperties%2F-353707504" anchor-label="offsetMinutesOfHour" id="148404440%2FProperties%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="offset-minutes-of-hour.html"><span>offset</span><wbr><span>Minutes</span><wbr><span>Of</span><wbr><span><span>Hour</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="148404440%2FProperties%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="offset-minutes-of-hour.html">offsetMinutesOfHour</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The amount of minutes that don't add to a whole hour in the UTC offset, in the range 0; 59.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="924107080%2FProperties%2F-353707504" anchor-label="offsetSecondsOfMinute" id="924107080%2FProperties%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="offset-seconds-of-minute.html"><span>offset</span><wbr><span>Seconds</span><wbr><span>Of</span><wbr><span><span>Minute</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="924107080%2FProperties%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="offset-seconds-of-minute.html">offsetSecondsOfMinute</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The amount of seconds that don't add to a whole minute in the UTC offset, in the range 0; 59.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="535055111%2FProperties%2F-353707504" anchor-label="second" id="535055111%2FProperties%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="second.html"><span><span>second</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="535055111%2FProperties%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="second.html">second</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The second-of-minute component.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1674030745%2FProperties%2F-353707504" anchor-label="timeZoneId" id="-1674030745%2FProperties%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="time-zone-id.html"><span>time</span><wbr><span>Zone</span><wbr><span><span>Id</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1674030745%2FProperties%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="time-zone-id.html">timeZoneId</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The timezone identifier, for example, "Europe/Berlin".</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="369484510%2FProperties%2F-353707504" anchor-label="year" id="369484510%2FProperties%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="year.html"><span><span>year</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="369484510%2FProperties%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="year.html">year</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The year component of the date.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-1136534446%2FFunctions%2F-353707504" anchor-label="setDate" id="-1136534446%2FFunctions%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-date.html"><span>set</span><wbr><span><span>Date</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1136534446%2FFunctions%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-date.html"><span class="token function">setDate</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">localDate<span class="token operator">: </span><a href="../../kotlinx.datetime/-local-date/index.html">LocalDate</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Writes the contents of the specified <a href="set-date.html">localDate</a> to this <a href="index.html">DateTimeComponents</a>. The <a href="set-date.html">localDate</a> is written to the <a href="year.html">year</a>, <a href="month-number.html">monthNumber</a>, <a href="day.html">day</a>, <a href="day-of-week.html">dayOfWeek</a>, and <a href="day-of-year.html">dayOfYear</a> fields.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-987657288%2FFunctions%2F-353707504" anchor-label="setDateTime" id="-987657288%2FFunctions%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-date-time.html"><span>set</span><wbr><span>Date</span><wbr><span><span>Time</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-987657288%2FFunctions%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-date-time.html"><span class="token function">setDateTime</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">localDateTime<span class="token operator">: </span><a href="../../kotlinx.datetime/-local-date-time/index.html">LocalDateTime</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Writes the contents of the specified <a href="set-date-time.html">localDateTime</a> to this <a href="index.html">DateTimeComponents</a>. The <a href="set-date-time.html">localDateTime</a> is written to the <a href="year.html">year</a>, <a href="month-number.html">monthNumber</a>, <a href="day.html">day</a>, <a href="day-of-week.html">dayOfWeek</a>, <a href="hour.html">hour</a>, <a href="hour-of-am-pm.html">hourOfAmPm</a>, <a href="am-pm.html">amPm</a>, <a href="minute.html">minute</a>, <a href="second.html">second</a> and <a href="nanosecond.html">nanosecond</a> fields.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="551239121%2FFunctions%2F-353707504" anchor-label="setDateTimeOffset" id="551239121%2FFunctions%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-date-time-offset.html"><span>set</span><wbr><span>Date</span><wbr><span>Time</span><wbr><span><span>Offset</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="551239121%2FFunctions%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-date-time-offset.html"><span class="token function">setDateTimeOffset</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">instant<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a><span class="token punctuation">, </span></span><span class="parameter ">utcOffset<span class="token operator">: </span><a href="../../kotlinx.datetime/-utc-offset/index.html">UtcOffset</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Writes the contents of the specified <a href="set-date-time-offset.html">instant</a> to this <a href="index.html">DateTimeComponents</a>.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-date-time-offset.html"><span class="token function">setDateTimeOffset</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">localDateTime<span class="token operator">: </span><a href="../../kotlinx.datetime/-local-date-time/index.html">LocalDateTime</a><span class="token punctuation">, </span></span><span class="parameter ">utcOffset<span class="token operator">: </span><a href="../../kotlinx.datetime/-utc-offset/index.html">UtcOffset</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Writes the contents of the specified <a href="set-date-time-offset.html">localDateTime</a> and <a href="set-date-time-offset.html">utcOffset</a> to this <a href="index.html">DateTimeComponents</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1499625489%2FFunctions%2F-353707504" anchor-label="setOffset" id="-1499625489%2FFunctions%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-offset.html"><span>set</span><wbr><span><span>Offset</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1499625489%2FFunctions%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-offset.html"><span class="token function">setOffset</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">utcOffset<span class="token operator">: </span><a href="../../kotlinx.datetime/-utc-offset/index.html">UtcOffset</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Writes the contents of the specified <a href="set-offset.html">utcOffset</a> to this <a href="index.html">DateTimeComponents</a>. The <a href="set-offset.html">utcOffset</a> is written to the <a href="offset-hours.html">offsetHours</a>, <a href="offset-minutes-of-hour.html">offsetMinutesOfHour</a>, <a href="offset-seconds-of-minute.html">offsetSecondsOfMinute</a>, and <a href="offset-is-negative.html">offsetIsNegative</a> fields.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1280431316%2FFunctions%2F-353707504" anchor-label="setTime" id="1280431316%2FFunctions%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-time.html"><span>set</span><wbr><span><span>Time</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1280431316%2FFunctions%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-time.html"><span class="token function">setTime</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">localTime<span class="token operator">: </span><a href="../../kotlinx.datetime/-local-time/index.html">LocalTime</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Writes the contents of the specified <a href="set-time.html">localTime</a> to this <a href="index.html">DateTimeComponents</a>. The <a href="set-time.html">localTime</a> is written to the <a href="hour.html">hour</a>, <a href="hour-of-am-pm.html">hourOfAmPm</a>, <a href="am-pm.html">amPm</a>, <a href="minute.html">minute</a>, <a href="second.html">second</a> and <a href="nanosecond.html">nanosecond</a> fields.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1364443821%2FFunctions%2F-353707504" anchor-label="setYearMonth" id="-1364443821%2FFunctions%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-year-month.html"><span>set</span><wbr><span>Year</span><wbr><span><span>Month</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1364443821%2FFunctions%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-year-month.html"><span class="token function">setYearMonth</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">yearMonth<span class="token operator">: </span><a href="../../kotlinx.datetime/-year-month/index.html">YearMonth</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Writes the contents of the specified <a href="set-year-month.html">yearMonth</a> to this <a href="index.html">DateTimeComponents</a>. The <a href="set-year-month.html">yearMonth</a> is written to the <a href="year.html">year</a> and <a href="month-number.html">monthNumber</a> fields.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1110783656%2FFunctions%2F-353707504" anchor-label="toInstantUsingOffset" id="1110783656%2FFunctions%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-instant-using-offset.html"><span>to</span><wbr><span>Instant</span><wbr><span>Using</span><wbr><span><span>Offset</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1110783656%2FFunctions%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="to-instant-using-offset.html"><span class="token function">toInstantUsingOffset</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">youShallNotPass<span class="token operator">: </span><a href="../../../kotlinx-datetime/kotlinx.datetime/-overload-marker/index.html">OverloadMarker</a><span class="token operator"> = </span>OverloadMarker.INSTANCE</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a></div><div class="brief "><p class="paragraph">Builds an <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a> from the fields in this <a href="index.html">DateTimeComponents</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="430915969%2FFunctions%2F-353707504" anchor-label="toLocalDate" id="430915969%2FFunctions%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-local-date.html"><span>to</span><wbr><span>Local</span><wbr><span><span>Date</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="430915969%2FFunctions%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="to-local-date.html"><span class="token function">toLocalDate</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../kotlinx.datetime/-local-date/index.html">LocalDate</a></div><div class="brief "><p class="paragraph">Builds a <a href="../../kotlinx.datetime/-local-date/index.html">LocalDate</a> from the fields in this <a href="index.html">DateTimeComponents</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2073537844%2FFunctions%2F-353707504" anchor-label="toLocalDateTime" id="2073537844%2FFunctions%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-local-date-time.html"><span>to</span><wbr><span>Local</span><wbr><span>Date</span><wbr><span><span>Time</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2073537844%2FFunctions%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="to-local-date-time.html"><span class="token function">toLocalDateTime</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../kotlinx.datetime/-local-date-time/index.html">LocalDateTime</a></div><div class="brief "><p class="paragraph">Builds a <a href="../../kotlinx.datetime/-local-date-time/index.html">LocalDateTime</a> from the fields in this <a href="index.html">DateTimeComponents</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1543614654%2FFunctions%2F-353707504" anchor-label="toLocalTime" id="-1543614654%2FFunctions%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-local-time.html"><span>to</span><wbr><span>Local</span><wbr><span><span>Time</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1543614654%2FFunctions%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="to-local-time.html"><span class="token function">toLocalTime</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../kotlinx.datetime/-local-time/index.html">LocalTime</a></div><div class="brief "><p class="paragraph">Builds a <a href="../../kotlinx.datetime/-local-time/index.html">LocalTime</a> from the fields in this <a href="index.html">DateTimeComponents</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1675917731%2FFunctions%2F-353707504" anchor-label="toUtcOffset" id="1675917731%2FFunctions%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-utc-offset.html"><span>to</span><wbr><span>Utc</span><wbr><span><span>Offset</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1675917731%2FFunctions%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="to-utc-offset.html"><span class="token function">toUtcOffset</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../kotlinx.datetime/-utc-offset/index.html">UtcOffset</a></div><div class="brief "><p class="paragraph">Builds a <a href="../../kotlinx.datetime/-utc-offset/index.html">UtcOffset</a> from the fields in this <a href="index.html">DateTimeComponents</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1197498825%2FFunctions%2F-353707504" anchor-label="toYearMonth" id="-1197498825%2FFunctions%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-year-month.html"><span>to</span><wbr><span>Year</span><wbr><span><span>Month</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1197498825%2FFunctions%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="to-year-month.html"><span class="token function">toYearMonth</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../kotlinx.datetime/-year-month/index.html">YearMonth</a></div><div class="brief "><p class="paragraph">Builds a <a href="../../kotlinx.datetime/-year-month/index.html">YearMonth</a> from the fields in this <a href="index.html">DateTimeComponents</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

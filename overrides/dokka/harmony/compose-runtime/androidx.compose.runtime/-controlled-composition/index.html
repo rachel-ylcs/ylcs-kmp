@@ -1,0 +1,540 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>ControlledComposition</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":compose-runtime/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":compose-runtime/commonMain" data-filter=":compose-runtime/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="androidx.compose.runtime:runtime::androidx.compose.runtime/ControlledComposition///PointingToDeclaration//364704106">
+  <div class="breadcrumbs"><a href="../../index.html">androidx.compose.runtime:runtime</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.runtime</a><span class="delimiter">/</span><span class="current">ControlledComposition</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Controlled</span><wbr><span><span>Composition</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">interface </span><a href="index.html">ControlledComposition</a> : <a href="../-composition/index.html">Composition</a></div><p class="paragraph">A controlled composition is a <a href="../-composition/index.html">Composition</a> that can be directly controlled by the caller.</p><p class="paragraph">This is the interface used by the <a href="../-recomposer/index.html">Recomposer</a> to control how and when a composition is invalidated and subsequently recomposed.</p><p class="paragraph">Normally a composition is controlled by the <a href="../-recomposer/index.html">Recomposer</a> but it is often more efficient for tests to take direct control over a composition by calling <a href="index.html">ControlledComposition</a> instead of <a href="../-composition/index.html">Composition</a>.</p><h4 class="tableheader">See also</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="index.html"><span>Controlled</span><wbr><span><span>Composition</span></span></a></div></span></div><div></div></div></div></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-337694491%2FProperties%2F364704106" anchor-label="hasInvalidations" id="-337694491%2FProperties%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-composition/has-invalidations.html"><span>has</span><wbr><span><span>Invalidations</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-337694491%2FProperties%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="../-composition/has-invalidations.html">hasInvalidations</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns true if any pending invalidations have been scheduled. An invalidation is schedule if <a href="../-recompose-scope/invalidate.html">RecomposeScope.invalidate</a> has been called on any composition scopes create for the composition.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-153633150%2FProperties%2F364704106" anchor-label="hasPendingChanges" id="-153633150%2FProperties%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="has-pending-changes.html"><span>has</span><wbr><span>Pending</span><wbr><span><span>Changes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-153633150%2FProperties%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="has-pending-changes.html">hasPendingChanges</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True after <a href="compose-content.html">composeContent</a> or <a href="recompose.html">recompose</a> has been called and <a href="apply-changes.html">applyChanges</a> is expected as the next call. An exception will be throw in <a href="compose-content.html">composeContent</a> or <a href="recompose.html">recompose</a> is called while there are pending from the previous composition pending to be applied.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1131905603%2FProperties%2F364704106" anchor-label="isComposing" id="1131905603%2FProperties%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-composing.html"><span>is</span><wbr><span><span>Composing</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1131905603%2FProperties%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="is-composing.html">isComposing</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True if the composition is actively compositing such as when actively in a call to <a href="compose-content.html">composeContent</a> or <a href="recompose.html">recompose</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="743049361%2FProperties%2F364704106" anchor-label="isDisposed" id="743049361%2FProperties%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-composition/is-disposed.html"><span>is</span><wbr><span><span>Disposed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="743049361%2FProperties%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="../-composition/is-disposed.html">isDisposed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">True if <a href="../-composition/dispose.html">dispose</a> has been called.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="528274020%2FFunctions%2F364704106" anchor-label="abandonChanges" id="528274020%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="abandon-changes.html"><span>abandon</span><wbr><span><span>Changes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="528274020%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="abandon-changes.html"><span class="token function">abandonChanges</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Abandon current changes and reset composition state. Called when recomposer cannot proceed with current recomposition loop and needs to reset composition.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="149437597%2FFunctions%2F364704106" anchor-label="applyChanges" id="149437597%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="apply-changes.html"><span>apply</span><wbr><span><span>Changes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="149437597%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="apply-changes.html"><span class="token function">applyChanges</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Apply the changes calculated during <a href="../-composition/set-content.html">setContent</a> or <a href="recompose.html">recompose</a>. If an exception is thrown by <a href="apply-changes.html">applyChanges</a> the composition is irreparably damaged and should be <a href="../-composition/dispose.html">dispose</a>d.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-266739229%2FFunctions%2F364704106" anchor-label="applyLateChanges" id="-266739229%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="apply-late-changes.html"><span>apply</span><wbr><span>Late</span><wbr><span><span>Changes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-266739229%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="apply-late-changes.html"><span class="token function">applyLateChanges</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Apply change that must occur after the main bulk of changes have been applied. Late changes are the result of inserting movable content and it must be performed after <a href="apply-changes.html">applyChanges</a> because, for content that have moved must be inserted only after it has been removed from the previous location. All deletes must be executed before inserts. To ensure this, all deletes are performed in <a href="apply-changes.html">applyChanges</a> and all inserts are performed in <a href="apply-late-changes.html">applyLateChanges</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1413211704%2FFunctions%2F364704106" anchor-label="changesApplied" id="1413211704%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="changes-applied.html"><span>changes</span><wbr><span><span>Applied</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1413211704%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="changes-applied.html"><span class="token function">changesApplied</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Call when all changes, including late changes, have been applied. This signals to the composition that any transitory composition state can now be discarded. This is advisory only and a controlled composition will execute correctly when this is not called.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-309509349%2FFunctions%2F364704106" anchor-label="composeContent" id="-309509349%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="compose-content.html"><span>compose</span><wbr><span><span>Content</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-309509349%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="compose-content.html"><span class="token function">composeContent</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">content<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Called by the parent composition in response to calling <a href="../-composition/set-content.html">setContent</a>. After this method the changes should be calculated but not yet applied. DO NOT call this method directly if this is interface is controlled by a <a href="../-recomposer/index.html">Recomposer</a>, either use <a href="../-composition/set-content.html">setContent</a> or <span data-unresolved-link="androidx.compose.runtime/Recomposer/composeInitial/#androidx.compose.runtime.ControlledComposition#kotlin.Function0[kotlin.Unit]/PointingToDeclaration/">Recomposer.composeInitial</span> instead.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1237663385%2FFunctions%2F364704106" anchor-label="delegateInvalidations" id="-1237663385%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="delegate-invalidations.html"><span>delegate</span><wbr><span><span>Invalidations</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1237663385%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="delegate-invalidations.html">R</a><span class="token operator">&gt; </span><a href="delegate-invalidations.html"><span class="token function">delegateInvalidations</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">to<span class="token operator">: </span><a href="index.html">ControlledComposition</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">groupIndex<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="delegate-invalidations.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="delegate-invalidations.html">R</a></div><div class="brief "><p class="paragraph">Temporarily delegate all invalidations sent to this composition to the <a href="delegate-invalidations.html">to</a> composition. This is used when movable content moves between compositions. The recompose scopes are not redirected until after the move occurs during <a href="apply-changes.html">applyChanges</a> and <a href="apply-late-changes.html">applyLateChanges</a>. This is used to compose as if the scopes have already been changed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2139308539%2FFunctions%2F364704106" anchor-label="dispose" id="2139308539%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-composition/dispose.html"><span><span>dispose</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2139308539%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="../-composition/dispose.html"><span class="token function">dispose</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Clear the hierarchy that was created from the composition and release resources allocated for composition. After calling <a href="../-composition/dispose.html">dispose</a> the composition will no longer be recomposed and calling <a href="../-composition/set-content.html">setContent</a> will throw an <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-state-exception/index.html">IllegalStateException</a>. Calling <a href="../-composition/dispose.html">dispose</a> is idempotent, all calls after the first are a no-op.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1713184409%2FFunctions%2F364704106" anchor-label="disposeUnusedMovableContent" id="1713184409%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="dispose-unused-movable-content.html"><span>dispose</span><wbr><span>Unused</span><wbr><span>Movable</span><wbr><span><span>Content</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1713184409%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="dispose-unused-movable-content.html"><span class="token function">disposeUnusedMovableContent</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">state<span class="token operator">: </span><a href="../-movable-content-state/index.html">MovableContentState</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Dispose the value state that is no longer needed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="474386409%2FFunctions%2F364704106" anchor-label="getAndSetShouldPauseCallback" id="474386409%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-and-set-should-pause-callback.html"><span>get</span><wbr><span>And</span><wbr><span>Set</span><wbr><span>Should</span><wbr><span>Pause</span><wbr><span><span>Callback</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="474386409%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="get-and-set-should-pause-callback.html"><span class="token function">getAndSetShouldPauseCallback</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">shouldPause<span class="token operator">: </span><a href="../-should-pause-callback/index.html">ShouldPauseCallback</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-should-pause-callback/index.html">ShouldPauseCallback</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Sets the <a href="get-and-set-should-pause-callback.html">shouldPause</a> callback allowing a composition to be pausable if it is not <code class="lang-kotlin">null</code>. Setting the callback to <code class="lang-kotlin">null</code> disables pausing.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="379587984%2FFunctions%2F364704106" anchor-label="insertMovableContent" id="379587984%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="insert-movable-content.html"><span>insert</span><wbr><span>Movable</span><wbr><span><span>Content</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="379587984%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="insert-movable-content.html"><span class="token function">insertMovableContent</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">references<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-pair/index.html">Pair</a><span class="token operator">&lt;</span><a href="../-movable-content-state-reference/index.html">MovableContentStateReference</a><span class="token punctuation">, </span><a href="../-movable-content-state-reference/index.html">MovableContentStateReference</a><span class="token operator">?</span><span class="token operator">&gt;</span><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Insert the given list of movable content with their paired state in potentially a different composition. If the second part of the pair is null then the movable content should be inserted as new. If second part of the pair has a value then the state should be moved into the referenced location and then recomposed there.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1265712130%2FFunctions%2F364704106" anchor-label="invalidateAll" id="1265712130%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="invalidate-all.html"><span>invalidate</span><wbr><span><span>All</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1265712130%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="invalidate-all.html"><span class="token function">invalidateAll</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Invalidate all invalidation scopes. This is called, for example, by <a href="../-recomposer/index.html">Recomposer</a> when the Recomposer becomes active after a previous period of inactivity, potentially missing more granular invalidations.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1903922717%2FFunctions%2F364704106" anchor-label="observesAnyOf" id="1903922717%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="observes-any-of.html"><span>observes</span><wbr><span>Any</span><wbr><span><span>Of</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1903922717%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="observes-any-of.html"><span class="token function">observesAnyOf</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">values<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-set/index.html">Set</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns true if any of the object instances in <a href="observes-any-of.html">values</a> is observed by this composition. This allows detecting if values changed by a previous composition will potentially affect this composition.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="294280223%2FFunctions%2F364704106" anchor-label="prepareCompose" id="294280223%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="prepare-compose.html"><span>prepare</span><wbr><span><span>Compose</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="294280223%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="prepare-compose.html"><span class="token function">prepareCompose</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">block<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Execute <a href="prepare-compose.html">block</a> with <a href="is-composing.html">isComposing</a> set temporarily to <code class="lang-kotlin">true</code>. This allows treating invalidations reported during <a href="prepare-compose.html">prepareCompose</a> as if they happened while composing to avoid double invalidations when propagating changes from a parent composition while before composing the child composition.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1247553033%2FFunctions%2F364704106" anchor-label="recompose" id="1247553033%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="recompose.html"><span><span>recompose</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1247553033%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="recompose.html"><span class="token function">recompose</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Recompose the composition to calculate any changes necessary to the composition state and the tree maintained by the applier. No changes have been made yet. Changes calculated will be applied when <a href="apply-changes.html">applyChanges</a> is called.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-708107572%2FFunctions%2F364704106" anchor-label="recordModificationsOf" id="-708107572%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="record-modifications-of.html"><span>record</span><wbr><span>Modifications</span><wbr><span><span>Of</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-708107572%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="record-modifications-of.html"><span class="token function">recordModificationsOf</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">values<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-set/index.html">Set</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Record the values that were modified after the last call to <a href="recompose.html">recompose</a> or from the initial call to <a href="compose-content.html">composeContent</a>. This should be called before <a href="recompose.html">recompose</a> is called to record which parts of the composition need to be recomposed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-698987403%2FFunctions%2F364704106" anchor-label="recordReadOf" id="-698987403%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="record-read-of.html"><span>record</span><wbr><span>Read</span><wbr><span><span>Of</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-698987403%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="record-read-of.html"><span class="token function">recordReadOf</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Record that <a href="record-read-of.html">value</a> has been read. This is used primarily by the <a href="../-recomposer/index.html">Recomposer</a> to inform the composer when the a <a href="../-mutable-state/index.html">MutableState</a> instance has been read implying it should be observed for changes.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1017748996%2FFunctions%2F364704106" anchor-label="recordWriteOf" id="1017748996%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="record-write-of.html"><span>record</span><wbr><span>Write</span><wbr><span><span>Of</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1017748996%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="record-write-of.html"><span class="token function">recordWriteOf</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Record that <a href="record-write-of.html">value</a> has been modified. This is used primarily by the <a href="../-recomposer/index.html">Recomposer</a> to inform the composer when the a <a href="../-mutable-state/index.html">MutableState</a> instance been change by a composable function.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-129967331%2FFunctions%2F364704106" anchor-label="setContent" id="-129967331%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-composition/set-content.html"><span>set</span><wbr><span><span>Content</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-129967331%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="../-composition/set-content.html"><span class="token function">setContent</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">content<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Update the composition with the content described by the <a href="../-composition/set-content.html">content</a> composable. After this has been called the changes to produce the initial composition has been calculated and applied to the composition.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1273932262%2FFunctions%2F364704106" anchor-label="setObserver" id="1273932262%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../androidx.compose.runtime.tooling/set-observer.html"><span>set</span><wbr><span><span>Observer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1273932262%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-composition/index.html">Composition</a><span class="token punctuation">.</span><a href="../../androidx.compose.runtime.tooling/set-observer.html"><span class="token function">setObserver</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">observer<span class="token operator">: </span><a href="../../androidx.compose.runtime.tooling/-composition-observer/index.html">CompositionObserver</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../androidx.compose.runtime.tooling/-composition-observer-handle/index.html">CompositionObserverHandle</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Observe the composition. Calling this twice on the same composition will implicitly dispose the previous observer. the <a href="../../androidx.compose.runtime.tooling/-composition-observer/index.html">CompositionObserver</a> will be called for this composition and all sub-composition, transitively, for which this composition is a context. If <a href="../../androidx.compose.runtime.tooling/set-observer.html">setObserver</a> is called on a sub-composition, it will override the parent composition observer for itself and all its sub-compositions.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="373274215%2FFunctions%2F364704106" anchor-label="verifyConsistent" id="373274215%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="verify-consistent.html"><span>verify</span><wbr><span><span>Consistent</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="373274215%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="verify-consistent.html"><span class="token function">verifyConsistent</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Throws an exception if the internal state of the composer has been corrupted and is no longer consistent. Used in testing the composer itself.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>ViewModelStoreProvider</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":lifecycle-viewmodel-savedstate/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":lifecycle-viewmodel-savedstate/commonMain" data-filter=":lifecycle-viewmodel-savedstate/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="androidx.lifecycle:lifecycle-viewmodel-savedstate::androidx.lifecycle.viewmodel/ViewModelStoreProvider///PointingToDeclaration//-232305515">
+  <div class="breadcrumbs"><a href="../../index.html">androidx.lifecycle:lifecycle-viewmodel-savedstate</a><span class="delimiter">/</span><a href="../index.html">androidx.lifecycle.viewmodel</a><span class="delimiter">/</span><span class="current">ViewModelStoreProvider</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>View</span><wbr><span>Model</span><wbr><span>Store</span><wbr><span><span>Provider</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain" data-active="" data-toggle=":lifecycle-viewmodel-savedstate/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":lifecycle-viewmodel-savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">ViewModelStoreProvider</a>&nbsp;<span><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-overloads/index.html"><span class="token annotation builtin">JvmOverloads</span></a>&nbsp;</span><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">parentStore<span class="token operator">: </span><a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-store/index.html">ViewModelStore</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">parentKey<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">defaultArgs<span class="token operator">: </span><a href="../../../savedstate/androidx.savedstate/-saved-state/index.html">SavedState</a><span class="token operator"> = </span>savedState()<span class="token punctuation">, </span></span><span class="parameter ">defaultCreationExtras<span class="token operator">: </span><a href="../../../lifecycle-viewmodel/androidx.lifecycle.viewmodel/-creation-extras/index.html">CreationExtras</a><span class="token operator"> = </span>CreationExtras.Empty<span class="token punctuation">, </span></span><span class="parameter ">defaultFactory<span class="token operator">: </span><a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-provider/-factory/index.html">ViewModelProvider.Factory</a><span class="token operator"> = </span>SavedStateViewModelFactory()</span></span><span class="token punctuation">)</span></div><p class="paragraph">Manages a set of child <a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-store/index.html">ViewModelStore</a> instances scoped to a parent <a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-store/index.html">ViewModelStore</a>.</p><p class="paragraph">This class allows the creation of child <a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-store/index.html">ViewModelStore</a> instances that survive configuration changes (retained via the parent <a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-store/index.html">ViewModelStore</a>) but can be independently cleared when no longer needed.</p><p class="paragraph"><strong>Important:</strong> This class prevents a child <a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model/index.html">ViewModel</a> from being cleared while they are still in use (e.g., during exit animations). Consumers must call <a href="acquire-token.html">acquireToken</a> to mark a child <a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-store/index.html">ViewModelStore</a> as active and then call <a href="-reference-token/index.html#-2024188833%2FFunctions%2F-232305515">ReferenceToken.close</a> to release the token when finished. Calling <a href="clear-key.html">clearKey</a> or <a href="clear-all-keys.html">clearAllKeys</a> will only perform the actual cleanup once all of a store's tokens have been released.</p><p class="paragraph"><strong>Null parentStore:</strong> If <span data-unresolved-link="androidx.lifecycle.viewmodel/ViewModelStoreProvider/parentStore/#/PointingToDeclaration/">parentStore</span> is <strong>EXPLICITLY</strong> <code class="lang-kotlin">null</code>, this creates a root provider that runs independently. It manages its own state and will not be automatically cleared by configuration changes; you must manually call <a href="clear-all-keys.html">clearAllKeys</a> to clean it up.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>parent</span><wbr><span><span>Store</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The parent <a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-store/index.html">ViewModelStore</a> used to retain child <a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-store/index.html">ViewModelStore</a> instances across configuration changes, or <code class="lang-kotlin">null</code> for an independent root provider.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>parent</span><wbr><span><span>Key</span></span></u></div></span></div><div><div class="title"><p class="paragraph">A unique identifier used to scope this provider and its underlying state within the <span data-unresolved-link="androidx.lifecycle.viewmodel/ViewModelStoreProvider/parentStore/#/PointingToDeclaration/">parentStore</span>. Providers sharing the same key will share the same internal state. A <code class="lang-kotlin">null</code> key is valid and acts as its own distinct shared scope. Defaults to <code class="lang-kotlin">null</code>.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>default</span><wbr><span><span>Args</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The default <a href="../../../savedstate/androidx.savedstate/-saved-state/index.html">SavedState</a> arguments to use for child stores. These arguments are merged with any default arguments in <span data-unresolved-link="androidx.lifecycle.viewmodel/ViewModelStoreProvider/defaultCreationExtras/#/PointingToDeclaration/">defaultCreationExtras</span>. If the same key exists in both, the value from <span data-unresolved-link="androidx.lifecycle.viewmodel/ViewModelStoreProvider/defaultArgs/#/PointingToDeclaration/">defaultArgs</span> takes precedence.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>default</span><wbr><span>Creation</span><wbr><span><span>Extras</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The default creation extras to use for child stores.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>default</span><wbr><span><span>Factory</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The default factory to use for child stores.</p></div></div></div></div></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="-1901644233%2FConstructors%2F-232305515" anchor-label="ViewModelStoreProvider" id="-1901644233%2FConstructors%2F-232305515" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-view-model-store-provider.html"><span>View</span><wbr><span>Model</span><wbr><span>Store</span><wbr><span><span>Provider</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1901644233%2FConstructors%2F-232305515"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain" data-active="" data-toggle=":lifecycle-viewmodel-savedstate/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":lifecycle-viewmodel-savedstate/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-overloads/index.html"><span class="token annotation builtin">JvmOverloads</span></a></div></div><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">parentStore<span class="token operator">: </span><a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-store/index.html">ViewModelStore</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">parentKey<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">defaultArgs<span class="token operator">: </span><a href="../../../savedstate/androidx.savedstate/-saved-state/index.html">SavedState</a><span class="token operator"> = </span>savedState()<span class="token punctuation">, </span></span><span class="parameter ">defaultCreationExtras<span class="token operator">: </span><a href="../../../lifecycle-viewmodel/androidx.lifecycle.viewmodel/-creation-extras/index.html">CreationExtras</a><span class="token operator"> = </span>CreationExtras.Empty<span class="token punctuation">, </span></span><span class="parameter ">defaultFactory<span class="token operator">: </span><a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-provider/-factory/index.html">ViewModelProvider.Factory</a><span class="token operator"> = </span>SavedStateViewModelFactory()</span></span><span class="token punctuation">)</span></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-overloads/index.html"><span class="token annotation builtin">JvmOverloads</span></a></div></div><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">parentOwner<span class="token operator">: </span><a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-store-owner/index.html">ViewModelStoreOwner</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">parentKey<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">defaultArgs<span class="token operator">: </span><a href="../../../savedstate/androidx.savedstate/-saved-state/index.html">SavedState</a><span class="token operator"> = </span>savedState()<span class="token punctuation">, </span></span><span class="parameter ">defaultCreationExtras<span class="token operator">: </span><a href="../../../lifecycle-viewmodel/androidx.lifecycle.viewmodel/-creation-extras/index.html">CreationExtras</a><span class="token operator"> = </span>parentOwner.defaultViewModelCreationExtras<span class="token punctuation">, </span></span><span class="parameter ">defaultFactory<span class="token operator">: </span><a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-provider/-factory/index.html">ViewModelProvider.Factory</a><span class="token operator"> = </span>parentOwner.defaultViewModelProviderFactory</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Constructs a <a href="index.html">ViewModelStoreProvider</a> bound to a parent <a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-store-owner/index.html">ViewModelStoreOwner</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-1985027959%2FClasslikes%2F-232305515" anchor-label="ProviderMarkerKey" id="-1985027959%2FClasslikes%2F-232305515" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-provider-marker-key/index.html"><span>Provider</span><wbr><span>Marker</span><wbr><span><span>Key</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1985027959%2FClasslikes%2F-232305515"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain" data-active="" data-toggle=":lifecycle-viewmodel-savedstate/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":lifecycle-viewmodel-savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-provider-marker-key/index.html">ProviderMarkerKey</a></div><div class="brief "><p class="paragraph">A special marker key that can be used with <a href="acquire-token.html">acquireToken</a> to manage the lifecycle of the shared state associated with a particular <span data-unresolved-link="androidx.lifecycle.viewmodel/ViewModelStoreProvider/parentKey/#/PointingToDeclaration/">parentKey</span>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1660718935%2FClasslikes%2F-232305515" anchor-label="ReferenceToken" id="1660718935%2FClasslikes%2F-232305515" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-reference-token/index.html"><span>Reference</span><wbr><span><span>Token</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1660718935%2FClasslikes%2F-232305515"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain" data-active="" data-toggle=":lifecycle-viewmodel-savedstate/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":lifecycle-viewmodel-savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token keyword">interface </span><a href="-reference-token/index.html">ReferenceToken</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-auto-closeable/index.html">AutoCloseable</a></div><div class="brief "><p class="paragraph">Represents an active hold on a specific <a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-store/index.html">ViewModelStore</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-1817412875%2FFunctions%2F-232305515" anchor-label="acquireToken" id="-1817412875%2FFunctions%2F-232305515" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="acquire-token.html"><span>acquire</span><wbr><span><span>Token</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1817412875%2FFunctions%2F-232305515"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain" data-active="" data-toggle=":lifecycle-viewmodel-savedstate/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":lifecycle-viewmodel-savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="acquire-token.html"><span class="token function">acquireToken</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-reference-token/index.html">ViewModelStoreProvider.ReferenceToken</a></div><div class="brief "><p class="paragraph">Increments the reference count for the <a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-store/index.html">ViewModelStore</a> associated with the given <a href="acquire-token.html">key</a>, ensuring it is not cleared until the returned <a href="-reference-token/index.html">ReferenceToken</a> is released.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="665030952%2FFunctions%2F-232305515" anchor-label="clearAllKeys" id="665030952%2FFunctions%2F-232305515" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="clear-all-keys.html"><span>clear</span><wbr><span>All</span><wbr><span><span>Keys</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="665030952%2FFunctions%2F-232305515"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain" data-active="" data-toggle=":lifecycle-viewmodel-savedstate/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":lifecycle-viewmodel-savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="clear-all-keys.html"><span class="token function">clearAllKeys</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Triggers a cleanup pass on all managed stores.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="228253700%2FFunctions%2F-232305515" anchor-label="clearKey" id="228253700%2FFunctions%2F-232305515" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="clear-key.html"><span>clear</span><wbr><span><span>Key</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="228253700%2FFunctions%2F-232305515"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain" data-active="" data-toggle=":lifecycle-viewmodel-savedstate/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":lifecycle-viewmodel-savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="clear-key.html"><span class="token function">clearKey</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Marks the <a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-store/index.html">ViewModelStore</a> associated with the given <a href="clear-key.html">key</a> as removable.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1652057261%2FFunctions%2F-232305515" anchor-label="getOrCreate" id="1652057261%2FFunctions%2F-232305515" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-or-create.html"><span>get</span><wbr><span>Or</span><wbr><span><span>Create</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1652057261%2FFunctions%2F-232305515"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain" data-active="" data-toggle=":lifecycle-viewmodel-savedstate/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":lifecycle-viewmodel-savedstate/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-or-create.html"><span class="token function">getOrCreate</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-store/index.html">ViewModelStore</a></div><div class="brief "><p class="paragraph">Retrieves or creates a <a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-store/index.html">ViewModelStore</a> associated with the given <a href="get-or-create.html">key</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1763289616%2FFunctions%2F-232305515" anchor-label="getOrCreateOwner" id="1763289616%2FFunctions%2F-232305515" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-or-create-owner.html"><span>get</span><wbr><span>Or</span><wbr><span>Create</span><wbr><span><span>Owner</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1763289616%2FFunctions%2F-232305515"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":lifecycle-viewmodel-savedstate/commonMain" data-filterable-set=":lifecycle-viewmodel-savedstate/commonMain" data-active="" data-toggle=":lifecycle-viewmodel-savedstate/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":lifecycle-viewmodel-savedstate/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-overloads/index.html"><span class="token annotation builtin">JvmOverloads</span></a></div></div><span class="token keyword">fun </span><a href="get-or-create-owner.html"><span class="token function">getOrCreateOwner</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">savedStateRegistryOwner<span class="token operator">: </span><a href="../../../savedstate/androidx.savedstate/-saved-state-registry-owner/index.html">SavedStateRegistryOwner</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">defaultArgs<span class="token operator">: </span><a href="../../../savedstate/androidx.savedstate/-saved-state/index.html">SavedState</a><span class="token operator"> = </span>this.defaultArgs<span class="token punctuation">, </span></span><span class="parameter ">defaultCreationExtras<span class="token operator">: </span><a href="../../../lifecycle-viewmodel/androidx.lifecycle.viewmodel/-creation-extras/index.html">CreationExtras</a><span class="token operator"> = </span>this.defaultCreationExtras<span class="token punctuation">, </span></span><span class="parameter ">defaultFactory<span class="token operator">: </span><a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-provider/-factory/index.html">ViewModelProvider.Factory</a><span class="token operator"> = </span>this.defaultFactory</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-store-owner/index.html">ViewModelStoreOwner</a></div><div class="brief "><p class="paragraph">Retrieves or creates a <a href="../../../lifecycle-viewmodel/androidx.lifecycle/-view-model-store-owner/index.html">ViewModelStoreOwner</a> associated with the given <a href="get-or-create-owner.html">key</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

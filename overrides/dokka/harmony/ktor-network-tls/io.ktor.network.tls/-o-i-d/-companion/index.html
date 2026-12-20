@@ -1,0 +1,472 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>Companion</title>
+<link href="../../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../../styles/style.css" rel="Stylesheet">
+<link href="../../../../styles/main.css" rel="Stylesheet">
+<link href="../../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ktor-network-tls/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ktor-network-tls/commonMain" data-filter=":ktor-network-tls/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="io.ktor:ktor-network-tls::io.ktor.network.tls/OID.Companion///PointingToDeclaration//1153777594">
+  <div class="breadcrumbs"><a href="../../../index.html">io.ktor:ktor-network-tls</a><span class="delimiter">/</span><a href="../../index.html">io.ktor.network.tls</a><span class="delimiter">/</span><a href="../index.html">OID</a><span class="delimiter">/</span><span class="current">Companion</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Companion</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="index.html">Companion</a></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="1703143648%2FProperties%2F1153777594" anchor-label="BasicConstraints" id="1703143648%2FProperties%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-basic-constraints.html"><span>Basic</span><wbr><span><span>Constraints</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1703143648%2FProperties%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-basic-constraints.html">BasicConstraints</a><span class="token operator">: </span><a href="../index.html">OID</a></div><div class="brief "><p class="paragraph">CA OID</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="260297877%2FProperties%2F1153777594" anchor-label="ClientAuth" id="260297877%2FProperties%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-client-auth.html"><span>Client</span><wbr><span><span>Auth</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="260297877%2FProperties%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-client-auth.html">ClientAuth</a><span class="token operator">: </span><a href="../index.html">OID</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1030264078%2FProperties%2F1153777594" anchor-label="CommonName" id="-1030264078%2FProperties%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-common-name.html"><span>Common</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1030264078%2FProperties%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-common-name.html">CommonName</a><span class="token operator">: </span><a href="../index.html">OID</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1006119055%2FProperties%2F1153777594" anchor-label="CountryName" id="-1006119055%2FProperties%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-country-name.html"><span>Country</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1006119055%2FProperties%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-country-name.html">CountryName</a><span class="token operator">: </span><a href="../index.html">OID</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-799750386%2FProperties%2F1153777594" anchor-label="ECDSAwithSHA256Encryption" id="-799750386%2FProperties%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-e-c-d-s-awith-s-h-a256-encryption.html"><span>ECDSAwith</span><wbr><span><span>SHA256Encryption</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-799750386%2FProperties%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-e-c-d-s-awith-s-h-a256-encryption.html">ECDSAwithSHA256Encryption</a><span class="token operator">: </span><a href="../index.html">OID</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2078249614%2FProperties%2F1153777594" anchor-label="ECDSAwithSHA384Encryption" id="-2078249614%2FProperties%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-e-c-d-s-awith-s-h-a384-encryption.html"><span>ECDSAwith</span><wbr><span><span>SHA384Encryption</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2078249614%2FProperties%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-e-c-d-s-awith-s-h-a384-encryption.html">ECDSAwithSHA384Encryption</a><span class="token operator">: </span><a href="../index.html">OID</a></div><div class="brief "><p class="paragraph">Algorithm OID</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="994930439%2FProperties%2F1153777594" anchor-label="ECEncryption" id="994930439%2FProperties%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-e-c-encryption.html"><span><span>ECEncryption</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="994930439%2FProperties%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-e-c-encryption.html">ECEncryption</a><span class="token operator">: </span><a href="../index.html">OID</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-127022801%2FProperties%2F1153777594" anchor-label="ExtKeyUsage" id="-127022801%2FProperties%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-ext-key-usage.html"><span>Ext</span><wbr><span>Key</span><wbr><span><span>Usage</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-127022801%2FProperties%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-ext-key-usage.html">ExtKeyUsage</a><span class="token operator">: </span><a href="../index.html">OID</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-667788346%2FProperties%2F1153777594" anchor-label="KeyUsage" id="-667788346%2FProperties%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-key-usage.html"><span>Key</span><wbr><span><span>Usage</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-667788346%2FProperties%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-key-usage.html">KeyUsage</a><span class="token operator">: </span><a href="../index.html">OID</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1233242235%2FProperties%2F1153777594" anchor-label="OrganizationalUnitName" id="1233242235%2FProperties%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-organizational-unit-name.html"><span>Organizational</span><wbr><span>Unit</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1233242235%2FProperties%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-organizational-unit-name.html">OrganizationalUnitName</a><span class="token operator">: </span><a href="../index.html">OID</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1928935530%2FProperties%2F1153777594" anchor-label="OrganizationName" id="1928935530%2FProperties%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-organization-name.html"><span>Organization</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1928935530%2FProperties%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-organization-name.html">OrganizationName</a><span class="token operator">: </span><a href="../index.html">OID</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="3557839%2FProperties%2F1153777594" anchor-label="RSAEncryption" id="3557839%2FProperties%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-r-s-a-encryption.html"><span><span>RSAEncryption</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="3557839%2FProperties%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-r-s-a-encryption.html">RSAEncryption</a><span class="token operator">: </span><a href="../index.html">OID</a></div><div class="brief "><p class="paragraph">Encryption OID</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2119726596%2FProperties%2F1153777594" anchor-label="RSAwithSHA1Encryption" id="2119726596%2FProperties%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-r-s-awith-s-h-a1-encryption.html"><span>RSAwith</span><wbr><span><span>SHA1Encryption</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2119726596%2FProperties%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-r-s-awith-s-h-a1-encryption.html">RSAwithSHA1Encryption</a><span class="token operator">: </span><a href="../index.html">OID</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2052733470%2FProperties%2F1153777594" anchor-label="RSAwithSHA256Encryption" id="-2052733470%2FProperties%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-r-s-awith-s-h-a256-encryption.html"><span>RSAwith</span><wbr><span><span>SHA256Encryption</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2052733470%2FProperties%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-r-s-awith-s-h-a256-encryption.html">RSAwithSHA256Encryption</a><span class="token operator">: </span><a href="../index.html">OID</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="963734598%2FProperties%2F1153777594" anchor-label="RSAwithSHA384Encryption" id="963734598%2FProperties%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-r-s-awith-s-h-a384-encryption.html"><span>RSAwith</span><wbr><span><span>SHA384Encryption</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="963734598%2FProperties%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-r-s-awith-s-h-a384-encryption.html">RSAwithSHA384Encryption</a><span class="token operator">: </span><a href="../index.html">OID</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1979618241%2FProperties%2F1153777594" anchor-label="RSAwithSHA512Encryption" id="-1979618241%2FProperties%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-r-s-awith-s-h-a512-encryption.html"><span>RSAwith</span><wbr><span><span>SHA512Encryption</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1979618241%2FProperties%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-r-s-awith-s-h-a512-encryption.html">RSAwithSHA512Encryption</a><span class="token operator">: </span><a href="../index.html">OID</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1437355169%2FProperties%2F1153777594" anchor-label="secp256r1" id="-1437355169%2FProperties%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="secp256r1.html"><span><span>secp256r1</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1437355169%2FProperties%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="secp256r1.html">secp256r1</a><span class="token operator">: </span><a href="../index.html">OID</a></div><div class="brief "><p class="paragraph">EC curves</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1955402723%2FProperties%2F1153777594" anchor-label="ServerAuth" id="-1955402723%2FProperties%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-server-auth.html"><span>Server</span><wbr><span><span>Auth</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1955402723%2FProperties%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-server-auth.html">ServerAuth</a><span class="token operator">: </span><a href="../index.html">OID</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-713177152%2FProperties%2F1153777594" anchor-label="SubjectAltName" id="-713177152%2FProperties%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-subject-alt-name.html"><span>Subject</span><wbr><span>Alt</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-713177152%2FProperties%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-subject-alt-name.html">SubjectAltName</a><span class="token operator">: </span><a href="../index.html">OID</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="1914077239%2FFunctions%2F1153777594" anchor-label="fromAlgorithm" id="1914077239%2FFunctions%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="from-algorithm.html"><span>from</span><wbr><span><span>Algorithm</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1914077239%2FFunctions%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="from-algorithm.html"><span class="token function">fromAlgorithm</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">algorithm<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">OID</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

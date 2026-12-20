@@ -1,0 +1,389 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>FilterChipDefaults</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":material3/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":material3/commonMain" data-filter=":material3/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.material3:material3::androidx.compose.material3/FilterChipDefaults///PointingToDeclaration//343393657">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.material3:material3</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.material3</a><span class="delimiter">/</span><span class="current">FilterChipDefaults</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Filter</span><wbr><span>Chip</span><wbr><span><span>Defaults</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="index.html">FilterChipDefaults</a></div><p class="paragraph">Contains the baseline values used by <a href="../-filter-chip.html">FilterChip</a>.</p></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-863049492%2FProperties%2F343393657" anchor-label="CompactHorizontalSpacing" id="-863049492%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-compact-horizontal-spacing.html"><span>Compact</span><wbr><span>Horizontal</span><wbr><span><span>Spacing</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-863049492%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-compact-horizontal-spacing.html">CompactHorizontalSpacing</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The compact horizontal spacing between the icon and label of a filter chip.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-449036432%2FProperties%2F343393657" anchor-label="ContentPadding" id="-449036432%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-content-padding.html"><span>Content</span><wbr><span><span>Padding</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-449036432%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-content-padding.html">ContentPadding</a><span class="token operator">: </span><a href="../../../foundation-layout/androidx.compose.foundation.layout/-padding-values/index.html">PaddingValues</a></div><div class="brief "><p class="paragraph">The padding around the content of this chip, including the leadingIcon, label, and trailingIcon</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1736714879%2FProperties%2F343393657" anchor-label="Height" id="-1736714879%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-height.html"><span><span>Height</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1736714879%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-height.html">Height</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The height applied for a filter chip. Note that you can override it by applying Modifier.height directly on a chip.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1383367475%2FProperties%2F343393657" anchor-label="HorizontalSpacing" id="1383367475%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-horizontal-spacing.html"><span>Horizontal</span><wbr><span><span>Spacing</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1383367475%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-horizontal-spacing.html">HorizontalSpacing</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The spacing between the icon and label of a filter chip.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1095644370%2FProperties%2F343393657" anchor-label="IconSize" id="-1095644370%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-icon-size.html"><span>Icon</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1095644370%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-icon-size.html">IconSize</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The size of a filter chip leading icon.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="865544369%2FProperties%2F343393657" anchor-label="shape" id="865544369%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="shape.html"><span><span>shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="865544369%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="shape.html">shape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default shape of a filter chip.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-1418305645%2FFunctions%2F343393657" anchor-label="elevatedFilterChipColors" id="-1418305645%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="elevated-filter-chip-colors.html"><span>elevated</span><wbr><span>Filter</span><wbr><span>Chip</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1418305645%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="elevated-filter-chip-colors.html"><span class="token function">elevatedFilterChipColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-selectable-chip-colors/index.html">SelectableChipColors</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="elevated-filter-chip-colors.html"><span class="token function">elevatedFilterChipColors</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">labelColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">iconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledLabelColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledLeadingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledTrailingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">selectedContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledSelectedContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">selectedLabelColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">selectedLeadingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">selectedTrailingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-selectable-chip-colors/index.html">SelectableChipColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-selectable-chip-colors/index.html">SelectableChipColors</a> that represents the default container and content colors used in an elevated <a href="../-filter-chip.html">FilterChip</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-376592096%2FFunctions%2F343393657" anchor-label="elevatedFilterChipElevation" id="-376592096%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="elevated-filter-chip-elevation.html"><span>elevated</span><wbr><span>Filter</span><wbr><span>Chip</span><wbr><span><span>Elevation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-376592096%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="elevated-filter-chip-elevation.html"><span class="token function">elevatedFilterChipElevation</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">elevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilterChipTokens.ElevatedContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">pressedElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilterChipTokens.ElevatedPressedContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">focusedElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilterChipTokens.ElevatedFocusContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">hoveredElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilterChipTokens.ElevatedHoverContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">draggedElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilterChipTokens.DraggedContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">disabledElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilterChipTokens.ElevatedDisabledContainerElevation</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-selectable-chip-elevation/index.html">SelectableChipElevation</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-selectable-chip-elevation/index.html">SelectableChipElevation</a> that will animate between the provided values according to the Material specification for an elevated <a href="../-filter-chip.html">FilterChip</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-167011021%2FFunctions%2F343393657" anchor-label="filterChipBorder" id="-167011021%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="filter-chip-border.html"><span>filter</span><wbr><span>Chip</span><wbr><span><span>Border</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-167011021%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="filter-chip-border.html"><span class="token function">filterChipBorder</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">selected<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">borderColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>FilterChipTokens.FlatUnselectedOutlineColor.value<span class="token punctuation">, </span></span><span class="parameter ">selectedBorderColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Transparent<span class="token punctuation">, </span></span><span class="parameter ">disabledBorderColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>FilterChipTokens.FlatDisabledUnselectedOutlineColor.value.copy(
+                alpha = FilterChipTokens.FlatDisabledUnselectedOutlineOpacity
+            )<span class="token punctuation">, </span></span><span class="parameter ">disabledSelectedBorderColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Transparent<span class="token punctuation">, </span></span><span class="parameter ">borderWidth<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilterChipTokens.FlatUnselectedOutlineWidth<span class="token punctuation">, </span></span><span class="parameter ">selectedBorderWidth<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilterChipTokens.FlatSelectedOutlineWidth</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../foundation/androidx.compose.foundation/-border-stroke/index.html">BorderStroke</a></div><div class="brief "><p class="paragraph">Creates a <a href="../../../foundation/androidx.compose.foundation/-border-stroke/index.html">BorderStroke</a> that represents the default border used in a flat <a href="../-filter-chip.html">FilterChip</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1453561427%2FFunctions%2F343393657" anchor-label="filterChipColors" id="1453561427%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="filter-chip-colors.html"><span>filter</span><wbr><span>Chip</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1453561427%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="filter-chip-colors.html"><span class="token function">filterChipColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-selectable-chip-colors/index.html">SelectableChipColors</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="filter-chip-colors.html"><span class="token function">filterChipColors</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">labelColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">iconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledLabelColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledLeadingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledTrailingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">selectedContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledSelectedContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">selectedLabelColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">selectedLeadingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">selectedTrailingIconColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-selectable-chip-colors/index.html">SelectableChipColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-selectable-chip-colors/index.html">SelectableChipColors</a> that represents the default container and content colors used in a flat <a href="../-filter-chip.html">FilterChip</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1442863062%2FFunctions%2F343393657" anchor-label="filterChipElevation" id="-1442863062%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="filter-chip-elevation.html"><span>filter</span><wbr><span>Chip</span><wbr><span><span>Elevation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1442863062%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="filter-chip-elevation.html"><span class="token function">filterChipElevation</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">elevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilterChipTokens.FlatContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">pressedElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilterChipTokens.FlatSelectedPressedContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">focusedElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilterChipTokens.FlatSelectedFocusContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">hoveredElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilterChipTokens.FlatSelectedHoverContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">draggedElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilterChipTokens.DraggedContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">disabledElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>elevation</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-selectable-chip-elevation/index.html">SelectableChipElevation</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-selectable-chip-elevation/index.html">SelectableChipElevation</a> that will animate between the provided values according to the Material specification for a flat <a href="../-filter-chip.html">FilterChip</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2102590470%2FFunctions%2F343393657" anchor-label="horizontalArrangement" id="2102590470%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="horizontal-arrangement.html"><span>horizontal</span><wbr><span><span>Arrangement</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2102590470%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="horizontal-arrangement.html"><span class="token function">horizontalArrangement</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../foundation-layout/androidx.compose.foundation.layout/-arrangement/-horizontal/index.html">Arrangement.Horizontal</a></div><div class="brief "><p class="paragraph">Returns the default arrangement of the icons and label within a filter chip.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="horizontal-arrangement.html"><span class="token function">horizontalArrangement</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">spacing<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../foundation-layout/androidx.compose.foundation.layout/-arrangement/-horizontal/index.html">Arrangement.Horizontal</a></div><div class="brief "><p class="paragraph">Creates an <a href="../../../foundation-layout/androidx.compose.foundation.layout/-arrangement/-horizontal/index.html">Arrangement.Horizontal</a> that represents the default arrangement of the icons and label within a filter chip.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="horizontal-arrangement.html"><span class="token function">horizontalArrangement</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">hasLeadingIcon<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">hasTrailingIcon<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../foundation-layout/androidx.compose.foundation.layout/-arrangement/-horizontal/index.html">Arrangement.Horizontal</a></div><div class="brief "><p class="paragraph">Returns the default arrangement of the icons and label within a compact filter chip.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="855320932%2FFunctions%2F343393657" anchor-label="shapes" id="855320932%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="shapes.html"><span><span>shapes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="855320932%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="shapes.html"><span class="token function">shapes</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-chip-shapes/index.html">ChipShapes</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-chip-shapes/index.html">ChipShapes</a> that represents the default shape, pressed shape, and selected shape used in a chip.</p></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="shapes.html"><span class="token function">shapes</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">shape<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">selectedShape<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">pressedShape<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-chip-shapes/index.html">ChipShapes</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-chip-shapes/index.html">ChipShapes</a> that represents the default shape, pressed shape, and selected shape used in a <a href="../-filter-chip.html">FilterChip</a> and its variants.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1495735446%2FFunctions%2F343393657" anchor-label="tonalElevatedFilterChipColors" id="1495735446%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="tonal-elevated-filter-chip-colors.html"><span>tonal</span><wbr><span>Elevated</span><wbr><span>Filter</span><wbr><span>Chip</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1495735446%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="tonal-elevated-filter-chip-colors.html"><span class="token function">tonalElevatedFilterChipColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-selectable-chip-colors/index.html">SelectableChipColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-selectable-chip-colors/index.html">SelectableChipColors</a> that represents the default container and content colors used in an elevated, tonal <a href="../-filter-chip.html">FilterChip</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1881240608%2FFunctions%2F343393657" anchor-label="tonalFilterChipColors" id="1881240608%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="tonal-filter-chip-colors.html"><span>tonal</span><wbr><span>Filter</span><wbr><span>Chip</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1881240608%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="tonal-filter-chip-colors.html"><span class="token function">tonalFilterChipColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-selectable-chip-colors/index.html">SelectableChipColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-selectable-chip-colors/index.html">SelectableChipColors</a> that represents the default container and content colors used in a tonal <a href="../-filter-chip.html">FilterChip</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

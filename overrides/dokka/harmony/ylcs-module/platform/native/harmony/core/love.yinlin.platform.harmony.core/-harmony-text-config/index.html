@@ -1,0 +1,449 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>HarmonyTextConfig</title>
+<link href="../../../../../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../../../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../../../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../../../../../styles/style.css" rel="Stylesheet">
+<link href="../../../../../../../styles/main.css" rel="Stylesheet">
+<link href="../../../../../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../../../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../../../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../../../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../../../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../../../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../../../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../../../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../../../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../../../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ylcs-module:platform:native:harmony:core/harmonyMain">harmony</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filter=":ylcs-module:platform:native:harmony:core/harmonyMain">
+                                <span class="checkbox--icon"></span>
+                                harmony
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="love.yinlin.platform.native.harmony.core::love.yinlin.platform.harmony.core/HarmonyTextConfig///PointingToDeclaration//-1106882868">
+  <div class="breadcrumbs"><a href="../../index.html">love.yinlin.platform.native.harmony.core</a><span class="delimiter">/</span><a href="../index.html">love.yinlin.platform.harmony.core</a><span class="delimiter">/</span><span class="current">HarmonyTextConfig</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Harmony</span><wbr><span>Text</span><wbr><span><span>Config</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">HarmonyTextConfig</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-auto-closeable/index.html">AutoCloseable</a></div></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-1039498198%2FClasslikes%2F-1106882868" anchor-label="Selection" id="-1039498198%2FClasslikes%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-selection/index.html"><span><span>Selection</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1039498198%2FClasslikes%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">data </span><span class="token keyword">class </span><a href="-selection/index.html">Selection</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Companion functions</h2>
+        <div class="table"><a data-name="-187696770%2FFunctions%2F-1106882868" anchor-label="create" id="-187696770%2FFunctions%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create.html"><span><span>create</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-187696770%2FFunctions%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="create.html"><span class="token function">create</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">HarmonyTextConfig</a><span class="token operator">?</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="1403059563%2FFunctions%2F-1106882868" anchor-label="close" id="1403059563%2FFunctions%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="close.html"><span><span>close</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1403059563%2FFunctions%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="close.html"><span class="token function">close</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1337136872%2FFunctions%2F-1106882868" anchor-label="getAbilityName" id="-1337136872%2FFunctions%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-ability-name.html"><span>get</span><wbr><span>Ability</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1337136872%2FFunctions%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-ability-name.html"><span class="token function">getAbilityName</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-404584719%2FFunctions%2F-1106882868" anchor-label="getConsumeKeyEvents" id="-404584719%2FFunctions%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-consume-key-events.html"><span>get</span><wbr><span>Consume</span><wbr><span>Key</span><wbr><span><span>Events</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-404584719%2FFunctions%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-consume-key-events.html"><span class="token function">getConsumeKeyEvents</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1354118793%2FFunctions%2F-1106882868" anchor-label="getCursorInfo" id="1354118793%2FFunctions%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-cursor-info.html"><span>get</span><wbr><span>Cursor</span><wbr><span><span>Info</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1354118793%2FFunctions%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-cursor-info.html"><span class="token function">getCursorInfo</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-harmony-cursor-info/index.html">HarmonyCursorInfo</a><span class="token operator">?</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-592007668%2FFunctions%2F-1106882868" anchor-label="getEnterKeyType" id="-592007668%2FFunctions%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-enter-key-type.html"><span>get</span><wbr><span>Enter</span><wbr><span>Key</span><wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-592007668%2FFunctions%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-enter-key-type.html"><span class="token function">getEnterKeyType</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="platform.harmony.inputmethod/InputMethod_EnterKeyType///PointingToDeclaration/">InputMethod_EnterKeyType</span><span class="token operator">?</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1727370071%2FFunctions%2F-1106882868" anchor-label="getInputType" id="-1727370071%2FFunctions%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-input-type.html"><span>get</span><wbr><span>Input</span><wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1727370071%2FFunctions%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-input-type.html"><span class="token function">getInputType</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="platform.harmony.inputmethod/InputMethod_TextInputType///PointingToDeclaration/">InputMethod_TextInputType</span><span class="token operator">?</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="63729722%2FFunctions%2F-1106882868" anchor-label="getPlaceholder" id="63729722%2FFunctions%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-placeholder.html"><span>get</span><wbr><span><span>Placeholder</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="63729722%2FFunctions%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-placeholder.html"><span class="token function">getPlaceholder</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="153912897%2FFunctions%2F-1106882868" anchor-label="getSelection" id="153912897%2FFunctions%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-selection.html"><span>get</span><wbr><span><span>Selection</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="153912897%2FFunctions%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-selection.html"><span class="token function">getSelection</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-selection/index.html">HarmonyTextConfig.Selection</a><span class="token operator">?</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="28488183%2FFunctions%2F-1106882868" anchor-label="getTextAvoidInfo" id="28488183%2FFunctions%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-text-avoid-info.html"><span>get</span><wbr><span>Text</span><wbr><span>Avoid</span><wbr><span><span>Info</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="28488183%2FFunctions%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-text-avoid-info.html"><span class="token function">getTextAvoidInfo</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-harmony-text-avoid-info/index.html">HarmonyTextAvoidInfo</a><span class="token operator">?</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-753450910%2FFunctions%2F-1106882868" anchor-label="getWindowId" id="-753450910%2FFunctions%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-window-id.html"><span>get</span><wbr><span>Window</span><wbr><span><span>Id</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-753450910%2FFunctions%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="get-window-id.html"><span class="token function">getWindowId</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1504064044%2FFunctions%2F-1106882868" anchor-label="isPreviewTextSupported" id="-1504064044%2FFunctions%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-preview-text-supported.html"><span>is</span><wbr><span>Preview</span><wbr><span>Text</span><wbr><span><span>Supported</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1504064044%2FFunctions%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="is-preview-text-supported.html"><span class="token function">isPreviewTextSupported</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-238818464%2FFunctions%2F-1106882868" anchor-label="setAbilityName" id="-238818464%2FFunctions%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-ability-name.html"><span>set</span><wbr><span>Ability</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-238818464%2FFunctions%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-ability-name.html"><span class="token function">setAbilityName</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">name<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="platform.harmony.inputmethod/InputMethod_ErrorCode///PointingToDeclaration/">InputMethod_ErrorCode</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="613943786%2FFunctions%2F-1106882868" anchor-label="setConsumeKeyEvents" id="613943786%2FFunctions%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-consume-key-events.html"><span>set</span><wbr><span>Consume</span><wbr><span>Key</span><wbr><span><span>Events</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="613943786%2FFunctions%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-consume-key-events.html"><span class="token function">setConsumeKeyEvents</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">consume<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="platform.harmony.inputmethod/InputMethod_ErrorCode///PointingToDeclaration/">InputMethod_ErrorCode</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1551930427%2FFunctions%2F-1106882868" anchor-label="setEnterKeyType" id="1551930427%2FFunctions%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-enter-key-type.html"><span>set</span><wbr><span>Enter</span><wbr><span>Key</span><wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1551930427%2FFunctions%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-enter-key-type.html"><span class="token function">setEnterKeyType</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">type<span class="token operator">: </span><span data-unresolved-link="platform.harmony.inputmethod/InputMethod_EnterKeyType///PointingToDeclaration/">InputMethod_EnterKeyType</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="platform.harmony.inputmethod/InputMethod_ErrorCode///PointingToDeclaration/">InputMethod_ErrorCode</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1540174355%2FFunctions%2F-1106882868" anchor-label="setInputType" id="1540174355%2FFunctions%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-input-type.html"><span>set</span><wbr><span>Input</span><wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1540174355%2FFunctions%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-input-type.html"><span class="token function">setInputType</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">type<span class="token operator">: </span><span data-unresolved-link="platform.harmony.inputmethod/InputMethod_TextInputType///PointingToDeclaration/">InputMethod_TextInputType</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="platform.harmony.inputmethod/InputMethod_ErrorCode///PointingToDeclaration/">InputMethod_ErrorCode</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2037156734%2FFunctions%2F-1106882868" anchor-label="setPlaceholder" id="2037156734%2FFunctions%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-placeholder.html"><span>set</span><wbr><span><span>Placeholder</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2037156734%2FFunctions%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-placeholder.html"><span class="token function">setPlaceholder</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">placeholder<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="platform.harmony.inputmethod/InputMethod_ErrorCode///PointingToDeclaration/">InputMethod_ErrorCode</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1812942356%2FFunctions%2F-1106882868" anchor-label="setPreviewTextSupport" id="-1812942356%2FFunctions%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-preview-text-support.html"><span>set</span><wbr><span>Preview</span><wbr><span>Text</span><wbr><span><span>Support</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1812942356%2FFunctions%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-preview-text-support.html"><span class="token function">setPreviewTextSupport</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">supported<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="platform.harmony.inputmethod/InputMethod_ErrorCode///PointingToDeclaration/">InputMethod_ErrorCode</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="577357522%2FFunctions%2F-1106882868" anchor-label="setSelection" id="577357522%2FFunctions%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-selection.html"><span>set</span><wbr><span><span>Selection</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="577357522%2FFunctions%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-selection.html"><span class="token function">setSelection</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="platform.harmony.inputmethod/InputMethod_ErrorCode///PointingToDeclaration/">InputMethod_ErrorCode</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1084994828%2FFunctions%2F-1106882868" anchor-label="setWindowId" id="-1084994828%2FFunctions%2F-1106882868" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ylcs-module:platform:native:harmony:core/harmonyMain" data-filterable-set=":ylcs-module:platform:native:harmony:core/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-window-id.html"><span>set</span><wbr><span>Window</span><wbr><span><span>Id</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1084994828%2FFunctions%2F-1106882868"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ylcs-module:platform:native:harmony:core/harmonyMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="set-window-id.html"><span class="token function">setWindowId</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">windowId<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="platform.harmony.inputmethod/InputMethod_ErrorCode///PointingToDeclaration/">InputMethod_ErrorCode</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>androidx.compose.foundation.shape</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":foundation/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":foundation/commonMain" data-filter=":foundation/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="org.jetbrains.compose.foundation:foundation::androidx.compose.foundation.shape////PointingToDeclaration//155949458">
+  <div class="breadcrumbs"><a href="../index.html">org.jetbrains.compose.foundation:foundation</a><span class="delimiter">/</span><span class="current">androidx.compose.foundation.shape</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button><button class="section-tab" data-togglable="PROPERTY,EXTENSION_PROPERTY">Properties</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="1774021896%2FClasslikes%2F155949458" anchor-label="AbsoluteCutCornerShape" id="1774021896%2FClasslikes%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-absolute-cut-corner-shape/index.html"><span>Absolute</span><wbr><span>Cut</span><wbr><span>Corner</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1774021896%2FClasslikes%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-absolute-cut-corner-shape/index.html">AbsoluteCutCornerShape</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">topLeft<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a><span class="token punctuation">, </span></span><span class="parameter ">topRight<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a><span class="token punctuation">, </span></span><span class="parameter ">bottomRight<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a><span class="token punctuation">, </span></span><span class="parameter ">bottomLeft<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a></span></span><span class="token punctuation">)</span> : <a href="-corner-based-shape/index.html">CornerBasedShape</a></div><div class="brief "><p class="paragraph">A shape describing the rectangle with cut corners. Corner size is representing the cut length - the size of both legs of the cut's right triangle.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1806621555%2FClasslikes%2F155949458" anchor-label="AbsoluteRoundedCornerShape" id="1806621555%2FClasslikes%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-absolute-rounded-corner-shape/index.html"><span>Absolute</span><wbr><span>Rounded</span><wbr><span>Corner</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1806621555%2FClasslikes%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-absolute-rounded-corner-shape/index.html">AbsoluteRoundedCornerShape</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">topLeft<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a><span class="token punctuation">, </span></span><span class="parameter ">topRight<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a><span class="token punctuation">, </span></span><span class="parameter ">bottomRight<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a><span class="token punctuation">, </span></span><span class="parameter ">bottomLeft<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a></span></span><span class="token punctuation">)</span> : <a href="-corner-based-shape/index.html">CornerBasedShape</a></div><div class="brief "><p class="paragraph">A shape describing the rectangle with rounded corners.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1424069274%2FClasslikes%2F155949458" anchor-label="CornerBasedShape" id="-1424069274%2FClasslikes%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-corner-based-shape/index.html"><span>Corner</span><wbr><span>Based</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1424069274%2FClasslikes%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="-corner-based-shape/index.html">CornerBasedShape</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>topStart<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>topEnd<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>bottomEnd<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>bottomStart<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a></span></span><span class="token punctuation">)</span> : <a href="../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a>, <a href="../../ui-graphics/androidx.compose.ui.graphics/-interpolatable/index.html">Interpolatable</a></div><div class="brief "><p class="paragraph">Base class for <a href="../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a>s defined by four <a href="-corner-size/index.html">CornerSize</a>s.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1735227648%2FClasslikes%2F155949458" anchor-label="CornerRounding" id="1735227648%2FClasslikes%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-corner-rounding/index.html"><span>Corner</span><wbr><span><span>Rounding</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1735227648%2FClasslikes%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">class </span><a href="-corner-rounding/index.html">CornerRounding</a></div><div class="brief "><p class="paragraph">Defines the radius and smoothness of rounding at a polygon vertex.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1225833139%2FClasslikes%2F155949458" anchor-label="CornerSize" id="1225833139%2FClasslikes%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-corner-size/index.html"><span>Corner</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1225833139%2FClasslikes%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">interface </span><a href="-corner-size/index.html">CornerSize</a></div><div class="brief "><p class="paragraph">Defines size of a corner in pixels. For example for rounded shape it can be a corner radius.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="49431167%2FClasslikes%2F155949458" anchor-label="CutCornerShape" id="49431167%2FClasslikes%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-cut-corner-shape/index.html"><span>Cut</span><wbr><span>Corner</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="49431167%2FClasslikes%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-cut-corner-shape/index.html">CutCornerShape</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">topStart<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a><span class="token punctuation">, </span></span><span class="parameter ">topEnd<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a><span class="token punctuation">, </span></span><span class="parameter ">bottomEnd<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a><span class="token punctuation">, </span></span><span class="parameter ">bottomStart<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a></span></span><span class="token punctuation">)</span> : <a href="-corner-based-shape/index.html">CornerBasedShape</a></div><div class="brief "><p class="paragraph">A shape describing the rectangle with cut corners. Corner size is representing the cut length - the size of both legs of the cut's right triangle.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="419093279%2FClasslikes%2F155949458" anchor-label="GenericShape" id="419093279%2FClasslikes%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-generic-shape/index.html"><span>Generic</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="419093279%2FClasslikes%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-generic-shape/index.html">GenericShape</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">builder<span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-path/index.html">Path</a><span class="token punctuation">.</span><span class="token punctuation">(</span>size<span class="token operator">: </span><a href="../../ui-geometry/androidx.compose.ui.geometry/-size/index.html">Size</a><span class="token punctuation">, </span>layoutDirection<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-layout-direction/index.html">LayoutDirection</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span> : <a href="../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Creates <a href="../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a> defined by applying the provided <a href="-generic-shape/-generic-shape.html">builder</a> on a <a href="../../ui-graphics/androidx.compose.ui.graphics/-path/index.html">Path</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-67086526%2FClasslikes%2F155949458" anchor-label="PolygonShape" id="-67086526%2FClasslikes%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-polygon-shape/index.html"><span>Polygon</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-67086526%2FClasslikes%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">class </span><a href="-polygon-shape/index.html">PolygonShape</a> : <a href="../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Defines a <a href="../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a> built from rounded polygon geometry.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1885024752%2FClasslikes%2F155949458" anchor-label="PolygonShapeGeometry" id="1885024752%2FClasslikes%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-polygon-shape-geometry/index.html"><span>Polygon</span><wbr><span>Shape</span><wbr><span><span>Geometry</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1885024752%2FClasslikes%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">class </span><a href="-polygon-shape-geometry/index.html">PolygonShapeGeometry</a></div><div class="brief "><p class="paragraph">Defines a polygon's <a href="-polygon-shape-geometry/vertices.html">vertices</a>, <a href="-polygon-shape-geometry/center.html">center</a>, and corner rounding.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2111329268%2FClasslikes%2F155949458" anchor-label="PolygonShapeScope" id="-2111329268%2FClasslikes%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-polygon-shape-scope/index.html"><span>Polygon</span><wbr><span>Shape</span><wbr><span><span>Scope</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2111329268%2FClasslikes%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">interface </span><a href="-polygon-shape-scope/index.html">PolygonShapeScope</a> : <a href="../../ui-unit/androidx.compose.ui.unit/-density/index.html">Density</a></div><div class="brief "><p class="paragraph">Builds <a href="-polygon-shape-geometry/index.html">PolygonShapeGeometry</a> for a <a href="-polygon-shape/index.html">PolygonShape</a> at layout resolution.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="926660634%2FClasslikes%2F155949458" anchor-label="PolygonShapeTransformScope" id="926660634%2FClasslikes%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-polygon-shape-transform-scope/index.html"><span>Polygon</span><wbr><span>Shape</span><wbr><span>Transform</span><wbr><span><span>Scope</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="926660634%2FClasslikes%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">interface </span><a href="-polygon-shape-transform-scope/index.html">PolygonShapeTransformScope</a> : <a href="../../ui-unit/androidx.compose.ui.unit/-density/index.html">Density</a></div><div class="brief "><p class="paragraph">Transforms a <a href="-polygon-shape/index.html">PolygonShape</a>'s geometry inside <a href="-polygon-shape/transform.html">PolygonShape.transform</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="184425834%2FClasslikes%2F155949458" anchor-label="RoundedCornerShape" id="184425834%2FClasslikes%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-rounded-corner-shape/index.html"><span>Rounded</span><wbr><span>Corner</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="184425834%2FClasslikes%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-rounded-corner-shape/index.html">RoundedCornerShape</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">topStart<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a><span class="token punctuation">, </span></span><span class="parameter ">topEnd<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a><span class="token punctuation">, </span></span><span class="parameter ">bottomEnd<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a><span class="token punctuation">, </span></span><span class="parameter ">bottomStart<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a></span></span><span class="token punctuation">)</span> : <a href="-corner-based-shape/index.html">CornerBasedShape</a></div><div class="brief "><p class="paragraph">A shape describing the rectangle with rounded corners.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="2078694099%2FProperties%2F155949458" anchor-label="CircleShape" id="2078694099%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-circle-shape.html"><span>Circle</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2078694099%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-circle-shape.html">CircleShape</a><span class="token operator">: </span><a href="-rounded-corner-shape/index.html">RoundedCornerShape</a></div><div class="brief "><p class="paragraph">Circular <a href="../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a> with all the corners sized as the 50 percent of the shape size.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1279811768%2FProperties%2F155949458" anchor-label="ZeroCornerSize" id="1279811768%2FProperties%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-zero-corner-size.html"><span>Zero</span><wbr><span>Corner</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1279811768%2FProperties%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-zero-corner-size.html">ZeroCornerSize</a><span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a></div><div class="brief "><p class="paragraph"><a href="-corner-size/index.html">CornerSize</a> always equals to zero.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="1781994931%2FFunctions%2F155949458" anchor-label="AbsoluteCutCornerShape" id="1781994931%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-absolute-cut-corner-shape.html"><span>Absolute</span><wbr><span>Cut</span><wbr><span>Corner</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1781994931%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-absolute-cut-corner-shape.html"><span class="token function">AbsoluteCutCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">corner<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-absolute-cut-corner-shape/index.html">AbsoluteCutCornerShape</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-absolute-cut-corner-shape.html"><span class="token function">AbsoluteCutCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">size<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-absolute-cut-corner-shape/index.html">AbsoluteCutCornerShape</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-absolute-cut-corner-shape.html"><span class="token function">AbsoluteCutCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">size<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-absolute-cut-corner-shape/index.html">AbsoluteCutCornerShape</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-absolute-cut-corner-shape.html"><span class="token function">AbsoluteCutCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">percent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-absolute-cut-corner-shape/index.html">AbsoluteCutCornerShape</a></div><div class="brief "><p class="paragraph">Creates <a href="-absolute-cut-corner-shape.html">AbsoluteCutCornerShape</a> with the same size applied for all four corners.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-absolute-cut-corner-shape.html"><span class="token function">AbsoluteCutCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">topLeft<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>0.dp<span class="token punctuation">, </span></span><span class="parameter ">topRight<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>0.dp<span class="token punctuation">, </span></span><span class="parameter ">bottomRight<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>0.dp<span class="token punctuation">, </span></span><span class="parameter ">bottomLeft<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>0.dp</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-absolute-cut-corner-shape/index.html">AbsoluteCutCornerShape</a></div><div class="brief "><p class="paragraph">Creates <a href="-absolute-cut-corner-shape.html">AbsoluteCutCornerShape</a> with sizes defined in <a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a>.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-absolute-cut-corner-shape.html"><span class="token function">AbsoluteCutCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">topLeft<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">topRight<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">bottomRight<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">bottomLeft<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-absolute-cut-corner-shape/index.html">AbsoluteCutCornerShape</a></div><div class="brief "><p class="paragraph">Creates <a href="-absolute-cut-corner-shape.html">AbsoluteCutCornerShape</a> with sizes defined in float.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-absolute-cut-corner-shape.html"><span class="token function">AbsoluteCutCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">100</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>topLeftPercent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">100</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>topRightPercent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">100</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>bottomRightPercent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">100</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>bottomLeftPercent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-absolute-cut-corner-shape/index.html">AbsoluteCutCornerShape</a></div><div class="brief "><p class="paragraph">Creates <a href="-absolute-cut-corner-shape.html">AbsoluteCutCornerShape</a> with sizes defined in percents of the shape's smaller side.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1464329790%2FFunctions%2F155949458" anchor-label="AbsoluteRoundedCornerShape" id="1464329790%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-absolute-rounded-corner-shape.html"><span>Absolute</span><wbr><span>Rounded</span><wbr><span>Corner</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1464329790%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-absolute-rounded-corner-shape.html"><span class="token function">AbsoluteRoundedCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">corner<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-absolute-rounded-corner-shape/index.html">AbsoluteRoundedCornerShape</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-absolute-rounded-corner-shape.html"><span class="token function">AbsoluteRoundedCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">size<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-absolute-rounded-corner-shape/index.html">AbsoluteRoundedCornerShape</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-absolute-rounded-corner-shape.html"><span class="token function">AbsoluteRoundedCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">size<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-absolute-rounded-corner-shape/index.html">AbsoluteRoundedCornerShape</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-absolute-rounded-corner-shape.html"><span class="token function">AbsoluteRoundedCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">percent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-absolute-rounded-corner-shape/index.html">AbsoluteRoundedCornerShape</a></div><div class="brief "><p class="paragraph">Creates <a href="-absolute-rounded-corner-shape.html">AbsoluteRoundedCornerShape</a> with the same size applied for all four corners.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-absolute-rounded-corner-shape.html"><span class="token function">AbsoluteRoundedCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">topLeft<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>0.dp<span class="token punctuation">, </span></span><span class="parameter ">topRight<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>0.dp<span class="token punctuation">, </span></span><span class="parameter ">bottomRight<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>0.dp<span class="token punctuation">, </span></span><span class="parameter ">bottomLeft<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>0.dp</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-absolute-rounded-corner-shape/index.html">AbsoluteRoundedCornerShape</a></div><div class="brief "><p class="paragraph">Creates <a href="-absolute-rounded-corner-shape.html">AbsoluteRoundedCornerShape</a> with sizes defined in <a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a>.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-absolute-rounded-corner-shape.html"><span class="token function">AbsoluteRoundedCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">topLeft<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">topRight<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">bottomRight<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">bottomLeft<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-absolute-rounded-corner-shape/index.html">AbsoluteRoundedCornerShape</a></div><div class="brief "><p class="paragraph">Creates <a href="-absolute-rounded-corner-shape.html">AbsoluteRoundedCornerShape</a> with sizes defined in pixels.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-absolute-rounded-corner-shape.html"><span class="token function">AbsoluteRoundedCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">100</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>topLeftPercent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">100</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>topRightPercent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">100</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>bottomRightPercent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">100</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>bottomLeftPercent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-absolute-rounded-corner-shape/index.html">AbsoluteRoundedCornerShape</a></div><div class="brief "><p class="paragraph">Creates <a href="-absolute-rounded-corner-shape.html">AbsoluteRoundedCornerShape</a> with sizes defined in percents of the shape's smaller side.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1548273348%2FFunctions%2F155949458" anchor-label="CornerSize" id="-1548273348%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-corner-size.html"><span>Corner</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1548273348%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="-corner-size.html"><span class="token function">CornerSize</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">size<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="-corner-size.html"><span class="token function">CornerSize</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">size<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="-corner-size.html"><span class="token function">CornerSize</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">100</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>percent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a></div><div class="brief "><p class="paragraph">Creates <a href="-corner-size.html">CornerSize</a> with provided size.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1023085002%2FFunctions%2F155949458" anchor-label="CutCornerShape" id="1023085002%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-cut-corner-shape.html"><span>Cut</span><wbr><span>Corner</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1023085002%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-cut-corner-shape.html"><span class="token function">CutCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">corner<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-cut-corner-shape/index.html">CutCornerShape</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-cut-corner-shape.html"><span class="token function">CutCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">size<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-cut-corner-shape/index.html">CutCornerShape</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-cut-corner-shape.html"><span class="token function">CutCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">size<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-cut-corner-shape/index.html">CutCornerShape</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-cut-corner-shape.html"><span class="token function">CutCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">percent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-cut-corner-shape/index.html">CutCornerShape</a></div><div class="brief "><p class="paragraph">Creates <a href="-cut-corner-shape.html">CutCornerShape</a> with the same size applied for all four corners.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-cut-corner-shape.html"><span class="token function">CutCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">topStart<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>0.dp<span class="token punctuation">, </span></span><span class="parameter ">topEnd<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>0.dp<span class="token punctuation">, </span></span><span class="parameter ">bottomEnd<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>0.dp<span class="token punctuation">, </span></span><span class="parameter ">bottomStart<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>0.dp</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-cut-corner-shape/index.html">CutCornerShape</a></div><div class="brief "><p class="paragraph">Creates <a href="-cut-corner-shape.html">CutCornerShape</a> with sizes defined in <a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a>.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-cut-corner-shape.html"><span class="token function">CutCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">topStart<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">topEnd<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">bottomEnd<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">bottomStart<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-cut-corner-shape/index.html">CutCornerShape</a></div><div class="brief "><p class="paragraph">Creates <a href="-cut-corner-shape.html">CutCornerShape</a> with sizes defined in float.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-cut-corner-shape.html"><span class="token function">CutCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">100</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>topStartPercent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">100</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>topEndPercent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">100</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>bottomEndPercent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">100</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>bottomStartPercent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-cut-corner-shape/index.html">CutCornerShape</a></div><div class="brief "><p class="paragraph">Creates <a href="-cut-corner-shape.html">CutCornerShape</a> with sizes defined in percents of the shape's smaller side.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1954045751%2FFunctions%2F155949458" anchor-label="MorphPolygonShape" id="1954045751%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-morph-polygon-shape.html"><span>Morph</span><wbr><span>Polygon</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1954045751%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime.annotation/-remember-in-composition/index.html"><span class="token annotation builtin">RememberInComposition</span></a></div></div><span class="token keyword">fun </span><a href="-morph-polygon-shape.html"><span class="token function">MorphPolygonShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">start<span class="token operator">: </span><a href="-polygon-shape/index.html">PolygonShape</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="-polygon-shape/index.html">PolygonShape</a><span class="token punctuation">, </span></span><span class="parameter ">progress<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Creates a <a href="../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a> that morphs between <a href="-morph-polygon-shape.html">start</a> and <a href="-morph-polygon-shape.html">end</a> as <a href="-morph-polygon-shape.html">progress</a> moves from <code class="lang-kotlin">0f</code> to <code class="lang-kotlin">1f</code>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1008162937%2FFunctions%2F155949458" anchor-label="PolygonShape" id="-1008162937%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-polygon-shape.html"><span>Polygon</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1008162937%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime.annotation/-remember-in-composition/index.html"><span class="token annotation builtin">RememberInComposition</span></a></div></div><span class="token keyword">fun </span><a href="-polygon-shape.html"><span class="token function">PolygonShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">builder<span class="token operator">: </span><a href="-polygon-shape-scope/index.html">PolygonShapeScope</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="-polygon-shape-geometry/index.html">PolygonShapeGeometry</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-polygon-shape/index.html">PolygonShape</a></div><div class="brief "><p class="paragraph">Creates a <a href="-polygon-shape.html">PolygonShape</a> from geometry returned by <a href="-polygon-shape.html">builder</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1340808021%2FFunctions%2F155949458" anchor-label="RoundedCornerShape" id="1340808021%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-rounded-corner-shape.html"><span>Rounded</span><wbr><span>Corner</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1340808021%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-rounded-corner-shape.html"><span class="token function">RoundedCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">corner<span class="token operator">: </span><a href="-corner-size/index.html">CornerSize</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-rounded-corner-shape/index.html">RoundedCornerShape</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-rounded-corner-shape.html"><span class="token function">RoundedCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">size<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-rounded-corner-shape/index.html">RoundedCornerShape</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-rounded-corner-shape.html"><span class="token function">RoundedCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">size<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-rounded-corner-shape/index.html">RoundedCornerShape</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-rounded-corner-shape.html"><span class="token function">RoundedCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">percent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-rounded-corner-shape/index.html">RoundedCornerShape</a></div><div class="brief "><p class="paragraph">Creates <a href="-rounded-corner-shape.html">RoundedCornerShape</a> with the same size applied for all four corners.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-rounded-corner-shape.html"><span class="token function">RoundedCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">topStart<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>0.dp<span class="token punctuation">, </span></span><span class="parameter ">topEnd<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>0.dp<span class="token punctuation">, </span></span><span class="parameter ">bottomEnd<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>0.dp<span class="token punctuation">, </span></span><span class="parameter ">bottomStart<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>0.dp</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-rounded-corner-shape/index.html">RoundedCornerShape</a></div><div class="brief "><p class="paragraph">Creates <a href="-rounded-corner-shape.html">RoundedCornerShape</a> with sizes defined in <a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a>.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-rounded-corner-shape.html"><span class="token function">RoundedCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">topStart<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">topEnd<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">bottomEnd<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">bottomStart<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-rounded-corner-shape/index.html">RoundedCornerShape</a></div><div class="brief "><p class="paragraph">Creates <a href="-rounded-corner-shape.html">RoundedCornerShape</a> with sizes defined in pixels.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-rounded-corner-shape.html"><span class="token function">RoundedCornerShape</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">100</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>topStartPercent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">100</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>topEndPercent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">100</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>bottomEndPercent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">100</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>bottomStartPercent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-rounded-corner-shape/index.html">RoundedCornerShape</a></div><div class="brief "><p class="paragraph">Creates <a href="-rounded-corner-shape.html">RoundedCornerShape</a> with sizes defined in percents of the shape's smaller side.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="616484872%2FFunctions%2F155949458" anchor-label="toPolygonShape" id="616484872%2FFunctions%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-polygon-shape.html"><span>to</span><wbr><span>Polygon</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="616484872%2FFunctions%2F155949458"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain" data-active="" data-toggle=":foundation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-absolute-cut-corner-shape/index.html">AbsoluteCutCornerShape</a><span class="token punctuation">.</span><a href="to-polygon-shape.html"><span class="token function">toPolygonShape</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-polygon-shape/index.html">PolygonShape</a></div><div class="brief "><p class="paragraph">Converts an <a href="-absolute-cut-corner-shape/index.html">AbsoluteCutCornerShape</a> to a <a href="-polygon-shape/index.html">PolygonShape</a>.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-absolute-rounded-corner-shape/index.html">AbsoluteRoundedCornerShape</a><span class="token punctuation">.</span><a href="to-polygon-shape.html"><span class="token function">toPolygonShape</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-polygon-shape/index.html">PolygonShape</a></div><div class="brief "><p class="paragraph">Converts an <a href="-absolute-rounded-corner-shape/index.html">AbsoluteRoundedCornerShape</a> to a <a href="-polygon-shape/index.html">PolygonShape</a>.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-cut-corner-shape/index.html">CutCornerShape</a><span class="token punctuation">.</span><a href="to-polygon-shape.html"><span class="token function">toPolygonShape</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-polygon-shape/index.html">PolygonShape</a></div><div class="brief "><p class="paragraph">Converts a <a href="-cut-corner-shape/index.html">CutCornerShape</a> to a <a href="-polygon-shape/index.html">PolygonShape</a>.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-rounded-corner-shape/index.html">RoundedCornerShape</a><span class="token punctuation">.</span><a href="to-polygon-shape.html"><span class="token function">toPolygonShape</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-polygon-shape/index.html">PolygonShape</a></div><div class="brief "><p class="paragraph">Converts a <a href="-rounded-corner-shape/index.html">RoundedCornerShape</a> to a <a href="-polygon-shape/index.html">PolygonShape</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

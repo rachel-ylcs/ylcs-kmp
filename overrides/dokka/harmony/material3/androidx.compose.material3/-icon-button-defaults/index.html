@@ -1,0 +1,1105 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>IconButtonDefaults</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":material3/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":material3/commonMain" data-filter=":material3/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.material3:material3::androidx.compose.material3/IconButtonDefaults///PointingToDeclaration//343393657">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.material3:material3</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.material3</a><span class="delimiter">/</span><span class="current">IconButtonDefaults</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Icon</span><wbr><span>Button</span><wbr><span><span>Defaults</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="index.html">IconButtonDefaults</a></div><p class="paragraph">Contains the default values for all four icon and icon toggle button types.</p></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-341768018%2FClasslikes%2F343393657" anchor-label="IconButtonWidthOption" id="-341768018%2FClasslikes%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-icon-button-width-option/index.html"><span>Icon</span><wbr><span>Button</span><wbr><span>Width</span><wbr><span><span>Option</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-341768018%2FClasslikes%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-inline/index.html"><span class="token annotation builtin">JvmInline</span></a></div></div><span class="token keyword">value </span><span class="token keyword">class </span><a href="-icon-button-width-option/index.html">IconButtonWidthOption</a></div><div class="brief "><p class="paragraph">Class that describes the different supported widths of the <a href="../-icon-button.html">IconButton</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-962735766%2FProperties%2F343393657" anchor-label="extraLargeIconSize" id="-962735766%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="extra-large-icon-size.html"><span>extra</span><wbr><span>Large</span><wbr><span>Icon</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-962735766%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="extra-large-icon-size.html">extraLargeIconSize</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">Default size for any xlarge icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1784243963%2FProperties%2F343393657" anchor-label="extraLargePressedShape" id="-1784243963%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="extra-large-pressed-shape.html"><span>extra</span><wbr><span>Large</span><wbr><span>Pressed</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1784243963%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="extra-large-pressed-shape.html">extraLargePressedShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default pressed shape for any extra large icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1813713103%2FProperties%2F343393657" anchor-label="extraLargeRoundShape" id="-1813713103%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="extra-large-round-shape.html"><span>extra</span><wbr><span>Large</span><wbr><span>Round</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1813713103%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="extra-large-round-shape.html">extraLargeRoundShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default shape for any extra large icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2023149674%2FProperties%2F343393657" anchor-label="extraLargeSelectedRoundShape" id="-2023149674%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="extra-large-selected-round-shape.html"><span>extra</span><wbr><span>Large</span><wbr><span>Selected</span><wbr><span>Round</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2023149674%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="extra-large-selected-round-shape.html">extraLargeSelectedRoundShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default selected shape for any extra large icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-546008563%2FProperties%2F343393657" anchor-label="extraLargeSelectedSquareShape" id="-546008563%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="extra-large-selected-square-shape.html"><span>extra</span><wbr><span>Large</span><wbr><span>Selected</span><wbr><span>Square</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-546008563%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="extra-large-selected-square-shape.html">extraLargeSelectedSquareShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default selected shape for any extra large, square icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1651557842%2FProperties%2F343393657" anchor-label="extraLargeSquareShape" id="1651557842%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="extra-large-square-shape.html"><span>extra</span><wbr><span>Large</span><wbr><span>Square</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1651557842%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="extra-large-square-shape.html">extraLargeSquareShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default shape for any extra large icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1369792798%2FProperties%2F343393657" anchor-label="extraSmallIconSize" id="1369792798%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="extra-small-icon-size.html"><span>extra</span><wbr><span>Small</span><wbr><span>Icon</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1369792798%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="extra-small-icon-size.html">extraSmallIconSize</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">Default container for any extra small icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="775368377%2FProperties%2F343393657" anchor-label="extraSmallPressedShape" id="775368377%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="extra-small-pressed-shape.html"><span>extra</span><wbr><span>Small</span><wbr><span>Pressed</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="775368377%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="extra-small-pressed-shape.html">extraSmallPressedShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default pressed shape for any extra small icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2068275685%2FProperties%2F343393657" anchor-label="extraSmallRoundShape" id="2068275685%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="extra-small-round-shape.html"><span>extra</span><wbr><span>Small</span><wbr><span>Round</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2068275685%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="extra-small-round-shape.html">extraSmallRoundShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default round shape for any extra small icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1504203190%2FProperties%2F343393657" anchor-label="extraSmallSelectedRoundShape" id="-1504203190%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="extra-small-selected-round-shape.html"><span>extra</span><wbr><span>Small</span><wbr><span>Selected</span><wbr><span>Round</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1504203190%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="extra-small-selected-round-shape.html">extraSmallSelectedRoundShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default selected shape for any extra small icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1638536743%2FProperties%2F343393657" anchor-label="extraSmallSelectedSquareShape" id="-1638536743%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="extra-small-selected-square-shape.html"><span>extra</span><wbr><span>Small</span><wbr><span>Selected</span><wbr><span>Square</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1638536743%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="extra-small-selected-square-shape.html">extraSmallSelectedSquareShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default selected shape for any extra small, square icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1734125982%2FProperties%2F343393657" anchor-label="extraSmallSquareShape" id="1734125982%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="extra-small-square-shape.html"><span>extra</span><wbr><span>Small</span><wbr><span>Square</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1734125982%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="extra-small-square-shape.html">extraSmallSquareShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default square shape for any extra small icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="627956012%2FProperties%2F343393657" anchor-label="filledShape" id="627956012%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="filled-shape.html"><span>filled</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="627956012%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="filled-shape.html">filledShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default shape for a filled icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-207406762%2FProperties%2F343393657" anchor-label="largeIconSize" id="-207406762%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="large-icon-size.html"><span>large</span><wbr><span>Icon</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-207406762%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="large-icon-size.html">largeIconSize</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">Default size for any large icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1889413873%2FProperties%2F343393657" anchor-label="largePressedShape" id="1889413873%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="large-pressed-shape.html"><span>large</span><wbr><span>Pressed</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1889413873%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="large-pressed-shape.html">largePressedShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default pressed shape for any large icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1792013283%2FProperties%2F343393657" anchor-label="largeRoundShape" id="-1792013283%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="large-round-shape.html"><span>large</span><wbr><span>Round</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1792013283%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="large-round-shape.html">largeRoundShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default shape for any large icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="955162754%2FProperties%2F343393657" anchor-label="largeSelectedRoundShape" id="955162754%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="large-selected-round-shape.html"><span>large</span><wbr><span>Selected</span><wbr><span>Round</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="955162754%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="large-selected-round-shape.html">largeSelectedRoundShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default selected shape for any large icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1587363489%2FProperties%2F343393657" anchor-label="largeSelectedSquareShape" id="1587363489%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="large-selected-square-shape.html"><span>large</span><wbr><span>Selected</span><wbr><span>Square</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1587363489%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="large-selected-square-shape.html">largeSelectedSquareShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default selected shape for any large, square icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1970715034%2FProperties%2F343393657" anchor-label="largeSquareShape" id="-1970715034%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="large-square-shape.html"><span>large</span><wbr><span>Square</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1970715034%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="large-square-shape.html">largeSquareShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default shape for any large icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="330723648%2FProperties%2F343393657" anchor-label="mediumIconSize" id="330723648%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="medium-icon-size.html"><span>medium</span><wbr><span>Icon</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="330723648%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="medium-icon-size.html">mediumIconSize</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">Default container size for any medium icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1663000027%2FProperties%2F343393657" anchor-label="mediumPressedShape" id="1663000027%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="medium-pressed-shape.html"><span>medium</span><wbr><span>Pressed</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1663000027%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="medium-pressed-shape.html">mediumPressedShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default pressed shape for any medium icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-44764793%2FProperties%2F343393657" anchor-label="mediumRoundShape" id="-44764793%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="medium-round-shape.html"><span>medium</span><wbr><span>Round</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-44764793%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="medium-round-shape.html">mediumRoundShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default shape for any medium icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-659260436%2FProperties%2F343393657" anchor-label="mediumSelectedRoundShape" id="-659260436%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="medium-selected-round-shape.html"><span>medium</span><wbr><span>Selected</span><wbr><span>Round</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-659260436%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="medium-selected-round-shape.html">mediumSelectedRoundShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default selected shape for any medium icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1215115145%2FProperties%2F343393657" anchor-label="mediumSelectedSquareShape" id="-1215115145%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="medium-selected-square-shape.html"><span>medium</span><wbr><span>Selected</span><wbr><span>Square</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1215115145%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="medium-selected-square-shape.html">mediumSelectedSquareShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default selected shape for any medium, square icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="654380604%2FProperties%2F343393657" anchor-label="mediumSquareShape" id="654380604%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="medium-square-shape.html"><span>medium</span><wbr><span>Square</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="654380604%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="medium-square-shape.html">mediumSquareShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default shape for any medium icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1747167404%2FProperties%2F343393657" anchor-label="outlinedShape" id="1747167404%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="outlined-shape.html"><span>outlined</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1747167404%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="outlined-shape.html">outlinedShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default shape for an outlined icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2125121802%2FProperties%2F343393657" anchor-label="smallIconSize" id="2125121802%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="small-icon-size.html"><span>small</span><wbr><span>Icon</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2125121802%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="small-icon-size.html">smallIconSize</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">Default size for any small icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="154058917%2FProperties%2F343393657" anchor-label="smallPressedShape" id="154058917%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="small-pressed-shape.html"><span>small</span><wbr><span>Pressed</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="154058917%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="small-pressed-shape.html">smallPressedShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default pressed shape for any small icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2089975505%2FProperties%2F343393657" anchor-label="smallRoundShape" id="2089975505%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="small-round-shape.html"><span>small</span><wbr><span>Round</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2089975505%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="small-round-shape.html">smallRoundShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default shape for any small icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1474109238%2FProperties%2F343393657" anchor-label="smallSelectedRoundShape" id="1474109238%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="small-selected-round-shape.html"><span>small</span><wbr><span>Selected</span><wbr><span>Round</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1474109238%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="small-selected-round-shape.html">smallSelectedRoundShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default selected shape for any small icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="494835309%2FProperties%2F343393657" anchor-label="smallSelectedSquareShape" id="494835309%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="small-selected-square-shape.html"><span>small</span><wbr><span>Selected</span><wbr><span>Square</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="494835309%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="small-selected-square-shape.html">smallSelectedSquareShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default selected shape for any small, square icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1888146894%2FProperties%2F343393657" anchor-label="smallSquareShape" id="-1888146894%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="small-square-shape.html"><span>small</span><wbr><span>Square</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1888146894%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="small-square-shape.html">smallSquareShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default square shape for any small icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1537635783%2FProperties%2F343393657" anchor-label="standardShape" id="1537635783%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="standard-shape.html"><span>standard</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1537635783%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="standard-shape.html">standardShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default ripple shape for a standard icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="680108396%2FFunctions%2F343393657" anchor-label="extraLargeContainerSize" id="680108396%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="extra-large-container-size.html"><span>extra</span><wbr><span>Large</span><wbr><span>Container</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="680108396%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="extra-large-container-size.html"><span class="token function">extraLargeContainerSize</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">widthOption<span class="token operator">: </span><a href="-icon-button-width-option/index.html">IconButtonDefaults.IconButtonWidthOption</a><span class="token operator"> = </span>IconButtonWidthOption.Uniform</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp-size/index.html">DpSize</a></div><div class="brief "><p class="paragraph">Default container size for any extra large icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1627874016%2FFunctions%2F343393657" anchor-label="extraSmallContainerSize" id="-1627874016%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="extra-small-container-size.html"><span>extra</span><wbr><span>Small</span><wbr><span>Container</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1627874016%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="extra-small-container-size.html"><span class="token function">extraSmallContainerSize</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">widthOption<span class="token operator">: </span><a href="-icon-button-width-option/index.html">IconButtonDefaults.IconButtonWidthOption</a><span class="token operator"> = </span>IconButtonWidthOption.Uniform</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp-size/index.html">DpSize</a></div><div class="brief "><p class="paragraph">Default container size for any extra small icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1817203731%2FFunctions%2F343393657" anchor-label="filledIconButtonColors" id="1817203731%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="filled-icon-button-colors.html"><span>filled</span><wbr><span>Icon</span><wbr><span>Button</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1817203731%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="filled-icon-button-colors.html"><span class="token function">filledIconButtonColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-button-colors/index.html">IconButtonColors</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="filled-icon-button-colors.html"><span class="token function">filledIconButtonColors</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">contentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>contentColorFor(containerColor)<span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-button-colors/index.html">IconButtonColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-icon-button-colors/index.html">IconButtonColors</a> that represents the default colors used in a <a href="../-filled-icon-button.html">FilledIconButton</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1718681581%2FFunctions%2F343393657" anchor-label="filledIconToggleButtonColors" id="-1718681581%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="filled-icon-toggle-button-colors.html"><span>filled</span><wbr><span>Icon</span><wbr><span>Toggle</span><wbr><span>Button</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1718681581%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="filled-icon-toggle-button-colors.html"><span class="token function">filledIconToggleButtonColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-toggle-button-colors/index.html">IconToggleButtonColors</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="filled-icon-toggle-button-colors.html"><span class="token function">filledIconToggleButtonColors</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">contentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">checkedContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">checkedContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>contentColorFor(checkedContainerColor)</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-toggle-button-colors/index.html">IconToggleButtonColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-icon-toggle-button-colors/index.html">IconToggleButtonColors</a> that represents the default colors used in a <a href="../-filled-icon-toggle-button.html">FilledIconToggleButton</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-5130429%2FFunctions%2F343393657" anchor-label="filledTonalIconButtonColors" id="-5130429%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="filled-tonal-icon-button-colors.html"><span>filled</span><wbr><span>Tonal</span><wbr><span>Icon</span><wbr><span>Button</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-5130429%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="filled-tonal-icon-button-colors.html"><span class="token function">filledTonalIconButtonColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-button-colors/index.html">IconButtonColors</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="filled-tonal-icon-button-colors.html"><span class="token function">filledTonalIconButtonColors</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">contentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>contentColorFor(containerColor)<span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-button-colors/index.html">IconButtonColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-icon-button-colors/index.html">IconButtonColors</a> that represents the default colors used in a <a href="../-filled-tonal-icon-button.html">FilledTonalIconButton</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="327569067%2FFunctions%2F343393657" anchor-label="filledTonalIconToggleButtonColors" id="327569067%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="filled-tonal-icon-toggle-button-colors.html"><span>filled</span><wbr><span>Tonal</span><wbr><span>Icon</span><wbr><span>Toggle</span><wbr><span>Button</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="327569067%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="filled-tonal-icon-toggle-button-colors.html"><span class="token function">filledTonalIconToggleButtonColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-toggle-button-colors/index.html">IconToggleButtonColors</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="filled-tonal-icon-toggle-button-colors.html"><span class="token function">filledTonalIconToggleButtonColors</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">contentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>contentColorFor(containerColor)<span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">checkedContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">checkedContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>contentColorFor(checkedContainerColor)</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-toggle-button-colors/index.html">IconToggleButtonColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-icon-toggle-button-colors/index.html">IconToggleButtonColors</a> that represents the default colors used in a <a href="../-filled-tonal-icon-toggle-button.html">FilledTonalIconToggleButton</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1289164205%2FFunctions%2F343393657" anchor-label="iconButtonColors" id="-1289164205%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="icon-button-colors.html"><span>icon</span><wbr><span>Button</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1289164205%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="icon-button-colors.html"><span class="token function">iconButtonColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-button-colors/index.html">IconButtonColors</a></div><div class="brief "><p class="paragraph">Contains the default values used by <a href="../-icon-button.html">IconButton</a>. <a href="../-local-content-color.html">LocalContentColor</a> will be applied to the icon and down the UI tree.</p></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="icon-button-colors.html"><span class="token function">iconButtonColors</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">contentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>LocalContentColor.current<span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>contentColor.copy(alpha = StandardIconButtonTokens.DisabledOpacity)</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-button-colors/index.html">IconButtonColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-icon-button-colors/index.html">IconButtonColors</a> that represents the default colors used in a <a href="../-icon-button.html">IconButton</a>. <a href="../-local-content-color.html">LocalContentColor</a> will be applied to the icon and down the UI tree unless a custom <a href="icon-button-colors.html">contentColor</a> is provided.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-389986969%2FFunctions%2F343393657" anchor-label="iconButtonVibrantColors" id="-389986969%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="icon-button-vibrant-colors.html"><span>icon</span><wbr><span>Button</span><wbr><span>Vibrant</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-389986969%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="icon-button-vibrant-colors.html"><span class="token function">iconButtonVibrantColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-button-colors/index.html">IconButtonColors</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="icon-button-vibrant-colors.html"><span class="token function">iconButtonVibrantColors</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">contentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>contentColor.copy(alpha = StandardIconButtonTokens.DisabledOpacity)</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-button-colors/index.html">IconButtonColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-icon-button-colors/index.html">IconButtonColors</a> that represents the recommended high contrast colors used in an <a href="../-icon-button.html">IconButton</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1479924269%2FFunctions%2F343393657" anchor-label="iconToggleButtonColors" id="-1479924269%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="icon-toggle-button-colors.html"><span>icon</span><wbr><span>Toggle</span><wbr><span>Button</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1479924269%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="icon-toggle-button-colors.html"><span class="token function">iconToggleButtonColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-toggle-button-colors/index.html">IconToggleButtonColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-icon-toggle-button-colors/index.html">IconToggleButtonColors</a> that represents the default colors used in a <a href="../-icon-toggle-button.html">IconToggleButton</a>. <a href="../-local-content-color.html">LocalContentColor</a> will be applied to the icon and down the UI tree.</p></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="icon-toggle-button-colors.html"><span class="token function">iconToggleButtonColors</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">contentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>LocalContentColor.current<span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>contentColor.copy(alpha = StandardIconButtonTokens.DisabledOpacity)<span class="token punctuation">, </span></span><span class="parameter ">checkedContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">checkedContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-toggle-button-colors/index.html">IconToggleButtonColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-icon-toggle-button-colors/index.html">IconToggleButtonColors</a> that represents the default colors used in a <a href="../-icon-toggle-button.html">IconToggleButton</a>. <a href="../-local-content-color.html">LocalContentColor</a> will be applied to the icon and down the UI tree unless a custom <a href="icon-toggle-button-colors.html">contentColor</a> is provided.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-518503809%2FFunctions%2F343393657" anchor-label="iconToggleButtonVibrantColors" id="-518503809%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="icon-toggle-button-vibrant-colors.html"><span>icon</span><wbr><span>Toggle</span><wbr><span>Button</span><wbr><span>Vibrant</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-518503809%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="icon-toggle-button-vibrant-colors.html"><span class="token function">iconToggleButtonVibrantColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-toggle-button-colors/index.html">IconToggleButtonColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-icon-toggle-button-colors/index.html">IconToggleButtonColors</a> that represents the recommended high contrast colors used in a <a href="../-icon-toggle-button.html">IconToggleButton</a>. See <a href="icon-toggle-button-colors.html">iconToggleButtonColors</a> for default values that applies <a href="../-local-content-color.html">LocalContentColor</a> to the icon and down the UI tree.</p></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="icon-toggle-button-vibrant-colors.html"><span class="token function">iconToggleButtonVibrantColors</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">contentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>contentColor.copy(alpha = StandardIconButtonTokens.DisabledOpacity)<span class="token punctuation">, </span></span><span class="parameter ">checkedContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">checkedContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-toggle-button-colors/index.html">IconToggleButtonColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-icon-toggle-button-colors/index.html">IconToggleButtonColors</a> that represents the recommended high contrast colors used in a <a href="../-icon-toggle-button.html">IconToggleButton</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="561577304%2FFunctions%2F343393657" anchor-label="largeContainerSize" id="561577304%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="large-container-size.html"><span>large</span><wbr><span>Container</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="561577304%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="large-container-size.html"><span class="token function">largeContainerSize</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">widthOption<span class="token operator">: </span><a href="-icon-button-width-option/index.html">IconButtonDefaults.IconButtonWidthOption</a><span class="token operator"> = </span>IconButtonWidthOption.Uniform</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp-size/index.html">DpSize</a></div><div class="brief "><p class="paragraph">Default container size for any large icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-435266750%2FFunctions%2F343393657" anchor-label="mediumContainerSize" id="-435266750%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="medium-container-size.html"><span>medium</span><wbr><span>Container</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-435266750%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="medium-container-size.html"><span class="token function">mediumContainerSize</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">widthOption<span class="token operator">: </span><a href="-icon-button-width-option/index.html">IconButtonDefaults.IconButtonWidthOption</a><span class="token operator"> = </span>IconButtonWidthOption.Uniform</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp-size/index.html">DpSize</a></div><div class="brief "><p class="paragraph">Default container size for any medium icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-966323237%2FFunctions%2F343393657" anchor-label="outlinedIconButtonBorder" id="-966323237%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="outlined-icon-button-border.html"><span>outlined</span><wbr><span>Icon</span><wbr><span>Button</span><wbr><span><span>Border</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-966323237%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="outlined-icon-button-border.html"><span class="token function">outlinedIconButtonBorder</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../foundation/androidx.compose.foundation/-border-stroke/index.html">BorderStroke</a></div><div class="brief "><p class="paragraph">Represents the <a href="../../../foundation/androidx.compose.foundation/-border-stroke/index.html">BorderStroke</a> for an <a href="../-outlined-icon-button.html">OutlinedIconButton</a>, depending on its <a href="outlined-icon-button-border.html">enabled</a> state. <a href="../-local-content-color.html">LocalContentColor</a> will be used as the border color.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1455630995%2FFunctions%2F343393657" anchor-label="outlinedIconButtonColors" id="1455630995%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="outlined-icon-button-colors.html"><span>outlined</span><wbr><span>Icon</span><wbr><span>Button</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1455630995%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="outlined-icon-button-colors.html"><span class="token function">outlinedIconButtonColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-button-colors/index.html">IconButtonColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-icon-button-colors/index.html">IconButtonColors</a> that represents the default colors used in a <a href="../-outlined-icon-button.html">OutlinedIconButton</a>. <a href="../-local-content-color.html">LocalContentColor</a> will be applied to the icon and down the UI tree.</p></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="outlined-icon-button-colors.html"><span class="token function">outlinedIconButtonColors</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">contentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>LocalContentColor.current<span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>contentColor.copy(alpha = OutlinedIconButtonTokens.DisabledOpacity)</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-button-colors/index.html">IconButtonColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-icon-button-colors/index.html">IconButtonColors</a> that represents the default colors used in a <a href="../-outlined-icon-button.html">OutlinedIconButton</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1448023219%2FFunctions%2F343393657" anchor-label="outlinedIconButtonVibrantBorder" id="-1448023219%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="outlined-icon-button-vibrant-border.html"><span>outlined</span><wbr><span>Icon</span><wbr><span>Button</span><wbr><span>Vibrant</span><wbr><span><span>Border</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1448023219%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="outlined-icon-button-vibrant-border.html"><span class="token function">outlinedIconButtonVibrantBorder</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../foundation/androidx.compose.foundation/-border-stroke/index.html">BorderStroke</a></div><div class="brief "><p class="paragraph">Represents the <a href="../../../foundation/androidx.compose.foundation/-border-stroke/index.html">BorderStroke</a> for an <a href="../-outlined-icon-button.html">OutlinedIconButton</a>, depending on its <a href="outlined-icon-button-vibrant-border.html">enabled</a> state. The spec recommended color will be used as the border color.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1280832995%2FFunctions%2F343393657" anchor-label="outlinedIconButtonVibrantColors" id="1280832995%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="outlined-icon-button-vibrant-colors.html"><span>outlined</span><wbr><span>Icon</span><wbr><span>Button</span><wbr><span>Vibrant</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1280832995%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="outlined-icon-button-vibrant-colors.html"><span class="token function">outlinedIconButtonVibrantColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-button-colors/index.html">IconButtonColors</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="outlined-icon-button-vibrant-colors.html"><span class="token function">outlinedIconButtonVibrantColors</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">contentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>contentColor.copy(alpha = OutlinedIconButtonTokens.DisabledOpacity)</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-button-colors/index.html">IconButtonColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-icon-button-colors/index.html">IconButtonColors</a> that represents the default colors used in a <a href="../-outlined-icon-button.html">OutlinedIconButton</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="486000125%2FFunctions%2F343393657" anchor-label="outlinedIconToggleButtonBorder" id="486000125%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="outlined-icon-toggle-button-border.html"><span>outlined</span><wbr><span>Icon</span><wbr><span>Toggle</span><wbr><span>Button</span><wbr><span><span>Border</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="486000125%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="outlined-icon-toggle-button-border.html"><span class="token function">outlinedIconToggleButtonBorder</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">checked<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../foundation/androidx.compose.foundation/-border-stroke/index.html">BorderStroke</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Represents the <a href="../../../foundation/androidx.compose.foundation/-border-stroke/index.html">BorderStroke</a> for an <a href="../-outlined-icon-button.html">OutlinedIconButton</a>, depending on its <a href="outlined-icon-toggle-button-border.html">enabled</a> and <a href="outlined-icon-toggle-button-border.html">checked</a> state. <a href="../-local-content-color.html">LocalContentColor</a> will be used as the border color.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1246612589%2FFunctions%2F343393657" anchor-label="outlinedIconToggleButtonColors" id="-1246612589%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="outlined-icon-toggle-button-colors.html"><span>outlined</span><wbr><span>Icon</span><wbr><span>Toggle</span><wbr><span>Button</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1246612589%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="outlined-icon-toggle-button-colors.html"><span class="token function">outlinedIconToggleButtonColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-toggle-button-colors/index.html">IconToggleButtonColors</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="outlined-icon-toggle-button-colors.html"><span class="token function">outlinedIconToggleButtonColors</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">contentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>LocalContentColor.current<span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>contentColor.copy(alpha = OutlinedIconButtonTokens.DisabledOpacity)<span class="token punctuation">, </span></span><span class="parameter ">checkedContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">checkedContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>contentColorFor(checkedContainerColor)</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-toggle-button-colors/index.html">IconToggleButtonColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-icon-toggle-button-colors/index.html">IconToggleButtonColors</a> that represents the default colors used in a <a href="../-outlined-icon-toggle-button.html">OutlinedIconToggleButton</a>. <a href="../-local-content-color.html">LocalContentColor</a> will be applied to the icon and down the UI tree.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-277226909%2FFunctions%2F343393657" anchor-label="outlinedIconToggleButtonVibrantBorder" id="-277226909%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="outlined-icon-toggle-button-vibrant-border.html"><span>outlined</span><wbr><span>Icon</span><wbr><span>Toggle</span><wbr><span>Button</span><wbr><span>Vibrant</span><wbr><span><span>Border</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-277226909%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="outlined-icon-toggle-button-vibrant-border.html"><span class="token function">outlinedIconToggleButtonVibrantBorder</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">checked<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../foundation/androidx.compose.foundation/-border-stroke/index.html">BorderStroke</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Represents the <a href="../../../foundation/androidx.compose.foundation/-border-stroke/index.html">BorderStroke</a> for an <a href="../-outlined-icon-button.html">OutlinedIconButton</a>, depending on its <a href="outlined-icon-toggle-button-vibrant-border.html">enabled</a> and <a href="outlined-icon-toggle-button-vibrant-border.html">checked</a> state. The spec recommended color will be used as the border color.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="194823803%2FFunctions%2F343393657" anchor-label="outlinedIconToggleButtonVibrantColors" id="194823803%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="outlined-icon-toggle-button-vibrant-colors.html"><span>outlined</span><wbr><span>Icon</span><wbr><span>Toggle</span><wbr><span>Button</span><wbr><span>Vibrant</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="194823803%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="outlined-icon-toggle-button-vibrant-colors.html"><span class="token function">outlinedIconToggleButtonVibrantColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-toggle-button-colors/index.html">IconToggleButtonColors</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="outlined-icon-toggle-button-vibrant-colors.html"><span class="token function">outlinedIconToggleButtonVibrantColors</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">contentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>contentColor.copy(alpha = OutlinedIconButtonTokens.DisabledOpacity)<span class="token punctuation">, </span></span><span class="parameter ">checkedContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">checkedContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>contentColorFor(checkedContainerColor)</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-toggle-button-colors/index.html">IconToggleButtonColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-icon-toggle-button-colors/index.html">IconToggleButtonColors</a> that represents the default colors used in a <a href="../-outlined-icon-toggle-button.html">OutlinedIconToggleButton</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1877934039%2FFunctions%2F343393657" anchor-label="shapes" id="-1877934039%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="shapes.html"><span><span>shapes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1877934039%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="shapes.html"><span class="token function">shapes</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-button-shapes/index.html">IconButtonShapes</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-icon-button-shapes/index.html">IconButtonShapes</a> that correspond to a default <a href="../-icon-button.html">IconButton</a> in the active and pressed states. <a href="../-icon-button.html">IconButton</a> will morph between these shapes as long as the shapes are all <a href="../../../foundation/androidx.compose.foundation.shape/-corner-based-shape/index.html">CornerBasedShape</a>s.</p></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="shapes.html"><span class="token function">shapes</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">shape<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">pressedShape<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-button-shapes/index.html">IconButtonShapes</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-icon-button-shapes/index.html">IconButtonShapes</a> that correspond to the shapes in the default or pressed states. Icon button will morph between these shapes as long as the shapes are all <a href="../../../foundation/androidx.compose.foundation.shape/-corner-based-shape/index.html">CornerBasedShape</a>s.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1746405108%2FFunctions%2F343393657" anchor-label="smallContainerSize" id="-1746405108%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="small-container-size.html"><span>small</span><wbr><span>Container</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1746405108%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="small-container-size.html"><span class="token function">smallContainerSize</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">widthOption<span class="token operator">: </span><a href="-icon-button-width-option/index.html">IconButtonDefaults.IconButtonWidthOption</a><span class="token operator"> = </span>IconButtonWidthOption.Uniform</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp-size/index.html">DpSize</a></div><div class="brief "><p class="paragraph">Default container size for any small icon button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="320774852%2FFunctions%2F343393657" anchor-label="toggleableShapes" id="320774852%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="toggleable-shapes.html"><span>toggleable</span><wbr><span><span>Shapes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="320774852%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="toggleable-shapes.html"><span class="token function">toggleableShapes</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-toggle-button-shapes/index.html">IconToggleButtonShapes</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-button-shapes/index.html">ButtonShapes</a> that correspond to a default <a href="../-icon-toggle-button.html">IconToggleButton</a> in the active, pressed and selected states. <a href="../-icon-toggle-button.html">IconToggleButton</a> will morph between these shapes as long as the shapes are all <a href="../../../foundation/androidx.compose.foundation.shape/-corner-based-shape/index.html">CornerBasedShape</a>s.</p></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="toggleable-shapes.html"><span class="token function">toggleableShapes</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">shape<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">pressedShape<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">checkedShape<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-icon-toggle-button-shapes/index.html">IconToggleButtonShapes</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-icon-toggle-button-shapes/index.html">IconToggleButtonShapes</a> that correspond to the shapes in the default, pressed, and checked states. Icon button will morph between these shapes as long as the shapes are all <a href="../../../foundation/androidx.compose.foundation.shape/-corner-based-shape/index.html">CornerBasedShape</a>s.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>CompositionGroup</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":compose-runtime/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":compose-runtime/commonMain" data-filter=":compose-runtime/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="androidx.compose.runtime:runtime::androidx.compose.runtime.tooling/CompositionGroup///PointingToDeclaration//364704106">
+  <div class="breadcrumbs"><a href="../../index.html">androidx.compose.runtime:runtime</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.runtime.tooling</a><span class="delimiter">/</span><span class="current">CompositionGroup</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Composition</span><wbr><span><span>Group</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="index.html">CompositionGroup</a> : <a href="../-composition-data/index.html">CompositionData</a></div><p class="paragraph"><a href="index.html">CompositionGroup</a> is a group of data slots tracked independently by composition. These groups correspond to flow control branches (such as if statements and function calls) as well as emitting of a node to the tree.</p><p class="paragraph">This interface is not intended to be used directly and is provided to allow the tools API to have access to data tracked during composition. The tools API should be used instead which provides a more usable interpretation of the slot table.</p></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="1399752118%2FProperties%2F364704106" anchor-label="compositionGroups" id="1399752118%2FProperties%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-composition-data/composition-groups.html"><span>composition</span><wbr><span><span>Groups</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1399752118%2FProperties%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="../-composition-data/composition-groups.html">compositionGroups</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterable/index.html">Iterable</a><span class="token operator">&lt;</span><a href="index.html">CompositionGroup</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Iterate the composition data in the group. The composition data is structured as a tree of values that corresponds to the call graph of the functions that produced the tree. Interspersed are groups that represents the nodes themselves.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="296931221%2FProperties%2F364704106" anchor-label="data" id="296931221%2FProperties%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="data.html"><span><span>data</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="296931221%2FProperties%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="data.html">data</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterable/index.html">Iterable</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">The data stored in the slot table for this group. This information includes the values stored for parameters that are checked for change, any value passed as a parameter for <a href="../../androidx.compose.runtime/remember.html">androidx.compose.runtime.remember</a> and the last value returned by <a href="../../androidx.compose.runtime/remember.html">androidx.compose.runtime.remember</a>, etc.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1051376229%2FProperties%2F364704106" anchor-label="groupSize" id="-1051376229%2FProperties%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="group-size.html"><span>group</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1051376229%2FProperties%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">val </span><a href="group-size.html">groupSize</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">The total number of groups, including itself, that this group contains.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1230306305%2FProperties%2F364704106" anchor-label="identity" id="1230306305%2FProperties%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="identity.html"><span><span>identity</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1230306305%2FProperties%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">val </span><a href="identity.html">identity</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">A value that identifies a Group independently of movement caused by recompositions.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1315295247%2FProperties%2F364704106" anchor-label="isEmpty" id="-1315295247%2FProperties%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-composition-data/is-empty.html"><span>is</span><wbr><span><span>Empty</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1315295247%2FProperties%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="../-composition-data/is-empty.html">isEmpty</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns true if no composition data has been collected. This occurs when the first composition into this composition data has not completed yet or, if it is a group, it doesn't contain any child groups.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1268218436%2FProperties%2F364704106" anchor-label="key" id="-1268218436%2FProperties%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="key.html"><span><span>key</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1268218436%2FProperties%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="key.html">key</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a></div><div class="brief "><p class="paragraph">A value used to identify the group within its siblings and is typically a compiler generated integer but can be an object if the <a href="key.html">key</a> composable is used.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1284793405%2FProperties%2F364704106" anchor-label="node" id="1284793405%2FProperties%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="node.html"><span><span>node</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1284793405%2FProperties%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="node.html">node</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">If the group represents a node this returns a non-null value which is the node that was emitted for the group.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1730066011%2FProperties%2F364704106" anchor-label="slotsSize" id="-1730066011%2FProperties%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="slots-size.html"><span>slots</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1730066011%2FProperties%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">val </span><a href="slots-size.html">slotsSize</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-160780490%2FProperties%2F364704106" anchor-label="sourceInfo" id="-160780490%2FProperties%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="source-info.html"><span>source</span><wbr><span><span>Info</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-160780490%2FProperties%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="source-info.html">sourceInfo</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Information recorded by the compiler to help tooling identify the source that generated the group. The format of this string is internal and is interpreted by the tools API which translates this information into source file name and offsets.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="866277678%2FFunctions%2F364704106" anchor-label="find" id="866277678%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-composition-data/find.html"><span><span>find</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="866277678%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="../-composition-data/find.html"><span class="token function">find</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">identityToFind<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">CompositionGroup</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Find a sub-group by identity. Returns <code class="lang-kotlin">null</code> if the group is not found or the implementation of this interface does not support finding groups by their identity. In other words, a <code class="lang-kotlin">null</code> result from this method should not be interpreted as the identity is not a group in the composition data.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="961144003%2FFunctions%2F364704106" anchor-label="findCompositionInstance" id="961144003%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../find-composition-instance.html"><span>find</span><wbr><span>Composition</span><wbr><span><span>Instance</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="961144003%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-composition-data/index.html">CompositionData</a><span class="token punctuation">.</span><a href="../find-composition-instance.html"><span class="token function">findCompositionInstance</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-composition-instance/index.html">CompositionInstance</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Find the <a href="../-composition-instance/index.html">CompositionInstance</a> associated with the root <a href="../-composition-data/index.html">CompositionData</a>. This is only valid for instances of <a href="../-composition-data/index.html">CompositionData</a> that are recorded in a <a href="../-local-inspection-tables.html">LocalInspectionTables</a> table directly.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

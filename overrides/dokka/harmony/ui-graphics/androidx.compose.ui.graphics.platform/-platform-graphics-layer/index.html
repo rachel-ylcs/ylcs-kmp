@@ -1,0 +1,523 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>PlatformGraphicsLayer</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ui-graphics/nonAndroidMain">nonAndroid</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ui-graphics/nonAndroidMain" data-filter=":ui-graphics/nonAndroidMain">
+                                <span class="checkbox--icon"></span>
+                                nonAndroid
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.ui:ui-graphics::androidx.compose.ui.graphics.platform/PlatformGraphicsLayer///PointingToDeclaration//-1252826991">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.ui:ui-graphics</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.ui.graphics.platform</a><span class="delimiter">/</span><span class="current">PlatformGraphicsLayer</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Platform</span><wbr><span>Graphics</span><wbr><span><span>Layer</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="index.html">PlatformGraphicsLayer</a></div><p class="paragraph">Backend-provided implementation of a <a href="../../androidx.compose.ui.graphics.layer/-graphics-layer/index.html">GraphicsLayer</a>, supplied by the registered graphics backend. It owns the platform draw primitive and only forwards property and drawing operations; the layer-tree bookkeeping (outline resolution, child dependencies, release accounting) is kept in <a href="../../androidx.compose.ui.graphics.layer/-graphics-layer/index.html">GraphicsLayer</a> itself, mirroring the Android <code class="lang-kotlin">GraphicsLayerImpl</code> split.</p></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="1217028717%2FProperties%2F-1252826991" anchor-label="alpha" id="1217028717%2FProperties%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="alpha.html"><span><span>alpha</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1217028717%2FProperties%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="alpha.html">alpha</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Backs <a href="../../androidx.compose.ui.graphics.layer/-graphics-layer/alpha.html">GraphicsLayer.alpha</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-960354780%2FProperties%2F-1252826991" anchor-label="ambientShadowColor" id="-960354780%2FProperties%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="ambient-shadow-color.html"><span>ambient</span><wbr><span>Shadow</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-960354780%2FProperties%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="ambient-shadow-color.html">ambientShadowColor</a><span class="token operator">: </span><a href="../../androidx.compose.ui.graphics/-color/index.html">Color</a></div><div class="brief "><p class="paragraph">Backs <a href="../../androidx.compose.ui.graphics.layer/-graphics-layer/ambient-shadow-color.html">GraphicsLayer.ambientShadowColor</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-146438153%2FProperties%2F-1252826991" anchor-label="blendMode" id="-146438153%2FProperties%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="blend-mode.html"><span>blend</span><wbr><span><span>Mode</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-146438153%2FProperties%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="blend-mode.html">blendMode</a><span class="token operator">: </span><a href="../../androidx.compose.ui.graphics/-blend-mode/index.html">BlendMode</a></div><div class="brief "><p class="paragraph">Backs <a href="../../androidx.compose.ui.graphics.layer/-graphics-layer/blend-mode.html">GraphicsLayer.blendMode</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="589064245%2FProperties%2F-1252826991" anchor-label="cameraDistance" id="589064245%2FProperties%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="camera-distance.html"><span>camera</span><wbr><span><span>Distance</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="589064245%2FProperties%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="camera-distance.html">cameraDistance</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Backs <a href="../../androidx.compose.ui.graphics.layer/-graphics-layer/camera-distance.html">GraphicsLayer.cameraDistance</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-661118160%2FProperties%2F-1252826991" anchor-label="colorFilter" id="-661118160%2FProperties%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="color-filter.html"><span>color</span><wbr><span><span>Filter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-661118160%2FProperties%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="color-filter.html">colorFilter</a><span class="token operator">: </span><a href="../../androidx.compose.ui.graphics/-color-filter/index.html">ColorFilter</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Backs <a href="../../androidx.compose.ui.graphics.layer/-graphics-layer/color-filter.html">GraphicsLayer.colorFilter</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-471001004%2FProperties%2F-1252826991" anchor-label="compositingStrategy" id="-471001004%2FProperties%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="compositing-strategy.html"><span>compositing</span><wbr><span><span>Strategy</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-471001004%2FProperties%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="compositing-strategy.html">compositingStrategy</a><span class="token operator">: </span><a href="../../androidx.compose.ui.graphics.layer/-compositing-strategy/index.html">CompositingStrategy</a></div><div class="brief "><p class="paragraph">Backs <a href="../../androidx.compose.ui.graphics.layer/-graphics-layer/compositing-strategy.html">GraphicsLayer.compositingStrategy</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1618807370%2FProperties%2F-1252826991" anchor-label="pivotOffset" id="-1618807370%2FProperties%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="pivot-offset.html"><span>pivot</span><wbr><span><span>Offset</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1618807370%2FProperties%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="pivot-offset.html">pivotOffset</a><span class="token operator">: </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a></div><div class="brief "><p class="paragraph">Backs <a href="../../androidx.compose.ui.graphics.layer/-graphics-layer/pivot-offset.html">GraphicsLayer.pivotOffset</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-725498680%2FProperties%2F-1252826991" anchor-label="renderEffect" id="-725498680%2FProperties%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="render-effect.html"><span>render</span><wbr><span><span>Effect</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-725498680%2FProperties%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="render-effect.html">renderEffect</a><span class="token operator">: </span><a href="../../androidx.compose.ui.graphics/-render-effect/index.html">RenderEffect</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Backs <a href="../../androidx.compose.ui.graphics.layer/-graphics-layer/render-effect.html">GraphicsLayer.renderEffect</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-495732815%2FProperties%2F-1252826991" anchor-label="rotationX" id="-495732815%2FProperties%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="rotation-x.html"><span>rotation</span><wbr><span><span>X</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-495732815%2FProperties%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="rotation-x.html">rotationX</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Backs <a href="../../androidx.compose.ui.graphics.layer/-graphics-layer/rotation-x.html">GraphicsLayer.rotationX</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-464713008%2FProperties%2F-1252826991" anchor-label="rotationY" id="-464713008%2FProperties%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="rotation-y.html"><span>rotation</span><wbr><span><span>Y</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-464713008%2FProperties%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="rotation-y.html">rotationY</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Backs <a href="../../androidx.compose.ui.graphics.layer/-graphics-layer/rotation-y.html">GraphicsLayer.rotationY</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-433693201%2FProperties%2F-1252826991" anchor-label="rotationZ" id="-433693201%2FProperties%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="rotation-z.html"><span>rotation</span><wbr><span><span>Z</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-433693201%2FProperties%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="rotation-z.html">rotationZ</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Backs <a href="../../androidx.compose.ui.graphics.layer/-graphics-layer/rotation-z.html">GraphicsLayer.rotationZ</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1554557279%2FProperties%2F-1252826991" anchor-label="scaleX" id="-1554557279%2FProperties%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="scale-x.html"><span>scale</span><wbr><span><span>X</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1554557279%2FProperties%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="scale-x.html">scaleX</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Backs <a href="../../androidx.compose.ui.graphics.layer/-graphics-layer/scale-x.html">GraphicsLayer.scaleX</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1523537472%2FProperties%2F-1252826991" anchor-label="scaleY" id="-1523537472%2FProperties%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="scale-y.html"><span>scale</span><wbr><span><span>Y</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1523537472%2FProperties%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="scale-y.html">scaleY</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Backs <a href="../../androidx.compose.ui.graphics.layer/-graphics-layer/scale-y.html">GraphicsLayer.scaleY</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1550592498%2FProperties%2F-1252826991" anchor-label="shadowElevation" id="-1550592498%2FProperties%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="shadow-elevation.html"><span>shadow</span><wbr><span><span>Elevation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1550592498%2FProperties%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="shadow-elevation.html">shadowElevation</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Backs <a href="../../androidx.compose.ui.graphics.layer/-graphics-layer/shadow-elevation.html">GraphicsLayer.shadowElevation</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-644637718%2FProperties%2F-1252826991" anchor-label="spotShadowColor" id="-644637718%2FProperties%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="spot-shadow-color.html"><span>spot</span><wbr><span>Shadow</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-644637718%2FProperties%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="spot-shadow-color.html">spotShadowColor</a><span class="token operator">: </span><a href="../../androidx.compose.ui.graphics/-color/index.html">Color</a></div><div class="brief "><p class="paragraph">Backs <a href="../../androidx.compose.ui.graphics.layer/-graphics-layer/spot-shadow-color.html">GraphicsLayer.spotShadowColor</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="937811912%2FProperties%2F-1252826991" anchor-label="translationX" id="937811912%2FProperties%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="translation-x.html"><span>translation</span><wbr><span><span>X</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="937811912%2FProperties%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="translation-x.html">translationX</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Backs <a href="../../androidx.compose.ui.graphics.layer/-graphics-layer/translation-x.html">GraphicsLayer.translationX</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="968831719%2FProperties%2F-1252826991" anchor-label="translationY" id="968831719%2FProperties%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="translation-y.html"><span>translation</span><wbr><span><span>Y</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="968831719%2FProperties%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="translation-y.html">translationY</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Backs <a href="../../androidx.compose.ui.graphics.layer/-graphics-layer/translation-y.html">GraphicsLayer.translationY</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-979824275%2FFunctions%2F-1252826991" anchor-label="discardDisplayList" id="-979824275%2FFunctions%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="discard-display-list.html"><span>discard</span><wbr><span>Display</span><wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-979824275%2FFunctions%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="discard-display-list.html"><span class="token function">discardDisplayList</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Release the platform draw primitive backing this layer.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="522195669%2FFunctions%2F-1252826991" anchor-label="draw" id="522195669%2FFunctions%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="draw.html"><span><span>draw</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="522195669%2FFunctions%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="draw.html"><span class="token function">draw</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">canvas<span class="token operator">: </span><a href="../../androidx.compose.ui.graphics/-canvas/index.html">Canvas</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Draw the recorded content into <a href="draw.html">canvas</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1894129966%2FFunctions%2F-1252826991" anchor-label="record" id="-1894129966%2FFunctions%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="record.html"><span><span>record</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1894129966%2FFunctions%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="record.html"><span class="token function">record</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">density<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-density/index.html">Density</a><span class="token punctuation">, </span></span><span class="parameter ">layoutDirection<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-layout-direction/index.html">LayoutDirection</a><span class="token punctuation">, </span></span><span class="parameter ">layer<span class="token operator">: </span><a href="../../androidx.compose.ui.graphics.layer/-graphics-layer/index.html">GraphicsLayer</a><span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><a href="../../androidx.compose.ui.graphics.drawscope/-draw-scope/index.html">DrawScope</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Record the drawing commands of <a href="record.html">layer</a> using <a href="record.html">block</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1132752829%2FFunctions%2F-1252826991" anchor-label="setBounds" id="1132752829%2FFunctions%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-bounds.html"><span>set</span><wbr><span><span>Bounds</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1132752829%2FFunctions%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="set-bounds.html"><span class="token function">setBounds</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">topLeft<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-int-offset/index.html">IntOffset</a><span class="token punctuation">, </span></span><span class="parameter ">size<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-int-size/index.html">IntSize</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Position the layer's content bounds.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-104789512%2FFunctions%2F-1252826991" anchor-label="setOutline" id="-104789512%2FFunctions%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-outline.html"><span>set</span><wbr><span><span>Outline</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-104789512%2FFunctions%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="set-outline.html"><span class="token function">setOutline</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">outline<span class="token operator">: </span><a href="../../androidx.compose.ui.graphics/-outline/index.html">Outline</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">clip<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Apply the resolved <a href="set-outline.html">outline</a> (in layer-local coordinates) to the platform layer. A <code class="lang-kotlin">null</code> <a href="set-outline.html">outline</a> means no clip/shadow geometry is needed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-91307667%2FFunctions%2F-1252826991" anchor-label="setOutsets" id="-91307667%2FFunctions%2F-1252826991" data-filterable-set=":ui-graphics/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-outsets.html"><span>set</span><wbr><span><span>Outsets</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-91307667%2FFunctions%2F-1252826991"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-graphics/nonAndroidMain" data-filterable-set=":ui-graphics/nonAndroidMain" data-active="" data-toggle=":ui-graphics/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-graphics/nonAndroidMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="set-outsets.html"><span class="token function">setOutsets</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>left<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>top<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>right<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>bottom<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

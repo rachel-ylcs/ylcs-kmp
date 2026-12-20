@@ -1,0 +1,1033 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>ButtonDefaults</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":material3/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":material3/commonMain" data-filter=":material3/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.material3:material3::androidx.compose.material3/ButtonDefaults///PointingToDeclaration//343393657">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.material3:material3</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.material3</a><span class="delimiter">/</span><span class="current">ButtonDefaults</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Button</span><wbr><span><span>Defaults</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="index.html">ButtonDefaults</a></div><p class="paragraph">Contains the default values used by all 5 button types.</p><p class="paragraph">Default values that apply to all buttons types are <a href="-min-width.html">MinWidth</a>, <a href="-min-height.html">MinHeight</a>, <a href="-icon-size.html">IconSize</a>, and <a href="-icon-spacing.html">IconSpacing</a>.</p><p class="paragraph">A default value that applies only to <a href="../-button.html">Button</a>, <a href="../-elevated-button.html">ElevatedButton</a>, <a href="../-filled-tonal-button.html">FilledTonalButton</a>, and <a href="../-outlined-button.html">OutlinedButton</a> is <a href="-content-padding.html">ContentPadding</a>.</p><p class="paragraph">Default values that apply only to <a href="../-button.html">Button</a> are <a href="button-colors.html">buttonColors</a> and <a href="button-elevation.html">buttonElevation</a>. Default values that apply only to <a href="../-elevated-button.html">ElevatedButton</a> are <a href="elevated-button-colors.html">elevatedButtonColors</a> and <a href="elevated-button-elevation.html">elevatedButtonElevation</a>. Default values that apply only to <a href="../-filled-tonal-button.html">FilledTonalButton</a> are <a href="filled-tonal-button-colors.html">filledTonalButtonColors</a> and <a href="filled-tonal-button-elevation.html">filledTonalButtonElevation</a>. A default value that applies only to <a href="../-outlined-button.html">OutlinedButton</a> is <a href="outlined-button-colors.html">outlinedButtonColors</a>. Default values that apply only to <a href="../-text-button.html">TextButton</a> is <a href="text-button-colors.html">textButtonColors</a>.</p></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="1731115021%2FProperties%2F343393657" anchor-label="ButtonWithIconContentPadding" id="1731115021%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-button-with-icon-content-padding.html"><span>Button</span><wbr><span>With</span><wbr><span>Icon</span><wbr><span>Content</span><wbr><span><span>Padding</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1731115021%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-button-with-icon-content-padding.html">ButtonWithIconContentPadding</a><span class="token operator">: </span><a href="../../../foundation-layout/androidx.compose.foundation.layout/-padding-values/index.html">PaddingValues</a></div><div class="brief "><p class="paragraph">The default content padding used by <a href="../-button.html">Button</a> that contains an <a href="../-icon.html">Icon</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1540420418%2FProperties%2F343393657" anchor-label="ContentPadding" id="-1540420418%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-content-padding.html"><span>Content</span><wbr><span><span>Padding</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1540420418%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-content-padding.html">ContentPadding</a><span class="token operator">: </span><a href="../../../foundation-layout/androidx.compose.foundation.layout/-padding-values/index.html">PaddingValues</a></div><div class="brief "><p class="paragraph">The default content padding used by <a href="../-button.html">Button</a>, <a href="../-elevated-button.html">ElevatedButton</a>, <a href="../-filled-tonal-button.html">FilledTonalButton</a>, <a href="../-outlined-button.html">OutlinedButton</a>, and <a href="../-text-button.html">TextButton</a> buttons.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="440619757%2FProperties%2F343393657" anchor-label="elevatedShape" id="440619757%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="elevated-shape.html"><span>elevated</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="440619757%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="elevated-shape.html">elevatedShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default shape for an elevated button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-349091609%2FProperties%2F343393657" anchor-label="ExtraLargeContainerHeight" id="-349091609%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-extra-large-container-height.html"><span>Extra</span><wbr><span>Large</span><wbr><span>Container</span><wbr><span><span>Height</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-349091609%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-extra-large-container-height.html">ExtraLargeContainerHeight</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The default height for a extra large button container.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="288588275%2FProperties%2F343393657" anchor-label="ExtraLargeContentPadding" id="288588275%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-extra-large-content-padding.html"><span>Extra</span><wbr><span>Large</span><wbr><span>Content</span><wbr><span><span>Padding</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="288588275%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-extra-large-content-padding.html">ExtraLargeContentPadding</a><span class="token operator">: </span><a href="../../../foundation-layout/androidx.compose.foundation.layout/-padding-values/index.html">PaddingValues</a></div><div class="brief "><p class="paragraph">Default content padding for an extra large button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2078403569%2FProperties%2F343393657" anchor-label="ExtraLargeIconSize" id="2078403569%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-extra-large-icon-size.html"><span>Extra</span><wbr><span>Large</span><wbr><span>Icon</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2078403569%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-extra-large-icon-size.html">ExtraLargeIconSize</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The default size of the icon used inside an extra large button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="138581925%2FProperties%2F343393657" anchor-label="ExtraLargeIconSpacing" id="138581925%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-extra-large-icon-spacing.html"><span>Extra</span><wbr><span>Large</span><wbr><span>Icon</span><wbr><span><span>Spacing</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="138581925%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-extra-large-icon-spacing.html">ExtraLargeIconSpacing</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The default spacing between an icon and a text when they used inside any extra large button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="771809324%2FProperties%2F343393657" anchor-label="extraLargePressedShape" id="771809324%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="extra-large-pressed-shape.html"><span>extra</span><wbr><span>Large</span><wbr><span>Pressed</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="771809324%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="extra-large-pressed-shape.html">extraLargePressedShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Pressed shape for extra large buttons.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="212756147%2FProperties%2F343393657" anchor-label="ExtraSmallContainerHeight" id="212756147%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-extra-small-container-height.html"><span>Extra</span><wbr><span>Small</span><wbr><span>Container</span><wbr><span><span>Height</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="212756147%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-extra-small-container-height.html">ExtraSmallContainerHeight</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The default height for a extra small button container.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-940213593%2FProperties%2F343393657" anchor-label="ExtraSmallContentPadding" id="-940213593%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-extra-small-content-padding.html"><span>Extra</span><wbr><span>Small</span><wbr><span>Content</span><wbr><span><span>Padding</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-940213593%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-extra-small-content-padding.html">ExtraSmallContentPadding</a><span class="token operator">: </span><a href="../../../foundation-layout/androidx.compose.foundation.layout/-padding-values/index.html">PaddingValues</a></div><div class="brief "><p class="paragraph">Default content padding for an extra small button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="115964837%2FProperties%2F343393657" anchor-label="ExtraSmallIconSize" id="115964837%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-extra-small-icon-size.html"><span>Extra</span><wbr><span>Small</span><wbr><span>Icon</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="115964837%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-extra-small-icon-size.html">ExtraSmallIconSize</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The default size of the icon used inside an extra small button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="221150065%2FProperties%2F343393657" anchor-label="ExtraSmallIconSpacing" id="221150065%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-extra-small-icon-spacing.html"><span>Extra</span><wbr><span>Small</span><wbr><span>Icon</span><wbr><span><span>Spacing</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="221150065%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-extra-small-icon-spacing.html">ExtraSmallIconSpacing</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The default spacing between an icon and a text when they used inside any extra small button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-963545632%2FProperties%2F343393657" anchor-label="extraSmallPressedShape" id="-963545632%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="extra-small-pressed-shape.html"><span>extra</span><wbr><span>Small</span><wbr><span>Pressed</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-963545632%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="extra-small-pressed-shape.html">extraSmallPressedShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Pressed shape for extra small buttons.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1793084399%2FProperties%2F343393657" anchor-label="filledTonalShape" id="-1793084399%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="filled-tonal-shape.html"><span>filled</span><wbr><span>Tonal</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1793084399%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="filled-tonal-shape.html">filledTonalShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default shape for a filled tonal button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="702819068%2FProperties%2F343393657" anchor-label="IconSize" id="702819068%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-icon-size.html"><span>Icon</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="702819068%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-icon-size.html">IconSize</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The default size of the icon when used inside a small button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1616316230%2FProperties%2F343393657" anchor-label="IconSpacing" id="-1616316230%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-icon-spacing.html"><span>Icon</span><wbr><span><span>Spacing</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1616316230%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-icon-spacing.html">IconSpacing</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The default size of the spacing between an icon and a text when they used inside a small button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1823628119%2FProperties%2F343393657" anchor-label="LargeContainerHeight" id="-1823628119%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-large-container-height.html"><span>Large</span><wbr><span>Container</span><wbr><span><span>Height</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1823628119%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-large-container-height.html">LargeContainerHeight</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The default height for a large button container.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="102475249%2FProperties%2F343393657" anchor-label="LargeContentPadding" id="102475249%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-large-content-padding.html"><span>Large</span><wbr><span>Content</span><wbr><span><span>Padding</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="102475249%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-large-content-padding.html">LargeContentPadding</a><span class="token operator">: </span><a href="../../../foundation-layout/androidx.compose.foundation.layout/-padding-values/index.html">PaddingValues</a></div><div class="brief "><p class="paragraph">Default content padding for a large button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1162058129%2FProperties%2F343393657" anchor-label="LargeIconSize" id="-1162058129%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-large-icon-size.html"><span>Large</span><wbr><span>Icon</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1162058129%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-large-icon-size.html">LargeIconSize</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The default size of the icon used inside a large button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1524048999%2FProperties%2F343393657" anchor-label="LargeIconSpacing" id="1524048999%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-large-icon-spacing.html"><span>Large</span><wbr><span>Icon</span><wbr><span><span>Spacing</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1524048999%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-large-icon-spacing.html">LargeIconSpacing</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The default spacing between an icon and a text when they're inside any large button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1801439082%2FProperties%2F343393657" anchor-label="largePressedShape" id="1801439082%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="large-pressed-shape.html"><span>large</span><wbr><span>Pressed</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1801439082%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="large-pressed-shape.html">largePressedShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Pressed shape for large buttons.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-940244783%2FProperties%2F343393657" anchor-label="MediumContainerHeight" id="-940244783%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-medium-container-height.html"><span>Medium</span><wbr><span>Container</span><wbr><span><span>Height</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-940244783%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-medium-container-height.html">MediumContainerHeight</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The default height for a medium button container.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-561765175%2FProperties%2F343393657" anchor-label="MediumContentPadding" id="-561765175%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-medium-content-padding.html"><span>Medium</span><wbr><span>Content</span><wbr><span><span>Padding</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-561765175%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-medium-content-padding.html">MediumContentPadding</a><span class="token operator">: </span><a href="../../../foundation-layout/androidx.compose.foundation.layout/-padding-values/index.html">PaddingValues</a></div><div class="brief "><p class="paragraph">Default content padding for a medium button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="801302343%2FProperties%2F343393657" anchor-label="MediumIconSize" id="801302343%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-medium-icon-size.html"><span>Medium</span><wbr><span>Icon</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="801302343%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-medium-icon-size.html">MediumIconSize</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The default size of the icon used inside a medium button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1163733873%2FProperties%2F343393657" anchor-label="MediumIconSpacing" id="-1163733873%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-medium-icon-spacing.html"><span>Medium</span><wbr><span>Icon</span><wbr><span><span>Spacing</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1163733873%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-medium-icon-spacing.html">MediumIconSpacing</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The default spacing between an icon and a text when they're inside any medium button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1064218494%2FProperties%2F343393657" anchor-label="mediumPressedShape" id="-1064218494%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="medium-pressed-shape.html"><span>medium</span><wbr><span>Pressed</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1064218494%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="medium-pressed-shape.html">mediumPressedShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Pressed shape for medium buttons.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1892096821%2FProperties%2F343393657" anchor-label="MinHeight" id="-1892096821%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-min-height.html"><span>Min</span><wbr><span><span>Height</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1892096821%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-min-height.html">MinHeight</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The default min height applied for small buttons. Note that you can override it by applying Modifier.heightIn directly on the button composable.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1268352574%2FProperties%2F343393657" anchor-label="MinWidth" id="-1268352574%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-min-width.html"><span>Min</span><wbr><span><span>Width</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1268352574%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-min-width.html">MinWidth</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The default min width applied for small buttons. Note that you can override it by applying Modifier.widthIn directly on the button composable.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1801854198%2FProperties%2F343393657" anchor-label="outlinedButtonBorder" id="1801854198%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="outlined-button-border.html"><span>outlined</span><wbr><span>Button</span><wbr><span><span>Border</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1801854198%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="outlined-button-border.html">outlinedButtonBorder</a><span class="token operator">: </span><a href="../../../foundation/androidx.compose.foundation/-border-stroke/index.html">BorderStroke</a></div><div class="brief "><p class="paragraph">The default <a href="../../../foundation/androidx.compose.foundation/-border-stroke/index.html">BorderStroke</a> used by <a href="../-outlined-button.html">OutlinedButton</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1502636453%2FProperties%2F343393657" anchor-label="outlinedShape" id="1502636453%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="outlined-shape.html"><span>outlined</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1502636453%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="outlined-shape.html">outlinedShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default shape for an outlined button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1226590647%2FProperties%2F343393657" anchor-label="pressedShape" id="1226590647%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="pressed-shape.html"><span>pressed</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1226590647%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="pressed-shape.html">pressedShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Pressed shape for default buttons.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1616874403%2FProperties%2F343393657" anchor-label="shape" id="1616874403%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="shape.html"><span><span>shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1616874403%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="shape.html">shape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default shape for a button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1126326619%2FProperties%2F343393657" anchor-label="SmallContentPadding" id="-1126326619%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-small-content-padding.html"><span>Small</span><wbr><span>Content</span><wbr><span><span>Padding</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1126326619%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-small-content-padding.html">SmallContentPadding</a><span class="token operator">: </span><a href="../../../foundation-layout/androidx.compose.foundation.layout/-padding-values/index.html">PaddingValues</a></div><div class="brief "><p class="paragraph">The default content padding used for small <a href="../-button.html">Button</a></p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1170470435%2FProperties%2F343393657" anchor-label="SmallIconSize" id="1170470435%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-small-icon-size.html"><span>Small</span><wbr><span>Icon</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1170470435%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-small-icon-size.html">SmallIconSize</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">The expressive size of the icon used inside a small button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1576454432%2FProperties%2F343393657" anchor-label="squareShape" id="-1576454432%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="square-shape.html"><span>square</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1576454432%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="square-shape.html">squareShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Square shape for default buttons.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="254475711%2FProperties%2F343393657" anchor-label="TextButtonContentPadding" id="254475711%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-text-button-content-padding.html"><span>Text</span><wbr><span>Button</span><wbr><span>Content</span><wbr><span><span>Padding</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="254475711%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-text-button-content-padding.html">TextButtonContentPadding</a><span class="token operator">: </span><a href="../../../foundation-layout/androidx.compose.foundation.layout/-padding-values/index.html">PaddingValues</a></div><div class="brief "><p class="paragraph">The default content padding used by <a href="../-text-button.html">TextButton</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="632238176%2FProperties%2F343393657" anchor-label="TextButtonWithIconContentPadding" id="632238176%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-text-button-with-icon-content-padding.html"><span>Text</span><wbr><span>Button</span><wbr><span>With</span><wbr><span>Icon</span><wbr><span>Content</span><wbr><span><span>Padding</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="632238176%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-text-button-with-icon-content-padding.html">TextButtonWithIconContentPadding</a><span class="token operator">: </span><a href="../../../foundation-layout/androidx.compose.foundation.layout/-padding-values/index.html">PaddingValues</a></div><div class="brief "><p class="paragraph">The default content padding used by <a href="../-text-button.html">TextButton</a> that contains an <a href="../-icon.html">Icon</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1509407568%2FProperties%2F343393657" anchor-label="textShape" id="-1509407568%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="text-shape.html"><span>text</span><wbr><span><span>Shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1509407568%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">val </span><a href="text-shape.html">textShape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div><div class="brief "><p class="paragraph">Default shape for a text button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="1267660371%2FFunctions%2F343393657" anchor-label="buttonColors" id="1267660371%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="button-colors.html"><span>button</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1267660371%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="button-colors.html"><span class="token function">buttonColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-button-colors/index.html">ButtonColors</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="button-colors.html"><span class="token function">buttonColors</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">contentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-button-colors/index.html">ButtonColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-button-colors/index.html">ButtonColors</a> that represents the default container and content colors used in a <a href="../-button.html">Button</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-151234780%2FFunctions%2F343393657" anchor-label="buttonElevation" id="-151234780%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="button-elevation.html"><span>button</span><wbr><span><span>Elevation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-151234780%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="button-elevation.html"><span class="token function">buttonElevation</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">defaultElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilledButtonTokens.ContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">pressedElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilledButtonTokens.PressedContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">focusedElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilledButtonTokens.FocusedContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">hoveredElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilledButtonTokens.HoveredContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">disabledElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilledButtonTokens.DisabledContainerElevation</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-button-elevation/index.html">ButtonElevation</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-button-elevation/index.html">ButtonElevation</a> that will animate between the provided values according to the Material specification for a <a href="../-button.html">Button</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="969033682%2FFunctions%2F343393657" anchor-label="contentPaddingFor" id="969033682%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="content-padding-for.html"><span>content</span><wbr><span>Padding</span><wbr><span><span>For</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="969033682%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="content-padding-for.html"><span class="token function">contentPaddingFor</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">buttonHeight<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token punctuation">, </span></span><span class="parameter ">hasStartIcon<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">hasEndIcon<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../foundation-layout/androidx.compose.foundation.layout/-padding-values/index.html">PaddingValues</a></div><div class="brief "><p class="paragraph">Recommended <a href="../../../foundation-layout/androidx.compose.foundation.layout/-padding-values/index.html">PaddingValues</a> for a provided button height.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-302287469%2FFunctions%2F343393657" anchor-label="elevatedButtonColors" id="-302287469%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="elevated-button-colors.html"><span>elevated</span><wbr><span>Button</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-302287469%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="elevated-button-colors.html"><span class="token function">elevatedButtonColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-button-colors/index.html">ButtonColors</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="elevated-button-colors.html"><span class="token function">elevatedButtonColors</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">contentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-button-colors/index.html">ButtonColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-button-colors/index.html">ButtonColors</a> that represents the default container and content colors used in an <a href="../-elevated-button.html">ElevatedButton</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1769111014%2FFunctions%2F343393657" anchor-label="elevatedButtonElevation" id="-1769111014%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="elevated-button-elevation.html"><span>elevated</span><wbr><span>Button</span><wbr><span><span>Elevation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1769111014%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="elevated-button-elevation.html"><span class="token function">elevatedButtonElevation</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">defaultElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>ElevatedButtonTokens.ContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">pressedElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>ElevatedButtonTokens.PressedContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">focusedElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>ElevatedButtonTokens.FocusedContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">hoveredElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>ElevatedButtonTokens.HoveredContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">disabledElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>ElevatedButtonTokens.DisabledContainerElevation</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-button-elevation/index.html">ButtonElevation</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-button-elevation/index.html">ButtonElevation</a> that will animate between the provided values according to the Material specification for a <a href="../-elevated-button.html">ElevatedButton</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-106348449%2FFunctions%2F343393657" anchor-label="filledTonalButtonColors" id="-106348449%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="filled-tonal-button-colors.html"><span>filled</span><wbr><span>Tonal</span><wbr><span>Button</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-106348449%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="filled-tonal-button-colors.html"><span class="token function">filledTonalButtonColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-button-colors/index.html">ButtonColors</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="filled-tonal-button-colors.html"><span class="token function">filledTonalButtonColors</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">contentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-button-colors/index.html">ButtonColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-button-colors/index.html">ButtonColors</a> that represents the default container and content colors used in an <a href="../-filled-tonal-button.html">FilledTonalButton</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-410763402%2FFunctions%2F343393657" anchor-label="filledTonalButtonElevation" id="-410763402%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="filled-tonal-button-elevation.html"><span>filled</span><wbr><span>Tonal</span><wbr><span>Button</span><wbr><span><span>Elevation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-410763402%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="filled-tonal-button-elevation.html"><span class="token function">filledTonalButtonElevation</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">defaultElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilledTonalButtonTokens.ContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">pressedElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilledTonalButtonTokens.PressedContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">focusedElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilledTonalButtonTokens.FocusContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">hoveredElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>FilledTonalButtonTokens.HoverContainerElevation<span class="token punctuation">, </span></span><span class="parameter ">disabledElevation<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>0.dp</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-button-elevation/index.html">ButtonElevation</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-button-elevation/index.html">ButtonElevation</a> that will animate between the provided values according to the Material specification for a <a href="../-filled-tonal-button.html">FilledTonalButton</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1630211696%2FFunctions%2F343393657" anchor-label="iconSizeFor" id="-1630211696%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="icon-size-for.html"><span>icon</span><wbr><span>Size</span><wbr><span><span>For</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1630211696%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="icon-size-for.html"><span class="token function">iconSizeFor</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">buttonHeight<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">Recommended Icon size for a provided button height.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1723472526%2FFunctions%2F343393657" anchor-label="iconSpacingFor" id="1723472526%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="icon-spacing-for.html"><span>icon</span><wbr><span>Spacing</span><wbr><span><span>For</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1723472526%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="icon-spacing-for.html"><span class="token function">iconSpacingFor</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">buttonHeight<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">Recommended spacing after an <a href="../-icon.html">Icon</a> for a provided button height.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2101943739%2FFunctions%2F343393657" anchor-label="outlinedButtonBorder" id="2101943739%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="outlined-button-border.html"><span>outlined</span><wbr><span>Button</span><wbr><span><span>Border</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2101943739%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="outlined-button-border.html"><span class="token function">outlinedButtonBorder</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">true</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../foundation/androidx.compose.foundation/-border-stroke/index.html">BorderStroke</a></div><div class="brief "><p class="paragraph">The default <a href="../../../foundation/androidx.compose.foundation/-border-stroke/index.html">BorderStroke</a> used by <a href="../-outlined-button.html">OutlinedButton</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="86766739%2FFunctions%2F343393657" anchor-label="outlinedButtonColors" id="86766739%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="outlined-button-colors.html"><span>outlined</span><wbr><span>Button</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="86766739%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="outlined-button-colors.html"><span class="token function">outlinedButtonColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-button-colors/index.html">ButtonColors</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="outlined-button-colors.html"><span class="token function">outlinedButtonColors</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">contentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-button-colors/index.html">ButtonColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-button-colors/index.html">ButtonColors</a> that represents the default container and content colors used in an <a href="../-outlined-button.html">OutlinedButton</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1703596809%2FFunctions%2F343393657" anchor-label="shapes" id="1703596809%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="shapes.html"><span><span>shapes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1703596809%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="shapes.html"><span class="token function">shapes</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-button-shapes/index.html">ButtonShapes</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-button-shapes/index.html">ButtonShapes</a> that represents the default shape and pressed shape used in a button.</p></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="shapes.html"><span class="token function">shapes</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">shape<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">pressedShape<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-button-shapes/index.html">ButtonShapes</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-button-shapes/index.html">ButtonShapes</a> that represents the default shape and pressedShape used in a <a href="../-button.html">Button</a> and its variants.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2079371256%2FFunctions%2F343393657" anchor-label="shapesFor" id="2079371256%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="shapes-for.html"><span>shapes</span><wbr><span><span>For</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2079371256%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="shapes-for.html"><span class="token function">shapesFor</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">buttonHeight<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-button-shapes/index.html">ButtonShapes</a></div><div class="brief "><p class="paragraph">Recommended <a href="../-button-shapes/index.html">ButtonShapes</a> for a provided button height.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-697369485%2FFunctions%2F343393657" anchor-label="textButtonColors" id="-697369485%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="text-button-colors.html"><span>text</span><wbr><span>Button</span><wbr><span><span>Colors</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-697369485%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="text-button-colors.html"><span class="token function">textButtonColors</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-button-colors/index.html">ButtonColors</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="text-button-colors.html"><span class="token function">textButtonColors</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">contentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContainerColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">disabledContentColor<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-button-colors/index.html">ButtonColors</a></div><div class="brief "><p class="paragraph">Creates a <a href="../-button-colors/index.html">ButtonColors</a> that represents the default container and content colors used in a <a href="../-text-button.html">TextButton</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1447874540%2FFunctions%2F343393657" anchor-label="textStyleFor" id="-1447874540%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="text-style-for.html"><span>text</span><wbr><span>Style</span><wbr><span><span>For</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1447874540%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="text-style-for.html"><span class="token function">textStyleFor</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">buttonHeight<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">Recommended <a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a> for a <a href="../-text.html">Text</a> provided a button height.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

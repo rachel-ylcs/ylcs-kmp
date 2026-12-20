@@ -1,0 +1,119 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>runBlocking</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":kotlinx-coroutines-core/concurrentMain">concurrent</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kotlinx-coroutines-core/concurrentMain" data-filter=":kotlinx-coroutines-core/concurrentMain">
+                                <span class="checkbox--icon"></span>
+                                concurrent
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="member" id="content" pageids="org.jetbrains.kotlinx:kotlinx-coroutines-core::kotlinx.coroutines//runBlocking/#kotlin.coroutines.CoroutineContext#kotlin.coroutines.SuspendFunction1[kotlinx.coroutines.CoroutineScope,TypeParam(bounds=[kotlin.Any?])]/PointingToDeclaration//-1862783320">
+  <div class="breadcrumbs"><a href="../index.html">org.jetbrains.kotlinx:kotlinx-coroutines-core</a><span class="delimiter">/</span><a href="index.html">kotlinx.coroutines</a><span class="delimiter">/</span><span class="current">runBlocking</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>run</span><wbr><span><span>Blocking</span></span></h1>
+  </div>
+  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/concurrentMain" data-filterable-set=":kotlinx-coroutines-core/concurrentMain" data-active="" data-toggle=":kotlinx-coroutines-core/concurrentMain">concurrent</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/concurrentMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-name/index.html"><span class="token annotation builtin">JvmName</span></a><span class="token punctuation">(</span><span>name<span class="token operator"> = </span><span class="breakable-word"><span class="token string">"runBlockingK"</span></span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="run-blocking.html">T</a><span class="token operator">&gt; </span><a href="run-blocking.html"><span class="token function">runBlocking</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">context<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token operator"> = </span>EmptyCoroutineContext<span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><span class="token keyword">suspend </span><a href="-coroutine-scope/index.html">CoroutineScope</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="run-blocking.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="run-blocking.html">T</a></div><p class="paragraph">Runs the given <a href="run-blocking.html">block</a> in-place in a new coroutine based on <a href="run-blocking.html">context</a>, <strong>blocking the current thread</strong> until its completion, and then returning its result.</p><p class="paragraph">It is designed to bridge regular blocking code to libraries that are written in suspending style, to be used in <code class="lang-kotlin">main</code> functions, in tests, and in non-<code class="lang-kotlin">suspend</code> callbacks when <code class="lang-kotlin">suspend</code> functions need to be called.</p><p class="paragraph">On the JVM, if this blocked thread is interrupted (see <code class="lang-kotlin">java.lang.Thread.interrupt</code>), then the coroutine job is cancelled and this <code class="lang-kotlin">runBlocking</code> invocation throws an <code class="lang-kotlin">InterruptedException</code>. On Kotlin/Native, there is no way to interrupt a thread.</p><h2 class="">Structured concurrency</h2><p class="paragraph">The lifecycle of the new coroutine's <a href="-job/index.html">Job</a> begins with starting the <a href="run-blocking.html">block</a> and completes when both the <a href="run-blocking.html">block</a> and all the coroutines created in the scope complete.</p><p class="paragraph">The new coroutine executing <a href="run-blocking.html">block</a> is created:</p><ul><li><p class="paragraph">A new <a href="-job/index.html">Job</a> for a lexically scoped coroutine is created. Its parent is the <a href="-job/index.html">Job</a> from the <a href="run-blocking.html">context</a>, if any was passed.</p></li><li><p class="paragraph">By default, an event loop opened on this thread is used as the <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-continuation-interceptor/index.html">ContinuationInterceptor</a>. This can be overridden by passing a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-continuation-interceptor/index.html">ContinuationInterceptor</a> in <a href="run-blocking.html">context</a>.</p></li><li><p class="paragraph">The other elements of <a href="run-blocking.html">context</a> are put into the new coroutine context as is.</p></li><li><p class="paragraph"><a href="new-coroutine-context.html">newCoroutineContext</a> is called to optionally install debugging facilities.</p></li></ul><p class="paragraph">The resulting context is available in the <a href="-coroutine-scope/index.html">CoroutineScope</a> that is passed as the <a href="run-blocking.html">block</a>'s receiver.</p><p class="paragraph">Because the new coroutine is lexically scoped, even if a <a href="-job/index.html">Job</a> was passed in the <a href="run-blocking.html">context</a>, it will not be cancelled if <a href="run-blocking.html">runBlocking</a> or some child coroutine fails with an exception. Instead, the exception will be rethrown to the caller of this function. However, cancelling the <a href="-job/index.html">Job</a> passed in the <a href="run-blocking.html">context</a> does also cancel the new coroutine.</p><p class="paragraph">If any child coroutine in this scope fails with an exception, the scope fails, cancelling all the other children and its own <a href="run-blocking.html">block</a>. If it is desired that children fail independently, consider using <a href="supervisor-scope.html">supervisorScope</a>:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">runBlocking(CoroutineExceptionHandler { _, e -&gt;<br>    // handle the exception—necessary when using `supervisorScope`<br>}) {<br>    supervisorScope {<br>        // Children fail independently here<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h2 class="">Event loop</h2><p class="paragraph">The default <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-continuation-interceptor/index.html">ContinuationInterceptor</a> for this builder is an internal implementation of event loop that processes continuations in the current thread until the completion of the <a href="run-blocking.html">runBlocking</a> coroutine.</p><p class="paragraph">This event loop is set in a thread-local variable and is accessible by nested <a href="run-blocking.html">runBlocking</a> calls and coroutine tasks forming an event loop (such as the tasks of <a href="-dispatchers/-unconfined.html">Dispatchers.Unconfined</a> and <a href="-main-coroutine-dispatcher/immediate.html">MainCoroutineDispatcher.immediate</a>).</p><p class="paragraph">Nested <a href="run-blocking.html">runBlocking</a> calls may execute other coroutines' tasks from the same event loop instead of running their own tasks.</p><p class="paragraph">If a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-continuation-interceptor/index.html">ContinuationInterceptor</a> is present in the <a href="run-blocking.html">context</a>, the new coroutine runs in the context of the specified interceptor while the current thread is blocked (and possibly running tasks from other <a href="run-blocking.html">runBlocking</a> calls on the same thread or <a href="-dispatchers/-unconfined.html">Dispatchers.Unconfined</a>).</p><p class="paragraph">See <a href="-coroutine-dispatcher/index.html">CoroutineDispatcher</a> for the other implementations that are provided by <code class="lang-kotlin">kotlinx.coroutines</code>.</p><h2 class="">Pitfalls</h2><h3 class="">Calling from a suspend function</h3><p class="paragraph">Calling <a href="run-blocking.html">runBlocking</a> from a suspend function is redundant. For example, the following code is incorrect:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">suspend fun loadConfiguration() {<br>    // DO NOT DO THIS:<br>    val data = runBlocking { // &lt;- redundant and blocks the thread, avoid this!<br>        fetchConfigurationData() // suspending function<br>    }<br>    // ...</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">Here, instead of releasing the thread on which <code class="lang-kotlin">loadConfiguration</code> runs if <code class="lang-kotlin">fetchConfigurationData</code> suspends, it will block, potentially leading to thread starvation issues. Additionally, the <a href="current-coroutine-context.html">currentCoroutineContext</a> will be ignored, and the new computation will run in the context of the new <code class="lang-kotlin">runBlocking</code> coroutine.</p><p class="paragraph">Instead, write it like this:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">suspend fun loadConfiguration() {<br>    val data = fetchConfigurationData() // suspending function<br>    // ...</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h3 class="">Sharing tasks between <a href="run-blocking.html">runBlocking</a> calls</h3><p class="paragraph">The event loop used by <a href="run-blocking.html">runBlocking</a> is shared with the other <a href="run-blocking.html">runBlocking</a> calls. This can lead to surprising and undesired behavior.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">runBlocking {<br>    val job = launch {<br>        delay(50.milliseconds)<br>        println("Hello from the outer child coroutine")<br>    }<br>    runBlocking {<br>        println("Entered the inner runBlocking")<br>        delay(100.milliseconds)<br>        println("Leaving the inner runBlocking")<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">This outputs the following:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">Entered the inner runBlocking<br>Hello from the outer child coroutine<br>Leaving the inner runBlocking</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">For example, the following code may fail with a stack overflow error:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">runBlocking {<br>    repeat(1000) {<br>        launch {<br>            try {<br>                runBlocking {<br>                    // do nothing<br>                }<br>            } catch (e: Throwable) {<br>                println(e)<br>            }<br>        }<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">The reason is that each new <code class="lang-kotlin">runBlocking</code> attempts to run the task of the outer <code class="lang-kotlin">runBlocking</code> coroutine inline, but those, in turn, start new <code class="lang-kotlin">runBlocking</code> calls.</p><p class="paragraph">The specific behavior of work stealing may change in the future, but is unlikely to be fully fixed, given how widespread <a href="run-blocking.html">runBlocking</a> is.</p></div>  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

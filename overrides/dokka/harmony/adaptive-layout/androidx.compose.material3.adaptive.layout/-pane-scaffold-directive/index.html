@@ -1,0 +1,348 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>PaneScaffoldDirective</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":adaptive-layout/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":adaptive-layout/commonMain" data-filter=":adaptive-layout/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.material3.adaptive:adaptive-layout::androidx.compose.material3.adaptive.layout/PaneScaffoldDirective///PointingToDeclaration//1687316270">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.material3.adaptive:adaptive-layout</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.material3.adaptive.layout</a><span class="delimiter">/</span><span class="current">PaneScaffoldDirective</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Pane</span><wbr><span>Scaffold</span><wbr><span><span>Directive</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":adaptive-layout/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">class </span><a href="index.html">PaneScaffoldDirective</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>maxHorizontalPartitions<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>horizontalPartitionSpacerSize<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>maxVerticalPartitions<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>verticalPartitionSpacerSize<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>defaultPanePreferredWidth<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>defaultPanePreferredHeight<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>excludedBounds<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-rect/index.html">Rect</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>shouldAutoFocusCurrentDestination<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span></div><p class="paragraph">Top-level directives about how a pane scaffold should be arranged and spaced, like how many partitions the layout can be split into and what should be the gutter size.</p></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="2040670249%2FConstructors%2F1687316270" anchor-label="PaneScaffoldDirective" id="2040670249%2FConstructors%2F1687316270" data-filterable-set=":adaptive-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":adaptive-layout/commonMain" data-filterable-set=":adaptive-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pane-scaffold-directive.html"><span>Pane</span><wbr><span>Scaffold</span><wbr><span><span>Directive</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2040670249%2FConstructors%2F1687316270"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":adaptive-layout/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">maxHorizontalPartitions<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">horizontalPartitionSpacerSize<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token punctuation">, </span></span><span class="parameter ">maxVerticalPartitions<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">verticalPartitionSpacerSize<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token punctuation">, </span></span><span class="parameter ">defaultPanePreferredWidth<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token punctuation">, </span></span><span class="parameter ">defaultPanePreferredHeight<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token punctuation">, </span></span><span class="parameter ">excludedBounds<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-rect/index.html">Rect</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">shouldAutoFocusCurrentDestination<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">maxHorizontalPartitions<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">horizontalPartitionSpacerSize<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token punctuation">, </span></span><span class="parameter ">maxVerticalPartitions<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">verticalPartitionSpacerSize<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token punctuation">, </span></span><span class="parameter ">defaultPanePreferredWidth<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token punctuation">, </span></span><span class="parameter ">excludedBounds<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-rect/index.html">Rect</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">maxHorizontalPartitions<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">horizontalPartitionSpacerSize<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token punctuation">, </span></span><span class="parameter ">maxVerticalPartitions<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">verticalPartitionSpacerSize<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token punctuation">, </span></span><span class="parameter ">defaultPanePreferredWidth<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token punctuation">, </span></span><span class="parameter ">defaultPanePreferredHeight<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token punctuation">, </span></span><span class="parameter ">excludedBounds<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-rect/index.html">Rect</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-363814894%2FClasslikes%2F1687316270" anchor-label="Companion" id="-363814894%2FClasslikes%2F1687316270" data-filterable-set=":adaptive-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":adaptive-layout/commonMain" data-filterable-set=":adaptive-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-companion/index.html"><span><span>Companion</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-363814894%2FClasslikes%2F1687316270"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":adaptive-layout/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-950544688%2FProperties%2F1687316270" anchor-label="defaultPanePreferredHeight" id="-950544688%2FProperties%2F1687316270" data-filterable-set=":adaptive-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":adaptive-layout/commonMain" data-filterable-set=":adaptive-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="default-pane-preferred-height.html"><span>default</span><wbr><span>Pane</span><wbr><span>Preferred</span><wbr><span><span>Height</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-950544688%2FProperties%2F1687316270"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":adaptive-layout/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="default-pane-preferred-height.html">defaultPanePreferredHeight</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">Default preferred height of panes that will be used by the scaffold if there's no <a href="../-pane-scaffold-scope/preferred-height.html">PaneScaffoldScope.preferredHeight</a> provided with a pane; see <a href="../-pane-scaffold-scope/preferred-height.html">PaneScaffoldScope.preferredHeight</a> for more info about how and when preferred height will be used.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="424588061%2FProperties%2F1687316270" anchor-label="defaultPanePreferredWidth" id="424588061%2FProperties%2F1687316270" data-filterable-set=":adaptive-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":adaptive-layout/commonMain" data-filterable-set=":adaptive-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="default-pane-preferred-width.html"><span>default</span><wbr><span>Pane</span><wbr><span>Preferred</span><wbr><span><span>Width</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="424588061%2FProperties%2F1687316270"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":adaptive-layout/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="default-pane-preferred-width.html">defaultPanePreferredWidth</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">Default preferred width of panes that will be used by the scaffold if there's no <a href="../-pane-scaffold-scope/preferred-width.html">PaneScaffoldScope.preferredWidth</a> provided with a pane; see <a href="../-pane-scaffold-scope/preferred-width.html">PaneScaffoldScope.preferredWidth</a> for more info about how and when preferred width will be used.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="88056112%2FProperties%2F1687316270" anchor-label="excludedBounds" id="88056112%2FProperties%2F1687316270" data-filterable-set=":adaptive-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":adaptive-layout/commonMain" data-filterable-set=":adaptive-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="excluded-bounds.html"><span>excluded</span><wbr><span><span>Bounds</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="88056112%2FProperties%2F1687316270"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":adaptive-layout/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="excluded-bounds.html">excludedBounds</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-rect/index.html">Rect</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">the bounds of all areas in the window that the layout needs to avoid displaying anything upon it. Usually these bounds represent where physical hinges are.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1631066856%2FProperties%2F1687316270" anchor-label="horizontalPartitionSpacerSize" id="-1631066856%2FProperties%2F1687316270" data-filterable-set=":adaptive-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":adaptive-layout/commonMain" data-filterable-set=":adaptive-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="horizontal-partition-spacer-size.html"><span>horizontal</span><wbr><span>Partition</span><wbr><span>Spacer</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1631066856%2FProperties%2F1687316270"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":adaptive-layout/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="horizontal-partition-spacer-size.html">horizontalPartitionSpacerSize</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">Size of the spacers between horizontal partitions. It's equivalent to the left/right margins the horizontal partitions.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="760806874%2FProperties%2F1687316270" anchor-label="maxHorizontalPartitions" id="760806874%2FProperties%2F1687316270" data-filterable-set=":adaptive-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":adaptive-layout/commonMain" data-filterable-set=":adaptive-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="max-horizontal-partitions.html"><span>max</span><wbr><span>Horizontal</span><wbr><span><span>Partitions</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="760806874%2FProperties%2F1687316270"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":adaptive-layout/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="max-horizontal-partitions.html">maxHorizontalPartitions</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">the max number of partitions along the horizontal axis the layout can be split into.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1670861880%2FProperties%2F1687316270" anchor-label="maxVerticalPartitions" id="-1670861880%2FProperties%2F1687316270" data-filterable-set=":adaptive-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":adaptive-layout/commonMain" data-filterable-set=":adaptive-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="max-vertical-partitions.html"><span>max</span><wbr><span>Vertical</span><wbr><span><span>Partitions</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1670861880%2FProperties%2F1687316270"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":adaptive-layout/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="max-vertical-partitions.html">maxVerticalPartitions</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">the max number of partitions along the vertical axis the layout can be split into.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="839876544%2FProperties%2F1687316270" anchor-label="shouldAutoFocusCurrentDestination" id="839876544%2FProperties%2F1687316270" data-filterable-set=":adaptive-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":adaptive-layout/commonMain" data-filterable-set=":adaptive-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="should-auto-focus-current-destination.html"><span>should</span><wbr><span>Auto</span><wbr><span>Focus</span><wbr><span>Current</span><wbr><span><span>Destination</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="839876544%2FProperties%2F1687316270"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":adaptive-layout/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-name/index.html"><span class="token annotation builtin">JvmName</span></a><span class="token punctuation">(</span><span>name<span class="token operator"> = </span><span class="breakable-word"><span class="token string">"shouldAutoFocusCurrentDestination"</span></span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">val </span><a href="should-auto-focus-current-destination.html">shouldAutoFocusCurrentDestination</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">set to <code class="lang-kotlin">true</code> to make the scaffold automatically move focus onto the current destination pane indicated by <a href="../../../adaptive-layout/androidx.compose.material3.adaptive.layout/-three-pane-scaffold-value/current-destination.html">ThreePaneScaffoldValue.currentDestination</a> when it changes, otherwise set it to <code class="lang-kotlin">false</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1110230806%2FProperties%2F1687316270" anchor-label="verticalPartitionSpacerSize" id="-1110230806%2FProperties%2F1687316270" data-filterable-set=":adaptive-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":adaptive-layout/commonMain" data-filterable-set=":adaptive-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="vertical-partition-spacer-size.html"><span>vertical</span><wbr><span>Partition</span><wbr><span>Spacer</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1110230806%2FProperties%2F1687316270"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":adaptive-layout/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="vertical-partition-spacer-size.html">verticalPartitionSpacerSize</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></div><div class="brief "><p class="paragraph">Size of the spacers between vertical partitions. It's equivalent to the top/bottom margins of the vertical partitions.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-1433588883%2FFunctions%2F1687316270" anchor-label="copy" id="-1433588883%2FFunctions%2F1687316270" data-filterable-set=":adaptive-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":adaptive-layout/commonMain" data-filterable-set=":adaptive-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="copy.html"><span><span>copy</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1433588883%2FFunctions%2F1687316270"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":adaptive-layout/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="copy.html"><span class="token function">copy</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">maxHorizontalPartitions<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span>this.maxHorizontalPartitions<span class="token punctuation">, </span></span><span class="parameter ">horizontalPartitionSpacerSize<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>this.horizontalPartitionSpacerSize<span class="token punctuation">, </span></span><span class="parameter ">maxVerticalPartitions<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span>this.maxVerticalPartitions<span class="token punctuation">, </span></span><span class="parameter ">verticalPartitionSpacerSize<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>this.verticalPartitionSpacerSize<span class="token punctuation">, </span></span><span class="parameter ">defaultPanePreferredWidth<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>this.defaultPanePreferredWidth<span class="token punctuation">, </span></span><span class="parameter ">excludedBounds<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-rect/index.html">Rect</a><span class="token operator">&gt;</span><span class="token operator"> = </span>this.excludedBounds<span class="token punctuation">, </span></span><span class="parameter ">defaultPanePreferredHeight<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>this.defaultPanePreferredHeight</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">PaneScaffoldDirective</a></div><div class="brief "><p class="paragraph">Returns a new copy of <a href="index.html">PaneScaffoldDirective</a> with specified fields overwritten. Use this method to create a custom <a href="index.html">PaneScaffoldDirective</a> from the default instance or the result of <a href="../calculate-pane-scaffold-directive.html">calculatePaneScaffoldDirective</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1827542670%2FFunctions%2F1687316270" anchor-label="equals" id="-1827542670%2FFunctions%2F1687316270" data-filterable-set=":adaptive-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":adaptive-layout/commonMain" data-filterable-set=":adaptive-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="equals.html"><span><span>equals</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1827542670%2FFunctions%2F1687316270"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":adaptive-layout/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">operator override </span><span class="token keyword">fun </span><a href="equals.html"><span class="token function">equals</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-858097868%2FFunctions%2F1687316270" anchor-label="hashCode" id="-858097868%2FFunctions%2F1687316270" data-filterable-set=":adaptive-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":adaptive-layout/commonMain" data-filterable-set=":adaptive-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="hash-code.html"><span>hash</span><wbr><span><span>Code</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-858097868%2FFunctions%2F1687316270"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":adaptive-layout/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="hash-code.html"><span class="token function">hashCode</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1036263933%2FFunctions%2F1687316270" anchor-label="toString" id="-1036263933%2FFunctions%2F1687316270" data-filterable-set=":adaptive-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":adaptive-layout/commonMain" data-filterable-set=":adaptive-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-string.html"><span>to</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1036263933%2FFunctions%2F1687316270"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":adaptive-layout/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="to-string.html"><span class="token function">toString</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

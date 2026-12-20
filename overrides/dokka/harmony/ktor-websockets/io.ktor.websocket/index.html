@@ -1,0 +1,685 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>io.ktor.websocket</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ktor-websockets/commonMain">common</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ktor-websockets/nonJvmMain">nonJvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ktor-websockets/commonMain" data-filter=":ktor-websockets/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ktor-websockets/nonJvmMain" data-filter=":ktor-websockets/nonJvmMain">
+                                <span class="checkbox--icon"></span>
+                                nonJvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="io.ktor:ktor-websockets::io.ktor.websocket////PointingToDeclaration//-784116180">
+  <div class="breadcrumbs"><a href="../index.html">io.ktor:ktor-websockets</a><span class="delimiter">/</span><span class="current">io.ktor.websocket</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button><button class="section-tab" data-togglable="PROPERTY,EXTENSION_PROPERTY">Properties</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-2122435346%2FClasslikes%2F802704314" anchor-label="ChannelConfig" id="-2122435346%2FClasslikes%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-channel-config/index.html"><span>Channel</span><wbr><span><span>Config</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2122435346%2FClasslikes%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-channel-config/index.html">ChannelConfig</a></div><div class="brief "><p class="paragraph">A configuration for a <a href="../../kotlinx-coroutines-core/kotlinx.coroutines.channels/-channel/index.html">kotlinx.coroutines.channels.Channel</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-978687890%2FClasslikes%2F802704314" anchor-label="ChannelOverflow" id="-978687890%2FClasslikes%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-channel-overflow/index.html"><span>Channel</span><wbr><span><span>Overflow</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-978687890%2FClasslikes%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">enum class </span><a href="-channel-overflow/index.html">ChannelOverflow</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="-channel-overflow/index.html">ChannelOverflow</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Defines the overflow strategy for a channel when it reaches its capacity.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="97569605%2FClasslikes%2F802704314" anchor-label="ChannelOverflowException" id="97569605%2FClasslikes%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-channel-overflow-exception/index.html"><span>Channel</span><wbr><span>Overflow</span><wbr><span><span>Exception</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="97569605%2FClasslikes%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-channel-overflow-exception/index.html">ChannelOverflowException</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-runtime-exception/index.html">RuntimeException</a></div><div class="brief "><p class="paragraph">Thrown when a channel configured with <a href="-channel-overflow/-c-l-o-s-e/index.html">ChannelOverflow.CLOSE</a> exceeds its capacity.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1671310057%2FClasslikes%2F802704314" anchor-label="CloseReason" id="-1671310057%2FClasslikes%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-close-reason/index.html"><span>Close</span><wbr><span><span>Reason</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1671310057%2FClasslikes%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">data </span><span class="token keyword">class </span><a href="-close-reason/index.html">CloseReason</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>code<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-short/index.html">Short</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">A WebSocket close reason.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2092846563%2FClasslikes%2F802704314" anchor-label="DefaultWebSocketSession" id="2092846563%2FClasslikes%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-default-web-socket-session/index.html"><span>Default</span><wbr><span>Web</span><wbr><span>Socket</span><wbr><span><span>Session</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2092846563%2FClasslikes%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-default-web-socket-session/index.html">DefaultWebSocketSession</a> : <a href="-web-socket-session/index.html">WebSocketSession</a></div><div class="brief "><p class="paragraph">A default WebSocket session with ping-pong and timeout processing and built-in <a href="-default-web-socket-session/close-reason.html">closeReason</a> population.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-640906074%2FClasslikes%2F-784116180" anchor-label="Frame" id="-640906074%2FClasslikes%2F-784116180" data-filterable-set=":ktor-websockets/commonMain,:ktor-websockets/nonJvmMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-websockets/commonMain,:ktor-websockets/nonJvmMain" data-filterable-set=":ktor-websockets/commonMain,:ktor-websockets/nonJvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-frame/index.html"><span><span>Frame</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-640906074%2FClasslikes%2F-784116180"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ktor-websockets/nonJvmMain" data-filterable-set=":ktor-websockets/nonJvmMain" data-toggle=":ktor-websockets/nonJvmMain">nonJvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">sealed </span><span class="token keyword">class </span><a href="-frame/index.html">Frame</a></div><div class="brief "><p class="paragraph">A frame received or ready to be sent. It is not reusable and not thread-safe.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ktor-websockets/nonJvmMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">sealed </span><span class="token keyword">class </span><a href="-frame/index.html">Frame</a></div><div class="brief "><p class="paragraph">A frame received or ready to be sent. It is not reusable and not thread-safe</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1189744121%2FClasslikes%2F802704314" anchor-label="FrameTooBigException" id="1189744121%2FClasslikes%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-frame-too-big-exception/index.html"><span>Frame</span><wbr><span>Too</span><wbr><span>Big</span><wbr><span><span>Exception</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1189744121%2FClasslikes%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-frame-too-big-exception/index.html">FrameTooBigException</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>frameSize<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">cause<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-throwable/index.html">Throwable</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-exception/index.html">Exception</a>, <a href="../../kotlinx-coroutines-core/kotlinx.coroutines/-copyable-throwable/index.html">CopyableThrowable</a><span class="token operator">&lt;</span><a href="-frame-too-big-exception/index.html">FrameTooBigException</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Raised when the frame is bigger than allowed in a current WebSocket session.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1198186508%2FClasslikes%2F802704314" anchor-label="FrameType" id="1198186508%2FClasslikes%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-frame-type/index.html"><span>Frame</span><wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1198186508%2FClasslikes%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">enum class </span><a href="-frame-type/index.html">FrameType</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="-frame-type/index.html">FrameType</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A WebSocket frame type.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1498870515%2FClasslikes%2F802704314" anchor-label="ProtocolViolationException" id="-1498870515%2FClasslikes%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-protocol-violation-exception/index.html"><span>Protocol</span><wbr><span>Violation</span><wbr><span><span>Exception</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1498870515%2FClasslikes%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-protocol-violation-exception/index.html">ProtocolViolationException</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>violation<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-exception/index.html">Exception</a>, <a href="../../kotlinx-coroutines-core/kotlinx.coroutines/-copyable-throwable/index.html">CopyableThrowable</a><span class="token operator">&lt;</span><a href="-protocol-violation-exception/index.html">ProtocolViolationException</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Raised when peers send frames which violate the Websocket RFC</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1624003610%2FClasslikes%2F802704314" anchor-label="WebSocketChannelsConfig" id="1624003610%2FClasslikes%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-web-socket-channels-config/index.html"><span>Web</span><wbr><span>Socket</span><wbr><span>Channels</span><wbr><span><span>Config</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1624003610%2FClasslikes%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-web-socket-channels-config/index.html">WebSocketChannelsConfig</a></div><div class="brief "><p class="paragraph">Configuration for incoming and outgoing WebSocket frame channels.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1425963287%2FClasslikes%2F802704314" anchor-label="WebSocketExtension" id="1425963287%2FClasslikes%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-web-socket-extension/index.html"><span>Web</span><wbr><span>Socket</span><wbr><span><span>Extension</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1425963287%2FClasslikes%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-web-socket-extension/index.html">WebSocketExtension</a><span class="token operator">&lt;</span><a href="-web-socket-extension/index.html">ConfigType</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">A WebSocket extension instance. This instance is created for each WebSocket request, for every installed extension by <a href="-web-socket-extension-factory/index.html">WebSocketExtensionFactory</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1634563809%2FClasslikes%2F802704314" anchor-label="WebSocketExtensionFactory" id="1634563809%2FClasslikes%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-web-socket-extension-factory/index.html"><span>Web</span><wbr><span>Socket</span><wbr><span>Extension</span><wbr><span><span>Factory</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1634563809%2FClasslikes%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-web-socket-extension-factory/index.html">WebSocketExtensionFactory</a><span class="token operator">&lt;</span><a href="-web-socket-extension-factory/index.html">ConfigType</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token punctuation">, </span><a href="-web-socket-extension-factory/index.html">ExtensionType</a><span class="token operator"> : </span><a href="-web-socket-extension/index.html">WebSocketExtension</a><span class="token operator">&lt;</span><a href="-web-socket-extension-factory/index.html">ConfigType</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">A factory that defines a WebSocket extension. The factory is used in pair with the <a href="-web-socket-extensions-config/install.html">WebSocketExtensionsConfig.install</a> method to install the WebSocket extension in client or server.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="519918218%2FClasslikes%2F802704314" anchor-label="WebSocketExtensionHeader" id="519918218%2FClasslikes%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-web-socket-extension-header/index.html"><span>Web</span><wbr><span>Socket</span><wbr><span>Extension</span><wbr><span><span>Header</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="519918218%2FClasslikes%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-web-socket-extension-header/index.html">WebSocketExtensionHeader</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>name<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>parameters<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">A parsed <code class="lang-kotlin">Sec-WebSocket-Accept</code> header item representation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1381972118%2FClasslikes%2F802704314" anchor-label="WebSocketExtensionsConfig" id="1381972118%2FClasslikes%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-web-socket-extensions-config/index.html"><span>Web</span><wbr><span>Socket</span><wbr><span>Extensions</span><wbr><span><span>Config</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1381972118%2FClasslikes%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-web-socket-extensions-config/index.html">WebSocketExtensionsConfig</a></div><div class="brief "><p class="paragraph">Extensions configuration for the WebSocket client and server plugins.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2125258720%2FClasslikes%2F802704314" anchor-label="WebSocketSession" id="2125258720%2FClasslikes%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-web-socket-session/index.html"><span>Web</span><wbr><span>Socket</span><wbr><span><span>Session</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2125258720%2FClasslikes%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-web-socket-session/index.html">WebSocketSession</a> : <a href="../../kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-scope/index.html">CoroutineScope</a></div><div class="brief "><p class="paragraph">A WebSocket session between two peers.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="1938044654%2FProperties%2F802704314" anchor-label="PINGER_DISABLED" id="1938044654%2FProperties%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-p-i-n-g-e-r_-d-i-s-a-b-l-e-d.html"><span>PINGER_</span><wbr><span>DISABLED</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1938044654%2FProperties%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">const </span><span class="token keyword">val </span><a href="-p-i-n-g-e-r_-d-i-s-a-b-l-e-d.html">PINGER_DISABLED</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator"> = </span><span class="token constant">0</span></div><div class="brief "><p class="paragraph">Ping interval meaning pinger is disabled.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1294211090%2FProperties%2F802704314" anchor-label="pingInterval" id="1294211090%2FProperties%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_PROPERTY" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="ping-interval.html"><span>ping</span><wbr><span><span>Interval</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1294211090%2FProperties%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="-default-web-socket-session/index.html">DefaultWebSocketSession</a><span class="token punctuation">.</span><a href="ping-interval.html">pingInterval</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-duration/index.html">Duration</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Ping interval or <code class="lang-kotlin">null</code> to disable pinger. Note that pongs will be handled despite this setting.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2008348770%2FProperties%2F802704314" anchor-label="timeout" id="2008348770%2FProperties%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_PROPERTY" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="timeout.html"><span><span>timeout</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2008348770%2FProperties%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="-default-web-socket-session/index.html">DefaultWebSocketSession</a><span class="token punctuation">.</span><a href="timeout.html">timeout</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-duration/index.html">Duration</a></div><div class="brief "><p class="paragraph">A timeout to wait for pong reply to ping, otherwise the session will be terminated immediately. It doesn't have any effect if <a href="ping-interval.html">pingInterval</a> is <code class="lang-kotlin">null</code> (pinger is disabled).</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="2118258221%2FFunctions%2F802704314" anchor-label="close" id="2118258221%2FFunctions%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="close.html"><span><span>close</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2118258221%2FFunctions%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="-web-socket-session/index.html">WebSocketSession</a><span class="token punctuation">.</span><a href="close.html"><span class="token function">close</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">reason<span class="token operator">: </span><a href="-close-reason/index.html">CloseReason</a><span class="token operator"> = </span>CloseReason(CloseReason.Codes.NORMAL, "")</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Sends a close frame with the specified <a href="close.html">reason</a>. May suspend if the outgoing channel is full. The specified <a href="close.html">reason</a> could be ignored if there was already close frame sent (for example in reply to a peer close frame). It also may do nothing when a session or an outgoing channel is already closed due to any reason.</p></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="-web-socket-session/index.html">WebSocketSession</a><span class="token punctuation">.</span><a href="close.html"><span class="token function"><strike>close</strike></span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cause<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-throwable/index.html">Throwable</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Closes with the reason depending on <a href="close.html">cause</a> or normally if the <a href="close.html">cause</a> is <code class="lang-kotlin">null</code>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2046835934%2FFunctions%2F802704314" anchor-label="closeExceptionally" id="2046835934%2FFunctions%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="close-exceptionally.html"><span>close</span><wbr><span><span>Exceptionally</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2046835934%2FFunctions%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="-web-socket-session/index.html">WebSocketSession</a><span class="token punctuation">.</span><a href="close-exceptionally.html"><span class="token function">closeExceptionally</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cause<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-throwable/index.html">Throwable</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Closes a session with normal or error close reason, depending on whether <a href="close-exceptionally.html">cause</a> is cancellation or not.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1373325345%2FFunctions%2F802704314" anchor-label="DefaultWebSocketSession" id="1373325345%2FFunctions%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-default-web-socket-session.html"><span>Default</span><wbr><span>Web</span><wbr><span>Socket</span><wbr><span><span>Session</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1373325345%2FFunctions%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-default-web-socket-session.html"><span class="token function">DefaultWebSocketSession</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">session<span class="token operator">: </span><a href="-web-socket-session/index.html">WebSocketSession</a><span class="token punctuation">, </span></span><span class="parameter ">pingIntervalMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator"> = </span>PINGER_DISABLED<span class="token punctuation">, </span></span><span class="parameter ">timeoutMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-default-web-socket-session/index.html">DefaultWebSocketSession</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-default-web-socket-session.html"><span class="token function">DefaultWebSocketSession</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">session<span class="token operator">: </span><a href="-web-socket-session/index.html">WebSocketSession</a><span class="token punctuation">, </span></span><span class="parameter ">pingIntervalMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator"> = </span>PINGER_DISABLED<span class="token punctuation">, </span></span><span class="parameter ">timeoutMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">channelsConfig<span class="token operator">: </span><a href="-web-socket-channels-config/index.html">WebSocketChannelsConfig</a><span class="token operator"> = </span>WebSocketChannelsConfig.UNLIMITED</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-default-web-socket-session/index.html">DefaultWebSocketSession</a></div><div class="brief "><p class="paragraph">Creates <a href="-default-web-socket-session.html">DefaultWebSocketSession</a> from a session.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1913716821%2FFunctions%2F802704314" anchor-label="extension" id="-1913716821%2FFunctions%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="extension.html"><span><span>extension</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1913716821%2FFunctions%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="extension.html">T</a><span class="token operator"> : </span><a href="-web-socket-extension/index.html">WebSocketExtension</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token operator">&gt; </span><a href="-web-socket-session/index.html">WebSocketSession</a><span class="token punctuation">.</span><a href="extension.html"><span class="token function">extension</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">extension<span class="token operator">: </span><a href="-web-socket-extension-factory/index.html">WebSocketExtensionFactory</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token punctuation">, </span><a href="extension.html">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="extension.html">T</a></div><div class="brief "><p class="paragraph">Finds the extensions using <a href="-web-socket-extension-factory/index.html">WebSocketExtensionFactory</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1688022337%2FFunctions%2F802704314" anchor-label="extensionOrNull" id="1688022337%2FFunctions%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="extension-or-null.html"><span>extension</span><wbr><span>Or</span><wbr><span><span>Null</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1688022337%2FFunctions%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="extension-or-null.html">T</a><span class="token operator"> : </span><a href="-web-socket-extension/index.html">WebSocketExtension</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token operator">&gt; </span><a href="-web-socket-session/index.html">WebSocketSession</a><span class="token punctuation">.</span><a href="extension-or-null.html"><span class="token function">extensionOrNull</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">extension<span class="token operator">: </span><a href="-web-socket-extension-factory/index.html">WebSocketExtensionFactory</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token punctuation">, </span><a href="extension-or-null.html">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="extension-or-null.html">T</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Searches the extensions using <a href="-web-socket-extension-factory/index.html">WebSocketExtensionFactory</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-367158261%2FFunctions%2F802704314" anchor-label="from" id="-367158261%2FFunctions%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="from.html"><span><span>from</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-367158261%2FFunctions%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="from.html">T</a><span class="token operator">&gt; </span><a href="../../kotlinx-coroutines-core/kotlinx.coroutines.channels/-channel/-factory/index.html">Channel.Factory</a><span class="token punctuation">.</span><a href="from.html"><span class="token function">from</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">config<span class="token operator">: </span><a href="-channel-config/index.html">ChannelConfig</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../kotlinx-coroutines-core/kotlinx.coroutines.channels/-channel/index.html">Channel</a><span class="token operator">&lt;</span><a href="from.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Creates a <a href="../../kotlinx-coroutines-core/kotlinx.coroutines.channels/-channel/index.html">Channel</a> using this configuration.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1048953572%2FFunctions%2F802704314" anchor-label="parseWebSocketExtensions" id="-1048953572%2FFunctions%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="parse-web-socket-extensions.html"><span>parse</span><wbr><span>Web</span><wbr><span>Socket</span><wbr><span><span>Extensions</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1048953572%2FFunctions%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="parse-web-socket-extensions.html"><span class="token function">parseWebSocketExtensions</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="-web-socket-extension-header/index.html">WebSocketExtensionHeader</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Parses the <code class="lang-kotlin">Sec-WebSocket-Accept</code> header.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1742687686%2FFunctions%2F-784116180" anchor-label="RawWebSocket" id="1742687686%2FFunctions%2F-784116180" data-filterable-set=":ktor-websockets/commonMain,:ktor-websockets/nonJvmMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-websockets/commonMain,:ktor-websockets/nonJvmMain" data-filterable-set=":ktor-websockets/commonMain,:ktor-websockets/nonJvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-raw-web-socket.html"><span>Raw</span><wbr><span>Web</span><wbr><span><span>Socket</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1742687686%2FFunctions%2F-784116180"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ktor-websockets/nonJvmMain" data-filterable-set=":ktor-websockets/nonJvmMain" data-toggle=":ktor-websockets/nonJvmMain">nonJvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="-raw-web-socket.html"><span class="token function">RawWebSocket</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="../../ktor-io/io.ktor.utils.io/-byte-read-channel/index.html">ByteReadChannel</a><span class="token punctuation">, </span></span><span class="parameter ">output<span class="token operator">: </span><a href="../../ktor-io/io.ktor.utils.io/-byte-write-channel/index.html">ByteWriteChannel</a><span class="token punctuation">, </span></span><span class="parameter ">maxFrameSize<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator"> = </span>Int.MAX_VALUE.toLong()<span class="token punctuation">, </span></span><span class="parameter ">masking<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">coroutineContext<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">, </span></span><span class="parameter ">channelsConfig<span class="token operator">: </span><a href="-web-socket-channels-config/index.html">WebSocketChannelsConfig</a><span class="token operator"> = </span>WebSocketChannelsConfig.UNLIMITED</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-web-socket-session/index.html">WebSocketSession</a></div><div class="brief "><p class="paragraph">Creates a RAW web socket session from connection.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ktor-websockets/nonJvmMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="-raw-web-socket.html"><span class="token function">RawWebSocket</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="../../ktor-io/io.ktor.utils.io/-byte-read-channel/index.html">ByteReadChannel</a><span class="token punctuation">, </span></span><span class="parameter ">output<span class="token operator">: </span><a href="../../ktor-io/io.ktor.utils.io/-byte-write-channel/index.html">ByteWriteChannel</a><span class="token punctuation">, </span></span><span class="parameter ">maxFrameSize<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">masking<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">coroutineContext<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">, </span></span><span class="parameter ">channelsConfig<span class="token operator">: </span><a href="-web-socket-channels-config/index.html">WebSocketChannelsConfig</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-web-socket-session/index.html">WebSocketSession</a></div><div class="brief "><p class="paragraph">Creates a RAW web socket session from connection</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1621917421%2FFunctions%2F802704314" anchor-label="readBytes" id="-1621917421%2FFunctions%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="read-bytes.html"><span>read</span><wbr><span><span>Bytes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1621917421%2FFunctions%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-frame/index.html">Frame</a><span class="token punctuation">.</span><a href="read-bytes.html"><span class="token function">readBytes</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a></div><div class="brief "><p class="paragraph">Reads binary content from the frame. For fragmented frames only returns this fragment.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1033735595%2FFunctions%2F802704314" anchor-label="readFrame" id="1033735595%2FFunctions%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="read-frame.html"><span>read</span><wbr><span><span>Frame</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1033735595%2FFunctions%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../../ktor-io/io.ktor.utils.io/-byte-read-channel/index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="read-frame.html"><span class="token function">readFrame</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">maxFrameSize<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">lastOpcode<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-frame/index.html">Frame</a></div><div class="brief "><p class="paragraph">Reads bits from <a href="../../ktor-io/io.ktor.utils.io/-byte-read-channel/index.html">ByteReadChannel</a> and converts into a WebSocket <a href="-frame/index.html">Frame</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="550523964%2FFunctions%2F802704314" anchor-label="readReason" id="550523964%2FFunctions%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="read-reason.html"><span>read</span><wbr><span><span>Reason</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="550523964%2FFunctions%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-frame/-close/index.html">Frame.Close</a><span class="token punctuation">.</span><a href="read-reason.html"><span class="token function">readReason</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-close-reason/index.html">CloseReason</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Reads the close reason from the close frame or null if no close reason is provided.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1962988092%2FFunctions%2F802704314" anchor-label="readText" id="1962988092%2FFunctions%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="read-text.html"><span>read</span><wbr><span><span>Text</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1962988092%2FFunctions%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-frame/-text/index.html">Frame.Text</a><span class="token punctuation">.</span><a href="read-text.html"><span class="token function">readText</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Reads text content from the text frame. Shouldn't be used for fragmented frames: such frames need to be reassembled first.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="205828996%2FFunctions%2F802704314" anchor-label="send" id="205828996%2FFunctions%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="send.html"><span><span>send</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="205828996%2FFunctions%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="-web-socket-session/index.html">WebSocketSession</a><span class="token punctuation">.</span><a href="send.html"><span class="token function">send</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">content<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Enqueues a final binary frame for sending with the specified <a href="send.html">content</a>.</p></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="-web-socket-session/index.html">WebSocketSession</a><span class="token punctuation">.</span><a href="send.html"><span class="token function">send</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">content<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Enqueues a text frame for sending with the specified <a href="send.html">content</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1369820219%2FFunctions%2F802704314" anchor-label="writeFrame" id="-1369820219%2FFunctions%2F802704314" data-filterable-set=":ktor-websockets/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="write-frame.html"><span>write</span><wbr><span><span>Frame</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1369820219%2FFunctions%2F802704314"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-websockets/commonMain" data-filterable-set=":ktor-websockets/commonMain" data-active="" data-toggle=":ktor-websockets/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-websockets/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../../ktor-io/io.ktor.utils.io/-byte-write-channel/index.html">ByteWriteChannel</a><span class="token punctuation">.</span><a href="write-frame.html"><span class="token function">writeFrame</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">frame<span class="token operator">: </span><a href="-frame/index.html">Frame</a><span class="token punctuation">, </span></span><span class="parameter ">masking<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Serializes WebSocket <a href="-frame/index.html">Frame</a> and writes the bits into the <a href="../../ktor-io/io.ktor.utils.io/-byte-write-channel/index.html">ByteWriteChannel</a>. If <a href="write-frame.html">masking</a> is true, then data will be masked with random mask</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

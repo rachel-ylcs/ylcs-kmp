@@ -1,0 +1,425 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>CoroutineDispatcher</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":kotlinx-coroutines-core/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kotlinx-coroutines-core/commonMain" data-filter=":kotlinx-coroutines-core/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.kotlinx:kotlinx-coroutines-core::kotlinx.coroutines/CoroutineDispatcher///PointingToDeclaration//701562408">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.kotlinx:kotlinx-coroutines-core</a><span class="delimiter">/</span><a href="../index.html">kotlinx.coroutines</a><span class="delimiter">/</span><span class="current">CoroutineDispatcher</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Coroutine</span><wbr><span><span>Dispatcher</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="index.html">CoroutineDispatcher</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-abstract-coroutine-context-element/index.html">AbstractCoroutineContextElement</a>, <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-continuation-interceptor/index.html">ContinuationInterceptor</a></div><p class="paragraph">Base class to be extended by all coroutine dispatcher implementations.</p><p class="paragraph">If <code class="lang-kotlin">kotlinx-coroutines</code> is used, it is recommended to avoid <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-continuation-interceptor/index.html">ContinuationInterceptor</a> instances that are not <a href="index.html">CoroutineDispatcher</a> implementations, as <a href="index.html">CoroutineDispatcher</a> ensures that the debugging facilities in the <a href="../new-coroutine-context.html">newCoroutineContext</a> function work properly.</p><h2 class="">Predefined dispatchers</h2><p class="paragraph">The following standard implementations are provided by <code class="lang-kotlin">kotlinx.coroutines</code> as properties on the <a href="../-dispatchers/index.html">Dispatchers</a> object:</p><ul><li><p class="paragraph"><a href="../-dispatchers/-default.html">Dispatchers.Default</a> is used by all standard builders if no dispatcher or any other <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-continuation-interceptor/index.html">ContinuationInterceptor</a> is specified in their context. It uses a common pool of shared background threads. This is an appropriate choice for compute-intensive coroutines that consume CPU resources.</p></li><li><p class="paragraph"><code class="lang-kotlin">Dispatchers.IO</code> (available on the JVM and Native targets) uses a shared pool of on-demand created threads and is designed for offloading of IO-intensive <em>blocking</em> operations (like file I/O and blocking socket I/O).</p></li><li><p class="paragraph"><a href="../-dispatchers/-main.html">Dispatchers.Main</a> represents the UI thread if one is available.</p></li><li><p class="paragraph"><a href="../-dispatchers/-unconfined.html">Dispatchers.Unconfined</a> starts coroutine execution in the current call-frame until the first suspension, at which point the coroutine builder function returns. When the coroutine is resumed, the thread from which it is resumed will run the coroutine code until the next suspension, and so on. <strong>The </strong><code class="strong lang-kotlin"><strong>Unconfined</strong></code><strong> dispatcher should not normally be used in code</strong>.</p></li><li><p class="paragraph">Calling <a href="limited-parallelism.html">limitedParallelism</a> on any dispatcher creates a view of the dispatcher that limits the parallelism to the given value. This allows creating private thread pools without spawning new threads. For example, <code class="lang-kotlin">Dispatchers.IO.limitedParallelism(4)</code> creates a dispatcher that allows running at most 4 tasks in parallel, reusing the existing IO dispatcher threads.</p></li><li><p class="paragraph">When thread pools completely separate from <a href="../-dispatchers/-default.html">Dispatchers.Default</a> and <code class="lang-kotlin">Dispatchers.IO</code> are required, they can be created with <code class="lang-kotlin">newSingleThreadContext</code> and <code class="lang-kotlin">newFixedThreadPoolContext</code> on the JVM and Native targets.</p></li><li><p class="paragraph">An arbitrary <code class="lang-kotlin">java.util.concurrent.Executor</code> can be converted to a dispatcher with the <code class="lang-kotlin">asCoroutineDispatcher</code> extension function.</p></li></ul><h2 class="">Dispatch procedure</h2><p class="paragraph">Typically, a dispatch procedure is performed as follows:</p><ul><li><p class="paragraph">First, <a href="is-dispatch-needed.html">isDispatchNeeded</a> is invoked to determine whether the coroutine should be dispatched or is already in the right context.</p></li><li><p class="paragraph">If <a href="is-dispatch-needed.html">isDispatchNeeded</a> returns <code class="lang-kotlin">true</code>, the coroutine is dispatched using the <a href="dispatch.html">dispatch</a> method. It may take a while for the dispatcher to start the task, but the <a href="dispatch.html">dispatch</a> method itself may return immediately, before the task has even begun to execute.</p></li><li><p class="paragraph">If no dispatch is needed (which is the case for <a href="../-main-coroutine-dispatcher/immediate.html">Dispatchers.Main.immediate</a> when already on the main thread and for <a href="../-dispatchers/-unconfined.html">Dispatchers.Unconfined</a>), <a href="dispatch.html">dispatch</a> is typically not called, and the coroutine is resumed in the thread performing the dispatch procedure, forming an event loop to prevent stack overflows. See <a href="../-dispatchers/-unconfined.html">Dispatchers.Unconfined</a> for a description of event loops.</p></li></ul><p class="paragraph">This behavior may be different on the very first dispatch procedure for a given coroutine, depending on the <a href="../-coroutine-start/index.html">CoroutineStart</a> parameter of the coroutine builder.</p><h4 class="tableheader">Inheritors</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-main-coroutine-dispatcher/index.html">MainCoroutineDispatcher</a></div></span></div><div></div></div></div><div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-closeable-coroutine-dispatcher/index.html">CloseableCoroutineDispatcher</a></div></span></div><div></div></div></div></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="-220227381%2FConstructors%2F701562408" anchor-label="CoroutineDispatcher" id="-220227381%2FConstructors%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-coroutine-dispatcher.html"><span>Coroutine</span><wbr><span><span>Dispatcher</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-220227381%2FConstructors%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="352679320%2FProperties%2F701562408" anchor-label="isActive" id="352679320%2FProperties%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_PROPERTY" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../is-active.html"><span>is</span><wbr><span><span>Active</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="352679320%2FProperties%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">.</span><a href="../is-active.html">isActive</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> when the <a href="../-job/index.html">Job</a> of the coroutine in this context is still active (has not completed and was not cancelled yet) or the context does not have a <a href="../-job/index.html">Job</a> in it.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1336150609%2FProperties%2F701562408" anchor-label="job" id="-1336150609%2FProperties%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_PROPERTY" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../job.html"><span><span>job</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1336150609%2FProperties%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">.</span><a href="../job.html">job</a><span class="token operator">: </span><a href="../-job/index.html">Job</a></div><div class="brief "><p class="paragraph">Retrieves the current <a href="../-job/index.html">Job</a> instance from the given <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a> or throws <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-state-exception/index.html">IllegalStateException</a> if no job is present in the context.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1762250447%2FProperties%2F701562408" anchor-label="key" id="-1762250447%2FProperties%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-closeable-coroutine-dispatcher/index.html#-1762250447%2FProperties%2F701562408"><span><span>key</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1762250447%2FProperties%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="../-closeable-coroutine-dispatcher/index.html#-1762250447%2FProperties%2F701562408">key</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/-key/index.html">CoroutineContext.Key</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-1813356219%2FFunctions%2F701562408" anchor-label="cancel" id="-1813356219%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../cancel.html"><span><span>cancel</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1813356219%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">.</span><a href="../cancel.html"><span class="token function">cancel</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cause<span class="token operator">: </span><a href="../-cancellation-exception/index.html">CancellationException</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Cancels <a href="../-job/index.html">Job</a> of this context with an optional cancellation cause. See <a href="../-job/cancel.html">Job.cancel</a> for details.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1071635428%2FFunctions%2F701562408" anchor-label="cancelChildren" id="1071635428%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../cancel-children.html"><span>cancel</span><wbr><span><span>Children</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1071635428%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">.</span><a href="../cancel-children.html"><span class="token function">cancelChildren</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cause<span class="token operator">: </span><a href="../-cancellation-exception/index.html">CancellationException</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Cancels all children of the <a href="../-job/index.html">Job</a> in this context, without touching the state of this job itself with an optional cancellation cause. See <a href="../-job/cancel.html">Job.cancel</a>. It does not do anything if there is no job in the context or it has no children.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-77021533%2FFunctions%2F701562408" anchor-label="dispatch" id="-77021533%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="dispatch.html"><span><span>dispatch</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-77021533%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="dispatch.html"><span class="token function">dispatch</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">context<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><a href="../-runnable/index.html">Runnable</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Requests execution of a runnable <a href="dispatch.html">block</a>. The dispatcher guarantees that <a href="dispatch.html">block</a> will eventually execute, typically by dispatching it to a thread pool or using a dedicated thread. The <a href="dispatch.html">context</a> parameter represents the context of the coroutine that is being dispatched, or <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-empty-coroutine-context/index.html">EmptyCoroutineContext</a> if a non-coroutine-specific <a href="../-runnable/index.html">Runnable</a> is dispatched instead. Implementations may use <a href="dispatch.html">context</a> for additional context-specific information, such as priority, whether the dispatched coroutine can be invoked in place, coroutine name, and additional diagnostic elements.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-875908604%2FFunctions%2F701562408" anchor-label="ensureActive" id="-875908604%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../ensure-active.html"><span>ensure</span><wbr><span><span>Active</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-875908604%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">.</span><a href="../ensure-active.html"><span class="token function">ensureActive</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Ensures that job in the current context is <a href="../-job/is-active.html">active</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="466442070%2FFunctions%2F701562408" anchor-label="fold" id="466442070%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-closeable-coroutine-dispatcher/index.html#466442070%2FFunctions%2F701562408"><span><span>fold</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="466442070%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../-closeable-coroutine-dispatcher/index.html#466442070%2FFunctions%2F701562408">R</a><span class="token operator">&gt; </span><a href="../-closeable-coroutine-dispatcher/index.html#466442070%2FFunctions%2F701562408"><span class="token function">fold</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">initial<span class="token operator">: </span><a href="../-closeable-coroutine-dispatcher/index.html#466442070%2FFunctions%2F701562408">R</a><span class="token punctuation">, </span></span><span class="parameter ">operation<span class="token operator">: </span><span class="token punctuation">(</span><a href="../-closeable-coroutine-dispatcher/index.html#466442070%2FFunctions%2F701562408">R</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/-element/index.html">CoroutineContext.Element</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../-closeable-coroutine-dispatcher/index.html#466442070%2FFunctions%2F701562408">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-closeable-coroutine-dispatcher/index.html#466442070%2FFunctions%2F701562408">R</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="232613081%2FFunctions%2F701562408" anchor-label="get" id="232613081%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-closeable-coroutine-dispatcher/index.html#232613081%2FFunctions%2F701562408"><span><span>get</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="232613081%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">operator override </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../-closeable-coroutine-dispatcher/index.html#232613081%2FFunctions%2F701562408">E</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/-element/index.html">CoroutineContext.Element</a><span class="token operator">&gt; </span><a href="../-closeable-coroutine-dispatcher/index.html#232613081%2FFunctions%2F701562408"><span class="token function">get</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/-key/index.html">CoroutineContext.Key</a><span class="token operator">&lt;</span><a href="../../../kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-dispatcher/get.html">E</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-dispatcher/get.html">E</a><span class="token operator">?</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1798799910%2FFunctions%2F701562408" anchor-label="interceptContinuation" id="-1798799910%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="intercept-continuation.html"><span>intercept</span><wbr><span><span>Continuation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1798799910%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">override </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="intercept-continuation.html">T</a><span class="token operator">&gt; </span><a href="intercept-continuation.html"><span class="token function">interceptContinuation</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">continuation<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-continuation/index.html">Continuation</a><span class="token operator">&lt;</span><a href="intercept-continuation.html">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-continuation/index.html">Continuation</a><span class="token operator">&lt;</span><a href="intercept-continuation.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns a continuation that wraps the provided <a href="intercept-continuation.html">continuation</a>, thus intercepting all resumptions.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1282766311%2FFunctions%2F701562408" anchor-label="invoke" id="1282766311%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../invoke.html"><span><span>invoke</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1282766311%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">inline suspend operator </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../invoke.html">T</a><span class="token operator">&gt; </span><a href="index.html">CoroutineDispatcher</a><span class="token punctuation">.</span><a href="../invoke.html"><span class="token function">invoke</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">noinline </span>block<span class="token operator">: </span><span class="token keyword">suspend </span><a href="../-coroutine-scope/index.html">CoroutineScope</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../invoke.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../invoke.html">T</a></div><div class="brief "><p class="paragraph">Calls the specified suspending block with the given <a href="index.html">CoroutineDispatcher</a>, suspends until it completes, and returns the result.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-381715142%2FFunctions%2F701562408" anchor-label="isDispatchNeeded" id="-381715142%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-dispatch-needed.html"><span>is</span><wbr><span>Dispatch</span><wbr><span><span>Needed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-381715142%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="is-dispatch-needed.html"><span class="token function">isDispatchNeeded</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">context<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if the execution of the coroutine should be performed with <a href="dispatch.html">dispatch</a> method. The default behavior for most dispatchers is to return <code class="lang-kotlin">true</code>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1297265522%2FFunctions%2F701562408" anchor-label="limitedParallelism" id="1297265522%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="limited-parallelism.html"><span>limited</span><wbr><span><span>Parallelism</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1297265522%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="limited-parallelism.html"><span class="token function">limitedParallelism</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">parallelism<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">name<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">CoroutineDispatcher</a></div><div class="brief "><p class="paragraph">Creates a view of the current dispatcher that limits the parallelism to the given <a href="limited-parallelism.html">value</a>. The resulting view uses the original dispatcher for execution but with the guarantee that no more than <a href="limited-parallelism.html">parallelism</a> coroutines are executed at the same time.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1830620809%2FFunctions%2F701562408" anchor-label="minusKey" id="-1830620809%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-closeable-coroutine-dispatcher/index.html#-1830620809%2FFunctions%2F701562408"><span>minus</span><wbr><span><span>Key</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1830620809%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="../-closeable-coroutine-dispatcher/index.html#-1830620809%2FFunctions%2F701562408"><span class="token function">minusKey</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/-key/index.html">CoroutineContext.Key</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1141296693%2FFunctions%2F701562408" anchor-label="plus" id="1141296693%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-closeable-coroutine-dispatcher/index.html#1141296693%2FFunctions%2F701562408"><span><span>plus</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1141296693%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">operator </span><span class="token keyword">fun </span><a href="../-closeable-coroutine-dispatcher/index.html#1141296693%2FFunctions%2F701562408"><span class="token function">plus</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">context<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1994945966%2FFunctions%2F701562408" anchor-label="releaseInterceptedContinuation" id="-1994945966%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="release-intercepted-continuation.html"><span>release</span><wbr><span>Intercepted</span><wbr><span><span>Continuation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1994945966%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">override </span><span class="token keyword">fun </span><a href="release-intercepted-continuation.html"><span class="token function">releaseInterceptedContinuation</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">continuation<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-continuation/index.html">Continuation</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

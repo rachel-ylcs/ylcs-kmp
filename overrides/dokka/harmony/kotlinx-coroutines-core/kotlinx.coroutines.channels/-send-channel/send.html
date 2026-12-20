@@ -1,0 +1,119 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>send</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":kotlinx-coroutines-core/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kotlinx-coroutines-core/commonMain" data-filter=":kotlinx-coroutines-core/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="member" id="content" pageids="org.jetbrains.kotlinx:kotlinx-coroutines-core::kotlinx.coroutines.channels/SendChannel/send/#TypeParam(bounds=[kotlin.Any?])/PointingToDeclaration//701562408">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.kotlinx:kotlinx-coroutines-core</a><span class="delimiter">/</span><a href="../index.html">kotlinx.coroutines.channels</a><span class="delimiter">/</span><a href="index.html">SendChannel</a><span class="delimiter">/</span><span class="current">send</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>send</span></span></h1>
+  </div>
+  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="send.html"><span class="token function">send</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">element<span class="token operator">: </span><a href="index.html">E</a></span></span><span class="token punctuation">)</span></div><p class="paragraph">Sends the specified <a href="send.html">element</a> to this channel.</p><p class="paragraph">This function suspends if it does not manage to pass the element to the channel's buffer (or directly the receiving side if there's no buffer), and it can be cancelled with or without having successfully passed the element. See the "Suspending and cancellation" section below for details. If the channel is <a href="close.html">closed</a>, an exception is thrown (see below).</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val channel = Channel&lt;Int&gt;()<br>launch {<br>    check(channel.receive() == 5)<br>}<br>channel.send(5) // suspends until 5 is received</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h2 class="">Suspending and cancellation</h2><p class="paragraph">If the <a href="../-buffer-overflow/index.html">BufferOverflow</a> strategy of this channel is <a href="../-buffer-overflow/-s-u-s-p-e-n-d/index.html">BufferOverflow.SUSPEND</a>, this function may suspend. The exact scenarios differ depending on the channel's capacity:</p><ul><li><p class="paragraph">If the channel is <a href="../-channel/-factory/-r-e-n-d-e-z-v-o-u-s.html">rendezvous</a>, the sender will be suspended until the receiver calls <a href="../-receive-channel/receive.html">ReceiveChannel.receive</a>.</p></li><li><p class="paragraph">If the channel is <a href="../-channel/-factory/-u-n-l-i-m-i-t-e-d.html">unlimited</a> or <a href="../-channel/-factory/-c-o-n-f-l-a-t-e-d.html">conflated</a>, the sender will never be suspended even with the <a href="../-buffer-overflow/-s-u-s-p-e-n-d/index.html">BufferOverflow.SUSPEND</a> strategy.</p></li><li><p class="paragraph">If the channel is buffered (either <a href="../-channel/-factory/-b-u-f-f-e-r-e-d.html">BUFFERED</a> or uses a non-default buffer capacity), the sender will be suspended until the buffer has free space.</p></li></ul><p class="paragraph">This suspending function is cancellable: if the <a href="../../kotlinx.coroutines/-job/index.html">Job</a> of the current coroutine is cancelled while this suspending function is waiting, this function immediately resumes with <a href="../../kotlinx.coroutines/-cancellation-exception/index.html">CancellationException</a>. There is a <strong>prompt cancellation guarantee</strong>: even if <a href="send.html">send</a> managed to send the element, but was cancelled while suspended, <a href="../../kotlinx.coroutines/-cancellation-exception/index.html">CancellationException</a> will be thrown. See <a href="../../kotlinx.coroutines/suspend-cancellable-coroutine.html">suspendCancellableCoroutine</a> for low-level details.</p><p class="paragraph">Because of the prompt cancellation guarantee, an exception does not always mean a failure to deliver the element. See the "Undelivered elements" section in the <a href="../-channel/index.html">Channel</a> documentation for details on handling undelivered elements.</p><p class="paragraph">Note that this function does not check for cancellation when it is not suspended. Use <a href="../../kotlinx.coroutines/ensure-active.html">ensureActive</a> or <a href="../../kotlinx.coroutines/is-active.html">CoroutineScope.isActive</a> to periodically check for cancellation in tight loops if needed:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">// because of UNLIMITED, sending to this channel never suspends<br>val channel = Channel&lt;Int&gt;(Channel.UNLIMITED)<br>val job = launch {<br>    while (isActive) {<br>        channel.send(42)<br>    }<br>    // the loop exits when the job is cancelled<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">This isn't needed if other cancellable functions are called inside the loop, like <a href="../../kotlinx.coroutines/delay.html">delay</a>.</p><h2 class="">Sending to a closed channel</h2><p class="paragraph">If a channel was <a href="close.html">closed</a> before <a href="send.html">send</a> was called and no cause was specified, an <a href="../-closed-send-channel-exception/index.html">ClosedSendChannelException</a> will be thrown from <a href="send.html">send</a>. If a channel was <a href="close.html">closed</a> with a cause before <a href="send.html">send</a> was called, then <a href="send.html">send</a> will rethrow the same (in the <code class="lang-kotlin">===</code> sense) exception that was passed to <a href="close.html">close</a>.</p><p class="paragraph">In both cases, it is guaranteed that the element was not delivered to the consumer, and the <code class="lang-kotlin">onUndeliveredElement</code> callback will be called. See the "Undelivered elements" section in the <a href="../-channel/index.html">Channel</a> documentation for details on handling undelivered elements.</p><p class="paragraph"><a href="close.html">Closing</a> a channel <em>after</em> this function suspends does not cause this suspended <a href="send.html">send</a> invocation to abort: although subsequent invocations of <a href="send.html">send</a> fail, the existing ones will continue to completion, unless the sending coroutine is cancelled.</p><h2 class="">Related</h2><p class="paragraph">This function can be used in <a href="../../kotlinx.coroutines.selects/select.html">select</a> invocations with the <a href="on-send.html">onSend</a> clause. Use <a href="try-send.html">trySend</a> to try sending to this channel without waiting and throwing.</p></div>  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

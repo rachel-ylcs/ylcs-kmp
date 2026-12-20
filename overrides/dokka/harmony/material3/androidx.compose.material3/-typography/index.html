@@ -1,0 +1,731 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>Typography</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":material3/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":material3/commonMain" data-filter=":material3/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.material3:material3::androidx.compose.material3/Typography///PointingToDeclaration//343393657">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.material3:material3</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.material3</a><span class="delimiter">/</span><span class="current">Typography</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Typography</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">class </span><a href="index.html">Typography</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>displayLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.DisplayLarge<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>displayMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.DisplayMedium<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>displaySmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.DisplaySmall<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>headlineLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.HeadlineLarge<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>headlineMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.HeadlineMedium<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>headlineSmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.HeadlineSmall<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>titleLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.TitleLarge<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>titleMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.TitleMedium<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>titleSmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.TitleSmall<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>bodyLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.BodyLarge<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>bodyMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.BodyMedium<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>bodySmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.BodySmall<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>labelLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.LabelLarge<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>labelMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.LabelMedium<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>labelSmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.LabelSmall<span class="token punctuation">, </span></span><span class="parameter ">displayLargeEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.DisplayLargeEmphasized<span class="token punctuation">, </span></span><span class="parameter ">displayMediumEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.DisplayMediumEmphasized<span class="token punctuation">, </span></span><span class="parameter ">displaySmallEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.DisplaySmallEmphasized<span class="token punctuation">, </span></span><span class="parameter ">headlineLargeEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.HeadlineLargeEmphasized<span class="token punctuation">, </span></span><span class="parameter ">headlineMediumEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.HeadlineMediumEmphasized<span class="token punctuation">, </span></span><span class="parameter ">headlineSmallEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.HeadlineSmallEmphasized<span class="token punctuation">, </span></span><span class="parameter ">titleLargeEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.TitleLargeEmphasized<span class="token punctuation">, </span></span><span class="parameter ">titleMediumEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.TitleMediumEmphasized<span class="token punctuation">, </span></span><span class="parameter ">titleSmallEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.TitleSmallEmphasized<span class="token punctuation">, </span></span><span class="parameter ">bodyLargeEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.BodyLargeEmphasized<span class="token punctuation">, </span></span><span class="parameter ">bodyMediumEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.BodyMediumEmphasized<span class="token punctuation">, </span></span><span class="parameter ">bodySmallEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.BodySmallEmphasized<span class="token punctuation">, </span></span><span class="parameter ">labelLargeEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.LabelLargeEmphasized<span class="token punctuation">, </span></span><span class="parameter ">labelMediumEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.LabelMediumEmphasized<span class="token punctuation">, </span></span><span class="parameter ">labelSmallEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.LabelSmallEmphasized</span></span><span class="token punctuation">)</span></div><p class="paragraph">The Material Design type scale includes a range of contrasting styles that support the needs of your product and its content.</p><p class="paragraph">Use typography to make writing legible and beautiful. Material's default type scale includes contrasting and flexible styles to support a wide range of use cases.</p><p class="paragraph">The type scale is a combination of thirteen styles that are supported by the type system. It contains reusable categories of text, each with an intended application and meaning.</p><p class="paragraph">The emphasized versions of the baseline styles add dynamism and personality to the baseline styles. It can be used to further stylize select pieces of text. The emphasized states have pragmatic uses, such as creating clearer division of content and drawing users' eyes to relevant material.</p><p class="paragraph">To learn more about typography, see <a href="https://m3.material.io/styles/typography/overview">Material Design typography</a>.</p><p class="paragraph">For a standard typography use case:</p><h4 class="">Samples</h4>androidx.compose.material3.samples.TypographySampleandroidx.compose.material3.samples.TypographyCustomFontFamilySample</div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="-1320993153%2FConstructors%2F343393657" anchor-label="Typography" id="-1320993153%2FConstructors%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-typography.html"><span><span>Typography</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1320993153%2FConstructors%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">displayLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.DisplayLarge<span class="token punctuation">, </span></span><span class="parameter ">displayMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.DisplayMedium<span class="token punctuation">, </span></span><span class="parameter ">displaySmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.DisplaySmall<span class="token punctuation">, </span></span><span class="parameter ">headlineLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.HeadlineLarge<span class="token punctuation">, </span></span><span class="parameter ">headlineMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.HeadlineMedium<span class="token punctuation">, </span></span><span class="parameter ">headlineSmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.HeadlineSmall<span class="token punctuation">, </span></span><span class="parameter ">titleLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.TitleLarge<span class="token punctuation">, </span></span><span class="parameter ">titleMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.TitleMedium<span class="token punctuation">, </span></span><span class="parameter ">titleSmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.TitleSmall<span class="token punctuation">, </span></span><span class="parameter ">bodyLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.BodyLarge<span class="token punctuation">, </span></span><span class="parameter ">bodyMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.BodyMedium<span class="token punctuation">, </span></span><span class="parameter ">bodySmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.BodySmall<span class="token punctuation">, </span></span><span class="parameter ">labelLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.LabelLarge<span class="token punctuation">, </span></span><span class="parameter ">labelMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.LabelMedium<span class="token punctuation">, </span></span><span class="parameter ">labelSmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.LabelSmall<span class="token punctuation">, </span></span><span class="parameter ">displayLargeEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.DisplayLargeEmphasized<span class="token punctuation">, </span></span><span class="parameter ">displayMediumEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.DisplayMediumEmphasized<span class="token punctuation">, </span></span><span class="parameter ">displaySmallEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.DisplaySmallEmphasized<span class="token punctuation">, </span></span><span class="parameter ">headlineLargeEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.HeadlineLargeEmphasized<span class="token punctuation">, </span></span><span class="parameter ">headlineMediumEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.HeadlineMediumEmphasized<span class="token punctuation">, </span></span><span class="parameter ">headlineSmallEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.HeadlineSmallEmphasized<span class="token punctuation">, </span></span><span class="parameter ">titleLargeEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.TitleLargeEmphasized<span class="token punctuation">, </span></span><span class="parameter ">titleMediumEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.TitleMediumEmphasized<span class="token punctuation">, </span></span><span class="parameter ">titleSmallEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.TitleSmallEmphasized<span class="token punctuation">, </span></span><span class="parameter ">bodyLargeEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.BodyLargeEmphasized<span class="token punctuation">, </span></span><span class="parameter ">bodyMediumEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.BodyMediumEmphasized<span class="token punctuation">, </span></span><span class="parameter ">bodySmallEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.BodySmallEmphasized<span class="token punctuation">, </span></span><span class="parameter ">labelLargeEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.LabelLargeEmphasized<span class="token punctuation">, </span></span><span class="parameter ">labelMediumEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.LabelMediumEmphasized<span class="token punctuation">, </span></span><span class="parameter ">labelSmallEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.LabelSmallEmphasized</span></span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">fontFamily<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text.font/-font-family/index.html">FontFamily</a><span class="token punctuation">, </span></span><span class="parameter ">displayLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">displayMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">displaySmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">headlineLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">headlineMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">headlineSmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">titleLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">titleMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">titleSmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">bodyLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">bodyMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">bodySmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">labelLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">labelMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">labelSmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">displayLargeEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">displayMediumEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">displaySmallEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">headlineLargeEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">headlineMediumEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">headlineSmallEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">titleLargeEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">titleMediumEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">titleSmallEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">bodyLargeEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">bodyMediumEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">bodySmallEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">labelLargeEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">labelMediumEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">labelSmallEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">The Material Design type scale includes a range of contrasting styles that support the needs of your product and its content.</p></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">displayLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.DisplayLarge<span class="token punctuation">, </span></span><span class="parameter ">displayMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.DisplayMedium<span class="token punctuation">, </span></span><span class="parameter ">displaySmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.DisplaySmall<span class="token punctuation">, </span></span><span class="parameter ">headlineLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.HeadlineLarge<span class="token punctuation">, </span></span><span class="parameter ">headlineMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.HeadlineMedium<span class="token punctuation">, </span></span><span class="parameter ">headlineSmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.HeadlineSmall<span class="token punctuation">, </span></span><span class="parameter ">titleLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.TitleLarge<span class="token punctuation">, </span></span><span class="parameter ">titleMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.TitleMedium<span class="token punctuation">, </span></span><span class="parameter ">titleSmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.TitleSmall<span class="token punctuation">, </span></span><span class="parameter ">bodyLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.BodyLarge<span class="token punctuation">, </span></span><span class="parameter ">bodyMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.BodyMedium<span class="token punctuation">, </span></span><span class="parameter ">bodySmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.BodySmall<span class="token punctuation">, </span></span><span class="parameter ">labelLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.LabelLarge<span class="token punctuation">, </span></span><span class="parameter ">labelMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.LabelMedium<span class="token punctuation">, </span></span><span class="parameter ">labelSmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>typographyTokens.LabelSmall</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">The Material Design type scale includes a range of contrasting styles that support the needs of your product and its content.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="1627591840%2FProperties%2F343393657" anchor-label="bodyLarge" id="1627591840%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="body-large.html"><span>body</span><wbr><span><span>Large</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1627591840%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="body-large.html">bodyLarge</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">bodyLarge is the largest body, and is typically used for long-form writing as it works well for small text sizes. For longer sections of text, a serif or sans serif typeface is recommended.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="574046622%2FProperties%2F343393657" anchor-label="bodyLargeEmphasized" id="574046622%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="body-large-emphasized.html"><span>body</span><wbr><span>Large</span><wbr><span><span>Emphasized</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="574046622%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="body-large-emphasized.html">bodyLargeEmphasized</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">an emphasized version of <a href="body-large.html">bodyLarge</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1569900010%2FProperties%2F343393657" anchor-label="bodyMedium" id="1569900010%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="body-medium.html"><span>body</span><wbr><span><span>Medium</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1569900010%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="body-medium.html">bodyMedium</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">bodyMedium is the second largest body, and is typically used for long-form writing as it works well for small text sizes. For longer sections of text, a serif or sans serif typeface is recommended.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="565796456%2FProperties%2F343393657" anchor-label="bodyMediumEmphasized" id="565796456%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="body-medium-emphasized.html"><span>body</span><wbr><span>Medium</span><wbr><span><span>Emphasized</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="565796456%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="body-medium-emphasized.html">bodyMediumEmphasized</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">an emphasized version of <a href="body-medium.html">bodyMedium</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2095081388%2FProperties%2F343393657" anchor-label="bodySmall" id="-2095081388%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="body-small.html"><span>body</span><wbr><span><span>Small</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2095081388%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="body-small.html">bodySmall</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">bodySmall is the smallest body, and is typically used for long-form writing as it works well for small text sizes. For longer sections of text, a serif or sans serif typeface is recommended.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="161068114%2FProperties%2F343393657" anchor-label="bodySmallEmphasized" id="161068114%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="body-small-emphasized.html"><span>body</span><wbr><span>Small</span><wbr><span><span>Emphasized</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="161068114%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="body-small-emphasized.html">bodySmallEmphasized</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">an emphasized version of <a href="body-small.html">bodySmall</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1378406584%2FProperties%2F343393657" anchor-label="displayLarge" id="-1378406584%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="display-large.html"><span>display</span><wbr><span><span>Large</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1378406584%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="display-large.html">displayLarge</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">displayLarge is the largest display text.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1716005446%2FProperties%2F343393657" anchor-label="displayLargeEmphasized" id="1716005446%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="display-large-emphasized.html"><span>display</span><wbr><span>Large</span><wbr><span><span>Emphasized</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1716005446%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="display-large-emphasized.html">displayLargeEmphasized</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">an emphasized version of <a href="display-large.html">displayLarge</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1421737918%2FProperties%2F343393657" anchor-label="displayMedium" id="-1421737918%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="display-medium.html"><span>display</span><wbr><span><span>Medium</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1421737918%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="display-medium.html">displayMedium</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">displayMedium is the second largest display text.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1606781632%2FProperties%2F343393657" anchor-label="displayMediumEmphasized" id="1606781632%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="display-medium-emphasized.html"><span>display</span><wbr><span>Medium</span><wbr><span><span>Emphasized</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1606781632%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="display-medium-emphasized.html">displayMediumEmphasized</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">an emphasized version of <a href="display-medium.html">displayMedium</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-806112516%2FProperties%2F343393657" anchor-label="displaySmall" id="-806112516%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="display-small.html"><span>display</span><wbr><span><span>Small</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-806112516%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="display-small.html">displaySmall</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">displaySmall is the smallest display text.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1303026938%2FProperties%2F343393657" anchor-label="displaySmallEmphasized" id="1303026938%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="display-small-emphasized.html"><span>display</span><wbr><span>Small</span><wbr><span><span>Emphasized</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1303026938%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="display-small-emphasized.html">displaySmallEmphasized</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">an emphasized version of <a href="display-small.html">displaySmall</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1490852014%2FProperties%2F343393657" anchor-label="headlineLarge" id="-1490852014%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="headline-large.html"><span>headline</span><wbr><span><span>Large</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1490852014%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="headline-large.html">headlineLarge</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">headlineLarge is the largest headline, reserved for short, important text or numerals. For headlines, you can choose an expressive font, such as a display, handwritten, or script style. These unconventional font designs have details and intricacy that help attract the eye.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="144530896%2FProperties%2F343393657" anchor-label="headlineLargeEmphasized" id="144530896%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="headline-large-emphasized.html"><span>headline</span><wbr><span>Large</span><wbr><span><span>Emphasized</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="144530896%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="headline-large-emphasized.html">headlineLargeEmphasized</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">an emphasized version of <a href="headline-large.html">headlineLarge</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-612578952%2FProperties%2F343393657" anchor-label="headlineMedium" id="-612578952%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="headline-medium.html"><span>headline</span><wbr><span><span>Medium</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-612578952%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="headline-medium.html">headlineMedium</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">headlineMedium is the second largest headline, reserved for short, important text or numerals. For headlines, you can choose an expressive font, such as a display, handwritten, or script style. These unconventional font designs have details and intricacy that help attract the eye.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="135710838%2FProperties%2F343393657" anchor-label="headlineMediumEmphasized" id="135710838%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="headline-medium-emphasized.html"><span>headline</span><wbr><span>Medium</span><wbr><span><span>Emphasized</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="135710838%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="headline-medium-emphasized.html">headlineMediumEmphasized</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">an emphasized version of <a href="headline-medium.html">headlineMedium</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-918557946%2FProperties%2F343393657" anchor-label="headlineSmall" id="-918557946%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="headline-small.html"><span>headline</span><wbr><span><span>Small</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-918557946%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="headline-small.html">headlineSmall</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">headlineSmall is the smallest headline, reserved for short, important text or numerals. For headlines, you can choose an expressive font, such as a display, handwritten, or script style. These unconventional font designs have details and intricacy that help attract the eye.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-268447612%2FProperties%2F343393657" anchor-label="headlineSmallEmphasized" id="-268447612%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="headline-small-emphasized.html"><span>headline</span><wbr><span>Small</span><wbr><span><span>Emphasized</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-268447612%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="headline-small-emphasized.html">headlineSmallEmphasized</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">an emphasized version of <a href="headline-small.html">headlineSmall</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1403215110%2FProperties%2F343393657" anchor-label="labelLarge" id="-1403215110%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="label-large.html"><span>label</span><wbr><span><span>Large</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1403215110%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="label-large.html">labelLarge</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">labelLarge text is a call to action used in different types of buttons (such as text, outlined and contained buttons) and in tabs, dialogs, and cards. Button text is typically sans serif, using all caps text.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="98445176%2FProperties%2F343393657" anchor-label="labelLargeEmphasized" id="98445176%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="label-large-emphasized.html"><span>label</span><wbr><span>Large</span><wbr><span><span>Emphasized</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="98445176%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="label-large-emphasized.html">labelLargeEmphasized</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">an emphasized version of <a href="label-large.html">labelLarge</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2104165072%2FProperties%2F343393657" anchor-label="labelMedium" id="2104165072%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="label-medium.html"><span>label</span><wbr><span><span>Medium</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2104165072%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="label-medium.html">labelMedium</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">labelMedium is one of the smallest font sizes. It is used sparingly to annotate imagery or to introduce a headline.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1292946482%2FProperties%2F343393657" anchor-label="labelMediumEmphasized" id="-1292946482%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="label-medium-emphasized.html"><span>label</span><wbr><span>Medium</span><wbr><span><span>Emphasized</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1292946482%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="label-medium-emphasized.html">labelMediumEmphasized</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">an emphasized version of <a href="label-medium.html">labelMedium</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-830921042%2FProperties%2F343393657" anchor-label="labelSmall" id="-830921042%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="label-small.html"><span>label</span><wbr><span><span>Small</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-830921042%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="label-small.html">labelSmall</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">labelSmall is one of the smallest font sizes. It is used sparingly to annotate imagery or to introduce a headline.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-314533332%2FProperties%2F343393657" anchor-label="labelSmallEmphasized" id="-314533332%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="label-small-emphasized.html"><span>label</span><wbr><span>Small</span><wbr><span><span>Emphasized</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-314533332%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="label-small-emphasized.html">labelSmallEmphasized</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">an emphasized version of <a href="label-small.html">labelSmall</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-868204706%2FProperties%2F343393657" anchor-label="titleLarge" id="-868204706%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="title-large.html"><span>title</span><wbr><span><span>Large</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-868204706%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="title-large.html">titleLarge</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">titleLarge is the largest title, and is typically reserved for medium-emphasis text that is shorter in length. Serif or sans serif typefaces work well for subtitles.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1816434396%2FProperties%2F343393657" anchor-label="titleLargeEmphasized" id="1816434396%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="title-large-emphasized.html"><span>title</span><wbr><span>Large</span><wbr><span><span>Emphasized</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1816434396%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="title-large-emphasized.html">titleLargeEmphasized</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">an emphasized version of <a href="title-large.html">titleLarge</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1509618412%2FProperties%2F343393657" anchor-label="titleMedium" id="1509618412%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="title-medium.html"><span>title</span><wbr><span><span>Medium</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1509618412%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="title-medium.html">titleMedium</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">titleMedium is the second largest title, and is typically reserved for medium-emphasis text that is shorter in length. Serif or sans serif typefaces work well for subtitles.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="425111786%2FProperties%2F343393657" anchor-label="titleMediumEmphasized" id="425111786%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="title-medium-emphasized.html"><span>title</span><wbr><span>Medium</span><wbr><span><span>Emphasized</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="425111786%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="title-medium-emphasized.html">titleMediumEmphasized</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">an emphasized version of <a href="title-medium.html">titleMedium</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-295910638%2FProperties%2F343393657" anchor-label="titleSmall" id="-295910638%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="title-small.html"><span>title</span><wbr><span><span>Small</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-295910638%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="title-small.html">titleSmall</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">titleSmall is the smallest title, and is typically reserved for medium-emphasis text that is shorter in length. Serif or sans serif typefaces work well for subtitles.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1403455888%2FProperties%2F343393657" anchor-label="titleSmallEmphasized" id="1403455888%2FProperties%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="title-small-emphasized.html"><span>title</span><wbr><span>Small</span><wbr><span><span>Emphasized</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1403455888%2FProperties%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="title-small-emphasized.html">titleSmallEmphasized</a><span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a></div><div class="brief "><p class="paragraph">an emphasized version of <a href="title-small.html">titleSmall</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="48419721%2FFunctions%2F343393657" anchor-label="copy" id="48419721%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="copy.html"><span><span>copy</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="48419721%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="copy.html"><span class="token function">copy</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">displayLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.displayLarge<span class="token punctuation">, </span></span><span class="parameter ">displayMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.displayMedium<span class="token punctuation">, </span></span><span class="parameter ">displaySmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.displaySmall<span class="token punctuation">, </span></span><span class="parameter ">headlineLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.headlineLarge<span class="token punctuation">, </span></span><span class="parameter ">headlineMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.headlineMedium<span class="token punctuation">, </span></span><span class="parameter ">headlineSmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.headlineSmall<span class="token punctuation">, </span></span><span class="parameter ">titleLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.titleLarge<span class="token punctuation">, </span></span><span class="parameter ">titleMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.titleMedium<span class="token punctuation">, </span></span><span class="parameter ">titleSmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.titleSmall<span class="token punctuation">, </span></span><span class="parameter ">bodyLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.bodyLarge<span class="token punctuation">, </span></span><span class="parameter ">bodyMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.bodyMedium<span class="token punctuation">, </span></span><span class="parameter ">bodySmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.bodySmall<span class="token punctuation">, </span></span><span class="parameter ">labelLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.labelLarge<span class="token punctuation">, </span></span><span class="parameter ">labelMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.labelMedium<span class="token punctuation">, </span></span><span class="parameter ">labelSmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.labelSmall</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">Typography</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="copy.html"><span class="token function">copy</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">displayLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.displayLarge<span class="token punctuation">, </span></span><span class="parameter ">displayMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.displayMedium<span class="token punctuation">, </span></span><span class="parameter ">displaySmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.displaySmall<span class="token punctuation">, </span></span><span class="parameter ">headlineLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.headlineLarge<span class="token punctuation">, </span></span><span class="parameter ">headlineMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.headlineMedium<span class="token punctuation">, </span></span><span class="parameter ">headlineSmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.headlineSmall<span class="token punctuation">, </span></span><span class="parameter ">titleLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.titleLarge<span class="token punctuation">, </span></span><span class="parameter ">titleMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.titleMedium<span class="token punctuation">, </span></span><span class="parameter ">titleSmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.titleSmall<span class="token punctuation">, </span></span><span class="parameter ">bodyLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.bodyLarge<span class="token punctuation">, </span></span><span class="parameter ">bodyMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.bodyMedium<span class="token punctuation">, </span></span><span class="parameter ">bodySmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.bodySmall<span class="token punctuation">, </span></span><span class="parameter ">labelLarge<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.labelLarge<span class="token punctuation">, </span></span><span class="parameter ">labelMedium<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.labelMedium<span class="token punctuation">, </span></span><span class="parameter ">labelSmall<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.labelSmall<span class="token punctuation">, </span></span><span class="parameter ">displayLargeEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.displayLargeEmphasized<span class="token punctuation">, </span></span><span class="parameter ">displayMediumEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.displayMediumEmphasized<span class="token punctuation">, </span></span><span class="parameter ">displaySmallEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.displaySmallEmphasized<span class="token punctuation">, </span></span><span class="parameter ">headlineLargeEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.headlineLargeEmphasized<span class="token punctuation">, </span></span><span class="parameter ">headlineMediumEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.headlineMediumEmphasized<span class="token punctuation">, </span></span><span class="parameter ">headlineSmallEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.headlineSmallEmphasized<span class="token punctuation">, </span></span><span class="parameter ">titleLargeEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.titleLargeEmphasized<span class="token punctuation">, </span></span><span class="parameter ">titleMediumEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.titleMediumEmphasized<span class="token punctuation">, </span></span><span class="parameter ">titleSmallEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.titleSmallEmphasized<span class="token punctuation">, </span></span><span class="parameter ">bodyLargeEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.bodyLargeEmphasized<span class="token punctuation">, </span></span><span class="parameter ">bodyMediumEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.bodyMediumEmphasized<span class="token punctuation">, </span></span><span class="parameter ">bodySmallEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.bodySmallEmphasized<span class="token punctuation">, </span></span><span class="parameter ">labelLargeEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.labelLargeEmphasized<span class="token punctuation">, </span></span><span class="parameter ">labelMediumEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.labelMediumEmphasized<span class="token punctuation">, </span></span><span class="parameter ">labelSmallEmphasized<span class="token operator">: </span><a href="../../../ui-text/androidx.compose.ui.text/-text-style/index.html">TextStyle</a><span class="token operator"> = </span>this.labelSmallEmphasized</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">Typography</a></div><div class="brief "><p class="paragraph">Returns a copy of this Typography, optionally overriding some of the values.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1354913248%2FFunctions%2F343393657" anchor-label="equals" id="1354913248%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="equals.html"><span><span>equals</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1354913248%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">operator override </span><span class="token keyword">fun </span><a href="equals.html"><span class="token function">equals</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1679837434%2FFunctions%2F343393657" anchor-label="hashCode" id="-1679837434%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="hash-code.html"><span>hash</span><wbr><span><span>Code</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1679837434%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="hash-code.html"><span class="token function">hashCode</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1858003499%2FFunctions%2F343393657" anchor-label="toString" id="-1858003499%2FFunctions%2F343393657" data-filterable-set=":material3/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-string.html"><span>to</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1858003499%2FFunctions%2F343393657"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="to-string.html"><span class="token function">toString</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

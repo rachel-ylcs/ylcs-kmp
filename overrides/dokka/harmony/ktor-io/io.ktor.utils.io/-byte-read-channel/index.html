@@ -1,0 +1,866 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>ByteReadChannel</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ktor-io/commonMain">common</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ktor-io/jvmAndPosixMain">jvmAndPosix</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ktor-io/posixMain">posix</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ktor-io/commonMain" data-filter=":ktor-io/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ktor-io/jvmAndPosixMain" data-filter=":ktor-io/jvmAndPosixMain">
+                                <span class="checkbox--icon"></span>
+                                jvmAndPosix
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ktor-io/posixMain" data-filter=":ktor-io/posixMain">
+                                <span class="checkbox--icon"></span>
+                                posix
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="io.ktor:ktor-io::io.ktor.utils.io/ByteReadChannel///PointingToDeclaration//-1278663596">
+  <div class="breadcrumbs"><a href="../../index.html">io.ktor:ktor-io</a><span class="delimiter">/</span><a href="../index.html">io.ktor.utils.io</a><span class="delimiter">/</span><span class="current">ByteReadChannel</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Byte</span><wbr><span>Read</span><wbr><span><span>Channel</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="index.html">ByteReadChannel</a></div><p class="paragraph">Channel for asynchronous reading of sequences of bytes. This is a <strong>single-reader channel</strong>.</p><p class="paragraph">Operations on this channel cannot be invoked concurrently.</p><p class="paragraph"><a href="https://ktor.io/feedback/?fqname=io.ktor.utils.io.ByteReadChannel">Report a problem</a></p><h4 class="tableheader">Inheritors</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-byte-channel/index.html">ByteChannel</a></div></span></div><div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-counted-byte-read-channel/index.html">CountedByteReadChannel</a></div></span></div><div></div></div></div></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-418402560%2FClasslikes%2F-1278663596" anchor-label="Companion" id="-418402560%2FClasslikes%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-companion/index.html"><span><span>Companion</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-418402560%2FClasslikes%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-286387234%2FProperties%2F-1278663596" anchor-label="availableForRead" id="-286387234%2FProperties%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_PROPERTY" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../available-for-read.html"><span>available</span><wbr><span>For</span><wbr><span><span>Read</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-286387234%2FProperties%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../available-for-read.html">availableForRead</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1050797316%2FProperties%2F-1278663596" anchor-label="closedCause" id="-1050797316%2FProperties%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="closed-cause.html"><span>closed</span><wbr><span><span>Cause</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1050797316%2FProperties%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="closed-cause.html">closedCause</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-throwable/index.html">Throwable</a><span class="token operator">?</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-259092752%2FProperties%2F-1278663596" anchor-label="isClosedForRead" id="-259092752%2FProperties%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-closed-for-read.html"><span>is</span><wbr><span>Closed</span><wbr><span>For</span><wbr><span><span>Read</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-259092752%2FProperties%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="is-closed-for-read.html">isClosedForRead</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1408714891%2FProperties%2F-1278663596" anchor-label="readBuffer" id="1408714891%2FProperties%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="read-buffer.html"><span>read</span><wbr><span><span>Buffer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1408714891%2FProperties%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="read-buffer.html">readBuffer</a><span class="token operator">: </span><a href="../../../kotlinx-io-core/kotlinx.io/-source/index.html">Source</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-616865865%2FProperties%2F-1278663596" anchor-label="totalBytesRead" id="-616865865%2FProperties%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_PROPERTY" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../total-bytes-read.html"><span>total</span><wbr><span>Bytes</span><wbr><span><span>Read</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-616865865%2FProperties%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../total-bytes-read.html"><strike>totalBytesRead</strike></a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-1874003257%2FFunctions%2F-184373764" anchor-label="asSource" id="-1874003257%2FFunctions%2F-184373764" data-filterable-set=":ktor-io/jvmAndPosixMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/jvmAndPosixMain" data-filterable-set=":ktor-io/jvmAndPosixMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../as-source.html"><span>as</span><wbr><span><span>Source</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1874003257%2FFunctions%2F-184373764"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/jvmAndPosixMain" data-filterable-set=":ktor-io/jvmAndPosixMain" data-active="" data-toggle=":ktor-io/jvmAndPosixMain">jvmAndPosix</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/jvmAndPosixMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="index.html#1093433342%2FMain%2F-184373764">ByteReadChannel</a><span class="token punctuation">.</span><a href="../as-source.html"><span class="token function">asSource</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../kotlinx-io-core/kotlinx.io/-raw-source/index.html">RawSource</a></div><div class="brief "><p class="paragraph">Converts the current <code class="lang-kotlin">ByteReadChannel</code> instance into a <code class="lang-kotlin">RawSource</code>. This enables the usage of a <code class="lang-kotlin">ByteReadChannel</code> as a <code class="lang-kotlin">RawSource</code> for reading operations.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="361467792%2FFunctions%2F-1278663596" anchor-label="attachWriterJob" id="361467792%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../attach-writer-job.html"><span>attach</span><wbr><span>Writer</span><wbr><span><span>Job</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="361467792%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../attach-writer-job.html"><span class="token function">attachWriterJob</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">writerJob<span class="token operator">: </span><a href="../-writer-job/index.html">WriterJob</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Ensures that when the <a href="../-writer-job/index.html">WriterJob</a>'s output channel is canceled, this <a href="index.html">ByteReadChannel</a> is also canceled.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="607874940%2FFunctions%2F-1278663596" anchor-label="awaitContent" id="607874940%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="await-content.html"><span>await</span><wbr><span><span>Content</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="607874940%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="await-content.html"><span class="token function">awaitContent</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">min<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">1</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Suspend the channel until it has <a href="await-content.html">min</a> bytes or gets closed. Throws exception if the channel was closed with an error. If there are bytes available in the channel, this function returns immediately.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2143828271%2FFunctions%2F-1278663596" anchor-label="cancel" id="2143828271%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="cancel.html"><span><span>cancel</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2143828271%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="cancel.html"><span class="token function">cancel</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cause<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-throwable/index.html">Throwable</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1424889702%2FFunctions%2F-1278663596" anchor-label="cancel" id="-1424889702%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../cancel.html"><span><span>cancel</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1424889702%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../cancel.html"><span class="token function">cancel</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="902856167%2FFunctions%2F-1278663596" anchor-label="copyAndClose" id="902856167%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../copy-and-close.html"><span>copy</span><wbr><span>And</span><wbr><span><span>Close</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="902856167%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../copy-and-close.html"><span class="token function">copyAndClose</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">channel<span class="token operator">: </span><a href="../-byte-write-channel/index.html">ByteWriteChannel</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1020157136%2FFunctions%2F-1278663596" anchor-label="copyTo" id="1020157136%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../copy-to.html"><span>copy</span><wbr><span><span>To</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1020157136%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../copy-to.html"><span class="token function">copyTo</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">channel<span class="token operator">: </span><a href="../-byte-write-channel/index.html">ByteWriteChannel</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../copy-to.html"><span class="token function">copyTo</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">channel<span class="token operator">: </span><a href="../-byte-write-channel/index.html">ByteWriteChannel</a><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-880143552%2FFunctions%2F-1278663596" anchor-label="counted" id="-880143552%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../counted.html"><span><span>counted</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-880143552%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../counted.html"><span class="token function">counted</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-counted-byte-read-channel/index.html">CountedByteReadChannel</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1657936553%2FFunctions%2F-1278663596" anchor-label="discard" id="1657936553%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../discard.html"><span><span>discard</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1657936553%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../discard.html"><span class="token function">discard</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">max<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator"> = </span>Long.MAX_VALUE</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-664113242%2FFunctions%2F-1278663596" anchor-label="discardExact" id="-664113242%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../discard-exact.html"><span>discard</span><wbr><span><span>Exact</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-664113242%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../discard-exact.html"><span class="token function">discardExact</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1608354043%2FFunctions%2F-1278663596" anchor-label="exhausted" id="-1608354043%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../exhausted.html"><span><span>exhausted</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1608354043%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../exhausted.html"><span class="token function">exhausted</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Suspends the channel until it is exhausted or gets closed. If the read buffer is empty, it suspends until there are bytes available in the channel. Once the channel is exhausted or closed, this function returns.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1202914295%2FFunctions%2F-1278663596" anchor-label="peek" id="1202914295%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../peek.html"><span><span>peek</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1202914295%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../peek.html"><span class="token function">peek</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">count<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../kotlinx-io-bytestring/kotlinx.io.bytestring/-byte-string/index.html">ByteString</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Retrieves, but does not consume, up to the specified number of bytes from the current position in this <a href="index.html">ByteReadChannel</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-7228453%2FFunctions%2F-1278663596" anchor-label="read" id="-7228453%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read.html"><span><span>read</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-7228453%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">inline suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read.html"><span class="token function">read</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">crossinline </span>block<span class="token operator">: </span><span class="token keyword">suspend </span><span class="token punctuation">(</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1431283838%2FFunctions%2F-509648672" anchor-label="readAvailable" id="-1431283838%2FFunctions%2F-509648672" data-filterable-set=":ktor-io/commonMain,:ktor-io/posixMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain,:ktor-io/posixMain" data-filterable-set=":ktor-io/commonMain,:ktor-io/posixMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-available.html"><span>read</span><wbr><span><span>Available</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1431283838%2FFunctions%2F-509648672"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ktor-io/posixMain" data-filterable-set=":ktor-io/posixMain" data-toggle=":ktor-io/posixMain">posix</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-available.html"><span class="token function">readAvailable</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">min<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><span class="token punctuation">(</span><a href="../../../kotlinx-io-core/kotlinx.io/-buffer/index.html">Buffer</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Invokes <a href="../read-available.html">block</a> if it is possible to read at least <a href="../read-available.html">min</a> byte providing buffer to it so lambda can read from the buffer up to <a href="../../io.ktor.utils.io.core/remaining.html">Buffer.remaining</a> bytes. If there are no <a href="../read-available.html">min</a> bytes available then the invocation returns -1.</p></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-available.html"><span class="token function">readAvailable</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">buffer<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a><span class="token punctuation">, </span></span><span class="parameter ">offset<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter ">length<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span>buffer.size - offset</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Reads all available bytes to <a href="../read-available.html">buffer</a> and returns immediately or suspends if no bytes available</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ktor-io/posixMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html#1093433342%2FMain%2F99913384">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-available.html"><span class="token function">readAvailable</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">dst<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlinx.cinterop/-c-pointer/index.html">CPointer</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlinx.cinterop/-byte-var/index.html">ByteVar</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">offset<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">length<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Reads all available bytes to <a href="../read-available.html">dst</a> buffer and returns immediately or suspends if no bytes available</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-44119111%2FFunctions%2F-1278663596" anchor-label="readBuffer" id="-44119111%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-buffer.html"><span>read</span><wbr><span><span>Buffer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-44119111%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-buffer.html"><span class="token function">readBuffer</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../kotlinx-io-core/kotlinx.io/-buffer/index.html">Buffer</a></div><div class="brief "><p class="paragraph">Reads the entire channel to an in-memory <a href="../../../kotlinx-io-core/kotlinx.io/-buffer/index.html">Buffer</a>. This function suspends until data becomes available or the channel is closed.</p></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-buffer.html"><span class="token function"><strike>readBuffer</strike></span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">max<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../kotlinx-io-core/kotlinx.io/-buffer/index.html">Buffer</a></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-buffer.html"><span class="token function">readBuffer</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">max<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../kotlinx-io-core/kotlinx.io/-buffer/index.html">Buffer</a></div><div class="brief "><p class="paragraph">Reads data from the current <a href="index.html">ByteReadChannel</a> into a new <a href="../../../kotlinx-io-core/kotlinx.io/-buffer/index.html">Buffer</a> up to the specified maximum number of bytes. This function suspends until data becomes available or the channel is closed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-459384042%2FFunctions%2F-1278663596" anchor-label="readByte" id="-459384042%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-byte.html"><span>read</span><wbr><span><span>Byte</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-459384042%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-byte.html"><span class="token function">readByte</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte/index.html">Byte</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1750344881%2FFunctions%2F-1278663596" anchor-label="readByteArray" id="1750344881%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-byte-array.html"><span>read</span><wbr><span>Byte</span><wbr><span><span>Array</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1750344881%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-byte-array.html"><span class="token function">readByteArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">count<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1636470483%2FFunctions%2F-1278663596" anchor-label="readDouble" id="-1636470483%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-double.html"><span>read</span><wbr><span><span>Double</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1636470483%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-double.html"><span class="token function">readDouble</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></div><div class="brief "><p class="paragraph">Reads a 32-bit floating-point value from the current <a href="index.html">ByteReadChannel</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1030271352%2FFunctions%2F-1278663596" anchor-label="readFloat" id="-1030271352%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-float.html"><span>read</span><wbr><span><span>Float</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1030271352%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-float.html"><span class="token function">readFloat</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Reads a 32-bit floating-point value from the current <a href="index.html">ByteReadChannel</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="182452310%2FFunctions%2F-1278663596" anchor-label="readFully" id="182452310%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-fully.html"><span>read</span><wbr><span><span>Fully</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="182452310%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-fully.html"><span class="token function">readFully</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">out<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a><span class="token punctuation">, </span></span><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span>out.size</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Reads bytes from <a href="../read-fully.html">start</a> to <a href="../read-fully.html">end</a> into the provided <a href="../read-fully.html">out</a> buffer, or fails if the channel has been closed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="884449557%2FFunctions%2F-1278663596" anchor-label="readInt" id="884449557%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-int.html"><span>read</span><wbr><span><span>Int</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="884449557%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-int.html"><span class="token function">readInt</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1093082164%2FFunctions%2F-1278663596" anchor-label="readLine" id="-1093082164%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-line.html"><span>read</span><wbr><span><span>Line</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1093082164%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-line.html"><span class="token function">readLine</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">lineEnding<span class="token operator">: </span><a href="../-line-ending/index.html">LineEnding</a><span class="token operator"> = </span>LineEnding.Default</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Reads a UTF-8-encoded line and returns its decoded text.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1252088241%2FFunctions%2F-1278663596" anchor-label="readLineStrict" id="-1252088241%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-line-strict.html"><span>read</span><wbr><span>Line</span><wbr><span><span>Strict</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1252088241%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-line-strict.html"><span class="token function">readLineStrict</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator"> = </span>Long.MAX_VALUE<span class="token punctuation">, </span></span><span class="parameter ">lineEnding<span class="token operator">: </span><a href="../-line-ending/index.html">LineEnding</a><span class="token operator"> = </span>LineEnding.Default</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Reads a UTF-8-encoded line and returns its decoded text. Throws an exception if the line exceeds <a href="../read-line-strict.html">limit</a> or is not terminated by a line delimiter.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-908702897%2FFunctions%2F-1278663596" anchor-label="readLineStrictTo" id="-908702897%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-line-strict-to.html"><span>read</span><wbr><span>Line</span><wbr><span>Strict</span><wbr><span><span>To</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-908702897%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-line-strict-to.html"><span class="token function">readLineStrictTo</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">out<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/-appendable/index.html">Appendable</a><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator"> = </span>Long.MAX_VALUE<span class="token punctuation">, </span></span><span class="parameter ">lineEnding<span class="token operator">: </span><a href="../-line-ending/index.html">LineEnding</a><span class="token operator"> = </span>LineEnding.Default</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">Reads a UTF-8-encoded line and appends its decoded characters to <a href="../read-line-strict-to.html">out</a>. Throws an exception if the line exceeds <a href="../read-line-strict-to.html">limit</a> or is not terminated by a line delimiter.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1636544770%2FFunctions%2F-1278663596" anchor-label="readLineTo" id="-1636544770%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-line-to.html"><span>read</span><wbr><span>Line</span><wbr><span><span>To</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1636544770%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-line-to.html"><span class="token function">readLineTo</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">out<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/-appendable/index.html">Appendable</a><span class="token punctuation">, </span></span><span class="parameter ">lineEnding<span class="token operator">: </span><a href="../-line-ending/index.html">LineEnding</a><span class="token operator"> = </span>LineEnding.Default</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">Reads a UTF-8-encoded line and appends its decoded characters to <a href="../read-line-to.html">out</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1498935262%2FFunctions%2F-1278663596" anchor-label="readLong" id="-1498935262%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-long.html"><span>read</span><wbr><span><span>Long</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1498935262%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-long.html"><span class="token function">readLong</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2062954100%2FFunctions%2F-1278663596" anchor-label="readPacket" id="2062954100%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-packet.html"><span>read</span><wbr><span><span>Packet</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2062954100%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-packet.html"><span class="token function">readPacket</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">packet<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../kotlinx-io-core/kotlinx.io/-source/index.html">Source</a></div><div class="brief "><p class="paragraph">Reads a packet of <a href="../read-packet.html">packet</a> bytes from the channel.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1222510615%2FFunctions%2F-1278663596" anchor-label="readRemaining" id="-1222510615%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-remaining.html"><span>read</span><wbr><span><span>Remaining</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1222510615%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-remaining.html"><span class="token function"><strike>readRemaining</strike></span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../kotlinx-io-core/kotlinx.io/-source/index.html">Source</a></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-remaining.html"><span class="token function"><strike>readRemaining</strike></span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">max<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../kotlinx-io-core/kotlinx.io/-source/index.html">Source</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2080313448%2FFunctions%2F-1278663596" anchor-label="readShort" id="2080313448%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-short.html"><span>read</span><wbr><span><span>Short</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2080313448%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-short.html"><span class="token function">readShort</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-short/index.html">Short</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-855197261%2FFunctions%2F-1278663596" anchor-label="readTo" id="-855197261%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-to.html"><span>read</span><wbr><span><span>To</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-855197261%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-to.html"><span class="token function">readTo</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">sink<span class="token operator">: </span><a href="../../../kotlinx-io-core/kotlinx.io/-raw-sink/index.html">RawSink</a><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator"> = </span>Long.MAX_VALUE</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">Reads bytes from this <a href="index.html">ByteReadChannel</a> and writes them to the specified <a href="../read-to.html">sink</a>. If an exception is thrown, the channel and sink are closed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="643714235%2FFunctions%2F-1278663596" anchor-label="readUntil" id="643714235%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-until.html"><span>read</span><wbr><span><span>Until</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="643714235%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-until.html"><span class="token function">readUntil</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">matchString<span class="token operator">: </span><a href="../../../kotlinx-io-bytestring/kotlinx.io.bytestring/-byte-string/index.html">ByteString</a><span class="token punctuation">, </span></span><span class="parameter ">writeChannel<span class="token operator">: </span><a href="../-byte-write-channel/index.html">ByteWriteChannel</a><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator"> = </span>Long.MAX_VALUE<span class="token punctuation">, </span></span><span class="parameter ">ignoreMissing<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">Reads bytes from the ByteReadChannel until a specified sequence of bytes is encountered or the specified limit is reached.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2018355095%2FFunctions%2F-1278663596" anchor-label="readUTF8Line" id="2018355095%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-u-t-f8-line.html"><span>read</span><wbr><span><span>UTF8Line</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2018355095%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-u-t-f8-line.html"><span class="token function"><strike>readUTF8Line</strike></span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">max<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span>Int.MAX_VALUE</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Reads a UTF-8-encoded line from the <code class="lang-kotlin">ByteReadChannel</code>. It recognizes CR, LF, and CRLF as line delimiters.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="637621878%2FFunctions%2F-1278663596" anchor-label="readUTF8LineTo" id="637621878%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-u-t-f8-line-to.html"><span>read</span><wbr><span>UTF8Line</span><wbr><span><span>To</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="637621878%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-u-t-f8-line-to.html"><span class="token function"><strike>readUTF8LineTo</strike></span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">out<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/-appendable/index.html">Appendable</a><span class="token punctuation">, </span></span><span class="parameter ">max<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span>Int.MAX_VALUE</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Reads a UTF-8-encoded line and appends its decoded characters to <a href="../read-u-t-f8-line-to.html">out</a>. It recognizes CR, LF, and CRLF as line delimiters.</p></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../read-u-t-f8-line-to.html"><span class="token function"><strike>readUTF8LineTo</strike></span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">out<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/-appendable/index.html">Appendable</a><span class="token punctuation">, </span></span><span class="parameter ">max<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span>Int.MAX_VALUE<span class="token punctuation">, </span></span><span class="parameter ">lineEnding<span class="token operator">: </span><a href="../-line-ending-mode/index.html">LineEndingMode</a><span class="token operator"> = </span>LineEndingMode.Any</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Reads a UTF-8-encoded line and appends its decoded characters to <a href="../read-u-t-f8-line-to.html">out</a>. It recognizes the specified line delimiters. CR, LF, and CRLF are recognized by default.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1137928360%2FFunctions%2F-1278663596" anchor-label="rethrowCloseCauseIfNeeded" id="-1137928360%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../rethrow-close-cause-if-needed.html"><span>rethrow</span><wbr><span>Close</span><wbr><span>Cause</span><wbr><span>If</span><wbr><span><span>Needed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1137928360%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../rethrow-close-cause-if-needed.html"><span class="token function">rethrowCloseCauseIfNeeded</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1683058219%2FFunctions%2F-1278663596" anchor-label="skipIfFound" id="1683058219%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../skip-if-found.html"><span>skip</span><wbr><span>If</span><wbr><span><span>Found</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1683058219%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../skip-if-found.html"><span class="token function">skipIfFound</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">byteString<span class="token operator">: </span><a href="../../../kotlinx-io-bytestring/kotlinx.io.bytestring/-byte-string/index.html">ByteString</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Skips the specified <a href="../skip-if-found.html">byteString</a> in the ByteReadChannel if it is found at the current position.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2047650232%2FFunctions%2F-1278663596" anchor-label="toByteArray" id="2047650232%2FFunctions%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../to-byte-array.html"><span>to</span><wbr><span>Byte</span><wbr><span><span>Array</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2047650232%2FFunctions%2F-1278663596"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain" data-active="" data-toggle=":ktor-io/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-io/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="index.html">ByteReadChannel</a><span class="token punctuation">.</span><a href="../to-byte-array.html"><span class="token function">toByteArray</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

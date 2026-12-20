@@ -1,0 +1,396 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>androidx.compose.ui.text.style</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ui-text/commonMain">common</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ui-text/nonAndroidMain">nonAndroid</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ui-text/commonMain" data-filter=":ui-text/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ui-text/nonAndroidMain" data-filter=":ui-text/nonAndroidMain">
+                                <span class="checkbox--icon"></span>
+                                nonAndroid
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="org.jetbrains.compose.ui:ui-text::androidx.compose.ui.text.style////PointingToDeclaration//2113737292">
+  <div class="breadcrumbs"><a href="../index.html">org.jetbrains.compose.ui:ui-text</a><span class="delimiter">/</span><span class="current">androidx.compose.ui.text.style</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button><button class="section-tab" data-togglable="PROPERTY,EXTENSION_PROPERTY">Properties</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="2139880154%2FClasslikes%2F484913427" anchor-label="BaselineShift" id="2139880154%2FClasslikes%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-baseline-shift/index.html"><span>Baseline</span><wbr><span><span>Shift</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2139880154%2FClasslikes%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-inline/index.html"><span class="token annotation builtin">JvmInline</span></a></div></div><span class="token keyword">value </span><span class="token keyword">class </span><a href="-baseline-shift/index.html">BaselineShift</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>multiplier<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Shifts the text baseline vertically (up or down).</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1135663210%2FClasslikes%2F484913427" anchor-label="Hyphens" id="-1135663210%2FClasslikes%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-hyphens/index.html"><span><span>Hyphens</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1135663210%2FClasslikes%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-inline/index.html"><span class="token annotation builtin">JvmInline</span></a></div></div><span class="token keyword">value </span><span class="token keyword">class </span><a href="-hyphens/index.html">Hyphens</a></div><div class="brief "><p class="paragraph">Automatically hyphenates words when wrapping text.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1577821548%2FClasslikes%2F2113737292" anchor-label="LineBreak" id="1577821548%2FClasslikes%2F2113737292" data-filterable-set=":ui-text/commonMain,:ui-text/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain,:ui-text/nonAndroidMain" data-filterable-set=":ui-text/commonMain,:ui-text/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-line-break/index.html"><span>Line</span><wbr><span><span>Break</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1577821548%2FClasslikes%2F2113737292"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui-text/nonAndroidMain" data-filterable-set=":ui-text/nonAndroidMain" data-toggle=":ui-text/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-inline/index.html"><span class="token annotation builtin">JvmInline</span></a></div><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">expect </span><span class="token keyword">value </span><span class="token keyword">class </span><a href="-line-break/index.html">LineBreak</a></div><div class="brief "><p class="paragraph">Configures line breaking behavior when text wraps automatically to fit its container.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui-text/nonAndroidMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-inline/index.html"><span class="token annotation builtin">JvmInline</span></a></div></div><span class="token keyword">actual </span><span class="token keyword">value </span><span class="token keyword">class </span><a href="-line-break/index.html">LineBreak</a></div><div class="brief "><p class="paragraph">Configures line breaking behavior when text wraps automatically to fit its container.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="864133249%2FClasslikes%2F484913427" anchor-label="LineHeightStyle" id="864133249%2FClasslikes%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-line-height-style/index.html"><span>Line</span><wbr><span>Height</span><wbr><span><span>Style</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="864133249%2FClasslikes%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-line-height-style/index.html">LineHeightStyle</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>alignment<span class="token operator">: </span><a href="-line-height-style/-alignment/index.html">LineHeightStyle.Alignment</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>trim<span class="token operator">: </span><a href="-line-height-style/-trim/index.html">LineHeightStyle.Trim</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>mode<span class="token operator">: </span><a href="-line-height-style/-mode/index.html">LineHeightStyle.Mode</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Configures line height behavior, including alignment and trimming of extra space.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1366677757%2FClasslikes%2F484913427" anchor-label="ResolvedTextDirection" id="1366677757%2FClasslikes%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-resolved-text-direction/index.html"><span>Resolved</span><wbr><span>Text</span><wbr><span><span>Direction</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1366677757%2FClasslikes%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">enum class </span><a href="-resolved-text-direction/index.html">ResolvedTextDirection</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="-resolved-text-direction/index.html">ResolvedTextDirection</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Describes the directionality of a text.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="56329631%2FClasslikes%2F484913427" anchor-label="TextAlign" id="56329631%2FClasslikes%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-text-align/index.html"><span>Text</span><wbr><span><span>Align</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="56329631%2FClasslikes%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-inline/index.html"><span class="token annotation builtin">JvmInline</span></a></div></div><span class="token keyword">value </span><span class="token keyword">class </span><a href="-text-align/index.html">TextAlign</a></div><div class="brief "><p class="paragraph">Aligns text horizontally within its container.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="507168910%2FClasslikes%2F484913427" anchor-label="TextDecoration" id="507168910%2FClasslikes%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-text-decoration/index.html"><span>Text</span><wbr><span><span>Decoration</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="507168910%2FClasslikes%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">class </span><a href="-text-decoration/index.html">TextDecoration</a></div><div class="brief "><p class="paragraph">Defines text decorations such as underline or line-through.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2029981925%2FClasslikes%2F484913427" anchor-label="TextDirection" id="2029981925%2FClasslikes%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-text-direction/index.html"><span>Text</span><wbr><span><span>Direction</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2029981925%2FClasslikes%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-inline/index.html"><span class="token annotation builtin">JvmInline</span></a></div></div><span class="token keyword">value </span><span class="token keyword">class </span><a href="-text-direction/index.html">TextDirection</a></div><div class="brief "><p class="paragraph">Defines the algorithm used to determine text direction.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1325648781%2FClasslikes%2F484913427" anchor-label="TextGeometricTransform" id="-1325648781%2FClasslikes%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-text-geometric-transform/index.html"><span>Text</span><wbr><span>Geometric</span><wbr><span><span>Transform</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1325648781%2FClasslikes%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">class </span><a href="-text-geometric-transform/index.html">TextGeometricTransform</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>scaleX<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">1.0f</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>skewX<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Defines geometric transformations for text (such as scaling and skewing).</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1569116818%2FClasslikes%2F484913427" anchor-label="TextIndent" id="1569116818%2FClasslikes%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-text-indent/index.html"><span>Text</span><wbr><span><span>Indent</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1569116818%2FClasslikes%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">class </span><a href="-text-indent/index.html">TextIndent</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>firstLine<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>0.sp<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>restLine<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>0.sp</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Indents paragraph lines.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="944906952%2FClasslikes%2F2113737292" anchor-label="TextMotion" id="944906952%2FClasslikes%2F2113737292" data-filterable-set=":ui-text/commonMain,:ui-text/nonAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain,:ui-text/nonAndroidMain" data-filterable-set=":ui-text/commonMain,:ui-text/nonAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-text-motion/index.html"><span>Text</span><wbr><span><span>Motion</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="944906952%2FClasslikes%2F2113737292"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui-text/nonAndroidMain" data-filterable-set=":ui-text/nonAndroidMain" data-toggle=":ui-text/nonAndroidMain">nonAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">expect </span><span class="token keyword">class </span><a href="-text-motion/index.html">TextMotion</a></div><div class="brief "><p class="paragraph">Configures glyph rendering and placement for readability or smooth animations.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui-text/nonAndroidMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">actual </span><span class="token keyword">class </span><a href="-text-motion/index.html">TextMotion</a></div><div class="brief "><p class="paragraph">Configures glyph rendering and placement for readability or smooth animations.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="532393148%2FClasslikes%2F484913427" anchor-label="TextOverflow" id="532393148%2FClasslikes%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-text-overflow/index.html"><span>Text</span><wbr><span><span>Overflow</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="532393148%2FClasslikes%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-inline/index.html"><span class="token annotation builtin">JvmInline</span></a></div></div><span class="token keyword">value </span><span class="token keyword">class </span><a href="-text-overflow/index.html">TextOverflow</a></div><div class="brief "><p class="paragraph">Specifies how to handle overflowing text.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="EXTENSION_PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-908348534%2FProperties%2F484913427" anchor-label="isSpecified" id="-908348534%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-specified.html"><span>is</span><wbr><span><span>Specified</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-908348534%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-baseline-shift/index.html">BaselineShift</a><span class="token punctuation">.</span><a href="is-specified.html">isSpecified</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if this baseline shift is not <a href="-baseline-shift/-companion/-unspecified.html">BaselineShift.Unspecified</a>.</p></div><div class="symbol monospace"><span class="token keyword">val </span><a href="-hyphens/index.html">Hyphens</a><span class="token punctuation">.</span><a href="is-specified.html">isSpecified</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if it is not <a href="-hyphens/-companion/-unspecified.html">Hyphens.Unspecified</a>.</p></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-line-break/index.html">LineBreak</a><span class="token punctuation">.</span><a href="is-specified.html">isSpecified</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if it is not <a href="-line-break/-companion/-unspecified.html">LineBreak.Unspecified</a>.</p></div><div class="symbol monospace"><span class="token keyword">val </span><a href="-text-align/index.html">TextAlign</a><span class="token punctuation">.</span><a href="is-specified.html">isSpecified</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if this <a href="-text-align/index.html">TextAlign</a> is not <a href="-text-align/-companion/-unspecified.html">TextAlign.Unspecified</a>.</p></div><div class="symbol monospace"><span class="token keyword">val </span><a href="-text-direction/index.html">TextDirection</a><span class="token punctuation">.</span><a href="is-specified.html">isSpecified</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if this <a href="-text-direction/index.html">TextDirection</a> is not <a href="-text-direction/-companion/-unspecified.html">TextDirection.Unspecified</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-1364378064%2FFunctions%2F484913427" anchor-label="lerp" id="-1364378064%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="lerp.html"><span><span>lerp</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1364378064%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="lerp.html"><span class="token function">lerp</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">start<span class="token operator">: </span><a href="-baseline-shift/index.html">BaselineShift</a><span class="token punctuation">, </span></span><span class="parameter ">stop<span class="token operator">: </span><a href="-baseline-shift/index.html">BaselineShift</a><span class="token punctuation">, </span></span><span class="parameter ">fraction<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-baseline-shift/index.html">BaselineShift</a></div><div class="brief "><p class="paragraph">Linearly interpolate two <a href="-baseline-shift/index.html">BaselineShift</a>s.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="lerp.html"><span class="token function">lerp</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">start<span class="token operator">: </span><a href="-text-geometric-transform/index.html">TextGeometricTransform</a><span class="token punctuation">, </span></span><span class="parameter ">stop<span class="token operator">: </span><a href="-text-geometric-transform/index.html">TextGeometricTransform</a><span class="token punctuation">, </span></span><span class="parameter ">fraction<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-text-geometric-transform/index.html">TextGeometricTransform</a></div><br><div class="symbol monospace"><span class="token keyword">fun </span><a href="lerp.html"><span class="token function">lerp</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">start<span class="token operator">: </span><a href="-text-indent/index.html">TextIndent</a><span class="token punctuation">, </span></span><span class="parameter ">stop<span class="token operator">: </span><a href="-text-indent/index.html">TextIndent</a><span class="token punctuation">, </span></span><span class="parameter ">fraction<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-text-indent/index.html">TextIndent</a></div><div class="brief "><p class="paragraph">Linearly interpolate between two <a href="-text-indent/index.html">TextIndent</a>s.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1291362952%2FFunctions%2F484913427" anchor-label="takeOrElse" id="1291362952%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="take-or-else.html"><span>take</span><wbr><span>Or</span><wbr><span><span>Else</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1291362952%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="-baseline-shift/index.html">BaselineShift</a><span class="token punctuation">.</span><a href="take-or-else.html"><span class="token function">takeOrElse</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">block<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="-baseline-shift/index.html">BaselineShift</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-baseline-shift/index.html">BaselineShift</a></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="-hyphens/index.html">Hyphens</a><span class="token punctuation">.</span><a href="take-or-else.html"><span class="token function">takeOrElse</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">block<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="-hyphens/index.html">Hyphens</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-hyphens/index.html">Hyphens</a></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="-text-align/index.html">TextAlign</a><span class="token punctuation">.</span><a href="take-or-else.html"><span class="token function">takeOrElse</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">block<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="-text-align/index.html">TextAlign</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-text-align/index.html">TextAlign</a></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="-text-direction/index.html">TextDirection</a><span class="token punctuation">.</span><a href="take-or-else.html"><span class="token function">takeOrElse</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">block<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="-text-direction/index.html">TextDirection</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-text-direction/index.html">TextDirection</a></div><div class="brief "><p class="paragraph">If <a href="../../ui-graphics/androidx.compose.ui.graphics/is-specified.html">isSpecified</a> is true then this is returned, otherwise <a href="take-or-else.html">block</a> is executed and its result is returned.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

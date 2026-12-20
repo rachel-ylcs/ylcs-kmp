@@ -1,0 +1,727 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>JsonDecoder</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":kotlinx-serialization-json/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kotlinx-serialization-json/commonMain" data-filter=":kotlinx-serialization-json/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.kotlinx:kotlinx-serialization-json::kotlinx.serialization.json/JsonDecoder///PointingToDeclaration//-528426630">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.kotlinx:kotlinx-serialization-json</a><span class="delimiter">/</span><a href="../index.html">kotlinx.serialization.json</a><span class="delimiter">/</span><span class="current">JsonDecoder</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Json</span><wbr><span><span>Decoder</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-subclass-opt-in-required/index.html"><span class="token annotation builtin">SubclassOptInRequired</span></a><span class="token punctuation">(</span><span>markerClass<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="../../../kotlinx-serialization-core/kotlinx.serialization/-sealed-serialization-api/index.html">SealedSerializationApi::class</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">interface </span><a href="index.html">JsonDecoder</a> : <a href="../../../kotlinx-serialization-core/kotlinx.serialization.encoding/-decoder/index.html">Decoder</a>, <a href="../../../kotlinx-serialization-core/kotlinx.serialization.encoding/-composite-decoder/index.html">CompositeDecoder</a></div><p class="paragraph">Decoder used by <a href="../-json/index.html">Json</a> during deserialization. This interface can be used to inject desired behaviour into a serialization process of <a href="../-json/index.html">Json</a>.</p><p class="paragraph">Typical example of the usage:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">// Class representing Either&lt;Left|Right&gt;<br>sealed class Either {<br>    data class Left(val errorMsg: String) : Either()<br>    data class Right(val data: Payload) : Either()<br>}<br><br>// Serializer injects custom behaviour by inspecting object content and writing<br>object EitherSerializer : KSerializer&lt;Either&gt; {<br>    override val descriptor: SerialDescriptor = buildSerialDescriptor("package.Either", PolymorphicKind.SEALED) {<br>         // ..<br>     }<br><br>    override fun deserialize(decoder: Decoder): Either {<br>        val input = decoder as? JsonDecoder ?: throw SerializationException("This class can be decoded only by Json format")<br>        val tree = input.decodeJsonElement() as? JsonObject ?: throw SerializationException("Expected JsonObject")<br>        if ("error" in tree) return Either.Left(tree["error"]!!.jsonPrimitive.content)<br>        return Either.Right(input.json.decodeFromJsonElement(Payload.serializer(), tree))<br>    }<br><br>    override fun serialize(encoder: Encoder, value: Either) {<br>        val output = encoder as? JsonEncoder ?: throw SerializationException("This class can be encoded only by Json format")<br>        val tree = when (value) {<br>          is Either.Left -&gt; JsonObject(mapOf("error" to JsonPrimitive(value.errorMsg)))<br>          is Either.Right -&gt; output.json.encodeToJsonElement(Payload.serializer(), value.data)<br>        }<br>        output.encodeJsonElement(tree)<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h3 class="">Not stable for inheritance</h3><p class="paragraph"><code class="lang-kotlin">JsonDecoder</code> interface is not stable for inheritance in 3rd party libraries, as new methods might be added to this interface or contracts of the existing methods can be changed. Accepting this interface in your API methods, casting <a href="../../../kotlinx-serialization-core/kotlinx.serialization.encoding/-decoder/index.html">Decoder</a> to <a href="index.html">JsonDecoder</a> and invoking its methods is considered stable.</p></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-1421473936%2FProperties%2F-528426630" anchor-label="json" id="-1421473936%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="json.html"><span><span>json</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1421473936%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="json.html">json</a><span class="token operator">: </span><a href="../-json/index.html">Json</a></div><div class="brief "><p class="paragraph">An instance of the current <a href="../-json/index.html">Json</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1405194270%2FProperties%2F-528426630" anchor-label="serializersModule" id="-1405194270%2FProperties%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-1405194270%2FProperties%2F-528426630"><span>serializers</span><wbr><span><span>Module</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1405194270%2FProperties%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="index.html#-1405194270%2FProperties%2F-528426630">serializersModule</a><span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.modules/-serializers-module/index.html">SerializersModule</a></div><div class="brief "><p class="paragraph">Context of the current serialization process, including contextual and polymorphic serialization and, potentially, a format-specific configuration.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="1569118815%2FFunctions%2F-528426630" anchor-label="beginStructure" id="1569118815%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#1569118815%2FFunctions%2F-528426630"><span>begin</span><wbr><span><span>Structure</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1569118815%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#1569118815%2FFunctions%2F-528426630"><span class="token function">beginStructure</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.encoding/-composite-decoder/index.html">CompositeDecoder</a></div><div class="brief "><p class="paragraph">Decodes the beginning of the nested structure in a serialized form and returns CompositeDecoder responsible for decoding this very structure.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1564304917%2FFunctions%2F-528426630" anchor-label="decodeBoolean" id="1564304917%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#1564304917%2FFunctions%2F-528426630"><span>decode</span><wbr><span><span>Boolean</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1564304917%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#1564304917%2FFunctions%2F-528426630"><span class="token function">decodeBoolean</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Decodes a boolean value. Corresponding kind is PrimitiveKind.BOOLEAN.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1241385423%2FFunctions%2F-528426630" anchor-label="decodeBooleanElement" id="1241385423%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#1241385423%2FFunctions%2F-528426630"><span>decode</span><wbr><span>Boolean</span><wbr><span><span>Element</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1241385423%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#1241385423%2FFunctions%2F-528426630"><span class="token function">decodeBooleanElement</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a><span class="token punctuation">, </span></span><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Decodes a boolean value from the underlying input. The resulting value is associated with the descriptor element at the given index. The element at the given index should have PrimitiveKind.BOOLEAN kind.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="481409589%2FFunctions%2F-528426630" anchor-label="decodeByte" id="481409589%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#481409589%2FFunctions%2F-528426630"><span>decode</span><wbr><span><span>Byte</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="481409589%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#481409589%2FFunctions%2F-528426630"><span class="token function">decodeByte</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte/index.html">Byte</a></div><div class="brief "><p class="paragraph">Decodes a single byte value. Corresponding kind is PrimitiveKind.BYTE.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2116877795%2FFunctions%2F-528426630" anchor-label="decodeByteElement" id="-2116877795%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-2116877795%2FFunctions%2F-528426630"><span>decode</span><wbr><span>Byte</span><wbr><span><span>Element</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2116877795%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#-2116877795%2FFunctions%2F-528426630"><span class="token function">decodeByteElement</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a><span class="token punctuation">, </span></span><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte/index.html">Byte</a></div><div class="brief "><p class="paragraph">Decodes a single byte value from the underlying input. The resulting value is associated with the descriptor element at the given index. The element at the given index should have PrimitiveKind.BYTE kind.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="522525607%2FFunctions%2F-528426630" anchor-label="decodeChar" id="522525607%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#522525607%2FFunctions%2F-528426630"><span>decode</span><wbr><span><span>Char</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="522525607%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#522525607%2FFunctions%2F-528426630"><span class="token function">decodeChar</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a></div><div class="brief "><p class="paragraph">Decodes a 16-bit unicode character value. Corresponding kind is PrimitiveKind.CHAR.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1484245647%2FFunctions%2F-528426630" anchor-label="decodeCharElement" id="1484245647%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#1484245647%2FFunctions%2F-528426630"><span>decode</span><wbr><span>Char</span><wbr><span><span>Element</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1484245647%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#1484245647%2FFunctions%2F-528426630"><span class="token function">decodeCharElement</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a><span class="token punctuation">, </span></span><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a></div><div class="brief "><p class="paragraph">Decodes a 16-bit unicode character value from the underlying input. The resulting value is associated with the descriptor element at the given index. The element at the given index should have PrimitiveKind.CHAR kind.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1090755613%2FFunctions%2F-528426630" anchor-label="decodeCollectionSize" id="-1090755613%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-1090755613%2FFunctions%2F-528426630"><span>decode</span><wbr><span>Collection</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1090755613%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="index.html#-1090755613%2FFunctions%2F-528426630"><span class="token function">decodeCollectionSize</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Method to decode collection size that may be called before the collection decoding. Collection type includes <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-collection/index.html">Collection</a>, <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-map/index.html">Map</a> and <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a> (including primitive arrays). Method can return <code class="lang-kotlin">-1</code> if the size is not known in advance, though for decodeSequentially knowing precise size is a mandatory requirement.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="828801932%2FFunctions%2F-528426630" anchor-label="decodeDouble" id="828801932%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#828801932%2FFunctions%2F-528426630"><span>decode</span><wbr><span><span>Double</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="828801932%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#828801932%2FFunctions%2F-528426630"><span class="token function">decodeDouble</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></div><div class="brief "><p class="paragraph">Decodes a 64-bit IEEE 754 floating point value. Corresponding kind is PrimitiveKind.DOUBLE.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="568578612%2FFunctions%2F-528426630" anchor-label="decodeDoubleElement" id="568578612%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#568578612%2FFunctions%2F-528426630"><span>decode</span><wbr><span>Double</span><wbr><span><span>Element</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="568578612%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#568578612%2FFunctions%2F-528426630"><span class="token function">decodeDoubleElement</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a><span class="token punctuation">, </span></span><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></div><div class="brief "><p class="paragraph">Decodes a 64-bit IEEE 754 floating point value from the underlying input. The resulting value is associated with the descriptor element at the given index. The element at the given index should have PrimitiveKind.DOUBLE kind.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="374281676%2FFunctions%2F-528426630" anchor-label="decodeElementIndex" id="374281676%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#374281676%2FFunctions%2F-528426630"><span>decode</span><wbr><span>Element</span><wbr><span><span>Index</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="374281676%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#374281676%2FFunctions%2F-528426630"><span class="token function">decodeElementIndex</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Decodes the index of the next element to be decoded. Index represents a position of the current element in the serial descriptor element that can be found with SerialDescriptor.getElementIndex.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="414440186%2FFunctions%2F-528426630" anchor-label="decodeEnum" id="414440186%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#414440186%2FFunctions%2F-528426630"><span>decode</span><wbr><span><span>Enum</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="414440186%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#414440186%2FFunctions%2F-528426630"><span class="token function">decodeEnum</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enumDescriptor<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Decodes a enum value and returns its index in enumDescriptor elements collection. Corresponding kind is SerialKind.ENUM.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="688173665%2FFunctions%2F-528426630" anchor-label="decodeFloat" id="688173665%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#688173665%2FFunctions%2F-528426630"><span>decode</span><wbr><span><span>Float</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="688173665%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#688173665%2FFunctions%2F-528426630"><span class="token function">decodeFloat</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Decodes a 32-bit IEEE 754 floating point value. Corresponding kind is PrimitiveKind.FLOAT.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1995860571%2FFunctions%2F-528426630" anchor-label="decodeFloatElement" id="1995860571%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#1995860571%2FFunctions%2F-528426630"><span>decode</span><wbr><span>Float</span><wbr><span><span>Element</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1995860571%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#1995860571%2FFunctions%2F-528426630"><span class="token function">decodeFloatElement</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a><span class="token punctuation">, </span></span><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Decodes a 32-bit IEEE 754 floating point value from the underlying input. The resulting value is associated with the descriptor element at the given index. The element at the given index should have PrimitiveKind.FLOAT kind.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="666435170%2FFunctions%2F-528426630" anchor-label="decodeInline" id="666435170%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#666435170%2FFunctions%2F-528426630"><span>decode</span><wbr><span><span>Inline</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="666435170%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#666435170%2FFunctions%2F-528426630"><span class="token function">decodeInline</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.encoding/-decoder/index.html">Decoder</a></div><div class="brief "><p class="paragraph">Returns Decoder for decoding an underlying type of a value class in an inline manner. descriptor describes a target value class.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1157644180%2FFunctions%2F-528426630" anchor-label="decodeInlineElement" id="-1157644180%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-1157644180%2FFunctions%2F-528426630"><span>decode</span><wbr><span>Inline</span><wbr><span><span>Element</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1157644180%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#-1157644180%2FFunctions%2F-528426630"><span class="token function">decodeInlineElement</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a><span class="token punctuation">, </span></span><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.encoding/-decoder/index.html">Decoder</a></div><div class="brief "><p class="paragraph">Returns Decoder for decoding an underlying type of a value class in an inline manner. Serializable value class is described by the SerialDescriptor.getElementDescriptor of given descriptor at index.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2027026478%2FFunctions%2F-528426630" anchor-label="decodeInt" id="2027026478%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#2027026478%2FFunctions%2F-528426630"><span>decode</span><wbr><span><span>Int</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2027026478%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#2027026478%2FFunctions%2F-528426630"><span class="token function">decodeInt</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Decodes a 32-bit integer value. Corresponding kind is PrimitiveKind.INT.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="175842280%2FFunctions%2F-528426630" anchor-label="decodeIntElement" id="175842280%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#175842280%2FFunctions%2F-528426630"><span>decode</span><wbr><span>Int</span><wbr><span><span>Element</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="175842280%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#175842280%2FFunctions%2F-528426630"><span class="token function">decodeIntElement</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a><span class="token punctuation">, </span></span><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Decodes a 32-bit integer value from the underlying input. The resulting value is associated with the descriptor element at the given index. The element at the given index should have PrimitiveKind.INT kind.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-412645220%2FFunctions%2F-528426630" anchor-label="decodeJsonElement" id="-412645220%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="decode-json-element.html"><span>decode</span><wbr><span>Json</span><wbr><span><span>Element</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-412645220%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="decode-json-element.html"><span class="token function">decodeJsonElement</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-json-element/index.html">JsonElement</a></div><div class="brief "><p class="paragraph">Decodes the next element in the current input as <a href="../-json-element/index.html">JsonElement</a>. The type of the decoded element depends on the current state of the input and, when received by <a href="../../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">serializer</a> in its <a href="../../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/serialize.html">KSerializer.serialize</a> method, the type of the token directly matches the <a href="../../../kotlinx-serialization-core/kotlinx.serialization.descriptors/-serial-descriptor/kind.html">kind</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-42819775%2FFunctions%2F-528426630" anchor-label="decodeLong" id="-42819775%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-42819775%2FFunctions%2F-528426630"><span>decode</span><wbr><span><span>Long</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-42819775%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#-42819775%2FFunctions%2F-528426630"><span class="token function">decodeLong</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">Decodes a 64-bit integer value. Corresponding kind is PrimitiveKind.LONG.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1204035881%2FFunctions%2F-528426630" anchor-label="decodeLongElement" id="1204035881%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#1204035881%2FFunctions%2F-528426630"><span>decode</span><wbr><span>Long</span><wbr><span><span>Element</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1204035881%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#1204035881%2FFunctions%2F-528426630"><span class="token function">decodeLongElement</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a><span class="token punctuation">, </span></span><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">Decodes a 64-bit integer value from the underlying input. The resulting value is associated with the descriptor element at the given index. The element at the given index should have PrimitiveKind.LONG kind.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="445113910%2FFunctions%2F-528426630" anchor-label="decodeNotNullMark" id="445113910%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#445113910%2FFunctions%2F-528426630"><span>decode</span><wbr><span>Not</span><wbr><span>Null</span><wbr><span><span>Mark</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="445113910%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../kotlinx-serialization-core/kotlinx.serialization/-experimental-serialization-api/index.html"><span class="token annotation builtin">ExperimentalSerializationApi</span></a></div></div><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#445113910%2FFunctions%2F-528426630"><span class="token function">decodeNotNullMark</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if the current value in decoder is not null, false otherwise. This method is usually used to decode potentially nullable data:</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1953164650%2FFunctions%2F-528426630" anchor-label="decodeNull" id="-1953164650%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-1953164650%2FFunctions%2F-528426630"><span>decode</span><wbr><span><span>Null</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1953164650%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../kotlinx-serialization-core/kotlinx.serialization/-experimental-serialization-api/index.html"><span class="token annotation builtin">ExperimentalSerializationApi</span></a></div></div><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#-1953164650%2FFunctions%2F-528426630"><span class="token function">decodeNull</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-nothing/index.html">Nothing</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Decodes the <code class="lang-kotlin">null</code> value and returns it.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1619168686%2FFunctions%2F-528426630" anchor-label="decodeNullableSerializableElement" id="-1619168686%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-1619168686%2FFunctions%2F-528426630"><span>decode</span><wbr><span>Nullable</span><wbr><span>Serializable</span><wbr><span><span>Element</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1619168686%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../kotlinx-serialization-core/kotlinx.serialization/-experimental-serialization-api/index.html"><span class="token annotation builtin">ExperimentalSerializationApi</span></a></div></div><span class="token keyword">abstract </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="index.html#-1619168686%2FFunctions%2F-528426630">T</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt; </span><a href="index.html#-1619168686%2FFunctions%2F-528426630"><span class="token function">decodeNullableSerializableElement</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a><span class="token punctuation">, </span></span><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">deserializer<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization/-deserialization-strategy/index.html">DeserializationStrategy</a><span class="token operator">&lt;</span><a href="index.html#-1619168686%2FFunctions%2F-528426630">T</a><span class="token operator">?</span><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">previousValue<span class="token operator">: </span><a href="index.html#-1619168686%2FFunctions%2F-528426630">T</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html#-1619168686%2FFunctions%2F-528426630">T</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Decodes nullable value of the type T with the given deserializer.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1990472531%2FFunctions%2F-528426630" anchor-label="decodeNullableSerializableValue" id="-1990472531%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-1990472531%2FFunctions%2F-528426630"><span>decode</span><wbr><span>Nullable</span><wbr><span>Serializable</span><wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1990472531%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../kotlinx-serialization-core/kotlinx.serialization/-experimental-serialization-api/index.html"><span class="token annotation builtin">ExperimentalSerializationApi</span></a></div></div><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="index.html#-1990472531%2FFunctions%2F-528426630">T</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt; </span><a href="index.html#-1990472531%2FFunctions%2F-528426630"><span class="token function">decodeNullableSerializableValue</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">deserializer<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization/-deserialization-strategy/index.html">DeserializationStrategy</a><span class="token operator">&lt;</span><a href="index.html#-1990472531%2FFunctions%2F-528426630">T</a><span class="token operator">?</span><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html#-1990472531%2FFunctions%2F-528426630">T</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Decodes the nullable value of type T by delegating the decoding process to the given deserializer.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1029032744%2FFunctions%2F-528426630" anchor-label="decodeSequentially" id="-1029032744%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-1029032744%2FFunctions%2F-528426630"><span>decode</span><wbr><span><span>Sequentially</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1029032744%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../kotlinx-serialization-core/kotlinx.serialization/-experimental-serialization-api/index.html"><span class="token annotation builtin">ExperimentalSerializationApi</span></a></div></div><span class="token keyword">open </span><span class="token keyword">fun </span><a href="index.html#-1029032744%2FFunctions%2F-528426630"><span class="token function">decodeSequentially</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Checks whether the current decoder supports strictly ordered decoding of the data without calling to decodeElementIndex. If the method returns <code class="lang-kotlin">true</code>, the caller might skip decodeElementIndex calls and start invoking <code class="lang-kotlin">decode*Element</code> directly, incrementing the index of the element one by one. This method can be called by serializers (either generated or user-defined) as a performance optimization, but there is no guarantee that the method will be ever called. Practically, it means that implementations that may benefit from sequential decoding should also support a regular decodeElementIndex-based decoding as well.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2125644082%2FFunctions%2F-528426630" anchor-label="decodeSerializableElement" id="2125644082%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#2125644082%2FFunctions%2F-528426630"><span>decode</span><wbr><span>Serializable</span><wbr><span><span>Element</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2125644082%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="index.html#2125644082%2FFunctions%2F-528426630">T</a><span class="token operator">&gt; </span><a href="index.html#2125644082%2FFunctions%2F-528426630"><span class="token function">decodeSerializableElement</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a><span class="token punctuation">, </span></span><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">deserializer<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization/-deserialization-strategy/index.html">DeserializationStrategy</a><span class="token operator">&lt;</span><a href="index.html#2125644082%2FFunctions%2F-528426630">T</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">previousValue<span class="token operator">: </span><a href="index.html#2125644082%2FFunctions%2F-528426630">T</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html#2125644082%2FFunctions%2F-528426630">T</a></div><div class="brief "><p class="paragraph">Decodes value of the type T with the given deserializer.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-815868476%2FFunctions%2F-528426630" anchor-label="decodeSerializableValue" id="-815868476%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-815868476%2FFunctions%2F-528426630"><span>decode</span><wbr><span>Serializable</span><wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-815868476%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="index.html#-815868476%2FFunctions%2F-528426630">T</a><span class="token operator">&gt; </span><a href="index.html#-815868476%2FFunctions%2F-528426630"><span class="token function">decodeSerializableValue</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">deserializer<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization/-deserialization-strategy/index.html">DeserializationStrategy</a><span class="token operator">&lt;</span><a href="index.html#-815868476%2FFunctions%2F-528426630">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html#-815868476%2FFunctions%2F-528426630">T</a></div><div class="brief "><p class="paragraph">Decodes the value of type T by delegating the decoding process to the given deserializer. For example, <code class="lang-kotlin">decodeInt</code> call is equivalent to delegating integer decoding to Int.Companion.serializer: <code class="lang-kotlin">decodeSerializableValue(Int.serializer())</code></p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1525412929%2FFunctions%2F-528426630" anchor-label="decodeShort" id="1525412929%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#1525412929%2FFunctions%2F-528426630"><span>decode</span><wbr><span><span>Short</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1525412929%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#1525412929%2FFunctions%2F-528426630"><span class="token function">decodeShort</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-short/index.html">Short</a></div><div class="brief "><p class="paragraph">Decodes a 16-bit short value. Corresponding kind is PrimitiveKind.SHORT.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2111128517%2FFunctions%2F-528426630" anchor-label="decodeShortElement" id="-2111128517%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-2111128517%2FFunctions%2F-528426630"><span>decode</span><wbr><span>Short</span><wbr><span><span>Element</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2111128517%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#-2111128517%2FFunctions%2F-528426630"><span class="token function">decodeShortElement</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a><span class="token punctuation">, </span></span><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-short/index.html">Short</a></div><div class="brief "><p class="paragraph">Decodes a 16-bit short value from the underlying input. The resulting value is associated with the descriptor element at the given index. The element at the given index should have PrimitiveKind.SHORT kind.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-24778932%2FFunctions%2F-528426630" anchor-label="decodeString" id="-24778932%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-24778932%2FFunctions%2F-528426630"><span>decode</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-24778932%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#-24778932%2FFunctions%2F-528426630"><span class="token function">decodeString</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Decodes a string value. Corresponding kind is PrimitiveKind.STRING.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1462588916%2FFunctions%2F-528426630" anchor-label="decodeStringElement" id="1462588916%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#1462588916%2FFunctions%2F-528426630"><span>decode</span><wbr><span>String</span><wbr><span><span>Element</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1462588916%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#1462588916%2FFunctions%2F-528426630"><span class="token function">decodeStringElement</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a><span class="token punctuation">, </span></span><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Decodes a string value from the underlying input. The resulting value is associated with the descriptor element at the given index. The element at the given index should have PrimitiveKind.STRING kind.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="874171000%2FFunctions%2F-528426630" anchor-label="endStructure" id="874171000%2FFunctions%2F-528426630" data-filterable-set=":kotlinx-serialization-json/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#874171000%2FFunctions%2F-528426630"><span>end</span><wbr><span><span>Structure</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="874171000%2FFunctions%2F-528426630"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-serialization-json/commonMain" data-filterable-set=":kotlinx-serialization-json/commonMain" data-active="" data-toggle=":kotlinx-serialization-json/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-json/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#874171000%2FFunctions%2F-528426630"><span class="token function">endStructure</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">descriptor<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Denotes the end of the structure associated with current decoder. For example, composite decoder of JSON format will expect (and parse) a closing bracket in the underlying input.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

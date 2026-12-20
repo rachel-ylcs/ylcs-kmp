@@ -1,0 +1,374 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>AbstractApplier</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":compose-runtime/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":compose-runtime/commonMain" data-filter=":compose-runtime/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="androidx.compose.runtime:runtime::androidx.compose.runtime/AbstractApplier///PointingToDeclaration//364704106">
+  <div class="breadcrumbs"><a href="../../index.html">androidx.compose.runtime:runtime</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.runtime</a><span class="delimiter">/</span><span class="current">AbstractApplier</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Abstract</span><wbr><span><span>Applier</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="index.html">AbstractApplier</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>root<span class="token operator">: </span><a href="index.html">T</a></span></span><span class="token punctuation">)</span> : <a href="../-applier/index.html">Applier</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token operator">&gt; </span></div><p class="paragraph">An abstract <a href="../-applier/index.html">Applier</a> implementation.</p><h4 class="tableheader">See also</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-applier/index.html"><span><span>Applier</span></span></a></div></span></div><div></div></div></div><div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-composition/index.html"><span><span>Composition</span></span></a></div></span></div><div></div></div></div><div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-composer/index.html"><span><span>Composer</span></span></a></div></span></div><div></div></div></div><div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-compose-node.html"><span>Compose</span><wbr><span><span>Node</span></span></a></div></span></div><div></div></div></div></div><h4 class="">Samples</h4>androidx.compose.runtime.samples.CustomTreeComposition</div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="-2009080628%2FConstructors%2F364704106" anchor-label="AbstractApplier" id="-2009080628%2FConstructors%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-abstract-applier.html"><span>Abstract</span><wbr><span><span>Applier</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2009080628%2FConstructors%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">root<span class="token operator">: </span><a href="index.html">T</a></span></span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-2066240670%2FProperties%2F364704106" anchor-label="current" id="-2066240670%2FProperties%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="current.html"><span><span>current</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2066240670%2FProperties%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">var </span><a href="current.html">current</a><span class="token operator">: </span><a href="index.html">T</a></div><div class="brief "><p class="paragraph">The node that operations will be applied on at any given time. It is expected that the value of this property will change as <a href="../-applier/down.html">down</a> and <a href="../-applier/up.html">up</a> are called.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-880231715%2FProperties%2F364704106" anchor-label="root" id="-880231715%2FProperties%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="root.html"><span><span>root</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-880231715%2FProperties%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="root.html">root</a><span class="token operator">: </span><a href="index.html">T</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-2109356884%2FFunctions%2F364704106" anchor-label="apply" id="-2109356884%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-applier/apply.html"><span><span>apply</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2109356884%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="../-applier/apply.html"><span class="token function">apply</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">block<span class="token operator">: </span><a href="index.html">T</a><span class="token punctuation">.</span><span class="token punctuation">(</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Apply a change to the current node.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-774623090%2FFunctions%2F364704106" anchor-label="clear" id="-774623090%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="clear.html"><span><span>clear</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-774623090%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">override </span><span class="token keyword">fun </span><a href="clear.html"><span class="token function">clear</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Move to the root and remove all nodes from the root, preparing both this <a href="../-applier/index.html">Applier</a> and its root to be used as the target of a new composition in the future.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1663849663%2FFunctions%2F364704106" anchor-label="down" id="-1663849663%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="down.html"><span><span>down</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1663849663%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="down.html"><span class="token function">down</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">node<span class="token operator">: </span><a href="index.html">T</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Indicates that the applier is getting traversed "down" the tree. When this gets called, <a href="../-applier/down.html">node</a> is expected to be a child of <a href="../-applier/current.html">current</a>, and after this operation, <a href="../-applier/down.html">node</a> is expected to be the new <a href="../-applier/current.html">current</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-661252321%2FFunctions%2F364704106" anchor-label="insertBottomUp" id="-661252321%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-applier/insert-bottom-up.html"><span>insert</span><wbr><span>Bottom</span><wbr><span><span>Up</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-661252321%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="../-applier/insert-bottom-up.html"><span class="token function">insertBottomUp</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">instance<span class="token operator">: </span><a href="index.html">T</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Indicates that <a href="../-applier/insert-bottom-up.html">instance</a> should be inserted as a child of <a href="../-applier/current.html">current</a> at <a href="../-applier/insert-bottom-up.html">index</a>. An applier should insert the node into the tree either in <a href="../-applier/insert-top-down.html">insertTopDown</a> or <a href="../-applier/insert-bottom-up.html">insertBottomUp</a>, not both. See the description of <a href="../-applier/insert-top-down.html">insertTopDown</a> to which describes when to implement <a href="../-applier/insert-top-down.html">insertTopDown</a> and when to use <a href="../-applier/insert-bottom-up.html">insertBottomUp</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="949860888%2FFunctions%2F364704106" anchor-label="insertTopDown" id="949860888%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-applier/insert-top-down.html"><span>insert</span><wbr><span>Top</span><wbr><span><span>Down</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="949860888%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="../-applier/insert-top-down.html"><span class="token function">insertTopDown</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">instance<span class="token operator">: </span><a href="index.html">T</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Indicates that <a href="../-applier/insert-top-down.html">instance</a> should be inserted as a child to <a href="../-applier/current.html">current</a> at <a href="../-applier/insert-top-down.html">index</a>. An applier should insert the node into the tree either in <a href="../-applier/insert-top-down.html">insertTopDown</a> or <a href="../-applier/insert-bottom-up.html">insertBottomUp</a>, not both.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="848935118%2FFunctions%2F364704106" anchor-label="move" id="848935118%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-applier/move.html"><span><span>move</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="848935118%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="../-applier/move.html"><span class="token function">move</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">from<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">to<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">count<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Indicates that <a href="../-applier/move.html">count</a> children of <a href="../-applier/current.html">current</a> should be moved from index <a href="../-applier/move.html">from</a> to index <a href="../-applier/move.html">to</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-579213240%2FFunctions%2F364704106" anchor-label="onBeginChanges" id="-579213240%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-applier/on-begin-changes.html"><span>on</span><wbr><span>Begin</span><wbr><span><span>Changes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-579213240%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-empty-super/index.html"><span class="token annotation builtin">EmptySuper</span></a></div></div><span class="token keyword">open </span><span class="token keyword">fun </span><a href="../-applier/on-begin-changes.html"><span class="token function">onBeginChanges</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Called when the <a href="../-composer/index.html">Composer</a> is about to begin applying changes using this applier. <a href="../-applier/on-end-changes.html">onEndChanges</a> will be called when changes are complete.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1377782342%2FFunctions%2F364704106" anchor-label="onEndChanges" id="-1377782342%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-applier/on-end-changes.html"><span>on</span><wbr><span>End</span><wbr><span><span>Changes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1377782342%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-empty-super/index.html"><span class="token annotation builtin">EmptySuper</span></a></div></div><span class="token keyword">open </span><span class="token keyword">fun </span><a href="../-applier/on-end-changes.html"><span class="token function">onEndChanges</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Called when the <a href="../-composer/index.html">Composer</a> is finished applying changes using this applier. A call to <a href="../-applier/on-begin-changes.html">onBeginChanges</a> will always precede a call to <a href="../-applier/on-end-changes.html">onEndChanges</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1426824610%2FFunctions%2F364704106" anchor-label="remove" id="1426824610%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-applier/remove.html"><span><span>remove</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1426824610%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="../-applier/remove.html"><span class="token function">remove</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">count<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Indicates that the children of <a href="../-applier/current.html">current</a> from <a href="../-applier/remove.html">index</a> to <a href="../-applier/remove.html">index</a> + <a href="../-applier/remove.html">count</a> should be removed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2017423237%2FFunctions%2F364704106" anchor-label="reuse" id="2017423237%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-applier/reuse.html"><span><span>reuse</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2017423237%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="../-applier/reuse.html"><span class="token function">reuse</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Notify <a href="../-applier/current.html">current</a> is is being reused in reusable content.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1723177020%2FFunctions%2F364704106" anchor-label="up" id="-1723177020%2FFunctions%2F364704106" data-filterable-set=":compose-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="up.html"><span><span>up</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1723177020%2FFunctions%2F364704106"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":compose-runtime/commonMain" data-filterable-set=":compose-runtime/commonMain" data-active="" data-toggle=":compose-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":compose-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="up.html"><span class="token function">up</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Indicates that the applier is getting traversed "up" the tree. After this operation completes, the <a href="../-applier/current.html">current</a> should return the "parent" of the <a href="../-applier/current.html">current</a> node at the beginning of this operation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

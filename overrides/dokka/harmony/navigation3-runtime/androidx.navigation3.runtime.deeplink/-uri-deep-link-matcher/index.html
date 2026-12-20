@@ -1,0 +1,183 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>UriDeepLinkMatcher</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":navigation3-runtime/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":navigation3-runtime/commonMain" data-filter=":navigation3-runtime/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="androidx.navigation3:navigation3-runtime::androidx.navigation3.runtime.deeplink/UriDeepLinkMatcher///PointingToDeclaration//56279159">
+  <div class="breadcrumbs"><a href="../../index.html">androidx.navigation3:navigation3-runtime</a><span class="delimiter">/</span><a href="../index.html">androidx.navigation3.runtime.deeplink</a><span class="delimiter">/</span><span class="current">UriDeepLinkMatcher</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Uri</span><wbr><span>Deep</span><wbr><span>Link</span><wbr><span><span>Matcher</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":navigation3-runtime/commonMain" data-filterable-set=":navigation3-runtime/commonMain" data-active="" data-toggle=":navigation3-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":navigation3-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="index.html">UriDeepLinkMatcher</a><span class="token operator">&lt;</span><span class="token keyword">out </span><a href="index.html">T</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt;</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">uriPattern<span class="token operator">: </span><a href="../-deep-link-uri/index.html">DeepLinkUri</a><span class="token punctuation">, </span></span><span class="parameter ">serializer<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">filters<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-deep-link-matcher/-filter/index.html">DeepLinkMatcher.Filter</a><span class="token operator">&gt;</span><span class="token operator"> = </span>emptyList()</span></span><span class="token punctuation">)</span> : <a href="../-deep-link-matcher/index.html">DeepLinkMatcher</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token punctuation">, </span><a href="../-uri-match-result/index.html">UriMatchResult</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token operator">&gt;</span><span class="token operator">&gt; </span></div><p class="paragraph">A <a href="../-deep-link-matcher/index.html">DeepLinkMatcher</a> implementation that matches based on <a href="../-deep-link-uri/index.html">DeepLinkUri</a>. Returns a <a href="../-uri-match-result/index.html">UriMatchResult</a> upon a successful match.</p><p class="paragraph">If the matcher constructed with this overload matches a <a href="../-deep-link-request/index.html">DeepLinkRequest</a>, the provided <a href="-uri-deep-link-matcher.html">serializer</a> will be used to instantiate the deep link target's navigation key.</p><p class="paragraph"><a href="index.html">T</a> The type of the navigation key associated with this deep link.</p><p class="paragraph"><strong>Supported Path patterns and extracted argument examples</strong></p><ol><li><p class="paragraph">Exact Path</p></li><ul><li><p class="paragraph">Pattern: <code class="lang-kotlin">www.example.com/users</code></p></li><li><p class="paragraph">Arguments: <code class="lang-kotlin">https://www.example.com/users</code></p></li><li><p class="paragraph">Extracted values: Extracts no arguments.</p></li></ul><li><p class="paragraph">Single placeholder</p></li><ul><li><p class="paragraph">Pattern: <code class="lang-kotlin">www.example.com/users/{id}</code></p></li><li><p class="paragraph">Arguments: Extracts argument <code class="lang-kotlin">["id"]</code>.</p></li><li><p class="paragraph">Request: <code class="lang-kotlin">https://www.example.com/users/123</code></p></li><li><p class="paragraph">Extracted values: Maps "id" to "123".</p></li></ul><li><p class="paragraph">Multiple placeholders</p></li><ul><li><p class="paragraph">Pattern: <code class="lang-kotlin">www.example.com/users/{first}-{last}</code></p></li><li><p class="paragraph">Arguments: Extracts arguments "first", "last".</p></li><li><p class="paragraph">Request: <code class="lang-kotlin">https://www.example.com/users/john-doe</code></p></li><li><p class="paragraph">Extracted values: Maps "first" to "john" and "last" to "doe".</p></li></ul><li><p class="paragraph">Wildcard</p></li><ul><li><p class="paragraph">Pattern: <code class="lang-kotlin">www.example.com/users/.*</code></p></li><li><p class="paragraph">Arguments: Extracts no arguments.</p></li><li><p class="paragraph">Request: <code class="lang-kotlin">www.example.com/users/123/456</code></p></li><li><p class="paragraph">Extracted values: None extracted.</p></li></ul><li><p class="paragraph">Mixed literal and placeholder</p></li><ul><li><p class="paragraph">Pattern: <code class="lang-kotlin">www.example.com/users/user_{id}</code></p></li><li><p class="paragraph">Arguments: Extracts argument "id".</p></li><li><p class="paragraph">Request: <code class="lang-kotlin">https://www.example.com/users/user_123</code></p></li><li><p class="paragraph">Extracted values: Maps "id" to "123".</p></li></ul><li><p class="paragraph">Empty String</p></li><ul><li><p class="paragraph">Pattern: <code class="lang-kotlin">www.example.com/users/{id}/profile</code></p></li><li><p class="paragraph">Arguments: Extracts argument "id".</p></li><li><p class="paragraph">Request: <code class="lang-kotlin">www.example.com/users//profile</code></p></li><li><p class="paragraph">Extracted values: Maps "id" to "".</p></li></ul></ol><p class="paragraph"><strong>Supported Query Pattern Types and Examples</strong></p><ol><li><p class="paragraph">Named Parameter</p></li><ul><li><p class="paragraph">Pattern: <code class="lang-kotlin">?name={name}</code></p></li><li><p class="paragraph">Arguments: Extracts argument "name".</p></li><li><p class="paragraph">Request: <code class="lang-kotlin">?name=john</code></p></li><li><p class="paragraph">Extracted values: Maps "name" to "john".</p></li></ul><li><p class="paragraph">Unnamed Parameter</p></li><ul><li><p class="paragraph">Pattern: <code class="lang-kotlin">?{rawQuery}</code></p></li><li><p class="paragraph">Arguments: Extracts argument "rawQuery".</p></li><li><p class="paragraph">Request: <code class="lang-kotlin">?anything&amp;else</code></p></li><li><p class="paragraph">Extracted values: Maps "rawQuery" to "anything", "else".</p></li></ul><li><p class="paragraph">Partial Literal Matching</p></li><ul><li><p class="paragraph">Pattern: <code class="lang-kotlin">?type=user_{id}</code></p></li><li><p class="paragraph">Arguments: Extracts argument "id".</p></li><li><p class="paragraph">Request: <code class="lang-kotlin">?type=user_123</code></p></li><li><p class="paragraph">Extracted values: Maps "id" to "123".</p></li></ul><li><p class="paragraph">Multiple Placeholders in One Parameter</p></li><ul><li><p class="paragraph">Pattern: <code class="lang-kotlin">?name={first}_{last}</code></p></li><li><p class="paragraph">Arguments: Extracts arguments "first", "last".</p></li><li><p class="paragraph">Request: <code class="lang-kotlin">?name=john_doe</code></p></li><li><p class="paragraph">Extracted values: Maps "first" to "john" and "last" to "doe".</p></li></ul><li><p class="paragraph">Collection Parameters</p></li><ul><li><p class="paragraph">Pattern: <code class="lang-kotlin">?list={list}</code></p></li><li><p class="paragraph">Arguments: Extracts argument "list".</p></li><li><p class="paragraph">Request: <code class="lang-kotlin">?list=10&amp;list=20</code></p></li><li><p class="paragraph">Extracted values: Maps "list" to "10", "20".</p></li></ul><li><p class="paragraph">Wildcard Matching</p></li><ul><li><p class="paragraph">Pattern: <code class="lang-kotlin">?type=user_.*</code></p></li><li><p class="paragraph">Arguments: Extracts argument "type".</p></li><li><p class="paragraph">Request: <code class="lang-kotlin">?type=user_admin</code></p></li><li><p class="paragraph">Extracted values: Maps "type" to "admin".</p></li></ul><li><p class="paragraph">Mixed Named and Unnamed Parameters</p></li><ul><li><p class="paragraph">Pattern: <code class="lang-kotlin">?user={name}&amp;{other}</code></p></li><li><p class="paragraph">Arguments: Extracts arguments "name", "other".</p></li><li><p class="paragraph">Request: <code class="lang-kotlin">?user=john&amp;something</code></p></li><li><p class="paragraph">Extracted values: Maps "name" to "john" and "other" to "something".</p></li></ul></ol><p class="paragraph"><strong>Unsupported Query Pattern Types and Examples</strong></p><ol><li><p class="paragraph">Repeated Parameter Names in Pattern</p></li><ul><li><p class="paragraph">Pattern: <code class="lang-kotlin">www.example.com?name={first}&amp;name={last}</code></p></li></ul><li><p class="paragraph">Extra Parameters</p></li><ul><li><p class="paragraph">Pattern: <code class="lang-kotlin">?name={name}</code></p></li><li><p class="paragraph">Arguments: Extracts arguments "name".</p></li><li><p class="paragraph">Request: <code class="lang-kotlin">?name=john&amp;city=someCity</code></p></li><li><p class="paragraph">Extracted values: Maps "name" to "john". // city is ignored</p></li></ul><li><p class="paragraph">Multiple Unnamed Parameters in Pattern</p></li><ul><li><p class="paragraph">Pattern: <code class="lang-kotlin">?{arg1}&amp;{arg2}</code></p></li></ul></ol><p class="paragraph"><strong>Supported Fragment Pattern Types and Examples</strong></p><ol><li><p class="paragraph">Static Fragment</p></li><ul><li><p class="paragraph">Pattern: <code class="lang-kotlin">#section1</code></p></li><li><p class="paragraph">Arguments: None</p></li><li><p class="paragraph">Request: <code class="lang-kotlin">#section1</code></p></li><li><p class="paragraph">Extracted values: None extracted.</p></li></ul><li><p class="paragraph">Single Placeholder</p></li><ul><li><p class="paragraph">Pattern: <code class="lang-kotlin">#section_{id}</code></p></li><li><p class="paragraph">Arguments: Extracts argument "id".</p></li><li><p class="paragraph">Request: <code class="lang-kotlin">#section_123</code></p></li><li><p class="paragraph">Extracted values: Maps "id" to "123".</p></li></ul><li><p class="paragraph">Wildcard</p></li><ul><li><p class="paragraph">Pattern: <code class="lang-kotlin">#section_.*</code></p></li><li><p class="paragraph">Arguments: Extracts no arguments</p></li><li><p class="paragraph">Request: <code class="lang-kotlin">#section_123</code></p></li><li><p class="paragraph">Extracted values: None extracted.</p></li></ul></ol><p class="paragraph"><strong>Note on empty query values</strong> If the provided value in the query is an empty string, for example</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val request = "...?name=&amp;age="</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">It is handled depending on whether the argument type is a String</p><ul><li><p class="paragraph">Strings: Treated as a literal empty string ""</p></li><li><p class="paragraph">Non-Strings (Primitive or Non-Primitive): Treated as no provided value. Falls back to default value if there is one. Otherwise, this is considered as a missing required value and matching would fail.</p></li></ul><p class="paragraph"><strong>Note on Non-Primitive Arguments</strong> <a href="index.html">T</a> that contain non-primitive argument type, such as the Profile class below:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">data class User(val name: String, val age: Int)<br>data class Profile(user: User, id: Int): NavKey</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">is supported by default if the matching <a href="../-deep-link-request/index.html">DeepLinkRequest</a> contains a flattened map of arguments:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val deeplinkUri = DeepLinkUri("www.nav3example.com/profile?name=john&amp;age=25&amp;id=1234")</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">The flattened map of arguments must NOT contain repeated param names with different types. For example the duplicated name "id" where the User id is a String and the Profile id is an Int can lead to unpredictable mismatches during matching:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">data class User(val id: String, val name: String)<br>data class Profile(user: User, id: Int): NavKey</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">If duplicate names have the same type, they will be populated with the same value.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":navigation3-runtime/commonMain" data-filterable-set=":navigation3-runtime/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>uri</span><wbr><span><span>Pattern</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The <a href="../-deep-link-uri/index.html">DeepLinkUri</a> containing the uri pattern that this matcher supports.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":navigation3-runtime/commonMain" data-filterable-set=":navigation3-runtime/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>serializer</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The serializer to instantiate an instance of <a href="index.html">T</a></p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":navigation3-runtime/commonMain" data-filterable-set=":navigation3-runtime/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>filters</span></span></u></div></span></div><div><div class="title"><p class="paragraph">an optional list of filters to filter a <a href="../-deep-link-request/index.html">DeepLinkRequest</a> when matching</p></div></div></div></div></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="705711374%2FConstructors%2F56279159" anchor-label="UriDeepLinkMatcher" id="705711374%2FConstructors%2F56279159" data-filterable-set=":navigation3-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":navigation3-runtime/commonMain" data-filterable-set=":navigation3-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-uri-deep-link-matcher.html"><span>Uri</span><wbr><span>Deep</span><wbr><span>Link</span><wbr><span><span>Matcher</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="705711374%2FConstructors%2F56279159"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":navigation3-runtime/commonMain" data-filterable-set=":navigation3-runtime/commonMain" data-active="" data-toggle=":navigation3-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":navigation3-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">uriPattern<span class="token operator">: </span><a href="../-deep-link-uri/index.html">DeepLinkUri</a><span class="token punctuation">, </span></span><span class="parameter ">serializer<span class="token operator">: </span><a href="../../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">filters<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-deep-link-matcher/-filter/index.html">DeepLinkMatcher.Filter</a><span class="token operator">&gt;</span><span class="token operator"> = </span>emptyList()</span></span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-1658569731%2FFunctions%2F56279159" anchor-label="match" id="-1658569731%2FFunctions%2F56279159" data-filterable-set=":navigation3-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigation3-runtime/commonMain" data-filterable-set=":navigation3-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-deep-link-matcher/match.html"><span><span>match</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1658569731%2FFunctions%2F56279159"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":navigation3-runtime/commonMain" data-filterable-set=":navigation3-runtime/commonMain" data-active="" data-toggle=":navigation3-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":navigation3-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-deep-link-matcher/match.html"><span class="token function">match</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">request<span class="token operator">: </span><a href="../-deep-link-request/index.html">DeepLinkRequest</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-uri-match-result/index.html">UriMatchResult</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token operator">&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Matches a <a href="../-deep-link-request/index.html">DeepLinkRequest</a> to a <a href="../-deep-link-matcher/index.html">DeepLinkMatcher</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-326735400%2FFunctions%2F56279159" anchor-label="withBackStack" id="-326735400%2FFunctions%2F56279159" data-filterable-set=":navigation3-runtime/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":navigation3-runtime/commonMain" data-filterable-set=":navigation3-runtime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../with-back-stack.html"><span>with</span><wbr><span>Back</span><wbr><span><span>Stack</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-326735400%2FFunctions%2F56279159"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":navigation3-runtime/commonMain" data-filterable-set=":navigation3-runtime/commonMain" data-active="" data-toggle=":navigation3-runtime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":navigation3-runtime/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../with-back-stack.html">T</a><span class="token operator"> : </span><a href="../with-back-stack.html">K</a><span class="token punctuation">, </span><a href="../with-back-stack.html">K</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt; </span><a href="../-deep-link-matcher/index.html">DeepLinkMatcher</a><span class="token operator">&lt;</span><a href="../with-back-stack.html">T</a><span class="token punctuation">, </span><a href="../-deep-link-matcher/-match-result/index.html">DeepLinkMatcher.MatchResult</a><span class="token operator">&lt;</span><a href="../with-back-stack.html">T</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../with-back-stack.html"><span class="token function">withBackStack</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">backStackBuilder<span class="token operator">: </span><span class="token punctuation">(</span>matchResult<span class="token operator">: </span><a href="../-deep-link-matcher/-match-result/index.html">DeepLinkMatcher.MatchResult</a><span class="token operator">&lt;</span><a href="../with-back-stack.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../with-back-stack.html">K</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-back-stack-matcher/index.html">BackStackMatcher</a><span class="token operator">&lt;</span><a href="../with-back-stack.html">T</a><span class="token punctuation">, </span><a href="../with-back-stack.html">K</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns a <a href="../-back-stack-matcher/index.html">BackStackMatcher</a> which wraps this <a href="../-deep-link-matcher/index.html">DeepLinkMatcher</a> to build a back stack upon matching.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

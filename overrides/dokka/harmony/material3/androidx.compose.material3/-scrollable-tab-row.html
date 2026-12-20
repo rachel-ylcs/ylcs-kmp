@@ -1,0 +1,123 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>ScrollableTabRow</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":material3/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":material3/commonMain" data-filter=":material3/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="member" id="content" pageids="org.jetbrains.compose.material3:material3::androidx.compose.material3//ScrollableTabRow/#kotlin.Int#androidx.compose.ui.Modifier#androidx.compose.ui.graphics.Color#androidx.compose.ui.graphics.Color#androidx.compose.ui.unit.Dp#kotlin.Function1[kotlin.collections.List[androidx.compose.material3.TabPosition],kotlin.Unit]#kotlin.Function0[kotlin.Unit]#kotlin.Function0[kotlin.Unit]/PointingToDeclaration//343393657">
+  <div class="breadcrumbs"><a href="../index.html">org.jetbrains.compose.material3:material3</a><span class="delimiter">/</span><a href="index.html">androidx.compose.material3</a><span class="delimiter">/</span><span class="current">ScrollableTabRow</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Scrollable</span><wbr><span>Tab</span><wbr><span><span>Row</span></span></h1>
+  </div>
+  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="-scrollable-tab-row.html"><span class="token function"><strike>ScrollableTabRow</strike></span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">selectedTabIndex<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">modifier<span class="token operator">: </span><a href="../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a><span class="token operator"> = </span>Modifier<span class="token punctuation">, </span></span><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>TabRowDefaults.primaryContainerColor<span class="token punctuation">, </span></span><span class="parameter ">contentColor<span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>TabRowDefaults.primaryContentColor<span class="token punctuation">, </span></span><span class="parameter ">edgePadding<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>TabRowDefaults.ScrollableTabRowEdgeStartPadding<span class="token punctuation">, </span></span><span class="parameter ">indicator<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span>tabPositions<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="-tab-position/index.html">TabPosition</a><span class="token operator">&gt;</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator"> = </span>@Composable { tabPositions -&gt;
+            TabRowDefaults.SecondaryIndicator(
+                Modifier.tabIndicatorOffset(tabPositions[selectedTabIndex])
+            )
+        }<span class="token punctuation">, </span></span><span class="parameter ">divider<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator"> = </span>@Composable { HorizontalDivider() }<span class="token punctuation">, </span></span><span class="parameter ">tabs<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span></div><div class="deprecation-content"><h3 class="">Deprecated</h3><p class="paragraph">Replaced with PrimaryScrollableTabRow and SecondaryScrollableTabRow tab variants.</p><h4 class="">Replace with</h4><div class="sample-container"><pre><code class="monospace block lang-kotlin" theme="idea">SecondaryScrollableTabRow(selectedTabIndex, modifier, containerColor, contentColor, edgePadding, indicator, divider, tabs)</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div></div><p class="paragraph"><a href="https://m3.material.io/components/tabs/overview">Material Design tabs</a></p><p class="paragraph">Material Design scrollable tabs.</p><p class="paragraph">For primary indicator tabs, use <a href="-primary-scrollable-tab-row.html">PrimaryScrollableTabRow</a>. For secondary indicator tabs, use <a href="-secondary-scrollable-tab-row.html">SecondaryScrollableTabRow</a>.</p><p class="paragraph">When a set of tabs cannot fit on screen, use scrollable tabs. Scrollable tabs can use longer text labels and a larger number of tabs. They are best used for browsing on touch interfaces.</p><p class="paragraph">A ScrollableTabRow contains a row of <a href="-tab.html">Tab</a>s, and displays an indicator underneath the currently selected tab. A ScrollableTabRow places its tabs offset from the starting edge, and allows scrolling to tabs that are placed off screen. For a fixed tab row that does not allow scrolling, and evenly places its tabs, see <a href="-tab-row.html">TabRow</a>.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>selected</span><wbr><span>Tab</span><wbr><span><span>Index</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the index of the currently selected tab</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>modifier</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the <a href="../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a> to be applied to this tab row</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>container</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the color used for the background of this tab row. Use <a href="../../ui-graphics/androidx.compose.ui.graphics/-color/-companion/-transparent.html">Color.Transparent</a> to have no color.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>content</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the preferred color for content inside this tab row. Defaults to either the matching content color for <a href="-scrollable-tab-row.html">containerColor</a>, or to the current <a href="-local-content-color.html">LocalContentColor</a> if <a href="-scrollable-tab-row.html">containerColor</a> is not a color from the theme.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>edge</span><wbr><span><span>Padding</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the padding between the starting and ending edge of the scrollable tab row, and the tabs inside the row. This padding helps inform the user that this tab row can be scrolled, unlike a <a href="-tab-row.html">TabRow</a>.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>indicator</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the indicator that represents which tab is currently selected. By default this will be a <a href="-tab-row-defaults/-secondary-indicator.html">TabRowDefaults.SecondaryIndicator</a>, using a <a href="-tab-row-defaults/tab-indicator-offset.html">TabRowDefaults.tabIndicatorOffset</a> modifier to animate its position. Note that this indicator will be forced to fill up the entire tab row, so you should use <a href="-tab-row-defaults/tab-indicator-offset.html">TabRowDefaults.tabIndicatorOffset</a> or similar to animate the actual drawn indicator inside this space, and provide an offset from the start.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>divider</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the divider displayed at the bottom of the tab row. This provides a layer of separation between the tab row and the content displayed underneath.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>tabs</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the tabs inside this tab row. Typically this will be multiple <a href="-tab.html">Tab</a>s. Each element inside this lambda will be measured and placed evenly across the row, each taking up equal space.</p></div></div></div></div></div></div>  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>stateIn</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":kotlinx-coroutines-core/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kotlinx-coroutines-core/commonMain" data-filter=":kotlinx-coroutines-core/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="member" id="content" pageids="org.jetbrains.kotlinx:kotlinx-coroutines-core::kotlinx.coroutines.flow//stateIn/kotlinx.coroutines.flow.Flow[TypeParam(bounds=[kotlin.Any?])]#kotlinx.coroutines.CoroutineScope#kotlinx.coroutines.flow.SharingStarted#TypeParam(bounds=[kotlin.Any?])/PointingToDeclaration//701562408">
+  <div class="breadcrumbs"><a href="../index.html">org.jetbrains.kotlinx:kotlinx-coroutines-core</a><span class="delimiter">/</span><a href="index.html">kotlinx.coroutines.flow</a><span class="delimiter">/</span><span class="current">stateIn</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>state</span><wbr><span><span>In</span></span></h1>
+  </div>
+  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="state-in.html">T</a><span class="token operator">&gt; </span><a href="-flow/index.html">Flow</a><span class="token operator">&lt;</span><a href="state-in.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="state-in.html"><span class="token function">stateIn</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">scope<span class="token operator">: </span><a href="../kotlinx.coroutines/-coroutine-scope/index.html">CoroutineScope</a><span class="token punctuation">, </span></span><span class="parameter ">started<span class="token operator">: </span><a href="-sharing-started/index.html">SharingStarted</a><span class="token punctuation">, </span></span><span class="parameter ">initialValue<span class="token operator">: </span><a href="state-in.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-state-flow/index.html">StateFlow</a><span class="token operator">&lt;</span><a href="state-in.html">T</a><span class="token operator">&gt;</span></div><p class="paragraph">Converts a <em>cold</em> <a href="-flow/index.html">Flow</a> into a <em>hot</em> <a href="-state-flow/index.html">StateFlow</a> that is started in the given coroutine <a href="state-in.html">scope</a>, sharing the most recently emitted value from a single running instance of the upstream flow with multiple downstream subscribers. See the <a href="-state-flow/index.html">StateFlow</a> documentation for the general concepts of state flows.</p><p class="paragraph">The starting of the sharing coroutine is controlled by the <a href="state-in.html">started</a> parameter, as explained in the documentation for <a href="share-in.html">shareIn</a> operator.</p><p class="paragraph">The <code class="lang-kotlin">stateIn</code> operator is useful in situations when there is a <em>cold</em> flow that provides updates to the value of some state and is expensive to create and/or to maintain, but there are multiple subscribers that need to collect the most recent state value. For example, consider a flow of state updates coming from a backend over the expensive network connection, taking a lot of time to establish. Conceptually it might be implemented like this:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val backendState: Flow&lt;State&gt; = flow {<br>    connectToBackend() // takes a lot of time<br>    try {<br>      while (true) {<br>          emit(receiveStateUpdateFromBackend())<br>      }<br>    } finally {<br>        disconnectFromBackend()<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">If this flow is directly used in the application, then every time it is collected a fresh connection is established, and it will take a while before state updates start flowing. However, we can share a single connection and establish it eagerly like this:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val state: StateFlow&lt;State&gt; = backendMessages.stateIn(scope, SharingStarted.Eagerly, State.LOADING)</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">Now, a single connection is shared between all collectors from <code class="lang-kotlin">state</code>, and there is a chance that the connection is already established by the time it is needed.</p><h3 class="">Upstream completion and error handling</h3><p class="paragraph"><strong>Normal completion of the upstream flow has no effect on subscribers</strong>, and the sharing coroutine continues to run. If a a strategy like <a href="-sharing-started/-companion/-while-subscribed.html">SharingStarted.WhileSubscribed</a> is used, then the upstream can get restarted again. If a special action on upstream completion is needed, then an <a href="on-completion.html">onCompletion</a> operator can be used before the <code class="lang-kotlin">stateIn</code> operator to emit a special value in this case. See the <a href="share-in.html">shareIn</a> operator's documentation for an example.</p><p class="paragraph">Any exception in the upstream flow terminates the sharing coroutine without affecting any of the subscribers, and will be handled by the <a href="state-in.html">scope</a> in which the sharing coroutine is launched. Custom exception handling can be configured by using the <a href="catch.html">catch</a> or <a href="retry.html">retry</a> operators before the <code class="lang-kotlin">stateIn</code> operator, similarly to the <a href="share-in.html">shareIn</a> operator.</p><h3 class="">Operator fusion</h3><p class="paragraph">Application of <a href="flow-on.html">flowOn</a>, <a href="conflate.html">conflate</a>, <a href="buffer.html">buffer</a> with <a href="../kotlinx.coroutines.channels/-channel/-factory/-c-o-n-f-l-a-t-e-d.html">CONFLATED</a> or <a href="../kotlinx.coroutines.channels/-channel/-factory/-r-e-n-d-e-z-v-o-u-s.html">RENDEZVOUS</a> capacity, <a href="distinct-until-changed.html">distinctUntilChanged</a>, or <a href="cancellable.html">cancellable</a> operators to a state flow has no effect.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>scope</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the coroutine scope in which sharing is started.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>started</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the strategy that controls when sharing is started and stopped.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>initial</span><wbr><span><span>Value</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the initial value of the state flow. This value is also used when the state flow is reset using the <a href="-sharing-started/-companion/-while-subscribed.html">SharingStarted.WhileSubscribed</a> strategy with the <code class="lang-kotlin">replayExpirationMillis</code> parameter.</p></div></div></div></div></div><hr><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="state-in.html">T</a><span class="token operator">&gt; </span><a href="-flow/index.html">Flow</a><span class="token operator">&lt;</span><a href="state-in.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="state-in.html"><span class="token function">stateIn</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">scope<span class="token operator">: </span><a href="../kotlinx.coroutines/-coroutine-scope/index.html">CoroutineScope</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-state-flow/index.html">StateFlow</a><span class="token operator">&lt;</span><a href="state-in.html">T</a><span class="token operator">&gt;</span></div><p class="paragraph">Starts the upstream flow in a given <a href="state-in.html">scope</a>, suspends until the first value is emitted, and returns a <em>hot</em> <a href="-state-flow/index.html">StateFlow</a> of future emissions, sharing the most recently emitted value from this running instance of the upstream flow with multiple downstream subscribers. See the <a href="-state-flow/index.html">StateFlow</a> documentation for the general concepts of state flows.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>scope</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the coroutine scope in which sharing is started.</p></div></div></div></div></div><h4 class="tableheader">Throws</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-no-such-element-exception/index.html"><span>No</span><wbr><span>Such</span><wbr><span>Element</span><wbr><span><span>Exception</span></span></a></div></span></div><div><div class="title"><p class="paragraph">if the upstream flow does not emit any value.</p></div></div></div></div></div></div>  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

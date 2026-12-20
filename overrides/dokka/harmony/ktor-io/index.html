@@ -1,0 +1,304 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>io.ktor:ktor-io</title>
+<link href="../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../scripts/sourceset_dependencies.js" async></script>
+<link href="../styles/style.css" rel="Stylesheet">
+<link href="../styles/main.css" rel="Stylesheet">
+<link href="../styles/prism.css" rel="Stylesheet">
+<link href="../styles/logo-styles.css" rel="Stylesheet">
+<link href="../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../scripts/main.js" defer></script>
+<script type="text/javascript" src="../scripts/prism.js" async></script>
+<script type="text/javascript" src="../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ktor-io/commonMain">common</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ktor-io/jvmAndPosixMain">jvmAndPosix</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ktor-io/linuxMain">linux</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ktor-io/nonJvmMain">nonJvm</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ktor-io/posixMain">posix</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ktor-io/commonMain" data-filter=":ktor-io/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ktor-io/jvmAndPosixMain" data-filter=":ktor-io/jvmAndPosixMain">
+                                <span class="checkbox--icon"></span>
+                                jvmAndPosix
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ktor-io/linuxMain" data-filter=":ktor-io/linuxMain">
+                                <span class="checkbox--icon"></span>
+                                linux
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ktor-io/nonJvmMain" data-filter=":ktor-io/nonJvmMain">
+                                <span class="checkbox--icon"></span>
+                                nonJvm
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ktor-io/posixMain" data-filter=":ktor-io/posixMain">
+                                <span class="checkbox--icon"></span>
+                                posix
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" id="content" pageids="io.ktor:ktor-io::////PointingToDeclaration//960107030">
+  <div class="breadcrumbs"></div>
+  <div class="cover ">
+    <h1 class="cover"><span>io.</span><wbr><span><span>ktor:ktor-io</span></span></h1>
+  </div>
+  <h2 class="">Packages</h2>
+  <div class="table"><a data-name="284087807%2FPackages%2F1524618496" anchor-label="io.ktor.utils.io" id="284087807%2FPackages%2F1524618496" data-filterable-set=":ktor-io/commonMain,:ktor-io/jvmAndPosixMain,:ktor-io/posixMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":ktor-io/commonMain,:ktor-io/jvmAndPosixMain,:ktor-io/posixMain" data-filterable-set=":ktor-io/commonMain,:ktor-io/jvmAndPosixMain,:ktor-io/posixMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="io.ktor.utils.io/index.html">io.ktor.utils.io</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="284087807%2FPackages%2F1524618496"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+              <div class="platform-tag native-like">jvmAndPosix</div>
+              <div class="platform-tag native-like">posix</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="-2141107431%2FPackages%2F-509648672" anchor-label="io.ktor.utils.io.bits" id="-2141107431%2FPackages%2F-509648672" data-filterable-set=":ktor-io/commonMain,:ktor-io/posixMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":ktor-io/commonMain,:ktor-io/posixMain" data-filterable-set=":ktor-io/commonMain,:ktor-io/posixMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="io.ktor.utils.io.bits/index.html">io.ktor.utils.io.bits</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2141107431%2FPackages%2F-509648672"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+              <div class="platform-tag native-like">posix</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="247592698%2FPackages%2F538513394" anchor-label="io.ktor.utils.io.charsets" id="247592698%2FPackages%2F538513394" data-filterable-set=":ktor-io/commonMain,:ktor-io/posixMain,:ktor-io/linuxMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":ktor-io/commonMain,:ktor-io/posixMain,:ktor-io/linuxMain" data-filterable-set=":ktor-io/commonMain,:ktor-io/posixMain,:ktor-io/linuxMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="io.ktor.utils.io.charsets/index.html">io.ktor.utils.io.charsets</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="247592698%2FPackages%2F538513394"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+              <div class="platform-tag native-like">linux</div>
+              <div class="platform-tag native-like">posix</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="1960597618%2FPackages%2F-624438712" anchor-label="io.ktor.utils.io.core" id="1960597618%2FPackages%2F-624438712" data-filterable-set=":ktor-io/commonMain,:ktor-io/nonJvmMain,:ktor-io/posixMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":ktor-io/commonMain,:ktor-io/nonJvmMain,:ktor-io/posixMain" data-filterable-set=":ktor-io/commonMain,:ktor-io/nonJvmMain,:ktor-io/posixMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="io.ktor.utils.io.core/index.html">io.ktor.utils.io.core</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1960597618%2FPackages%2F-624438712"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+              <div class="platform-tag native-like">nonJvm</div>
+              <div class="platform-tag native-like">posix</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="1037792381%2FPackages%2F-1278663596" anchor-label="io.ktor.utils.io.core.internal" id="1037792381%2FPackages%2F-1278663596" data-filterable-set=":ktor-io/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":ktor-io/commonMain" data-filterable-set=":ktor-io/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="io.ktor.utils.io.core.internal/index.html">io.ktor.utils.io.core.internal</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1037792381%2FPackages%2F-1278663596"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="-1985722114%2FPackages%2F-509648672" anchor-label="io.ktor.utils.io.errors" id="-1985722114%2FPackages%2F-509648672" data-filterable-set=":ktor-io/commonMain,:ktor-io/posixMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":ktor-io/commonMain,:ktor-io/posixMain" data-filterable-set=":ktor-io/commonMain,:ktor-io/posixMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="io.ktor.utils.io.errors/index.html">io.ktor.utils.io.errors</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1985722114%2FPackages%2F-509648672"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+              <div class="platform-tag native-like">posix</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="-754047751%2FPackages%2F-509648672" anchor-label="io.ktor.utils.io.locks" id="-754047751%2FPackages%2F-509648672" data-filterable-set=":ktor-io/commonMain,:ktor-io/posixMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":ktor-io/commonMain,:ktor-io/posixMain" data-filterable-set=":ktor-io/commonMain,:ktor-io/posixMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="io.ktor.utils.io.locks/index.html">io.ktor.utils.io.locks</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-754047751%2FPackages%2F-509648672"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+              <div class="platform-tag native-like">posix</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="1013280431%2FPackages%2F-509648672" anchor-label="io.ktor.utils.io.pool" id="1013280431%2FPackages%2F-509648672" data-filterable-set=":ktor-io/commonMain,:ktor-io/posixMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":ktor-io/commonMain,:ktor-io/posixMain" data-filterable-set=":ktor-io/commonMain,:ktor-io/posixMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="io.ktor.utils.io.pool/index.html">io.ktor.utils.io.pool</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1013280431%2FPackages%2F-509648672"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+              <div class="platform-tag native-like">posix</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

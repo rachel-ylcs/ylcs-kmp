@@ -1,0 +1,119 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>Scaffold</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":material3/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":material3/commonMain" data-filter=":material3/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="member" id="content" pageids="org.jetbrains.compose.material3:material3::androidx.compose.material3//Scaffold/#androidx.compose.ui.Modifier#kotlin.Function0[kotlin.Unit]#kotlin.Function0[kotlin.Unit]#kotlin.Function0[kotlin.Unit]#kotlin.Function0[kotlin.Unit]#androidx.compose.material3.FabPosition#androidx.compose.ui.graphics.Color#androidx.compose.ui.graphics.Color#androidx.compose.foundation.layout.WindowInsets#kotlin.Function1[androidx.compose.foundation.layout.PaddingValues,kotlin.Unit]/PointingToDeclaration//343393657">
+  <div class="breadcrumbs"><a href="../index.html">org.jetbrains.compose.material3:material3</a><span class="delimiter">/</span><a href="index.html">androidx.compose.material3</a><span class="delimiter">/</span><span class="current">Scaffold</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Scaffold</span></span></h1>
+  </div>
+  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="-scaffold.html"><span class="token function">Scaffold</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">modifier<span class="token operator">: </span><a href="../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a><span class="token operator"> = </span>Modifier<span class="token punctuation">, </span></span><span class="parameter ">topBar<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator"> = </span>{}<span class="token punctuation">, </span></span><span class="parameter ">bottomBar<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator"> = </span>{}<span class="token punctuation">, </span></span><span class="parameter ">snackbarHost<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator"> = </span>{}<span class="token punctuation">, </span></span><span class="parameter ">floatingActionButton<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator"> = </span>{}<span class="token punctuation">, </span></span><span class="parameter ">floatingActionButtonPosition<span class="token operator">: </span><a href="-fab-position/index.html">FabPosition</a><span class="token operator"> = </span>FabPosition.End<span class="token punctuation">, </span></span><span class="parameter ">containerColor<span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>MaterialTheme.colorScheme.background<span class="token punctuation">, </span></span><span class="parameter ">contentColor<span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>contentColorFor(containerColor)<span class="token punctuation">, </span></span><span class="parameter ">contentWindowInsets<span class="token operator">: </span><a href="../../foundation-layout/androidx.compose.foundation.layout/-window-insets/index.html">WindowInsets</a><span class="token operator"> = </span>ScaffoldDefaults.contentWindowInsets<span class="token punctuation">, </span></span><span class="parameter ">content<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span><a href="../../foundation-layout/androidx.compose.foundation.layout/-padding-values/index.html">PaddingValues</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span></div><p class="paragraph"><a href="https://m3.material.io/foundations/layout/understanding-layout/">Material Design layout</a></p><p class="paragraph">Scaffold implements the basic Material Design visual layout structure.</p><p class="paragraph">This component provides API to put together several Material components to construct your screen, by ensuring proper layout strategy for them and collecting necessary data so these components will work together correctly.</p><p class="paragraph">Simple example of a Scaffold with <a href="-top-app-bar.html">TopAppBar</a> and <a href="-floating-action-button.html">FloatingActionButton</a>:</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>modifier</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the <a href="../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a> to be applied to this scaffold</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>top</span><wbr><span><span>Bar</span></span></u></div></span></div><div><div class="title"><p class="paragraph">top app bar of the screen, typically a <a href="-top-app-bar.html">TopAppBar</a></p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>bottom</span><wbr><span><span>Bar</span></span></u></div></span></div><div><div class="title"><p class="paragraph">bottom bar of the screen, typically a <a href="-navigation-bar.html">NavigationBar</a></p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>snackbar</span><wbr><span><span>Host</span></span></u></div></span></div><div><div class="title"><p class="paragraph">component to host <a href="-snackbar.html">Snackbar</a>s that are pushed to be shown via <a href="-snackbar-host-state/show-snackbar.html">SnackbarHostState.showSnackbar</a>, typically a <a href="-snackbar-host.html">SnackbarHost</a></p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>floating</span><wbr><span>Action</span><wbr><span><span>Button</span></span></u></div></span></div><div><div class="title"><p class="paragraph">Main action button of the screen, typically a <a href="-floating-action-button.html">FloatingActionButton</a></p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>floating</span><wbr><span>Action</span><wbr><span>Button</span><wbr><span><span>Position</span></span></u></div></span></div><div><div class="title"><p class="paragraph">position of the FAB on the screen. See <a href="-fab-position/index.html">FabPosition</a>.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>container</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the color used for the background of this scaffold. Use <a href="../../ui-graphics/androidx.compose.ui.graphics/-color/-companion/-transparent.html">Color.Transparent</a> to have no color.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>content</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the preferred color for content inside this scaffold. Defaults to either the matching content color for <a href="-scaffold.html">containerColor</a>, or to the current <a href="-local-content-color.html">LocalContentColor</a> if <a href="-scaffold.html">containerColor</a> is not a color from the theme.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>content</span><wbr><span>Window</span><wbr><span><span>Insets</span></span></u></div></span></div><div><div class="title"><p class="paragraph">window insets to be passed to <a href="-scaffold.html">content</a> slot via <a href="../../foundation-layout/androidx.compose.foundation.layout/-padding-values/index.html">PaddingValues</a> params. Scaffold will take the insets into account from the top/bottom only if the <a href="-scaffold.html">topBar</a>/ <a href="-scaffold.html">bottomBar</a> are not present, as the scaffold expect <a href="-scaffold.html">topBar</a>/<a href="-scaffold.html">bottomBar</a> to handle insets instead. Any insets consumed by other insets padding modifiers or <a href="../../foundation-layout/androidx.compose.foundation.layout/consume-window-insets.html">consumeWindowInsets</a> on a parent layout will be excluded from <a href="-scaffold.html">contentWindowInsets</a>.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>content</span></span></u></div></span></div><div><div class="title"><p class="paragraph">content of the screen. The lambda receives a <a href="../../foundation-layout/androidx.compose.foundation.layout/-padding-values/index.html">PaddingValues</a> that should be applied to the content root via <a href="../../foundation-layout/androidx.compose.foundation.layout/padding.html">androidx.compose.foundation.layout.padding</a> and <a href="../../foundation-layout/androidx.compose.foundation.layout/consume-window-insets.html">androidx.compose.foundation.layout.consumeWindowInsets</a> to properly offset top and bottom bars. If using <a href="../../foundation/androidx.compose.foundation/vertical-scroll.html">androidx.compose.foundation.verticalScroll</a>, apply this modifier to the child of the scroll, and not on the scroll itself.</p></div></div></div></div></div><h4 class="">Samples</h4>androidx.compose.material3.samples.SimpleScaffoldWithTopBarandroidx.compose.material3.samples.ScaffoldWithSimpleSnackbar</div>  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

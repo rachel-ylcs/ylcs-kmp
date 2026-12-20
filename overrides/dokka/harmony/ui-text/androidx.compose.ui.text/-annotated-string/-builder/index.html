@@ -1,0 +1,531 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>Builder</title>
+<link href="../../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../../styles/style.css" rel="Stylesheet">
+<link href="../../../../styles/main.css" rel="Stylesheet">
+<link href="../../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ui-text/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ui-text/commonMain" data-filter=":ui-text/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.ui:ui-text::androidx.compose.ui.text/AnnotatedString.Builder///PointingToDeclaration//484913427">
+  <div class="breadcrumbs"><a href="../../../index.html">org.jetbrains.compose.ui:ui-text</a><span class="delimiter">/</span><a href="../../index.html">androidx.compose.ui.text</a><span class="delimiter">/</span><a href="../index.html">AnnotatedString</a><span class="delimiter">/</span><span class="current">Builder</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Builder</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">Builder</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">capacity<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">16</span></span></span><span class="token punctuation">)</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/-appendable/index.html">Appendable</a></div><p class="paragraph">Builds an <a href="../index.html">AnnotatedString</a> incrementally.</p><p class="paragraph">Implements <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/-appendable/index.html">Appendable</a> for compatibility with standard text APIs.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>capacity</span></span></u></div></span></div><div><div class="title"><p class="paragraph">initial capacity for the internal buffer</p></div></div></div></div></div><h4 class="">Samples</h4>androidx.compose.ui.text.samples.AnnotatedStringBuilderSampleandroidx.compose.ui.text.samples.AnnotatedStringBuilderAppendableSample</div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="-176600097%2FConstructors%2F484913427" anchor-label="Builder" id="-176600097%2FConstructors%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-builder.html"><span><span>Builder</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-176600097%2FConstructors%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">capacity<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">16</span></span></span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">text<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Create an <a href="index.html">Builder</a> instance using the given <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a>.</p></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">text<span class="token operator">: </span><a href="../index.html">AnnotatedString</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Create an <a href="index.html">Builder</a> instance using the given <a href="../index.html">AnnotatedString</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="701994848%2FClasslikes%2F484913427" anchor-label="BulletScope" id="701994848%2FClasslikes%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-bullet-scope/index.html"><span>Bullet</span><wbr><span><span>Scope</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="701994848%2FClasslikes%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-bullet-scope/index.html">BulletScope</a></div><div class="brief "><p class="paragraph">Scope for a bullet list</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="1964380053%2FProperties%2F484913427" anchor-label="length" id="1964380053%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="length.html"><span><span>length</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1964380053%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="length.html">length</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the length of the <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-1087550643%2FFunctions%2F484913427" anchor-label="addBullet" id="-1087550643%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="add-bullet.html"><span>add</span><wbr><span><span>Bullet</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1087550643%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="add-bullet.html"><span class="token function">addBullet</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">bullet<span class="token operator">: </span><a href="../../-bullet/index.html">Bullet</a><span class="token punctuation">, </span></span><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adds an annotation to draw a bullet. Unlike another overload, this one doesn't add a separate <a href="../../-paragraph-style/index.html">ParagraphStyle</a>. As so for bullet to be rendered, make sure it starts on a separate line by adding a newline before or wrapping with a <a href="../../-paragraph-style/index.html">ParagraphStyle</a>.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="add-bullet.html"><span class="token function">addBullet</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">bullet<span class="token operator">: </span><a href="../../-bullet/index.html">Bullet</a><span class="token punctuation">, </span></span><span class="parameter ">indentation<span class="token operator">: </span><a href="../../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token punctuation">, </span></span><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adds an annotation to draw a <a href="add-bullet.html">bullet</a> together with a paragraph that adds an <a href="add-bullet.html">indentation</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1689474375%2FFunctions%2F484913427" anchor-label="addLink" id="-1689474375%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="add-link.html"><span>add</span><wbr><span><span>Link</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1689474375%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="add-link.html"><span class="token function">addLink</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">clickable<span class="token operator">: </span><a href="../../-link-annotation/-clickable/index.html">LinkAnnotation.Clickable</a><span class="token punctuation">, </span></span><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Associates a clickable link with a range.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="add-link.html"><span class="token function">addLink</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">url<span class="token operator">: </span><a href="../../-link-annotation/-url/index.html">LinkAnnotation.Url</a><span class="token punctuation">, </span></span><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Associates a URL link with a range.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1483714805%2FFunctions%2F484913427" anchor-label="addStringAnnotation" id="-1483714805%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="add-string-annotation.html"><span>add</span><wbr><span>String</span><wbr><span><span>Annotation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1483714805%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="add-string-annotation.html"><span class="token function">addStringAnnotation</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">tag<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">annotation<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Associates a string annotation with a range.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-80833300%2FFunctions%2F484913427" anchor-label="addStyle" id="-80833300%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="add-style.html"><span>add</span><wbr><span><span>Style</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-80833300%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="add-style.html"><span class="token function">addStyle</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">style<span class="token operator">: </span><a href="../../-paragraph-style/index.html">ParagraphStyle</a><span class="token punctuation">, </span></span><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Applies <a href="add-style.html">style</a> to the given range, creating a separate paragraph.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="add-style.html"><span class="token function">addStyle</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">style<span class="token operator">: </span><a href="../../-span-style/index.html">SpanStyle</a><span class="token punctuation">, </span></span><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Applies <a href="add-style.html">style</a> to the given range.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1163262592%2FFunctions%2F484913427" anchor-label="addTtsAnnotation" id="-1163262592%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="add-tts-annotation.html"><span>add</span><wbr><span>Tts</span><wbr><span><span>Annotation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1163262592%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="add-tts-annotation.html"><span class="token function">addTtsAnnotation</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">ttsAnnotation<span class="token operator">: </span><a href="../../-tts-annotation/index.html">TtsAnnotation</a><span class="token punctuation">, </span></span><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Set a <a href="../../-tts-annotation/index.html">TtsAnnotation</a> for the given range defined by <a href="add-tts-annotation.html">start</a> and <a href="add-tts-annotation.html">end</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="942093192%2FFunctions%2F484913427" anchor-label="addUrlAnnotation" id="942093192%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="add-url-annotation.html"><span>add</span><wbr><span>Url</span><wbr><span><span>Annotation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="942093192%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="add-url-annotation.html"><span class="token function"><strike>addUrlAnnotation</strike></span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">urlAnnotation<span class="token operator">: </span><a href="../../-url-annotation/index.html">UrlAnnotation</a><span class="token punctuation">, </span></span><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Set a <a href="../../-url-annotation/index.html">UrlAnnotation</a> for the given range defined by <a href="add-url-annotation.html">start</a> and <a href="add-url-annotation.html">end</a>. URLs may be treated specially by screen readers, including being identified while reading text with an audio icon or being summarized in a links menu.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1169748251%2FFunctions%2F484913427" anchor-label="append" id="-1169748251%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="append.html"><span><span>append</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1169748251%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="append.html"><span class="token function">append</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">text<span class="token operator">: </span><a href="../index.html">AnnotatedString</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Appends the given <a href="../index.html">AnnotatedString</a> to this <a href="index.html">Builder</a>.</p></div><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="append.html"><span class="token function">append</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">char<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">AnnotatedString.Builder</a></div><br><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="append.html"><span class="token function">append</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">text<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">AnnotatedString.Builder</a></div><div class="brief "><p class="paragraph">Appends <a href="append.html">text</a> to this <a href="index.html">Builder</a> if non-null, and returns this <a href="index.html">Builder</a>.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="append.html"><span class="token function">append</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">text<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Appends the given <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a> to this <a href="index.html">Builder</a>.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="append.html"><span class="token function">append</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">text<span class="token operator">: </span><a href="../index.html">AnnotatedString</a><span class="token punctuation">, </span></span><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Appends the range of <a href="append.html">text</a> between <a href="append.html">start</a> (inclusive) and <a href="append.html">end</a> (exclusive) to this <a href="index.html">Builder</a>. All spans and annotations from <a href="append.html">text</a> between <a href="append.html">start</a> and <a href="append.html">end</a> will be copied over as well.</p></div><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="append.html"><span class="token function">append</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">text<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">end<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">AnnotatedString.Builder</a></div><div class="brief "><p class="paragraph">Appends the range of <a href="append.html">text</a> between <a href="append.html">start</a> (inclusive) and <a href="append.html">end</a> (exclusive) to this <a href="index.html">Builder</a> if non-null, and returns this <a href="index.html">Builder</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-260895766%2FFunctions%2F484913427" anchor-label="pop" id="-260895766%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="pop.html"><span><span>pop</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-260895766%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="pop.html"><span class="token function">pop</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Ends the style or annotation that was added via a push operation before.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="pop.html"><span class="token function">pop</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Ends the styles or annotation up to and <code class="lang-kotlin">including</code> the <a href="push-style.html">pushStyle</a> or <a href="push-string-annotation.html">pushStringAnnotation</a> that returned the given index.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1995712647%2FFunctions%2F484913427" anchor-label="pushBullet" id="-1995712647%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="push-bullet.html"><span>push</span><wbr><span><span>Bullet</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1995712647%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="push-bullet.html"><span class="token function">pushBullet</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">bullet<span class="token operator">: </span><a href="../../-bullet/index.html">Bullet</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Applies the given <a href="push-bullet.html">bullet</a> annotation to any appended text until a corresponding <a href="pop.html">pop</a> is called. For bullet to be rendered, make sure it starts on a separate line by either adding a newline before or by wrapping with a <a href="../../-paragraph-style/index.html">ParagraphStyle</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1741146678%2FFunctions%2F484913427" anchor-label="pushLink" id="-1741146678%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="push-link.html"><span>push</span><wbr><span><span>Link</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1741146678%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="push-link.html"><span class="token function">pushLink</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">link<span class="token operator">: </span><a href="../../-link-annotation/index.html">LinkAnnotation</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Attach the given <a href="../../-link-annotation/index.html">LinkAnnotation</a> to any appended text until a corresponding <a href="pop.html">pop</a> is called.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1571590952%2FFunctions%2F484913427" anchor-label="pushStringAnnotation" id="1571590952%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="push-string-annotation.html"><span>push</span><wbr><span>String</span><wbr><span><span>Annotation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1571590952%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="push-string-annotation.html"><span class="token function">pushStringAnnotation</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">tag<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">annotation<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Attach the given <a href="push-string-annotation.html">annotation</a> to any appended text until a corresponding <a href="pop.html">pop</a> is called.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="65566118%2FFunctions%2F484913427" anchor-label="pushStyle" id="65566118%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="push-style.html"><span>push</span><wbr><span><span>Style</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="65566118%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="push-style.html"><span class="token function">pushStyle</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">style<span class="token operator">: </span><a href="../../-paragraph-style/index.html">ParagraphStyle</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Applies the given <a href="../../-paragraph-style/index.html">ParagraphStyle</a> to any appended text until a corresponding <a href="pop.html">pop</a> is called.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="push-style.html"><span class="token function">pushStyle</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">style<span class="token operator">: </span><a href="../../-span-style/index.html">SpanStyle</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Applies the given <a href="../../-span-style/index.html">SpanStyle</a> to any appended text until a corresponding <a href="pop.html">pop</a> is called.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="848790109%2FFunctions%2F484913427" anchor-label="pushTtsAnnotation" id="848790109%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="push-tts-annotation.html"><span>push</span><wbr><span>Tts</span><wbr><span><span>Annotation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="848790109%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="push-tts-annotation.html"><span class="token function">pushTtsAnnotation</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">ttsAnnotation<span class="token operator">: </span><a href="../../-tts-annotation/index.html">TtsAnnotation</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Attach the given <a href="push-tts-annotation.html">ttsAnnotation</a> to any appended text until a corresponding <a href="pop.html">pop</a> is called.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1324017253%2FFunctions%2F484913427" anchor-label="pushUrlAnnotation" id="1324017253%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="push-url-annotation.html"><span>push</span><wbr><span>Url</span><wbr><span><span>Annotation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1324017253%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="push-url-annotation.html"><span class="token function"><strike>pushUrlAnnotation</strike></span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">urlAnnotation<span class="token operator">: </span><a href="../../-url-annotation/index.html">UrlAnnotation</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Attach the given <a href="../../-url-annotation/index.html">UrlAnnotation</a> to any appended text until a corresponding <a href="pop.html">pop</a> is called.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="874450417%2FFunctions%2F484913427" anchor-label="toAnnotatedString" id="874450417%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-annotated-string.html"><span>to</span><wbr><span>Annotated</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="874450417%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="to-annotated-string.html"><span class="token function">toAnnotatedString</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../index.html">AnnotatedString</a></div><div class="brief "><p class="paragraph">Constructs an <a href="../index.html">AnnotatedString</a> based on the configurations applied to the <a href="index.html">Builder</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="164212581%2FFunctions%2F484913427" anchor-label="withAnnotation" id="164212581%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../with-annotation.html"><span>with</span><wbr><span><span>Annotation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="164212581%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../with-annotation.html">R</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt; </span><a href="index.html">AnnotatedString.Builder</a><span class="token punctuation">.</span><a href="../../with-annotation.html"><span class="token function">withAnnotation</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">ttsAnnotation<span class="token operator">: </span><a href="../../-tts-annotation/index.html">TtsAnnotation</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">crossinline </span>block<span class="token operator">: </span><a href="index.html">AnnotatedString.Builder</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../../with-annotation.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../with-annotation.html">R</a></div><div class="brief "><p class="paragraph">Pushes an <a href="../../-tts-annotation/index.html">TtsAnnotation</a> to the <a href="index.html">AnnotatedString.Builder</a>, executes <a href="../../with-annotation.html">block</a> and then pops the annotation.</p></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../with-annotation.html">R</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt; </span><a href="index.html">AnnotatedString.Builder</a><span class="token punctuation">.</span><a href="../../with-annotation.html"><span class="token function"><strike>withAnnotation</strike></span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">urlAnnotation<span class="token operator">: </span><a href="../../-url-annotation/index.html">UrlAnnotation</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">crossinline </span>block<span class="token operator">: </span><a href="index.html">AnnotatedString.Builder</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../../with-annotation.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../with-annotation.html">R</a></div><div class="brief "><p class="paragraph">Pushes an <a href="../../-url-annotation/index.html">UrlAnnotation</a> to the <a href="index.html">AnnotatedString.Builder</a>, executes <a href="../../with-annotation.html">block</a> and then pops the annotation.</p></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../with-annotation.html">R</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt; </span><a href="index.html">AnnotatedString.Builder</a><span class="token punctuation">.</span><a href="../../with-annotation.html"><span class="token function">withAnnotation</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">tag<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">annotation<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">crossinline </span>block<span class="token operator">: </span><a href="index.html">AnnotatedString.Builder</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../../with-annotation.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../with-annotation.html">R</a></div><div class="brief "><p class="paragraph">Pushes an annotation to the <a href="index.html">AnnotatedString.Builder</a>, executes <a href="../../with-annotation.html">block</a> and then pops the annotation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-80113400%2FFunctions%2F484913427" anchor-label="withBulletList" id="-80113400%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="with-bullet-list.html"><span>with</span><wbr><span>Bullet</span><wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-80113400%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="with-bullet-list.html">R</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt; </span><a href="with-bullet-list.html"><span class="token function">withBulletList</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">indentation<span class="token operator">: </span><a href="../../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>Bullet.DefaultIndentation<span class="token punctuation">, </span></span><span class="parameter ">bullet<span class="token operator">: </span><a href="../../-bullet/index.html">Bullet</a><span class="token operator"> = </span>Bullet.Default<span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><a href="-bullet-scope/index.html">AnnotatedString.Builder.BulletScope</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="with-bullet-list.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="with-bullet-list.html">R</a></div><div class="brief "><p class="paragraph">Creates a bullet list which allows to define a common <a href="with-bullet-list.html">indentation</a> and a <a href="with-bullet-list.html">bullet</a> for evey bullet list item created inside the list.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1907549881%2FFunctions%2F484913427" anchor-label="withBulletListItem" id="-1907549881%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="with-bullet-list-item.html"><span>with</span><wbr><span>Bullet</span><wbr><span>List</span><wbr><span><span>Item</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1907549881%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="with-bullet-list-item.html">R</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt; </span><a href="-bullet-scope/index.html">AnnotatedString.Builder.BulletScope</a><span class="token punctuation">.</span><a href="with-bullet-list-item.html"><span class="token function">withBulletListItem</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">bullet<span class="token operator">: </span><a href="../../-bullet/index.html">Bullet</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><a href="index.html">AnnotatedString.Builder</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="with-bullet-list-item.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="with-bullet-list-item.html">R</a></div><div class="brief "><p class="paragraph">Creates a bullet list item around the content produced by the <a href="with-bullet-list-item.html">block</a>. The list item creates a separate paragraph with the indentation to the bullet defined by the preceding <a href="with-bullet-list.html">Builder.withBulletList</a> calls.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2003949556%2FFunctions%2F484913427" anchor-label="withLink" id="2003949556%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../with-link.html"><span>with</span><wbr><span><span>Link</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2003949556%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../with-link.html">R</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt; </span><a href="index.html">AnnotatedString.Builder</a><span class="token punctuation">.</span><a href="../../with-link.html"><span class="token function">withLink</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">link<span class="token operator">: </span><a href="../../-link-annotation/index.html">LinkAnnotation</a><span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><a href="index.html">AnnotatedString.Builder</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../../with-link.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../with-link.html">R</a></div><div class="brief "><p class="paragraph">Pushes a <a href="../../-link-annotation/index.html">LinkAnnotation</a> to the <a href="index.html">AnnotatedString.Builder</a>, executes <a href="../../with-link.html">block</a> and then pops the annotation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1338518372%2FFunctions%2F484913427" anchor-label="withStyle" id="-1338518372%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../with-style.html"><span>with</span><wbr><span><span>Style</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1338518372%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../with-style.html">R</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt; </span><a href="index.html">AnnotatedString.Builder</a><span class="token punctuation">.</span><a href="../../with-style.html"><span class="token function">withStyle</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">style<span class="token operator">: </span><a href="../../-paragraph-style/index.html">ParagraphStyle</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">crossinline </span>block<span class="token operator">: </span><a href="index.html">AnnotatedString.Builder</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../../with-style.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../with-style.html">R</a></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../with-style.html">R</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt; </span><a href="index.html">AnnotatedString.Builder</a><span class="token punctuation">.</span><a href="../../with-style.html"><span class="token function">withStyle</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">style<span class="token operator">: </span><a href="../../-span-style/index.html">SpanStyle</a><span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><a href="index.html">AnnotatedString.Builder</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../../with-style.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../with-style.html">R</a></div><div class="brief "><p class="paragraph">Pushes <a href="../../with-style.html">style</a> to the <a href="index.html">AnnotatedString.Builder</a>, executes <a href="../../with-style.html">block</a> and then pops the <a href="../../with-style.html">style</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

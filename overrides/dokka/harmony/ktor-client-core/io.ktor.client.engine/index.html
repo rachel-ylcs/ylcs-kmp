@@ -1,0 +1,464 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>io.ktor.client.engine</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ktor-client-core/commonMain">common</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ktor-client-core/nonJvmMain">nonJvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ktor-client-core/commonMain" data-filter=":ktor-client-core/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ktor-client-core/nonJvmMain" data-filter=":ktor-client-core/nonJvmMain">
+                                <span class="checkbox--icon"></span>
+                                nonJvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="io.ktor:ktor-client-core::io.ktor.client.engine////PointingToDeclaration//-570642222">
+  <div class="breadcrumbs"><a href="../index.html">io.ktor:ktor-client-core</a><span class="delimiter">/</span><span class="current">io.ktor.client.engine</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button><button class="section-tab" data-togglable="PROPERTY,EXTENSION_PROPERTY">Properties</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-1754442273%2FClasslikes%2F1878558655" anchor-label="ClientEngineClosedException" id="-1754442273%2FClasslikes%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-client-engine-closed-exception/index.html"><span>Client</span><wbr><span>Engine</span><wbr><span>Closed</span><wbr><span><span>Exception</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1754442273%2FClasslikes%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-client-engine-closed-exception/index.html">ClientEngineClosedException</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>cause<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-throwable/index.html">Throwable</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-state-exception/index.html">IllegalStateException</a></div><div class="brief "><p class="paragraph">An exception indicating that the client's engine is already closed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1029546395%2FClasslikes%2F880047391" anchor-label="EngineEntry" id="-1029546395%2FClasslikes%2F880047391" data-filterable-set=":ktor-client-core/nonJvmMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/nonJvmMain" data-filterable-set=":ktor-client-core/nonJvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-engine-entry/index.html"><span>Engine</span><wbr><span><span>Entry</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1029546395%2FClasslikes%2F880047391"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/nonJvmMain" data-filterable-set=":ktor-client-core/nonJvmMain" data-active="" data-toggle=":ktor-client-core/nonJvmMain">nonJvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/nonJvmMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-engine-entry/index.html">EngineEntry</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>factory<span class="token operator">: </span><a href="../../ktor-client-core/io.ktor.client.engine/-engine-factory/index.html">EngineFactory</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>priority<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token operator"> = </span><span class="token constant">1.0</span></span></span><span class="token punctuation">)</span> : <a href="../io.ktor.client/-http-client-engine-container/index.html">HttpClientEngineContainer</a></div><div class="brief "><p class="paragraph">An entry in the <a href="engines/index.html">engines</a> registry that pairs an engine <a href="-engine-entry/factory.html">factory</a> with its <a href="-engine-entry/priority.html">priority</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1576387516%2FClasslikes%2F880047391" anchor-label="engines" id="-1576387516%2FClasslikes%2F880047391" data-filterable-set=":ktor-client-core/nonJvmMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/nonJvmMain" data-filterable-set=":ktor-client-core/nonJvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="engines/index.html"><span><span>engines</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1576387516%2FClasslikes%2F880047391"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/nonJvmMain" data-filterable-set=":ktor-client-core/nonJvmMain" data-active="" data-toggle=":ktor-client-core/nonJvmMain">nonJvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/nonJvmMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="engines/index.html">engines</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterable/index.html">Iterable</a><span class="token operator">&lt;</span><a href="../../ktor-client-core/io.ktor.client.engine/-engine-factory/index.html">EngineFactory</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Shared engines collection for. Use <a href="engines/append.html">append</a> to enable engine auto discover in HttpClient().</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-64192968%2FClasslikes%2F1878558655" anchor-label="HttpClientEngine" id="-64192968%2FClasslikes%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-http-client-engine/index.html"><span>Http</span><wbr><span>Client</span><wbr><span><span>Engine</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-64192968%2FClasslikes%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-http-client-engine/index.html">HttpClientEngine</a> : <a href="../../kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-scope/index.html">CoroutineScope</a>, <a href="../../ktor-io/io.ktor.utils.io.core/-closeable/index.html">Closeable</a></div><div class="brief "><p class="paragraph">Serves as the base interface for an <a href="../io.ktor.client/-http-client/index.html">HttpClient</a>'s engine.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1624233753%2FClasslikes%2F1878558655" anchor-label="HttpClientEngineBase" id="-1624233753%2FClasslikes%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-http-client-engine-base/index.html"><span>Http</span><wbr><span>Client</span><wbr><span>Engine</span><wbr><span><span>Base</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1624233753%2FClasslikes%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="-http-client-engine-base/index.html">HttpClientEngineBase</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">engineName<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-http-client-engine/index.html">HttpClientEngine</a></div><div class="brief "><p class="paragraph">Abstract base implementation of <a href="-http-client-engine/index.html">HttpClientEngine</a>, providing lifecycle management for the <a href="-http-client-engine-base/dispatcher.html">dispatcher</a> and <a href="-http-client-engine-base/coroutine-context.html">coroutineContext</a>, as well as proper handling of call contexts.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1880928064%2FClasslikes%2F1878558655" anchor-label="HttpClientEngineCapability" id="1880928064%2FClasslikes%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-http-client-engine-capability/index.html"><span>Http</span><wbr><span>Client</span><wbr><span>Engine</span><wbr><span><span>Capability</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1880928064%2FClasslikes%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-http-client-engine-capability/index.html">HttpClientEngineCapability</a><span class="token operator">&lt;</span><a href="-http-client-engine-capability/index.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Represents a capability that an <a href="-http-client-engine/index.html">HttpClientEngine</a> can support, with <a href="-http-client-engine-capability/index.html">T</a> representing the type of configuration or metadata associated with the capability.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-430809130%2FClasslikes%2F1878558655" anchor-label="HttpClientEngineConfig" id="-430809130%2FClasslikes%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-http-client-engine-config/index.html"><span>Http</span><wbr><span>Client</span><wbr><span>Engine</span><wbr><span><span>Config</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-430809130%2FClasslikes%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="-http-client-engine-config/index.html">HttpClientEngineConfig</a></div><div class="brief "><p class="paragraph">Base configuration for <a href="-http-client-engine/index.html">HttpClientEngine</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1268344160%2FClasslikes%2F1878558655" anchor-label="HttpClientEngineFactory" id="-1268344160%2FClasslikes%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-http-client-engine-factory/index.html"><span>Http</span><wbr><span>Client</span><wbr><span>Engine</span><wbr><span><span>Factory</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1268344160%2FClasslikes%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-http-client-engine-factory/index.html">HttpClientEngineFactory</a><span class="token operator">&lt;</span><span class="token keyword">out </span><a href="-http-client-engine-factory/index.html">T</a><span class="token operator"> : </span><a href="-http-client-engine-config/index.html">HttpClientEngineConfig</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">A factory for creating instances of <a href="-http-client-engine/index.html">HttpClientEngine</a> with a specific configuration type <a href="-http-client-engine-factory/index.html">T</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1048609664%2FClasslikes%2F-570642222" anchor-label="ProxyBuilder" id="-1048609664%2FClasslikes%2F-570642222" data-filterable-set=":ktor-client-core/commonMain,:ktor-client-core/nonJvmMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain,:ktor-client-core/nonJvmMain" data-filterable-set=":ktor-client-core/commonMain,:ktor-client-core/nonJvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-proxy-builder/index.html"><span>Proxy</span><wbr><span><span>Builder</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1048609664%2FClasslikes%2F-570642222"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ktor-client-core/nonJvmMain" data-filterable-set=":ktor-client-core/nonJvmMain" data-toggle=":ktor-client-core/nonJvmMain">nonJvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">object </span><a href="-proxy-builder/index.html">ProxyBuilder</a></div><div class="brief "><p class="paragraph">A <a href="-proxy-config/index.html">ProxyConfig</a> factory.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ktor-client-core/nonJvmMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">object </span><a href="-proxy-builder/index.html">ProxyBuilder</a></div><div class="brief "><p class="paragraph"><a href="-proxy-config/index.html">ProxyConfig</a> factory.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2075433371%2FClasslikes%2F-570642222" anchor-label="ProxyConfig" id="-2075433371%2FClasslikes%2F-570642222" data-filterable-set=":ktor-client-core/commonMain,:ktor-client-core/nonJvmMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain,:ktor-client-core/nonJvmMain" data-filterable-set=":ktor-client-core/commonMain,:ktor-client-core/nonJvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-proxy-config/index.html"><span>Proxy</span><wbr><span><span>Config</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2075433371%2FClasslikes%2F-570642222"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ktor-client-core/nonJvmMain" data-filterable-set=":ktor-client-core/nonJvmMain" data-toggle=":ktor-client-core/nonJvmMain">nonJvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">class </span><a href="-proxy-config/index.html">ProxyConfig</a></div><div class="brief "><p class="paragraph">A <a href="https://ktor.io/docs/proxy.html">proxy</a> configuration.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ktor-client-core/nonJvmMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">class </span><a href="-proxy-config/index.html">ProxyConfig</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>url<span class="token operator">: </span><a href="../../ktor-http/io.ktor.http/-url/index.html">Url</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Proxy configuration.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1154160365%2FClasslikes%2F1878558655" anchor-label="ProxyType" id="1154160365%2FClasslikes%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-proxy-type/index.html"><span>Proxy</span><wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1154160365%2FClasslikes%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">enum class </span><a href="-proxy-type/index.html">ProxyType</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="-proxy-type/index.html">ProxyType</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A <a href="https://ktor.io/docs/proxy.html">proxy</a> type.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-1094481474%2FProperties%2F1878558655" anchor-label="DEFAULT_CAPABILITIES" id="-1094481474%2FProperties%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-d-e-f-a-u-l-t_-c-a-p-a-b-i-l-i-t-i-e-s.html"><span>DEFAULT_</span><wbr><span><span>CAPABILITIES</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1094481474%2FProperties%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-d-e-f-a-u-l-t_-c-a-p-a-b-i-l-i-t-i-e-s.html">DEFAULT_CAPABILITIES</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-set/index.html">Set</a><span class="token operator">&lt;</span><a href="-http-client-engine-capability/index.html">HttpClientEngineCapability</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Default capabilities expected to be supported by engine.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1238858522%2FProperties%2F1878558655" anchor-label="KTOR_DEFAULT_USER_AGENT" id="-1238858522%2FProperties%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-k-t-o-r_-d-e-f-a-u-l-t_-u-s-e-r_-a-g-e-n-t.html"><span>KTOR_</span><wbr><span>DEFAULT_</span><wbr><span>USER_</span><wbr><span>AGENT</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1238858522%2FProperties%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-k-t-o-r_-d-e-f-a-u-l-t_-u-s-e-r_-a-g-e-n-t.html">KTOR_DEFAULT_USER_AGENT</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Default user agent to use in a Ktor client.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2126648591%2FProperties%2F-570642222" anchor-label="type" id="-2126648591%2FProperties%2F-570642222" data-filterable-set=":ktor-client-core/commonMain,:ktor-client-core/nonJvmMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_PROPERTY" data-filterable-current=":ktor-client-core/commonMain,:ktor-client-core/nonJvmMain" data-filterable-set=":ktor-client-core/commonMain,:ktor-client-core/nonJvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="type.html"><span><span>type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2126648591%2FProperties%2F-570642222"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ktor-client-core/nonJvmMain" data-filterable-set=":ktor-client-core/nonJvmMain" data-toggle=":ktor-client-core/nonJvmMain">nonJvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="-proxy-config/index.html">ProxyConfig</a><span class="token punctuation">.</span><a href="type.html">type</a><span class="token operator">: </span><a href="-proxy-type/index.html">ProxyType</a></div><div class="brief "><p class="paragraph">A type of the configured proxy.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ktor-client-core/nonJvmMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="-proxy-config/index.html">ProxyConfig</a><span class="token punctuation">.</span><a href="type.html">type</a><span class="token operator">: </span><a href="-proxy-type/index.html">ProxyType</a></div><div class="brief "><p class="paragraph">Type of configured proxy.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="1173092151%2FFunctions%2F1878558655" anchor-label="callContext" id="1173092151%2FFunctions%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="call-context.html"><span>call</span><wbr><span><span>Context</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1173092151%2FFunctions%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="call-context.html"><span class="token function">callContext</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a></div><div class="brief "><p class="paragraph">Returns current call context if exists, otherwise null.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-350992105%2FFunctions%2F1878558655" anchor-label="config" id="-350992105%2FFunctions%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="config.html"><span><span>config</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-350992105%2FFunctions%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="config.html">T</a><span class="token operator"> : </span><a href="-http-client-engine-config/index.html">HttpClientEngineConfig</a><span class="token operator">&gt; </span><a href="-http-client-engine-factory/index.html">HttpClientEngineFactory</a><span class="token operator">&lt;</span><a href="config.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="config.html"><span class="token function">config</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">nested<span class="token operator">: </span><a href="config.html">T</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-http-client-engine-factory/index.html">HttpClientEngineFactory</a><span class="token operator">&lt;</span><a href="config.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Creates a new <a href="-http-client-engine-factory/index.html">HttpClientEngineFactory</a> based on this one with further configurations from the <a href="config.html">nested</a> block.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="739542826%2FFunctions%2F1878558655" anchor-label="http" id="739542826%2FFunctions%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="http.html"><span><span>http</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="739542826%2FFunctions%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-proxy-builder/index.html">ProxyBuilder</a><span class="token punctuation">.</span><a href="http.html"><span class="token function">http</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">urlString<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-proxy-config/index.html">ProxyConfig</a></div><div class="brief "><p class="paragraph">Creates an HTTP proxy from <a href="http.html">urlString</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-33128522%2FFunctions%2F1878558655" anchor-label="mergeHeaders" id="-33128522%2FFunctions%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="merge-headers.html"><span>merge</span><wbr><span><span>Headers</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-33128522%2FFunctions%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="merge-headers.html"><span class="token function">mergeHeaders</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">requestHeaders<span class="token operator">: </span><a href="../../ktor-http/io.ktor.http/-headers/index.html">Headers</a><span class="token punctuation">, </span></span><span class="parameter ">content<span class="token operator">: </span><a href="../../ktor-http/io.ktor.http.content/-outgoing-content/index.html">OutgoingContent</a><span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><span class="token punctuation">(</span>key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span>value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Merge headers from <a href="merge-headers.html">content</a> and <a href="merge-headers.html">requestHeaders</a> according to <a href="../../ktor-http/io.ktor.http.content/-outgoing-content/index.html">OutgoingContent</a> properties</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="599164127%2FFunctions%2F-570642222" anchor-label="resolveAddress" id="599164127%2FFunctions%2F-570642222" data-filterable-set=":ktor-client-core/commonMain,:ktor-client-core/nonJvmMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-client-core/commonMain,:ktor-client-core/nonJvmMain" data-filterable-set=":ktor-client-core/commonMain,:ktor-client-core/nonJvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="resolve-address.html"><span>resolve</span><wbr><span><span>Address</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="599164127%2FFunctions%2F-570642222"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ktor-client-core/nonJvmMain" data-filterable-set=":ktor-client-core/nonJvmMain" data-toggle=":ktor-client-core/nonJvmMain">nonJvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="-proxy-config/index.html">ProxyConfig</a><span class="token punctuation">.</span><a href="resolve-address.html"><span class="token function">resolveAddress</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ktor-utils/io.ktor.util.network/-network-address/index.html">NetworkAddress</a></div><div class="brief "><p class="paragraph">Resolves a remote address of <a href="-proxy-config/index.html">ProxyConfig</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ktor-client-core/nonJvmMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="-proxy-config/index.html">ProxyConfig</a><span class="token punctuation">.</span><a href="resolve-address.html"><span class="token function">resolveAddress</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ktor-utils/io.ktor.util.network/-network-address/index.html">NetworkAddress</a></div><div class="brief "><p class="paragraph">Resolve remote address of <a href="-proxy-config/index.html">ProxyConfig</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

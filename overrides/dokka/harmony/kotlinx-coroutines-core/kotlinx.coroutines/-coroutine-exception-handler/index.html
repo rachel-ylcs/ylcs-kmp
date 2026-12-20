@@ -1,0 +1,340 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>CoroutineExceptionHandler</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":kotlinx-coroutines-core/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kotlinx-coroutines-core/commonMain" data-filter=":kotlinx-coroutines-core/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.kotlinx:kotlinx-coroutines-core::kotlinx.coroutines/CoroutineExceptionHandler///PointingToDeclaration//701562408">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.kotlinx:kotlinx-coroutines-core</a><span class="delimiter">/</span><a href="../index.html">kotlinx.coroutines</a><span class="delimiter">/</span><span class="current">CoroutineExceptionHandler</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Coroutine</span><wbr><span>Exception</span><wbr><span><span>Handler</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="index.html">CoroutineExceptionHandler</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/-element/index.html">CoroutineContext.Element</a></div><p class="paragraph">An optional element in the <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a> to handle coroutine exceptions without a clear propagation path.</p><p class="paragraph">This interface is part of the overall strategy through which <code class="lang-kotlin">kotlinx.coroutines</code> ensures <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-throwable/index.html">exceptions</a> don't go unnoticed.</p><p class="paragraph">In most scenarios, there exists a clear exception propagation path for processing failures in coroutines. For example, a <a href="../coroutine-scope.html">coroutineScope</a> call can rethrow the exception to the caller, and failing coroutines typically <a href="../-job/cancel.html">cancel</a> their <a href="../-job/parent.html">parent</a> coroutines. See "Propagation paths recognized by <code class="lang-kotlin">kotlinx.coroutines</code>" below for an enumeration of ways an exception in a coroutine can get propagated.</p><p class="paragraph">However, in some cases, a clear propagation path is not available. Example:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">supervisorScope {<br>    launch { error("Failure") }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">Here, the coroutine created by <code class="lang-kotlin">launch</code> fails with the exception <code class="lang-kotlin">"Failure"</code>, and <a href="../supervisor-scope.html">supervisorScope</a> does not react to exceptions from its children, as opposed to <a href="../coroutine-scope.html">coroutineScope</a>.</p><p class="paragraph">In such cases, a <a href="index.html">CoroutineExceptionHandler</a> should be used to process the exceptions:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">withContext(CoroutineExceptionHandler { ctx, ex -&gt;<br>    println("Exception $ex thrown from coroutine context $ctx")<br>}) {<br>    supervisorScope {<br>        launch { error("Failure") }<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">Not handling a lost exception with a <a href="index.html">CoroutineExceptionHandler</a> is treated as a programming error by <code class="lang-kotlin">kotlinx.coroutines</code> and will invoke last-resort exception handling, <strong>potentially crashing the program</strong>. See the "Platform-specific last-resort handling of lost exceptions" section for details.</p><h3 class="">Propagation paths recognized by <code class="lang-kotlin">kotlinx.coroutines</code></h3><p class="paragraph">The only exceptions that need to be propagated are those with which coroutines finish. If an exception is handled via a <code class="lang-kotlin">try</code>/<code class="lang-kotlin">catch</code> block inside the coroutine itself, the coroutine machinery will not even learn about it:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">launch {<br>    try {<br>        throw IllegalStateException("""<br>            This exception will not even need to be propagated,<br>            since it gets caught inside the coroutine.<br>        """)<br>    } catch (_: IllegalStateException) {<br>        println("Caught an exception")<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">Exceptions in lexically scoped coroutines (those that, like <a href="../coroutine-scope.html">coroutineScope</a>, return the result to the caller) are always propagated by being rethrown to the caller:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">// This function will throw an `IllegalStateException`<br>coroutineScope {<br>    throw IllegalStateException("""<br>        This exception is propagated<br>        by being rethrown to the caller.<br>    """)<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">An exception is considered to be propagated if it's transferred to the parent through <a href="../-coroutine-scope/index.html">structured concurrency</a>:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">coroutineScope {<br>    launch {<br>        throw IllegalStateException("""<br>            This exception is propagated<br>            by `launch` to its parent (`coroutineScope`)<br>            that is able to process child exceptions.<br>        """)<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">Finally, an exception is considered to have been propagated if the return value of the coroutine builder allows querying the result of the coroutine's execution:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val deferred = GlobalScope.async {<br>    throw IllegalStateException("""<br>        This exception is propagated,<br>        since calling `await()` on `deferred`<br>        will rethrow the exception.<br>    """)<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">When none of the propagation paths listed above apply, an exception cannot be propagated. Most common examples are coroutines created using the <a href="../launch.html">launch</a> function on a scope with no <a href="../-job/index.html">Job</a> (most notably, <a href="../-global-scope/index.html">GlobalScope</a>) or a <a href="../-supervisor-job.html">SupervisorJob</a>:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">supervisorScope {<br>    launch {<br>        throw IllegalStateException("""<br>            This is an exception with **no propagation path**, since<br>            1. The block of `launch` finishes with it.<br>            2. `launch` is not lexically scoped,<br>            3. `supervisorScope` does not handle the failures in children,<br>            4. `launch` returns a `Job`, which does not allow querying the exception.<br>        """)<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">GlobalScope.launch {<br>    throw IllegalStateException("This is an **unpropagated exception**.")<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h3 class="">Platform-specific last-resort handling of lost exceptions</h3><p class="paragraph">When no <a href="index.html">CoroutineExceptionHandler</a> is present in the <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a> of the failing coroutine, an exception with no propagation path is handled in the following way as the last-resort measure:</p><ul><li><p class="paragraph">On JVM, all instances of <a href="index.html">CoroutineExceptionHandler</a> found via <code class="lang-kotlin">ServiceLoader</code> and the current thread's <code class="lang-kotlin">Thread.uncaughtExceptionHandler</code> are invoked.</p></li><li><p class="paragraph">On Native, the whole application crashes with the exception.</p></li><li><p class="paragraph">On JS and Wasm JS, the exception is reported to the JavaScript runtime via the <code class="lang-kotlin">reportError</code> API if it's available. For older JavaScript runtimes that don't support it, a new macrotask failing with the same exception is scheduled for execution.</p></li><li><p class="paragraph">On Wasm/WASI, the <code class="lang-kotlin">proc_exit</code> procedure is invoked with a non-zero error code, terminating the process.</p></li></ul><h3 class="">Recommended patterns for handling coroutine exceptions</h3><p class="paragraph">A <a href="index.html">CoroutineExceptionHandler</a> is intended to be a more lenient version of the platform-specific last-resort handling of coroutine exceptions, allowing one to log exceptions, show an error message, restart the program, and in general, fail more gracefully. It is not a replacement for handling exceptions in the normal control flow, and it only gets invoked after the coroutine has completed and can no longer be resumed.</p><p class="paragraph">If you need to handle the exception in a specific part of the code, it is recommended to use <code class="lang-kotlin">try</code>/<code class="lang-kotlin">catch</code> around the corresponding code inside your coroutine instead of relying on a <a href="index.html">CoroutineExceptionHandler</a>. This way, you can prevent completion of the coroutine with the exception, retry the operation, and/or take arbitrary other actions:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">scope.launch { // launch a child coroutine in a scope<br>    try {<br>         // do something<br>    } catch (e: Throwable) {<br>         if (e is CancellationException) ensureActive()<br>         // handle exception<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">Alternatively, whenever a failure is indeed supposed to terminate a coroutine, using <a href="../async.html">async</a> instead of <a href="../launch.html">launch</a> and later calling <a href="../-deferred/await.html">Deferred.await</a> instead of <a href="../-job/join.html">Job.join</a> on its result to check if the computation was successful will allow gracefully processing the exception.</p><h3 class="">Pitfalls</h3><h4 class="">Using a <a href="index.html">CoroutineExceptionHandler</a> does not prevent coroutine failures</h4><p class="paragraph">A <a href="index.html">CoroutineExceptionHandler</a> is only called after the coroutine completes if, informally, the exception has nowhere else to go. A common pitfall is trying to use a <a href="index.html">CoroutineExceptionHandler</a> to prevent the expected failure of a child coroutine from also making the parent coroutine fail:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">coroutineScope {<br>    launch(CoroutineExceptionHandler { ctx, ex -&gt;<br>        println("This line will not be printed!")<br>    }) {<br>        error("This failure will cancel `coroutineScope`!")<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">A <a href="index.html">CoroutineExceptionHandler</a> has no effect in the scenario above. The propagation path for the failure in <a href="../launch.html">launch</a> is to cancel the <a href="../coroutine-scope.html">coroutineScope</a>, and <a href="index.html">CoroutineExceptionHandler</a> is only used for exceptions without a propagation path.</p><p class="paragraph">Using <code class="lang-kotlin">try</code>/<code class="lang-kotlin">catch</code> is the proper way to prevent <a href="../launch.html">launch</a> from failing and propagating the exception. See "Recommended patterns for handling coroutine exceptions" above for more details.</p><h4 class="">Overriding <a href="index.html">CoroutineExceptionHandler</a> in coroutines with exception propagation paths has no effect</h4><p class="paragraph">Consider this snippet:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">// Launch the parent coroutine:<br>GlobalScope.launch(CoroutineExceptionHandler { ctx, e -&gt; println("Outer") }) {<br>    // Launch the child coroutine:<br>    launch(CoroutineExceptionHandler { ctx, e -&gt; println("Nested") }) {<br>        error("Error")<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">It will print <code class="lang-kotlin">Outer</code>, even though the coroutine where the failure originally happened specifies its own <a href="index.html">CoroutineExceptionHandler</a>. The explanation is that initially, the exception <em>does</em> have a propagation path and will get propagated to the parent coroutine using structured concurrency. The parent itself, however, has no viable propagation path and has to use <em>its own</em> <a href="index.html">CoroutineExceptionHandler</a>.</p><p class="paragraph">Similarly, this <a href="index.html">CoroutineExceptionHandler</a> is redundant and will never be invoked:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">GlobalScope.async(CoroutineExceptionHandler { ctx, e -&gt;<br>    println("This line will not be printed!")<br>}) {<br>    error("Error")<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">The caller of <a href="../async.html">async</a> is responsible for handling the exceptions in the returned <a href="../-deferred/index.html">Deferred</a> value.</p></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-1566510742%2FClasslikes%2F701562408" anchor-label="Key" id="-1566510742%2FClasslikes%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-key/index.html"><span><span>Key</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1566510742%2FClasslikes%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-key/index.html">Key</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/-key/index.html">CoroutineContext.Key</a><span class="token operator">&lt;</span><a href="index.html">CoroutineExceptionHandler</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Key for the <a href="index.html">CoroutineExceptionHandler</a> instance in a coroutine context.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="352679320%2FProperties%2F701562408" anchor-label="isActive" id="352679320%2FProperties%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_PROPERTY" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../is-active.html"><span>is</span><wbr><span><span>Active</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="352679320%2FProperties%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">.</span><a href="../is-active.html">isActive</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> when the <a href="../-job/index.html">Job</a> of the coroutine in this context is still active (has not completed and was not cancelled yet) or the context does not have a <a href="../-job/index.html">Job</a> in it.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1336150609%2FProperties%2F701562408" anchor-label="job" id="-1336150609%2FProperties%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_PROPERTY" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../job.html"><span><span>job</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1336150609%2FProperties%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">.</span><a href="../job.html">job</a><span class="token operator">: </span><a href="../-job/index.html">Job</a></div><div class="brief "><p class="paragraph">Retrieves the current <a href="../-job/index.html">Job</a> instance from the given <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a> or throws <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-state-exception/index.html">IllegalStateException</a> if no job is present in the context.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-951571167%2FProperties%2F701562408" anchor-label="key" id="-951571167%2FProperties%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-job/index.html#-951571167%2FProperties%2F701562408"><span><span>key</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-951571167%2FProperties%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="../-job/index.html#-951571167%2FProperties%2F701562408">key</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/-key/index.html">CoroutineContext.Key</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-1813356219%2FFunctions%2F701562408" anchor-label="cancel" id="-1813356219%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../cancel.html"><span><span>cancel</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1813356219%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">.</span><a href="../cancel.html"><span class="token function">cancel</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cause<span class="token operator">: </span><a href="../-cancellation-exception/index.html">CancellationException</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Cancels <a href="../-job/index.html">Job</a> of this context with an optional cancellation cause. See <a href="../-job/cancel.html">Job.cancel</a> for details.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1071635428%2FFunctions%2F701562408" anchor-label="cancelChildren" id="1071635428%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../cancel-children.html"><span>cancel</span><wbr><span><span>Children</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1071635428%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">.</span><a href="../cancel-children.html"><span class="token function">cancelChildren</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cause<span class="token operator">: </span><a href="../-cancellation-exception/index.html">CancellationException</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Cancels all children of the <a href="../-job/index.html">Job</a> in this context, without touching the state of this job itself with an optional cancellation cause. See <a href="../-job/cancel.html">Job.cancel</a>. It does not do anything if there is no job in the context or it has no children.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-875908604%2FFunctions%2F701562408" anchor-label="ensureActive" id="-875908604%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../ensure-active.html"><span>ensure</span><wbr><span><span>Active</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-875908604%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">.</span><a href="../ensure-active.html"><span class="token function">ensureActive</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Ensures that job in the current context is <a href="../-job/is-active.html">active</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="466442070%2FFunctions%2F701562408" anchor-label="fold" id="466442070%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-closeable-coroutine-dispatcher/index.html#466442070%2FFunctions%2F701562408"><span><span>fold</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="466442070%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../-closeable-coroutine-dispatcher/index.html#466442070%2FFunctions%2F701562408">R</a><span class="token operator">&gt; </span><a href="../-closeable-coroutine-dispatcher/index.html#466442070%2FFunctions%2F701562408"><span class="token function">fold</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">initial<span class="token operator">: </span><a href="../-closeable-coroutine-dispatcher/index.html#466442070%2FFunctions%2F701562408">R</a><span class="token punctuation">, </span></span><span class="parameter ">operation<span class="token operator">: </span><span class="token punctuation">(</span><a href="../-closeable-coroutine-dispatcher/index.html#466442070%2FFunctions%2F701562408">R</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/-element/index.html">CoroutineContext.Element</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../-closeable-coroutine-dispatcher/index.html#466442070%2FFunctions%2F701562408">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-closeable-coroutine-dispatcher/index.html#466442070%2FFunctions%2F701562408">R</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="232613081%2FFunctions%2F701562408" anchor-label="get" id="232613081%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-closeable-coroutine-dispatcher/index.html#232613081%2FFunctions%2F701562408"><span><span>get</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="232613081%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">operator override </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../-closeable-coroutine-dispatcher/index.html#232613081%2FFunctions%2F701562408">E</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/-element/index.html">CoroutineContext.Element</a><span class="token operator">&gt; </span><a href="../-closeable-coroutine-dispatcher/index.html#232613081%2FFunctions%2F701562408"><span class="token function">get</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/-key/index.html">CoroutineContext.Key</a><span class="token operator">&lt;</span><a href="../-closeable-coroutine-dispatcher/index.html#232613081%2FFunctions%2F701562408">E</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-closeable-coroutine-dispatcher/index.html#232613081%2FFunctions%2F701562408">E</a><span class="token operator">?</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1789448646%2FFunctions%2F701562408" anchor-label="handleException" id="-1789448646%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="handle-exception.html"><span>handle</span><wbr><span><span>Exception</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1789448646%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="handle-exception.html"><span class="token function">handleException</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">context<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">, </span></span><span class="parameter ">exception<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-throwable/index.html">Throwable</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Handles an <a href="handle-exception.html">exception</a> that occurred in the given <a href="handle-exception.html">context</a>. It is invoked if a coroutine fails without a clear propagation path, as described in the <a href="index.html">CoroutineExceptionHandler</a> documentation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1830620809%2FFunctions%2F701562408" anchor-label="minusKey" id="-1830620809%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-closeable-coroutine-dispatcher/index.html#-1830620809%2FFunctions%2F701562408"><span>minus</span><wbr><span><span>Key</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1830620809%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="../-closeable-coroutine-dispatcher/index.html#-1830620809%2FFunctions%2F701562408"><span class="token function">minusKey</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/-key/index.html">CoroutineContext.Key</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1141296693%2FFunctions%2F701562408" anchor-label="plus" id="1141296693%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-closeable-coroutine-dispatcher/index.html#1141296693%2FFunctions%2F701562408"><span><span>plus</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1141296693%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">operator </span><span class="token keyword">fun </span><a href="../-closeable-coroutine-dispatcher/index.html#1141296693%2FFunctions%2F701562408"><span class="token function">plus</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">context<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

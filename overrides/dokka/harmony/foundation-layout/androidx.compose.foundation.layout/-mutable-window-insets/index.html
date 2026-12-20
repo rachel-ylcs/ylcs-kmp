@@ -1,0 +1,323 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>MutableWindowInsets</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":foundation-layout/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":foundation-layout/commonMain" data-filter=":foundation-layout/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.foundation:foundation-layout::androidx.compose.foundation.layout/MutableWindowInsets///PointingToDeclaration//-2081207279">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.foundation:foundation-layout</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.foundation.layout</a><span class="delimiter">/</span><span class="current">MutableWindowInsets</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Mutable</span><wbr><span>Window</span><wbr><span><span>Insets</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain" data-active="" data-toggle=":foundation-layout/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation-layout/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">MutableWindowInsets</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">initialInsets<span class="token operator">: </span><a href="../-window-insets/index.html">WindowInsets</a><span class="token operator"> = </span>WindowInsets(0, 0, 0, 0)</span></span><span class="token punctuation">)</span> : <a href="../-window-insets/index.html">WindowInsets</a></div><p class="paragraph">A <a href="../-window-insets/index.html">WindowInsets</a> whose values can change without changing the instance. This is useful to avoid recomposition when <a href="../-window-insets/index.html">WindowInsets</a> can change.</p><h4 class="">Samples</h4>androidx.compose.foundation.layout.samples.withConsumedInsetsSample</div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="439749139%2FConstructors%2F-2081207279" anchor-label="MutableWindowInsets" id="439749139%2FConstructors%2F-2081207279" data-filterable-set=":foundation-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-mutable-window-insets.html"><span>Mutable</span><wbr><span>Window</span><wbr><span><span>Insets</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="439749139%2FConstructors%2F-2081207279"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain" data-active="" data-toggle=":foundation-layout/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation-layout/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">initialInsets<span class="token operator">: </span><a href="../-window-insets/index.html">WindowInsets</a><span class="token operator"> = </span>WindowInsets(0, 0, 0, 0)</span></span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-1122005063%2FProperties%2F-2081207279" anchor-label="insets" id="-1122005063%2FProperties%2F-2081207279" data-filterable-set=":foundation-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="insets.html"><span><span>insets</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1122005063%2FProperties%2F-2081207279"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain" data-active="" data-toggle=":foundation-layout/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation-layout/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="insets.html">insets</a><span class="token operator">: </span><a href="../-window-insets/index.html">WindowInsets</a></div><div class="brief "><p class="paragraph">The <a href="../-window-insets/index.html">WindowInsets</a> that are used for <a href="get-left.html">left</a>, <a href="get-top.html">top</a>, <a href="get-right.html">right</a>, and <a href="get-bottom.html">bottom</a> values.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-262116794%2FFunctions%2F-2081207279" anchor-label="add" id="-262116794%2FFunctions%2F-2081207279" data-filterable-set=":foundation-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../add.html"><span><span>add</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-262116794%2FFunctions%2F-2081207279"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain" data-active="" data-toggle=":foundation-layout/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation-layout/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-window-insets/index.html">WindowInsets</a><span class="token punctuation">.</span><a href="../add.html"><span class="token function">add</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">insets<span class="token operator">: </span><a href="../-window-insets/index.html">WindowInsets</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-window-insets/index.html">WindowInsets</a></div><div class="brief "><p class="paragraph">Returns a <a href="../-window-insets/index.html">WindowInsets</a> that has values of this, added to the values of <a href="../add.html">insets</a>. For example, if this has a top of 10 and insets has a top of 5, the returned <a href="../-window-insets/index.html">WindowInsets</a> will have a top of 15.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-507897963%2FFunctions%2F-2081207279" anchor-label="asPaddingValues" id="-507897963%2FFunctions%2F-2081207279" data-filterable-set=":foundation-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../as-padding-values.html"><span>as</span><wbr><span>Padding</span><wbr><span><span>Values</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-507897963%2FFunctions%2F-2081207279"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain" data-active="" data-toggle=":foundation-layout/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation-layout/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-read-only-composable/index.html"><span class="token annotation builtin">ReadOnlyComposable</span></a></div><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="../-window-insets/index.html">WindowInsets</a><span class="token punctuation">.</span><a href="../as-padding-values.html"><span class="token function">asPaddingValues</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-padding-values/index.html">PaddingValues</a></div><div class="brief "><p class="paragraph">Convert a <a href="../-window-insets/index.html">WindowInsets</a> to a <a href="../-padding-values/index.html">PaddingValues</a> and uses <a href="../../../ui/androidx.compose.ui.platform/-local-density.html">LocalDensity</a> for DP to pixel conversion. <a href="../-padding-values/index.html">PaddingValues</a> can be passed to some containers to pad internal content so that it doesn't overlap the insets when fully scrolled. Ensure that the insets are <a href="../consume-window-insets.html">consumed</a> after the padding is applied if insets are to be used further down the hierarchy.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-window-insets/index.html">WindowInsets</a><span class="token punctuation">.</span><a href="../as-padding-values.html"><span class="token function">asPaddingValues</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">density<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-density/index.html">Density</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-padding-values/index.html">PaddingValues</a></div><div class="brief "><p class="paragraph">Convert a <a href="../-window-insets/index.html">WindowInsets</a> to a <a href="../-padding-values/index.html">PaddingValues</a> and uses <a href="../as-padding-values.html">density</a> for DP to pixel conversion. <a href="../-padding-values/index.html">PaddingValues</a> can be passed to some containers to pad internal content so that it doesn't overlap the insets when fully scrolled. Ensure that the insets are <a href="../consume-window-insets.html">consumed</a> after the padding is applied if insets are to be used further down the hierarchy.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1801142547%2FFunctions%2F-2081207279" anchor-label="exclude" id="-1801142547%2FFunctions%2F-2081207279" data-filterable-set=":foundation-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../exclude.html"><span><span>exclude</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1801142547%2FFunctions%2F-2081207279"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain" data-active="" data-toggle=":foundation-layout/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation-layout/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-window-insets/index.html">WindowInsets</a><span class="token punctuation">.</span><a href="../exclude.html"><span class="token function">exclude</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">insets<span class="token operator">: </span><a href="../-window-insets/index.html">WindowInsets</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-window-insets/index.html">WindowInsets</a></div><div class="brief "><p class="paragraph">Returns the values in this <a href="../-window-insets/index.html">WindowInsets</a> that are not also in <a href="../exclude.html">insets</a>. For example, if this <a href="../-window-insets/index.html">WindowInsets</a> has a <a href="../-window-insets/get-top.html">WindowInsets.getTop</a> value of <code class="lang-kotlin">10</code> and <a href="../exclude.html">insets</a> has a <a href="../-window-insets/get-top.html">WindowInsets.getTop</a> value of <code class="lang-kotlin">8</code>, the returned <a href="../-window-insets/index.html">WindowInsets</a> will have a <a href="../-window-insets/get-top.html">WindowInsets.getTop</a> value of <code class="lang-kotlin">2</code>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="420796499%2FFunctions%2F-2081207279" anchor-label="getBottom" id="420796499%2FFunctions%2F-2081207279" data-filterable-set=":foundation-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-bottom.html"><span>get</span><wbr><span><span>Bottom</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="420796499%2FFunctions%2F-2081207279"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain" data-active="" data-toggle=":foundation-layout/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation-layout/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="get-bottom.html"><span class="token function">getBottom</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">density<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-density/index.html">Density</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">The space, in pixels, at the bottom of the window that the inset represents.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2089400764%2FFunctions%2F-2081207279" anchor-label="getLeft" id="-2089400764%2FFunctions%2F-2081207279" data-filterable-set=":foundation-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-left.html"><span>get</span><wbr><span><span>Left</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2089400764%2FFunctions%2F-2081207279"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain" data-active="" data-toggle=":foundation-layout/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation-layout/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="get-left.html"><span class="token function">getLeft</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">density<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-density/index.html">Density</a><span class="token punctuation">, </span></span><span class="parameter ">layoutDirection<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-layout-direction/index.html">LayoutDirection</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">The space, in pixels, at the left of the window that the inset represents.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1155216695%2FFunctions%2F-2081207279" anchor-label="getRight" id="-1155216695%2FFunctions%2F-2081207279" data-filterable-set=":foundation-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-right.html"><span>get</span><wbr><span><span>Right</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1155216695%2FFunctions%2F-2081207279"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain" data-active="" data-toggle=":foundation-layout/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation-layout/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="get-right.html"><span class="token function">getRight</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">density<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-density/index.html">Density</a><span class="token punctuation">, </span></span><span class="parameter ">layoutDirection<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-layout-direction/index.html">LayoutDirection</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">The space, in pixels, at the right of the window that the inset represents.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1881548473%2FFunctions%2F-2081207279" anchor-label="getTop" id="1881548473%2FFunctions%2F-2081207279" data-filterable-set=":foundation-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-top.html"><span>get</span><wbr><span><span>Top</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1881548473%2FFunctions%2F-2081207279"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain" data-active="" data-toggle=":foundation-layout/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation-layout/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="get-top.html"><span class="token function">getTop</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">density<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-density/index.html">Density</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">The space, in pixels, at the top of the window that the inset represents.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1187937357%2FFunctions%2F-2081207279" anchor-label="only" id="-1187937357%2FFunctions%2F-2081207279" data-filterable-set=":foundation-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../only.html"><span><span>only</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1187937357%2FFunctions%2F-2081207279"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain" data-active="" data-toggle=":foundation-layout/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation-layout/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-window-insets/index.html">WindowInsets</a><span class="token punctuation">.</span><a href="../only.html"><span class="token function">only</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">sides<span class="token operator">: </span><a href="../-window-insets-sides/index.html">WindowInsetsSides</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-window-insets/index.html">WindowInsets</a></div><div class="brief "><p class="paragraph">Returns a <a href="../-window-insets/index.html">WindowInsets</a> that eliminates all dimensions except the ones that are enabled. For example, to have a <a href="../-window-insets/index.html">WindowInsets</a> at the bottom of the screen, pass <a href="../-window-insets-sides/-companion/-bottom.html">WindowInsetsSides.Bottom</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1152241496%2FFunctions%2F-2081207279" anchor-label="union" id="1152241496%2FFunctions%2F-2081207279" data-filterable-set=":foundation-layout/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../union.html"><span><span>union</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1152241496%2FFunctions%2F-2081207279"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":foundation-layout/commonMain" data-filterable-set=":foundation-layout/commonMain" data-active="" data-toggle=":foundation-layout/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":foundation-layout/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-window-insets/index.html">WindowInsets</a><span class="token punctuation">.</span><a href="../union.html"><span class="token function">union</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">insets<span class="token operator">: </span><a href="../-window-insets/index.html">WindowInsets</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-window-insets/index.html">WindowInsets</a></div><div class="brief "><p class="paragraph">Returns a <a href="../-window-insets/index.html">WindowInsets</a> that has the maximum values of this <a href="../-window-insets/index.html">WindowInsets</a> and <a href="../union.html">insets</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

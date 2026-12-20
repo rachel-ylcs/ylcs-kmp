@@ -1,0 +1,324 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>androidx.navigationevent</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":navigationevent/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":navigationevent/commonMain" data-filter=":navigationevent/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="androidx.navigationevent:navigationevent::androidx.navigationevent////PointingToDeclaration//1264900691">
+  <div class="breadcrumbs"><a href="../index.html">androidx.navigationevent:navigationevent</a><span class="delimiter">/</span><span class="current">androidx.navigationevent</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-732539754%2FClasslikes%2F1264900691" anchor-label="DirectNavigationEventInput" id="-732539754%2FClasslikes%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-direct-navigation-event-input/index.html"><span>Direct</span><wbr><span>Navigation</span><wbr><span>Event</span><wbr><span><span>Input</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-732539754%2FClasslikes%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-direct-navigation-event-input/index.html">DirectNavigationEventInput</a> : <a href="-navigation-event-input/index.html">NavigationEventInput</a></div><div class="brief "><p class="paragraph">An input that can send events to a <a href="-navigation-event-dispatcher/index.html">NavigationEventDispatcher</a>. Instead of subclassing <a href="-navigation-event-input/index.html">NavigationEventInput</a>, users can create instances of this class and use it directly.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1840221223%2FClasslikes%2F1264900691" anchor-label="ExperimentalNavigationEventApi" id="1840221223%2FClasslikes%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-experimental-navigation-event-api/index.html"><span>Experimental</span><wbr><span>Navigation</span><wbr><span>Event</span><wbr><span><span>Api</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1840221223%2FClasslikes%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-target/index.html"><span class="token annotation builtin">Target</span></a><span class="token punctuation">(</span><span>allowedTargets<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-c-l-a-s-s/index.html">AnnotationTarget.CLASS</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-a-n-n-o-t-a-t-i-o-n_-c-l-a-s-s/index.html">AnnotationTarget.ANNOTATION_CLASS</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-p-r-o-p-e-r-t-y/index.html">AnnotationTarget.PROPERTY</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-f-i-e-l-d/index.html">AnnotationTarget.FIELD</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-l-o-c-a-l_-v-a-r-i-a-b-l-e/index.html">AnnotationTarget.LOCAL_VARIABLE</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-v-a-l-u-e_-p-a-r-a-m-e-t-e-r/index.html">AnnotationTarget.VALUE_PARAMETER</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-c-o-n-s-t-r-u-c-t-o-r/index.html">AnnotationTarget.CONSTRUCTOR</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-f-u-n-c-t-i-o-n/index.html">AnnotationTarget.FUNCTION</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-p-r-o-p-e-r-t-y_-g-e-t-t-e-r/index.html">AnnotationTarget.PROPERTY_GETTER</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-p-r-o-p-e-r-t-y_-s-e-t-t-e-r/index.html">AnnotationTarget.PROPERTY_SETTER</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-t-y-p-e-a-l-i-a-s/index.html">AnnotationTarget.TYPEALIAS</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-requires-opt-in/index.html"><span class="token annotation builtin">RequiresOptIn</span></a><span class="token punctuation">(</span><span>level<span class="token operator"> = </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-requires-opt-in/-level/-w-a-r-n-i-n-g/index.html">RequiresOptIn.Level.WARNING</a></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="-experimental-navigation-event-api/index.html">ExperimentalNavigationEventApi</a></div><div class="brief "><p class="paragraph">Marks declarations that are still <strong>experimental</strong> in the NavigationEvent API, which means that the design of the corresponding declarations has open issues which may (or may not) lead to changes in the future. There is a chance that these declarations will be deprecated in the near future, or their behavior and semantics may change in a way that breaks existing code.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1019012473%2FClasslikes%2F1264900691" anchor-label="NavigationEvent" id="1019012473%2FClasslikes%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-navigation-event/index.html"><span>Navigation</span><wbr><span><span>Event</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1019012473%2FClasslikes%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">class </span><a href="-navigation-event/index.html">NavigationEvent</a>&nbsp;<span><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-overloads/index.html"><span class="token annotation builtin">JvmOverloads</span></a>&nbsp;</span><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>swipeEdge<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span>EDGE_NONE<span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-float-range/index.html"><span class="token annotation builtin">FloatRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0.0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">1.0</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span><span class="token keyword">val </span>progress<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-float-range/index.html"><span class="token annotation builtin">FloatRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0.0</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span><span class="token keyword">val </span>touchX<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-float-range/index.html"><span class="token annotation builtin">FloatRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0.0</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span><span class="token keyword">val </span>touchY<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>frameTimeMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator"> = </span><span class="token constant">0</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Represents a system navigation event, such as a predictive back gesture or a back button press.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-133377390%2FClasslikes%2F1264900691" anchor-label="NavigationEventDispatcher" id="-133377390%2FClasslikes%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-navigation-event-dispatcher/index.html"><span>Navigation</span><wbr><span>Event</span><wbr><span><span>Dispatcher</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-133377390%2FClasslikes%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-navigation-event-dispatcher/index.html">NavigationEventDispatcher</a></div><div class="brief "><p class="paragraph">A dispatcher for navigation events that can be organized hierarchically.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2105841859%2FClasslikes%2F1264900691" anchor-label="NavigationEventDispatcherOwner" id="-2105841859%2FClasslikes%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-navigation-event-dispatcher-owner/index.html"><span>Navigation</span><wbr><span>Event</span><wbr><span>Dispatcher</span><wbr><span><span>Owner</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2105841859%2FClasslikes%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-navigation-event-dispatcher-owner/index.html">NavigationEventDispatcherOwner</a></div><div class="brief "><p class="paragraph">A class that has an <a href="-navigation-event-dispatcher/index.html">NavigationEventDispatcher</a> that allows you to register a <a href="-navigation-event-handler/index.html">NavigationEventHandler</a> for handling navigation events.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1700534783%2FClasslikes%2F1264900691" anchor-label="NavigationEventHandler" id="1700534783%2FClasslikes%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-navigation-event-handler/index.html"><span>Navigation</span><wbr><span>Event</span><wbr><span><span>Handler</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1700534783%2FClasslikes%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="-navigation-event-handler/index.html">NavigationEventHandler</a><span class="token operator">&lt;</span><a href="-navigation-event-handler/index.html">T</a><span class="token operator"> : </span><a href="-navigation-event-info/index.html">NavigationEventInfo</a><span class="token operator">&gt;</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">initialInfo<span class="token operator">: </span><a href="-navigation-event-handler/index.html">T</a><span class="token punctuation">, </span></span><span class="parameter ">isBackEnabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">isForwardEnabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Base class for handling navigation gestures dispatched by a <a href="-navigation-event-dispatcher/index.html">NavigationEventDispatcher</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1837249525%2FClasslikes%2F1264900691" anchor-label="NavigationEventHistory" id="1837249525%2FClasslikes%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-navigation-event-history/index.html"><span>Navigation</span><wbr><span>Event</span><wbr><span><span>History</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1837249525%2FClasslikes%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">class </span><a href="-navigation-event-history/index.html">NavigationEventHistory</a></div><div class="brief "><p class="paragraph">Represents an immutable snapshot of the navigation history stack.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1274350699%2FClasslikes%2F1264900691" anchor-label="NavigationEventInfo" id="1274350699%2FClasslikes%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-navigation-event-info/index.html"><span>Navigation</span><wbr><span>Event</span><wbr><span><span>Info</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1274350699%2FClasslikes%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="-navigation-event-info/index.html">NavigationEventInfo</a></div><div class="brief "><p class="paragraph">Provides contextual information about a navigation state (e.g., a screen or route).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-272580737%2FClasslikes%2F1264900691" anchor-label="NavigationEventInput" id="-272580737%2FClasslikes%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-navigation-event-input/index.html"><span>Navigation</span><wbr><span>Event</span><wbr><span><span>Input</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-272580737%2FClasslikes%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="-navigation-event-input/index.html">NavigationEventInput</a></div><div class="brief "><p class="paragraph">An abstract class for components that generate and dispatch navigation events.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-495601331%2FClasslikes%2F1264900691" anchor-label="NavigationEventTransitionState" id="-495601331%2FClasslikes%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-navigation-event-transition-state/index.html"><span>Navigation</span><wbr><span>Event</span><wbr><span>Transition</span><wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-495601331%2FClasslikes%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">sealed </span><span class="token keyword">class </span><a href="-navigation-event-transition-state/index.html">NavigationEventTransitionState</a></div><div class="brief "><p class="paragraph">Represents the physical state of a navigation gesture, such as a predictive back or forward swipe.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1719237640%2FClasslikes%2F1264900691" anchor-label="OnBackCompletedFallback" id="-1719237640%2FClasslikes%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-on-back-completed-fallback/index.html"><span>On</span><wbr><span>Back</span><wbr><span>Completed</span><wbr><span><span>Fallback</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1719237640%2FClasslikes%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token keyword">interface </span><a href="-on-back-completed-fallback/index.html">OnBackCompletedFallback</a></div><div class="brief "><p class="paragraph">A listener that provides a final fallback action for unhandled <code class="lang-kotlin">backCompleted</code> callbacks.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="789064412%2FClasslikes%2F1264900691" anchor-label="OnForwardCompletedFallback" id="789064412%2FClasslikes%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-on-forward-completed-fallback/index.html"><span>On</span><wbr><span>Forward</span><wbr><span>Completed</span><wbr><span><span>Fallback</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="789064412%2FClasslikes%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token keyword">interface </span><a href="-on-forward-completed-fallback/index.html">OnForwardCompletedFallback</a></div><div class="brief "><p class="paragraph">A listener that provides a final fallback action for unhandled <code class="lang-kotlin">forwardCompleted</code> callbacks.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="591164278%2FFunctions%2F1264900691" anchor-label="NavigationEventDispatcherOwner" id="591164278%2FFunctions%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-navigation-event-dispatcher-owner.html"><span>Navigation</span><wbr><span>Event</span><wbr><span>Dispatcher</span><wbr><span><span>Owner</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="591164278%2FFunctions%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-name/index.html"><span class="token annotation builtin">JvmName</span></a><span class="token punctuation">(</span><span>name<span class="token operator"> = </span><span class="breakable-word"><span class="token string">"create"</span></span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">fun </span><a href="-navigation-event-dispatcher-owner.html"><span class="token function">NavigationEventDispatcherOwner</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">navigationEventDispatcher<span class="token operator">: </span><a href="-navigation-event-dispatcher/index.html">NavigationEventDispatcher</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-navigation-event-dispatcher-owner/index.html">NavigationEventDispatcherOwner</a></div><div class="brief "><p class="paragraph">Creates a <a href="-navigation-event-dispatcher-owner.html">NavigationEventDispatcherOwner</a> directly backed by the provided <a href="-navigation-event-dispatcher/index.html">NavigationEventDispatcher</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

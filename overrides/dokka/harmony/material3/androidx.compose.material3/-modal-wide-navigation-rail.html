@@ -1,0 +1,119 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>ModalWideNavigationRail</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":material3/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":material3/commonMain" data-filter=":material3/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="member" id="content" pageids="org.jetbrains.compose.material3:material3::androidx.compose.material3//ModalWideNavigationRail/#androidx.compose.ui.Modifier#androidx.compose.material3.WideNavigationRailState#kotlin.Boolean#androidx.compose.ui.graphics.Shape#androidx.compose.ui.graphics.Shape#androidx.compose.material3.WideNavigationRailColors#kotlin.Function0[kotlin.Unit]?#androidx.compose.ui.unit.Dp#androidx.compose.foundation.layout.WindowInsets#androidx.compose.foundation.layout.Arrangement.Vertical#androidx.compose.material3.ModalWideNavigationRailProperties#androidx.compose.foundation.layout.PaddingValues#kotlin.Function0[kotlin.Unit]/PointingToDeclaration//343393657">
+  <div class="breadcrumbs"><a href="../index.html">org.jetbrains.compose.material3:material3</a><span class="delimiter">/</span><a href="index.html">androidx.compose.material3</a><span class="delimiter">/</span><span class="current">ModalWideNavigationRail</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Modal</span><wbr><span>Wide</span><wbr><span>Navigation</span><wbr><span><span>Rail</span></span></h1>
+  </div>
+  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain" data-active="" data-toggle=":material3/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material3/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="-modal-wide-navigation-rail.html"><span class="token function">ModalWideNavigationRail</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">modifier<span class="token operator">: </span><a href="../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a><span class="token operator"> = </span>Modifier<span class="token punctuation">, </span></span><span class="parameter ">state<span class="token operator">: </span><a href="-wide-navigation-rail-state/index.html">WideNavigationRailState</a><span class="token operator"> = </span>rememberWideNavigationRailState()<span class="token punctuation">, </span></span><span class="parameter ">hideOnCollapse<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">collapsedShape<span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a><span class="token operator"> = </span>WideNavigationRailDefaults.modalCollapsedShape<span class="token punctuation">, </span></span><span class="parameter ">expandedShape<span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a><span class="token operator"> = </span>WideNavigationRailDefaults.modalExpandedShape<span class="token punctuation">, </span></span><span class="parameter ">colors<span class="token operator">: </span><a href="-wide-navigation-rail-colors/index.html">WideNavigationRailColors</a><span class="token operator"> = </span>WideNavigationRailDefaults.colors()<span class="token punctuation">, </span></span><span class="parameter ">header<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">expandedHeaderTopPadding<span class="token operator">: </span><a href="../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator"> = </span>0.dp<span class="token punctuation">, </span></span><span class="parameter ">windowInsets<span class="token operator">: </span><a href="../../foundation-layout/androidx.compose.foundation.layout/-window-insets/index.html">WindowInsets</a><span class="token operator"> = </span>WideNavigationRailDefaults.windowInsets<span class="token punctuation">, </span></span><span class="parameter ">arrangement<span class="token operator">: </span><a href="../../foundation-layout/androidx.compose.foundation.layout/-arrangement/-vertical/index.html">Arrangement.Vertical</a><span class="token operator"> = </span>WideNavigationRailDefaults.arrangement<span class="token punctuation">, </span></span><span class="parameter ">expandedProperties<span class="token operator">: </span><a href="-modal-wide-navigation-rail-properties/index.html">ModalWideNavigationRailProperties</a><span class="token operator"> = </span>WideNavigationRailDefaults.ModalExpandedProperties<span class="token punctuation">, </span></span><span class="parameter ">contentPadding<span class="token operator">: </span><a href="../../foundation-layout/androidx.compose.foundation.layout/-padding-values/index.html">PaddingValues</a><span class="token operator"> = </span>WideNavigationRailDefaults.ContentPadding<span class="token punctuation">, </span></span><span class="parameter ">content<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span></div><p class="paragraph">Material design modal wide navigation rail.</p><p class="paragraph">Wide navigation rails provide access to primary destinations in apps when using tablet and desktop screens.</p><p class="paragraph">The modal wide navigation rail should be used to display multiple <a href="-wide-navigation-rail-item.html">WideNavigationRailItem</a>s, each representing a singular app destination, and, optionally, a header containing a menu button, a <a href="-floating-action-button.html">FloatingActionButton</a>, and/or a logo. Each destination is typically represented by an icon and a text label.</p><p class="paragraph">The <a href="-modal-wide-navigation-rail.html">ModalWideNavigationRail</a> when collapsed behaves like a collapsed <a href="-wide-navigation-rail.html">WideNavigationRail</a>. When expanded, the modal wide navigation rail blocks interaction with the rest of an app’s content with a scrim. It is elevated above the app’s UI and doesn't affect the screen’s layout grid. That can be achieved like so:</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>modifier</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the <a href="../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a> to be applied to this wide navigation rail</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>state</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the <a href="-wide-navigation-rail-state/index.html">WideNavigationRailState</a> of this wide navigation rail</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>hide</span><wbr><span>On</span><wbr><span><span>Collapse</span></span></u></div></span></div><div><div class="title"><p class="paragraph">whether this wide navigation rail should slide offscreen when it collapses and be hidden, or stay on screen as a collapsed wide navigation rail (default)</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>collapsed</span><wbr><span><span>Shape</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the shape of this wide navigation rail's container when it's collapsed</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>expanded</span><wbr><span><span>Shape</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the shape of this wide navigation rail's container when it's expanded</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>colors</span></span></u></div></span></div><div><div class="title"><p class="paragraph"><a href="-wide-navigation-rail-colors/index.html">WideNavigationRailColors</a> that will be used to resolve the colors used for this wide navigation rail. See <a href="-wide-navigation-rail-defaults/colors.html">WideNavigationRailDefaults.colors</a></p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>header</span></span></u></div></span></div><div><div class="title"><p class="paragraph">optional header that may hold a <a href="-floating-action-button.html">FloatingActionButton</a> or a logo</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>expanded</span><wbr><span>Header</span><wbr><span>Top</span><wbr><span><span>Padding</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the padding to be applied to the top of the rail. It's usually needed in order to align the content of the rail between the collapsed and expanded animation</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>window</span><wbr><span><span>Insets</span></span></u></div></span></div><div><div class="title"><p class="paragraph">a window insets of the wide navigation rail</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>arrangement</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the <a href="../../foundation-layout/androidx.compose.foundation.layout/-arrangement/-vertical/index.html">Arrangement.Vertical</a> of this wide navigation rail</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>expanded</span><wbr><span><span>Properties</span></span></u></div></span></div><div><div class="title"><p class="paragraph"><a href="-modal-wide-navigation-rail-properties/index.html">ModalWideNavigationRailProperties</a> for further customization of the expanded modal wide navigation rail's window behavior</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>content</span><wbr><span><span>Padding</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the spacing values to apply internally between the container and the content</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material3/commonMain" data-filterable-set=":material3/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>content</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the content of this modal wide navigation rail, usually <a href="-wide-navigation-rail-item.html">WideNavigationRailItem</a>s</p></div></div></div></div></div><h4 class="">Samples</h4>androidx.compose.material3.samples.ModalWideNavigationRailSampleandroidx.compose.material3.samples.DismissibleModalWideNavigationRailSample</div>  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

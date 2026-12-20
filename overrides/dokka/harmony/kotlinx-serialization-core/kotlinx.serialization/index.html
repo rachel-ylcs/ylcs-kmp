@@ -1,0 +1,714 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>kotlinx.serialization</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":kotlinx-serialization-core/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kotlinx-serialization-core/commonMain" data-filter=":kotlinx-serialization-core/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="org.jetbrains.kotlinx:kotlinx-serialization-core::kotlinx.serialization////PointingToDeclaration//852338097">
+  <div class="breadcrumbs"><a href="../index.html">org.jetbrains.kotlinx:kotlinx-serialization-core</a><span class="delimiter">/</span><span class="current">kotlinx.serialization</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-1726161405%2FClasslikes%2F852338097" anchor-label="BinaryFormat" id="-1726161405%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-binary-format/index.html"><span>Binary</span><wbr><span><span>Format</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1726161405%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-binary-format/index.html">BinaryFormat</a> : <a href="-serial-format/index.html">SerialFormat</a></div><div class="brief "><p class="paragraph"><a href="-serial-format/index.html">SerialFormat</a> that allows conversions to and from <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a> via <a href="-binary-format/encode-to-byte-array.html">encodeToByteArray</a> and <a href="-binary-format/decode-from-byte-array.html">decodeFromByteArray</a> methods.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2014431914%2FClasslikes%2F852338097" anchor-label="Contextual" id="2014431914%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-contextual/index.html"><span><span>Contextual</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2014431914%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-target/index.html"><span class="token annotation builtin">Target</span></a><span class="token punctuation">(</span><span>allowedTargets<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-p-r-o-p-e-r-t-y/index.html">AnnotationTarget.PROPERTY</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-t-y-p-e/index.html">AnnotationTarget.TYPE</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="-contextual/index.html">Contextual</a></div><div class="brief "><p class="paragraph">Instructs the plugin to use <a href="-contextual-serializer/index.html">ContextualSerializer</a> on a given property or type. Context serializer is usually used when serializer for type can only be found in runtime. It is also possible to apply <a href="-contextual-serializer/index.html">ContextualSerializer</a> to every property of the given type, using file-level <a href="-use-contextual-serialization/index.html">UseContextualSerialization</a> annotation.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-364584456%2FClasslikes%2F852338097" anchor-label="ContextualSerializer" id="-364584456%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-contextual-serializer/index.html"><span>Contextual</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-364584456%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-contextual-serializer/index.html">ContextualSerializer</a><span class="token operator">&lt;</span><a href="-contextual-serializer/index.html">T</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt;</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">serializableClass<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-class/index.html">KClass</a><span class="token operator">&lt;</span><a href="-contextual-serializer/index.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">fallbackSerializer<span class="token operator">: </span><a href="-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="-contextual-serializer/index.html">T</a><span class="token operator">&gt;</span><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">typeArgumentsSerializers<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a><span class="token operator">&lt;</span><a href="-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span> : <a href="-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="-contextual-serializer/index.html">T</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">This class provides support for retrieving a serializer in runtime, instead of using the one precompiled by the serialization plugin. This serializer is enabled by <a href="-contextual/index.html">Contextual</a> or <a href="-use-contextual-serialization/index.html">UseContextualSerialization</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1760104347%2FClasslikes%2F852338097" anchor-label="DeserializationStrategy" id="-1760104347%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-deserialization-strategy/index.html"><span>Deserialization</span><wbr><span><span>Strategy</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1760104347%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-deserialization-strategy/index.html">DeserializationStrategy</a><span class="token operator">&lt;</span><span class="token keyword">out </span><a href="-deserialization-strategy/index.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Deserialization strategy defines the serial form of a type <a href="-deserialization-strategy/index.html">T</a>, including its structural description, declared by the <a href="-deserialization-strategy/descriptor.html">descriptor</a> and the actual deserialization process, defined by the implementation of the <a href="-deserialization-strategy/deserialize.html">deserialize</a> method.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1362490788%2FClasslikes%2F852338097" anchor-label="EncodeDefault" id="-1362490788%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-encode-default/index.html"><span>Encode</span><wbr><span><span>Default</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1362490788%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-target/index.html"><span class="token annotation builtin">Target</span></a><span class="token punctuation">(</span><span>allowedTargets<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-p-r-o-p-e-r-t-y/index.html">AnnotationTarget.PROPERTY</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="-encode-default/index.html">EncodeDefault</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>mode<span class="token operator">: </span><a href="-encode-default/-mode/index.html">EncodeDefault.Mode</a><span class="token operator"> = </span>Mode.ALWAYS</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Controls whether the target property is serialized when its value is equal to a default value, regardless of the format settings. Does not affect decoding and deserialization process.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1107679625%2FClasslikes%2F852338097" anchor-label="ExperimentalSerializationApi" id="1107679625%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-experimental-serialization-api/index.html"><span>Experimental</span><wbr><span>Serialization</span><wbr><span><span>Api</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1107679625%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-target/index.html"><span class="token annotation builtin">Target</span></a><span class="token punctuation">(</span><span>allowedTargets<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-c-l-a-s-s/index.html">AnnotationTarget.CLASS</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-p-r-o-p-e-r-t-y/index.html">AnnotationTarget.PROPERTY</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-f-u-n-c-t-i-o-n/index.html">AnnotationTarget.FUNCTION</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-t-y-p-e-a-l-i-a-s/index.html">AnnotationTarget.TYPEALIAS</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-requires-opt-in/index.html"><span class="token annotation builtin">RequiresOptIn</span></a><span class="token punctuation">(</span><span>level<span class="token operator"> = </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-requires-opt-in/-level/-w-a-r-n-i-n-g/index.html">RequiresOptIn.Level.WARNING</a></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="-experimental-serialization-api/index.html">ExperimentalSerializationApi</a></div><div class="brief "><p class="paragraph">Marks declarations that are still <strong>experimental</strong> in kotlinx.serialization, which means that the design of the corresponding declarations has open issues which may (or may not) lead to their changes in the future. Roughly speaking, there is a chance that those declarations will be deprecated in the near future or the semantics of their behavior may change in some way that may break some code.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1608492464%2FClasslikes%2F852338097" anchor-label="InheritableSerialInfo" id="1608492464%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-inheritable-serial-info/index.html"><span>Inheritable</span><wbr><span>Serial</span><wbr><span><span>Info</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1608492464%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-target/index.html"><span class="token annotation builtin">Target</span></a><span class="token punctuation">(</span><span>allowedTargets<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-a-n-n-o-t-a-t-i-o-n_-c-l-a-s-s/index.html">AnnotationTarget.ANNOTATION_CLASS</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="-inheritable-serial-info/index.html">InheritableSerialInfo</a></div><div class="brief "><p class="paragraph">Meta-annotation that commands the compiler plugin to handle the annotation as serialization-specific. Serialization-specific annotations are preserved in the <a href="../kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a> and can be retrieved during the serialization process with <a href="../kotlinx.serialization.descriptors/-serial-descriptor/get-element-annotations.html">SerialDescriptor.getElementAnnotations</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-814159788%2FClasslikes%2F852338097" anchor-label="InternalSerializationApi" id="-814159788%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-internal-serialization-api/index.html"><span>Internal</span><wbr><span>Serialization</span><wbr><span><span>Api</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-814159788%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-target/index.html"><span class="token annotation builtin">Target</span></a><span class="token punctuation">(</span><span>allowedTargets<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-c-l-a-s-s/index.html">AnnotationTarget.CLASS</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-p-r-o-p-e-r-t-y/index.html">AnnotationTarget.PROPERTY</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-f-u-n-c-t-i-o-n/index.html">AnnotationTarget.FUNCTION</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-t-y-p-e-a-l-i-a-s/index.html">AnnotationTarget.TYPEALIAS</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-requires-opt-in/index.html"><span class="token annotation builtin">RequiresOptIn</span></a><span class="token punctuation">(</span><span>level<span class="token operator"> = </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-requires-opt-in/-level/-e-r-r-o-r/index.html">RequiresOptIn.Level.ERROR</a></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="-internal-serialization-api/index.html">InternalSerializationApi</a></div><div class="brief "><p class="paragraph">Public API marked with this annotation is effectively <strong>internal</strong>, which means it should not be used outside of <code class="lang-kotlin">kotlinx.serialization</code>. Signature, semantics, source and binary compatibilities are not guaranteed for this API and will be changed without any warnings or migration aids. If you cannot avoid using internal API to solve your problem, please report your use-case to serialization's issue tracker.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="962601611%2FClasslikes%2F852338097" anchor-label="KeepGeneratedSerializer" id="962601611%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-keep-generated-serializer/index.html"><span>Keep</span><wbr><span>Generated</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="962601611%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-target/index.html"><span class="token annotation builtin">Target</span></a><span class="token punctuation">(</span><span>allowedTargets<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-c-l-a-s-s/index.html">AnnotationTarget.CLASS</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="-keep-generated-serializer/index.html">KeepGeneratedSerializer</a></div><div class="brief "><p class="paragraph">Instructs the serialization plugin to keep automatically generated implementation of <a href="-k-serializer/index.html">KSerializer</a> for the current class if a custom serializer is specified at the same time <code class="lang-kotlin">@Serializable(with=SomeSerializer::class)</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="30741258%2FClasslikes%2F852338097" anchor-label="KSerializer" id="30741258%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-k-serializer/index.html"><span><span>KSerializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="30741258%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="-k-serializer/index.html">T</a><span class="token operator">&gt;</span> : <a href="-serialization-strategy/index.html">SerializationStrategy</a><span class="token operator">&lt;</span><a href="-k-serializer/index.html">T</a><span class="token operator">&gt; </span>, <a href="-deserialization-strategy/index.html">DeserializationStrategy</a><span class="token operator">&lt;</span><a href="-k-serializer/index.html">T</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">KSerializer is responsible for the representation of a serial form of a type <a href="-k-serializer/index.html">T</a> in terms of <a href="../kotlinx.serialization.encoding/-encoder/index.html">encoders</a> and <a href="../kotlinx.serialization.encoding/-decoder/index.html">decoders</a> and for constructing and deconstructing <a href="-k-serializer/index.html">T</a> from/to a sequence of encoding primitives. For classes marked with <a href="-serializable/index.html">@Serializable</a>, can be obtained from generated companion extension <code class="lang-kotlin">.serializer()</code> or from <a href="serializer.html">serializer<t>()</t></a> function.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-557208009%2FClasslikes%2F852338097" anchor-label="MetaSerializable" id="-557208009%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-meta-serializable/index.html"><span>Meta</span><wbr><span><span>Serializable</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-557208009%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-target/index.html"><span class="token annotation builtin">Target</span></a><span class="token punctuation">(</span><span>allowedTargets<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-a-n-n-o-t-a-t-i-o-n_-c-l-a-s-s/index.html">AnnotationTarget.ANNOTATION_CLASS</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div><div class="block"><span class="token annotation builtin">@</span><a href="-experimental-serialization-api/index.html"><span class="token annotation builtin">ExperimentalSerializationApi</span></a></div></div><span class="token keyword">annotation class </span><a href="-meta-serializable/index.html">MetaSerializable</a></div><div class="brief "><p class="paragraph">The meta-annotation for adding <a href="-serializable/index.html">Serializable</a> behaviour to user-defined annotations.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-608908756%2FClasslikes%2F852338097" anchor-label="MissingFieldException" id="-608908756%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-missing-field-exception/index.html"><span>Missing</span><wbr><span>Field</span><wbr><span><span>Exception</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-608908756%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="-experimental-serialization-api/index.html"><span class="token annotation builtin">ExperimentalSerializationApi</span></a></div></div><span class="token keyword">class </span><a href="-missing-field-exception/index.html">MissingFieldException</a> : <a href="-serialization-exception/index.html">SerializationException</a></div><div class="brief "><p class="paragraph">Thrown when <a href="-k-serializer/index.html">KSerializer</a> did not receive a non-optional property from <a href="../kotlinx.serialization.encoding/-composite-decoder/index.html">CompositeDecoder</a> and <a href="../kotlinx.serialization.encoding/-composite-decoder/decode-element-index.html">CompositeDecoder.decodeElementIndex</a> had already returned <a href="../kotlinx.serialization.encoding/-composite-decoder/-companion/-d-e-c-o-d-e_-d-o-n-e.html">CompositeDecoder.DECODE_DONE</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-384319823%2FClasslikes%2F852338097" anchor-label="Polymorphic" id="-384319823%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-polymorphic/index.html"><span><span>Polymorphic</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-384319823%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-target/index.html"><span class="token annotation builtin">Target</span></a><span class="token punctuation">(</span><span>allowedTargets<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-p-r-o-p-e-r-t-y/index.html">AnnotationTarget.PROPERTY</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-t-y-p-e/index.html">AnnotationTarget.TYPE</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-c-l-a-s-s/index.html">AnnotationTarget.CLASS</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="-polymorphic/index.html">Polymorphic</a></div><div class="brief "><p class="paragraph">Instructs the serialization plugin to use <a href="-polymorphic-serializer/index.html">PolymorphicSerializer</a> on an annotated property or type usage. When used on class, replaces its serializer with <a href="-polymorphic-serializer/index.html">PolymorphicSerializer</a> everywhere.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1515538113%2FClasslikes%2F852338097" anchor-label="PolymorphicSerializer" id="-1515538113%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-polymorphic-serializer/index.html"><span>Polymorphic</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1515538113%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-polymorphic-serializer/index.html">PolymorphicSerializer</a><span class="token operator">&lt;</span><a href="-polymorphic-serializer/index.html">T</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt;</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>baseClass<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-class/index.html">KClass</a><span class="token operator">&lt;</span><a href="-polymorphic-serializer/index.html">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span> : <a href="../kotlinx.serialization.internal/-abstract-polymorphic-serializer/index.html">AbstractPolymorphicSerializer</a><span class="token operator">&lt;</span><a href="-polymorphic-serializer/index.html">T</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">This class provides support for multiplatform polymorphic serialization for interfaces and abstract classes.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="25464988%2FClasslikes%2F852338097" anchor-label="Required" id="25464988%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-required/index.html"><span><span>Required</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="25464988%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-target/index.html"><span class="token annotation builtin">Target</span></a><span class="token punctuation">(</span><span>allowedTargets<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-p-r-o-p-e-r-t-y/index.html">AnnotationTarget.PROPERTY</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="-required/index.html">Required</a></div><div class="brief "><p class="paragraph">Indicates that property must be present during deserialization process, despite having a default value.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1174435111%2FClasslikes%2F852338097" anchor-label="SealedClassSerializer" id="-1174435111%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-sealed-class-serializer/index.html"><span>Sealed</span><wbr><span>Class</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1174435111%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="-internal-serialization-api/index.html"><span class="token annotation builtin">InternalSerializationApi</span></a></div></div><span class="token keyword">class </span><a href="-sealed-class-serializer/index.html">SealedClassSerializer</a><span class="token operator">&lt;</span><a href="-sealed-class-serializer/index.html">T</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt;</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">serialName<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>baseClass<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-class/index.html">KClass</a><span class="token operator">&lt;</span><a href="-sealed-class-serializer/index.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">subclasses<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-class/index.html">KClass</a><span class="token operator">&lt;</span><span class="token keyword">out </span><a href="-sealed-class-serializer/index.html">T</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">subclassSerializers<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a><span class="token operator">&lt;</span><a href="-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><span class="token keyword">out </span><a href="-sealed-class-serializer/index.html">T</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span> : <a href="../kotlinx.serialization.internal/-abstract-polymorphic-serializer/index.html">AbstractPolymorphicSerializer</a><span class="token operator">&lt;</span><a href="-sealed-class-serializer/index.html">T</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">This class provides support for multiplatform polymorphic serialization of sealed classes.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1849057003%2FClasslikes%2F852338097" anchor-label="SealedSerializationApi" id="-1849057003%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-sealed-serialization-api/index.html"><span>Sealed</span><wbr><span>Serialization</span><wbr><span><span>Api</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1849057003%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-target/index.html"><span class="token annotation builtin">Target</span></a></div><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-requires-opt-in/index.html"><span class="token annotation builtin">RequiresOptIn</span></a><span class="token punctuation">(</span><span>message<span class="token operator"> = </span><span class="breakable-word"><span class="token string">"This class or interface should not be inherited/implemented outside of kotlinx.serialization library. Note it is still permitted to use it directly. Read its documentation about inheritance for details."</span></span><span class="token punctuation">, </span></span><wbr><span>level<span class="token operator"> = </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-requires-opt-in/-level/-e-r-r-o-r/index.html">RequiresOptIn.Level.ERROR</a></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="-sealed-serialization-api/index.html">SealedSerializationApi</a></div><div class="brief "><p class="paragraph">Marks interfaces and non-final classes that can be freely referenced in users' code but should not be implemented or inherited. Such declarations are effectively <code class="lang-kotlin">sealed</code> and do not have this modifier purely for technical reasons.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1423928752%2FClasslikes%2F852338097" anchor-label="SerialFormat" id="1423928752%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-serial-format/index.html"><span>Serial</span><wbr><span><span>Format</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1423928752%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-serial-format/index.html">SerialFormat</a></div><div class="brief "><p class="paragraph">Represents an instance of a serialization format that can interact with <a href="-k-serializer/index.html">KSerializer</a> and is a supertype of all entry points for a serialization. It does not impose any restrictions on a serialized form or underlying storage, neither it exposes them.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-504374695%2FClasslikes%2F852338097" anchor-label="SerialInfo" id="-504374695%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-serial-info/index.html"><span>Serial</span><wbr><span><span>Info</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-504374695%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-target/index.html"><span class="token annotation builtin">Target</span></a><span class="token punctuation">(</span><span>allowedTargets<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-a-n-n-o-t-a-t-i-o-n_-c-l-a-s-s/index.html">AnnotationTarget.ANNOTATION_CLASS</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="-serial-info/index.html">SerialInfo</a></div><div class="brief "><p class="paragraph">Meta-annotation that commands the compiler plugin to handle the annotation as serialization-specific. Serialization-specific annotations are preserved in the <a href="../kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a> and can be retrieved during the serialization process with <a href="../kotlinx.serialization.descriptors/-serial-descriptor/get-element-annotations.html">SerialDescriptor.getElementAnnotations</a> for properties annotations and <a href="../kotlinx.serialization.descriptors/-serial-descriptor/annotations.html">SerialDescriptor.annotations</a> for class annotations.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2073332284%2FClasslikes%2F852338097" anchor-label="Serializable" id="2073332284%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-serializable/index.html"><span><span>Serializable</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2073332284%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-target/index.html"><span class="token annotation builtin">Target</span></a><span class="token punctuation">(</span><span>allowedTargets<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-p-r-o-p-e-r-t-y/index.html">AnnotationTarget.PROPERTY</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-c-l-a-s-s/index.html">AnnotationTarget.CLASS</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-t-y-p-e/index.html">AnnotationTarget.TYPE</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="-serializable/index.html">Serializable</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>with<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-class/index.html">KClass</a><span class="token operator">&lt;</span><span class="token keyword">out </span><a href="-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token operator"> = </span>KSerializer::class</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">The main entry point to the serialization process. Applying <a href="-serializable/index.html">Serializable</a> to the Kotlin class instructs the serialization plugin to automatically generate implementation of <a href="-k-serializer/index.html">KSerializer</a> for the current class, that can be used to serialize and deserialize the class. The generated serializer can be accessed with <code class="lang-kotlin">T.serializer()</code> extension function on the class companion, both are generated by the plugin as well.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-237261700%2FClasslikes%2F852338097" anchor-label="SerializationException" id="-237261700%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-serialization-exception/index.html"><span>Serialization</span><wbr><span><span>Exception</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-237261700%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="-serialization-exception/index.html">SerializationException</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-argument-exception/index.html">IllegalArgumentException</a></div><div class="brief "><p class="paragraph">A generic exception indicating the problem in serialization or deserialization process.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1665791196%2FClasslikes%2F852338097" anchor-label="SerializationStrategy" id="-1665791196%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-serialization-strategy/index.html"><span>Serialization</span><wbr><span><span>Strategy</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1665791196%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-serialization-strategy/index.html">SerializationStrategy</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="-serialization-strategy/index.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Serialization strategy defines the serial form of a type <a href="-serialization-strategy/index.html">T</a>, including its structural description, declared by the <a href="-serialization-strategy/descriptor.html">descriptor</a> and the actual serialization process, defined by the implementation of the <a href="-serialization-strategy/serialize.html">serialize</a> method.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="569617289%2FClasslikes%2F852338097" anchor-label="Serializer" id="569617289%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-serializer/index.html"><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="569617289%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-target/index.html"><span class="token annotation builtin">Target</span></a><span class="token punctuation">(</span><span>allowedTargets<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-c-l-a-s-s/index.html">AnnotationTarget.CLASS</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div><div class="block"><span class="token annotation builtin">@</span><a href="-experimental-serialization-api/index.html"><span class="token annotation builtin">ExperimentalSerializationApi</span></a></div></div><span class="token keyword">annotation class </span><a href="-serializer/index.html">Serializer</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>forClass<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-class/index.html">KClass</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Instructs the serialization plugin to turn this class into serializer for specified class <a href="-serializer/for-class.html">forClass</a>. However, it would not be used automatically. To apply it on particular class or property, use <a href="-serializable/index.html">Serializable</a> or <a href="-use-serializers/index.html">UseSerializers</a>, or <a href="-contextual/index.html">Contextual</a> with runtime registration.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-191092964%2FClasslikes%2F852338097" anchor-label="SerialName" id="-191092964%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-serial-name/index.html"><span>Serial</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-191092964%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-target/index.html"><span class="token annotation builtin">Target</span></a><span class="token punctuation">(</span><span>allowedTargets<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-p-r-o-p-e-r-t-y/index.html">AnnotationTarget.PROPERTY</a><span class="token punctuation">, </span></span><wbr><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-c-l-a-s-s/index.html">AnnotationTarget.CLASS</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="-serial-name/index.html">SerialName</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Overrides the name of a class or a property in the corresponding <a href="../kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a>. Names and serial names are used by text-based serial formats in order to encode the name of the class or the name of the property, e.g. by <code class="lang-kotlin">Json</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-543750157%2FClasslikes%2F852338097" anchor-label="StringFormat" id="-543750157%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-string-format/index.html"><span>String</span><wbr><span><span>Format</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-543750157%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-string-format/index.html">StringFormat</a> : <a href="-serial-format/index.html">SerialFormat</a></div><div class="brief "><p class="paragraph"><a href="-serial-format/index.html">SerialFormat</a> that allows conversions to and from <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a> via <a href="-string-format/encode-to-string.html">encodeToString</a> and <a href="-string-format/decode-from-string.html">decodeFromString</a> methods.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-989986051%2FClasslikes%2F852338097" anchor-label="Transient" id="-989986051%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-transient/index.html"><span><span>Transient</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-989986051%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-target/index.html"><span class="token annotation builtin">Target</span></a><span class="token punctuation">(</span><span>allowedTargets<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-p-r-o-p-e-r-t-y/index.html">AnnotationTarget.PROPERTY</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="-transient/index.html">Transient</a></div><div class="brief "><p class="paragraph">Marks this property invisible for the whole serialization process, including <a href="../kotlinx.serialization.descriptors/-serial-descriptor/index.html">serial descriptors</a>. Transient properties must have default values.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1462957757%2FClasslikes%2F852338097" anchor-label="UseContextualSerialization" id="-1462957757%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-use-contextual-serialization/index.html"><span>Use</span><wbr><span>Contextual</span><wbr><span><span>Serialization</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1462957757%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-target/index.html"><span class="token annotation builtin">Target</span></a><span class="token punctuation">(</span><span>allowedTargets<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-f-i-l-e/index.html">AnnotationTarget.FILE</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="-use-contextual-serialization/index.html">UseContextualSerialization</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span><span class="token keyword">val </span>forClasses<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-class/index.html">KClass</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Instructs the plugin to use <a href="-contextual-serializer/index.html">ContextualSerializer</a> for every type in the current file that is listed in the <a href="-use-contextual-serialization/for-classes.html">forClasses</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-425291775%2FClasslikes%2F852338097" anchor-label="UseSerializers" id="-425291775%2FClasslikes%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-use-serializers/index.html"><span>Use</span><wbr><span><span>Serializers</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-425291775%2FClasslikes%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-target/index.html"><span class="token annotation builtin">Target</span></a><span class="token punctuation">(</span><span>allowedTargets<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.annotation/-annotation-target/-f-i-l-e/index.html">AnnotationTarget.FILE</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="-use-serializers/index.html">UseSerializers</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span><span class="token keyword">val </span>serializerClasses<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-class/index.html">KClass</a><span class="token operator">&lt;</span><span class="token keyword">out </span><a href="-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adds <a href="-use-serializers/serializer-classes.html">serializerClasses</a> to serializers resolving process inside the plugin. Each of <a href="-use-serializers/serializer-classes.html">serializerClasses</a> must implement <a href="-k-serializer/index.html">KSerializer</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-477280698%2FFunctions%2F852338097" anchor-label="decodeFromByteArray" id="-477280698%2FFunctions%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="decode-from-byte-array.html"><span>decode</span><wbr><span>From</span><wbr><span>Byte</span><wbr><span><span>Array</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-477280698%2FFunctions%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="decode-from-byte-array.html">T</a><span class="token operator">&gt; </span><a href="-binary-format/index.html">BinaryFormat</a><span class="token punctuation">.</span><a href="decode-from-byte-array.html"><span class="token function">decodeFromByteArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">bytes<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="decode-from-byte-array.html">T</a></div><div class="brief "><p class="paragraph">Decodes and deserializes the given <a href="decode-from-byte-array.html">byte array</a> to the value of type <a href="decode-from-byte-array.html">T</a> using deserializer retrieved from the reified type parameter.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="781157444%2FFunctions%2F852338097" anchor-label="decodeFromHexString" id="781157444%2FFunctions%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="decode-from-hex-string.html"><span>decode</span><wbr><span>From</span><wbr><span>Hex</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="781157444%2FFunctions%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="decode-from-hex-string.html">T</a><span class="token operator">&gt; </span><a href="-binary-format/index.html">BinaryFormat</a><span class="token punctuation">.</span><a href="decode-from-hex-string.html"><span class="token function">decodeFromHexString</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">hex<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="decode-from-hex-string.html">T</a></div><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="decode-from-hex-string.html">T</a><span class="token operator">&gt; </span><a href="-binary-format/index.html">BinaryFormat</a><span class="token punctuation">.</span><a href="decode-from-hex-string.html"><span class="token function">decodeFromHexString</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">deserializer<span class="token operator">: </span><a href="-deserialization-strategy/index.html">DeserializationStrategy</a><span class="token operator">&lt;</span><a href="decode-from-hex-string.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">hex<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="decode-from-hex-string.html">T</a></div><div class="brief "><p class="paragraph">Decodes byte array from the given <a href="decode-from-hex-string.html">hex</a> string and the decodes and deserializes it to the value of type <a href="decode-from-hex-string.html">T</a>, delegating it to the <a href="-binary-format/index.html">BinaryFormat</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-111028436%2FFunctions%2F852338097" anchor-label="decodeFromString" id="-111028436%2FFunctions%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="decode-from-string.html"><span>decode</span><wbr><span>From</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-111028436%2FFunctions%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="decode-from-string.html">T</a><span class="token operator">&gt; </span><a href="-string-format/index.html">StringFormat</a><span class="token punctuation">.</span><a href="decode-from-string.html"><span class="token function">decodeFromString</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">string<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="decode-from-string.html">T</a></div><div class="brief "><p class="paragraph">Decodes and deserializes the given <a href="decode-from-string.html">string</a> to the value of type <a href="decode-from-string.html">T</a> using deserializer retrieved from the reified type parameter.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-438480581%2FFunctions%2F852338097" anchor-label="encodeToByteArray" id="-438480581%2FFunctions%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="encode-to-byte-array.html"><span>encode</span><wbr><span>To</span><wbr><span>Byte</span><wbr><span><span>Array</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-438480581%2FFunctions%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="encode-to-byte-array.html">T</a><span class="token operator">&gt; </span><a href="-binary-format/index.html">BinaryFormat</a><span class="token punctuation">.</span><a href="encode-to-byte-array.html"><span class="token function">encodeToByteArray</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="encode-to-byte-array.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a></div><div class="brief "><p class="paragraph">Serializes and encodes the given <a href="encode-to-byte-array.html">value</a> to byte array using serializer retrieved from the reified type parameter.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="606811991%2FFunctions%2F852338097" anchor-label="encodeToHexString" id="606811991%2FFunctions%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="encode-to-hex-string.html"><span>encode</span><wbr><span>To</span><wbr><span>Hex</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="606811991%2FFunctions%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="encode-to-hex-string.html">T</a><span class="token operator">&gt; </span><a href="-binary-format/index.html">BinaryFormat</a><span class="token punctuation">.</span><a href="encode-to-hex-string.html"><span class="token function">encodeToHexString</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="encode-to-hex-string.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="encode-to-hex-string.html">T</a><span class="token operator">&gt; </span><a href="-binary-format/index.html">BinaryFormat</a><span class="token punctuation">.</span><a href="encode-to-hex-string.html"><span class="token function">encodeToHexString</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">serializer<span class="token operator">: </span><a href="-serialization-strategy/index.html">SerializationStrategy</a><span class="token operator">&lt;</span><a href="encode-to-hex-string.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="encode-to-hex-string.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Serializes and encodes the given <a href="encode-to-hex-string.html">value</a> to byte array, delegating it to the <a href="-binary-format/index.html">BinaryFormat</a>, and then encodes resulting bytes to hex string.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-896656161%2FFunctions%2F852338097" anchor-label="encodeToString" id="-896656161%2FFunctions%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="encode-to-string.html"><span>encode</span><wbr><span>To</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-896656161%2FFunctions%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="encode-to-string.html">T</a><span class="token operator">&gt; </span><a href="-string-format/index.html">StringFormat</a><span class="token punctuation">.</span><a href="encode-to-string.html"><span class="token function">encodeToString</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="encode-to-string.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Serializes and encodes the given <a href="encode-to-string.html">value</a> to string using serializer retrieved from the reified type parameter.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1552501461%2FFunctions%2F852338097" anchor-label="findPolymorphicSerializer" id="1552501461%2FFunctions%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="find-polymorphic-serializer.html"><span>find</span><wbr><span>Polymorphic</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1552501461%2FFunctions%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="-internal-serialization-api/index.html"><span class="token annotation builtin">InternalSerializationApi</span></a></div></div><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="find-polymorphic-serializer.html">T</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt; </span><a href="../kotlinx.serialization.internal/-abstract-polymorphic-serializer/index.html">AbstractPolymorphicSerializer</a><span class="token operator">&lt;</span><a href="find-polymorphic-serializer.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="find-polymorphic-serializer.html"><span class="token function">findPolymorphicSerializer</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">decoder<span class="token operator">: </span><a href="../kotlinx.serialization.encoding/-composite-decoder/index.html">CompositeDecoder</a><span class="token punctuation">, </span></span><span class="parameter ">klassName<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-deserialization-strategy/index.html">DeserializationStrategy</a><span class="token operator">&lt;</span><a href="find-polymorphic-serializer.html">T</a><span class="token operator">&gt;</span></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="-internal-serialization-api/index.html"><span class="token annotation builtin">InternalSerializationApi</span></a></div></div><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="find-polymorphic-serializer.html">T</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt; </span><a href="../kotlinx.serialization.internal/-abstract-polymorphic-serializer/index.html">AbstractPolymorphicSerializer</a><span class="token operator">&lt;</span><a href="find-polymorphic-serializer.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="find-polymorphic-serializer.html"><span class="token function">findPolymorphicSerializer</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">encoder<span class="token operator">: </span><a href="../kotlinx.serialization.encoding/-encoder/index.html">Encoder</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="find-polymorphic-serializer.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-serialization-strategy/index.html">SerializationStrategy</a><span class="token operator">&lt;</span><a href="find-polymorphic-serializer.html">T</a><span class="token operator">&gt;</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1143187605%2FFunctions%2F852338097" anchor-label="serializer" id="-1143187605%2FFunctions%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="serializer.html"><span><span>serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1143187605%2FFunctions%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="serializer.html">T</a><span class="token operator">&gt; </span><a href="serializer.html"><span class="token function">serializer</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="serializer.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves a serializer for the given type <a href="serializer.html">T</a>. This overload is a reified version of <code class="lang-kotlin">serializer(KType)</code>.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="serializer.html"><span class="token function">serializer</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">type<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-type/index.html">KType</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Creates a serializer for the given <a href="serializer.html">type</a>. <a href="serializer.html">type</a> argument is usually obtained with <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/type-of.html">typeOf</a> method.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="serializer.html"><span class="token function">serializer</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">kClass<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-class/index.html">KClass</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">typeArgumentsSerializers<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">isNullable<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves serializer for the given <a href="serializer.html">kClass</a>. This method uses platform-specific reflection available.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1617848992%2FFunctions%2F852338097" anchor-label="serializer" id="-1617848992%2FFunctions%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="serializer.html"><span><span>serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1617848992%2FFunctions%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="-internal-serialization-api/index.html"><span class="token annotation builtin">InternalSerializationApi</span></a></div></div><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="serializer.html">T</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-class/index.html">KClass</a><span class="token operator">&lt;</span><a href="serializer.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="serializer.html"><span class="token function">serializer</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="serializer.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves a <a href="-k-serializer/index.html">KSerializer</a> for the given <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-class/index.html">KClass</a>. The given class must be annotated with <a href="-serializable/index.html">Serializable</a> or be one of the built-in types.</p></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="serializer.html">T</a><span class="token operator">&gt; </span><a href="../kotlinx.serialization.modules/-serializers-module/index.html">SerializersModule</a><span class="token punctuation">.</span><a href="serializer.html"><span class="token function">serializer</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="serializer.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves default serializer for the given type <a href="serializer.html">T</a> and, if <a href="serializer.html">T</a> is not serializable, fallbacks to <a href="../kotlinx.serialization.modules/-serializers-module/get-contextual.html">contextual</a> lookup.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="../kotlinx.serialization.modules/-serializers-module/index.html">SerializersModule</a><span class="token punctuation">.</span><a href="serializer.html"><span class="token function">serializer</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">type<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-type/index.html">KType</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves default serializer for the given <a href="serializer.html">type</a> and, if <a href="serializer.html">type</a> is not serializable, fallbacks to <a href="../kotlinx.serialization.modules/-serializers-module/get-contextual.html">contextual</a> lookup. <a href="serializer.html">type</a> argument is usually obtained with <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/type-of.html">typeOf</a> method.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="../kotlinx.serialization.modules/-serializers-module/index.html">SerializersModule</a><span class="token punctuation">.</span><a href="serializer.html"><span class="token function">serializer</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">kClass<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-class/index.html">KClass</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">typeArgumentsSerializers<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">isNullable<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Retrieves serializer for the given <a href="serializer.html">kClass</a> and, if <a href="serializer.html">kClass</a> is not serializable, fallbacks to <a href="../kotlinx.serialization.modules/-serializers-module/get-contextual.html">contextual</a> lookup. This method uses platform-specific reflection available.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-290741055%2FFunctions%2F852338097" anchor-label="serializerOrNull" id="-290741055%2FFunctions%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="serializer-or-null.html"><span>serializer</span><wbr><span>Or</span><wbr><span><span>Null</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-290741055%2FFunctions%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="serializer-or-null.html"><span class="token function">serializerOrNull</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">type<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-type/index.html">KType</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token operator">&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Creates a serializer for the given <a href="serializer-or-null.html">type</a> if possible. <a href="serializer-or-null.html">type</a> argument is usually obtained with <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/type-of.html">typeOf</a> method.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="858667996%2FFunctions%2F852338097" anchor-label="serializerOrNull" id="858667996%2FFunctions%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="serializer-or-null.html"><span>serializer</span><wbr><span>Or</span><wbr><span><span>Null</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="858667996%2FFunctions%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="-internal-serialization-api/index.html"><span class="token annotation builtin">InternalSerializationApi</span></a></div></div><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="serializer-or-null.html">T</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-class/index.html">KClass</a><span class="token operator">&lt;</span><a href="serializer-or-null.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="serializer-or-null.html"><span class="token function">serializerOrNull</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="serializer-or-null.html">T</a><span class="token operator">&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Retrieves a <a href="-k-serializer/index.html">KSerializer</a> for the given <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-class/index.html">KClass</a> or returns <code class="lang-kotlin">null</code> if none is found. The given class must be annotated with <a href="-serializable/index.html">Serializable</a> or be one of the built-in types. This method uses platform-specific reflection available for the given erased <code class="lang-kotlin">KClass</code> and it is not recommended to use this method for anything, but last-ditch resort, e.g., when all type info is lost, your application has crashed, and it is the final attempt to log or send some serializable data.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="../kotlinx.serialization.modules/-serializers-module/index.html">SerializersModule</a><span class="token punctuation">.</span><a href="serializer-or-null.html"><span class="token function">serializerOrNull</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">type<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-type/index.html">KType</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token operator">&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Retrieves default serializer for the given <a href="serializer-or-null.html">type</a> and, if <a href="serializer-or-null.html">type</a> is not serializable, fallbacks to <a href="../kotlinx.serialization.modules/-serializers-module/get-contextual.html">contextual</a> lookup. <a href="serializer-or-null.html">type</a> argument is usually obtained with <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/type-of.html">typeOf</a> method.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

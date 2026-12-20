@@ -1,0 +1,119 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>PointerInputChange</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ui/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ui/commonMain" data-filter=":ui/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="member" id="content" pageids="org.jetbrains.compose.ui:ui::androidx.compose.ui.input.pointer/PointerInputChange/PointerInputChange/#androidx.compose.ui.input.pointer.PointerId#kotlin.Long#androidx.compose.ui.geometry.Offset#kotlin.Boolean#kotlin.Float#kotlin.Long#androidx.compose.ui.geometry.Offset#kotlin.Boolean#kotlin.Boolean#androidx.compose.ui.input.pointer.PointerType#androidx.compose.ui.geometry.Offset#kotlin.Float#androidx.compose.ui.geometry.Offset/PointingToDeclaration//-56983821">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.ui:ui</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.ui.input.pointer</a><span class="delimiter">/</span><a href="index.html">PointerInputChange</a><span class="delimiter">/</span><span class="current">PointerInputChange</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Pointer</span><wbr><span>Input</span><wbr><span><span>Change</span></span></h1>
+  </div>
+  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain" data-active="" data-toggle=":ui/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">id<span class="token operator">: </span><a href="../-pointer-id/index.html">PointerId</a><span class="token punctuation">, </span></span><span class="parameter ">uptimeMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">position<span class="token operator">: </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token punctuation">, </span></span><span class="parameter ">pressed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">pressure<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">previousUptimeMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">previousPosition<span class="token operator">: </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token punctuation">, </span></span><span class="parameter ">previousPressed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">isInitiallyConsumed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">type<span class="token operator">: </span><a href="../-pointer-type/index.html">PointerType</a><span class="token operator"> = </span>PointerType.Touch<span class="token punctuation">, </span></span><span class="parameter ">scrollDelta<span class="token operator">: </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token operator"> = </span>Offset.Zero<span class="token punctuation">, </span></span><span class="parameter ">scaleFactor<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">1.0f</span><span class="token punctuation">, </span></span><span class="parameter ">panOffset<span class="token operator">: </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token operator"> = </span>Offset.Zero</span></span><span class="token punctuation">)</span></div><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>id</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The unique id of the pointer associated with this <a href="index.html">PointerInputChange</a>.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>uptime</span><wbr><span><span>Millis</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The time of the current pointer event, in milliseconds. The start (<code class="lang-kotlin">0</code>) time is platform-dependent</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>position</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The <a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a> of the current pointer event, relative to the containing element (values can be negative or larger than the element bounds).</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>pressed</span></span></u></div></span></div><div><div class="title"><p class="paragraph"><code class="lang-kotlin">true</code> if the pointer event is considered "pressed." For example, finger touching the screen or a mouse button is pressed <a href="pressed.html">pressed</a> would be <code class="lang-kotlin">true</code>.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>pressure</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The pressure of the of the pointer event</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>previous</span><wbr><span>Uptime</span><wbr><span><span>Millis</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The <a href="uptime-millis.html">uptimeMillis</a> of the previous pointer event</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>previous</span><wbr><span><span>Position</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The <a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a> of the previous pointer event, offset to the <a href="position.html">position</a> and relative to the containing element.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>previous</span><wbr><span><span>Pressed</span></span></u></div></span></div><div><div class="title"><p class="paragraph"><code class="lang-kotlin">true</code> if the pointer event was considered "pressed." For example , if a finger was touching the screen or a mouse button was pressed, <a href="previous-pressed.html">previousPressed</a> would be <code class="lang-kotlin">true</code>.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>is</span><wbr><span>Initially</span><wbr><span><span>Consumed</span></span></u></div></span></div><div><div class="title"><p class="paragraph">whether the change was consumed from the start or not. This value can change over time as change is propagated through the pointer handlers. To query the actual status of the change use <a href="is-consumed.html">isConsumed</a></p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>type</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The device type that produced the event, such as <a href="../-pointer-type/-companion/-mouse.html">mouse</a>, or <a href="../-pointer-type/-companion/-touch.html">touch</a>.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>scroll</span><wbr><span><span>Delta</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The change in scroll position along the horizontal and vertical axes. Note that this value is platform-dependent and is not normalized to pixel coordinates:      - <strong>Desktop </strong>&amp;<strong> Android</strong>: Measured in platform-specific mouse wheel tick units.      - <strong>Web</strong>: Raw delta values directly from the browser's <code class="lang-kotlin">WheelEvent</code>.      - <strong>iOS</strong>: Native scroll gesture delta.</p><p class="paragraph">Also consider handling <a href="pan-offset.html">panOffset</a>, which represents trackpad scroll gestures.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>scale</span><wbr><span><span>Factor</span></span></u></div></span></div><div><div class="title"><p class="paragraph">A multiplicative scale factor indicating the amount of scale to perform as part of this pointer input change. A value of <code class="lang-kotlin">1f</code> indicates no scale, a value less than <code class="lang-kotlin">1f</code> indicates a scale down, commonly causing a zoom out, and a value greater than <code class="lang-kotlin">1f</code> indicates a scale up, commonly causing a zoom in.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui/commonMain" data-filterable-set=":ui/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>pan</span><wbr><span><span>Offset</span></span></u></div></span></div><div><div class="title"><p class="paragraph">An <a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a> in pixel coordinates indicating an amount of panning. Also consider handling <a href="scroll-delta.html">scrollDelta</a>, which represents a similar action from mouse wheels.</p></div></div></div></div></div><hr><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">id<span class="token operator">: </span><a href="../-pointer-id/index.html">PointerId</a><span class="token punctuation">, </span></span><span class="parameter ">uptimeMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">position<span class="token operator">: </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token punctuation">, </span></span><span class="parameter ">pressed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">previousUptimeMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">previousPosition<span class="token operator">: </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token punctuation">, </span></span><span class="parameter ">previousPressed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">isInitiallyConsumed<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">type<span class="token operator">: </span><a href="../-pointer-type/index.html">PointerType</a><span class="token operator"> = </span>PointerType.Touch<span class="token punctuation">, </span></span><span class="parameter ">scrollDelta<span class="token operator">: </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token operator"> = </span>Offset.Zero<span class="token punctuation">, </span></span><span class="parameter ">scaleFactor<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">1.0f</span><span class="token punctuation">, </span></span><span class="parameter ">panOffset<span class="token operator">: </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token operator"> = </span>Offset.Zero</span></span><span class="token punctuation">)</span></div></div>  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

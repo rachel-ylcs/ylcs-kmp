@@ -1,0 +1,119 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>LookaheadAnimationVisualDebugging</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":animation/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":animation/commonMain" data-filter=":animation/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="member" id="content" pageids="org.jetbrains.compose.animation:animation::androidx.compose.animation//LookaheadAnimationVisualDebugging/#kotlin.Boolean#androidx.compose.ui.graphics.Color#androidx.compose.ui.graphics.Color#androidx.compose.ui.graphics.Color#androidx.compose.ui.graphics.Color#kotlin.Boolean#kotlin.Function0[kotlin.Unit]/PointingToDeclaration//1860214033">
+  <div class="breadcrumbs"><a href="../index.html">org.jetbrains.compose.animation:animation</a><span class="delimiter">/</span><a href="index.html">androidx.compose.animation</a><span class="delimiter">/</span><span class="current">LookaheadAnimationVisualDebugging</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Lookahead</span><wbr><span>Animation</span><wbr><span>Visual</span><wbr><span><span>Debugging</span></span></h1>
+  </div>
+  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="-lookahead-animation-visual-debugging.html"><span class="token function">LookaheadAnimationVisualDebugging</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">isEnabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">true</span><span class="token punctuation">, </span></span><span class="parameter ">overlayColor<span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color(0x8034A853)<span class="token punctuation">, </span></span><span class="parameter ">multipleMatchesColor<span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color(0xFFEA4335)<span class="token punctuation">, </span></span><span class="parameter ">unmatchedElementColor<span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color(0xFF9AA0A6)<span class="token punctuation">, </span></span><span class="parameter ">inactiveElementColor<span class="token operator">: </span><a href="../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color(0xFF000000)<span class="token punctuation">, </span></span><span class="parameter ">isShowKeyLabelEnabled<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">content<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span></div><p class="paragraph">Allows enabling and customizing shared element and animated bounds animation debugging. Note that enabling LookaheadAnimationVisualDebugging affects the entire UI subtree generated by the content lambda. It applies to all descendants, regardless of whether they are defined within the same lexical scope.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>is</span><wbr><span><span>Enabled</span></span></u></div></span></div><div><div class="title"><p class="paragraph">Boolean specifying whether to enable animation debugging.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>overlay</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The color of the translucent film covering everything underneath the lifted layer (where the shared elements and other elements rendered in overlay are rendered).</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>multiple</span><wbr><span>Matches</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The color to indicate a shared element key with multiple matches.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>unmatched</span><wbr><span>Element</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The color to indicate a shared element key with no matches.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>inactive</span><wbr><span>Element</span><wbr><span><span>Color</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The color to indicate a shared element is currently inactive. A shared element is inactive when it is not currently animating. If the shared element is inactive due to having no match, unmatchedElementColor will be shown instead.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>is</span><wbr><span>Show</span><wbr><span>Key</span><wbr><span>Label</span><wbr><span><span>Enabled</span></span></u></div></span></div><div><div class="title"><p class="paragraph">Boolean specifying whether to print animated element keys.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>content</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The composable content that debugging visualizations will apply to, although which visualizations appear depends on where the Modifiers are placed.</p><p class="paragraph">An example of how to use it:</p></div></div></div></div></div><h4 class="">Samples</h4>androidx.compose.animation.samples.LookaheadAnimationVisualDebuggingSample</div>  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>androidx.compose.runtime.retain</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":runtime-retain/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":runtime-retain/commonMain" data-filter=":runtime-retain/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="androidx.compose.runtime:runtime-retain::androidx.compose.runtime.retain////PointingToDeclaration//1093716601">
+  <div class="breadcrumbs"><a href="../index.html">androidx.compose.runtime:runtime-retain</a><span class="delimiter">/</span><span class="current">androidx.compose.runtime.retain</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button><button class="section-tab" data-togglable="PROPERTY,EXTENSION_PROPERTY">Properties</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-92739917%2FClasslikes%2F1093716601" anchor-label="ForgetfulRetainedValuesStore" id="-92739917%2FClasslikes%2F1093716601" data-filterable-set=":runtime-retain/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":runtime-retain/commonMain" data-filterable-set=":runtime-retain/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-forgetful-retained-values-store/index.html"><span>Forgetful</span><wbr><span>Retained</span><wbr><span>Values</span><wbr><span><span>Store</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-92739917%2FClasslikes%2F1093716601"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":runtime-retain/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-forgetful-retained-values-store/index.html">ForgetfulRetainedValuesStore</a> : <a href="-retained-values-store/index.html">RetainedValuesStore</a></div><div class="brief "><p class="paragraph">The <a href="-forgetful-retained-values-store/index.html">ForgetfulRetainedValuesStore</a> is an implementation of <a href="-retained-values-store/index.html">RetainedValuesStore</a> that is incapable of retaining any exited values. When installed as the <a href="-local-retained-values-store.html">LocalRetainedValuesStore</a>, all invocations of <a href="retain.html">retain</a> will behave like a standard <a href="../../compose-runtime/androidx.compose.runtime/remember.html">remember</a>. <a href="-retain-observer/index.html">RetainObserver</a> callbacks are still dispatched instead of <a href="../../compose-runtime/androidx.compose.runtime/-remember-observer/index.html">RememberObserver</a> callbacks, meaning that this class will always immediately <a href="-retain-observer/on-retired.html">retire</a> a value as soon as it exits composition.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1399530846%2FClasslikes%2F1093716601" anchor-label="ManagedRetainedValuesStore" id="-1399530846%2FClasslikes%2F1093716601" data-filterable-set=":runtime-retain/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":runtime-retain/commonMain" data-filterable-set=":runtime-retain/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-managed-retained-values-store/index.html"><span>Managed</span><wbr><span>Retained</span><wbr><span>Values</span><wbr><span><span>Store</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1399530846%2FClasslikes%2F1093716601"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":runtime-retain/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-managed-retained-values-store/index.html">ManagedRetainedValuesStore</a> : <a href="-retained-values-store/index.html">RetainedValuesStore</a></div><div class="brief "><p class="paragraph">A <a href="-managed-retained-values-store/index.html">ManagedRetainedValuesStore</a> is the default implementation of <a href="-retained-values-store/index.html">RetainedValuesStore</a> that can be used to define custom retention periods in the composition hierarchy.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="427446604%2FClasslikes%2F1093716601" anchor-label="RetainedEffectResult" id="427446604%2FClasslikes%2F1093716601" data-filterable-set=":runtime-retain/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":runtime-retain/commonMain" data-filterable-set=":runtime-retain/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-retained-effect-result/index.html"><span>Retained</span><wbr><span>Effect</span><wbr><span><span>Result</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="427446604%2FClasslikes%2F1093716601"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":runtime-retain/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-retained-effect-result/index.html">RetainedEffectResult</a></div><div class="brief "><p class="paragraph">The return type of a built <a href="-retained-effect.html">RetainedEffect</a>. This is created in the <a href="-retained-effect-scope/on-retire.html">RetainedEffectScope.onRetire</a> clause and tracks the <code class="lang-kotlin">onRetiredEffect</code> callback for internal usage.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1284526789%2FClasslikes%2F1093716601" anchor-label="RetainedEffectScope" id="1284526789%2FClasslikes%2F1093716601" data-filterable-set=":runtime-retain/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":runtime-retain/commonMain" data-filterable-set=":runtime-retain/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-retained-effect-scope/index.html"><span>Retained</span><wbr><span>Effect</span><wbr><span><span>Scope</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1284526789%2FClasslikes%2F1093716601"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":runtime-retain/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-retained-effect-scope/index.html">RetainedEffectScope</a></div><div class="brief "><p class="paragraph">Receiver scope for <a href="-retained-effect.html">RetainedEffect</a> that offers the <a href="-retained-effect-scope/on-retire.html">onRetire</a> clause that should be the last statement in any call to <a href="-retained-effect.html">RetainedEffect</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2066329769%2FClasslikes%2F1093716601" anchor-label="RetainedValuesStore" id="2066329769%2FClasslikes%2F1093716601" data-filterable-set=":runtime-retain/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":runtime-retain/commonMain" data-filterable-set=":runtime-retain/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-retained-values-store/index.html"><span>Retained</span><wbr><span>Values</span><wbr><span><span>Store</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2066329769%2FClasslikes%2F1093716601"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":runtime-retain/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-retained-values-store/index.html">RetainedValuesStore</a></div><div class="brief "><p class="paragraph">A <a href="-retained-values-store/index.html">RetainedValuesStore</a> acts as a storage area for objects being retained. When a retained value is in the composition, then the composition hierarchy owns the value and retains it there. <a href="-retained-values-store/index.html">RetainedValuesStore</a> defines what happens to a retained value when it leaves and re-enters the compositions.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="693032684%2FClasslikes%2F1093716601" anchor-label="RetainedValuesStoreRegistry" id="693032684%2FClasslikes%2F1093716601" data-filterable-set=":runtime-retain/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":runtime-retain/commonMain" data-filterable-set=":runtime-retain/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-retained-values-store-registry/index.html"><span>Retained</span><wbr><span>Values</span><wbr><span>Store</span><wbr><span><span>Registry</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="693032684%2FClasslikes%2F1093716601"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":runtime-retain/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-retained-values-store-registry/index.html">RetainedValuesStoreRegistry</a></div><div class="brief "><p class="paragraph">A <a href="-retained-values-store-registry/index.html">RetainedValuesStoreRegistry</a> creates and manages <a href="-retained-values-store/index.html">RetainedValuesStore</a> instances for collections of items. This is desirable for components that swap in and out children where each child should be able to retain values when it becomes removed from the composition hierarchy.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-85788733%2FClasslikes%2F1093716601" anchor-label="RetainObserver" id="-85788733%2FClasslikes%2F1093716601" data-filterable-set=":runtime-retain/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":runtime-retain/commonMain" data-filterable-set=":runtime-retain/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-retain-observer/index.html"><span>Retain</span><wbr><span><span>Observer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-85788733%2FClasslikes%2F1093716601"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":runtime-retain/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-retain-observer/index.html">RetainObserver</a></div><div class="brief "><p class="paragraph">Objects implementing this interface are notified of their usage in <a href="retain.html">retain</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="610041457%2FProperties%2F1093716601" anchor-label="LocalRetainedValuesStore" id="610041457%2FProperties%2F1093716601" data-filterable-set=":runtime-retain/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":runtime-retain/commonMain" data-filterable-set=":runtime-retain/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-local-retained-values-store.html"><span>Local</span><wbr><span>Retained</span><wbr><span>Values</span><wbr><span><span>Store</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="610041457%2FProperties%2F1093716601"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":runtime-retain/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-local-retained-values-store.html">LocalRetainedValuesStore</a><span class="token operator">: </span><a href="../../compose-runtime/androidx.compose.runtime/-providable-composition-local/index.html">ProvidableCompositionLocal</a><span class="token operator">&lt;</span><a href="-retained-values-store/index.html">RetainedValuesStore</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">The <a href="-retained-values-store/index.html">RetainedValuesStore</a> in which <a href="retain.html">retain</a> values will be tracked in. Since a RetainedValuesStore controls retention scenarios and signals when to start and end the retention of objects removed from composition, a composition hierarchy may have several RetainedValuesStores to introduce retention periods to specific pieces of content.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="1656828896%2FFunctions%2F1093716601" anchor-label="LocalRetainedValuesStoreProvider" id="1656828896%2FFunctions%2F1093716601" data-filterable-set=":runtime-retain/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":runtime-retain/commonMain" data-filterable-set=":runtime-retain/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-local-retained-values-store-provider.html"><span>Local</span><wbr><span>Retained</span><wbr><span>Values</span><wbr><span>Store</span><wbr><span><span>Provider</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1656828896%2FFunctions%2F1093716601"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":runtime-retain/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="-local-retained-values-store-provider.html"><span class="token function">LocalRetainedValuesStoreProvider</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">store<span class="token operator">: </span><a href="-retained-values-store/index.html">RetainedValuesStore</a><span class="token punctuation">, </span></span><span class="parameter ">content<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Installs the given <a href="-retained-values-store/index.html">RetainedValuesStore</a> over the provided <a href="-local-retained-values-store-provider.html">content</a> such that all values retained in the <a href="-local-retained-values-store-provider.html">content</a> lambda are owned by <a href="-local-retained-values-store-provider.html">store</a>. When this provider is removed from composition (and the content is therefore removed with it), the store will be notified to start retaining exited values so that it can persist all retained values at the time the content exits composition.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1241613613%2FFunctions%2F1093716601" anchor-label="retain" id="1241613613%2FFunctions%2F1093716601" data-filterable-set=":runtime-retain/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":runtime-retain/commonMain" data-filterable-set=":runtime-retain/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="retain.html"><span><span>retain</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1241613613%2FFunctions%2F1093716601"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":runtime-retain/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="retain.html">T</a><span class="token operator">&gt; </span><a href="retain.html"><span class="token function">retain</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">noinline </span>calculation<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="retain.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="retain.html">T</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="retain.html">T</a><span class="token operator">&gt; </span><a href="retain.html"><span class="token function">retain</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>keys<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">noinline </span>calculation<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="retain.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="retain.html">T</a></div><div class="brief "><p class="paragraph">Remember the value produced by <a href="retain.html">calculation</a> and retain it in the <a href="-local-retained-values-store.html">LocalRetainedValuesStore</a>. A retained value is one that is persisted in memory to survive transient destruction and recreation of a portion or the entirety of the content in the composition hierarchy. Some examples of when content is transiently destroyed include:</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1875866722%2FFunctions%2F1093716601" anchor-label="RetainedEffect" id="1875866722%2FFunctions%2F1093716601" data-filterable-set=":runtime-retain/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":runtime-retain/commonMain" data-filterable-set=":runtime-retain/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-retained-effect.html"><span>Retained</span><wbr><span><span>Effect</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1875866722%2FFunctions%2F1093716601"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":runtime-retain/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="-retained-effect.html"><span class="token function"><strike>RetainedEffect</strike></span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">effect<span class="token operator">: </span><a href="-retained-effect-scope/index.html">RetainedEffectScope</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="-retained-effect-result/index.html">RetainedEffectResult</a></span></span><span class="token punctuation">)</span></div><br><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="-retained-effect.html"><span class="token function">RetainedEffect</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key1<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">effect<span class="token operator">: </span><a href="-retained-effect-scope/index.html">RetainedEffectScope</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="-retained-effect-result/index.html">RetainedEffectResult</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">A side effect of composition that must run for any new unique value of <a href="-retained-effect.html">key1</a> and must be reversed or cleaned up if <a href="-retained-effect.html">key1</a> changes or if the <a href="-retained-effect.html">RetainedEffect</a> permanently leaves composition.</p></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="-retained-effect.html"><span class="token function">RetainedEffect</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>keys<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">effect<span class="token operator">: </span><a href="-retained-effect-scope/index.html">RetainedEffectScope</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="-retained-effect-result/index.html">RetainedEffectResult</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">A side effect of composition that must run for any new unique value of <a href="-retained-effect.html">keys</a> and must be reversed or cleaned up if <a href="-retained-effect.html">keys</a> changes or if the <a href="-retained-effect.html">RetainedEffect</a> permanently leaves composition.</p></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="-retained-effect.html"><span class="token function">RetainedEffect</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key1<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">key2<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">effect<span class="token operator">: </span><a href="-retained-effect-scope/index.html">RetainedEffectScope</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="-retained-effect-result/index.html">RetainedEffectResult</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">A side effect of composition that must run for any new unique value of <a href="-retained-effect.html">key1</a> or <a href="-retained-effect.html">key2</a> and must be reversed or cleaned up if <a href="-retained-effect.html">key1</a> or <a href="-retained-effect.html">key2</a> changes or if the <a href="-retained-effect.html">RetainedEffect</a> permanently leaves composition.</p></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="-retained-effect.html"><span class="token function">RetainedEffect</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key1<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">key2<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">key3<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">effect<span class="token operator">: </span><a href="-retained-effect-scope/index.html">RetainedEffectScope</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="-retained-effect-result/index.html">RetainedEffectResult</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">A side effect of composition that must run for any new unique value of <a href="-retained-effect.html">key1</a>, <a href="-retained-effect.html">key2</a>, or <a href="-retained-effect.html">key3</a> and must be reversed or cleaned up if <a href="-retained-effect.html">key1</a>, <a href="-retained-effect.html">key2</a>, or <a href="-retained-effect.html">key3</a> changes or if the <a href="-retained-effect.html">RetainedEffect</a> permanently leaves composition.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-888363136%2FFunctions%2F1093716601" anchor-label="retainManagedRetainedValuesStore" id="-888363136%2FFunctions%2F1093716601" data-filterable-set=":runtime-retain/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":runtime-retain/commonMain" data-filterable-set=":runtime-retain/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="retain-managed-retained-values-store.html"><span>retain</span><wbr><span>Managed</span><wbr><span>Retained</span><wbr><span>Values</span><wbr><span><span>Store</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-888363136%2FFunctions%2F1093716601"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":runtime-retain/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="retain-managed-retained-values-store.html"><span class="token function">retainManagedRetainedValuesStore</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-managed-retained-values-store/index.html">ManagedRetainedValuesStore</a></div><div class="brief "><p class="paragraph">Retains a <a href="-managed-retained-values-store/index.html">ManagedRetainedValuesStore</a>. The returned store follows the lifespan defined by <a href="retain.html">retain</a>. When the retained scope is retired, it will be <a href="-managed-retained-values-store/dispose.html">disposed</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1006735206%2FFunctions%2F1093716601" anchor-label="retainRetainedValuesStoreRegistry" id="1006735206%2FFunctions%2F1093716601" data-filterable-set=":runtime-retain/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":runtime-retain/commonMain" data-filterable-set=":runtime-retain/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="retain-retained-values-store-registry.html"><span>retain</span><wbr><span>Retained</span><wbr><span>Values</span><wbr><span>Store</span><wbr><span><span>Registry</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1006735206%2FFunctions%2F1093716601"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":runtime-retain/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><a href="retain-retained-values-store-registry.html"><span class="token function">retainRetainedValuesStoreRegistry</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-retained-values-store-registry/index.html">RetainedValuesStoreRegistry</a></div><div class="brief "><p class="paragraph">Returns a <a href="retain.html">retain</a>ed instance of a new <a href="-retained-values-store-registry/index.html">RetainedValuesStoreRegistry</a>. A RetainedValuesStoreRegistry is a container of <a href="-retained-values-store/index.html">RetainedValuesStore</a>s that allows a parent composable to have children with different retention lifecycles. See <a href="-retained-values-store-registry/index.html">RetainedValuesStoreRegistry</a> for more information on how to use this class, including a sample.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1551162536%2FFunctions%2F1093716601" anchor-label="withLocalRetainedValuesStore" id="1551162536%2FFunctions%2F1093716601" data-filterable-set=":runtime-retain/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":runtime-retain/commonMain" data-filterable-set=":runtime-retain/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="with-local-retained-values-store.html"><span>with</span><wbr><span>Local</span><wbr><span>Retained</span><wbr><span>Values</span><wbr><span><span>Store</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1551162536%2FFunctions%2F1093716601"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":runtime-retain/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="with-local-retained-values-store.html">R</a><span class="token operator">&gt; </span><a href="with-local-retained-values-store.html"><span class="token function">withLocalRetainedValuesStore</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">store<span class="token operator">: </span><a href="-retained-values-store/index.html">RetainedValuesStore</a><span class="token punctuation">, </span></span><span class="parameter ">content<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="with-local-retained-values-store.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="with-local-retained-values-store.html">R</a></div><div class="brief "><p class="paragraph">Installs the given <a href="with-local-retained-values-store.html">store</a> over the provided <a href="with-local-retained-values-store.html">content</a> and returns the result of the lambda. Use to install a <a href="-retained-values-store/index.html">RetainedValuesStore</a> in all non-unit returning <a href="with-local-retained-values-store.html">content</a> lambdas. For content that returns <code class="lang-kotlin">Unit</code>, use <a href="-local-retained-values-store-provider.html">LocalRetainedValuesStoreProvider</a> instead.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

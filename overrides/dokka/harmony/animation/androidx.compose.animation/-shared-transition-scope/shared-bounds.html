@@ -1,0 +1,119 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>sharedBounds</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":animation/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":animation/commonMain" data-filter=":animation/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="member" id="content" pageids="org.jetbrains.compose.animation:animation::androidx.compose.animation/SharedTransitionScope/sharedBounds/androidx.compose.ui.Modifier#androidx.compose.animation.SharedTransitionScope.SharedContentState#androidx.compose.animation.AnimatedVisibilityScope#androidx.compose.animation.EnterTransition#androidx.compose.animation.ExitTransition#androidx.compose.animation.BoundsTransform#androidx.compose.animation.SharedTransitionScope.ResizeMode#androidx.compose.animation.SharedTransitionScope.PlaceholderSize#kotlin.Boolean#kotlin.Float#androidx.compose.animation.SharedTransitionScope.OverlayClip/PointingToDeclaration//1860214033">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.animation:animation</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.animation</a><span class="delimiter">/</span><a href="index.html">SharedTransitionScope</a><span class="delimiter">/</span><span class="current">sharedBounds</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>shared</span><wbr><span><span>Bounds</span></span></h1>
+  </div>
+  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="../../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a><span class="token punctuation">.</span><a href="shared-bounds.html"><span class="token function">sharedBounds</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">sharedContentState<span class="token operator">: </span><a href="-shared-content-state/index.html">SharedTransitionScope.SharedContentState</a><span class="token punctuation">, </span></span><span class="parameter ">animatedVisibilityScope<span class="token operator">: </span><a href="../-animated-visibility-scope/index.html">AnimatedVisibilityScope</a><span class="token punctuation">, </span></span><span class="parameter ">enter<span class="token operator">: </span><a href="../-enter-transition/index.html">EnterTransition</a><span class="token operator"> = </span>SharedTransitionDefaults.EnterTransition<span class="token punctuation">, </span></span><span class="parameter ">exit<span class="token operator">: </span><a href="../-exit-transition/index.html">ExitTransition</a><span class="token operator"> = </span>SharedTransitionDefaults.ExitTransition<span class="token punctuation">, </span></span><span class="parameter ">boundsTransform<span class="token operator">: </span><a href="../-bounds-transform/index.html">BoundsTransform</a><span class="token operator"> = </span>SharedTransitionDefaults.BoundsTransform<span class="token punctuation">, </span></span><span class="parameter ">resizeMode<span class="token operator">: </span><a href="-resize-mode/index.html">SharedTransitionScope.ResizeMode</a><span class="token operator"> = </span>SharedTransitionDefaults.ResizeMode<span class="token punctuation">, </span></span><span class="parameter ">placeholderSize<span class="token operator">: </span><a href="-placeholder-size/index.html">SharedTransitionScope.PlaceholderSize</a><span class="token operator"> = </span>ContentSize<span class="token punctuation">, </span></span><span class="parameter ">renderInOverlayDuringTransition<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">true</span><span class="token punctuation">, </span></span><span class="parameter ">zIndexInOverlay<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">clipInOverlayDuringTransition<span class="token operator">: </span><a href="-overlay-clip/index.html">SharedTransitionScope.OverlayClip</a><span class="token operator"> = </span>ParentClip</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a></div><p class="paragraph"><a href="shared-bounds.html">sharedBounds</a> is a modifier that tags a layout with a <a href="-shared-content-state/key.html">SharedContentState.key</a>, such that entering and exiting shared bounds of the same key share the animated and continuously changing bounds during the layout change. The bounds will be animated from the initial bounds defined by the exiting shared bounds to the target bounds calculated based on the incoming shared shared bounds. The animation for the bounds can be customized using <a href="shared-bounds.html">boundsTransform</a>. The target bounds for <a href="shared-bounds.html">sharedBounds</a> are determined by the bounds of the <a href="shared-bounds.html">sharedBounds</a> becoming visible based on the target state of <a href="shared-bounds.html">animatedVisibilityScope</a>.</p><p class="paragraph">In contrast to <a href="shared-element.html">sharedElement</a>, <a href="shared-bounds.html">sharedBounds</a> is designed for shared content that has the visually different content. While the <a href="shared-bounds.html">sharedBounds</a> keeps the continuity of the bounds, the incoming and outgoing content within the <a href="shared-bounds.html">sharedBounds</a> will enter and exit in an enter/exit transition using <a href="shared-bounds.html">enter</a>/<a href="shared-bounds.html">exit</a>. By default, <a href="../fade-in.html">fadeIn</a> and <a href="../fade-out.html">fadeOut</a> are used to fade the content in or out.</p><p class="paragraph"><a href="shared-bounds.html">resizeMode</a> defines how the child layout of <a href="shared-bounds.html">sharedBounds</a> should be resized during <a href="shared-bounds.html">boundsTransform</a>. By default, <a href="-resize-mode/-companion/scale-to-bounds.html">scaleToBounds</a> will be used to measure the child content with lookahead constraints to arrive at the stable layout. Then the stable layout will be scaled to fit or fill (depending on the content scale used) the transforming bounds of <a href="shared-bounds.html">sharedBounds</a>. If there's a need to relayout content (rather than scaling) based on the animated bounds size (e.g. dynamically resizing a Row), it's recommended to use <a href="-resize-mode/-companion/-remeasure-to-bounds.html">RemeasureToBounds</a> as the <a href="shared-bounds.html">resizeMode</a>.</p><p class="paragraph"><strong>Important</strong>: When a shared bounds finds its match and starts a transition, it will be rendered into the overlay of the <a href="index.html">SharedTransitionScope</a> in order to avoid being faded in/out along with its parents or clipped by its parent as it transforms to the target size and position. This also means that any clipping or fading for the shared elements will need to be applied <em>explicitly</em> as the child of <a href="shared-bounds.html">sharedBounds</a> (i.e. after <a href="shared-bounds.html">sharedBounds</a> modifier in the modifier chain). For example: <code class="lang-kotlin">Modifier.sharedBounds(...).clip(shape = RoundedCornerShape(20.dp))</code></p><p class="paragraph">By default, the <a href="shared-bounds.html">sharedBounds</a> is clipped by the <a href="shared-bounds.html">clipInOverlayDuringTransition</a> of its parent <a href="shared-bounds.html">sharedBounds</a> in the layout tree. If the <a href="shared-bounds.html">sharedBounds</a> has no parent <a href="shared-bounds.html">sharedBounds</a> or if the parent <a href="shared-bounds.html">sharedBounds</a> has no clipping defined, it'll not be clipped. If additional clipping is desired to ensure child <a href="shared-bounds.html">sharedBounds</a> or child <a href="shared-element.html">sharedElement</a> don't move outside of the this <a href="shared-bounds.html">sharedBounds</a>'s visual bounds in the overlay, <a href="shared-bounds.html">clipInOverlayDuringTransition</a> can be used to specify the clipping.</p><p class="paragraph">While the shared bounds are rendered in overlay during the transition, its <a href="shared-bounds.html">zIndexInOverlay</a> can be specified to allow them to render in a different order than their placement/zOrder when not in the overlay. For example, the title of a page is typically placed and rendered before the content below. During the transition, it may be desired to animate the title over on top of the other shared elements on that page to indicate significance or a point of interest. <a href="shared-bounds.html">zIndexInOverlay</a> can be used to facilitate such use cases. <a href="shared-bounds.html">zIndexInOverlay</a> is 0f by default.</p><p class="paragraph"><a href="shared-bounds.html">renderInOverlayDuringTransition</a> is true by default. In some rare use cases, there may be no clipping or layer transform (fade, scale, etc) in the application that prevents shared elements from transitioning from one bounds to another without any clipping or sudden alpha change. In such cases, <a href="shared-bounds.html">renderInOverlayDuringTransition</a> could be specified to false.</p><p class="paragraph">During a shared bounds transition, the space that was occupied by the exiting shared bounds and the space that the entering shared bounds will take up are considered placeholders. Their sizes during the shared element transition can be configured through <a href="shared-bounds.html">placeholderSize</a>. By default, it will be the same as the content size of the respective shared bounds. It can also be set to <a href="-placeholder-size/-companion/-animated-size.html">AnimatedSize</a> or any other <a href="-placeholder-size/index.html">PlaceholderSize</a> to report to their parent layout an animated size to create a visual effect where the parent layout dynamically adjusts the layout to accommodate the animated size of the shared elements.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>shared</span><wbr><span>Content</span><wbr><span><span>State</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The <a href="-shared-content-state/index.html">SharedContentState</a> of the shared element. This defines the key used for matching shared elements.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>animated</span><wbr><span>Visibility</span><wbr><span><span>Scope</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The <a href="../-animated-visibility-scope/index.html">AnimatedVisibilityScope</a> in which the shared element is declared. This helps the system determine if the shared element is incoming or outgoing.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>enter</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The enter transition used for incoming content while it's displayed within the transforming bounds. This defaults to a fade-in.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>exit</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The exit transition used for outgoing content while it's displayed within the transforming bounds. This defaults to a fade-out.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>bounds</span><wbr><span><span>Transform</span></span></u></div></span></div><div><div class="title"><p class="paragraph">A <a href="../-bounds-transform/index.html">BoundsTransform</a> to customize the animation specification based on the shared element's initial and target bounds for the transition.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>resize</span><wbr><span><span>Mode</span></span></u></div></span></div><div><div class="title"><p class="paragraph">A <a href="-resize-mode/index.html">ResizeMode</a> that defines how the child layout of <a href="shared-bounds.html">sharedBounds</a> should be resized during <a href="shared-bounds.html">boundsTransform</a>. By default, <a href="-resize-mode/-companion/scale-to-bounds.html">scaleToBounds</a> is used to scale the child content to fit the transforming bounds. This avoids frame-by-frame remeasurement.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>placeholder</span><wbr><span><span>Size</span></span></u></div></span></div><div><div class="title"><p class="paragraph">A <a href="-placeholder-size/index.html">PlaceholderSize</a> that defines the size the transforming layout reports to the layout system during the transition. By default, this is the shared bounds' content size (without any scaling or transformation).</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>render</span><wbr><span>In</span><wbr><span>Overlay</span><wbr><span>During</span><wbr><span><span>Transition</span></span></u></div></span></div><div><div class="title"><p class="paragraph">Whether the shared bounds should be rendered in the overlay during the transition. Defaults to <code class="lang-kotlin">true</code>.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>z</span><wbr><span>Index</span><wbr><span>In</span><wbr><span><span>Overlay</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The <code class="lang-kotlin">zIndex</code> of the shared bounds within the overlay, enabling custom z-ordering for multiple shared bounds or elements.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>clip</span><wbr><span>In</span><wbr><span>Overlay</span><wbr><span>During</span><wbr><span><span>Transition</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The clipping path of the shared bounds in the overlay. By default, it uses the resolved clip path from its parent <code class="lang-kotlin">sharedBounds</code> (if applicable).</p></div></div></div></div></div><h4 class="tableheader">See also</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="shared-bounds.html"><span>shared</span><wbr><span><span>Bounds</span></span></a></div></span></div><div></div></div></div></div><h4 class="">Samples</h4>androidx.compose.animation.samples.SharedBoundsSampleandroidx.compose.animation.samples.NestedSharedBoundsSample</div>  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

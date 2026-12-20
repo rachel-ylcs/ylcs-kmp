@@ -1,0 +1,119 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>select</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":kotlinx-coroutines-core/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kotlinx-coroutines-core/commonMain" data-filter=":kotlinx-coroutines-core/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="member" id="content" pageids="org.jetbrains.kotlinx:kotlinx-coroutines-core::kotlinx.coroutines.selects//select/#kotlin.Function1[kotlinx.coroutines.selects.SelectBuilder[TypeParam(bounds=[kotlin.Any?])],kotlin.Unit]/PointingToDeclaration//701562408">
+  <div class="breadcrumbs"><a href="../index.html">org.jetbrains.kotlinx:kotlinx-coroutines-core</a><span class="delimiter">/</span><a href="index.html">kotlinx.coroutines.selects</a><span class="delimiter">/</span><span class="current">select</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>select</span></span></h1>
+  </div>
+  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">inline suspend </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="select.html">R</a><span class="token operator">&gt; </span><a href="select.html"><span class="token function">select</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">crossinline </span>builder<span class="token operator">: </span><a href="-select-builder/index.html">SelectBuilder</a><span class="token operator">&lt;</span><a href="select.html">R</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="select.html">R</a></div><p class="paragraph">Waits for the result of multiple suspending functions simultaneously, which are specified using <em>clauses</em> in the <a href="select.html">builder</a> scope of this select invocation. The caller is suspended until one of the clauses is either <em>selected</em> or <em>fails</em>.</p><p class="paragraph">At most one clause is <em>atomically</em> selected and its block is executed. The result of the selected clause becomes the result of the select. If any clause <em>fails</em>, then the select invocation produces the corresponding exception. No clause is selected in this case.</p><p class="paragraph">This select function is <em>biased</em> to the first clause. When multiple clauses can be selected at the same time, the first one of them gets priority. Use <a href="select-unbiased.html">selectUnbiased</a> for an unbiased (randomized) selection among the clauses.</p><p class="paragraph">There is no <code class="lang-kotlin">default</code> clause for select expression. Instead, each selectable suspending function has the corresponding non-suspending version that can be used with a regular <code class="lang-kotlin">when</code> expression to select one of the alternatives or to perform the default (<code class="lang-kotlin">else</code>) action if none of them can be immediately selected.</p><h3 class="">List of supported select methods</h3><div class="table--container"><table><thead><tr><th><strong>Receiver</strong></th><th><strong>Suspending function</strong></th><th><strong>Select clause</strong></th></tr></thead><tbody><tr><td><a href="../kotlinx.coroutines/-job/index.html">Job</a></td><td><a href="../kotlinx.coroutines/-job/join.html">join</a></td><td><a href="../kotlinx.coroutines/-job/on-join.html">onJoin</a></td></tr><tr><td><a href="../kotlinx.coroutines/-deferred/index.html">Deferred</a></td><td><a href="../kotlinx.coroutines/-deferred/await.html">await</a></td><td><a href="../kotlinx.coroutines/-deferred/on-await.html">onAwait</a></td></tr><tr><td><a href="../kotlinx.coroutines.channels/-send-channel/index.html">SendChannel</a></td><td><a href="../kotlinx.coroutines.channels/-send-channel/send.html">send</a></td><td><a href="../kotlinx.coroutines.channels/-send-channel/on-send.html">onSend</a></td></tr><tr><td><a href="../kotlinx.coroutines.channels/-receive-channel/index.html">ReceiveChannel</a></td><td><a href="../kotlinx.coroutines.channels/-receive-channel/receive.html">receive</a></td><td><a href="../kotlinx.coroutines.channels/-receive-channel/on-receive.html">onReceive</a></td></tr><tr><td><a href="../kotlinx.coroutines.channels/-receive-channel/index.html">ReceiveChannel</a></td><td><a href="../kotlinx.coroutines.channels/-receive-channel/receive-catching.html">receiveCatching</a></td><td><a href="../kotlinx.coroutines.channels/-receive-channel/on-receive-catching.html">onReceiveCatching</a></td></tr><tr><td>none</td><td><a href="../kotlinx.coroutines/delay.html">delay</a></td><td><a href="-select-builder/on-timeout.html">onTimeout</a></td></tr></tbody></table></div><p class="paragraph">This suspending function is cancellable: if the <a href="../kotlinx.coroutines/-job/index.html">Job</a> of the current coroutine is cancelled while this suspending function is waiting, this function immediately resumes with <a href="../kotlinx.coroutines/-cancellation-exception/index.html">CancellationException</a>. There is a <strong>prompt cancellation guarantee</strong>: even if this function is ready to return the result, but was cancelled while suspended, <a href="../kotlinx.coroutines/-cancellation-exception/index.html">CancellationException</a> will be thrown. See <a href="../kotlinx.coroutines/suspend-cancellable-coroutine.html">suspendCancellableCoroutine</a> for low-level details.</p><p class="paragraph">Note that this function does not check for cancellation when it is not suspended. Use <a href="../kotlinx.coroutines/yield.html">yield</a> or <a href="../kotlinx.coroutines/is-active.html">CoroutineScope.isActive</a> to periodically check for cancellation in tight loops if needed.</p></div>  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

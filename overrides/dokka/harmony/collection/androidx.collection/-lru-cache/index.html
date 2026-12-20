@@ -1,0 +1,404 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>LruCache</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":collection/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":collection/commonMain" data-filter=":collection/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="androidx.collection:collection::androidx.collection/LruCache///PointingToDeclaration//-2013114627">
+  <div class="breadcrumbs"><a href="../../index.html">androidx.collection:collection</a><span class="delimiter">/</span><a href="../index.html">androidx.collection</a><span class="delimiter">/</span><span class="current">LruCache</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Lru</span><wbr><span><span>Cache</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain" data-active="" data-toggle=":collection/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":collection/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="index.html">LruCache</a><span class="token operator">&lt;</span><a href="index.html">K</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token punctuation">, </span><a href="index.html">V</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt;</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">1</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">2147483647</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>maxSize<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><p class="paragraph">A cache that holds strong references to a limited number of values. Each time a value is accessed, it is moved to the head of a queue. When a value is added to a full cache, the value at the end of that queue is evicted and may become eligible for garbage collection.</p><p class="paragraph">If your cached values hold resources that need to be explicitly released, override <a href="../../../collection/androidx.collection/-lru-cache/entry-removed.html">entryRemoved</a>.</p><p class="paragraph">If a cache miss should be computed on demand for the corresponding keys, override <a href="../../../collection/androidx.collection/-lru-cache/create.html">create</a>. This simplifies the calling code, allowing it to assume a value will always be returned, even when there's a cache miss.</p><p class="paragraph">By default, the cache size is measured in the number of entries. Override <a href="../../../collection/androidx.collection/-lru-cache/size-of.html">sizeOf</a> to size the cache in different units. For example, this cache is limited to 4MiB of bitmaps:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val cacheSize = 4 * 1024 * 1024; // 4MiB<br>val bitmapCache = LruCache&lt;String, Bitmap&gt;(cacheSize) {<br>    override fun sizeOf(key: String, value: Bitmap) = value.byteCount<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">This class is thread-safe.</p><p class="paragraph">This class does not allow null to be used as a key or value. A return value of null from <a href="get.html">get</a>, <a href="put.html">put</a> or <a href="remove.html">remove</a> is unambiguous: the key was not in the cache.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>max</span><wbr><span><span>Size</span></span></u></div></span></div><div><div class="title"><p class="paragraph">for caches that do not override <a href="../../../collection/androidx.collection/-lru-cache/size-of.html">sizeOf</a>, this is the maximum number of entries in the cache. For all other caches, this is the maximum sum of the sizes of the entries in this cache.</p></div></div></div></div></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="-1297622792%2FConstructors%2F-2013114627" anchor-label="LruCache" id="-1297622792%2FConstructors%2F-2013114627" data-filterable-set=":collection/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-lru-cache.html"><span>Lru</span><wbr><span><span>Cache</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1297622792%2FConstructors%2F-2013114627"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain" data-active="" data-toggle=":collection/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":collection/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">1</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">2147483647</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>maxSize<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Creates a new <a href="index.html">LruCache</a></p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="992021946%2FFunctions%2F-2013114627" anchor-label="createCount" id="992021946%2FFunctions%2F-2013114627" data-filterable-set=":collection/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create-count.html"><span>create</span><wbr><span><span>Count</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="992021946%2FFunctions%2F-2013114627"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain" data-active="" data-toggle=":collection/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":collection/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="create-count.html"><span class="token function">createCount</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the number of times <a href="../../../collection/androidx.collection/-lru-cache/create.html">create</a> returned a value.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1523230699%2FFunctions%2F-2013114627" anchor-label="evictAll" id="-1523230699%2FFunctions%2F-2013114627" data-filterable-set=":collection/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="evict-all.html"><span>evict</span><wbr><span><span>All</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1523230699%2FFunctions%2F-2013114627"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain" data-active="" data-toggle=":collection/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":collection/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="evict-all.html"><span class="token function">evictAll</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Clear the cache, calling <a href="../../../collection/androidx.collection/-lru-cache/entry-removed.html">entryRemoved</a> on each removed entry.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2027475101%2FFunctions%2F-2013114627" anchor-label="evictionCount" id="2027475101%2FFunctions%2F-2013114627" data-filterable-set=":collection/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="eviction-count.html"><span>eviction</span><wbr><span><span>Count</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2027475101%2FFunctions%2F-2013114627"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain" data-active="" data-toggle=":collection/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":collection/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="eviction-count.html"><span class="token function">evictionCount</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the number of values that have been evicted.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1961229540%2FFunctions%2F-2013114627" anchor-label="get" id="1961229540%2FFunctions%2F-2013114627" data-filterable-set=":collection/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get.html"><span><span>get</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1961229540%2FFunctions%2F-2013114627"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain" data-active="" data-toggle=":collection/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":collection/commonMain"><div class="symbol monospace"><span class="token keyword">operator </span><span class="token keyword">fun </span><a href="get.html"><span class="token function">get</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="index.html">K</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">V</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Returns the value for <a href="get.html">key</a> if it exists in the cache or can be created by <a href="../../../collection/androidx.collection/-lru-cache/create.html">create</a>. If a value was returned, it is moved to the head of the queue. This returns <code class="lang-kotlin">null</code> if a value is not cached and cannot be created.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1576585231%2FFunctions%2F-2013114627" anchor-label="hitCount" id="-1576585231%2FFunctions%2F-2013114627" data-filterable-set=":collection/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="hit-count.html"><span>hit</span><wbr><span><span>Count</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1576585231%2FFunctions%2F-2013114627"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain" data-active="" data-toggle=":collection/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":collection/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="hit-count.html"><span class="token function">hitCount</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the number of times <a href="get.html">get</a> returned a value that was already present in the cache.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="76481512%2FFunctions%2F-2013114627" anchor-label="maxSize" id="76481512%2FFunctions%2F-2013114627" data-filterable-set=":collection/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="max-size.html"><span>max</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="76481512%2FFunctions%2F-2013114627"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain" data-active="" data-toggle=":collection/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":collection/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="max-size.html"><span class="token function">maxSize</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">For caches that do not override <a href="../../../collection/androidx.collection/-lru-cache/size-of.html">sizeOf</a>, this returns the maximum number of entries in the cache. For all other caches, this returns the maximum sum of the sizes of the entries in this cache.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1150528070%2FFunctions%2F-2013114627" anchor-label="missCount" id="-1150528070%2FFunctions%2F-2013114627" data-filterable-set=":collection/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="miss-count.html"><span>miss</span><wbr><span><span>Count</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1150528070%2FFunctions%2F-2013114627"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain" data-active="" data-toggle=":collection/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":collection/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="miss-count.html"><span class="token function">missCount</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the number of times <a href="get.html">get</a> returned null or required a new value to be created.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1092000319%2FFunctions%2F-2013114627" anchor-label="put" id="-1092000319%2FFunctions%2F-2013114627" data-filterable-set=":collection/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put.html"><span><span>put</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1092000319%2FFunctions%2F-2013114627"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain" data-active="" data-toggle=":collection/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":collection/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="put.html"><span class="token function">put</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="index.html">K</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="index.html">V</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">V</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Caches <a href="put.html">value</a> for <a href="put.html">key</a>. The value is moved to the head of the queue.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-217573779%2FFunctions%2F-2013114627" anchor-label="putCount" id="-217573779%2FFunctions%2F-2013114627" data-filterable-set=":collection/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="put-count.html"><span>put</span><wbr><span><span>Count</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-217573779%2FFunctions%2F-2013114627"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain" data-active="" data-toggle=":collection/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":collection/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="put-count.html"><span class="token function">putCount</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the number of times <a href="put.html">put</a> was called.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1485433386%2FFunctions%2F-2013114627" anchor-label="remove" id="-1485433386%2FFunctions%2F-2013114627" data-filterable-set=":collection/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="remove.html"><span><span>remove</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1485433386%2FFunctions%2F-2013114627"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain" data-active="" data-toggle=":collection/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":collection/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="remove.html"><span class="token function">remove</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="index.html">K</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">V</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Removes the entry for <a href="remove.html">key</a> if it exists.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1441756631%2FFunctions%2F-2013114627" anchor-label="resize" id="1441756631%2FFunctions%2F-2013114627" data-filterable-set=":collection/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="resize.html"><span><span>resize</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1441756631%2FFunctions%2F-2013114627"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain" data-active="" data-toggle=":collection/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":collection/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="resize.html"><span class="token function">resize</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-int-range/index.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">1</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">2147483647</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>maxSize<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Sets the size of the cache.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-295462708%2FFunctions%2F-2013114627" anchor-label="size" id="-295462708%2FFunctions%2F-2013114627" data-filterable-set=":collection/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="size.html"><span><span>size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-295462708%2FFunctions%2F-2013114627"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain" data-active="" data-toggle=":collection/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":collection/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="size.html"><span class="token function">size</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">For caches that do not override <a href="../../../collection/androidx.collection/-lru-cache/size-of.html">sizeOf</a>, this returns the number of entries in the cache. For all other caches, this returns the sum of the sizes of the entries in this cache.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-398189463%2FFunctions%2F-2013114627" anchor-label="snapshot" id="-398189463%2FFunctions%2F-2013114627" data-filterable-set=":collection/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="snapshot.html"><span><span>snapshot</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-398189463%2FFunctions%2F-2013114627"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain" data-active="" data-toggle=":collection/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":collection/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="snapshot.html"><span class="token function">snapshot</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-mutable-map/index.html">MutableMap</a><span class="token operator">&lt;</span><a href="index.html">K</a><span class="token punctuation">, </span><a href="index.html">V</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns a mutable copy of the current contents of the cache, ordered from least recently accessed to most recently accessed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1114287297%2FFunctions%2F-2013114627" anchor-label="toString" id="1114287297%2FFunctions%2F-2013114627" data-filterable-set=":collection/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-string.html"><span>to</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1114287297%2FFunctions%2F-2013114627"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain" data-active="" data-toggle=":collection/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":collection/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="to-string.html"><span class="token function">toString</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1622831507%2FFunctions%2F-2013114627" anchor-label="trimToSize" id="-1622831507%2FFunctions%2F-2013114627" data-filterable-set=":collection/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="trim-to-size.html"><span>trim</span><wbr><span>To</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1622831507%2FFunctions%2F-2013114627"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":collection/commonMain" data-filterable-set=":collection/commonMain" data-active="" data-toggle=":collection/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":collection/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="trim-to-size.html"><span class="token function">trimToSize</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">maxSize<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Remove the eldest entries until the total of remaining entries is at or below the requested size.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

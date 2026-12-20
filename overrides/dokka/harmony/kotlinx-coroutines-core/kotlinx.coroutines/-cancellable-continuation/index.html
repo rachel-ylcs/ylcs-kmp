@@ -1,0 +1,319 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>CancellableContinuation</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":kotlinx-coroutines-core/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kotlinx-coroutines-core/commonMain" data-filter=":kotlinx-coroutines-core/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.kotlinx:kotlinx-coroutines-core::kotlinx.coroutines/CancellableContinuation///PointingToDeclaration//701562408">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.kotlinx:kotlinx-coroutines-core</a><span class="delimiter">/</span><a href="../index.html">kotlinx.coroutines</a><span class="delimiter">/</span><span class="current">CancellableContinuation</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Cancellable</span><wbr><span><span>Continuation</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-subclass-opt-in-required/index.html"><span class="token annotation builtin">SubclassOptInRequired</span></a><span class="token punctuation">(</span><span>markerClass<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="../-internal-for-inheritance-coroutines-api/index.html">InternalForInheritanceCoroutinesApi::class</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">interface </span><a href="index.html">CancellableContinuation</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="index.html">T</a><span class="token operator">&gt;</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-continuation/index.html">Continuation</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token operator">&gt; </span></div><p class="paragraph">Cancellable <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-continuation/index.html">continuation</a> is a thread-safe continuation primitive with the support of an asynchronous cancellation.</p><p class="paragraph">Cancellable continuation can be <a href="index.html#-949572049%2FFunctions%2F701562408">resumed</a>, but unlike regular <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-continuation/index.html">Continuation</a>, it also might be <a href="cancel.html">cancelled</a> explicitly or <a href="../-job/cancel.html">implicitly</a> via a parent <a href="../-job/index.html">job</a>.</p><p class="paragraph">If the continuation is cancelled successfully, it resumes with a <a href="../-cancellation-exception/index.html">CancellationException</a> or the specified cancel cause.</p><h3 class="">Usage</h3><p class="paragraph">An instance of <code class="lang-kotlin">CancellableContinuation</code> can only be obtained by the <a href="../suspend-cancellable-coroutine.html">suspendCancellableCoroutine</a> function. The interface itself is public for use and private for implementation.</p><p class="paragraph">A typical usage of this function is to suspend a coroutine while waiting for a result from a callback or an external source of values that optionally supports cancellation:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">suspend fun &lt;T&gt; CompletableFuture&lt;T&gt;.await(): T = suspendCancellableCoroutine { c -&gt;<br>    val future = this<br>    future.whenComplete { result, throwable -&gt;<br>        if (throwable != null) {<br>            // Resume continuation with an exception if an external source failed<br>            c.resumeWithException(throwable)<br>        } else {<br>            // Resume continuation with a value if it was computed<br>            c.resume(result)<br>        }<br>    }<br>    // Cancel the computation if the continuation itself was cancelled because a caller of 'await' is cancelled<br>    c.invokeOnCancellation { future.cancel(true) }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h3 class="">Thread-safety</h3><p class="paragraph">Instances of <a href="index.html">CancellableContinuation</a> are thread-safe and can be safely shared across multiple threads. <a href="index.html">CancellableContinuation</a> allows concurrent invocations of the <a href="cancel.html">cancel</a> and <a href="../../../kotlinx-coroutines-core/kotlinx.coroutines/-cancellable-continuation/resume.html">resume</a> pair, guaranteeing that only one of these operations will succeed. Concurrent invocations of <a href="../../../kotlinx-coroutines-core/kotlinx.coroutines/-cancellable-continuation/resume.html">resume</a> methods lead to a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-state-exception/index.html">IllegalStateException</a> and are considered a programmatic error. Concurrent invocations of <a href="cancel.html">cancel</a> methods are permitted, and at most one of them succeeds.</p><h3 class="">Prompt cancellation guarantee</h3><p class="paragraph">A cancellable continuation provides a <strong>prompt cancellation guarantee</strong>.</p><p class="paragraph">If the <a href="../-job/index.html">Job</a> of the coroutine that obtained a cancellable continuation was cancelled while this continuation was suspended it will not resume successfully, even if <a href="../../../kotlinx-coroutines-core/kotlinx.coroutines/-cancellable-continuation/resume.html">CancellableContinuation.resume</a> was already invoked but not yet executed.</p><p class="paragraph">The cancellation of the coroutine's job is generally asynchronous with respect to the suspended coroutine. The suspended coroutine is resumed with a call to its <a href="index.html#-949572049%2FFunctions%2F701562408">Continuation.resumeWith</a> member function or to the <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/resume.html">resume</a> extension function. However, when the coroutine is resumed, it does not immediately start executing but is passed to its <a href="../-coroutine-dispatcher/index.html">CoroutineDispatcher</a> to schedule its execution when the dispatcher's resources become available for execution. The job's cancellation can happen before, after, and concurrently with the call to <code class="lang-kotlin">resume</code>. In any case, prompt cancellation guarantees that the coroutine will not resume its code successfully.</p><p class="paragraph">If the coroutine was resumed with an exception (for example, using the <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/resume-with-exception.html">Continuation.resumeWithException</a> extension function) and cancelled, then the exception thrown by the <code class="lang-kotlin">suspendCancellableCoroutine</code> function is determined by what happened first: exceptional resume or cancellation.</p><h3 class="">Resuming with a closeable resource</h3><p class="paragraph"><a href="index.html">CancellableContinuation</a> provides the capability to work with values that represent a resource that should be closed. For that, it provides <code class="lang-kotlin">resume(value: R, onCancellation: ((cause: Throwable, value: R, context: CoroutineContext) -&gt; Unit)</code> function that guarantees that either the given <code class="lang-kotlin">value</code> will be successfully returned from the corresponding <code class="lang-kotlin">suspend</code> function or that <code class="lang-kotlin">onCancellation</code> will be invoked with the supplied value:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">continuation.resume(resourceToResumeWith) { _, resourceToClose, _<br>    // Will be invoked if the continuation is cancelled while being dispatched<br>    resourceToClose.close()<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h4 class="">Continuation states</h4><p class="paragraph">A cancellable continuation has three observable states:</p><div class="table--container"><table><thead><tr><th><strong>State</strong></th><th><a href="is-active.html">isActive</a></th><th><a href="is-completed.html">isCompleted</a></th><th><a href="is-cancelled.html">isCancelled</a></th></tr></thead><tbody><tr><td><em>Active</em> (initial state)</td><td><code class="org.jetbrains.dokka.pages.commenttable@451aaf39 lang-kotlin">true</code></td><td><code class="org.jetbrains.dokka.pages.commenttable@451aaf39 lang-kotlin">false</code></td><td><code class="org.jetbrains.dokka.pages.commenttable@451aaf39 lang-kotlin">false</code></td></tr><tr><td><em>Resumed</em> (final <em>completed</em> state)</td><td><code class="org.jetbrains.dokka.pages.commenttable@451aaf39 lang-kotlin">false</code></td><td><code class="org.jetbrains.dokka.pages.commenttable@451aaf39 lang-kotlin">true</code></td><td><code class="org.jetbrains.dokka.pages.commenttable@451aaf39 lang-kotlin">false</code></td></tr><tr><td><em>Cancelled</em> (final <em>completed</em> state)</td><td><code class="org.jetbrains.dokka.pages.commenttable@451aaf39 lang-kotlin">false</code></td><td><code class="org.jetbrains.dokka.pages.commenttable@451aaf39 lang-kotlin">true</code></td><td><code class="org.jetbrains.dokka.pages.commenttable@451aaf39 lang-kotlin">true</code></td></tr></tbody></table></div><p class="paragraph">For a detailed description of each state, see the corresponding properties' documentation.</p><p class="paragraph">A successful invocation of <a href="cancel.html">cancel</a> transitions the continuation from an <em>active</em> to a <em>cancelled</em> state, while an invocation of <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/resume.html">Continuation.resume</a> or <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/resume-with-exception.html">Continuation.resumeWithException</a> transitions it from an <em>active</em> to <em>resumed</em> state.</p><p class="paragraph">Possible state transitions diagram:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">    +-----------+   resume    +---------+<br>    |  Active   | ----------&gt; | Resumed |<br>    +-----------+             +---------+<br>          |<br>          | cancel<br>          V<br>    +-----------+<br>    | Cancelled |<br>    +-----------+</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-1264713857%2FProperties%2F701562408" anchor-label="context" id="-1264713857%2FProperties%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-1264713857%2FProperties%2F701562408"><span><span>context</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1264713857%2FProperties%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="index.html#-1264713857%2FProperties%2F701562408">context</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2075884324%2FProperties%2F701562408" anchor-label="isActive" id="2075884324%2FProperties%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-active.html"><span>is</span><wbr><span><span>Active</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2075884324%2FProperties%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="is-active.html">isActive</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> when this continuation is active -- it was created, but not yet <a href="index.html#-949572049%2FFunctions%2F701562408">resumed</a> or <a href="cancel.html">cancelled</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="247474367%2FProperties%2F701562408" anchor-label="isCancelled" id="247474367%2FProperties%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-cancelled.html"><span>is</span><wbr><span><span>Cancelled</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="247474367%2FProperties%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="is-cancelled.html">isCancelled</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if this continuation was <a href="cancel.html">cancelled</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-499119867%2FProperties%2F701562408" anchor-label="isCompleted" id="-499119867%2FProperties%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-completed.html"><span>is</span><wbr><span><span>Completed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-499119867%2FProperties%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="is-completed.html">isCompleted</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> when this continuation was completed -- <a href="index.html#-949572049%2FFunctions%2F701562408">resumed</a> or <a href="cancel.html">cancelled</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-1038330596%2FFunctions%2F701562408" anchor-label="cancel" id="-1038330596%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="cancel.html"><span><span>cancel</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1038330596%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="cancel.html"><span class="token function">cancel</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cause<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-throwable/index.html">Throwable</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Cancels this continuation with an optional cancellation <code class="lang-kotlin">cause</code>. The result is <code class="lang-kotlin">true</code> if this continuation was cancelled as a result of this invocation, and <code class="lang-kotlin">false</code> otherwise. <a href="cancel.html">cancel</a> might return <code class="lang-kotlin">false</code> when the continuation was either <a href="../../../kotlinx-coroutines-core/kotlinx.coroutines/-cancellable-continuation/resume.html">resumed</a> or already <a href="cancel.html">cancelled</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-51446163%2FFunctions%2F701562408" anchor-label="invokeOnCancellation" id="-51446163%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="invoke-on-cancellation.html"><span>invoke</span><wbr><span>On</span><wbr><span><span>Cancellation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-51446163%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="invoke-on-cancellation.html"><span class="token function">invokeOnCancellation</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">handler<span class="token operator">: </span><a href="../-completion-handler/index.html">CompletionHandler</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Registers a <a href="invoke-on-cancellation.html">handler</a> to be <strong>synchronously</strong> invoked on <a href="cancel.html">cancellation</a> (regular or exceptional) of this continuation. When the continuation is already cancelled, the handler is immediately invoked with the cancellation exception. Otherwise, the handler will be invoked as soon as this continuation is cancelled.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="499398008%2FFunctions%2F701562408" anchor-label="resume" id="499398008%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="resume.html"><span><span>resume</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="499398008%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="resume.html">R</a><span class="token operator"> : </span><a href="index.html">T</a><span class="token operator">&gt; </span><a href="resume.html"><span class="token function">resume</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="resume.html">R</a><span class="token punctuation">, </span></span><span class="parameter ">onCancellation<span class="token operator">: </span><span class="token punctuation">(</span>cause<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-throwable/index.html">Throwable</a><span class="token punctuation">, </span>value<span class="token operator">: </span><a href="resume.html">R</a><span class="token punctuation">, </span>context<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Resumes this continuation with the specified <a href="resume.html">value</a>, calling the specified <a href="resume.html">onCancellation</a> if and only if the <a href="resume.html">value</a> was not successfully used to resume the continuation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-491508872%2FFunctions%2F701562408" anchor-label="resumeCancellableWith" id="-491508872%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../kotlinx.coroutines.internal/resume-cancellable-with.html"><span>resume</span><wbr><span>Cancellable</span><wbr><span><span>With</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-491508872%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../-internal-coroutines-api/index.html"><span class="token annotation builtin">InternalCoroutinesApi</span></a></div></div><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../kotlinx.coroutines.internal/resume-cancellable-with.html">T</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-continuation/index.html">Continuation</a><span class="token operator">&lt;</span><a href="../../kotlinx.coroutines.internal/resume-cancellable-with.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../../kotlinx.coroutines.internal/resume-cancellable-with.html"><span class="token function"><strike>resumeCancellableWith</strike></span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">result<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-result/index.html">Result</a><span class="token operator">&lt;</span><a href="../../kotlinx.coroutines.internal/resume-cancellable-with.html">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="109412102%2FFunctions%2F701562408" anchor-label="resumeUndispatched" id="109412102%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="resume-undispatched.html"><span>resume</span><wbr><span><span>Undispatched</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="109412102%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../-experimental-coroutines-api/index.html"><span class="token annotation builtin">ExperimentalCoroutinesApi</span></a></div></div><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="../-coroutine-dispatcher/index.html">CoroutineDispatcher</a><span class="token punctuation">.</span><a href="resume-undispatched.html"><span class="token function">resumeUndispatched</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="index.html">T</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Resumes this continuation with the specified <a href="resume-undispatched.html">value</a> in the invoker thread without going through the <a href="../-coroutine-dispatcher/dispatch.html">dispatch</a> function of the <a href="../-coroutine-dispatcher/index.html">CoroutineDispatcher</a> in the <a href="index.html#-1264713857%2FProperties%2F701562408">context</a>. This function is designed to only be used by <a href="../-coroutine-dispatcher/index.html">CoroutineDispatcher</a> implementations. <strong>It should not be used in general code</strong>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1262816564%2FFunctions%2F701562408" anchor-label="resumeUndispatchedWithException" id="-1262816564%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="resume-undispatched-with-exception.html"><span>resume</span><wbr><span>Undispatched</span><wbr><span>With</span><wbr><span><span>Exception</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1262816564%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../-experimental-coroutines-api/index.html"><span class="token annotation builtin">ExperimentalCoroutinesApi</span></a></div></div><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="../-coroutine-dispatcher/index.html">CoroutineDispatcher</a><span class="token punctuation">.</span><a href="resume-undispatched-with-exception.html"><span class="token function">resumeUndispatchedWithException</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">exception<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-throwable/index.html">Throwable</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Resumes this continuation with the specified <a href="resume-undispatched-with-exception.html">exception</a> in the invoker thread without going through the <a href="../-coroutine-dispatcher/dispatch.html">dispatch</a> function of the <a href="../-coroutine-dispatcher/index.html">CoroutineDispatcher</a> in the <a href="index.html#-1264713857%2FProperties%2F701562408">context</a>. This function is designed to only be used by <a href="../-coroutine-dispatcher/index.html">CoroutineDispatcher</a> implementations. <strong>It should not be used in general code</strong>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-949572049%2FFunctions%2F701562408" anchor-label="resumeWith" id="-949572049%2FFunctions%2F701562408" data-filterable-set=":kotlinx-coroutines-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-949572049%2FFunctions%2F701562408"><span>resume</span><wbr><span><span>With</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-949572049%2FFunctions%2F701562408"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="index.html#-949572049%2FFunctions%2F701562408"><span class="token function">resumeWith</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">result<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-result/index.html">Result</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

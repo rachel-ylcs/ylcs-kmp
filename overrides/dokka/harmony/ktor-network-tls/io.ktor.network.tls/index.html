@@ -1,0 +1,366 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>io.ktor.network.tls</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ktor-network-tls/commonMain">common</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ktor-network-tls/harmonyMain">harmony</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ktor-network-tls/nonJvmMain">nonJvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ktor-network-tls/commonMain" data-filter=":ktor-network-tls/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ktor-network-tls/harmonyMain" data-filter=":ktor-network-tls/harmonyMain">
+                                <span class="checkbox--icon"></span>
+                                harmony
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ktor-network-tls/nonJvmMain" data-filter=":ktor-network-tls/nonJvmMain">
+                                <span class="checkbox--icon"></span>
+                                nonJvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="io.ktor:ktor-network-tls::io.ktor.network.tls////PointingToDeclaration//-746064176">
+  <div class="breadcrumbs"><a href="../index.html">io.ktor:ktor-network-tls</a><span class="delimiter">/</span><span class="current">io.ktor.network.tls</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-1736069488%2FClasslikes%2F1153777594" anchor-label="CIOCipherSuites" id="-1736069488%2FClasslikes%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-c-i-o-cipher-suites/index.html"><span>CIOCipher</span><wbr><span><span>Suites</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1736069488%2FClasslikes%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-c-i-o-cipher-suites/index.html">CIOCipherSuites</a></div><div class="brief "><p class="paragraph">CIO cipher suites collection https://www.ietf.org/rfc/rfc5289.txt https://tools.ietf.org/html/rfc5288#section-3</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1373241998%2FClasslikes%2F1153777594" anchor-label="CipherSuite" id="-1373241998%2FClasslikes%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-cipher-suite/index.html"><span>Cipher</span><wbr><span><span>Suite</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1373241998%2FClasslikes%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">data </span><span class="token keyword">class </span><a href="-cipher-suite/index.html">CipherSuite</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>code<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-short/index.html">Short</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>name<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>openSSLName<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>exchangeType<span class="token operator">: </span><a href="-secret-exchange-type/index.html">SecretExchangeType</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>jdkCipherName<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>keyStrength<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>fixedIvLength<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>ivLength<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>cipherTagSizeInBytes<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>macName<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>macStrength<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>hash<span class="token operator">: </span><a href="../io.ktor.network.tls.extensions/-hash-algorithm/index.html">HashAlgorithm</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>signatureAlgorithm<span class="token operator">: </span><a href="../io.ktor.network.tls.extensions/-signature-algorithm/index.html">SignatureAlgorithm</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>cipherType<span class="token operator">: </span><a href="-cipher-type/index.html">CipherType</a><span class="token operator"> = </span>CipherType.GCM</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Represents a TLS cipher suite</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1894611422%2FClasslikes%2F1153777594" anchor-label="CipherType" id="1894611422%2FClasslikes%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-cipher-type/index.html"><span>Cipher</span><wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1894611422%2FClasslikes%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">enum class </span><a href="-cipher-type/index.html">CipherType</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="-cipher-type/index.html">CipherType</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Cipher type.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-61621259%2FClasslikes%2F1153777594" anchor-label="OID" id="-61621259%2FClasslikes%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-o-i-d/index.html"><span><span>OID</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-61621259%2FClasslikes%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">data </span><span class="token keyword">class </span><a href="-o-i-d/index.html">OID</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>identifier<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2068678134%2FClasslikes%2F1153777594" anchor-label="SecretExchangeType" id="2068678134%2FClasslikes%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-secret-exchange-type/index.html"><span>Secret</span><wbr><span>Exchange</span><wbr><span><span>Type</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2068678134%2FClasslikes%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">enum class </span><a href="-secret-exchange-type/index.html">SecretExchangeType</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="-secret-exchange-type/index.html">SecretExchangeType</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">TLS secret key exchange type.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2102092418%2FClasslikes%2F477465666" anchor-label="TLSConfig" id="2102092418%2FClasslikes%2F477465666" data-filterable-set=":ktor-network-tls/commonMain,:ktor-network-tls/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain,:ktor-network-tls/harmonyMain" data-filterable-set=":ktor-network-tls/commonMain,:ktor-network-tls/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-t-l-s-config/index.html"><span><span>TLSConfig</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2102092418%2FClasslikes%2F477465666"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/harmonyMain" data-filterable-set=":ktor-network-tls/harmonyMain" data-toggle=":ktor-network-tls/harmonyMain">harmony</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">class </span><a href="-t-l-s-config/index.html">TLSConfig</a></div></div><div class="content sourceset-dependent-content" data-togglable=":ktor-network-tls/harmonyMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">class </span><a href="-t-l-s-config/index.html">TLSConfig</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-729332315%2FClasslikes%2F477465666" anchor-label="TLSConfigBuilder" id="-729332315%2FClasslikes%2F477465666" data-filterable-set=":ktor-network-tls/commonMain,:ktor-network-tls/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain,:ktor-network-tls/harmonyMain" data-filterable-set=":ktor-network-tls/commonMain,:ktor-network-tls/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-t-l-s-config-builder/index.html"><span>TLSConfig</span><wbr><span><span>Builder</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-729332315%2FClasslikes%2F477465666"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/harmonyMain" data-filterable-set=":ktor-network-tls/harmonyMain" data-toggle=":ktor-network-tls/harmonyMain">harmony</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">class </span><a href="-t-l-s-config-builder/index.html">TLSConfigBuilder</a></div><div class="brief "><p class="paragraph"><a href="-t-l-s-config/index.html">TLSConfig</a> builder.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ktor-network-tls/harmonyMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">class </span><a href="-t-l-s-config-builder/index.html">TLSConfigBuilder</a></div><div class="brief "><p class="paragraph"><a href="-t-l-s-config/index.html">TLSConfig</a> builder.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1519942001%2FClasslikes%2F1153777594" anchor-label="TLSException" id="-1519942001%2FClasslikes%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-t-l-s-exception/index.html"><span><span>TLSException</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1519942001%2FClasslikes%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-t-l-s-exception/index.html"><strike>TLSException</strike></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">cause<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-throwable/index.html">Throwable</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span> : <a href="-tls-exception/index.html">TlsException</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="140937871%2FClasslikes%2F1081910856" anchor-label="TlsException" id="140937871%2FClasslikes%2F1081910856" data-filterable-set=":ktor-network-tls/commonMain,:ktor-network-tls/nonJvmMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain,:ktor-network-tls/nonJvmMain" data-filterable-set=":ktor-network-tls/commonMain,:ktor-network-tls/nonJvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-tls-exception/index.html"><span>Tls</span><wbr><span><span>Exception</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="140937871%2FClasslikes%2F1081910856"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/nonJvmMain" data-filterable-set=":ktor-network-tls/nonJvmMain" data-toggle=":ktor-network-tls/nonJvmMain">nonJvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">open </span><span class="token keyword">class </span><a href="-tls-exception/index.html">TlsException</a> : <a href="../../kotlinx-io-core/kotlinx.io/-i-o-exception/index.html">IOException</a></div><div class="brief "><p class="paragraph">Represents an exception specific to TLS (Transport Layer Security) operations.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ktor-network-tls/nonJvmMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">open </span><span class="token keyword">class </span><a href="-tls-exception/index.html">TlsException</a> : <a href="../../kotlinx-io-core/kotlinx.io/-i-o-exception/index.html">IOException</a></div><div class="brief "><p class="paragraph">Represents an exception specific to TLS (Transport Layer Security) operations.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="304071314%2FClasslikes%2F1081910856" anchor-label="TlsPeerUnverifiedException" id="304071314%2FClasslikes%2F1081910856" data-filterable-set=":ktor-network-tls/commonMain,:ktor-network-tls/nonJvmMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain,:ktor-network-tls/nonJvmMain" data-filterable-set=":ktor-network-tls/commonMain,:ktor-network-tls/nonJvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-tls-peer-unverified-exception/index.html"><span>Tls</span><wbr><span>Peer</span><wbr><span>Unverified</span><wbr><span><span>Exception</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="304071314%2FClasslikes%2F1081910856"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/nonJvmMain" data-filterable-set=":ktor-network-tls/nonJvmMain" data-toggle=":ktor-network-tls/nonJvmMain">nonJvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">class </span><a href="-tls-peer-unverified-exception/index.html">TlsPeerUnverifiedException</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-tls-exception/index.html">TlsException</a></div><div class="brief "><p class="paragraph">Indicates that TLS peer can't be verified.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ktor-network-tls/nonJvmMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">class </span><a href="-tls-peer-unverified-exception/index.html">TlsPeerUnverifiedException</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-tls-exception/index.html">TlsException</a></div><div class="brief "><p class="paragraph">Indicates that TLS peer can't be verified.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-1093254999%2FFunctions%2F1153777594" anchor-label="keysGenerationAlgorithm" id="-1093254999%2FFunctions%2F1153777594" data-filterable-set=":ktor-network-tls/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="keys-generation-algorithm.html"><span>keys</span><wbr><span>Generation</span><wbr><span><span>Algorithm</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1093254999%2FFunctions%2F1153777594"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="keys-generation-algorithm.html"><span class="token function">keysGenerationAlgorithm</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">algorithm<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Converts the provided <a href="keys-generation-algorithm.html">algorithm</a> name from the standard Signature algorithms into the corresponding KeyPairGenerator algorithm name.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="153125131%2FFunctions%2F477465666" anchor-label="takeFrom" id="153125131%2FFunctions%2F477465666" data-filterable-set=":ktor-network-tls/commonMain,:ktor-network-tls/harmonyMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-network-tls/commonMain,:ktor-network-tls/harmonyMain" data-filterable-set=":ktor-network-tls/commonMain,:ktor-network-tls/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="take-from.html"><span>take</span><wbr><span><span>From</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="153125131%2FFunctions%2F477465666"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/harmonyMain" data-filterable-set=":ktor-network-tls/harmonyMain" data-toggle=":ktor-network-tls/harmonyMain">harmony</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="-t-l-s-config-builder/index.html">TLSConfigBuilder</a><span class="token punctuation">.</span><a href="take-from.html"><span class="token function">takeFrom</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="-t-l-s-config-builder/index.html">TLSConfigBuilder</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Append config from <a href="take-from.html">other</a> builder.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ktor-network-tls/harmonyMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="-t-l-s-config-builder/index.html">TLSConfigBuilder</a><span class="token punctuation">.</span><a href="take-from.html"><span class="token function">takeFrom</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="-t-l-s-config-builder/index.html">TLSConfigBuilder</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Append config from <a href="take-from.html">other</a> builder.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-91439351%2FFunctions%2F1081910856" anchor-label="tls" id="-91439351%2FFunctions%2F1081910856" data-filterable-set=":ktor-network-tls/commonMain,:ktor-network-tls/nonJvmMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-network-tls/commonMain,:ktor-network-tls/nonJvmMain" data-filterable-set=":ktor-network-tls/commonMain,:ktor-network-tls/nonJvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="tls.html"><span><span>tls</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-91439351%2FFunctions%2F1081910856"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/commonMain" data-filterable-set=":ktor-network-tls/commonMain" data-active="" data-toggle=":ktor-network-tls/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ktor-network-tls/nonJvmMain" data-filterable-set=":ktor-network-tls/nonJvmMain" data-toggle=":ktor-network-tls/nonJvmMain">nonJvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network-tls/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../../ktor-network/io.ktor.network.sockets/-connection/index.html">Connection</a><span class="token punctuation">.</span><a href="tls.html"><span class="token function">tls</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">coroutineContext<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ktor-network/io.ktor.network.sockets/-socket/index.html">Socket</a></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../../ktor-network/io.ktor.network.sockets/-socket/index.html">Socket</a><span class="token punctuation">.</span><a href="tls.html"><span class="token function">tls</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">coroutineContext<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ktor-network/io.ktor.network.sockets/-socket/index.html">Socket</a></div><div class="brief "><p class="paragraph">Make <a href="../../ktor-network/io.ktor.network.sockets/-socket/index.html">Socket</a> connection secure with TLS.</p></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../../ktor-network/io.ktor.network.sockets/-connection/index.html">Connection</a><span class="token punctuation">.</span><a href="tls.html"><span class="token function">tls</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">coroutineContext<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">, </span></span><span class="parameter ">config<span class="token operator">: </span><a href="-t-l-s-config/index.html">TLSConfig</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ktor-network/io.ktor.network.sockets/-socket/index.html">Socket</a></div><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../../ktor-network/io.ktor.network.sockets/-socket/index.html">Socket</a><span class="token punctuation">.</span><a href="tls.html"><span class="token function">tls</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">coroutineContext<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">, </span></span><span class="parameter ">config<span class="token operator">: </span><a href="-t-l-s-config/index.html">TLSConfig</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ktor-network/io.ktor.network.sockets/-socket/index.html">Socket</a></div><div class="brief "><p class="paragraph">Make <a href="../../ktor-network/io.ktor.network.sockets/-socket/index.html">Socket</a> connection secure with TLS using <a href="-t-l-s-config/index.html">TLSConfig</a>.</p></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../../ktor-network/io.ktor.network.sockets/-connection/index.html">Connection</a><span class="token punctuation">.</span><a href="tls.html"><span class="token function">tls</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">coroutineContext<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><a href="-t-l-s-config-builder/index.html">TLSConfigBuilder</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ktor-network/io.ktor.network.sockets/-socket/index.html">Socket</a></div><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../../ktor-network/io.ktor.network.sockets/-socket/index.html">Socket</a><span class="token punctuation">.</span><a href="tls.html"><span class="token function">tls</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">coroutineContext<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><a href="-t-l-s-config-builder/index.html">TLSConfigBuilder</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ktor-network/io.ktor.network.sockets/-socket/index.html">Socket</a></div><div class="brief "><p class="paragraph">Make <a href="../../ktor-network/io.ktor.network.sockets/-socket/index.html">Socket</a> connection secure with TLS configured with <a href="tls.html">block</a>.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ktor-network-tls/nonJvmMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../../ktor-network/io.ktor.network.sockets/-socket/index.html">Socket</a><span class="token punctuation">.</span><a href="tls.html"><span class="token function">tls</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">coroutineContext<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">, </span></span><span class="parameter ">config<span class="token operator">: </span><a href="-t-l-s-config/index.html">TLSConfig</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ktor-network/io.ktor.network.sockets/-socket/index.html">Socket</a></div><div class="brief "><p class="paragraph">Make <a href="../../ktor-network/io.ktor.network.sockets/-socket/index.html">Socket</a> connection secure with TLS using <a href="-t-l-s-config/index.html">TLSConfig</a>.</p></div><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../../ktor-network/io.ktor.network.sockets/-socket/index.html">Socket</a><span class="token punctuation">.</span><a href="tls.html"><span class="token function">tls</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">coroutineContext<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a><span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><a href="-t-l-s-config-builder/index.html">TLSConfigBuilder</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ktor-network/io.ktor.network.sockets/-socket/index.html">Socket</a></div><div class="brief "><p class="paragraph">Make <a href="../../ktor-network/io.ktor.network.sockets/-socket/index.html">Socket</a> connection secure with TLS configured with <a href="tls.html">block</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>AtomicRef</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":atomicfu/commonMain">common</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":atomicfu/nativeMain">native</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":atomicfu/commonMain" data-filter=":atomicfu/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":atomicfu/nativeMain" data-filter=":atomicfu/nativeMain">
+                                <span class="checkbox--icon"></span>
+                                native
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.kotlinx:atomicfu::kotlinx.atomicfu/AtomicRef///PointingToDeclaration//-890691546">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.kotlinx:atomicfu</a><span class="delimiter">/</span><a href="../index.html">kotlinx.atomicfu</a><span class="delimiter">/</span><span class="current">AtomicRef</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Atomic</span><wbr><span><span>Ref</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":atomicfu/commonMain" data-filterable-set=":atomicfu/commonMain" data-active="" data-toggle=":atomicfu/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":atomicfu/nativeMain" data-filterable-set=":atomicfu/nativeMain" data-toggle=":atomicfu/nativeMain">native</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":atomicfu/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">class </span><a href="index.html">AtomicRef</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token operator">&gt;</span></div><p class="paragraph">Atomic reference to a variable of type <a href="index.html">T</a> with volatile reads/writes via <a href="value.html">value</a> property and various atomic read-modify-write operations like <a href="compare-and-set.html">compareAndSet</a> and others.</p></div><div class="content sourceset-dependent-content" data-togglable=":atomicfu/nativeMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">class </span><a href="index.html">AtomicRef</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token operator">&gt;</span></div><p class="paragraph">Atomic reference to a variable of type <a href="index.html">T</a> with volatile reads/writes via <a href="value.html">value</a> property and various atomic read-modify-write operations like <a href="compare-and-set.html">compareAndSet</a> and others.</p></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="1543413681%2FProperties%2F-890691546" anchor-label="value" id="1543413681%2FProperties%2F-890691546" data-filterable-set=":atomicfu/commonMain,:atomicfu/nativeMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":atomicfu/commonMain,:atomicfu/nativeMain" data-filterable-set=":atomicfu/commonMain,:atomicfu/nativeMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="value.html"><span><span>value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1543413681%2FProperties%2F-890691546"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":atomicfu/commonMain" data-filterable-set=":atomicfu/commonMain" data-active="" data-toggle=":atomicfu/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":atomicfu/nativeMain" data-filterable-set=":atomicfu/nativeMain" data-toggle=":atomicfu/nativeMain">native</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":atomicfu/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">var </span><a href="value.html">value</a><span class="token operator">: </span><a href="index.html">T</a></div><div class="brief "><p class="paragraph">Reading/writing this property maps to read/write of volatile variable.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":atomicfu/nativeMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">var </span><a href="value.html">value</a><span class="token operator">: </span><a href="index.html">T</a></div><div class="brief "><p class="paragraph">Reading/writing this property maps to read/write of volatile variable.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="1158101675%2FFunctions%2F-890691546" anchor-label="compareAndSet" id="1158101675%2FFunctions%2F-890691546" data-filterable-set=":atomicfu/commonMain,:atomicfu/nativeMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":atomicfu/commonMain,:atomicfu/nativeMain" data-filterable-set=":atomicfu/commonMain,:atomicfu/nativeMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="compare-and-set.html"><span>compare</span><wbr><span>And</span><wbr><span><span>Set</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1158101675%2FFunctions%2F-890691546"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":atomicfu/commonMain" data-filterable-set=":atomicfu/commonMain" data-active="" data-toggle=":atomicfu/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":atomicfu/nativeMain" data-filterable-set=":atomicfu/nativeMain" data-toggle=":atomicfu/nativeMain">native</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":atomicfu/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="compare-and-set.html"><span class="token function">compareAndSet</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">expect<span class="token operator">: </span><a href="index.html">T</a><span class="token punctuation">, </span></span><span class="parameter ">update<span class="token operator">: </span><a href="index.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Maps to AtomicReferenceFieldUpdater.compareAndSet.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":atomicfu/nativeMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="compare-and-set.html"><span class="token function">compareAndSet</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">expect<span class="token operator">: </span><a href="index.html">T</a><span class="token punctuation">, </span></span><span class="parameter ">update<span class="token operator">: </span><a href="index.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Maps to AtomicReferenceFieldUpdater.compareAndSet.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="973884221%2FFunctions%2F-890691546" anchor-label="getAndSet" id="973884221%2FFunctions%2F-890691546" data-filterable-set=":atomicfu/commonMain,:atomicfu/nativeMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":atomicfu/commonMain,:atomicfu/nativeMain" data-filterable-set=":atomicfu/commonMain,:atomicfu/nativeMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-and-set.html"><span>get</span><wbr><span>And</span><wbr><span><span>Set</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="973884221%2FFunctions%2F-890691546"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":atomicfu/commonMain" data-filterable-set=":atomicfu/commonMain" data-active="" data-toggle=":atomicfu/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":atomicfu/nativeMain" data-filterable-set=":atomicfu/nativeMain" data-toggle=":atomicfu/nativeMain">native</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":atomicfu/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="get-and-set.html"><span class="token function">getAndSet</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="index.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">T</a></div><div class="brief "><p class="paragraph">Maps to AtomicReferenceFieldUpdater.getAndSet.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":atomicfu/nativeMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="get-and-set.html"><span class="token function">getAndSet</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="index.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">T</a></div><div class="brief "><p class="paragraph">Maps to AtomicReferenceFieldUpdater.getAndSet.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-920016785%2FFunctions%2F1301523673" anchor-label="getAndUpdate" id="-920016785%2FFunctions%2F1301523673" data-filterable-set=":atomicfu/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":atomicfu/commonMain" data-filterable-set=":atomicfu/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../get-and-update.html"><span>get</span><wbr><span>And</span><wbr><span><span>Update</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-920016785%2FFunctions%2F1301523673"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":atomicfu/commonMain" data-filterable-set=":atomicfu/commonMain" data-active="" data-toggle=":atomicfu/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":atomicfu/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../get-and-update.html">T</a><span class="token operator">&gt; </span><a href="index.html">AtomicRef</a><span class="token operator">&lt;</span><a href="../get-and-update.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../get-and-update.html"><span class="token function">getAndUpdate</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">function<span class="token operator">: </span><span class="token punctuation">(</span><a href="../get-and-update.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../get-and-update.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../get-and-update.html">T</a></div><div class="brief "><p class="paragraph">Updates variable atomically using the specified <a href="../get-and-update.html">function</a> of its value and returns its old value.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1146418588%2FFunctions%2F-890691546" anchor-label="getValue" id="1146418588%2FFunctions%2F-890691546" data-filterable-set=":atomicfu/commonMain,:atomicfu/nativeMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":atomicfu/commonMain,:atomicfu/nativeMain" data-filterable-set=":atomicfu/commonMain,:atomicfu/nativeMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="get-value.html"><span>get</span><wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1146418588%2FFunctions%2F-890691546"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":atomicfu/commonMain" data-filterable-set=":atomicfu/commonMain" data-active="" data-toggle=":atomicfu/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":atomicfu/nativeMain" data-filterable-set=":atomicfu/nativeMain" data-toggle=":atomicfu/nativeMain">native</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":atomicfu/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">inline operator </span><span class="token keyword">fun </span><a href="get-value.html"><span class="token function">getValue</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">thisRef<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">property<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-property/index.html">KProperty</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">T</a></div></div><div class="content sourceset-dependent-content" data-togglable=":atomicfu/nativeMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">inline operator </span><span class="token keyword">fun </span><a href="get-value.html"><span class="token function">getValue</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">thisRef<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">property<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-property/index.html">KProperty</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">T</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1946692938%2FFunctions%2F-890691546" anchor-label="lazySet" id="1946692938%2FFunctions%2F-890691546" data-filterable-set=":atomicfu/commonMain,:atomicfu/nativeMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":atomicfu/commonMain,:atomicfu/nativeMain" data-filterable-set=":atomicfu/commonMain,:atomicfu/nativeMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="lazy-set.html"><span>lazy</span><wbr><span><span>Set</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1946692938%2FFunctions%2F-890691546"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":atomicfu/commonMain" data-filterable-set=":atomicfu/commonMain" data-active="" data-toggle=":atomicfu/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":atomicfu/nativeMain" data-filterable-set=":atomicfu/nativeMain" data-toggle=":atomicfu/nativeMain">native</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":atomicfu/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="lazy-set.html"><span class="token function">lazySet</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="index.html">T</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Maps to AtomicReferenceFieldUpdater.lazySet.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":atomicfu/nativeMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="lazy-set.html"><span class="token function">lazySet</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="index.html">T</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Maps to AtomicReferenceFieldUpdater.lazySet.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1275032574%2FFunctions%2F1301523673" anchor-label="loop" id="-1275032574%2FFunctions%2F1301523673" data-filterable-set=":atomicfu/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":atomicfu/commonMain" data-filterable-set=":atomicfu/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../loop.html"><span><span>loop</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1275032574%2FFunctions%2F1301523673"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":atomicfu/commonMain" data-filterable-set=":atomicfu/commonMain" data-active="" data-toggle=":atomicfu/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":atomicfu/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../loop.html">T</a><span class="token operator">&gt; </span><a href="index.html">AtomicRef</a><span class="token operator">&lt;</span><a href="../loop.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../loop.html"><span class="token function">loop</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">action<span class="token operator">: </span><span class="token punctuation">(</span><a href="../loop.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-nothing/index.html">Nothing</a></div><div class="brief "><p class="paragraph">Infinite loop that reads this atomic variable and performs the specified <a href="../loop.html">action</a> on its value.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-947533905%2FFunctions%2F-890691546" anchor-label="setValue" id="-947533905%2FFunctions%2F-890691546" data-filterable-set=":atomicfu/commonMain,:atomicfu/nativeMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":atomicfu/commonMain,:atomicfu/nativeMain" data-filterable-set=":atomicfu/commonMain,:atomicfu/nativeMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-value.html"><span>set</span><wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-947533905%2FFunctions%2F-890691546"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":atomicfu/commonMain" data-filterable-set=":atomicfu/commonMain" data-active="" data-toggle=":atomicfu/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":atomicfu/nativeMain" data-filterable-set=":atomicfu/nativeMain" data-toggle=":atomicfu/nativeMain">native</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":atomicfu/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">inline operator </span><span class="token keyword">fun </span><a href="set-value.html"><span class="token function">setValue</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">thisRef<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">property<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-property/index.html">KProperty</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="index.html">T</a></span></span><span class="token punctuation">)</span></div></div><div class="content sourceset-dependent-content" data-togglable=":atomicfu/nativeMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">inline operator </span><span class="token keyword">fun </span><a href="set-value.html"><span class="token function">setValue</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">thisRef<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">property<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-property/index.html">KProperty</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="index.html">T</a></span></span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1978284948%2FFunctions%2F-1443781287" anchor-label="toString" id="-1978284948%2FFunctions%2F-1443781287" data-filterable-set=":atomicfu/nativeMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":atomicfu/nativeMain" data-filterable-set=":atomicfu/nativeMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-string.html"><span>to</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1978284948%2FFunctions%2F-1443781287"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":atomicfu/nativeMain" data-filterable-set=":atomicfu/nativeMain" data-active="" data-toggle=":atomicfu/nativeMain">native</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":atomicfu/nativeMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="to-string.html"><span class="token function">toString</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1328030448%2FFunctions%2F1301523673" anchor-label="update" id="-1328030448%2FFunctions%2F1301523673" data-filterable-set=":atomicfu/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":atomicfu/commonMain" data-filterable-set=":atomicfu/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../update.html"><span><span>update</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1328030448%2FFunctions%2F1301523673"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":atomicfu/commonMain" data-filterable-set=":atomicfu/commonMain" data-active="" data-toggle=":atomicfu/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":atomicfu/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../update.html">T</a><span class="token operator">&gt; </span><a href="index.html">AtomicRef</a><span class="token operator">&lt;</span><a href="../update.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../update.html"><span class="token function">update</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">function<span class="token operator">: </span><span class="token punctuation">(</span><a href="../update.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../update.html">T</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Updates variable atomically using the specified <a href="../update.html">function</a> of its value.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2059118127%2FFunctions%2F1301523673" anchor-label="updateAndGet" id="-2059118127%2FFunctions%2F1301523673" data-filterable-set=":atomicfu/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":atomicfu/commonMain" data-filterable-set=":atomicfu/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../update-and-get.html"><span>update</span><wbr><span>And</span><wbr><span><span>Get</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2059118127%2FFunctions%2F1301523673"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":atomicfu/commonMain" data-filterable-set=":atomicfu/commonMain" data-active="" data-toggle=":atomicfu/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":atomicfu/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../update-and-get.html">T</a><span class="token operator">&gt; </span><a href="index.html">AtomicRef</a><span class="token operator">&lt;</span><a href="../update-and-get.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../update-and-get.html"><span class="token function">updateAndGet</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">function<span class="token operator">: </span><span class="token punctuation">(</span><a href="../update-and-get.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../update-and-get.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../update-and-get.html">T</a></div><div class="brief "><p class="paragraph">Updates variable atomically using the specified <a href="../update-and-get.html">function</a> of its value and returns its new value.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

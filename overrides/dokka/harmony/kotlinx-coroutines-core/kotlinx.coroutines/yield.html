@@ -1,0 +1,119 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>yield</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":kotlinx-coroutines-core/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kotlinx-coroutines-core/commonMain" data-filter=":kotlinx-coroutines-core/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="member" id="content" pageids="org.jetbrains.kotlinx:kotlinx-coroutines-core::kotlinx.coroutines//yield/#/PointingToDeclaration//701562408">
+  <div class="breadcrumbs"><a href="../index.html">org.jetbrains.kotlinx:kotlinx-coroutines-core</a><span class="delimiter">/</span><a href="index.html">kotlinx.coroutines</a><span class="delimiter">/</span><span class="current">yield</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>yield</span></span></h1>
+  </div>
+  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="yield.html"><span class="token function">yield</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><p class="paragraph">Suspends this coroutine and immediately schedules it for further execution.</p><p class="paragraph">A coroutine runs uninterrupted on a thread until the coroutine suspends, giving other coroutines a chance to use that thread for their computations. Normally, coroutines suspend whenever they wait for something to happen: for example, trying to receive a value from a channel that's currently empty will suspend. Sometimes, a coroutine does not need to wait for anything, but we still want it to give other coroutines a chance to run. Calling <a href="yield.html">yield</a> has this effect:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">fun updateProgressBar(value: Int, marker: String) {<br>    print(marker)<br>}<br>val singleThreadedDispatcher = Dispatchers.Default.limitedParallelism(1)<br>withContext(singleThreadedDispatcher) {<br>    launch {<br>        repeat(5) {<br>            updateProgressBar(it, "A")<br>            yield()<br>        }<br>    }<br>    launch {<br>        repeat(5) {<br>            updateProgressBar(it, "B")<br>            yield()<br>        }<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">In this example, without the <a href="yield.html">yield</a>, first, <code class="lang-kotlin">A</code> would run its five stages of work to completion, and only then would <code class="lang-kotlin">B</code> even start executing. With both <code class="lang-kotlin">yield</code> calls, the coroutines share the single thread with each other after each stage of work. This is useful when several coroutines running on the same thread (or thread pool) must regularly publish their results for the program to stay responsive.</p><p class="paragraph">This suspending function is cancellable: if the <a href="-job/index.html">Job</a> of the current coroutine is cancelled while <a href="yield.html">yield</a> is invoked or while waiting for dispatch, it immediately resumes with <a href="-cancellation-exception/index.html">CancellationException</a>. There is a <strong>prompt cancellation guarantee</strong>: even if this function is ready to return the result, but was cancelled while suspended, <a href="-cancellation-exception/index.html">CancellationException</a> will be thrown. See <a href="suspend-cancellable-coroutine.html">suspendCancellableCoroutine</a> for low-level details.</p><p class="paragraph"><strong>Note</strong>: if there is only a single coroutine executing on the current dispatcher, it is possible that <a href="yield.html">yield</a> will not actually suspend. However, even in that case, the <a href="ensure-active.html">check for cancellation</a> still happens.</p><p class="paragraph"><strong>Note</strong>: if there is no <a href="-coroutine-dispatcher/index.html">CoroutineDispatcher</a> in the context, it does not suspend.</p><h2 class="">Pitfall: using <code class="lang-kotlin">yield</code> to wait for something to happen</h2><p class="paragraph">Using <code class="lang-kotlin">yield</code> for anything except a way to ensure responsiveness is often a problem. When possible, it is recommended to structure the code in terms of coroutines waiting for some events instead of yielding. Below, we list the common problems involving <a href="yield.html">yield</a> and outline how to avoid them.</p><h3 class="">Case 1: using <code class="lang-kotlin">yield</code> to ensure a specific interleaving of actions</h3><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val singleThreadedDispatcher = Dispatchers.Default.limitedParallelism(1)<br>withContext(singleThreadedDispatcher) {<br>    var value: Int? = null<br>    val job = launch { // a new coroutine on the same dispatcher<br>        // yield() // uncomment to see the crash<br>        value = 42<br>        println("2. Value provided")<br>    }<br>    check(value == null)<br>    println("No value yet!")<br>    println("1. Awaiting the value...")<br>    // ANTIPATTERN! DO NOT WRITE SUCH CODE!<br>    yield() // allow the other coroutine to run<br>    // job.join() // would work more reliably in this scenario!<br>    check(value != null)<br>    println("3. Obtained $value")<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">Here, <a href="yield.html">yield</a> allows <code class="lang-kotlin">singleThreadedDispatcher</code> to execute the task that ultimately provides the <code class="lang-kotlin">value</code>. Without the <a href="yield.html">yield</a>, the <code class="lang-kotlin">value != null</code> check would be executed directly after <code class="lang-kotlin">Awaiting the value</code> is printed. However, if the value-producing coroutine is modified to suspend before providing the value, this will no longer work; explicitly waiting for the coroutine to finish via <a href="-job/join.html">Job.join</a> instead is robust against such changes.</p><p class="paragraph">Therefore, it is an antipattern to use <code class="lang-kotlin">yield</code> to synchronize code across several coroutines.</p><h3 class="">Case 2: using <code class="lang-kotlin">yield</code> in a loop to wait for something to happen</h3><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val singleThreadedDispatcher = Dispatchers.Default.limitedParallelism(1)<br>withContext(singleThreadedDispatcher) {<br>    var value: Int? = null<br>    val job = launch { // a new coroutine on the same dispatcher<br>        delay(1.seconds)<br>        value = 42<br>    }<br>    // ANTIPATTERN! DO NOT WRITE SUCH CODE!<br>    while (value == null) {<br>        yield() // allow the other coroutines to run<br>    }<br>    println("Obtained $value")<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">This example will lead to correct results no matter how much the value-producing coroutine suspends, but it is still flawed. For the one second that it takes for the other coroutine to obtain the value, <code class="lang-kotlin">value == null</code> would be constantly re-checked, leading to unjustified resource consumption.</p><p class="paragraph">In this specific case, <a href="-completable-deferred/index.html">CompletableDeferred</a> can be used instead:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val singleThreadedDispatcher = Dispatchers.Default.limitedParallelism(1)<br>withContext(singleThreadedDispatcher) {<br>    val deferred = CompletableDeferred&lt;Int&gt;()<br>    val job = launch { // a new coroutine on the same dispatcher<br>        delay(1.seconds)<br>        deferred.complete(42)<br>    }<br>    val value = deferred.await()<br>    println("Obtained $value")<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph"><code class="lang-kotlin">while (channel.isEmpty) { yield() }; channel.receive()</code> can be replaced with just <code class="lang-kotlin">channel.receive()</code>; <code class="lang-kotlin">while (job.isActive) { yield() }</code> can be replaced with <a href="-job/join.html"><code class="lang-kotlin">job.join()</code></a>; in both cases, this will avoid the unnecessary work of checking the loop conditions. In general, seek ways to allow a coroutine to stay suspended until it actually has useful work to do.</p><h2 class="">Implementation details</h2><p class="paragraph">Some coroutine dispatchers include optimizations that make yielding different from normal suspensions. For example, when yielding, <a href="-dispatchers/-unconfined.html">Dispatchers.Unconfined</a> checks whether there are any other coroutines in the event loop where the current coroutine executes; if not, the sole coroutine continues to execute without suspending. Also, <code class="lang-kotlin">Dispatchers.IO</code> and <code class="lang-kotlin">Dispatchers.Default</code> on the JVM tweak the scheduling behavior to improve liveness when <code class="lang-kotlin">yield()</code> is used in a loop.</p><p class="paragraph">For custom implementations of <a href="-coroutine-dispatcher/index.html">CoroutineDispatcher</a>, this function checks <a href="-coroutine-dispatcher/is-dispatch-needed.html">CoroutineDispatcher.isDispatchNeeded</a> and then invokes <a href="-coroutine-dispatcher/dispatch.html">CoroutineDispatcher.dispatch</a> regardless of the result; no way is provided to change this behavior.</p></div>  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

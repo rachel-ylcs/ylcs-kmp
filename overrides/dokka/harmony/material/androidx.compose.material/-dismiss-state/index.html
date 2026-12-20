@@ -1,0 +1,429 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>DismissState</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":material/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":material/commonMain" data-filter=":material/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.material:material::androidx.compose.material/DismissState///PointingToDeclaration//-429187514">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.material:material</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.material</a><span class="delimiter">/</span><span class="current">DismissState</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Dismiss</span><wbr><span><span>State</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain" data-active="" data-toggle=":material/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">DismissState</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">initialValue<span class="token operator">: </span><a href="../-dismiss-value/index.html">DismissValue</a><span class="token punctuation">, </span></span><span class="parameter ">confirmStateChange<span class="token operator">: </span><span class="token punctuation">(</span><a href="../-dismiss-value/index.html">DismissValue</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span>{ true }</span></span><span class="token punctuation">)</span> : <a href="../-swipeable-state/index.html">SwipeableState</a><span class="token operator">&lt;</span><a href="../-dismiss-value/index.html">DismissValue</a><span class="token operator">&gt; </span></div><p class="paragraph">State of the <a href="../-swipe-to-dismiss.html">SwipeToDismiss</a> composable.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>initial</span><wbr><span><span>Value</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The initial value of the state.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>confirm</span><wbr><span>State</span><wbr><span><span>Change</span></span></u></div></span></div><div><div class="title"><p class="paragraph">Optional callback invoked to confirm or veto a pending state change.</p></div></div></div></div></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="-1675857991%2FConstructors%2F-429187514" anchor-label="DismissState" id="-1675857991%2FConstructors%2F-429187514" data-filterable-set=":material/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-dismiss-state.html"><span>Dismiss</span><wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1675857991%2FConstructors%2F-429187514"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain" data-active="" data-toggle=":material/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">initialValue<span class="token operator">: </span><a href="../-dismiss-value/index.html">DismissValue</a><span class="token punctuation">, </span></span><span class="parameter ">confirmStateChange<span class="token operator">: </span><span class="token punctuation">(</span><a href="../-dismiss-value/index.html">DismissValue</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span>{ true }</span></span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="1484791077%2FClasslikes%2F-429187514" anchor-label="Companion" id="1484791077%2FClasslikes%2F-429187514" data-filterable-set=":material/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-companion/index.html"><span><span>Companion</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1484791077%2FClasslikes%2F-429187514"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain" data-active="" data-toggle=":material/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-737606022%2FProperties%2F-429187514" anchor-label="currentValue" id="-737606022%2FProperties%2F-429187514" data-filterable-set=":material/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-swipeable-state/current-value.html"><span>current</span><wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-737606022%2FProperties%2F-429187514"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain" data-active="" data-toggle=":material/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="../-swipeable-state/current-value.html">currentValue</a><span class="token operator">: </span><a href="../-dismiss-value/index.html">DismissValue</a></div><div class="brief "><p class="paragraph">The current value of the state.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1510316553%2FProperties%2F-429187514" anchor-label="direction" id="1510316553%2FProperties%2F-429187514" data-filterable-set=":material/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-swipeable-state/direction.html"><span><span>direction</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1510316553%2FProperties%2F-429187514"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain" data-active="" data-toggle=":material/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../-swipeable-state/direction.html">direction</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">The direction in which the <a href="../swipeable.html">swipeable</a> is moving, relative to the current <a href="../-swipeable-state/current-value.html">currentValue</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-313399801%2FProperties%2F-429187514" anchor-label="dismissDirection" id="-313399801%2FProperties%2F-429187514" data-filterable-set=":material/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="dismiss-direction.html"><span>dismiss</span><wbr><span><span>Direction</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-313399801%2FProperties%2F-429187514"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain" data-active="" data-toggle=":material/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="dismiss-direction.html">dismissDirection</a><span class="token operator">: </span><a href="../-dismiss-direction/index.html">DismissDirection</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The direction (if any) in which the composable has been or is being dismissed.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-238410771%2FProperties%2F-429187514" anchor-label="isAnimationRunning" id="-238410771%2FProperties%2F-429187514" data-filterable-set=":material/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-swipeable-state/is-animation-running.html"><span>is</span><wbr><span>Animation</span><wbr><span><span>Running</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-238410771%2FProperties%2F-429187514"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain" data-active="" data-toggle=":material/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="../-swipeable-state/is-animation-running.html">isAnimationRunning</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Whether the state is currently animating.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="253376895%2FProperties%2F-429187514" anchor-label="offset" id="253376895%2FProperties%2F-429187514" data-filterable-set=":material/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-swipeable-state/offset.html"><span><span>offset</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="253376895%2FProperties%2F-429187514"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain" data-active="" data-toggle=":material/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../-swipeable-state/offset.html">offset</a><span class="token operator">: </span><a href="../../../compose-runtime/androidx.compose.runtime/-state/index.html">State</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">The current position (in pixels) of the <a href="../swipeable.html">swipeable</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1892815952%2FProperties%2F-429187514" anchor-label="overflow" id="-1892815952%2FProperties%2F-429187514" data-filterable-set=":material/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-swipeable-state/overflow.html"><span><span>overflow</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1892815952%2FProperties%2F-429187514"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain" data-active="" data-toggle=":material/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../-swipeable-state/overflow.html">overflow</a><span class="token operator">: </span><a href="../../../compose-runtime/androidx.compose.runtime/-state/index.html">State</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">The amount by which the <a href="../swipeable.html">swipeable</a> has been swiped past its bounds.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-304639003%2FProperties%2F-429187514" anchor-label="progress" id="-304639003%2FProperties%2F-429187514" data-filterable-set=":material/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-swipeable-state/progress.html"><span><span>progress</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-304639003%2FProperties%2F-429187514"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain" data-active="" data-toggle=":material/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../-swipeable-state/progress.html">progress</a><span class="token operator">: </span><a href="../-swipe-progress/index.html">SwipeProgress</a><span class="token operator">&lt;</span><a href="../-dismiss-value/index.html">DismissValue</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Information about the ongoing swipe or animation, if any. See <a href="../-swipe-progress/index.html">SwipeProgress</a> for details.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-610803832%2FProperties%2F-429187514" anchor-label="targetValue" id="-610803832%2FProperties%2F-429187514" data-filterable-set=":material/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-swipeable-state/target-value.html"><span>target</span><wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-610803832%2FProperties%2F-429187514"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain" data-active="" data-toggle=":material/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../-swipeable-state/target-value.html">targetValue</a><span class="token operator">: </span><a href="../-dismiss-value/index.html">DismissValue</a></div><div class="brief "><p class="paragraph">The target value of the state.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="2137816743%2FFunctions%2F-429187514" anchor-label="animateTo" id="2137816743%2FFunctions%2F-429187514" data-filterable-set=":material/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-swipeable-state/animate-to.html"><span>animate</span><wbr><span><span>To</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2137816743%2FFunctions%2F-429187514"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain" data-active="" data-toggle=":material/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../-swipeable-state/animate-to.html"><span class="token function">animateTo</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">targetValue<span class="token operator">: </span><a href="../-dismiss-value/index.html">DismissValue</a><span class="token punctuation">, </span></span><span class="parameter ">anim<span class="token operator">: </span><a href="../../../animation-core/androidx.compose.animation.core/-animation-spec/index.html">AnimationSpec</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator">&gt;</span><span class="token operator"> = </span>animationSpec</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Set the state to the target value by starting an animation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1638071993%2FFunctions%2F-429187514" anchor-label="dismiss" id="1638071993%2FFunctions%2F-429187514" data-filterable-set=":material/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="dismiss.html"><span><span>dismiss</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1638071993%2FFunctions%2F-429187514"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain" data-active="" data-toggle=":material/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="dismiss.html"><span class="token function">dismiss</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">direction<span class="token operator">: </span><a href="../-dismiss-direction/index.html">DismissDirection</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Dismiss the component in the given <a href="dismiss.html">direction</a>, with an animation and suspend. This method will throw <a href="../../../kotlinx-coroutines-core/kotlinx.coroutines/-cancellation-exception/index.html">CancellationException</a> if the animation is interrupted</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="625796612%2FFunctions%2F-429187514" anchor-label="isDismissed" id="625796612%2FFunctions%2F-429187514" data-filterable-set=":material/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-dismissed.html"><span>is</span><wbr><span><span>Dismissed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="625796612%2FFunctions%2F-429187514"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain" data-active="" data-toggle=":material/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="is-dismissed.html"><span class="token function">isDismissed</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">direction<span class="token operator">: </span><a href="../-dismiss-direction/index.html">DismissDirection</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Whether the component has been dismissed in the given <a href="is-dismissed.html">direction</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1333414812%2FFunctions%2F-429187514" anchor-label="performDrag" id="-1333414812%2FFunctions%2F-429187514" data-filterable-set=":material/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-swipeable-state/perform-drag.html"><span>perform</span><wbr><span><span>Drag</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1333414812%2FFunctions%2F-429187514"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain" data-active="" data-toggle=":material/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="../-swipeable-state/perform-drag.html"><span class="token function">performDrag</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">delta<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Force <a href="../swipeable.html">swipeable</a> to consume drag delta provided from outside of the regular <a href="../swipeable.html">swipeable</a> gesture flow.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-973770776%2FFunctions%2F-429187514" anchor-label="performFling" id="-973770776%2FFunctions%2F-429187514" data-filterable-set=":material/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-swipeable-state/perform-fling.html"><span>perform</span><wbr><span><span>Fling</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-973770776%2FFunctions%2F-429187514"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain" data-active="" data-toggle=":material/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../-swipeable-state/perform-fling.html"><span class="token function">performFling</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">velocity<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Perform fling with settling to one of the anchors which is determined by the given <a href="../-swipeable-state/perform-fling.html">velocity</a>. Fling with settling <a href="../swipeable.html">swipeable</a> will always consume all the velocity provided since it will settle at the anchor.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1134842385%2FFunctions%2F-429187514" anchor-label="reset" id="-1134842385%2FFunctions%2F-429187514" data-filterable-set=":material/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="reset.html"><span><span>reset</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1134842385%2FFunctions%2F-429187514"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain" data-active="" data-toggle=":material/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="reset.html"><span class="token function">reset</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Reset the component to the default position with animation and suspend until it if fully reset or animation has been cancelled. This method will throw <a href="../../../kotlinx-coroutines-core/kotlinx.coroutines/-cancellation-exception/index.html">CancellationException</a> if the animation is interrupted</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1607523855%2FFunctions%2F-429187514" anchor-label="snapTo" id="-1607523855%2FFunctions%2F-429187514" data-filterable-set=":material/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-swipeable-state/snap-to.html"><span>snap</span><wbr><span><span>To</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1607523855%2FFunctions%2F-429187514"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":material/commonMain" data-filterable-set=":material/commonMain" data-active="" data-toggle=":material/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":material/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../-swipeable-state/snap-to.html"><span class="token function">snapTo</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">targetValue<span class="token operator">: </span><a href="../-dismiss-value/index.html">DismissValue</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Set the state without any animation and suspend until it's set</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

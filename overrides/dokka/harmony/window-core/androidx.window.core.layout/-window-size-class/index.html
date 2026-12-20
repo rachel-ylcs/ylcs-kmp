@@ -1,0 +1,318 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>WindowSizeClass</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":window-core/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":window-core/commonMain" data-filter=":window-core/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="androidx.window:window-core::androidx.window.core.layout/WindowSizeClass///PointingToDeclaration//1400095529">
+  <div class="breadcrumbs"><a href="../../index.html">androidx.window:window-core</a><span class="delimiter">/</span><a href="../index.html">androidx.window.core.layout</a><span class="delimiter">/</span><span class="current">WindowSizeClass</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Window</span><wbr><span>Size</span><wbr><span><span>Class</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":window-core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">WindowSizeClass</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>minWidthDp<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>minHeightDp<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><p class="paragraph"><a href="index.html">WindowSizeClass</a> represents breakpoints for a viewport. Designers should design around the different combinations of width and height buckets. Developers should use the different buckets to specify the layouts. Ideally apps will work well in each bucket and by extension work well across multiple devices. If two devices are in similar buckets they should behave similarly.</p><p class="paragraph">This class is meant to be a common definition that can be shared across different device types. Application developers can use <a href="index.html">WindowSizeClass</a> to have standard window buckets and design the UI around those buckets. Library developers can use these buckets to create different UI with respect to each bucket. This will help with consistency across multiple device types.</p><p class="paragraph">A library developer use-case can be creating some navigation UI library. For a size class with the <a href="-companion/-w-i-d-t-h_-d-p_-e-x-p-a-n-d-e-d_-l-o-w-e-r_-b-o-u-n-d.html">WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND</a> width it might be more reasonable to have a side navigation.</p><p class="paragraph">An application use-case can be applied for apps that use a list-detail pattern. The app can use the <a href="-companion/-w-i-d-t-h_-d-p_-m-e-d-i-u-m_-l-o-w-e-r_-b-o-u-n-d.html">WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND</a> to determine if there is enough space to show the list and the detail side by side. If all apps follow this guidance then it will present a very consistent user experience.</p><p class="paragraph">In some cases developers or UI systems may decide to create their own break points. A developer might optimize for a window that is smaller than the supported break points or larger. A UI system might find that some break points are better suited than the recommended break points. In these cases developers may wish to specify their own custom break points and match using a <code class="lang-kotlin">when</code> statement.</p><p class="paragraph">To process a <a href="index.html">WindowSizeClass</a> use the methods <a href="is-at-least-breakpoint.html">isAtLeastBreakpoint</a>, <a href="is-width-at-least-breakpoint.html">isWidthAtLeastBreakpoint</a>, <a href="is-height-at-least-breakpoint.html">isHeightAtLeastBreakpoint</a> methods. Note these methods are order dependent as the smaller <a href="min-width-dp.html">minWidthDp</a> and <a href="min-height-dp.html">minHeightDp</a> would match all the breakpoints that are larger. Therefore when processing the selection should normally be ordered from larger to smaller breakpoints.</p><h4 class="tableheader">See also</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":window-core/commonMain" data-filterable-set=":window-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-window-width-size-class/index.html"><span>Window</span><wbr><span>Width</span><wbr><span>Size</span><wbr><span><span>Class</span></span></a></div></span></div><div></div></div></div><div class="table-row table-row_content" data-filterable-current=":window-core/commonMain" data-filterable-set=":window-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-window-height-size-class/index.html"><span>Window</span><wbr><span>Height</span><wbr><span>Size</span><wbr><span><span>Class</span></span></a></div></span></div><div></div></div></div></div></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="718789804%2FConstructors%2F1400095529" anchor-label="WindowSizeClass" id="718789804%2FConstructors%2F1400095529" data-filterable-set=":window-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":window-core/commonMain" data-filterable-set=":window-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-window-size-class.html"><span>Window</span><wbr><span>Size</span><wbr><span><span>Class</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="718789804%2FConstructors%2F1400095529"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":window-core/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">minWidthDp<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">minHeightDp<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">widthDp<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">heightDp<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">A convenience constructor that will truncate to ints.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-39733957%2FClasslikes%2F1400095529" anchor-label="Companion" id="-39733957%2FClasslikes%2F1400095529" data-filterable-set=":window-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":window-core/commonMain" data-filterable-set=":window-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-companion/index.html"><span><span>Companion</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-39733957%2FClasslikes%2F1400095529"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":window-core/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-1329603249%2FProperties%2F1400095529" anchor-label="minHeightDp" id="-1329603249%2FProperties%2F1400095529" data-filterable-set=":window-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":window-core/commonMain" data-filterable-set=":window-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="min-height-dp.html"><span>min</span><wbr><span>Height</span><wbr><span><span>Dp</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1329603249%2FProperties%2F1400095529"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":window-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="min-height-dp.html">minHeightDp</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the lower bound for the height of the size class in dp.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1547994150%2FProperties%2F1400095529" anchor-label="minWidthDp" id="1547994150%2FProperties%2F1400095529" data-filterable-set=":window-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":window-core/commonMain" data-filterable-set=":window-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="min-width-dp.html"><span>min</span><wbr><span>Width</span><wbr><span><span>Dp</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1547994150%2FProperties%2F1400095529"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":window-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="min-width-dp.html">minWidthDp</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the lower bound for the width of the size class in dp.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-414843148%2FProperties%2F1400095529" anchor-label="windowHeightSizeClass" id="-414843148%2FProperties%2F1400095529" data-filterable-set=":window-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":window-core/commonMain" data-filterable-set=":window-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="window-height-size-class.html"><span>window</span><wbr><span>Height</span><wbr><span>Size</span><wbr><span><span>Class</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-414843148%2FProperties%2F1400095529"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":window-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="window-height-size-class.html"><strike>windowHeightSizeClass</strike></a><span class="token operator">: </span><a href="../-window-height-size-class/index.html">WindowHeightSizeClass</a></div><div class="brief "><p class="paragraph">Returns the <a href="../-window-height-size-class/index.html">WindowHeightSizeClass</a> that corresponds to the heightDp of the window.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1323103077%2FProperties%2F1400095529" anchor-label="windowWidthSizeClass" id="1323103077%2FProperties%2F1400095529" data-filterable-set=":window-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":window-core/commonMain" data-filterable-set=":window-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="window-width-size-class.html"><span>window</span><wbr><span>Width</span><wbr><span>Size</span><wbr><span><span>Class</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1323103077%2FProperties%2F1400095529"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":window-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="window-width-size-class.html"><strike>windowWidthSizeClass</strike></a><span class="token operator">: </span><a href="../-window-width-size-class/index.html">WindowWidthSizeClass</a></div><div class="brief "><p class="paragraph">Returns the <a href="../-window-width-size-class/index.html">WindowWidthSizeClass</a> that corresponds to the widthDp of the window.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="561235355%2FFunctions%2F1400095529" anchor-label="equals" id="561235355%2FFunctions%2F1400095529" data-filterable-set=":window-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":window-core/commonMain" data-filterable-set=":window-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="equals.html"><span><span>equals</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="561235355%2FFunctions%2F1400095529"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":window-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">operator override </span><span class="token keyword">fun </span><a href="equals.html"><span class="token function">equals</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1678927637%2FFunctions%2F1400095529" anchor-label="hashCode" id="-1678927637%2FFunctions%2F1400095529" data-filterable-set=":window-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":window-core/commonMain" data-filterable-set=":window-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="hash-code.html"><span>hash</span><wbr><span><span>Code</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1678927637%2FFunctions%2F1400095529"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":window-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="hash-code.html"><span class="token function">hashCode</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="872729096%2FFunctions%2F1400095529" anchor-label="isAtLeastBreakpoint" id="872729096%2FFunctions%2F1400095529" data-filterable-set=":window-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":window-core/commonMain" data-filterable-set=":window-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-at-least-breakpoint.html"><span>is</span><wbr><span>At</span><wbr><span>Least</span><wbr><span><span>Breakpoint</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="872729096%2FFunctions%2F1400095529"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":window-core/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="is-at-least-breakpoint.html"><span class="token function">isAtLeastBreakpoint</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">widthDpBreakpoint<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">heightDpBreakpoint<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> when <a href="min-width-dp.html">minWidthDp</a> is greater than or equal to <a href="is-at-least-breakpoint.html">widthDpBreakpoint</a> and <a href="min-height-dp.html">minHeightDp</a> is greater than or equal to <a href="is-at-least-breakpoint.html">heightDpBreakpoint</a>, <code class="lang-kotlin">false</code> otherwise. When processing a <a href="index.html">WindowSizeClass</a> note that this method is order dependent. Selection should go from largest to smallest breakpoints.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="710400828%2FFunctions%2F1400095529" anchor-label="isHeightAtLeastBreakpoint" id="710400828%2FFunctions%2F1400095529" data-filterable-set=":window-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":window-core/commonMain" data-filterable-set=":window-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-height-at-least-breakpoint.html"><span>is</span><wbr><span>Height</span><wbr><span>At</span><wbr><span>Least</span><wbr><span><span>Breakpoint</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="710400828%2FFunctions%2F1400095529"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":window-core/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="is-height-at-least-breakpoint.html"><span class="token function">isHeightAtLeastBreakpoint</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">heightDpBreakpoint<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> when <a href="min-height-dp.html">minHeightDp</a> is greater than or equal to <a href="is-height-at-least-breakpoint.html">heightDpBreakpoint</a>, <code class="lang-kotlin">false</code> otherwise. When processing a <a href="index.html">WindowSizeClass</a> note that this method is order dependent. Selection should go from largest to smallest breakpoints.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-568707655%2FFunctions%2F1400095529" anchor-label="isWidthAtLeastBreakpoint" id="-568707655%2FFunctions%2F1400095529" data-filterable-set=":window-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":window-core/commonMain" data-filterable-set=":window-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-width-at-least-breakpoint.html"><span>is</span><wbr><span>Width</span><wbr><span>At</span><wbr><span>Least</span><wbr><span><span>Breakpoint</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-568707655%2FFunctions%2F1400095529"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":window-core/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="is-width-at-least-breakpoint.html"><span class="token function">isWidthAtLeastBreakpoint</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">widthDpBreakpoint<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> when <a href="min-width-dp.html">minWidthDp</a> is greater than or equal to <a href="is-width-at-least-breakpoint.html">widthDpBreakpoint</a>, <code class="lang-kotlin">false</code> otherwise. When processing a <a href="index.html">WindowSizeClass</a> note that this method is order dependent. Selection should go from largest to smallest breakpoints.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1857093702%2FFunctions%2F1400095529" anchor-label="toString" id="-1857093702%2FFunctions%2F1400095529" data-filterable-set=":window-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":window-core/commonMain" data-filterable-set=":window-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-string.html"><span>to</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1857093702%2FFunctions%2F1400095529"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":window-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="to-string.html"><span class="token function">toString</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

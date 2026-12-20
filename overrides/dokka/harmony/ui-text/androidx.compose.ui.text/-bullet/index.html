@@ -1,0 +1,361 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>Bullet</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ui-text/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ui-text/commonMain" data-filter=":ui-text/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.ui:ui-text::androidx.compose.ui.text/Bullet///PointingToDeclaration//484913427">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.ui:ui-text</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.ui.text</a><span class="delimiter">/</span><span class="current">Bullet</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Bullet</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">Bullet</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>shape<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>width<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>height<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>padding<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>brush<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-brush/index.html">Brush</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>alpha<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span>Float.NaN<span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>drawStyle<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics.drawscope/-draw-style/index.html">DrawStyle</a><span class="token operator"> = </span>Fill</span></span><span class="token punctuation">)</span> : <a href="../-annotated-string/-annotation/index.html">AnnotatedString.Annotation</a></div><p class="paragraph">Draws a bullet point next to a paragraph.</p><p class="paragraph">Bullets do not add indentation. The call site must provide sufficient leading space to accommodate the bullet and its padding, preventing overlap with the text.</p><p class="paragraph">There are several ways to achieve this leading space. One common approach is to use <code class="lang-kotlin">ParagraphStyle</code> with <code class="lang-kotlin">textIndent</code> within an <code class="lang-kotlin">AnnotatedString</code>.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>shape</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the shape of the bullet to draw</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>width</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the width of the bullet</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>height</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the height of the bullet</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>padding</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the padding between the end of the bullet and the start of the paragraph</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>brush</span></span></u></div></span></div><div><div class="title"><p class="paragraph">brush to draw a bullet with. If <code class="lang-kotlin">null</code> is passed, the bullet will be drawn like the rest of the text</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>alpha</span></span></u></div></span></div><div><div class="title"><p class="paragraph">opacity to be applied to <a href="brush.html">brush</a> drawing a bullet from 0.0f to 1.0f representing fully transparent to fully opaque respectively. When <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/-companion/-na-n.html">Float.NaN</a> is passed, the alpha will not be changed and the one used for drawing rest of the text is used</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>draw</span><wbr><span><span>Style</span></span></u></div></span></div><div><div class="title"><p class="paragraph">defines the draw style of the bullet, e.g. a fill or a stroke</p></div></div></div></div></div><h4 class="">Samples</h4>androidx.compose.ui.text.samples.AnnotatedStringWithBulletListCustomBulletSample</div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="1494956993%2FConstructors%2F484913427" anchor-label="Bullet" id="1494956993%2FConstructors%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-bullet.html"><span><span>Bullet</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1494956993%2FConstructors%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">shape<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a><span class="token punctuation">, </span></span><span class="parameter ">width<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token punctuation">, </span></span><span class="parameter ">height<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token punctuation">, </span></span><span class="parameter ">padding<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token punctuation">, </span></span><span class="parameter ">brush<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-brush/index.html">Brush</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">alpha<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span>Float.NaN<span class="token punctuation">, </span></span><span class="parameter ">drawStyle<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics.drawscope/-draw-style/index.html">DrawStyle</a><span class="token operator"> = </span>Fill</span></span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="509703720%2FClasslikes%2F484913427" anchor-label="Companion" id="509703720%2FClasslikes%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-companion/index.html"><span><span>Companion</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="509703720%2FClasslikes%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-174666941%2FProperties%2F484913427" anchor-label="alpha" id="-174666941%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="alpha.html"><span><span>alpha</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-174666941%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="alpha.html">alpha</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="631567591%2FProperties%2F484913427" anchor-label="brush" id="631567591%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="brush.html"><span><span>brush</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="631567591%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="brush.html">brush</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-brush/index.html">Brush</a><span class="token operator">?</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2127088308%2FProperties%2F484913427" anchor-label="drawStyle" id="2127088308%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="draw-style.html"><span>draw</span><wbr><span><span>Style</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2127088308%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="draw-style.html">drawStyle</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics.drawscope/-draw-style/index.html">DrawStyle</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="693308882%2FProperties%2F484913427" anchor-label="height" id="693308882%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="height.html"><span><span>height</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="693308882%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="height.html">height</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1337222896%2FProperties%2F484913427" anchor-label="padding" id="1337222896%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="padding.html"><span><span>padding</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1337222896%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="padding.html">padding</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="304721504%2FProperties%2F484913427" anchor-label="shape" id="304721504%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="shape.html"><span><span>shape</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="304721504%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="shape.html">shape</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-76573733%2FProperties%2F484913427" anchor-label="width" id="-76573733%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="width.html"><span><span>width</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-76573733%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="width.html">width</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-1255596146%2FFunctions%2F484913427" anchor-label="copy" id="-1255596146%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="copy.html"><span><span>copy</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1255596146%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="copy.html"><span class="token function">copy</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">shape<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a><span class="token operator"> = </span>this.shape<span class="token punctuation">, </span></span><span class="parameter ">width<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>this.width<span class="token punctuation">, </span></span><span class="parameter ">height<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>this.height<span class="token punctuation">, </span></span><span class="parameter ">padding<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>this.padding<span class="token punctuation">, </span></span><span class="parameter ">brush<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-brush/index.html">Brush</a><span class="token operator">?</span><span class="token operator"> = </span>this.brush<span class="token punctuation">, </span></span><span class="parameter ">alpha<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span>this.alpha<span class="token punctuation">, </span></span><span class="parameter ">drawStyle<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics.drawscope/-draw-style/index.html">DrawStyle</a><span class="token operator"> = </span>this.drawStyle</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">Bullet</a></div><div class="brief "><p class="paragraph">Copies the existing <a href="index.html">Bullet</a> replacing some of the fields as desired.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1446098552%2FFunctions%2F484913427" anchor-label="equals" id="-1446098552%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="equals.html"><span><span>equals</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1446098552%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">operator override </span><span class="token keyword">fun </span><a href="equals.html"><span class="token function">equals</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1525384798%2FFunctions%2F484913427" anchor-label="hashCode" id="1525384798%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="hash-code.html"><span>hash</span><wbr><span><span>Code</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1525384798%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="hash-code.html"><span class="token function">hashCode</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1347218733%2FFunctions%2F484913427" anchor-label="toString" id="1347218733%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-string.html"><span>to</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1347218733%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="to-string.html"><span class="token function">toString</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

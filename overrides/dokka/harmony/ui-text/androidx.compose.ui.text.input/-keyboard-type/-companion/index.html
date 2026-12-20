@@ -1,0 +1,570 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>Companion</title>
+<link href="../../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../../styles/style.css" rel="Stylesheet">
+<link href="../../../../styles/main.css" rel="Stylesheet">
+<link href="../../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ui-text/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ui-text/commonMain" data-filter=":ui-text/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.ui:ui-text::androidx.compose.ui.text.input/KeyboardType.Companion///PointingToDeclaration//484913427">
+  <div class="breadcrumbs"><a href="../../../index.html">org.jetbrains.compose.ui:ui-text</a><span class="delimiter">/</span><a href="../../index.html">androidx.compose.ui.text.input</a><span class="delimiter">/</span><a href="../index.html">KeyboardType</a><span class="delimiter">/</span><span class="current">Companion</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Companion</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="index.html">Companion</a></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-204507633%2FProperties%2F484913427" anchor-label="Ascii" id="-204507633%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-ascii.html"><span><span>Ascii</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-204507633%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-ascii.html">Ascii</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Forces the keyboard to display Latin characters.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1682070804%2FProperties%2F484913427" anchor-label="Date" id="-1682070804%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-date.html"><span><span>Date</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1682070804%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-date.html">Date</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Displays a numeric keypad optimized for date entry, typically containing <code class="lang-kotlin">/</code> or <code class="lang-kotlin">-</code>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1552850657%2FProperties%2F484913427" anchor-label="DateTime" id="-1552850657%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-date-time.html"><span>Date</span><wbr><span><span>Time</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1552850657%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-date-time.html">DateTime</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Displays a numeric keypad optimized for entering both dates and times.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="195329359%2FProperties%2F484913427" anchor-label="Decimal" id="195329359%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-decimal.html"><span><span>Decimal</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="195329359%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-decimal.html">Decimal</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Displays a numeric keypad containing a decimal point key (<code class="lang-kotlin">.</code> or <code class="lang-kotlin">,</code> depending on locale).</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1906563852%2FProperties%2F484913427" anchor-label="DecimalPassword" id="-1906563852%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-decimal-password.html"><span>Decimal</span><wbr><span><span>Password</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1906563852%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-decimal-password.html">DecimalPassword</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Shows a masked numeric keypad containing decimal separators.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-103833608%2FProperties%2F484913427" anchor-label="DecimalPasswordSigned" id="-103833608%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-decimal-password-signed.html"><span>Decimal</span><wbr><span>Password</span><wbr><span><span>Signed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-103833608%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-decimal-password-signed.html">DecimalPasswordSigned</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Shows a masked numeric keypad containing both decimal separators and signs.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1397557267%2FProperties%2F484913427" anchor-label="DecimalSigned" id="1397557267%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-decimal-signed.html"><span>Decimal</span><wbr><span><span>Signed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1397557267%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-decimal-signed.html">DecimalSigned</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Displays a numeric keypad showing 0-9, decimal separators, and sign keys.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="579646500%2FProperties%2F484913427" anchor-label="Email" id="579646500%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-email.html"><span><span>Email</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="579646500%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-email.html">Email</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Optimizes the keyboard for typing email addresses. Prominently displays <code class="lang-kotlin">@</code> and <code class="lang-kotlin">.</code> near the spacebar.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1349204458%2FProperties%2F484913427" anchor-label="EmailSubject" id="1349204458%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-email-subject.html"><span>Email</span><wbr><span><span>Subject</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1349204458%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-email-subject.html">EmailSubject</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Optimizes the keyboard for email subject lines.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="720661282%2FProperties%2F484913427" anchor-label="Filter" id="720661282%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-filter.html"><span><span>Filter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="720661282%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-filter.html">Filter</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Optimizes the keyboard for filtering lists or search queries.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1971284597%2FProperties%2F484913427" anchor-label="LongMessage" id="1971284597%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-long-message.html"><span>Long</span><wbr><span><span>Message</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1971284597%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-long-message.html">LongMessage</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Optimizes the keyboard for writing emails or other long-form content.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="351279217%2FProperties%2F484913427" anchor-label="Number" id="351279217%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-number.html"><span><span>Number</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="351279217%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-number.html">Number</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Displays a numeric keypad with only digits 0-9.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1022590486%2FProperties%2F484913427" anchor-label="NumberPassword" id="1022590486%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-number-password.html"><span>Number</span><wbr><span><span>Password</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1022590486%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-number-password.html">NumberPassword</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Shows a masked numeric keypad (0-9) for secure PIN entry.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="743708570%2FProperties%2F484913427" anchor-label="NumberPasswordSigned" id="743708570%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-number-password-signed.html"><span>Number</span><wbr><span>Password</span><wbr><span><span>Signed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="743708570%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-number-password-signed.html">NumberPasswordSigned</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Shows a masked numeric keypad containing positive/negative signs.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1691107765%2FProperties%2F484913427" anchor-label="NumberSigned" id="1691107765%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-number-signed.html"><span>Number</span><wbr><span><span>Signed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1691107765%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-number-signed.html">NumberSigned</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Displays a numeric keypad showing 0-9 and a negative/positive sign key (<code class="lang-kotlin">+/-</code>).</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-442157537%2FProperties%2F484913427" anchor-label="Password" id="-442157537%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-password.html"><span><span>Password</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-442157537%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-password.html">Password</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Shows a standard masked text-based keyboard layout. Masks all typed characters with dots/asterisks for privacy.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1227888393%2FProperties%2F484913427" anchor-label="PasswordVisible" id="1227888393%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-password-visible.html"><span>Password</span><wbr><span><span>Visible</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1227888393%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-password-visible.html">PasswordVisible</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Shows a text-based password layout, but the typed text remains visible (unmasked).</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2010202522%2FProperties%2F484913427" anchor-label="PersonName" id="2010202522%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-person-name.html"><span>Person</span><wbr><span><span>Name</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2010202522%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-person-name.html">PersonName</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Optimizes the keyboard for entering names, typically capitalizing each word.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1736764782%2FProperties%2F484913427" anchor-label="Phone" id="-1736764782%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-phone.html"><span><span>Phone</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1736764782%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-phone.html">Phone</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Displays a telephone dialer keypad. Includes numbers 0-9, and symbols like <code class="lang-kotlin">*</code>, <code class="lang-kotlin">#</code>, and <code class="lang-kotlin">+</code> for phone number formatting.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="246981626%2FProperties%2F484913427" anchor-label="Phonetic" id="246981626%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-phonetic.html"><span><span>Phonetic</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="246981626%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-phonetic.html">Phonetic</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Keyboard layout optimized for entering phonetic spellings or pronunciation guides.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-285091657%2FProperties%2F484913427" anchor-label="PostalAddress" id="-285091657%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-postal-address.html"><span>Postal</span><wbr><span><span>Address</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-285091657%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-postal-address.html">PostalAddress</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Optimizes the keyboard for entering shipping or mailing addresses.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-655383473%2FProperties%2F484913427" anchor-label="ShortMessage" id="-655383473%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-short-message.html"><span>Short</span><wbr><span><span>Message</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-655383473%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-short-message.html">ShortMessage</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Optimizes the keyboard for sending short instant messages (SMS).</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-184538547%2FProperties%2F484913427" anchor-label="Text" id="-184538547%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-text.html"><span><span>Text</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-184538547%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-text.html">Text</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Shows the standard text-based keyboard layout with auto-capitalization and spelling suggestions.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="638365869%2FProperties%2F484913427" anchor-label="Time" id="638365869%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-time.html"><span><span>Time</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="638365869%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-time.html">Time</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Displays a numeric keypad optimized for time entry, typically containing <code class="lang-kotlin">:</code>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1342700201%2FProperties%2F484913427" anchor-label="Unspecified" id="1342700201%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-unspecified.html"><span><span>Unspecified</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1342700201%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-unspecified.html">Unspecified</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">The keyboard type is not specified.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-745789164%2FProperties%2F484913427" anchor-label="Uri" id="-745789164%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-uri.html"><span><span>Uri</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-745789164%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">val </span><a href="-uri.html">Uri</a><span class="token operator">: </span><a href="../index.html">KeyboardType</a></div><div class="brief "><p class="paragraph">Optimizes the keyboard for typing web links / URLs. Prominently displays <code class="lang-kotlin">/</code> and <code class="lang-kotlin">.com</code> shortcuts next to the spacebar to save keystrokes.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

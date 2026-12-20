@@ -1,0 +1,476 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>DefaultHttpResponse</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ktor-client-core/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ktor-client-core/commonMain" data-filter=":ktor-client-core/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="io.ktor:ktor-client-core::io.ktor.client.statement/DefaultHttpResponse///PointingToDeclaration//1878558655">
+  <div class="breadcrumbs"><a href="../../index.html">io.ktor:ktor-client-core</a><span class="delimiter">/</span><a href="../index.html">io.ktor.client.statement</a><span class="delimiter">/</span><span class="current">DefaultHttpResponse</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Default</span><wbr><span>Http</span><wbr><span><span>Response</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">DefaultHttpResponse</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>call<span class="token operator">: </span><a href="../../io.ktor.client.call/-http-client-call/index.html">HttpClientCall</a><span class="token punctuation">, </span></span><span class="parameter ">responseData<span class="token operator">: </span><a href="../../io.ktor.client.request/-http-response-data/index.html">HttpResponseData</a></span></span><span class="token punctuation">)</span> : <a href="../-http-response/index.html">HttpResponse</a></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="-1640597551%2FConstructors%2F1878558655" anchor-label="DefaultHttpResponse" id="-1640597551%2FConstructors%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-default-http-response.html"><span>Default</span><wbr><span>Http</span><wbr><span><span>Response</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1640597551%2FConstructors%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">call<span class="token operator">: </span><a href="../../io.ktor.client.call/-http-client-call/index.html">HttpClientCall</a><span class="token punctuation">, </span></span><span class="parameter ">responseData<span class="token operator">: </span><a href="../../io.ktor.client.request/-http-response-data/index.html">HttpResponseData</a></span></span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-1337019247%2FProperties%2F1878558655" anchor-label="call" id="-1337019247%2FProperties%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="call.html"><span><span>call</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1337019247%2FProperties%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="call.html">call</a><span class="token operator">: </span><a href="../../io.ktor.client.call/-http-client-call/index.html">HttpClientCall</a></div><div class="brief "><p class="paragraph">The associated <a href="../../io.ktor.client.call/-http-client-call/index.html">HttpClientCall</a> containing both the underlying <a href="../../io.ktor.client.call/-http-client-call/request.html">HttpClientCall.request</a> and <a href="../../io.ktor.client.call/-http-client-call/response.html">HttpClientCall.response</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="667393539%2FProperties%2F1878558655" anchor-label="content" id="667393539%2FProperties%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_PROPERTY" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../content.html"><span><span>content</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="667393539%2FProperties%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../-http-response/index.html">HttpResponse</a><span class="token punctuation">.</span><a href="../content.html"><strike>content</strike></a><span class="token operator">: </span><a href="../../../ktor-io/io.ktor.utils.io/-byte-read-channel/index.html">ByteReadChannel</a></div><div class="brief "><p class="paragraph">Provides a raw <a href="../../../ktor-io/io.ktor.utils.io/-byte-read-channel/index.html">ByteReadChannel</a> to the response content as it was read from the network. This content can be still compressed or encoded.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="943878744%2FProperties%2F1878558655" anchor-label="coroutineContext" id="943878744%2FProperties%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="coroutine-context.html"><span>coroutine</span><wbr><span><span>Context</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="943878744%2FProperties%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="coroutine-context.html">coroutineContext</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/index.html">CoroutineContext</a></div><div class="brief "><p class="paragraph">The context of this scope.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2072151109%2FProperties%2F1878558655" anchor-label="headers" id="2072151109%2FProperties%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="headers.html"><span><span>headers</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2072151109%2FProperties%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="headers.html">headers</a><span class="token operator">: </span><a href="../../../ktor-http/io.ktor.http/-headers/index.html">Headers</a></div><div class="brief "><p class="paragraph">Message Headers</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1302002934%2FProperties%2F1878558655" anchor-label="isSaved" id="1302002934%2FProperties%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_PROPERTY" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../io.ktor.client.plugins/is-saved.html"><span>is</span><wbr><span><span>Saved</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1302002934%2FProperties%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../-http-response/index.html">HttpResponse</a><span class="token punctuation">.</span><a href="../../io.ktor.client.plugins/is-saved.html">isSaved</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if response body is saved and can be read multiple times. By default, all non-streaming responses are saved.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="432323998%2FProperties%2F1878558655" anchor-label="rawContent" id="432323998%2FProperties%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="raw-content.html"><span>raw</span><wbr><span><span>Content</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="432323998%2FProperties%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="raw-content.html">rawContent</a><span class="token operator">: </span><a href="../../../ktor-io/io.ktor.utils.io/-byte-read-channel/index.html">ByteReadChannel</a></div><div class="brief "><p class="paragraph">Provides a raw <a href="../../../ktor-io/io.ktor.utils.io/-byte-read-channel/index.html">ByteReadChannel</a> to the response content as it is read from the network. This content can be still compressed or encoded.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1533265511%2FProperties%2F1878558655" anchor-label="request" id="-1533265511%2FProperties%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_PROPERTY" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../request.html"><span><span>request</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1533265511%2FProperties%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../-http-response/index.html">HttpResponse</a><span class="token punctuation">.</span><a href="../request.html">request</a><span class="token operator">: </span><a href="../../io.ktor.client.request/-http-request/index.html">HttpRequest</a></div><div class="brief "><p class="paragraph">Gets <a href="../../io.ktor.client.request/-http-request/index.html">HttpRequest</a> associated with this response.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="908153743%2FProperties%2F1878558655" anchor-label="requestTime" id="908153743%2FProperties%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="request-time.html"><span>request</span><wbr><span><span>Time</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="908153743%2FProperties%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="request-time.html">requestTime</a><span class="token operator">: </span><a href="../../../ktor-utils/io.ktor.util.date/-g-m-t-date/index.html">GMTDate</a></div><div class="brief "><p class="paragraph"><a href="../../../ktor-utils/io.ktor.util.date/-g-m-t-date/index.html">GMTDate</a> of the request start.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1230357569%2FProperties%2F1878558655" anchor-label="responseTime" id="1230357569%2FProperties%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="response-time.html"><span>response</span><wbr><span><span>Time</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1230357569%2FProperties%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="response-time.html">responseTime</a><span class="token operator">: </span><a href="../../../ktor-utils/io.ktor.util.date/-g-m-t-date/index.html">GMTDate</a></div><div class="brief "><p class="paragraph"><a href="../../../ktor-utils/io.ktor.util.date/-g-m-t-date/index.html">GMTDate</a> of the response start.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="284260605%2FProperties%2F1878558655" anchor-label="status" id="284260605%2FProperties%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="status.html"><span><span>status</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="284260605%2FProperties%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="status.html">status</a><span class="token operator">: </span><a href="../../../ktor-http/io.ktor.http/-http-status-code/index.html">HttpStatusCode</a></div><div class="brief "><p class="paragraph">The <a href="../../../ktor-http/io.ktor.http/-http-status-code/index.html">HttpStatusCode</a> returned by the server. It includes both, the <a href="../../../ktor-http/io.ktor.http/-http-status-code/description.html">HttpStatusCode.description</a> and the <a href="../../../ktor-http/io.ktor.http/-http-status-code/value.html">HttpStatusCode.value</a> (code).</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1935546163%2FProperties%2F1878558655" anchor-label="version" id="1935546163%2FProperties%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="version.html"><span><span>version</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1935546163%2FProperties%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="version.html">version</a><span class="token operator">: </span><a href="../../../ktor-http/io.ktor.http/-http-protocol-version/index.html">HttpProtocolVersion</a></div><div class="brief "><p class="paragraph">HTTP version. Usually <a href="../../../ktor-http/io.ktor.http/-http-protocol-version/-companion/-h-t-t-p_1_1.html">HttpProtocolVersion.HTTP_1_1</a> or <a href="../../../ktor-http/io.ktor.http/-http-protocol-version/-companion/-h-t-t-p_2_0.html">HttpProtocolVersion.HTTP_2_0</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-1355541141%2FFunctions%2F1878558655" anchor-label="body" id="-1355541141%2FFunctions%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../io.ktor.client.call/body.html"><span><span>body</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1355541141%2FFunctions%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">inline suspend </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="../../io.ktor.client.call/body.html">T</a><span class="token operator">&gt; </span><a href="../-http-response/index.html">HttpResponse</a><span class="token punctuation">.</span><a href="../../io.ktor.client.call/body.html"><span class="token function">body</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.ktor.client.call/body.html">T</a></div><div class="brief "><p class="paragraph">Tries to receive the payload of the response as a specific type <a href="../../io.ktor.client.call/body.html">T</a>.</p></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../io.ktor.client.call/body.html">T</a><span class="token operator">&gt; </span><a href="../-http-response/index.html">HttpResponse</a><span class="token punctuation">.</span><a href="../../io.ktor.client.call/body.html"><span class="token function">body</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">typeInfo<span class="token operator">: </span><a href="../../../ktor-utils/io.ktor.util.reflect/-type-info/index.html">TypeInfo</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../io.ktor.client.call/body.html">T</a></div><div class="brief "><p class="paragraph">Tries to receive the payload of the response as a specific type <a href="../../io.ktor.client.call/body.html">T</a> described in <a href="../../io.ktor.client.call/body.html">typeInfo</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="786105185%2FFunctions%2F1878558655" anchor-label="bodyAsBytes" id="786105185%2FFunctions%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../body-as-bytes.html"><span>body</span><wbr><span>As</span><wbr><span><span>Bytes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="786105185%2FFunctions%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../-http-response/index.html">HttpResponse</a><span class="token punctuation">.</span><a href="../body-as-bytes.html"><span class="token function">bodyAsBytes</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a></div><div class="brief "><p class="paragraph">Reads the response body as a byte array. Note that all plugins will be applied to the response body, which may be decompressed or decoded.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="324797561%2FFunctions%2F1878558655" anchor-label="bodyAsChannel" id="324797561%2FFunctions%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../body-as-channel.html"><span>body</span><wbr><span>As</span><wbr><span><span>Channel</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="324797561%2FFunctions%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../-http-response/index.html">HttpResponse</a><span class="token punctuation">.</span><a href="../body-as-channel.html"><span class="token function">bodyAsChannel</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ktor-io/io.ktor.utils.io/-byte-read-channel/index.html">ByteReadChannel</a></div><div class="brief "><p class="paragraph">Reads the <a href="../-http-response/raw-content.html">HttpResponse.rawContent</a> as a <a href="../../../ktor-io/io.ktor.utils.io/-byte-read-channel/index.html">ByteReadChannel</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="421465525%2FFunctions%2F1878558655" anchor-label="bodyAsText" id="421465525%2FFunctions%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../body-as-text.html"><span>body</span><wbr><span>As</span><wbr><span><span>Text</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="421465525%2FFunctions%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../-http-response/index.html">HttpResponse</a><span class="token punctuation">.</span><a href="../body-as-text.html"><span class="token function">bodyAsText</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">fallbackCharset<span class="token operator">: </span><a href="../../../ktor-io/io.ktor.utils.io.charsets/-charset/index.html">Charset</a><span class="token operator"> = </span>Charsets.UTF_8</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Reads the <a href="../-http-response/raw-content.html">HttpResponse.rawContent</a> as a String. You can pass an optional <a href="../../../ktor-http/io.ktor.http/charset.html">charset</a> to specify a charset in the case no one is specified as part of the <code class="lang-kotlin">Content-Type</code> response. If no charset specified either as parameter or as part of the response, <a href="../../io.ktor.client.plugins/-http-plain-text.html">io.ktor.client.plugins.HttpPlainText</a> settings will be used.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1019383666%2FFunctions%2F1878558655" anchor-label="discardRemaining" id="-1019383666%2FFunctions%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../discard-remaining.html"><span>discard</span><wbr><span><span>Remaining</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1019383666%2FFunctions%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../-http-response/index.html">HttpResponse</a><span class="token punctuation">.</span><a href="../discard-remaining.html"><span class="token function">discardRemaining</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Efficiently discards the remaining bytes of <a href="../-http-response/raw-content.html">HttpResponse.rawContent</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1437541558%2FFunctions%2F1878558655" anchor-label="readBytes" id="-1437541558%2FFunctions%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-bytes.html"><span>read</span><wbr><span><span>Bytes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1437541558%2FFunctions%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../-http-response/index.html">HttpResponse</a><span class="token punctuation">.</span><a href="../read-bytes.html"><span class="token function"><strike>readBytes</strike></span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a></div><div class="brief "><p class="paragraph">Reads the raw payload of the HTTP response as a byte array.</p></div><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../-http-response/index.html">HttpResponse</a><span class="token punctuation">.</span><a href="../read-bytes.html"><span class="token function">readBytes</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">count<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a></div><div class="brief "><p class="paragraph">Reads exactly <a href="../read-bytes.html">count</a> bytes of the <a href="../-http-response/raw-content.html">HttpResponse.rawContent</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="154952111%2FFunctions%2F1878558655" anchor-label="readRawBytes" id="154952111%2FFunctions%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../read-raw-bytes.html"><span>read</span><wbr><span>Raw</span><wbr><span><span>Bytes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="154952111%2FFunctions%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../-http-response/index.html">HttpResponse</a><span class="token punctuation">.</span><a href="../read-raw-bytes.html"><span class="token function">readRawBytes</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte-array/index.html">ByteArray</a></div><div class="brief "><p class="paragraph">Reads the raw payload of the HTTP response as a byte array.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1398613908%2FFunctions%2F1878558655" anchor-label="toString" id="1398613908%2FFunctions%2F1878558655" data-filterable-set=":ktor-client-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-http-response/to-string.html"><span>to</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1398613908%2FFunctions%2F1878558655"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-client-core/commonMain" data-filterable-set=":ktor-client-core/commonMain" data-active="" data-toggle=":ktor-client-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-client-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="../-http-response/to-string.html"><span class="token function">toString</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

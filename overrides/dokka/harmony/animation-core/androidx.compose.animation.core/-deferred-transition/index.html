@@ -1,0 +1,538 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>DeferredTransition</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":animation-core/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":animation-core/commonMain" data-filter=":animation-core/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.animation:animation-core::androidx.compose.animation.core/DeferredTransition///PointingToDeclaration//-485671641">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.animation:animation-core</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.animation.core</a><span class="delimiter">/</span><span class="current">DeferredTransition</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Deferred</span><wbr><span><span>Transition</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">class </span><a href="index.html">DeferredTransition</a><span class="token operator">&lt;</span><a href="index.html">S</a><span class="token operator">&gt;</span> : <a href="../-transition/index.html">Transition</a><span class="token operator">&lt;</span><a href="index.html">S</a><span class="token operator">&gt; </span></div><p class="paragraph">A <a href="../-transition/index.html">Transition</a> that supports a deferred phase, created via <a href="../remember-deferred-transition.html">rememberDeferredTransition</a>.</p><p class="paragraph"><a href="index.html">DeferredTransition</a> extends the standard <a href="../-transition/index.html">Transition</a> to allow manual manipulation of transformation properties before the automatic transition begins. This is particularly useful for coordinating multi-stage animations like predictive back gestures.</p></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="582855417%2FProperties%2F-485671641" anchor-label="animations" id="582855417%2FProperties%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-transition/animations.html"><span><span>animations</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="582855417%2FProperties%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../-transition/animations.html">animations</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-transition/-transition-animation-state/index.html">Transition.TransitionAnimationState</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token punctuation">, </span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">List of <a href="../-transition/-transition-animation-state/index.html">TransitionAnimationState</a>s that are in a <a href="../-transition/index.html">Transition</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-73265360%2FProperties%2F-485671641" anchor-label="currentState" id="-73265360%2FProperties%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-transition/current-state.html"><span>current</span><wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-73265360%2FProperties%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../-transition/current-state.html">currentState</a><span class="token operator">: </span><a href="index.html">S</a></div><div class="brief "><p class="paragraph">Current state of the transition. This will always be the initialState of the transition until the transition is finished. Once the transition is finished, <a href="../-transition/current-state.html">currentState</a> will be set to <a href="../-transition/target-state.html">targetState</a>. <a href="../-transition/current-state.html">currentState</a> is backed by a <a href="../../../compose-runtime/androidx.compose.runtime/-mutable-state/index.html">MutableState</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="470498876%2FProperties%2F-485671641" anchor-label="hasInitialValueAnimations" id="470498876%2FProperties%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-transition/has-initial-value-animations.html"><span>has</span><wbr><span>Initial</span><wbr><span>Value</span><wbr><span><span>Animations</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="470498876%2FProperties%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../-transition/has-initial-value-animations.html">hasInitialValueAnimations</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Used internally to know when a <a href="../-seekable-transition-state/index.html">SeekableTransitionState</a> is animating initial values after <a href="../-seekable-transition-state/animate-to.html">SeekableTransitionState.animateTo</a> or <a href="../-seekable-transition-state/seek-to.html">SeekableTransitionState.seekTo</a> has redirected a transition prior to it completing. This is important for knowing when child transitions must be maintained after a parent target state has changed, but the child target state hasn't changed.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="785089789%2FProperties%2F-485671641" anchor-label="isRunning" id="785089789%2FProperties%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-transition/is-running.html"><span>is</span><wbr><span><span>Running</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="785089789%2FProperties%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../-transition/is-running.html">isRunning</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Indicates whether there is any animation running in the transition.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-429028686%2FProperties%2F-485671641" anchor-label="isSeeking" id="-429028686%2FProperties%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-transition/is-seeking.html"><span>is</span><wbr><span><span>Seeking</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-429028686%2FProperties%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../annotation/androidx.annotation/-restrict-to/index.html"><span class="token annotation builtin">RestrictTo</span></a><span class="token punctuation">(</span><span>value<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="../../../annotation/androidx.annotation/-restrict-to/-scope/-l-i-b-r-a-r-y/index.html">RestrictTo.Scope.LIBRARY</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">var </span><a href="../-transition/is-seeking.html">isSeeking</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1331676514%2FProperties%2F-485671641" anchor-label="label" id="-1331676514%2FProperties%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-transition/label.html"><span><span>label</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1331676514%2FProperties%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../-transition/label.html">label</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">An optional label for differentiating different transitions in Android Studio.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-264844151%2FProperties%2F-485671641" anchor-label="parentTransition" id="-264844151%2FProperties%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-transition/parent-transition.html"><span>parent</span><wbr><span><span>Transition</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-264844151%2FProperties%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../annotation/androidx.annotation/-restrict-to/index.html"><span class="token annotation builtin">RestrictTo</span></a><span class="token punctuation">(</span><span>value<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="../../../annotation/androidx.annotation/-restrict-to/-scope/-l-i-b-r-a-r-y/index.html">RestrictTo.Scope.LIBRARY</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">val </span><a href="../-transition/parent-transition.html">parentTransition</a><span class="token operator">: </span><a href="../-transition/index.html">Transition</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token operator">?</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="810783551%2FProperties%2F-485671641" anchor-label="pendingTargetState" id="810783551%2FProperties%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-transition/pending-target-state.html"><span>pending</span><wbr><span>Target</span><wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="810783551%2FProperties%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="../-transition/pending-target-state.html">pendingTargetState</a><span class="token operator">: </span><a href="index.html">S</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Pending target state of the transition. This is the state that the transition is waiting to animate to. It is non-null only when a deferred update is in progress.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-413292748%2FProperties%2F-485671641" anchor-label="playTimeNanos" id="-413292748%2FProperties%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-transition/play-time-nanos.html"><span>play</span><wbr><span>Time</span><wbr><span><span>Nanos</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-413292748%2FProperties%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="../../../annotation/androidx.annotation/-restrict-to/index.html"><span class="token annotation builtin">RestrictTo</span></a><span class="token punctuation">(</span><span>value<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="../../../annotation/androidx.annotation/-restrict-to/-scope/-l-i-b-r-a-r-y/index.html">RestrictTo.Scope.LIBRARY</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div><div class="block"><span class="token annotation builtin">@set:</span><a href="../../../annotation/androidx.annotation/-restrict-to/index.html"><span class="token annotation builtin">RestrictTo</span></a><span class="token punctuation">(</span><span>value<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="../../../annotation/androidx.annotation/-restrict-to/-scope/-l-i-b-r-a-r-y/index.html">RestrictTo.Scope.LIBRARY</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">var </span><a href="../-transition/play-time-nanos.html">playTimeNanos</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">Play time in nano-seconds. <a href="../-transition/play-time-nanos.html">playTimeNanos</a> is always non-negative. It starts from 0L at the beginning of the transition and increment until all child animations have finished.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1564544511%2FProperties%2F-485671641" anchor-label="segment" id="1564544511%2FProperties%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-transition/segment.html"><span><span>segment</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1564544511%2FProperties%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="../-transition/segment.html">segment</a><span class="token operator">: </span><a href="../-transition/-segment/index.html">Transition.Segment</a><span class="token operator">&lt;</span><a href="index.html">S</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph"><a href="../-transition/segment.html">segment</a> contains the initial state and the target state of the currently on-going transition.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-228809262%2FProperties%2F-485671641" anchor-label="targetState" id="-228809262%2FProperties%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-transition/target-state.html"><span>target</span><wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-228809262%2FProperties%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="../-transition/target-state.html">targetState</a><span class="token operator">: </span><a href="index.html">S</a></div><div class="brief "><p class="paragraph">Target state of the transition. This will be read by all child animations to determine their most up-to-date target values.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-675674559%2FProperties%2F-485671641" anchor-label="totalDurationNanos" id="-675674559%2FProperties%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-transition/total-duration-nanos.html"><span>total</span><wbr><span>Duration</span><wbr><span><span>Nanos</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-675674559%2FProperties%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../-transition/total-duration-nanos.html">totalDurationNanos</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">Total duration of the <a href="../-transition/index.html">Transition</a>, accounting for all the animations and child transitions defined on the <a href="../-transition/index.html">Transition</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-227786924%2FProperties%2F-485671641" anchor-label="transitions" id="-227786924%2FProperties%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-transition/transitions.html"><span><span>transitions</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-227786924%2FProperties%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="../-transition/transitions.html">transitions</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-transition/index.html">Transition</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">List of child transitions in a <a href="../-transition/index.html">Transition</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="1346447301%2FFunctions%2F-485671641" anchor-label="animateDp" id="1346447301%2FFunctions%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../animate-dp.html"><span>animate</span><wbr><span><span>Dp</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1346447301%2FFunctions%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../animate-dp.html">S</a><span class="token operator">&gt; </span><a href="../-transition/index.html">Transition</a><span class="token operator">&lt;</span><a href="../animate-dp.html">S</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../animate-dp.html"><span class="token function">animateDp</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">noinline </span>transitionSpec<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><a href="../-transition/-segment/index.html">Transition.Segment</a><span class="token operator">&lt;</span><a href="../animate-dp.html">S</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../-finite-animation-spec/index.html">FiniteAnimationSpec</a><span class="token operator">&lt;</span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator">&gt;</span><span class="token operator"> = </span>{
+        spring(visibilityThreshold = Dp.VisibilityThreshold)
+    }<span class="token punctuation">, </span></span><span class="parameter ">label<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span><span class="token string">"DpAnimation"</span><span class="token punctuation">, </span></span><span class="parameter ">targetValueByState<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span>state<span class="token operator">: </span><a href="../animate-dp.html">S</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../compose-runtime/androidx.compose.runtime/-state/index.html">State</a><span class="token operator">&lt;</span><a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Creates a <a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a> animation as a part of the given <a href="../-transition/index.html">Transition</a>. This means the states of this animation will be managed by the <a href="../-transition/index.html">Transition</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1523401021%2FFunctions%2F-485671641" anchor-label="animateFloat" id="-1523401021%2FFunctions%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../animate-float.html"><span>animate</span><wbr><span><span>Float</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1523401021%2FFunctions%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../animate-float.html">S</a><span class="token operator">&gt; </span><a href="../-transition/index.html">Transition</a><span class="token operator">&lt;</span><a href="../animate-float.html">S</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../animate-float.html"><span class="token function">animateFloat</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">noinline </span>transitionSpec<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><a href="../-transition/-segment/index.html">Transition.Segment</a><span class="token operator">&lt;</span><a href="../animate-float.html">S</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../-finite-animation-spec/index.html">FiniteAnimationSpec</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator">&gt;</span><span class="token operator"> = </span>{
+        spring()
+    }<span class="token punctuation">, </span></span><span class="parameter ">label<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span><span class="token string">"FloatAnimation"</span><span class="token punctuation">, </span></span><span class="parameter ">targetValueByState<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span>state<span class="token operator">: </span><a href="../animate-float.html">S</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../compose-runtime/androidx.compose.runtime/-state/index.html">State</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Creates a Float animation as a part of the given <a href="../-transition/index.html">Transition</a>. This means the states of this animation will be managed by the <a href="../-transition/index.html">Transition</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-171552324%2FFunctions%2F-485671641" anchor-label="animateInt" id="-171552324%2FFunctions%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../animate-int.html"><span>animate</span><wbr><span><span>Int</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-171552324%2FFunctions%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../animate-int.html">S</a><span class="token operator">&gt; </span><a href="../-transition/index.html">Transition</a><span class="token operator">&lt;</span><a href="../animate-int.html">S</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../animate-int.html"><span class="token function">animateInt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">noinline </span>transitionSpec<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><a href="../-transition/-segment/index.html">Transition.Segment</a><span class="token operator">&lt;</span><a href="../animate-int.html">S</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../-finite-animation-spec/index.html">FiniteAnimationSpec</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">&gt;</span><span class="token operator"> = </span>{
+        spring(visibilityThreshold = 1)
+    }<span class="token punctuation">, </span></span><span class="parameter ">label<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span><span class="token string">"IntAnimation"</span><span class="token punctuation">, </span></span><span class="parameter ">targetValueByState<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span>state<span class="token operator">: </span><a href="../animate-int.html">S</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../compose-runtime/androidx.compose.runtime/-state/index.html">State</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Creates a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a> animation as a part of the given <a href="../-transition/index.html">Transition</a>. This means the states of this animation will be managed by the <a href="../-transition/index.html">Transition</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="984606541%2FFunctions%2F-485671641" anchor-label="animateIntOffset" id="984606541%2FFunctions%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../animate-int-offset.html"><span>animate</span><wbr><span>Int</span><wbr><span><span>Offset</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="984606541%2FFunctions%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../animate-int-offset.html">S</a><span class="token operator">&gt; </span><a href="../-transition/index.html">Transition</a><span class="token operator">&lt;</span><a href="../animate-int-offset.html">S</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../animate-int-offset.html"><span class="token function">animateIntOffset</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">noinline </span>transitionSpec<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><a href="../-transition/-segment/index.html">Transition.Segment</a><span class="token operator">&lt;</span><a href="../animate-int-offset.html">S</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../-finite-animation-spec/index.html">FiniteAnimationSpec</a><span class="token operator">&lt;</span><a href="../../../ui-unit/androidx.compose.ui.unit/-int-offset/index.html">IntOffset</a><span class="token operator">&gt;</span><span class="token operator"> = </span>{
+            spring(visibilityThreshold = IntOffset(1, 1))
+        }<span class="token punctuation">, </span></span><span class="parameter ">label<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span><span class="token string">"IntOffsetAnimation"</span><span class="token punctuation">, </span></span><span class="parameter ">targetValueByState<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span>state<span class="token operator">: </span><a href="../animate-int-offset.html">S</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../../../ui-unit/androidx.compose.ui.unit/-int-offset/index.html">IntOffset</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../compose-runtime/androidx.compose.runtime/-state/index.html">State</a><span class="token operator">&lt;</span><a href="../../../ui-unit/androidx.compose.ui.unit/-int-offset/index.html">IntOffset</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Creates a <a href="../../../ui-unit/androidx.compose.ui.unit/-int-offset/index.html">IntOffset</a> animation as a part of the given <a href="../-transition/index.html">Transition</a>. This means the states of this animation will be managed by the <a href="../-transition/index.html">Transition</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1113656087%2FFunctions%2F-485671641" anchor-label="animateIntSize" id="1113656087%2FFunctions%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../animate-int-size.html"><span>animate</span><wbr><span>Int</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1113656087%2FFunctions%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../animate-int-size.html">S</a><span class="token operator">&gt; </span><a href="../-transition/index.html">Transition</a><span class="token operator">&lt;</span><a href="../animate-int-size.html">S</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../animate-int-size.html"><span class="token function">animateIntSize</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">noinline </span>transitionSpec<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><a href="../-transition/-segment/index.html">Transition.Segment</a><span class="token operator">&lt;</span><a href="../animate-int-size.html">S</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../-finite-animation-spec/index.html">FiniteAnimationSpec</a><span class="token operator">&lt;</span><a href="../../../ui-unit/androidx.compose.ui.unit/-int-size/index.html">IntSize</a><span class="token operator">&gt;</span><span class="token operator"> = </span>{
+            spring(visibilityThreshold = IntSize(1, 1))
+        }<span class="token punctuation">, </span></span><span class="parameter ">label<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span><span class="token string">"IntSizeAnimation"</span><span class="token punctuation">, </span></span><span class="parameter ">targetValueByState<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span>state<span class="token operator">: </span><a href="../animate-int-size.html">S</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../../../ui-unit/androidx.compose.ui.unit/-int-size/index.html">IntSize</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../compose-runtime/androidx.compose.runtime/-state/index.html">State</a><span class="token operator">&lt;</span><a href="../../../ui-unit/androidx.compose.ui.unit/-int-size/index.html">IntSize</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Creates a <a href="../../../ui-unit/androidx.compose.ui.unit/-int-size/index.html">IntSize</a> animation as a part of the given <a href="../-transition/index.html">Transition</a>. This means the states of this animation will be managed by the <a href="../-transition/index.html">Transition</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1644219732%2FFunctions%2F-485671641" anchor-label="animateOffset" id="-1644219732%2FFunctions%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../animate-offset.html"><span>animate</span><wbr><span><span>Offset</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1644219732%2FFunctions%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../animate-offset.html">S</a><span class="token operator">&gt; </span><a href="../-transition/index.html">Transition</a><span class="token operator">&lt;</span><a href="../animate-offset.html">S</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../animate-offset.html"><span class="token function">animateOffset</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">noinline </span>transitionSpec<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><a href="../-transition/-segment/index.html">Transition.Segment</a><span class="token operator">&lt;</span><a href="../animate-offset.html">S</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../-finite-animation-spec/index.html">FiniteAnimationSpec</a><span class="token operator">&lt;</span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token operator">&gt;</span><span class="token operator"> = </span>{
+        spring(visibilityThreshold = Offset.VisibilityThreshold)
+    }<span class="token punctuation">, </span></span><span class="parameter ">label<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span><span class="token string">"OffsetAnimation"</span><span class="token punctuation">, </span></span><span class="parameter ">targetValueByState<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span>state<span class="token operator">: </span><a href="../animate-offset.html">S</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../compose-runtime/androidx.compose.runtime/-state/index.html">State</a><span class="token operator">&lt;</span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Creates an <a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a> animation as a part of the given <a href="../-transition/index.html">Transition</a>. This means the states of this animation will be managed by the <a href="../-transition/index.html">Transition</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1986893341%2FFunctions%2F-485671641" anchor-label="animateRect" id="1986893341%2FFunctions%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../animate-rect.html"><span>animate</span><wbr><span><span>Rect</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1986893341%2FFunctions%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../animate-rect.html">S</a><span class="token operator">&gt; </span><a href="../-transition/index.html">Transition</a><span class="token operator">&lt;</span><a href="../animate-rect.html">S</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../animate-rect.html"><span class="token function">animateRect</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">noinline </span>transitionSpec<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><a href="../-transition/-segment/index.html">Transition.Segment</a><span class="token operator">&lt;</span><a href="../animate-rect.html">S</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../-finite-animation-spec/index.html">FiniteAnimationSpec</a><span class="token operator">&lt;</span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-rect/index.html">Rect</a><span class="token operator">&gt;</span><span class="token operator"> = </span>{
+        spring(visibilityThreshold = Rect.VisibilityThreshold)
+    }<span class="token punctuation">, </span></span><span class="parameter ">label<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span><span class="token string">"RectAnimation"</span><span class="token punctuation">, </span></span><span class="parameter ">targetValueByState<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span>state<span class="token operator">: </span><a href="../animate-rect.html">S</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-rect/index.html">Rect</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../compose-runtime/androidx.compose.runtime/-state/index.html">State</a><span class="token operator">&lt;</span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-rect/index.html">Rect</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Creates a <a href="../../../ui-geometry/androidx.compose.ui.geometry/-rect/index.html">Rect</a> animation as a part of the given <a href="../-transition/index.html">Transition</a>. This means the states of this animation will be managed by the <a href="../-transition/index.html">Transition</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-43121702%2FFunctions%2F-485671641" anchor-label="animateSize" id="-43121702%2FFunctions%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../animate-size.html"><span>animate</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-43121702%2FFunctions%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../animate-size.html">S</a><span class="token operator">&gt; </span><a href="../-transition/index.html">Transition</a><span class="token operator">&lt;</span><a href="../animate-size.html">S</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../animate-size.html"><span class="token function">animateSize</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">noinline </span>transitionSpec<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><a href="../-transition/-segment/index.html">Transition.Segment</a><span class="token operator">&lt;</span><a href="../animate-size.html">S</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../-finite-animation-spec/index.html">FiniteAnimationSpec</a><span class="token operator">&lt;</span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-size/index.html">Size</a><span class="token operator">&gt;</span><span class="token operator"> = </span>{
+        spring(visibilityThreshold = Size.VisibilityThreshold)
+    }<span class="token punctuation">, </span></span><span class="parameter ">label<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span><span class="token string">"SizeAnimation"</span><span class="token punctuation">, </span></span><span class="parameter ">targetValueByState<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span>state<span class="token operator">: </span><a href="../animate-size.html">S</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-size/index.html">Size</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../compose-runtime/androidx.compose.runtime/-state/index.html">State</a><span class="token operator">&lt;</span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-size/index.html">Size</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Creates a <a href="../../../ui-geometry/androidx.compose.ui.geometry/-size/index.html">Size</a> animation as a part of the given <a href="../-transition/index.html">Transition</a>. This means the states of this animation will be managed by the <a href="../-transition/index.html">Transition</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-732845645%2FFunctions%2F-485671641" anchor-label="animateValue" id="-732845645%2FFunctions%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../animate-value.html"><span>animate</span><wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-732845645%2FFunctions%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../animate-value.html">S</a><span class="token punctuation">, </span><a href="../animate-value.html">T</a><span class="token punctuation">, </span><a href="../animate-value.html">V</a><span class="token operator"> : </span><a href="../-animation-vector/index.html">AnimationVector</a><span class="token operator">&gt; </span><a href="../-transition/index.html">Transition</a><span class="token operator">&lt;</span><a href="../animate-value.html">S</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../animate-value.html"><span class="token function">animateValue</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">typeConverter<span class="token operator">: </span><a href="../-two-way-converter/index.html">TwoWayConverter</a><span class="token operator">&lt;</span><a href="../animate-value.html">T</a><span class="token punctuation">, </span><a href="../animate-value.html">V</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">noinline </span>transitionSpec<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><a href="../-transition/-segment/index.html">Transition.Segment</a><span class="token operator">&lt;</span><a href="../animate-value.html">S</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../-finite-animation-spec/index.html">FiniteAnimationSpec</a><span class="token operator">&lt;</span><a href="../animate-value.html">T</a><span class="token operator">&gt;</span><span class="token operator"> = </span>{
+        spring()
+    }<span class="token punctuation">, </span></span><span class="parameter ">label<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span><span class="token string">"ValueAnimation"</span><span class="token punctuation">, </span></span><span class="parameter ">targetValueByState<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span>state<span class="token operator">: </span><a href="../animate-value.html">S</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../animate-value.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../compose-runtime/androidx.compose.runtime/-state/index.html">State</a><span class="token operator">&lt;</span><a href="../animate-value.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Creates an animation of type <a href="../animate-value.html">T</a> as a part of the given <a href="../-transition/index.html">Transition</a>. This means the states of this animation will be managed by the <a href="../-transition/index.html">Transition</a>. <a href="../animate-value.html">typeConverter</a> will be used to convert between type <a href="../animate-value.html">T</a> and <a href="../-animation-vector/index.html">AnimationVector</a> so that the animation system knows how to animate it.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="103874418%2FFunctions%2F-485671641" anchor-label="createChildTransition" id="103874418%2FFunctions%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../create-child-transition.html"><span>create</span><wbr><span>Child</span><wbr><span><span>Transition</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="103874418%2FFunctions%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../create-child-transition.html">S</a><span class="token punctuation">, </span><a href="../create-child-transition.html">T</a><span class="token operator">&gt; </span><a href="../-transition/index.html">Transition</a><span class="token operator">&lt;</span><a href="../create-child-transition.html">S</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../create-child-transition.html"><span class="token function">createChildTransition</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">label<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span><span class="token string">"ChildTransition"</span><span class="token punctuation">, </span></span><span class="parameter ">transformToChildState<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span>parentState<span class="token operator">: </span><a href="../create-child-transition.html">S</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="../create-child-transition.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-transition/index.html">Transition</a><span class="token operator">&lt;</span><a href="../create-child-transition.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph"><a href="../create-child-transition.html">createChildTransition</a> creates a child Transition based on the mapping between parent state to child state provided in <a href="../create-child-transition.html">transformToChildState</a>. This serves the following purposes:</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-587042466%2FFunctions%2F-485671641" anchor-label="createDeferredAnimation" id="-587042466%2FFunctions%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../create-deferred-animation.html"><span>create</span><wbr><span>Deferred</span><wbr><span><span>Animation</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-587042466%2FFunctions%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-restrict-to/index.html"><span class="token annotation builtin">RestrictTo</span></a><span class="token punctuation">(</span><span>value<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="../../../annotation/androidx.annotation/-restrict-to/-scope/-l-i-b-r-a-r-y/index.html">RestrictTo.Scope.LIBRARY</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../create-deferred-animation.html">S</a><span class="token punctuation">, </span><a href="../create-deferred-animation.html">T</a><span class="token punctuation">, </span><a href="../create-deferred-animation.html">V</a><span class="token operator"> : </span><a href="../-animation-vector/index.html">AnimationVector</a><span class="token operator">&gt; </span><a href="../-transition/index.html">Transition</a><span class="token operator">&lt;</span><a href="../create-deferred-animation.html">S</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../create-deferred-animation.html"><span class="token function">createDeferredAnimation</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">typeConverter<span class="token operator">: </span><a href="../-two-way-converter/index.html">TwoWayConverter</a><span class="token operator">&lt;</span><a href="../create-deferred-animation.html">T</a><span class="token punctuation">, </span><a href="../create-deferred-animation.html">V</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">label<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span><span class="token string">"DeferredAnimation"</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-transition/-deferred-animation/index.html">Transition.DeferredAnimation</a><span class="token operator">&lt;</span><a href="../create-deferred-animation.html">T</a><span class="token punctuation">, </span><a href="../create-deferred-animation.html">V</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">This creates a <a href="../-transition/-deferred-animation/index.html">Transition.DeferredAnimation</a>, which will not animate until it is set up using <a href="../-transition/-deferred-animation/animate.html">Transition.DeferredAnimation.animate</a>. Once the animation is set up, it will animate from the <a href="../-transition/current-state.html">currentState</a> to <a href="../-transition/target-state.html">targetState</a>. If the <a href="../-transition/index.html">Transition</a> has already arrived at its target state at the time when the animation added, there will be no animation.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1804152883%2FFunctions%2F-485671641" anchor-label="setPlaytimeAfterInitialAndTargetStateEstablished" id="1804152883%2FFunctions%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-transition/set-playtime-after-initial-and-target-state-established.html"><span>set</span><wbr><span>Playtime</span><wbr><span>After</span><wbr><span>Initial</span><wbr><span>And</span><wbr><span>Target</span><wbr><span>State</span><wbr><span><span>Established</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1804152883%2FFunctions%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-restrict-to/index.html"><span class="token annotation builtin">RestrictTo</span></a><span class="token punctuation">(</span><span>value<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="../../../annotation/androidx.annotation/-restrict-to/-scope/-l-i-b-r-a-r-y_-g-r-o-u-p_-p-r-e-f-i-x/index.html">RestrictTo.Scope.LIBRARY_GROUP_PREFIX</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-name/index.html"><span class="token annotation builtin">JvmName</span></a><span class="token punctuation">(</span><span>name<span class="token operator"> = </span><span class="breakable-word"><span class="token string">"seek"</span></span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">fun </span><a href="../-transition/set-playtime-after-initial-and-target-state-established.html"><span class="token function">setPlaytimeAfterInitialAndTargetStateEstablished</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">initialState<span class="token operator">: </span><a href="index.html">S</a><span class="token punctuation">, </span></span><span class="parameter ">targetState<span class="token operator">: </span><a href="index.html">S</a><span class="token punctuation">, </span></span><span class="parameter ">playTimeNanos<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">This allows tools to set the transition (between initial and target state) to a specific <a href="../-transition/set-playtime-after-initial-and-target-state-established.html">playTimeNanos</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-782087332%2FFunctions%2F-485671641" anchor-label="toString" id="-782087332%2FFunctions%2F-485671641" data-filterable-set=":animation-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation-core/commonMain" data-filterable-set=":animation-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-transition/to-string.html"><span>to</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-782087332%2FFunctions%2F-485671641"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":animation-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="../-transition/to-string.html"><span class="token function">toString</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

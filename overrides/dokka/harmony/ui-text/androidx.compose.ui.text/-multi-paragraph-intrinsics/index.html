@@ -1,0 +1,234 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>MultiParagraphIntrinsics</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ui-text/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ui-text/commonMain" data-filter=":ui-text/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.ui:ui-text::androidx.compose.ui.text/MultiParagraphIntrinsics///PointingToDeclaration//484913427">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.ui:ui-text</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.ui.text</a><span class="delimiter">/</span><span class="current">MultiParagraphIntrinsics</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Multi</span><wbr><span>Paragraph</span><wbr><span><span>Intrinsics</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">MultiParagraphIntrinsics</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>annotatedString<span class="token operator">: </span><a href="../-annotated-string/index.html">AnnotatedString</a><span class="token punctuation">, </span></span><span class="parameter ">style<span class="token operator">: </span><a href="../-text-style/index.html">TextStyle</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>placeholders<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-annotated-string/-range/index.html">AnnotatedString.Range</a><span class="token operator">&lt;</span><a href="../-placeholder/index.html">Placeholder</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">density<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-density/index.html">Density</a><span class="token punctuation">, </span></span><span class="parameter ">fontFamilyResolver<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-family/-resolver/index.html">FontFamily.Resolver</a><span class="token punctuation">, </span></span><span class="parameter ">softWrap<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">defaultLocaleList<span class="token operator">: </span><a href="../../androidx.compose.ui.text.intl/-locale-list/index.html">LocaleList</a></span></span><span class="token punctuation">)</span> : <a href="../-paragraph-intrinsics/index.html">ParagraphIntrinsics</a></div><p class="paragraph">Calculates and provides the intrinsic width and height of text that contains <a href="../-paragraph-style/index.html">ParagraphStyle</a>.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>annotated</span><wbr><span><span>String</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the text to be laid out</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>style</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the <a href="../-text-style/index.html">TextStyle</a> to be applied to the whole text</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>placeholders</span></span></u></div></span></div><div><div class="title"><p class="paragraph">a list of <a href="../-placeholder/index.html">Placeholder</a>s that specify ranges of text which will be skipped during layout and replaced with <a href="../-placeholder/index.html">Placeholder</a>. It's required that the range of each <a href="../-placeholder/index.html">Placeholder</a> doesn't cross paragraph boundary, otherwise <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-argument-exception/index.html">IllegalArgumentException</a> is thrown.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>density</span></span></u></div></span></div><div><div class="title"><p class="paragraph">density of the device</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>font</span><wbr><span>Family</span><wbr><span><span>Resolver</span></span></u></div></span></div><div><div class="title"><p class="paragraph"><a href="../../androidx.compose.ui.text.font/-font/-resource-loader/index.html">Font.ResourceLoader</a> to be used to load the font given in <a href="../-span-style/index.html">SpanStyle</a>s</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>soft</span><wbr><span><span>Wrap</span></span></u></div></span></div><div><div class="title"><p class="paragraph">Whether the text should break at soft line breaks. When the intention is to lay out text as a single line, setting <a href="-multi-paragraph-intrinsics.html">softWrap</a> to false enables optimizations that avoid certain expensive calculations</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>default</span><wbr><span>Locale</span><wbr><span><span>List</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the default locale list to use for formatting.</p></div></div></div></div></div><h4 class="tableheader">See also</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-multi-paragraph/index.html"><span>Multi</span><wbr><span><span>Paragraph</span></span></a></div></span></div><div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-placeholder/index.html"><span><span>Placeholder</span></span></a></div></span></div><div></div></div></div></div><h4 class="tableheader">Throws</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-argument-exception/index.html"><span>Illegal</span><wbr><span>Argument</span><wbr><span><span>Exception</span></span></a></div></span></div><div><div class="title"><p class="paragraph">if <a href="../-paragraph-style/text-direction.html">ParagraphStyle.textDirection</a> is not set, or any of the <a href="placeholders.html">placeholders</a> crosses paragraph boundary.</p></div></div></div></div></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="-673076337%2FConstructors%2F484913427" anchor-label="MultiParagraphIntrinsics" id="-673076337%2FConstructors%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-multi-paragraph-intrinsics.html"><span>Multi</span><wbr><span>Paragraph</span><wbr><span><span>Intrinsics</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-673076337%2FConstructors%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">annotatedString<span class="token operator">: </span><a href="../-annotated-string/index.html">AnnotatedString</a><span class="token punctuation">, </span></span><span class="parameter ">style<span class="token operator">: </span><a href="../-text-style/index.html">TextStyle</a><span class="token punctuation">, </span></span><span class="parameter ">placeholders<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-annotated-string/-range/index.html">AnnotatedString.Range</a><span class="token operator">&lt;</span><a href="../-placeholder/index.html">Placeholder</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">density<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-density/index.html">Density</a><span class="token punctuation">, </span></span><span class="parameter ">fontFamilyResolver<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-family/-resolver/index.html">FontFamily.Resolver</a><span class="token punctuation">, </span></span><span class="parameter ">softWrap<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">defaultLocaleList<span class="token operator">: </span><a href="../../androidx.compose.ui.text.intl/-locale-list/index.html">LocaleList</a></span></span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">annotatedString<span class="token operator">: </span><a href="../-annotated-string/index.html">AnnotatedString</a><span class="token punctuation">, </span></span><span class="parameter ">style<span class="token operator">: </span><a href="../-text-style/index.html">TextStyle</a><span class="token punctuation">, </span></span><span class="parameter ">placeholders<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-annotated-string/-range/index.html">AnnotatedString.Range</a><span class="token operator">&lt;</span><a href="../-placeholder/index.html">Placeholder</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">density<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-density/index.html">Density</a><span class="token punctuation">, </span></span><span class="parameter ">fontFamilyResolver<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-family/-resolver/index.html">FontFamily.Resolver</a><span class="token punctuation">, </span></span><span class="parameter ">softWrap<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">annotatedString<span class="token operator">: </span><a href="../-annotated-string/index.html">AnnotatedString</a><span class="token punctuation">, </span></span><span class="parameter ">style<span class="token operator">: </span><a href="../-text-style/index.html">TextStyle</a><span class="token punctuation">, </span></span><span class="parameter ">placeholders<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-annotated-string/-range/index.html">AnnotatedString.Range</a><span class="token operator">&lt;</span><a href="../-placeholder/index.html">Placeholder</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">density<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-density/index.html">Density</a><span class="token punctuation">, </span></span><span class="parameter ">fontFamilyResolver<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-family/-resolver/index.html">FontFamily.Resolver</a></span></span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">annotatedString<span class="token operator">: </span><a href="../-annotated-string/index.html">AnnotatedString</a><span class="token punctuation">, </span></span><span class="parameter ">style<span class="token operator">: </span><a href="../-text-style/index.html">TextStyle</a><span class="token punctuation">, </span></span><span class="parameter ">placeholders<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-annotated-string/-range/index.html">AnnotatedString.Range</a><span class="token operator">&lt;</span><a href="../-placeholder/index.html">Placeholder</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">density<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-density/index.html">Density</a><span class="token punctuation">, </span></span><span class="parameter ">resourceLoader<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font/-resource-loader/index.html">Font.ResourceLoader</a></span></span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="60073847%2FProperties%2F484913427" anchor-label="annotatedString" id="60073847%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="annotated-string.html"><span>annotated</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="60073847%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="annotated-string.html">annotatedString</a><span class="token operator">: </span><a href="../-annotated-string/index.html">AnnotatedString</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1616265843%2FProperties%2F484913427" anchor-label="hasStaleResolvedFonts" id="1616265843%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="has-stale-resolved-fonts.html"><span>has</span><wbr><span>Stale</span><wbr><span>Resolved</span><wbr><span><span>Fonts</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1616265843%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="has-stale-resolved-fonts.html">hasStaleResolvedFonts</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Any <a href="../-paragraph/index.html">Paragraph</a> rendered using this <a href="../-paragraph-intrinsics/index.html">ParagraphIntrinsics</a> will be measured and drawn using stale resolved fonts.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1154262715%2FProperties%2F484913427" anchor-label="maxIntrinsicWidth" id="1154262715%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="max-intrinsic-width.html"><span>max</span><wbr><span>Intrinsic</span><wbr><span><span>Width</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1154262715%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="max-intrinsic-width.html">maxIntrinsicWidth</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Returns the smallest width beyond which increasing the width never decreases the height.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1117951501%2FProperties%2F484913427" anchor-label="minIntrinsicWidth" id="1117951501%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="min-intrinsic-width.html"><span>min</span><wbr><span>Intrinsic</span><wbr><span><span>Width</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1117951501%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="min-intrinsic-width.html">minIntrinsicWidth</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">The width for text if all soft wrap opportunities were taken.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1928698150%2FProperties%2F484913427" anchor-label="placeholders" id="-1928698150%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="placeholders.html"><span><span>placeholders</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1928698150%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="placeholders.html">placeholders</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-annotated-string/-range/index.html">AnnotatedString.Range</a><span class="token operator">&lt;</span><a href="../-placeholder/index.html">Placeholder</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

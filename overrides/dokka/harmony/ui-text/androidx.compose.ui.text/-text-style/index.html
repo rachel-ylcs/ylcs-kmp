@@ -1,0 +1,854 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>TextStyle</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ui-text/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ui-text/commonMain" data-filter=":ui-text/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.ui:ui-text::androidx.compose.ui.text/TextStyle///PointingToDeclaration//484913427">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.ui:ui-text</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.ui.text</a><span class="delimiter">/</span><span class="current">TextStyle</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Text</span><wbr><span><span>Style</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-immutable/index.html"><span class="token annotation builtin">Immutable</span></a></div></div><span class="token keyword">class </span><a href="index.html">TextStyle</a></div><p class="paragraph">Styling configuration for text.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>platform</span><wbr><span><span>Style</span></span></u></div></span></div><div><div class="title"><p class="paragraph">platform specific <a href="index.html">TextStyle</a> parameters</p></div></div></div></div></div><h4 class="tableheader">See also</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-annotated-string/index.html"><span>Annotated</span><wbr><span><span>String</span></span></a></div></span></div><div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-span-style/index.html"><span>Span</span><wbr><span><span>Style</span></span></a></div></span></div><div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-paragraph-style/index.html"><span>Paragraph</span><wbr><span><span>Style</span></span></a></div></span></div><div></div></div></div></div><h4 class="">Samples</h4>androidx.compose.ui.text.samples.TextStyleSampleandroidx.compose.ui.text.samples.TextStyleBrushSample</div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="1612014136%2FConstructors%2F484913427" anchor-label="TextStyle" id="1612014136%2FConstructors%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-text-style.html"><span>Text</span><wbr><span><span>Style</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1612014136%2FConstructors%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">color<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">fontSize<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>TextUnit.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">fontWeight<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-weight/index.html">FontWeight</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">fontStyle<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-style/index.html">FontStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">fontSynthesis<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-synthesis/index.html">FontSynthesis</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">fontFamily<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-family/index.html">FontFamily</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">fontFeatureSettings<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">letterSpacing<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>TextUnit.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">baselineShift<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-baseline-shift/index.html">BaselineShift</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">textGeometricTransform<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-geometric-transform/index.html">TextGeometricTransform</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">localeList<span class="token operator">: </span><a href="../../androidx.compose.ui.text.intl/-locale-list/index.html">LocaleList</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">background<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">textDecoration<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-decoration/index.html">TextDecoration</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">shadow<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shadow/index.html">Shadow</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">drawStyle<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics.drawscope/-draw-style/index.html">DrawStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">textAlign<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-align/index.html">TextAlign</a><span class="token operator"> = </span>TextAlign.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">textDirection<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-direction/index.html">TextDirection</a><span class="token operator"> = </span>TextDirection.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">lineHeight<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>TextUnit.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">textIndent<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-indent/index.html">TextIndent</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">platformStyle<span class="token operator">: </span><a href="../-platform-text-style/index.html">PlatformTextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">lineHeightStyle<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-line-height-style/index.html">LineHeightStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">lineBreak<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-line-break/index.html">LineBreak</a><span class="token operator"> = </span>LineBreak.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">hyphens<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-hyphens/index.html">Hyphens</a><span class="token operator"> = </span>Hyphens.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">textMotion<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-motion/index.html">TextMotion</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Styling configuration for text.</p></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">brush<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-brush/index.html">Brush</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">alpha<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span>Float.NaN<span class="token punctuation">, </span></span><span class="parameter ">fontSize<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>TextUnit.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">fontWeight<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-weight/index.html">FontWeight</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">fontStyle<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-style/index.html">FontStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">fontSynthesis<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-synthesis/index.html">FontSynthesis</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">fontFamily<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-family/index.html">FontFamily</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">fontFeatureSettings<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">letterSpacing<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>TextUnit.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">baselineShift<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-baseline-shift/index.html">BaselineShift</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">textGeometricTransform<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-geometric-transform/index.html">TextGeometricTransform</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">localeList<span class="token operator">: </span><a href="../../androidx.compose.ui.text.intl/-locale-list/index.html">LocaleList</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">background<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">textDecoration<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-decoration/index.html">TextDecoration</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">shadow<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shadow/index.html">Shadow</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">drawStyle<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics.drawscope/-draw-style/index.html">DrawStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">textAlign<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-align/index.html">TextAlign</a><span class="token operator"> = </span>TextAlign.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">textDirection<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-direction/index.html">TextDirection</a><span class="token operator"> = </span>TextDirection.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">lineHeight<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>TextUnit.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">textIndent<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-indent/index.html">TextIndent</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">platformStyle<span class="token operator">: </span><a href="../-platform-text-style/index.html">PlatformTextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">lineHeightStyle<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-line-height-style/index.html">LineHeightStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">lineBreak<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-line-break/index.html">LineBreak</a><span class="token operator"> = </span>LineBreak.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">hyphens<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-hyphens/index.html">Hyphens</a><span class="token operator"> = </span>Hyphens.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">textMotion<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-motion/index.html">TextMotion</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Styling configuration for text.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="1229227544%2FClasslikes%2F484913427" anchor-label="Companion" id="1229227544%2FClasslikes%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-companion/index.html"><span><span>Companion</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1229227544%2FClasslikes%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-1998630093%2FProperties%2F484913427" anchor-label="alpha" id="-1998630093%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="alpha.html"><span><span>alpha</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1998630093%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="alpha.html">alpha</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Opacity of text. This value is either provided along side Brush, or via alpha channel in color.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="150466491%2FProperties%2F484913427" anchor-label="background" id="150466491%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="background.html"><span><span>background</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="150466491%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="background.html">background</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div><div class="brief "><p class="paragraph">The background color for the text.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-671465420%2FProperties%2F484913427" anchor-label="baselineShift" id="-671465420%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="baseline-shift.html"><span>baseline</span><wbr><span><span>Shift</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-671465420%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="baseline-shift.html">baselineShift</a><span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-baseline-shift/index.html">BaselineShift</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The amount by which the text is shifted up from the current baseline.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1192395561%2FProperties%2F484913427" anchor-label="brush" id="-1192395561%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="brush.html"><span><span>brush</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1192395561%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="brush.html">brush</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-brush/index.html">Brush</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The brush to use when drawing text. If not null, overrides <a href="color.html">color</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-209046322%2FProperties%2F484913427" anchor-label="color" id="-209046322%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="color.html"><span><span>color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-209046322%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="color.html">color</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a></div><div class="brief "><p class="paragraph">The text color.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1893843180%2FProperties%2F484913427" anchor-label="deprecated_boxing_hyphens" id="1893843180%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="deprecated_boxing_hyphens.html"><span>deprecated_</span><wbr><span>boxing_</span><wbr><span>hyphens</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1893843180%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-name/index.html"><span class="token annotation builtin">JvmName</span></a><span class="token punctuation">(</span><span>name<span class="token operator"> = </span><span class="breakable-word"><span class="token string">"getHyphens-EaSxIns"</span></span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">val </span><a href="deprecated_boxing_hyphens.html"><strike>deprecated_boxing_hyphens</strike></a><span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-hyphens/index.html">Hyphens</a><span class="token operator">?</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2121954370%2FProperties%2F484913427" anchor-label="deprecated_boxing_lineBreak" id="2121954370%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="deprecated_boxing_line-break.html"><span>deprecated_</span><wbr><span>boxing_</span><wbr><span>lineBreak</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2121954370%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-name/index.html"><span class="token annotation builtin">JvmName</span></a><span class="token punctuation">(</span><span>name<span class="token operator"> = </span><span class="breakable-word"><span class="token string">"getLineBreak-LgCVezo"</span></span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">val </span><a href="deprecated_boxing_line-break.html"><strike>deprecated_boxing_lineBreak</strike></a><span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-line-break/index.html">LineBreak</a><span class="token operator">?</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="600462453%2FProperties%2F484913427" anchor-label="deprecated_boxing_textAlign" id="600462453%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="deprecated_boxing_text-align.html"><span>deprecated_</span><wbr><span>boxing_</span><wbr><span>textAlign</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="600462453%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-name/index.html"><span class="token annotation builtin">JvmName</span></a><span class="token punctuation">(</span><span>name<span class="token operator"> = </span><span class="breakable-word"><span class="token string">"getTextAlign-buA522U"</span></span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">val </span><a href="deprecated_boxing_text-align.html"><strike>deprecated_boxing_textAlign</strike></a><span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-align/index.html">TextAlign</a><span class="token operator">?</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1898435909%2FProperties%2F484913427" anchor-label="deprecated_boxing_textDirection" id="-1898435909%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="deprecated_boxing_text-direction.html"><span>deprecated_</span><wbr><span>boxing_</span><wbr><span>text</span><wbr><span><span>Direction</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1898435909%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@get:</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-name/index.html"><span class="token annotation builtin">JvmName</span></a><span class="token punctuation">(</span><span>name<span class="token operator"> = </span><span class="breakable-word"><span class="token string">"getTextDirection-mmuk1to"</span></span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">val </span><a href="deprecated_boxing_text-direction.html"><strike>deprecated_boxing_textDirection</strike></a><span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-direction/index.html">TextDirection</a><span class="token operator">?</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1448355164%2FProperties%2F484913427" anchor-label="drawStyle" id="-1448355164%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="draw-style.html"><span>draw</span><wbr><span><span>Style</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1448355164%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="draw-style.html">drawStyle</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics.drawscope/-draw-style/index.html">DrawStyle</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Drawing style of text, whether fill in the text while drawing or stroke around the edges.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2007280650%2FProperties%2F484913427" anchor-label="fontFamily" id="-2007280650%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="font-family.html"><span>font</span><wbr><span><span>Family</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2007280650%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="font-family.html">fontFamily</a><span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-family/index.html">FontFamily</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The font family to be used when rendering the text.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="814382631%2FProperties%2F484913427" anchor-label="fontFeatureSettings" id="814382631%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="font-feature-settings.html"><span>font</span><wbr><span>Feature</span><wbr><span><span>Settings</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="814382631%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="font-feature-settings.html">fontFeatureSettings</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The advanced typography settings provided by font. The format is the same as the CSS font-feature-settings attribute: https://www.w3.org/TR/css-fonts-3/#font-feature-settings-prop</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-738300615%2FProperties%2F484913427" anchor-label="fontSize" id="-738300615%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="font-size.html"><span>font</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-738300615%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="font-size.html">fontSize</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a></div><div class="brief "><p class="paragraph">The size of glyphs to use when painting the text. This may be <a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/-companion/-unspecified.html">TextUnit.Unspecified</a> for inheriting from another <a href="index.html">TextStyle</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1444746351%2FProperties%2F484913427" anchor-label="fontStyle" id="1444746351%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="font-style.html"><span>font</span><wbr><span><span>Style</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1444746351%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="font-style.html">fontStyle</a><span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-style/index.html">FontStyle</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The typeface variant to use when drawing the letters (e.g., italic).</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-177386900%2FProperties%2F484913427" anchor-label="fontSynthesis" id="-177386900%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="font-synthesis.html"><span>font</span><wbr><span><span>Synthesis</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-177386900%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="font-synthesis.html">fontSynthesis</a><span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-synthesis/index.html">FontSynthesis</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Whether to synthesize font weight and/or style when the requested weight or style cannot be found in the provided font family.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2032061282%2FProperties%2F484913427" anchor-label="fontWeight" id="2032061282%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="font-weight.html"><span>font</span><wbr><span><span>Weight</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2032061282%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="font-weight.html">fontWeight</a><span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-weight/index.html">FontWeight</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The typeface thickness to use when painting the text (e.g., bold).</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-410067088%2FProperties%2F484913427" anchor-label="hyphens" id="-410067088%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="hyphens.html"><span><span>hyphens</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-410067088%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="hyphens.html">hyphens</a><span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-hyphens/index.html">Hyphens</a></div><div class="brief "><p class="paragraph">The hyphens configuration of the paragraph.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1513588684%2FProperties%2F484913427" anchor-label="letterSpacing" id="-1513588684%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="letter-spacing.html"><span>letter</span><wbr><span><span>Spacing</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1513588684%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="letter-spacing.html">letterSpacing</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a></div><div class="brief "><p class="paragraph">The amount of space to add between each letter.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-27655738%2FProperties%2F484913427" anchor-label="lineBreak" id="-27655738%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="line-break.html"><span>line</span><wbr><span><span>Break</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-27655738%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="line-break.html">lineBreak</a><span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-line-break/index.html">LineBreak</a></div><div class="brief "><p class="paragraph">The line breaking configuration of the paragraph.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1056782158%2FProperties%2F484913427" anchor-label="lineHeight" id="1056782158%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="line-height.html"><span>line</span><wbr><span><span>Height</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1056782158%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="line-height.html">lineHeight</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a></div><div class="brief "><p class="paragraph">Line height for the <a href="../-paragraph/index.html">Paragraph</a> in <a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a> unit, e.g. SP or EM.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1871784539%2FProperties%2F484913427" anchor-label="lineHeightStyle" id="1871784539%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="line-height-style.html"><span>line</span><wbr><span>Height</span><wbr><span><span>Style</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1871784539%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="line-height-style.html">lineHeightStyle</a><span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-line-height-style/index.html">LineHeightStyle</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The configuration for line height such as vertical alignment of the line, whether to apply additional space as a result of line height to top of first line top and bottom of last line.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1081947631%2FProperties%2F484913427" anchor-label="localeList" id="-1081947631%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="locale-list.html"><span>locale</span><wbr><span><span>List</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1081947631%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="locale-list.html">localeList</a><span class="token operator">: </span><a href="../../androidx.compose.ui.text.intl/-locale-list/index.html">LocaleList</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The locale list used to select region-specific glyphs.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1648816019%2FProperties%2F484913427" anchor-label="platformStyle" id="1648816019%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="platform-style.html"><span>platform</span><wbr><span><span>Style</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1648816019%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="platform-style.html">platformStyle</a><span class="token operator">: </span><a href="../-platform-text-style/index.html">PlatformTextStyle</a><span class="token operator">?</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1626560009%2FProperties%2F484913427" anchor-label="shadow" id="1626560009%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="shadow.html"><span><span>shadow</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1626560009%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="shadow.html">shadow</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shadow/index.html">Shadow</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The shadow effect applied on the text.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1549147655%2FProperties%2F484913427" anchor-label="textAlign" id="-1549147655%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="text-align.html"><span>text</span><wbr><span><span>Align</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1549147655%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="text-align.html">textAlign</a><span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-align/index.html">TextAlign</a></div><div class="brief "><p class="paragraph">The alignment of the text within the lines of the paragraph.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="902174732%2FProperties%2F484913427" anchor-label="textDecoration" id="902174732%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="text-decoration.html"><span>text</span><wbr><span><span>Decoration</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="902174732%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="text-decoration.html">textDecoration</a><span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-decoration/index.html">TextDecoration</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The decorations to paint on the text (e.g., an underline).</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-781363649%2FProperties%2F484913427" anchor-label="textDirection" id="-781363649%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="text-direction.html"><span>text</span><wbr><span><span>Direction</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-781363649%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="text-direction.html">textDirection</a><span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-direction/index.html">TextDirection</a></div><div class="brief "><p class="paragraph">The algorithm to be used to resolve the final text and paragraph direction: Left To Right or Right To Left. If no value is provided the system will use the <a href="../../../ui-unit/androidx.compose.ui.unit/-layout-direction/index.html">LayoutDirection</a> as the primary signal.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1213763087%2FProperties%2F484913427" anchor-label="textGeometricTransform" id="-1213763087%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="text-geometric-transform.html"><span>text</span><wbr><span>Geometric</span><wbr><span><span>Transform</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1213763087%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="text-geometric-transform.html">textGeometricTransform</a><span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-geometric-transform/index.html">TextGeometricTransform</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The geometric transformation applied the text.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="691333904%2FProperties%2F484913427" anchor-label="textIndent" id="691333904%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="text-indent.html"><span>text</span><wbr><span><span>Indent</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="691333904%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="text-indent.html">textIndent</a><span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-indent/index.html">TextIndent</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The indentation of the paragraph.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="67124038%2FProperties%2F484913427" anchor-label="textMotion" id="67124038%2FProperties%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="text-motion.html"><span>text</span><wbr><span><span>Motion</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="67124038%2FProperties%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="text-motion.html">textMotion</a><span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-motion/index.html">TextMotion</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Text character placement configuration, whether to optimize for animated or static text.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-1181083486%2FFunctions%2F484913427" anchor-label="copy" id="-1181083486%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="copy.html"><span><span>copy</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1181083486%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="copy.html"><span class="token function">copy</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">color<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.spanStyle.color<span class="token punctuation">, </span></span><span class="parameter ">fontSize<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>this.spanStyle.fontSize<span class="token punctuation">, </span></span><span class="parameter ">fontWeight<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-weight/index.html">FontWeight</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.fontWeight<span class="token punctuation">, </span></span><span class="parameter ">fontStyle<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-style/index.html">FontStyle</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.fontStyle<span class="token punctuation">, </span></span><span class="parameter ">fontSynthesis<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-synthesis/index.html">FontSynthesis</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.fontSynthesis<span class="token punctuation">, </span></span><span class="parameter ">fontFamily<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-family/index.html">FontFamily</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.fontFamily<span class="token punctuation">, </span></span><span class="parameter ">fontFeatureSettings<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.fontFeatureSettings<span class="token punctuation">, </span></span><span class="parameter ">letterSpacing<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>this.spanStyle.letterSpacing<span class="token punctuation">, </span></span><span class="parameter ">baselineShift<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-baseline-shift/index.html">BaselineShift</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.baselineShift<span class="token punctuation">, </span></span><span class="parameter ">textGeometricTransform<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-geometric-transform/index.html">TextGeometricTransform</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.textGeometricTransform<span class="token punctuation">, </span></span><span class="parameter ">localeList<span class="token operator">: </span><a href="../../androidx.compose.ui.text.intl/-locale-list/index.html">LocaleList</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.localeList<span class="token punctuation">, </span></span><span class="parameter ">background<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.spanStyle.background<span class="token punctuation">, </span></span><span class="parameter ">textDecoration<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-decoration/index.html">TextDecoration</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.textDecoration<span class="token punctuation">, </span></span><span class="parameter ">shadow<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shadow/index.html">Shadow</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.shadow<span class="token punctuation">, </span></span><span class="parameter ">drawStyle<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics.drawscope/-draw-style/index.html">DrawStyle</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.drawStyle<span class="token punctuation">, </span></span><span class="parameter ">textAlign<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-align/index.html">TextAlign</a><span class="token operator"> = </span>this.paragraphStyle.textAlign<span class="token punctuation">, </span></span><span class="parameter ">textDirection<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-direction/index.html">TextDirection</a><span class="token operator"> = </span>this.paragraphStyle.textDirection<span class="token punctuation">, </span></span><span class="parameter ">lineHeight<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>this.paragraphStyle.lineHeight<span class="token punctuation">, </span></span><span class="parameter ">textIndent<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-indent/index.html">TextIndent</a><span class="token operator">?</span><span class="token operator"> = </span>this.paragraphStyle.textIndent<span class="token punctuation">, </span></span><span class="parameter ">platformStyle<span class="token operator">: </span><a href="../-platform-text-style/index.html">PlatformTextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>this.platformStyle<span class="token punctuation">, </span></span><span class="parameter ">lineHeightStyle<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-line-height-style/index.html">LineHeightStyle</a><span class="token operator">?</span><span class="token operator"> = </span>this.paragraphStyle.lineHeightStyle<span class="token punctuation">, </span></span><span class="parameter ">lineBreak<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-line-break/index.html">LineBreak</a><span class="token operator"> = </span>this.paragraphStyle.lineBreak<span class="token punctuation">, </span></span><span class="parameter ">hyphens<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-hyphens/index.html">Hyphens</a><span class="token operator"> = </span>this.paragraphStyle.hyphens<span class="token punctuation">, </span></span><span class="parameter ">textMotion<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-motion/index.html">TextMotion</a><span class="token operator">?</span><span class="token operator"> = </span>this.paragraphStyle.textMotion</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">TextStyle</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="copy.html"><span class="token function">copy</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">brush<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-brush/index.html">Brush</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">alpha<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span>this.spanStyle.alpha<span class="token punctuation">, </span></span><span class="parameter ">fontSize<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>this.spanStyle.fontSize<span class="token punctuation">, </span></span><span class="parameter ">fontWeight<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-weight/index.html">FontWeight</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.fontWeight<span class="token punctuation">, </span></span><span class="parameter ">fontStyle<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-style/index.html">FontStyle</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.fontStyle<span class="token punctuation">, </span></span><span class="parameter ">fontSynthesis<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-synthesis/index.html">FontSynthesis</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.fontSynthesis<span class="token punctuation">, </span></span><span class="parameter ">fontFamily<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-family/index.html">FontFamily</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.fontFamily<span class="token punctuation">, </span></span><span class="parameter ">fontFeatureSettings<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.fontFeatureSettings<span class="token punctuation">, </span></span><span class="parameter ">letterSpacing<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>this.spanStyle.letterSpacing<span class="token punctuation">, </span></span><span class="parameter ">baselineShift<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-baseline-shift/index.html">BaselineShift</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.baselineShift<span class="token punctuation">, </span></span><span class="parameter ">textGeometricTransform<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-geometric-transform/index.html">TextGeometricTransform</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.textGeometricTransform<span class="token punctuation">, </span></span><span class="parameter ">localeList<span class="token operator">: </span><a href="../../androidx.compose.ui.text.intl/-locale-list/index.html">LocaleList</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.localeList<span class="token punctuation">, </span></span><span class="parameter ">background<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>this.spanStyle.background<span class="token punctuation">, </span></span><span class="parameter ">textDecoration<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-decoration/index.html">TextDecoration</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.textDecoration<span class="token punctuation">, </span></span><span class="parameter ">shadow<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shadow/index.html">Shadow</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.shadow<span class="token punctuation">, </span></span><span class="parameter ">drawStyle<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics.drawscope/-draw-style/index.html">DrawStyle</a><span class="token operator">?</span><span class="token operator"> = </span>this.spanStyle.drawStyle<span class="token punctuation">, </span></span><span class="parameter ">textAlign<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-align/index.html">TextAlign</a><span class="token operator"> = </span>this.paragraphStyle.textAlign<span class="token punctuation">, </span></span><span class="parameter ">textDirection<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-direction/index.html">TextDirection</a><span class="token operator"> = </span>this.paragraphStyle.textDirection<span class="token punctuation">, </span></span><span class="parameter ">lineHeight<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>this.paragraphStyle.lineHeight<span class="token punctuation">, </span></span><span class="parameter ">textIndent<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-indent/index.html">TextIndent</a><span class="token operator">?</span><span class="token operator"> = </span>this.paragraphStyle.textIndent<span class="token punctuation">, </span></span><span class="parameter ">platformStyle<span class="token operator">: </span><a href="../-platform-text-style/index.html">PlatformTextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>this.platformStyle<span class="token punctuation">, </span></span><span class="parameter ">lineHeightStyle<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-line-height-style/index.html">LineHeightStyle</a><span class="token operator">?</span><span class="token operator"> = </span>this.paragraphStyle.lineHeightStyle<span class="token punctuation">, </span></span><span class="parameter ">lineBreak<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-line-break/index.html">LineBreak</a><span class="token operator"> = </span>this.paragraphStyle.lineBreak<span class="token punctuation">, </span></span><span class="parameter ">hyphens<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-hyphens/index.html">Hyphens</a><span class="token operator"> = </span>this.paragraphStyle.hyphens<span class="token punctuation">, </span></span><span class="parameter ">textMotion<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-motion/index.html">TextMotion</a><span class="token operator">?</span><span class="token operator"> = </span>this.paragraphStyle.textMotion</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">TextStyle</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1146775928%2FFunctions%2F484913427" anchor-label="equals" id="1146775928%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="equals.html"><span><span>equals</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1146775928%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">operator override </span><span class="token keyword">fun </span><a href="equals.html"><span class="token function">equals</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-529614738%2FFunctions%2F484913427" anchor-label="hashCode" id="-529614738%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="hash-code.html"><span>hash</span><wbr><span><span>Code</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-529614738%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="hash-code.html"><span class="token function">hashCode</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1280386445%2FFunctions%2F484913427" anchor-label="hasSameDrawAffectingAttributes" id="1280386445%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="has-same-draw-affecting-attributes.html"><span>has</span><wbr><span>Same</span><wbr><span>Draw</span><wbr><span>Affecting</span><wbr><span><span>Attributes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1280386445%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="has-same-draw-affecting-attributes.html"><span class="token function">hasSameDrawAffectingAttributes</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="index.html">TextStyle</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1122599437%2FFunctions%2F484913427" anchor-label="hasSameLayoutAffectingAttributes" id="-1122599437%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="has-same-layout-affecting-attributes.html"><span>has</span><wbr><span>Same</span><wbr><span>Layout</span><wbr><span>Affecting</span><wbr><span><span>Attributes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1122599437%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="has-same-layout-affecting-attributes.html"><span class="token function">hasSameLayoutAffectingAttributes</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="index.html">TextStyle</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns true if text layout affecting attributes between this TextStyle and other are the same.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="279854669%2FFunctions%2F484913427" anchor-label="merge" id="279854669%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="merge.html"><span><span>merge</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="279854669%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="merge.html"><span class="token function">merge</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="../-paragraph-style/index.html">ParagraphStyle</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">TextStyle</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="merge.html"><span class="token function">merge</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="../-span-style/index.html">SpanStyle</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">TextStyle</a></div><div class="brief "><p class="paragraph">Returns a new text style that is a combination of this style and the given <a href="merge.html">other</a> style.</p></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="merge.html"><span class="token function">merge</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="index.html">TextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">TextStyle</a></div><div class="brief "><p class="paragraph">Merges this style with <a href="merge.html">other</a>.</p></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="merge.html"><span class="token function">merge</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">color<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">fontSize<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>TextUnit.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">fontWeight<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-weight/index.html">FontWeight</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">fontStyle<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-style/index.html">FontStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">fontSynthesis<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-synthesis/index.html">FontSynthesis</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">fontFamily<span class="token operator">: </span><a href="../../androidx.compose.ui.text.font/-font-family/index.html">FontFamily</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">fontFeatureSettings<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">letterSpacing<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>TextUnit.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">baselineShift<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-baseline-shift/index.html">BaselineShift</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">textGeometricTransform<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-geometric-transform/index.html">TextGeometricTransform</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">localeList<span class="token operator">: </span><a href="../../androidx.compose.ui.text.intl/-locale-list/index.html">LocaleList</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">background<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator"> = </span>Color.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">textDecoration<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-decoration/index.html">TextDecoration</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">shadow<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shadow/index.html">Shadow</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">drawStyle<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics.drawscope/-draw-style/index.html">DrawStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">textAlign<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-align/index.html">TextAlign</a><span class="token operator"> = </span>TextAlign.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">textDirection<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-direction/index.html">TextDirection</a><span class="token operator"> = </span>TextDirection.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">lineHeight<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-text-unit/index.html">TextUnit</a><span class="token operator"> = </span>TextUnit.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">textIndent<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-indent/index.html">TextIndent</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">lineHeightStyle<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-line-height-style/index.html">LineHeightStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">lineBreak<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-line-break/index.html">LineBreak</a><span class="token operator"> = </span>LineBreak.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">hyphens<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-hyphens/index.html">Hyphens</a><span class="token operator"> = </span>Hyphens.Unspecified<span class="token punctuation">, </span></span><span class="parameter ">platformStyle<span class="token operator">: </span><a href="../-platform-text-style/index.html">PlatformTextStyle</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">textMotion<span class="token operator">: </span><a href="../../androidx.compose.ui.text.style/-text-motion/index.html">TextMotion</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">TextStyle</a></div><div class="brief "><p class="paragraph">Merges this style with individual styling parameters.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-964756333%2FFunctions%2F484913427" anchor-label="plus" id="-964756333%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="plus.html"><span><span>plus</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-964756333%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">operator </span><span class="token keyword">fun </span><a href="plus.html"><span class="token function">plus</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="../-paragraph-style/index.html">ParagraphStyle</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">TextStyle</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">operator </span><span class="token keyword">fun </span><a href="plus.html"><span class="token function">plus</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="../-span-style/index.html">SpanStyle</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">TextStyle</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">operator </span><span class="token keyword">fun </span><a href="plus.html"><span class="token function">plus</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="index.html">TextStyle</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">TextStyle</a></div><div class="brief "><p class="paragraph">Plus operator overload that applies a <a href="merge.html">merge</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1778816427%2FFunctions%2F484913427" anchor-label="toParagraphStyle" id="1778816427%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-paragraph-style.html"><span>to</span><wbr><span>Paragraph</span><wbr><span><span>Style</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1778816427%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="to-paragraph-style.html"><span class="token function">toParagraphStyle</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-paragraph-style/index.html">ParagraphStyle</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="730991877%2FFunctions%2F484913427" anchor-label="toSpanStyle" id="730991877%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-span-style.html"><span>to</span><wbr><span>Span</span><wbr><span><span>Style</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="730991877%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">fun </span><a href="to-span-style.html"><span class="token function">toSpanStyle</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../-span-style/index.html">SpanStyle</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-707780803%2FFunctions%2F484913427" anchor-label="toString" id="-707780803%2FFunctions%2F484913427" data-filterable-set=":ui-text/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-string.html"><span>to</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-707780803%2FFunctions%2F484913427"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-text/commonMain" data-filterable-set=":ui-text/commonMain" data-active="" data-toggle=":ui-text/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-text/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="to-string.html"><span class="token function">toString</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>limitedParallelism</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":kotlinx-coroutines-core/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kotlinx-coroutines-core/commonMain" data-filter=":kotlinx-coroutines-core/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="member" id="content" pageids="org.jetbrains.kotlinx:kotlinx-coroutines-core::kotlinx.coroutines/CoroutineDispatcher/limitedParallelism/#kotlin.Int#kotlin.String?/PointingToDeclaration//701562408">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.kotlinx:kotlinx-coroutines-core</a><span class="delimiter">/</span><a href="../index.html">kotlinx.coroutines</a><span class="delimiter">/</span><a href="index.html">CoroutineDispatcher</a><span class="delimiter">/</span><span class="current">limitedParallelism</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>limited</span><wbr><span><span>Parallelism</span></span></h1>
+  </div>
+  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="limited-parallelism.html"><span class="token function">limitedParallelism</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">parallelism<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">name<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">CoroutineDispatcher</a></div><p class="paragraph">Creates a view of the current dispatcher that limits the parallelism to the given <a href="limited-parallelism.html">value</a>. The resulting view uses the original dispatcher for execution but with the guarantee that no more than <a href="limited-parallelism.html">parallelism</a> coroutines are executed at the same time.</p><p class="paragraph">This method does not impose restrictions on the number of views or the total sum of parallelism values, each view controls its own parallelism independently with the guarantee that the effective parallelism of all views cannot exceed the actual parallelism of the original dispatcher.</p><p class="paragraph">The resulting dispatcher does not guarantee that the coroutines will always be dispatched on the same subset of threads, it only guarantees that at most <a href="limited-parallelism.html">parallelism</a> coroutines are executed at the same time, and reuses threads from the original dispatchers. It does not constitute a resource -- it is a <em>view</em> of the underlying dispatcher that can be thrown away and is not required to be closed.</p><h3 class="">Example of usage</h3><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">// Background dispatcher for the application<br>val dispatcher = newFixedThreadPoolContext(4, "App Background")<br>// At most 2 threads will be processing images as it is really slow and CPU-intensive<br>val imageProcessingDispatcher = dispatcher.limitedParallelism(2, "Image processor")<br>// At most 3 threads will be processing JSON to avoid image processing starvation<br>val jsonProcessingDispatcher = dispatcher.limitedParallelism(3, "Json processor")<br>// At most 1 thread will be doing IO<br>val fileWriterDispatcher = dispatcher.limitedParallelism(1, "File writer")</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">Note how in this example the application has an executor with 4 threads, but the total sum of all limits is 6. Still, at most 4 coroutines can be executed simultaneously as each view limits only its own parallelism, and at most 4 threads can exist in the system.</p><p class="paragraph">Note that this example was structured in such a way that it illustrates the parallelism guarantees. In practice, it is usually better to use <code class="lang-kotlin">Dispatchers.IO</code> or <a href="../-dispatchers/-default.html">Dispatchers.Default</a> instead of creating a <code class="lang-kotlin">dispatcher</code>.</p><h3 class=""><code class="lang-kotlin">limitedParallelism(1)</code> pattern</h3><p class="paragraph">One of the common patterns is confining the execution of specific tasks to a sequential execution in background with <code class="lang-kotlin">limitedParallelism(1)</code> invocation. For that purpose, the implementation guarantees that sections of code between suspensions are executed sequentially and that a happens-before relation is established between them:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val confined = Dispatchers.Default.limitedParallelism(1, "incrementDispatcher")<br>var counter = 0<br><br>// Invoked from arbitrary coroutines<br>launch(confined) {<br>    // This increment is sequential and race-free<br>    ++counter<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">Note that there is no guarantee that the underlying system thread will always be the same.</p><h4 class="">It is not a mutex!</h4><p class="paragraph"><strong>Pitfall</strong>: <a href="limited-parallelism.html">limitedParallelism</a> limits how many threads can execute some code in parallel, but does not limit how many coroutines execute concurrently!</p><p class="paragraph">For example:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val notAMutex = Dispatchers.Default.limitedParallelism(1)<br><br>repeat(3) {<br>    launch(notAMutex) {<br>        println("Coroutine $it entering...")<br>        delay(20.milliseconds)<br>        println("Coroutine $it leaving.")<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">The output will be similar to this:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">Coroutine 0 entering...<br>Coroutine 1 entering...<br>Coroutine 2 entering...<br>Coroutine 0 leaving.<br>Coroutine 1 leaving.<br>Coroutine 2 leaving.</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">This means that coroutines are not guaranteed to run to completion before the dispatcher starts executing code from another coroutine. The only guarantee in this example is that two <code class="lang-kotlin">println</code> calls will not occur in several threads simultaneously.</p><p class="paragraph">Use a <a href="../../kotlinx.coroutines.sync/-mutex/index.html">kotlinx.coroutines.sync.Mutex</a> or a <a href="../../kotlinx.coroutines.sync/-semaphore/index.html">kotlinx.coroutines.sync.Semaphore</a> for limiting concurrency.</p><h3 class="">Dispatchers.IO</h3><p class="paragraph"><code class="lang-kotlin">Dispatcher.IO</code> is considered <em>elastic</em> for the purposes of limited parallelism -- the sum of views is not restricted by the capacity of <code class="lang-kotlin">Dispatchers.IO</code>. It means that it is safe to replace <code class="lang-kotlin">newFixedThreadPoolContext(nThreads)</code> with <code class="lang-kotlin">Dispatchers.IO.limitedParallelism(nThreads)</code> w.r.t. available number of threads. See <code class="lang-kotlin">Dispatchers.IO</code> documentation for more details.</p><h3 class="">Restrictions and implementation details</h3><p class="paragraph">The default implementation of <code class="lang-kotlin">limitedParallelism</code> does not support direct dispatchers, such as executing the given runnable in place during <a href="dispatch.html">dispatch</a> calls. Any dispatcher that may return <code class="lang-kotlin">false</code> from <a href="is-dispatch-needed.html">isDispatchNeeded</a> is considered direct. For direct dispatchers, it is recommended to override this method and provide a domain-specific implementation or to throw an <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unsupported-operation-exception/index.html">UnsupportedOperationException</a>.</p><p class="paragraph">Implementations of this method are allowed to return <code class="lang-kotlin">this</code> if the current dispatcher already satisfies the parallelism requirement. For example, <code class="lang-kotlin">Dispatchers.Main.limitedParallelism(1)</code> returns <code class="lang-kotlin">Dispatchers.Main</code>, because the main dispatcher is already single-threaded.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>name</span></span></u></div></span></div><div><div class="title"><p class="paragraph">optional name for the resulting dispatcher string representation if a new dispatcher was created.         Implementations are free to ignore this parameter.</p></div></div></div></div></div><h4 class="tableheader">Throws</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-argument-exception/index.html"><span>Illegal</span><wbr><span>Argument</span><wbr><span><span>Exception</span></span></a></div></span></div><div><div class="title"><p class="paragraph">if the given <a href="limited-parallelism.html">parallelism</a> is non-positive</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unsupported-operation-exception/index.html"><span>Unsupported</span><wbr><span>Operation</span><wbr><span><span>Exception</span></span></a></div></span></div><div><div class="title"><p class="paragraph">if the current dispatcher does not support limited parallelism views</p></div></div></div></div></div></div>  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,580 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>org.jetbrains.compose.foundation:foundation</title>
+<link href="../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../scripts/sourceset_dependencies.js" async></script>
+<link href="../styles/style.css" rel="Stylesheet">
+<link href="../styles/main.css" rel="Stylesheet">
+<link href="../styles/prism.css" rel="Stylesheet">
+<link href="../styles/logo-styles.css" rel="Stylesheet">
+<link href="../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../scripts/main.js" defer></script>
+<script type="text/javascript" src="../scripts/prism.js" async></script>
+<script type="text/javascript" src="../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":foundation/commonMain">common</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":foundation/harmonyMain">harmony</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":foundation/nativeMain">native</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":foundation/skikoMain">skiko</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":foundation/commonMain" data-filter=":foundation/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":foundation/harmonyMain" data-filter=":foundation/harmonyMain">
+                                <span class="checkbox--icon"></span>
+                                harmony
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":foundation/nativeMain" data-filter=":foundation/nativeMain">
+                                <span class="checkbox--icon"></span>
+                                native
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":foundation/skikoMain" data-filter=":foundation/skikoMain">
+                                <span class="checkbox--icon"></span>
+                                skiko
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" id="content" pageids="org.jetbrains.compose.foundation:foundation::////PointingToDeclaration//990797366">
+  <div class="breadcrumbs"></div>
+  <div class="cover ">
+    <h1 class="cover"><span>org.</span><wbr><span>jetbrains.</span><wbr><span>compose.</span><wbr><span><span>foundation:foundation</span></span></h1>
+  </div>
+  <h2 class="">Packages</h2>
+  <div class="table"><a data-name="-1502054250%2FPackages%2F715458128" anchor-label="androidx.compose.foundation" id="-1502054250%2FPackages%2F715458128" data-filterable-set=":foundation/commonMain,:foundation/skikoMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain,:foundation/skikoMain" data-filterable-set=":foundation/commonMain,:foundation/skikoMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation/index.html">androidx.compose.foundation</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1502054250%2FPackages%2F715458128"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+              <div class="platform-tag native-like">skiko</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="-1465130655%2FPackages%2F-1561174926" anchor-label="androidx.compose.foundation.content" id="-1465130655%2FPackages%2F-1561174926" data-filterable-set=":foundation/commonMain,:foundation/harmonyMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain,:foundation/harmonyMain" data-filterable-set=":foundation/commonMain,:foundation/harmonyMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.content/index.html">androidx.compose.foundation.content</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1465130655%2FPackages%2F-1561174926"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+              <div class="platform-tag native-like">harmony</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="1052848698%2FPackages%2F155949458" anchor-label="androidx.compose.foundation.draganddrop" id="1052848698%2FPackages%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.draganddrop/index.html">androidx.compose.foundation.draganddrop</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1052848698%2FPackages%2F155949458"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="1788263462%2FPackages%2F715458128" anchor-label="androidx.compose.foundation.gestures" id="1788263462%2FPackages%2F715458128" data-filterable-set=":foundation/commonMain,:foundation/skikoMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain,:foundation/skikoMain" data-filterable-set=":foundation/commonMain,:foundation/skikoMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.gestures/index.html">androidx.compose.foundation.gestures</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1788263462%2FPackages%2F715458128"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+              <div class="platform-tag native-like">skiko</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="-1114849272%2FPackages%2F155949458" anchor-label="androidx.compose.foundation.gestures.snapping" id="-1114849272%2FPackages%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.gestures.snapping/index.html">androidx.compose.foundation.gestures.snapping</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1114849272%2FPackages%2F155949458"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="2016619194%2FPackages%2F155949458" anchor-label="androidx.compose.foundation.interaction" id="2016619194%2FPackages%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.interaction/index.html">androidx.compose.foundation.interaction</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2016619194%2FPackages%2F155949458"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="608489424%2FPackages%2F155949458" anchor-label="androidx.compose.foundation.lazy" id="608489424%2FPackages%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.lazy/index.html">androidx.compose.foundation.lazy</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="608489424%2FPackages%2F155949458"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="1207362088%2FPackages%2F155949458" anchor-label="androidx.compose.foundation.lazy.grid" id="1207362088%2FPackages%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.lazy.grid/index.html">androidx.compose.foundation.lazy.grid</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1207362088%2FPackages%2F155949458"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="914562316%2FPackages%2F-953037416" anchor-label="androidx.compose.foundation.lazy.layout" id="914562316%2FPackages%2F-953037416" data-filterable-set=":foundation/commonMain,:foundation/nativeMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain,:foundation/nativeMain" data-filterable-set=":foundation/commonMain,:foundation/nativeMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.lazy.layout/index.html">androidx.compose.foundation.lazy.layout</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="914562316%2FPackages%2F-953037416"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+              <div class="platform-tag native-like">native</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="1663780660%2FPackages%2F155949458" anchor-label="androidx.compose.foundation.lazy.staggeredgrid" id="1663780660%2FPackages%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.lazy.staggeredgrid/index.html">androidx.compose.foundation.lazy.staggeredgrid</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1663780660%2FPackages%2F155949458"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="1415400875%2FPackages%2F155949458" anchor-label="androidx.compose.foundation.pager" id="1415400875%2FPackages%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.pager/index.html">androidx.compose.foundation.pager</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1415400875%2FPackages%2F155949458"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="1893341892%2FPackages%2F155949458" anchor-label="androidx.compose.foundation.relocation" id="1893341892%2FPackages%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.relocation/index.html">androidx.compose.foundation.relocation</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1893341892%2FPackages%2F155949458"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="1376379700%2FPackages%2F155949458" anchor-label="androidx.compose.foundation.selection" id="1376379700%2FPackages%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.selection/index.html">androidx.compose.foundation.selection</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1376379700%2FPackages%2F155949458"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="265188361%2FPackages%2F155949458" anchor-label="androidx.compose.foundation.shape" id="265188361%2FPackages%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.shape/index.html">androidx.compose.foundation.shape</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="265188361%2FPackages%2F155949458"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="874499609%2FPackages%2F155949458" anchor-label="androidx.compose.foundation.style" id="874499609%2FPackages%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.style/index.html">androidx.compose.foundation.style</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="874499609%2FPackages%2F155949458"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="-827171767%2FPackages%2F715458128" anchor-label="androidx.compose.foundation.text" id="-827171767%2FPackages%2F715458128" data-filterable-set=":foundation/commonMain,:foundation/skikoMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain,:foundation/skikoMain" data-filterable-set=":foundation/commonMain,:foundation/skikoMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.text/index.html">androidx.compose.foundation.text</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-827171767%2FPackages%2F715458128"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+              <div class="platform-tag native-like">skiko</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="-1567088938%2FPackages%2F715458128" anchor-label="androidx.compose.foundation.text.contextmenu.builder" id="-1567088938%2FPackages%2F715458128" data-filterable-set=":foundation/commonMain,:foundation/skikoMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain,:foundation/skikoMain" data-filterable-set=":foundation/commonMain,:foundation/skikoMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.text.contextmenu.builder/index.html">androidx.compose.foundation.text.contextmenu.builder</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1567088938%2FPackages%2F715458128"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+              <div class="platform-tag native-like">skiko</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="1713018003%2FPackages%2F155949458" anchor-label="androidx.compose.foundation.text.contextmenu.data" id="1713018003%2FPackages%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.text.contextmenu.data/index.html">androidx.compose.foundation.text.contextmenu.data</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1713018003%2FPackages%2F155949458"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="1605516800%2FPackages%2F155949458" anchor-label="androidx.compose.foundation.text.contextmenu.modifier" id="1605516800%2FPackages%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.text.contextmenu.modifier/index.html">androidx.compose.foundation.text.contextmenu.modifier</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1605516800%2FPackages%2F155949458"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="-1376504678%2FPackages%2F155949458" anchor-label="androidx.compose.foundation.text.contextmenu.provider" id="-1376504678%2FPackages%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.text.contextmenu.provider/index.html">androidx.compose.foundation.text.contextmenu.provider</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1376504678%2FPackages%2F155949458"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="994393189%2FPackages%2F155949458" anchor-label="androidx.compose.foundation.text.input" id="994393189%2FPackages%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.text.input/index.html">androidx.compose.foundation.text.input</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="994393189%2FPackages%2F155949458"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="-592372201%2FPackages%2F155949458" anchor-label="androidx.compose.foundation.text.modifiers" id="-592372201%2FPackages%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.text.modifiers/index.html">androidx.compose.foundation.text.modifiers</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-592372201%2FPackages%2F155949458"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="762118951%2FPackages%2F155949458" anchor-label="androidx.compose.foundation.text.selection" id="762118951%2FPackages%2F155949458" data-filterable-set=":foundation/commonMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/commonMain" data-filterable-set=":foundation/commonMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.text.selection/index.html">androidx.compose.foundation.text.selection</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="762118951%2FPackages%2F155949458"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">common</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+<a data-name="973334360%2FPackages%2F727163210" anchor-label="androidx.compose.foundation.v2" id="973334360%2FPackages%2F727163210" data-filterable-set=":foundation/skikoMain"></a>
+    <div class="table-row table-row_platform-tagged" data-filterable-current=":foundation/skikoMain" data-filterable-set=":foundation/skikoMain">
+      <div>
+        <div class="main-subrow ">
+          <div class=""><span class="inline-flex">
+              <div><a href="androidx.compose.foundation.v2/index.html">androidx.compose.foundation.v2</a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="973334360%2FPackages%2F727163210"></span>
+                <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+              </span></span></div>
+          <div class="pull-right platform-tags--wrapper">
+            <div class="platform-tags no-gutters">
+              <div class="platform-tag native-like">skiko</div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

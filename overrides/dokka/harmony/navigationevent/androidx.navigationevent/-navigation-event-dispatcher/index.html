@@ -1,0 +1,288 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>NavigationEventDispatcher</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":navigationevent/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":navigationevent/commonMain" data-filter=":navigationevent/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="androidx.navigationevent:navigationevent::androidx.navigationevent/NavigationEventDispatcher///PointingToDeclaration//1264900691">
+  <div class="breadcrumbs"><a href="../../index.html">androidx.navigationevent:navigationevent</a><span class="delimiter">/</span><a href="../index.html">androidx.navigationevent</a><span class="delimiter">/</span><span class="current">NavigationEventDispatcher</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Navigation</span><wbr><span>Event</span><wbr><span><span>Dispatcher</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">NavigationEventDispatcher</a></div><p class="paragraph">A dispatcher for navigation events that can be organized hierarchically.</p><p class="paragraph">This class acts as a localized entry point for registering <a href="../-navigation-event-handler/index.html">NavigationEventHandler</a> instances and dispatching navigation events within a specific UI scope, such as a composable or a fragment.</p><p class="paragraph">Dispatchers can be linked in a parent-child hierarchy. This structure allows for a sophisticated system where nested UI components can handle navigation events independently while still respecting the state of their parent. The core logic is delegated to a single, shared <a href="../../../navigationevent/androidx.navigationevent/-navigation-event-processor/index.html">NavigationEventProcessor</a> instance across the entire hierarchy, ensuring consistent event handling.</p><p class="paragraph">It is important to call <a href="dispose.html">dispose</a> when the owner of this dispatcher is destroyed (e.g., in a <code class="lang-kotlin">DisposableEffect</code>) to unregister handlers and prevent memory leaks.</p></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="693250461%2FConstructors%2F1264900691" anchor-label="NavigationEventDispatcher" id="693250461%2FConstructors%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-navigation-event-dispatcher.html"><span>Navigation</span><wbr><span>Event</span><wbr><span><span>Dispatcher</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="693250461%2FConstructors%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Creates a <strong>root</strong> <code class="lang-kotlin">NavigationEventDispatcher</code> with no default fallback action.</p></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">onBackCompletedFallback<span class="token operator">: </span><a href="../-on-back-completed-fallback/index.html">OnBackCompletedFallback</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Creates a <strong>root</strong> <code class="lang-kotlin">NavigationEventDispatcher</code> with a fallback action.</p></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">onBackCompletedFallback<span class="token operator">: </span><a href="../-on-back-completed-fallback/index.html">OnBackCompletedFallback</a><span class="token punctuation">, </span></span><span class="parameter ">onForwardCompletedFallback<span class="token operator">: </span><a href="../-on-forward-completed-fallback/index.html">OnForwardCompletedFallback</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Creates a <strong>root</strong> <code class="lang-kotlin">NavigationEventDispatcher</code> with a back and forward fallback action.</p></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">parent<span class="token operator">: </span><a href="index.html">NavigationEventDispatcher</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Creates a <strong>child</strong> <code class="lang-kotlin">NavigationEventDispatcher</code> linked to a parent.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="16703636%2FClasslikes%2F1264900691" anchor-label="Companion" id="16703636%2FClasslikes%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-companion/index.html"><span><span>Companion</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="16703636%2FClasslikes%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="727702334%2FClasslikes%2F1264900691" anchor-label="Priority" id="727702334%2FClasslikes%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-priority/index.html"><span><span>Priority</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="727702334%2FClasslikes%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-restrict-to/index.html"><span class="token annotation builtin">RestrictTo</span></a><span class="token punctuation">(</span><span>value<span class="token operator"> = </span><span class="token punctuation">[</span><span><a href="../../../annotation/androidx.annotation/-restrict-to/-scope/-l-i-b-r-a-r-y/index.html">RestrictTo.Scope.LIBRARY</a></span><wbr><span class="token punctuation">]</span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">annotation class </span><a href="-priority/index.html">Priority</a></div><div class="brief "><p class="paragraph">Defines priority levels for registering components like <a href="../-navigation-event-handler/index.html">NavigationEventHandler</a> or <a href="../-navigation-event-input/index.html">NavigationEventInput</a> with a <a href="index.html">NavigationEventDispatcher</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="294935865%2FProperties%2F1264900691" anchor-label="history" id="294935865%2FProperties%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="history.html"><span><span>history</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="294935865%2FProperties%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="history.html">history</a><span class="token operator">: </span><a href="../../../kotlinx-coroutines-core/kotlinx.coroutines.flow/-state-flow/index.html">StateFlow</a><span class="token operator">&lt;</span><a href="../-navigation-event-history/index.html">NavigationEventHistory</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">The globally observable, read-only state of the navigation history stack.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1014241162%2FProperties%2F1264900691" anchor-label="isEnabled" id="-1014241162%2FProperties%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-enabled.html"><span>is</span><wbr><span><span>Enabled</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1014241162%2FProperties%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="is-enabled.html">isEnabled</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Controls whether this dispatcher is active and will process navigation events.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1051503249%2FProperties%2F1264900691" anchor-label="transitionState" id="1051503249%2FProperties%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="transition-state.html"><span>transition</span><wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1051503249%2FProperties%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="transition-state.html">transitionState</a><span class="token operator">: </span><a href="../../../kotlinx-coroutines-core/kotlinx.coroutines.flow/-state-flow/index.html">StateFlow</a><span class="token operator">&lt;</span><a href="../-navigation-event-transition-state/index.html">NavigationEventTransitionState</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">The globally observable, read-only state of the physical navigation gesture.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="1065595318%2FFunctions%2F1264900691" anchor-label="addHandler" id="1065595318%2FFunctions%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="add-handler.html"><span>add</span><wbr><span><span>Handler</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1065595318%2FFunctions%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-main-thread/index.html"><span class="token annotation builtin">MainThread</span></a></div><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-overloads/index.html"><span class="token annotation builtin">JvmOverloads</span></a></div></div><span class="token keyword">fun </span><a href="add-handler.html"><span class="token function">addHandler</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">handler<span class="token operator">: </span><a href="../-navigation-event-handler/index.html">NavigationEventHandler</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">priority<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span>PRIORITY_DEFAULT</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adds a new <a href="../-navigation-event-handler/index.html">NavigationEventHandler</a> to receive navigation events.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1036390249%2FFunctions%2F1264900691" anchor-label="addInput" id="1036390249%2FFunctions%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="add-input.html"><span>add</span><wbr><span><span>Input</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1036390249%2FFunctions%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-main-thread/index.html"><span class="token annotation builtin">MainThread</span></a></div></div><span class="token keyword">fun </span><a href="add-input.html"><span class="token function">addInput</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="../-navigation-event-input/index.html">NavigationEventInput</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adds an input with an unspecified priority, registering it with the shared processor and binding it to this dispatcher's lifecycle.</p></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-main-thread/index.html"><span class="token annotation builtin">MainThread</span></a></div></div><span class="token keyword">fun </span><a href="add-input.html"><span class="token function">addInput</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="../-navigation-event-input/index.html">NavigationEventInput</a><span class="token punctuation">, </span></span><span class="parameter ">priority<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adds an input with a specific priority, registering it with the shared processor and binding it to this dispatcher's lifecycle.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1609195022%2FFunctions%2F1264900691" anchor-label="dispose" id="1609195022%2FFunctions%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="dispose.html"><span><span>dispose</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1609195022%2FFunctions%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-main-thread/index.html"><span class="token annotation builtin">MainThread</span></a></div></div><span class="token keyword">fun </span><a href="dispose.html"><span class="token function">dispose</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Removes this dispatcher and its entire chain of descendants from the hierarchy.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-604098838%2FFunctions%2F1264900691" anchor-label="removeInput" id="-604098838%2FFunctions%2F1264900691" data-filterable-set=":navigationevent/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":navigationevent/commonMain" data-filterable-set=":navigationevent/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="remove-input.html"><span>remove</span><wbr><span><span>Input</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-604098838%2FFunctions%2F1264900691"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":navigationevent/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../annotation/androidx.annotation/-main-thread/index.html"><span class="token annotation builtin">MainThread</span></a></div></div><span class="token keyword">fun </span><a href="remove-input.html"><span class="token function">removeInput</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="../-navigation-event-input/index.html">NavigationEventInput</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Removes and detaches an input from this dispatcher and the shared processor.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

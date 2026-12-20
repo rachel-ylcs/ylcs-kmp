@@ -1,0 +1,336 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>ComposeSceneLayer</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ui/skikoMain">skiko</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ui/skikoMain" data-filter=":ui/skikoMain">
+                                <span class="checkbox--icon"></span>
+                                skiko
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.ui:ui::androidx.compose.ui.scene/ComposeSceneLayer///PointingToDeclaration//1781689067">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.ui:ui</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.ui.scene</a><span class="delimiter">/</span><span class="current">ComposeSceneLayer</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Compose</span><wbr><span>Scene</span><wbr><span><span>Layer</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="index.html">ComposeSceneLayer</a></div><p class="paragraph">An extra layer for the <a href="../-compose-scene/index.html">ComposeScene</a>.</p><p class="paragraph">This is used to display content as a new <a href="../../../ui/androidx.compose.ui.node/-layout-node/index.html">LayoutNode</a> tree. It is designed to be implemented by the platform as the adapter for a separate platform view/canvas.</p><h4 class="tableheader">See also</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../../androidx.compose.ui.window/-popup.html"><span><span>Popup</span></span></a></div></span></div><div></div></div></div><div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../../androidx.compose.ui.window/-dialog.html"><span><span>Dialog</span></span></a></div></span></div><div></div></div></div></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-1353378113%2FProperties%2F1781689067" anchor-label="boundsInWindow" id="-1353378113%2FProperties%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="bounds-in-window.html"><span>bounds</span><wbr><span>In</span><wbr><span><span>Window</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1353378113%2FProperties%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="bounds-in-window.html">boundsInWindow</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-int-rect/index.html">IntRect</a></div><div class="brief "><p class="paragraph">The real bounds of content, in pixels, relative to <a href="../../androidx.compose.ui.platform/-window-info/container-size.html">WindowInfo.containerSize</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1213782173%2FProperties%2F1781689067" anchor-label="compositionLocalContext" id="-1213782173%2FProperties%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="composition-local-context.html"><span>composition</span><wbr><span>Local</span><wbr><span><span>Context</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1213782173%2FProperties%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="composition-local-context.html">compositionLocalContext</a><span class="token operator">: </span><a href="../../../compose-runtime/androidx.compose.runtime/-composition-local-context/index.html">CompositionLocalContext</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Composition locals context which will be provided for the Composable content, which is set by <a href="set-content.html">setContent</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="180016269%2FProperties%2F1781689067" anchor-label="consumePointerInputOutside" id="180016269%2FProperties%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="consume-pointer-input-outside.html"><span>consume</span><wbr><span>Pointer</span><wbr><span>Input</span><wbr><span><span>Outside</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="180016269%2FProperties%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="consume-pointer-input-outside.html">consumePointerInputOutside</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Indicates if pointer input events outside of this layer's bounds should be blocked. When set to true, pointer events outside of this layer's bounds are not propagated to the content layered below this one.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2134904247%2FProperties%2F1781689067" anchor-label="density" id="-2134904247%2FProperties%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="density.html"><span><span>density</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2134904247%2FProperties%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="density.html">density</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-density/index.html">Density</a></div><div class="brief "><p class="paragraph">Density of the content which will be used to convert <a href="../../../ui-unit/androidx.compose.ui.unit/-dp/index.html">Dp</a> units.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1481384767%2FProperties%2F1781689067" anchor-label="focusable" id="1481384767%2FProperties%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="focusable.html"><span><span>focusable</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1481384767%2FProperties%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="focusable.html">focusable</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Indicates if the layer is able to receive focus. When set to true, it can process IME events and key presses, for example, the pressing of the back button.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="826818652%2FProperties%2F1781689067" anchor-label="layoutDirection" id="826818652%2FProperties%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="layout-direction.html"><span>layout</span><wbr><span><span>Direction</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="826818652%2FProperties%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="layout-direction.html">layoutDirection</a><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-layout-direction/index.html">LayoutDirection</a></div><div class="brief "><p class="paragraph">The layout direction of the content, provided to the composition via <a href="../../androidx.compose.ui.platform/-local-layout-direction.html">LocalLayoutDirection</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="707271980%2FProperties%2F1781689067" anchor-label="scrimColor" id="707271980%2FProperties%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="scrim-color.html"><span>scrim</span><wbr><span><span>Color</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="707271980%2FProperties%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">var </span><a href="scrim-color.html">scrimColor</a><span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-color/index.html">Color</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The color of the background fill. It can be set to null if no background drawing is necessary. The anticipated behavior from the implementation is to draw a full-window-sized rectangle using this color. This rectangle should be layered above the main scene content/canvas but below the content of this layer.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="560303146%2FFunctions%2F1781689067" anchor-label="calculateLocalPosition" id="560303146%2FFunctions%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="calculate-local-position.html"><span>calculate</span><wbr><span>Local</span><wbr><span><span>Position</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="560303146%2FFunctions%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="calculate-local-position.html"><span class="token function">calculateLocalPosition</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">positionInWindow<span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-int-offset/index.html">IntOffset</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-unit/androidx.compose.ui.unit/-int-offset/index.html">IntOffset</a></div><div class="brief "><p class="paragraph">Returns the position relative to the <a href="../-compose-scene/index.html">ComposeScene</a> of the <a href="calculate-local-position.html">positionInWindow</a>, the position relative to the window in pixels.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-559347655%2FFunctions%2F1781689067" anchor-label="close" id="-559347655%2FFunctions%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="close.html"><span><span>close</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-559347655%2FFunctions%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="close.html"><span class="token function">close</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Close all resources and subscriptions. It's anticipated that the platform implementation will automatically close all layers along with the parent scene. Once this method has been called, invoking any other method of this <a href="index.html">ComposeSceneLayer</a> is prohibited.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1406502171%2FFunctions%2F1781689067" anchor-label="setContent" id="1406502171%2FFunctions%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-content.html"><span>set</span><wbr><span><span>Content</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1406502171%2FFunctions%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="set-content.html"><span class="token function">setContent</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">parentCompositionContext<span class="token operator">: </span><a href="../../../compose-runtime/androidx.compose.runtime/-composition-context/index.html">CompositionContext</a><span class="token punctuation">, </span></span><span class="parameter ">content<span class="token operator">: </span><span><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a>&nbsp;</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Update the composition with the content described by the <a href="set-content.html">content</a> composable. After this has been called, the changes to produce the initial composition have been calculated and applied to the composition.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="355589791%2FFunctions%2F1781689067" anchor-label="setKeyEventListener" id="355589791%2FFunctions%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-key-event-listener.html"><span>set</span><wbr><span>Key</span><wbr><span>Event</span><wbr><span><span>Listener</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="355589791%2FFunctions%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="set-key-event-listener.html"><span class="token function">setKeyEventListener</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">onPreviewKeyEvent<span class="token operator">: </span><span class="token punctuation">(</span><a href="../../androidx.compose.ui.input.key/-key-event/index.html">KeyEvent</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">onKeyEvent<span class="token operator">: </span><span class="token punctuation">(</span><a href="../../androidx.compose.ui.input.key/-key-event/index.html">KeyEvent</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Sets the root key event listener.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1647916247%2FFunctions%2F1781689067" anchor-label="setOutsidePointerEventListener" id="1647916247%2FFunctions%2F1781689067" data-filterable-set=":ui/skikoMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="set-outside-pointer-event-listener.html"><span>set</span><wbr><span>Outside</span><wbr><span>Pointer</span><wbr><span>Event</span><wbr><span><span>Listener</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1647916247%2FFunctions%2F1781689067"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui/skikoMain" data-filterable-set=":ui/skikoMain" data-active="" data-toggle=":ui/skikoMain">skiko</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui/skikoMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="set-outside-pointer-event-listener.html"><span class="token function">setOutsidePointerEventListener</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">onOutsidePointerEvent<span class="token operator">: </span><span class="token punctuation">(</span>eventType<span class="token operator">: </span><a href="../../androidx.compose.ui.input.pointer/-pointer-event-type/index.html">PointerEventType</a><span class="token punctuation">, </span>button<span class="token operator">: </span><a href="../../androidx.compose.ui.input.pointer/-pointer-button/index.html">PointerButton</a><span class="token operator">?</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Establishes a callback function that is triggered when a pointer event occurs outside of <a href="bounds-in-window.html">boundsInWindow</a>. It's important to note that any gestures initiated within the <a href="bounds-in-window.html">boundsInWindow</a> should be entirely handled by this layer, without activating this event.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

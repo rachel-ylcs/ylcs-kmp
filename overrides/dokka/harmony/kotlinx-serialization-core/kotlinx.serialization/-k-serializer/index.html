@@ -1,0 +1,190 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>KSerializer</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":kotlinx-serialization-core/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kotlinx-serialization-core/commonMain" data-filter=":kotlinx-serialization-core/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.kotlinx:kotlinx-serialization-core::kotlinx.serialization/KSerializer///PointingToDeclaration//852338097">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.kotlinx:kotlinx-serialization-core</a><span class="delimiter">/</span><a href="../index.html">kotlinx.serialization</a><span class="delimiter">/</span><span class="current">KSerializer</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>KSerializer</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="index.html">KSerializer</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token operator">&gt;</span> : <a href="../-serialization-strategy/index.html">SerializationStrategy</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token operator">&gt; </span>, <a href="../-deserialization-strategy/index.html">DeserializationStrategy</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token operator">&gt; </span></div><p class="paragraph">KSerializer is responsible for the representation of a serial form of a type <a href="index.html">T</a> in terms of <a href="../../kotlinx.serialization.encoding/-encoder/index.html">encoders</a> and <a href="../../kotlinx.serialization.encoding/-decoder/index.html">decoders</a> and for constructing and deconstructing <a href="index.html">T</a> from/to a sequence of encoding primitives. For classes marked with <a href="../-serializable/index.html">@Serializable</a>, can be obtained from generated companion extension <code class="lang-kotlin">.serializer()</code> or from <a href="../serializer.html">serializer<t>()</t></a> function.</p><p class="paragraph">Serialization is decoupled from the encoding process to make it completely format-agnostic. Serialization represents a type as its serial form and is abstracted from the actual format (whether its JSON, ProtoBuf or a hashing) and unaware of the underlying storage (whether it is a string builder, byte array or a network socket), while encoding/decoding is abstracted from a particular type and its serial form and is responsible for transforming primitives ("here in an int property 'foo'" call from a serializer) into a particular format-specific representation ("for a given int, append a property name in quotation marks, then append a colon, then append an actual value" for JSON) and how to retrieve a primitive ("give me an int that is 'foo' property") from the underlying representation ("expect the next string to be 'foo', parse it, then parse colon, then parse a string until the next comma as an int and return it).</p><p class="paragraph">Serial form consists of a structural description, declared by the <a href="descriptor.html">descriptor</a> and actual serialization and deserialization processes, defined by the corresponding <a href="../../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/serialize.html">serialize</a> and <a href="../../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/deserialize.html">deserialize</a> methods implementation.</p><p class="paragraph">Structural description specifies how the <a href="index.html">T</a> is represented in the serial form: its <a href="../../kotlinx.serialization.descriptors/-serial-kind/index.html">kind</a> (e.g. whether it is represented as a primitive, a list or a class), its <a href="../../kotlinx.serialization.descriptors/element-names.html">elements</a> and their <a href="../../kotlinx.serialization.descriptors/-serial-descriptor/get-element-name.html">positional names</a>.</p><p class="paragraph">Serialization process is defined as a sequence of calls to an <a href="../../kotlinx.serialization.encoding/-encoder/index.html">Encoder</a>, and transforms a type <a href="index.html">T</a> into a stream of format-agnostic primitives that represent <a href="index.html">T</a>, such as "here is an int, here is a double and here is another nested object". It can be demonstrated by the example:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">class MyData(int: Int, stringList: List&lt;String&gt;, alwaysZero: Long)<br><br>// .. serialize method of a corresponding serializer<br>fun serialize(encoder: Encoder, value: MyData): Unit = encoder.encodeStructure(descriptor) {<br>    // encodeStructure encodes beginning and end of the structure<br>    // encode 'int' property as Int<br>    encodeIntElement(descriptor, index = 0, value.int)<br>    // encode 'stringList' property as List&lt;String&gt;<br>    encodeSerializableElement(descriptor, index = 1, serializer&lt;List&lt;String&gt;&gt;, value.stringList)<br>    // don't encode 'alwaysZero' property because we decided to do so<br>} // end of the structure</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">Deserialization process is symmetric and uses <a href="../../kotlinx.serialization.encoding/-decoder/index.html">Decoder</a>.</p><h3 class="">Exception types for <code class="lang-kotlin">KSerializer</code> implementation</h3><p class="paragraph">Implementations of <a href="../../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/serialize.html">serialize</a> and <a href="../../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/deserialize.html">deserialize</a> methods are allowed to throw any subtype of <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-argument-exception/index.html">IllegalArgumentException</a> in order to indicate serialization and deserialization errors.</p><p class="paragraph">For serializer implementations, it is recommended to throw subclasses of <a href="../-serialization-exception/index.html">SerializationException</a> for any serialization-specific errors related to invalid or unsupported format of the data and <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-state-exception/index.html">IllegalStateException</a> for errors during validation of the data.</p><h4 class="tableheader">Inheritors</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-contextual-serializer/index.html">ContextualSerializer</a></div></span></div><div></div></div></div><div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../../kotlinx.serialization.builtins/-instant-component-serializer/index.html">InstantComponentSerializer</a></div></span></div><div></div></div></div><div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../../kotlinx.serialization.builtins/-long-as-string-serializer/index.html">LongAsStringSerializer</a></div></span></div><div></div></div></div><div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../../kotlinx.serialization.internal/-abstract-polymorphic-serializer/index.html">AbstractPolymorphicSerializer</a></div></span></div><div></div></div></div><div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../../kotlinx.serialization.internal/-abstract-collection-serializer/index.html">AbstractCollectionSerializer</a></div></span></div><div></div></div></div><div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../../kotlinx.serialization.internal/-generated-serializer/index.html">GeneratedSerializer</a></div></span></div><div></div></div></div></div></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-1607891418%2FProperties%2F852338097" anchor-label="descriptor" id="-1607891418%2FProperties%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="descriptor.html"><span><span>descriptor</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1607891418%2FProperties%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="descriptor.html">descriptor</a><span class="token operator">: </span><a href="../../kotlinx.serialization.descriptors/-serial-descriptor/index.html">SerialDescriptor</a></div><div class="brief "><p class="paragraph">Describes the structure of the serializable representation of <a href="index.html">T</a>, produced by this serializer. Knowing the structure of the descriptor is required to determine the shape of the serialized form (e.g. what elements are encoded as lists and what as primitives) along with its metadata such as alternative names.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1803166436%2FProperties%2F852338097" anchor-label="nullable" id="-1803166436%2FProperties%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_PROPERTY" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../kotlinx.serialization.builtins/nullable.html"><span><span>nullable</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1803166436%2FProperties%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><span class="token operator">&lt;</span><a href="../../kotlinx.serialization.builtins/nullable.html">T</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt; </span><a href="index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../../kotlinx.serialization.builtins/nullable.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../../kotlinx.serialization.builtins/nullable.html">nullable</a><span class="token operator">: </span><a href="index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../../kotlinx.serialization.builtins/nullable.html">T</a><span class="token operator">?</span><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns a nullable serializer for the given serializer of non-null type.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="1776074307%2FFunctions%2F852338097" anchor-label="deserialize" id="1776074307%2FFunctions%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-deserialization-strategy/deserialize.html"><span><span>deserialize</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1776074307%2FFunctions%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="../-deserialization-strategy/deserialize.html"><span class="token function">deserialize</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">decoder<span class="token operator">: </span><a href="../../kotlinx.serialization.encoding/-decoder/index.html">Decoder</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">T</a></div><div class="brief "><p class="paragraph">Deserializes the value of type <a href="../-deserialization-strategy/index.html">T</a> using the format that is represented by the given <a href="../-deserialization-strategy/deserialize.html">decoder</a>. <a href="../-deserialization-strategy/deserialize.html">deserialize</a> method is format-agnostic and operates with a high-level structured <a href="../../kotlinx.serialization.encoding/-decoder/index.html">Decoder</a> API. As long as most of the formats imply an arbitrary order of properties, deserializer should be able to decode these properties in an arbitrary order and in a format-agnostic way. For that purposes, <a href="../../kotlinx.serialization.encoding/-composite-decoder/decode-element-index.html">CompositeDecoder.decodeElementIndex</a>-based loop is used: decoder firstly signals property at which index it is ready to decode and then expects caller to decode property with the given index.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2007498744%2FFunctions%2F852338097" anchor-label="serialize" id="-2007498744%2FFunctions%2F852338097" data-filterable-set=":kotlinx-serialization-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-serialization-core/commonMain" data-filterable-set=":kotlinx-serialization-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../-serialization-strategy/serialize.html"><span><span>serialize</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2007498744%2FFunctions%2F852338097"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-serialization-core/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="../-serialization-strategy/serialize.html"><span class="token function">serialize</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">encoder<span class="token operator">: </span><a href="../../kotlinx.serialization.encoding/-encoder/index.html">Encoder</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="index.html">T</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Serializes the <a href="../-serialization-strategy/serialize.html">value</a> of type <a href="../-serialization-strategy/index.html">T</a> using the format that is represented by the given <a href="../-serialization-strategy/serialize.html">encoder</a>. <a href="../-serialization-strategy/serialize.html">serialize</a> method is format-agnostic and operates with a high-level structured <a href="../../kotlinx.serialization.encoding/-encoder/index.html">Encoder</a> API. Throws <a href="../-serialization-exception/index.html">SerializationException</a> if value cannot be serialized.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

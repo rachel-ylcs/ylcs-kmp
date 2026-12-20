@@ -1,0 +1,618 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>kotlinx.datetime.serializers</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":kotlinx-datetime/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kotlinx-datetime/commonMain" data-filter=":kotlinx-datetime/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="org.jetbrains.kotlinx:kotlinx-datetime::kotlinx.datetime.serializers////PointingToDeclaration//-353707504">
+  <div class="breadcrumbs"><a href="../index.html">org.jetbrains.kotlinx:kotlinx-datetime</a><span class="delimiter">/</span><span class="current">kotlinx.datetime.serializers</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-642560251%2FClasslikes%2F-353707504" anchor-label="DateBasedDateTimeUnitSerializer" id="-642560251%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-date-based-date-time-unit-serializer/index.html"><span>Date</span><wbr><span>Based</span><wbr><span>Date</span><wbr><span>Time</span><wbr><span>Unit</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-642560251%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-date-based-date-time-unit-serializer/index.html">DateBasedDateTimeUnitSerializer</a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization.internal/-abstract-polymorphic-serializer/index.html">AbstractPolymorphicSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-date-time-unit/-date-based/index.html">DateTimeUnit.DateBased</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A polymorphic serializer for <a href="../kotlinx.datetime/-date-time-unit/-date-based/index.html">DateTimeUnit.DateBased</a> unit that represents the unit as an <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a> number of months or days.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1873014683%2FClasslikes%2F-353707504" anchor-label="DatePeriodComponentSerializer" id="1873014683%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-date-period-component-serializer/index.html"><span>Date</span><wbr><span>Period</span><wbr><span>Component</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1873014683%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-date-period-component-serializer/index.html">DatePeriodComponentSerializer</a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-date-period/index.html">DatePeriod</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-date-period/index.html">DatePeriod</a> that uses a different field for each component, only listing non-zero components.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-401941004%2FClasslikes%2F-353707504" anchor-label="DatePeriodIso8601Serializer" id="-401941004%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-date-period-iso8601-serializer/index.html"><span>Date</span><wbr><span>Period</span><wbr><span><span>Iso8601Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-401941004%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-date-period-iso8601-serializer/index.html">DatePeriodIso8601Serializer</a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-date-period/index.html">DatePeriod</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-date-period/index.html">DatePeriod</a> that represents it as an ISO 8601 duration string.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1653226168%2FClasslikes%2F-353707504" anchor-label="DateTimePeriodComponentSerializer" id="-1653226168%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-date-time-period-component-serializer/index.html"><span>Date</span><wbr><span>Time</span><wbr><span>Period</span><wbr><span>Component</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1653226168%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-date-time-period-component-serializer/index.html">DateTimePeriodComponentSerializer</a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-date-time-period/index.html">DateTimePeriod</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-date-time-period/index.html">DateTimePeriod</a> that uses a different field for each component, only listing non-zero components.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1379910943%2FClasslikes%2F-353707504" anchor-label="DateTimePeriodIso8601Serializer" id="-1379910943%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-date-time-period-iso8601-serializer/index.html"><span>Date</span><wbr><span>Time</span><wbr><span>Period</span><wbr><span><span>Iso8601Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1379910943%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-date-time-period-iso8601-serializer/index.html">DateTimePeriodIso8601Serializer</a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-date-time-period/index.html">DateTimePeriod</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-date-time-period/index.html">DateTimePeriod</a> that represents it as an ISO 8601 duration string.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1054379114%2FClasslikes%2F-353707504" anchor-label="DateTimeUnitSerializer" id="-1054379114%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-date-time-unit-serializer/index.html"><span>Date</span><wbr><span>Time</span><wbr><span>Unit</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1054379114%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-date-time-unit-serializer/index.html">DateTimeUnitSerializer</a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization.internal/-abstract-polymorphic-serializer/index.html">AbstractPolymorphicSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-date-time-unit/index.html">DateTimeUnit</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A polymorphic serializer for <a href="../kotlinx.datetime/-date-time-unit/index.html">DateTimeUnit</a> that represents the unit as the <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a> number of months or days, or the <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a> number of nanoseconds.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="155857695%2FClasslikes%2F-353707504" anchor-label="DayBasedDateTimeUnitSerializer" id="155857695%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-day-based-date-time-unit-serializer/index.html"><span>Day</span><wbr><span>Based</span><wbr><span>Date</span><wbr><span>Time</span><wbr><span>Unit</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="155857695%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-day-based-date-time-unit-serializer/index.html">DayBasedDateTimeUnitSerializer</a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-date-time-unit/-day-based/index.html">DateTimeUnit.DayBased</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-date-time-unit/-day-based/index.html">DateTimeUnit.DayBased</a> unit that represents the unit as an <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a> number of days.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1627715838%2FClasslikes%2F-353707504" anchor-label="DayOfWeekSerializer" id="-1627715838%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-day-of-week-serializer/index.html"><span>Day</span><wbr><span>Of</span><wbr><span>Week</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1627715838%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-day-of-week-serializer/index.html">DayOfWeekSerializer</a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-day-of-week/index.html">DayOfWeek</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-day-of-week/index.html">DayOfWeek</a> that represents the values as strings.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1530711721%2FClasslikes%2F-353707504" anchor-label="FixedOffsetTimeZoneSerializer" id="1530711721%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-fixed-offset-time-zone-serializer/index.html"><span>Fixed</span><wbr><span>Offset</span><wbr><span>Time</span><wbr><span>Zone</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1530711721%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-fixed-offset-time-zone-serializer/index.html"><strike>FixedOffsetTimeZoneSerializer</strike></a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-fixed-offset-time-zone/index.html">FixedOffsetTimeZone</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-fixed-offset-time-zone/index.html">FixedOffsetTimeZone</a> that represents the time zone as its identifier.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-327206640%2FClasslikes%2F-353707504" anchor-label="FormattedInstantSerializer" id="-327206640%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-formatted-instant-serializer/index.html"><span>Formatted</span><wbr><span>Instant</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-327206640%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="-formatted-instant-serializer/index.html">FormattedInstantSerializer</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">name<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">format<span class="token operator">: </span><a href="../kotlinx.datetime.format/-date-time-format/index.html">DateTimeFormat</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime.format/-date-time-components/index.html">DateTimeComponents</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">An abstract serializer for <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a> values that uses a custom <a href="../kotlinx.datetime.format/-date-time-format/index.html">DateTimeFormat</a> for serializing to and deserializing.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="991612344%2FClasslikes%2F-353707504" anchor-label="FormattedLocalDateSerializer" id="991612344%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-formatted-local-date-serializer/index.html"><span>Formatted</span><wbr><span>Local</span><wbr><span>Date</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="991612344%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="-formatted-local-date-serializer/index.html">FormattedLocalDateSerializer</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">name<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">format<span class="token operator">: </span><a href="../kotlinx.datetime.format/-date-time-format/index.html">DateTimeFormat</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-local-date/index.html">LocalDate</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-local-date/index.html">LocalDate</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">An abstract serializer for <a href="../kotlinx.datetime/-local-date/index.html">LocalDate</a> values that uses a custom <a href="../kotlinx.datetime.format/-date-time-format/index.html">DateTimeFormat</a> to serialize and deserialize the value.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1248111829%2FClasslikes%2F-353707504" anchor-label="FormattedLocalDateTimeSerializer" id="-1248111829%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-formatted-local-date-time-serializer/index.html"><span>Formatted</span><wbr><span>Local</span><wbr><span>Date</span><wbr><span>Time</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1248111829%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="-formatted-local-date-time-serializer/index.html">FormattedLocalDateTimeSerializer</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">name<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">format<span class="token operator">: </span><a href="../kotlinx.datetime.format/-date-time-format/index.html">DateTimeFormat</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-local-date-time/index.html">LocalDateTime</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-local-date-time/index.html">LocalDateTime</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">An abstract serializer for <a href="../kotlinx.datetime/-local-date-time/index.html">LocalDateTime</a> values that uses a custom <a href="../kotlinx.datetime.format/-date-time-format/index.html">DateTimeFormat</a> to serialize and deserialize the value.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1277713977%2FClasslikes%2F-353707504" anchor-label="FormattedLocalTimeSerializer" id="1277713977%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-formatted-local-time-serializer/index.html"><span>Formatted</span><wbr><span>Local</span><wbr><span>Time</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1277713977%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="-formatted-local-time-serializer/index.html">FormattedLocalTimeSerializer</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">name<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">format<span class="token operator">: </span><a href="../kotlinx.datetime.format/-date-time-format/index.html">DateTimeFormat</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-local-time/index.html">LocalTime</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-local-time/index.html">LocalTime</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">An abstract serializer for <a href="../kotlinx.datetime/-local-time/index.html">LocalTime</a> values that uses a custom <a href="../kotlinx.datetime.format/-date-time-format/index.html">DateTimeFormat</a> to serialize and deserialize the value.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-729169062%2FClasslikes%2F-353707504" anchor-label="FormattedUtcOffsetSerializer" id="-729169062%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-formatted-utc-offset-serializer/index.html"><span>Formatted</span><wbr><span>Utc</span><wbr><span>Offset</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-729169062%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="-formatted-utc-offset-serializer/index.html">FormattedUtcOffsetSerializer</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">name<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">format<span class="token operator">: </span><a href="../kotlinx.datetime.format/-date-time-format/index.html">DateTimeFormat</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-utc-offset/index.html">UtcOffset</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-utc-offset/index.html">UtcOffset</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">An abstract serializer for <a href="../kotlinx.datetime/-utc-offset/index.html">UtcOffset</a> values that uses a custom <a href="../kotlinx.datetime.format/-date-time-format/index.html">DateTimeFormat</a> to serialize and deserialize the value.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-119587090%2FClasslikes%2F-353707504" anchor-label="FormattedYearMonthSerializer" id="-119587090%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-formatted-year-month-serializer/index.html"><span>Formatted</span><wbr><span>Year</span><wbr><span>Month</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-119587090%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="-formatted-year-month-serializer/index.html">FormattedYearMonthSerializer</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">name<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">format<span class="token operator">: </span><a href="../kotlinx.datetime.format/-date-time-format/index.html">DateTimeFormat</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-year-month/index.html">YearMonth</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-year-month/index.html">YearMonth</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">An abstract serializer for <a href="../kotlinx.datetime/-year-month/index.html">YearMonth</a> values that uses a custom <a href="../kotlinx.datetime.format/-date-time-format/index.html">DateTimeFormat</a> to serialize and deserialize the value.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1300890255%2FClasslikes%2F-353707504" anchor-label="LocalDateComponentSerializer" id="-1300890255%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-local-date-component-serializer/index.html"><span>Local</span><wbr><span>Date</span><wbr><span>Component</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1300890255%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-local-date-component-serializer/index.html">LocalDateComponentSerializer</a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-local-date/index.html">LocalDate</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-local-date/index.html">LocalDate</a> that represents a value as its components.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1366136502%2FClasslikes%2F-353707504" anchor-label="LocalDateIso8601Serializer" id="-1366136502%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-local-date-iso8601-serializer/index.html"><span>Local</span><wbr><span>Date</span><wbr><span><span>Iso8601Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1366136502%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-local-date-iso8601-serializer/index.html">LocalDateIso8601Serializer</a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-local-date/index.html">LocalDate</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-local-date/index.html">LocalDate</a> that uses the ISO 8601 representation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-431757986%2FClasslikes%2F-353707504" anchor-label="LocalDateTimeComponentSerializer" id="-431757986%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-local-date-time-component-serializer/index.html"><span>Local</span><wbr><span>Date</span><wbr><span>Time</span><wbr><span>Component</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-431757986%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-local-date-time-component-serializer/index.html">LocalDateTimeComponentSerializer</a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-local-date-time/index.html">LocalDateTime</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-local-date-time/index.html">LocalDateTime</a> that represents a value as its components.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1566349193%2FClasslikes%2F-353707504" anchor-label="LocalDateTimeIso8601Serializer" id="-1566349193%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-local-date-time-iso8601-serializer/index.html"><span>Local</span><wbr><span>Date</span><wbr><span>Time</span><wbr><span><span>Iso8601Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1566349193%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-local-date-time-iso8601-serializer/index.html">LocalDateTimeIso8601Serializer</a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-local-date-time/index.html">LocalDateTime</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-local-date-time/index.html">LocalDateTime</a> that uses the ISO 8601 representation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-391352816%2FClasslikes%2F-353707504" anchor-label="LocalTimeComponentSerializer" id="-391352816%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-local-time-component-serializer/index.html"><span>Local</span><wbr><span>Time</span><wbr><span>Component</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-391352816%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-local-time-component-serializer/index.html">LocalTimeComponentSerializer</a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-local-time/index.html">LocalTime</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-local-time/index.html">LocalTime</a> that represents a value as its components.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-962955863%2FClasslikes%2F-353707504" anchor-label="LocalTimeIso8601Serializer" id="-962955863%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-local-time-iso8601-serializer/index.html"><span>Local</span><wbr><span>Time</span><wbr><span><span>Iso8601Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-962955863%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-local-time-iso8601-serializer/index.html">LocalTimeIso8601Serializer</a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-local-time/index.html">LocalTime</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-local-time/index.html">LocalTime</a> that uses the ISO 8601 representation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="863404675%2FClasslikes%2F-353707504" anchor-label="MonthBasedDateTimeUnitSerializer" id="863404675%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-month-based-date-time-unit-serializer/index.html"><span>Month</span><wbr><span>Based</span><wbr><span>Date</span><wbr><span>Time</span><wbr><span>Unit</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="863404675%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-month-based-date-time-unit-serializer/index.html">MonthBasedDateTimeUnitSerializer</a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-date-time-unit/-month-based/index.html">DateTimeUnit.MonthBased</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-date-time-unit/-month-based/index.html">DateTimeUnit.MonthBased</a> unit that represents the unit as an <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a> number of months.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1644395529%2FClasslikes%2F-353707504" anchor-label="MonthSerializer" id="1644395529%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-month-serializer/index.html"><span>Month</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1644395529%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-month-serializer/index.html">MonthSerializer</a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-month/index.html">Month</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-month/index.html">Month</a> that represents the month value as a string.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2131054428%2FClasslikes%2F-353707504" anchor-label="TimeBasedDateTimeUnitSerializer" id="-2131054428%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-time-based-date-time-unit-serializer/index.html"><span>Time</span><wbr><span>Based</span><wbr><span>Date</span><wbr><span>Time</span><wbr><span>Unit</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2131054428%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-time-based-date-time-unit-serializer/index.html">TimeBasedDateTimeUnitSerializer</a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-date-time-unit/-time-based/index.html">DateTimeUnit.TimeBased</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-date-time-unit/-time-based/index.html">DateTimeUnit.TimeBased</a> unit that represents the unit as a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a> number of nanoseconds.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="479603708%2FClasslikes%2F-353707504" anchor-label="TimeZoneSerializer" id="479603708%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-time-zone-serializer/index.html"><span>Time</span><wbr><span>Zone</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="479603708%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-time-zone-serializer/index.html"><strike>TimeZoneSerializer</strike></a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-time-zone/index.html">TimeZone</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-time-zone/index.html">TimeZone</a> that represents the time zone as its identifier.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2043951464%2FClasslikes%2F-353707504" anchor-label="UtcOffsetIso8601Serializer" id="2043951464%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-utc-offset-iso8601-serializer/index.html"><span>Utc</span><wbr><span>Offset</span><wbr><span><span>Iso8601Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2043951464%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-utc-offset-iso8601-serializer/index.html">UtcOffsetIso8601Serializer</a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-utc-offset/index.html">UtcOffset</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-utc-offset/index.html">UtcOffset</a> that uses the extended ISO 8601 representation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="564311762%2FClasslikes%2F-353707504" anchor-label="UtcOffsetSerializer" id="564311762%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-utc-offset-serializer/index.html"><span>Utc</span><wbr><span>Offset</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="564311762%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-utc-offset-serializer/index.html"><strike>UtcOffsetSerializer</strike></a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-utc-offset/index.html">UtcOffset</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-utc-offset/index.html">UtcOffset</a> that uses the default <a href="../kotlinx.datetime/-utc-offset/to-string.html">UtcOffset.toString</a>/<a href="../kotlinx.datetime/-utc-offset/-companion/parse.html">UtcOffset.parse</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="597592315%2FClasslikes%2F-353707504" anchor-label="YearMonthComponentSerializer" id="597592315%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-year-month-component-serializer/index.html"><span>Year</span><wbr><span>Month</span><wbr><span>Component</span><wbr><span><span>Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="597592315%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-year-month-component-serializer/index.html">YearMonthComponentSerializer</a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-year-month/index.html">YearMonth</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-year-month/index.html">YearMonth</a> that represents a value as its components.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-90419372%2FClasslikes%2F-353707504" anchor-label="YearMonthIso8601Serializer" id="-90419372%2FClasslikes%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-year-month-iso8601-serializer/index.html"><span>Year</span><wbr><span>Month</span><wbr><span><span>Iso8601Serializer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-90419372%2FClasslikes%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-year-month-iso8601-serializer/index.html">YearMonthIso8601Serializer</a> : <a href="../../kotlinx-serialization-core/kotlinx.serialization/-k-serializer/index.html">KSerializer</a><span class="token operator">&lt;</span><a href="../kotlinx.datetime/-year-month/index.html">YearMonth</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">A serializer for <a href="../kotlinx.datetime/-year-month/index.html">YearMonth</a> that uses the ISO 8601 representation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

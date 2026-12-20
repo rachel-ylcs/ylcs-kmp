@@ -1,0 +1,1025 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>androidx.compose.ui.util</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ui-util/commonMain">common</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ui-util/harmonyMain">harmony</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ui-util/nonJvmMain">nonJvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ui-util/commonMain" data-filter=":ui-util/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ui-util/harmonyMain" data-filter=":ui-util/harmonyMain">
+                                <span class="checkbox--icon"></span>
+                                harmony
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ui-util/nonJvmMain" data-filter=":ui-util/nonJvmMain">
+                                <span class="checkbox--icon"></span>
+                                nonJvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="org.jetbrains.compose.ui:ui-util::androidx.compose.ui.util////PointingToDeclaration//-423002450">
+  <div class="breadcrumbs"><a href="../index.html">org.jetbrains.compose.ui:ui-util</a><span class="delimiter">/</span><span class="current">androidx.compose.ui.util</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="1398116024%2FFunctions%2F1584096620" anchor-label="doubleFromBits" id="1398116024%2FFunctions%2F1584096620" data-filterable-set=":ui-util/commonMain,:ui-util/nonJvmMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-util/commonMain,:ui-util/nonJvmMain" data-filterable-set=":ui-util/commonMain,:ui-util/nonJvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="double-from-bits.html"><span>double</span><wbr><span>From</span><wbr><span><span>Bits</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1398116024%2FFunctions%2F1584096620"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui-util/nonJvmMain" data-filterable-set=":ui-util/nonJvmMain" data-toggle=":ui-util/nonJvmMain">nonJvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="double-from-bits.html"><span class="token function">doubleFromBits</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">bits<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></div><div class="brief "><p class="paragraph">Returns the <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a> value corresponding to a given bit representation.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui-util/nonJvmMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="double-from-bits.html"><span class="token function">doubleFromBits</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">bits<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></div><div class="brief "><p class="paragraph">Returns the <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a> value corresponding to a given bit representation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1899863283%2FFunctions%2F-2049789848" anchor-label="equalsIncludingNaN" id="-1899863283%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="equals-including-na-n.html"><span>equals</span><wbr><span>Including</span><wbr><span>Na</span><wbr><span><span>N</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1899863283%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">.</span><a href="equals-including-na-n.html"><span class="token function">equalsIncludingNaN</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Compares two floating-point values for equality, treating <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/-companion/-na-n.html">Float.NaN</a> as equal to <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/-companion/-na-n.html">Float.NaN</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2119598376%2FFunctions%2F-2049789848" anchor-label="fastAll" id="-2119598376%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-all.html"><span>fast</span><wbr><span><span>All</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2119598376%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-all.html">T</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-all.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-all.html"><span class="token function">fastAll</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">predicate<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-all.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if all elements match the given <a href="fast-all.html">predicate</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-199201299%2FFunctions%2F-2049789848" anchor-label="fastAny" id="-199201299%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-any.html"><span>fast</span><wbr><span><span>Any</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-199201299%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-any.html">T</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-any.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-any.html"><span class="token function">fastAny</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">predicate<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-any.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if at least one element matches the given <a href="fast-any.html">predicate</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-164482922%2FFunctions%2F-2049789848" anchor-label="fastCbrt" id="-164482922%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-cbrt.html"><span>fast</span><wbr><span><span>Cbrt</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-164482922%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="fast-cbrt.html"><span class="token function">fastCbrt</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">x<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Fast, approximate cube root function. Returns the cube root of <a href="fast-cbrt.html">x</a>; for any <a href="fast-cbrt.html">x</a> <code class="lang-kotlin">fastCbrt(-x) == -fastCbrt(x)</code>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-428770658%2FFunctions%2F-2049789848" anchor-label="fastCoerceAtLeast" id="-428770658%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-coerce-at-least.html"><span>fast</span><wbr><span>Coerce</span><wbr><span>At</span><wbr><span><span>Least</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-428770658%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token punctuation">.</span><a href="fast-coerce-at-least.html"><span class="token function">fastCoerceAtLeast</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">minimumValue<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">.</span><a href="fast-coerce-at-least.html"><span class="token function">fastCoerceAtLeast</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">minimumValue<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">.</span><a href="fast-coerce-at-least.html"><span class="token function">fastCoerceAtLeast</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">minimumValue<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">.</span><a href="fast-coerce-at-least.html"><span class="token function">fastCoerceAtLeast</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">minimumValue<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">Ensures that this value is not less than the specified <a href="fast-coerce-at-least.html">minimumValue</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1777271318%2FFunctions%2F-2049789848" anchor-label="fastCoerceAtMost" id="1777271318%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-coerce-at-most.html"><span>fast</span><wbr><span>Coerce</span><wbr><span>At</span><wbr><span><span>Most</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1777271318%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token punctuation">.</span><a href="fast-coerce-at-most.html"><span class="token function">fastCoerceAtMost</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">maximumValue<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">.</span><a href="fast-coerce-at-most.html"><span class="token function">fastCoerceAtMost</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">maximumValue<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">.</span><a href="fast-coerce-at-most.html"><span class="token function">fastCoerceAtMost</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">maximumValue<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">.</span><a href="fast-coerce-at-most.html"><span class="token function">fastCoerceAtMost</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">maximumValue<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">Ensures that this value is not greater than the specified <a href="fast-coerce-at-most.html">maximumValue</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="644021442%2FFunctions%2F-2049789848" anchor-label="fastCoerceIn" id="644021442%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-coerce-in.html"><span>fast</span><wbr><span>Coerce</span><wbr><span><span>In</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="644021442%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token punctuation">.</span><a href="fast-coerce-in.html"><span class="token function">fastCoerceIn</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">minimumValue<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token punctuation">, </span></span><span class="parameter ">maximumValue<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a></div><div class="brief "><p class="paragraph">Returns this double value clamped in the inclusive range defined by <a href="fast-coerce-in.html">minimumValue</a> and <a href="fast-coerce-in.html">maximumValue</a>. Unlike <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/coerce-in.html">Float.coerceIn</a>, the range is not validated: the caller must ensure that <a href="fast-coerce-in.html">minimumValue</a> is less than <a href="fast-coerce-in.html">maximumValue</a>.</p></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">.</span><a href="fast-coerce-in.html"><span class="token function">fastCoerceIn</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">minimumValue<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">maximumValue<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Returns this float value clamped in the inclusive range defined by <a href="fast-coerce-in.html">minimumValue</a> and <a href="fast-coerce-in.html">maximumValue</a>. Unlike <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/coerce-in.html">Float.coerceIn</a>, the range is not validated: the caller must ensure that <a href="fast-coerce-in.html">minimumValue</a> is less than <a href="fast-coerce-in.html">maximumValue</a>.</p></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">.</span><a href="fast-coerce-in.html"><span class="token function">fastCoerceIn</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">minimumValue<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">maximumValue<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns this integer value clamped in the inclusive range defined by <a href="fast-coerce-in.html">minimumValue</a> and <a href="fast-coerce-in.html">maximumValue</a>. Unlike <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/coerce-in.html">Int.coerceIn</a>, the range is not validated: the caller must ensure that <a href="fast-coerce-in.html">minimumValue</a> is less than <a href="fast-coerce-in.html">maximumValue</a>.</p></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">.</span><a href="fast-coerce-in.html"><span class="token function">fastCoerceIn</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">minimumValue<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">maximumValue<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">Returns this long value clamped in the inclusive range defined by <a href="fast-coerce-in.html">minimumValue</a> and <a href="fast-coerce-in.html">maximumValue</a>. Unlike <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/coerce-in.html">Long.coerceIn</a>, the range is not validated: the caller must ensure that <a href="fast-coerce-in.html">minimumValue</a> is less than <a href="fast-coerce-in.html">maximumValue</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1219551121%2FFunctions%2F-2049789848" anchor-label="fastDistinctBy" id="-1219551121%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-distinct-by.html"><span>fast</span><wbr><span>Distinct</span><wbr><span><span>By</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1219551121%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-distinct-by.html">T</a><span class="token punctuation">, </span><a href="fast-distinct-by.html">K</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-distinct-by.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-distinct-by.html"><span class="token function">fastDistinctBy</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">selector<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-distinct-by.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="fast-distinct-by.html">K</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-distinct-by.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns a list containing only elements from the given collection having distinct keys returned by the given <a href="fast-distinct-by.html">selector</a> function.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="395152339%2FFunctions%2F-2049789848" anchor-label="fastFilter" id="395152339%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-filter.html"><span>fast</span><wbr><span><span>Filter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="395152339%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-filter.html">T</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-filter.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-filter.html"><span class="token function">fastFilter</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">predicate<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-filter.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-filter.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns a list containing only elements matching the given <a href="fast-filter.html">predicate</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-993749689%2FFunctions%2F-2049789848" anchor-label="fastFilteredMap" id="-993749689%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-filtered-map.html"><span>fast</span><wbr><span>Filtered</span><wbr><span><span>Map</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-993749689%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-filtered-map.html">T</a><span class="token punctuation">, </span><a href="fast-filtered-map.html">R</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-filtered-map.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-filtered-map.html"><span class="token function">fastFilteredMap</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">predicate<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-filtered-map.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">transform<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-filtered-map.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="fast-filtered-map.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-filtered-map.html">R</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns a list containing only elements matching the given <a href="fast-filtered-map.html">predicate</a>, applying the given <a href="fast-filtered-map.html">transform</a> function to each element.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1748387078%2FFunctions%2F-2049789848" anchor-label="fastFilterNotNull" id="-1748387078%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-filter-not-null.html"><span>fast</span><wbr><span>Filter</span><wbr><span>Not</span><wbr><span><span>Null</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1748387078%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-filter-not-null.html">T</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-filter-not-null.html">T</a><span class="token operator">?</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-filter-not-null.html"><span class="token function">fastFilterNotNull</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-filter-not-null.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns a list containing all elements that are not null</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="924580841%2FFunctions%2F-2049789848" anchor-label="fastFirst" id="924580841%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-first.html"><span>fast</span><wbr><span><span>First</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="924580841%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-first.html">T</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-first.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-first.html"><span class="token function">fastFirst</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">predicate<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-first.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="fast-first.html">T</a></div><div class="brief "><p class="paragraph">Returns the first value that <a href="fast-first.html">predicate</a> returns <code class="lang-kotlin">true</code> for</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1063575999%2FFunctions%2F-2049789848" anchor-label="fastFirstOrNull" id="1063575999%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-first-or-null.html"><span>fast</span><wbr><span>First</span><wbr><span>Or</span><wbr><span><span>Null</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1063575999%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-first-or-null.html">T</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-first-or-null.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-first-or-null.html"><span class="token function">fastFirstOrNull</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">predicate<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-first-or-null.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="fast-first-or-null.html">T</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Returns the first value that <a href="fast-first-or-null.html">predicate</a> returns <code class="lang-kotlin">true</code> for or <code class="lang-kotlin">null</code> if nothing matches.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-458380393%2FFunctions%2F-2049789848" anchor-label="fastFlatMap" id="-458380393%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-flat-map.html"><span>fast</span><wbr><span>Flat</span><wbr><span><span>Map</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-458380393%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-flat-map.html">T</a><span class="token punctuation">, </span><a href="fast-flat-map.html">R</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-flat-map.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-flat-map.html"><span class="token function">fastFlatMap</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">transform<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-flat-map.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterable/index.html">Iterable</a><span class="token operator">&lt;</span><a href="fast-flat-map.html">R</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-flat-map.html">R</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns a single list of all elements yielded from results of <a href="fast-flat-map.html">transform</a> function being invoked on each element of original collection.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-200644939%2FFunctions%2F-2049789848" anchor-label="fastFold" id="-200644939%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-fold.html"><span>fast</span><wbr><span><span>Fold</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-200644939%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-fold.html">T</a><span class="token punctuation">, </span><a href="fast-fold.html">R</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-fold.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-fold.html"><span class="token function">fastFold</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">initial<span class="token operator">: </span><a href="fast-fold.html">R</a><span class="token punctuation">, </span></span><span class="parameter ">operation<span class="token operator">: </span><span class="token punctuation">(</span>acc<span class="token operator">: </span><a href="fast-fold.html">R</a><span class="token punctuation">, </span><a href="fast-fold.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="fast-fold.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="fast-fold.html">R</a></div><div class="brief "><p class="paragraph">Accumulates value starting with <a href="fast-fold.html">initial</a> value and applying <a href="fast-fold.html">operation</a> from left to right to current accumulator value and each element.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1816243451%2FFunctions%2F-2049789848" anchor-label="fastForEach" id="-1816243451%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-for-each.html"><span>fast</span><wbr><span>For</span><wbr><span><span>Each</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1816243451%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-for-each.html">T</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-for-each.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-for-each.html"><span class="token function">fastForEach</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">action<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-for-each.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Iterates through a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a> using the index and calls <a href="fast-for-each.html">action</a> for each item. This does not allocate an iterator like <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/for-each.html">Iterable.forEach</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="325394463%2FFunctions%2F-2049789848" anchor-label="fastForEachIndexed" id="325394463%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-for-each-indexed.html"><span>fast</span><wbr><span>For</span><wbr><span>Each</span><wbr><span><span>Indexed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="325394463%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-for-each-indexed.html">T</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-for-each-indexed.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-for-each-indexed.html"><span class="token function">fastForEachIndexed</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">action<span class="token operator">: </span><span class="token punctuation">(</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span><a href="fast-for-each-indexed.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Iterates through a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a> using the index and calls <a href="fast-for-each-indexed.html">action</a> for each item. This does not allocate an iterator like <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/for-each-indexed.html">Iterable.forEachIndexed</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1040217497%2FFunctions%2F-2049789848" anchor-label="fastForEachReversed" id="-1040217497%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-for-each-reversed.html"><span>fast</span><wbr><span>For</span><wbr><span>Each</span><wbr><span><span>Reversed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1040217497%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-for-each-reversed.html">T</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-for-each-reversed.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-for-each-reversed.html"><span class="token function">fastForEachReversed</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">action<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-for-each-reversed.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Iterates through a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a> in reverse order using the index and calls <a href="fast-for-each-reversed.html">action</a> for each item. This does not allocate an iterator like <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/for-each.html">Iterable.forEach</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-597240165%2FFunctions%2F-2049789848" anchor-label="fastIsFinite" id="-597240165%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-is-finite.html"><span>fast</span><wbr><span>Is</span><wbr><span><span>Finite</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-597240165%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token punctuation">.</span><a href="fast-is-finite.html"><span class="token function">fastIsFinite</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if this double is a finite floating-point value; returns <code class="lang-kotlin">false</code> otherwise (for <code class="lang-kotlin">NaN</code> and infinity).</p></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">.</span><a href="fast-is-finite.html"><span class="token function">fastIsFinite</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns <code class="lang-kotlin">true</code> if this float is a finite floating-point value; returns <code class="lang-kotlin">false</code> otherwise (for <code class="lang-kotlin">NaN</code> and infinity).</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="682161232%2FFunctions%2F-2049789848" anchor-label="fastJoinToString" id="682161232%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-join-to-string.html"><span>fast</span><wbr><span>Join</span><wbr><span>To</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="682161232%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-join-to-string.html">T</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-join-to-string.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-join-to-string.html"><span class="token function">fastJoinToString</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">separator<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a><span class="token operator"> = </span><span class="token string">", "</span><span class="token punctuation">, </span></span><span class="parameter ">prefix<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a><span class="token operator"> = </span><span class="token string">""</span><span class="token punctuation">, </span></span><span class="parameter ">postfix<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a><span class="token operator"> = </span><span class="token string">""</span><span class="token punctuation">, </span></span><span class="parameter ">limit<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span>-1<span class="token punctuation">, </span></span><span class="parameter ">truncated<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a><span class="token operator"> = </span><span class="token string">"..."</span><span class="token punctuation">, </span></span><span class="parameter ">transform<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-join-to-string.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Creates a string from all the elements separated using <a href="fast-join-to-string.html">separator</a> and using the given <a href="fast-join-to-string.html">prefix</a> and <a href="fast-join-to-string.html">postfix</a> if supplied.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-282173557%2FFunctions%2F-2049789848" anchor-label="fastLastOrNull" id="-282173557%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-last-or-null.html"><span>fast</span><wbr><span>Last</span><wbr><span>Or</span><wbr><span><span>Null</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-282173557%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-last-or-null.html">T</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-last-or-null.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-last-or-null.html"><span class="token function">fastLastOrNull</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">predicate<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-last-or-null.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="fast-last-or-null.html">T</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Returns the last element matching the given <a href="fast-last-or-null.html">predicate</a>, or <code class="lang-kotlin">null</code> if no such element was found.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2075105866%2FFunctions%2F-2049789848" anchor-label="fastMap" id="2075105866%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-map.html"><span>fast</span><wbr><span><span>Map</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2075105866%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-map.html">T</a><span class="token punctuation">, </span><a href="fast-map.html">R</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-map.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-map.html"><span class="token function">fastMap</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">transform<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-map.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="fast-map.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-map.html">R</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns a list containing the results of applying the given <a href="fast-map.html">transform</a> function to each element in the original collection.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2016132580%2FFunctions%2F-2049789848" anchor-label="fastMapIndexed" id="2016132580%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-map-indexed.html"><span>fast</span><wbr><span>Map</span><wbr><span><span>Indexed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2016132580%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-map-indexed.html">T</a><span class="token punctuation">, </span><a href="fast-map-indexed.html">R</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-map-indexed.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-map-indexed.html"><span class="token function">fastMapIndexed</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">transform<span class="token operator">: </span><span class="token punctuation">(</span>index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span><a href="fast-map-indexed.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="fast-map-indexed.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-map-indexed.html">R</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns a list containing the results of applying the given <a href="fast-map-indexed.html">transform</a> function to each element in the original collection.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1212464965%2FFunctions%2F-2049789848" anchor-label="fastMapIndexedNotNull" id="1212464965%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-map-indexed-not-null.html"><span>fast</span><wbr><span>Map</span><wbr><span>Indexed</span><wbr><span>Not</span><wbr><span><span>Null</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1212464965%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-map-indexed-not-null.html">T</a><span class="token punctuation">, </span><a href="fast-map-indexed-not-null.html">R</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-map-indexed-not-null.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-map-indexed-not-null.html"><span class="token function">fastMapIndexedNotNull</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">transform<span class="token operator">: </span><span class="token punctuation">(</span>index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span><a href="fast-map-indexed-not-null.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="fast-map-indexed-not-null.html">R</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-map-indexed-not-null.html">R</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns a list containing the results of applying the given <a href="fast-map-indexed-not-null.html">transform</a> function to each element in the original collection.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2073781523%2FFunctions%2F-2049789848" anchor-label="fastMapNotNull" id="-2073781523%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-map-not-null.html"><span>fast</span><wbr><span>Map</span><wbr><span>Not</span><wbr><span><span>Null</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2073781523%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-map-not-null.html">T</a><span class="token punctuation">, </span><a href="fast-map-not-null.html">R</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-map-not-null.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-map-not-null.html"><span class="token function">fastMapNotNull</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">transform<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-map-not-null.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="fast-map-not-null.html">R</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-map-not-null.html">R</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns a list containing the results of applying the given <a href="fast-map-not-null.html">transform</a> function to each element in the original collection.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2018081906%2FFunctions%2F-2049789848" anchor-label="fastMapTo" id="-2018081906%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-map-to.html"><span>fast</span><wbr><span>Map</span><wbr><span><span>To</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2018081906%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-map-to.html">T</a><span class="token punctuation">, </span><a href="fast-map-to.html">R</a><span class="token punctuation">, </span><a href="fast-map-to.html">C</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-mutable-collection/index.html">MutableCollection</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="fast-map-to.html">R</a><span class="token operator">&gt;</span><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-map-to.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-map-to.html"><span class="token function">fastMapTo</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">destination<span class="token operator">: </span><a href="fast-map-to.html">C</a><span class="token punctuation">, </span></span><span class="parameter ">transform<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-map-to.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="fast-map-to.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="fast-map-to.html">C</a></div><div class="brief "><p class="paragraph">Applies the given <a href="fast-map-to.html">transform</a> function to each element of the original collection and appends the results to the given <a href="fast-map-to.html">destination</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-268176822%2FFunctions%2F-2049789848" anchor-label="fastMaxBy" id="-268176822%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-max-by.html"><span>fast</span><wbr><span>Max</span><wbr><span><span>By</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-268176822%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-max-by.html">T</a><span class="token punctuation">, </span><a href="fast-max-by.html">R</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-comparable/index.html">Comparable</a><span class="token operator">&lt;</span><a href="fast-max-by.html">R</a><span class="token operator">&gt;</span><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-max-by.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-max-by.html"><span class="token function">fastMaxBy</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">selector<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-max-by.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="fast-max-by.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="fast-max-by.html">T</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Returns the first element yielding the largest value of the given function or <code class="lang-kotlin">null</code> if there are no elements.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1596947482%2FFunctions%2F-2049789848" anchor-label="fastMaxOf" id="-1596947482%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-max-of.html"><span>fast</span><wbr><span>Max</span><wbr><span><span>Of</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1596947482%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="fast-max-of.html"><span class="token function">fastMaxOf</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">a<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">b<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">c<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">d<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Returns the largest of the given values. If any value is NaN, returns NaN. Preferred over <code class="lang-kotlin">kotlin.comparisons.maxOf()</code> for 4 arguments as it avoids allocating an array because of the varargs.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1310163924%2FFunctions%2F-2049789848" anchor-label="fastMaxOfOrDefault" id="1310163924%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-max-of-or-default.html"><span>fast</span><wbr><span>Max</span><wbr><span>Of</span><wbr><span>Or</span><wbr><span><span>Default</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1310163924%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-max-of-or-default.html">T</a><span class="token punctuation">, </span><a href="fast-max-of-or-default.html">R</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-comparable/index.html">Comparable</a><span class="token operator">&lt;</span><a href="fast-max-of-or-default.html">R</a><span class="token operator">&gt;</span><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-max-of-or-default.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-max-of-or-default.html"><span class="token function">fastMaxOfOrDefault</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">defaultValue<span class="token operator">: </span><a href="fast-max-of-or-default.html">R</a><span class="token punctuation">, </span></span><span class="parameter ">selector<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-max-of-or-default.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="fast-max-of-or-default.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="fast-max-of-or-default.html">R</a></div><div class="brief "><p class="paragraph">Returns the largest value among all values produced by selector function applied to each element in the collection or <a href="fast-max-of-or-default.html">defaultValue</a> if there are no elements.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1021868896%2FFunctions%2F-2049789848" anchor-label="fastMaxOfOrNull" id="1021868896%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-max-of-or-null.html"><span>fast</span><wbr><span>Max</span><wbr><span>Of</span><wbr><span>Or</span><wbr><span><span>Null</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1021868896%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-max-of-or-null.html">T</a><span class="token punctuation">, </span><a href="fast-max-of-or-null.html">R</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-comparable/index.html">Comparable</a><span class="token operator">&lt;</span><a href="fast-max-of-or-null.html">R</a><span class="token operator">&gt;</span><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-max-of-or-null.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-max-of-or-null.html"><span class="token function">fastMaxOfOrNull</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">selector<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-max-of-or-null.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="fast-max-of-or-null.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="fast-max-of-or-null.html">R</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Returns the largest value among all values produced by selector function applied to each element in the collection or null if there are no elements.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="908046642%2FFunctions%2F-2049789848" anchor-label="fastMinByOrNull" id="908046642%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-min-by-or-null.html"><span>fast</span><wbr><span>Min</span><wbr><span>By</span><wbr><span>Or</span><wbr><span><span>Null</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="908046642%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-min-by-or-null.html">T</a><span class="token punctuation">, </span><a href="fast-min-by-or-null.html">R</a><span class="token operator"> : </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-comparable/index.html">Comparable</a><span class="token operator">&lt;</span><a href="fast-min-by-or-null.html">R</a><span class="token operator">&gt;</span><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-min-by-or-null.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-min-by-or-null.html"><span class="token function">fastMinByOrNull</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">selector<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-min-by-or-null.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="fast-min-by-or-null.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="fast-min-by-or-null.html">T</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Returns the first element yielding the largest value of the given function or <code class="lang-kotlin">null</code> if there are no elements.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1221778516%2FFunctions%2F-2049789848" anchor-label="fastMinOf" id="1221778516%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-min-of.html"><span>fast</span><wbr><span>Min</span><wbr><span><span>Of</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1221778516%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="fast-min-of.html"><span class="token function">fastMinOf</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">a<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">b<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">c<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">d<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Returns the smaller of the given values. If any value is NaN, returns NaN. Preferred over <code class="lang-kotlin">kotlin.comparisons.minfOf()</code> for 4 arguments as it avoids allocating an array because of the varargs.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-551912637%2FFunctions%2F-2049789848" anchor-label="fastReduce" id="-551912637%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-reduce.html"><span>fast</span><wbr><span><span>Reduce</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-551912637%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-reduce.html">S</a><span class="token punctuation">, </span><a href="fast-reduce.html">T</a><span class="token operator"> : </span><a href="fast-reduce.html">S</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-reduce.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-reduce.html"><span class="token function">fastReduce</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">operation<span class="token operator">: </span><span class="token punctuation">(</span>acc<span class="token operator">: </span><a href="fast-reduce.html">S</a><span class="token punctuation">, </span><a href="fast-reduce.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="fast-reduce.html">S</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="fast-reduce.html">S</a></div><div class="brief "><p class="paragraph">Accumulates value starting with the first element and applying <a href="fast-reduce.html">operation</a> from left to right to current accumulator value and each element.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="630517889%2FFunctions%2F1584096620" anchor-label="fastRoundToInt" id="630517889%2FFunctions%2F1584096620" data-filterable-set=":ui-util/commonMain,:ui-util/nonJvmMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain,:ui-util/nonJvmMain" data-filterable-set=":ui-util/commonMain,:ui-util/nonJvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-round-to-int.html"><span>fast</span><wbr><span>Round</span><wbr><span>To</span><wbr><span><span>Int</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="630517889%2FFunctions%2F1584096620"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui-util/nonJvmMain" data-filterable-set=":ui-util/nonJvmMain" data-toggle=":ui-util/nonJvmMain">nonJvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token punctuation">.</span><a href="fast-round-to-int.html"><span class="token function">fastRoundToInt</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">.</span><a href="fast-round-to-int.html"><span class="token function">fastRoundToInt</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the closest integer to the argument, tying rounding to positive infinity. Some values are treated differently:</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui-util/nonJvmMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-double/index.html">Double</a><span class="token punctuation">.</span><a href="fast-round-to-int.html"><span class="token function">fastRoundToInt</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">.</span><a href="fast-round-to-int.html"><span class="token function">fastRoundToInt</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the closest integer to the argument, tying rounding to positive infinity. Some values are treated differently:</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1584617186%2FFunctions%2F-2049789848" anchor-label="fastSumBy" id="-1584617186%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-sum-by.html"><span>fast</span><wbr><span>Sum</span><wbr><span><span>By</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1584617186%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-sum-by.html">T</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-sum-by.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-sum-by.html"><span class="token function">fastSumBy</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">selector<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-sum-by.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the sum of all values produced by <a href="fast-sum-by.html">selector</a> function applied to each element in the list.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-797898369%2FFunctions%2F-2049789848" anchor-label="fastZip" id="-797898369%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-zip.html"><span>fast</span><wbr><span><span>Zip</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-797898369%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-zip.html">T</a><span class="token punctuation">, </span><a href="fast-zip.html">R</a><span class="token punctuation">, </span><a href="fast-zip.html">V</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-zip.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-zip.html"><span class="token function">fastZip</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-zip.html">R</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">transform<span class="token operator">: </span><span class="token punctuation">(</span>a<span class="token operator">: </span><a href="fast-zip.html">T</a><span class="token punctuation">, </span>b<span class="token operator">: </span><a href="fast-zip.html">R</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="fast-zip.html">V</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-zip.html">V</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns a list of values built from the elements of <code class="lang-kotlin">this</code> collection and the <a href="fast-zip.html">other</a> collection with the same index using the provided <a href="fast-zip.html">transform</a> function applied to each pair of elements. The returned list has length of the shortest collection.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1165562207%2FFunctions%2F-2049789848" anchor-label="fastZipWithNext" id="-1165562207%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="fast-zip-with-next.html"><span>fast</span><wbr><span>Zip</span><wbr><span>With</span><wbr><span><span>Next</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1165562207%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="fast-zip-with-next.html">T</a><span class="token punctuation">, </span><a href="fast-zip-with-next.html">R</a><span class="token operator">&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-zip-with-next.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="fast-zip-with-next.html"><span class="token function">fastZipWithNext</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">transform<span class="token operator">: </span><span class="token punctuation">(</span><a href="fast-zip-with-next.html">T</a><span class="token punctuation">, </span><a href="fast-zip-with-next.html">T</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="fast-zip-with-next.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="fast-zip-with-next.html">R</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns a list containing the results of applying the given <a href="fast-zip-with-next.html">transform</a> function to each pair of two adjacent elements in this collection.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1326057258%2FFunctions%2F1584096620" anchor-label="floatFromBits" id="1326057258%2FFunctions%2F1584096620" data-filterable-set=":ui-util/commonMain,:ui-util/nonJvmMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-util/commonMain,:ui-util/nonJvmMain" data-filterable-set=":ui-util/commonMain,:ui-util/nonJvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="float-from-bits.html"><span>float</span><wbr><span>From</span><wbr><span><span>Bits</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1326057258%2FFunctions%2F1584096620"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui-util/nonJvmMain" data-filterable-set=":ui-util/nonJvmMain" data-toggle=":ui-util/nonJvmMain">nonJvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="float-from-bits.html"><span class="token function">floatFromBits</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">bits<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Returns the <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a> value corresponding to a given bit representation.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ui-util/nonJvmMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="float-from-bits.html"><span class="token function">floatFromBits</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">bits<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Returns the <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a> value corresponding to a given bit representation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1368130024%2FFunctions%2F-2049789848" anchor-label="lerp" id="1368130024%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="lerp.html"><span><span>lerp</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1368130024%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="lerp.html"><span class="token function">lerp</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">stop<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">fraction<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="lerp.html"><span class="token function">lerp</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">stop<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">fraction<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="lerp.html"><span class="token function">lerp</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">start<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">stop<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">fraction<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">Linearly interpolate between <a href="lerp.html">start</a> and <a href="lerp.html">stop</a> with <a href="lerp.html">fraction</a> fraction between them.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="666827944%2FFunctions%2F-2049789848" anchor-label="normalizedAngleCos" id="666827944%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="normalized-angle-cos.html"><span>normalized</span><wbr><span>Angle</span><wbr><span><span>Cos</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="666827944%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="normalized-angle-cos.html"><span class="token function">normalizedAngleCos</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">normalizedDegrees<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Fast, approximate sine function. Returns the sine of the angle <a href="normalized-angle-cos.html">normalizedDegrees</a> expressed in normalized degrees. For instance, to compute the sine of 180 degrees, you should pass <code class="lang-kotlin">0.5f</code> (<code class="lang-kotlin">180.0f/360.0f</code>). To compute the cosine of any angle in degrees, call the function this way:</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-50647049%2FFunctions%2F-2049789848" anchor-label="normalizedAngleSin" id="-50647049%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="normalized-angle-sin.html"><span>normalized</span><wbr><span>Angle</span><wbr><span><span>Sin</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-50647049%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="normalized-angle-sin.html"><span class="token function">normalizedAngleSin</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">normalizedDegrees<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Fast, approximate sine function. Returns the sine of the angle <a href="normalized-angle-sin.html">normalizedDegrees</a> expressed in normalized degrees. For instance, to compute the sine of 180 degrees, you should pass <code class="lang-kotlin">0.5f</code> (<code class="lang-kotlin">180.0f/360.0f</code>). To compute the sine of any angle in degrees, call the function this way:</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1450964717%2FFunctions%2F-2049789848" anchor-label="packFloats" id="1450964717%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="pack-floats.html"><span>pack</span><wbr><span><span>Floats</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1450964717%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="pack-floats.html"><span class="token function">packFloats</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">val1<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token punctuation">, </span></span><span class="parameter ">val2<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">Packs two Float values into one Long value for use in inline classes.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1686557274%2FFunctions%2F-2049789848" anchor-label="packInts" id="1686557274%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="pack-ints.html"><span>pack</span><wbr><span><span>Ints</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1686557274%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="pack-ints.html"><span class="token function">packInts</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">val1<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">val2<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></div><div class="brief "><p class="paragraph">Packs two Int values into one Long value for use in inline classes.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="232240107%2FFunctions%2F2041647718" anchor-label="trace" id="232240107%2FFunctions%2F2041647718" data-filterable-set=":ui-util/commonMain,:ui-util/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-util/commonMain,:ui-util/harmonyMain" data-filterable-set=":ui-util/commonMain,:ui-util/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="trace.html"><span><span>trace</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="232240107%2FFunctions%2F2041647718"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui-util/harmonyMain" data-filterable-set=":ui-util/harmonyMain" data-toggle=":ui-util/harmonyMain">harmony</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="trace.html">T</a><span class="token operator">&gt; </span><a href="trace.html"><span class="token function">trace</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">sectionName<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="trace.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="trace.html">T</a></div></div><div class="content sourceset-dependent-content" data-togglable=":ui-util/harmonyMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="trace.html">T</a><span class="token operator">&gt; </span><a href="trace.html"><span class="token function">trace</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">sectionName<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="trace.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="trace.html">T</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1359904968%2FFunctions%2F2041647718" anchor-label="traceValue" id="1359904968%2FFunctions%2F2041647718" data-filterable-set=":ui-util/commonMain,:ui-util/harmonyMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-util/commonMain,:ui-util/harmonyMain" data-filterable-set=":ui-util/commonMain,:ui-util/harmonyMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="trace-value.html"><span>trace</span><wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1359904968%2FFunctions%2F2041647718"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ui-util/harmonyMain" data-filterable-set=":ui-util/harmonyMain" data-toggle=":ui-util/harmonyMain">harmony</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="trace-value.html"><span class="token function">traceValue</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">tag<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span></div></div><div class="content sourceset-dependent-content" data-togglable=":ui-util/harmonyMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="trace-value.html"><span class="token function">traceValue</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">tag<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1196320906%2FFunctions%2F-2049789848" anchor-label="unpackAbsFloat1" id="-1196320906%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="unpack-abs-float1.html"><span>unpack</span><wbr><span>Abs</span><wbr><span><span>Float1</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1196320906%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="unpack-abs-float1.html"><span class="token function">unpackAbsFloat1</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Unpacks the first absolute Float value in <a href="pack-floats.html">packFloats</a> from its returned Long.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-866555145%2FFunctions%2F-2049789848" anchor-label="unpackAbsFloat2" id="-866555145%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="unpack-abs-float2.html"><span>unpack</span><wbr><span>Abs</span><wbr><span><span>Float2</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-866555145%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="unpack-abs-float2.html"><span class="token function">unpackAbsFloat2</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Unpacks the second absolute Float value in <a href="pack-floats.html">packFloats</a> from its returned Long.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-339298338%2FFunctions%2F-2049789848" anchor-label="unpackFloat1" id="-339298338%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="unpack-float1.html"><span>unpack</span><wbr><span><span>Float1</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-339298338%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="unpack-float1.html"><span class="token function">unpackFloat1</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Unpacks the first Float value in <a href="pack-floats.html">packFloats</a> from its returned Long.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-9532577%2FFunctions%2F-2049789848" anchor-label="unpackFloat2" id="-9532577%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="unpack-float2.html"><span>unpack</span><wbr><span><span>Float2</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-9532577%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="unpack-float2.html"><span class="token function">unpackFloat2</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a></div><div class="brief "><p class="paragraph">Unpacks the second Float value in <a href="pack-floats.html">packFloats</a> from its returned Long.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="220322155%2FFunctions%2F-2049789848" anchor-label="unpackInt1" id="220322155%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="unpack-int1.html"><span>unpack</span><wbr><span><span>Int1</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="220322155%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="unpack-int1.html"><span class="token function">unpackInt1</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Unpacks the first Int value in <a href="pack-ints.html">packInts</a> from its returned ULong.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="550087916%2FFunctions%2F-2049789848" anchor-label="unpackInt2" id="550087916%2FFunctions%2F-2049789848" data-filterable-set=":ui-util/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="unpack-int2.html"><span>unpack</span><wbr><span><span>Int2</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="550087916%2FFunctions%2F-2049789848"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ui-util/commonMain" data-filterable-set=":ui-util/commonMain" data-active="" data-toggle=":ui-util/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ui-util/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="unpack-int2.html"><span class="token function">unpackInt2</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Unpacks the second Int value in <a href="pack-ints.html">packInts</a> from its returned ULong.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

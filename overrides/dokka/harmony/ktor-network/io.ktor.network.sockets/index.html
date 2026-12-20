@@ -1,0 +1,736 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>io.ktor.network.sockets</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ktor-network/commonMain">common</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":ktor-network/nonJvmMain">nonJvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ktor-network/commonMain" data-filter=":ktor-network/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":ktor-network/nonJvmMain" data-filter=":ktor-network/nonJvmMain">
+                                <span class="checkbox--icon"></span>
+                                nonJvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="io.ktor:ktor-network::io.ktor.network.sockets////PointingToDeclaration//2103628780">
+  <div class="breadcrumbs"><a href="../index.html">io.ktor:ktor-network</a><span class="delimiter">/</span><span class="current">io.ktor.network.sockets</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button><button class="section-tab" data-togglable="PROPERTY,EXTENSION_PROPERTY">Properties</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="1164544984%2FClasslikes%2F596625932" anchor-label="ABoundSocket" id="1164544984%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-a-bound-socket/index.html"><span>ABound</span><wbr><span><span>Socket</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1164544984%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-a-bound-socket/index.html">ABoundSocket</a></div><div class="brief "><p class="paragraph">Represents a bound socket</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1265880346%2FClasslikes%2F596625932" anchor-label="Acceptable" id="-1265880346%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-acceptable/index.html"><span><span>Acceptable</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1265880346%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-acceptable/index.html">Acceptable</a><span class="token operator">&lt;</span><span class="token keyword">out </span><a href="-acceptable/index.html">S</a><span class="token operator"> : </span><a href="-a-socket/index.html">ASocket</a><span class="token operator">&gt;</span> : <a href="-a-socket/index.html">ASocket</a></div><div class="brief "><p class="paragraph">Represents a socket source, for example server socket</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-23653139%2FClasslikes%2F596625932" anchor-label="AConnectedSocket" id="-23653139%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-a-connected-socket/index.html"><span>AConnected</span><wbr><span><span>Socket</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-23653139%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-a-connected-socket/index.html">AConnectedSocket</a></div><div class="brief "><p class="paragraph">Represent a connected socket</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1303414743%2FClasslikes%2F596625932" anchor-label="AReadable" id="-1303414743%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-a-readable/index.html"><span><span>AReadable</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1303414743%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-a-readable/index.html">AReadable</a></div><div class="brief "><p class="paragraph">Represent a readable socket</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-466857978%2FClasslikes%2F596625932" anchor-label="ASocket" id="-466857978%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-a-socket/index.html"><span><span>ASocket</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-466857978%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-a-socket/index.html">ASocket</a> : <a href="../../ktor-io/io.ktor.utils.io.core/-closeable/index.html">Closeable</a>, <a href="../../kotlinx-coroutines-core/kotlinx.coroutines/-disposable-handle/index.html">DisposableHandle</a></div><div class="brief "><p class="paragraph">Base type for all async sockets</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1005953415%2FClasslikes%2F596625932" anchor-label="AWritable" id="-1005953415%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-a-writable/index.html"><span><span>AWritable</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1005953415%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-a-writable/index.html">AWritable</a></div><div class="brief "><p class="paragraph">Represents a writable socket</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1475997320%2FClasslikes%2F596625932" anchor-label="BoundDatagramSocket" id="1475997320%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-bound-datagram-socket/index.html"><span>Bound</span><wbr><span>Datagram</span><wbr><span><span>Socket</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1475997320%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-bound-datagram-socket/index.html">BoundDatagramSocket</a> : <a href="-a-socket/index.html">ASocket</a>, <a href="-a-bound-socket/index.html">ABoundSocket</a>, <a href="-datagram-read-write-channel/index.html">DatagramReadWriteChannel</a></div><div class="brief "><p class="paragraph">Represents a bound datagram socket</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2012092463%2FClasslikes%2F596625932" anchor-label="Configurable" id="2012092463%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-configurable/index.html"><span><span>Configurable</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2012092463%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-configurable/index.html">Configurable</a><span class="token operator">&lt;</span><span class="token keyword">out </span><a href="-configurable/index.html">T</a><span class="token operator"> : </span><a href="-configurable/index.html">Configurable</a><span class="token operator">&lt;</span><a href="-configurable/index.html">T</a><span class="token punctuation">, </span><a href="-configurable/index.html">Options</a><span class="token operator">&gt;</span><span class="token punctuation">, </span><a href="-configurable/index.html">Options</a><span class="token operator"> : </span><a href="-socket-options/index.html">SocketOptions</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Represent a configurable socket</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1679085027%2FClasslikes%2F596625932" anchor-label="ConnectedDatagramSocket" id="-1679085027%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-connected-datagram-socket/index.html"><span>Connected</span><wbr><span>Datagram</span><wbr><span><span>Socket</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1679085027%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-connected-datagram-socket/index.html">ConnectedDatagramSocket</a> : <a href="-a-socket/index.html">ASocket</a>, <a href="-a-bound-socket/index.html">ABoundSocket</a>, <a href="-a-connected-socket/index.html">AConnectedSocket</a>, <a href="-datagram-read-write-channel/index.html">DatagramReadWriteChannel</a></div><div class="brief "><p class="paragraph">Represents a connected datagram socket.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="58097130%2FClasslikes%2F596625932" anchor-label="Connection" id="58097130%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-connection/index.html"><span><span>Connection</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="58097130%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-connection/index.html">Connection</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>socket<span class="token operator">: </span><a href="-socket/index.html">Socket</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>input<span class="token operator">: </span><a href="../../ktor-io/io.ktor.utils.io/-byte-read-channel/index.html">ByteReadChannel</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>output<span class="token operator">: </span><a href="../../ktor-io/io.ktor.utils.io/-byte-write-channel/index.html">ByteWriteChannel</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Represents a connected socket with its input and output</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="958844647%2FClasslikes%2F596625932" anchor-label="Datagram" id="958844647%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-datagram/index.html"><span><span>Datagram</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="958844647%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-datagram/index.html">Datagram</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>packet<span class="token operator">: </span><a href="../../kotlinx-io-core/kotlinx.io/-source/index.html">Source</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>address<span class="token operator">: </span><a href="-socket-address/index.html">SocketAddress</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">UDP datagram with <a href="-datagram/packet.html">packet</a> content targeted to <a href="-datagram/address.html">address</a></p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1870661102%2FClasslikes%2F596625932" anchor-label="DatagramReadChannel" id="1870661102%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-datagram-read-channel/index.html"><span>Datagram</span><wbr><span>Read</span><wbr><span><span>Channel</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1870661102%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-datagram-read-channel/index.html">DatagramReadChannel</a></div><div class="brief "><p class="paragraph">A channel for receiving datagrams</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-826074323%2FClasslikes%2F596625932" anchor-label="DatagramReadWriteChannel" id="-826074323%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-datagram-read-write-channel/index.html"><span>Datagram</span><wbr><span>Read</span><wbr><span>Write</span><wbr><span><span>Channel</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-826074323%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-datagram-read-write-channel/index.html">DatagramReadWriteChannel</a> : <a href="-datagram-read-channel/index.html">DatagramReadChannel</a>, <a href="-datagram-write-channel/index.html">DatagramWriteChannel</a></div><div class="brief "><p class="paragraph">A channel for sending and receiving datagrams</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="945895971%2FClasslikes%2F596625932" anchor-label="DatagramWriteChannel" id="945895971%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-datagram-write-channel/index.html"><span>Datagram</span><wbr><span>Write</span><wbr><span><span>Channel</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="945895971%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-datagram-write-channel/index.html">DatagramWriteChannel</a></div><div class="brief "><p class="paragraph">A channel for sending datagrams</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="674991437%2FClasslikes%2F2103628780" anchor-label="InetSocketAddress" id="674991437%2FClasslikes%2F2103628780" data-filterable-set=":ktor-network/commonMain,:ktor-network/nonJvmMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain,:ktor-network/nonJvmMain" data-filterable-set=":ktor-network/commonMain,:ktor-network/nonJvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-inet-socket-address/index.html"><span>Inet</span><wbr><span>Socket</span><wbr><span><span>Address</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="674991437%2FClasslikes%2F2103628780"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ktor-network/nonJvmMain" data-filterable-set=":ktor-network/nonJvmMain" data-toggle=":ktor-network/nonJvmMain">nonJvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">class </span><a href="-inet-socket-address/index.html">InetSocketAddress</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">hostname<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">port<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span> : <a href="-socket-address/index.html">SocketAddress</a></div></div><div class="content sourceset-dependent-content" data-togglable=":ktor-network/nonJvmMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">class </span><a href="-inet-socket-address/index.html">InetSocketAddress</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>hostname<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>port<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span> : <a href="-socket-address/index.html">SocketAddress</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="399747710%2FClasslikes%2F596625932" anchor-label="ReadWriteSocket" id="399747710%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-read-write-socket/index.html"><span>Read</span><wbr><span>Write</span><wbr><span><span>Socket</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="399747710%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-read-write-socket/index.html">ReadWriteSocket</a> : <a href="-a-socket/index.html">ASocket</a>, <a href="-a-readable/index.html">AReadable</a>, <a href="-a-writable/index.html">AWritable</a></div><div class="brief "><p class="paragraph">Represents both readable and writable socket</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="59966834%2FClasslikes%2F596625932" anchor-label="ServerSocket" id="59966834%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-server-socket/index.html"><span>Server</span><wbr><span><span>Socket</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="59966834%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-server-socket/index.html">ServerSocket</a> : <a href="-a-socket/index.html">ASocket</a>, <a href="-a-bound-socket/index.html">ABoundSocket</a>, <a href="-acceptable/index.html">Acceptable</a><span class="token operator">&lt;</span><a href="-socket/index.html">Socket</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Represents a server-bound socket ready for accepting connections</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1421589899%2FClasslikes%2F596625932" anchor-label="Socket" id="-1421589899%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-socket/index.html"><span><span>Socket</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1421589899%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-socket/index.html">Socket</a> : <a href="-read-write-socket/index.html">ReadWriteSocket</a>, <a href="-a-bound-socket/index.html">ABoundSocket</a>, <a href="-a-connected-socket/index.html">AConnectedSocket</a>, <a href="../../kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-scope/index.html">CoroutineScope</a></div><div class="brief "><p class="paragraph">Represents a connected socket</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1582749721%2FClasslikes%2F2103628780" anchor-label="SocketAddress" id="1582749721%2FClasslikes%2F2103628780" data-filterable-set=":ktor-network/commonMain,:ktor-network/nonJvmMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain,:ktor-network/nonJvmMain" data-filterable-set=":ktor-network/commonMain,:ktor-network/nonJvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-socket-address/index.html"><span>Socket</span><wbr><span><span>Address</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1582749721%2FClasslikes%2F2103628780"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ktor-network/nonJvmMain" data-filterable-set=":ktor-network/nonJvmMain" data-toggle=":ktor-network/nonJvmMain">nonJvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">sealed </span><span class="token keyword">class </span><a href="-socket-address/index.html">SocketAddress</a></div><div class="brief "><p class="paragraph">Represents a socket address abstraction.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":ktor-network/nonJvmMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">sealed </span><span class="token keyword">class </span><a href="-socket-address/index.html">SocketAddress</a></div><div class="brief "><p class="paragraph">Represents a socket address abstraction.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1080237650%2FClasslikes%2F596625932" anchor-label="SocketBuilder" id="1080237650%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-socket-builder/index.html"><span>Socket</span><wbr><span><span>Builder</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1080237650%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-socket-builder/index.html">SocketBuilder</a> : <a href="-configurable/index.html">Configurable</a><span class="token operator">&lt;</span><a href="-socket-builder/index.html">SocketBuilder</a><span class="token punctuation">, </span><a href="-socket-options/index.html">SocketOptions</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">Socket builder</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1401659217%2FClasslikes%2F596625932" anchor-label="SocketOptions" id="-1401659217%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-socket-options/index.html"><span>Socket</span><wbr><span><span>Options</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1401659217%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">class </span><a href="-socket-options/index.html">SocketOptions</a></div><div class="brief "><p class="paragraph">Socket options builder</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-889920985%2FClasslikes%2F2103628780" anchor-label="SocketTimeoutException" id="-889920985%2FClasslikes%2F2103628780" data-filterable-set=":ktor-network/commonMain,:ktor-network/nonJvmMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain,:ktor-network/nonJvmMain" data-filterable-set=":ktor-network/commonMain,:ktor-network/nonJvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-socket-timeout-exception/index.html"><span>Socket</span><wbr><span>Timeout</span><wbr><span><span>Exception</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-889920985%2FClasslikes%2F2103628780"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ktor-network/nonJvmMain" data-filterable-set=":ktor-network/nonJvmMain" data-toggle=":ktor-network/nonJvmMain">nonJvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">class </span><a href="-socket-timeout-exception/index.html">SocketTimeoutException</a> : <a href="../../kotlinx-io-core/kotlinx.io/-i-o-exception/index.html">IOException</a></div></div><div class="content sourceset-dependent-content" data-togglable=":ktor-network/nonJvmMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">class </span><a href="-socket-timeout-exception/index.html">SocketTimeoutException</a> : <a href="../../kotlinx-io-core/kotlinx.io/-i-o-exception/index.html">IOException</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1961557663%2FClasslikes%2F596625932" anchor-label="TcpSocketBuilder" id="-1961557663%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-tcp-socket-builder/index.html"><span>Tcp</span><wbr><span>Socket</span><wbr><span><span>Builder</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1961557663%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-tcp-socket-builder/index.html">TcpSocketBuilder</a> : <a href="-configurable/index.html">Configurable</a><span class="token operator">&lt;</span><a href="-tcp-socket-builder/index.html">TcpSocketBuilder</a><span class="token punctuation">, </span><a href="-socket-options/-peer-socket-options/index.html">SocketOptions.PeerSocketOptions</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">TCP socket builder</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1260434358%2FClasslikes%2F596625932" anchor-label="TypeOfService" id="1260434358%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-type-of-service/index.html"><span>Type</span><wbr><span>Of</span><wbr><span><span>Service</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1260434358%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-inline/index.html"><span class="token annotation builtin">JvmInline</span></a></div></div><span class="token keyword">value </span><span class="token keyword">class </span><a href="-type-of-service/index.html">TypeOfService</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-u-byte/index.html">UByte</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">An inline class to hold a IP ToS value</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1794513217%2FClasslikes%2F596625932" anchor-label="UDPSocketBuilder" id="1794513217%2FClasslikes%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-u-d-p-socket-builder/index.html"><span>UDPSocket</span><wbr><span><span>Builder</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1794513217%2FClasslikes%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-u-d-p-socket-builder/index.html">UDPSocketBuilder</a> : <a href="-configurable/index.html">Configurable</a><span class="token operator">&lt;</span><a href="-u-d-p-socket-builder/index.html">UDPSocketBuilder</a><span class="token punctuation">, </span><a href="-socket-options/-u-d-p-socket-options/index.html">SocketOptions.UDPSocketOptions</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">UDP socket builder</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="24488769%2FClasslikes%2F2103628780" anchor-label="UnixSocketAddress" id="24488769%2FClasslikes%2F2103628780" data-filterable-set=":ktor-network/commonMain,:ktor-network/nonJvmMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain,:ktor-network/nonJvmMain" data-filterable-set=":ktor-network/commonMain,:ktor-network/nonJvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-unix-socket-address/index.html"><span>Unix</span><wbr><span>Socket</span><wbr><span><span>Address</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="24488769%2FClasslikes%2F2103628780"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":ktor-network/nonJvmMain" data-filterable-set=":ktor-network/nonJvmMain" data-toggle=":ktor-network/nonJvmMain">nonJvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">class </span><a href="-unix-socket-address/index.html">UnixSocketAddress</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">path<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-socket-address/index.html">SocketAddress</a></div></div><div class="content sourceset-dependent-content" data-togglable=":ktor-network/nonJvmMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">class </span><a href="-unix-socket-address/index.html">UnixSocketAddress</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>path<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="-socket-address/index.html">SocketAddress</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="EXTENSION_PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="985804615%2FProperties%2F596625932" anchor-label="isClosed" id="985804615%2FProperties%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-closed.html"><span>is</span><wbr><span><span>Closed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="985804615%2FProperties%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-a-socket/index.html">ASocket</a><span class="token punctuation">.</span><a href="is-closed.html">isClosed</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Check if the socket is closed</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1567393364%2FProperties%2F596625932" anchor-label="port" id="1567393364%2FProperties%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="port.html"><span><span>port</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1567393364%2FProperties%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="-server-socket/index.html">ServerSocket</a><span class="token punctuation">.</span><a href="port.html">port</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">The port number of the current server.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-1999813738%2FFunctions%2F596625932" anchor-label="aSocket" id="-1999813738%2FFunctions%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="a-socket.html"><span>a</span><wbr><span><span>Socket</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1999813738%2FFunctions%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="a-socket.html"><span class="token function">aSocket</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">selector<span class="token operator">: </span><a href="../io.ktor.network.selector/-selector-manager/index.html">SelectorManager</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-socket-builder/index.html">SocketBuilder</a></div><div class="brief "><p class="paragraph">Start building a socket</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-166521113%2FFunctions%2F596625932" anchor-label="awaitClosed" id="-166521113%2FFunctions%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="await-closed.html"><span>await</span><wbr><span><span>Closed</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-166521113%2FFunctions%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="-a-socket/index.html">ASocket</a><span class="token punctuation">.</span><a href="await-closed.html"><span class="token function">awaitClosed</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Await until socket close</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-114733132%2FFunctions%2F596625932" anchor-label="connection" id="-114733132%2FFunctions%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="connection.html"><span><span>connection</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-114733132%2FFunctions%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-socket/index.html">Socket</a><span class="token punctuation">.</span><a href="connection.html"><span class="token function">connection</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-connection/index.html">Connection</a></div><div class="brief "><p class="paragraph">Opens socket input and output channels and returns connection object</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1912068645%2FFunctions%2F596625932" anchor-label="openReadChannel" id="1912068645%2FFunctions%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="open-read-channel.html"><span>open</span><wbr><span>Read</span><wbr><span><span>Channel</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1912068645%2FFunctions%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-a-readable/index.html">AReadable</a><span class="token punctuation">.</span><a href="open-read-channel.html"><span class="token function">openReadChannel</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ktor-io/io.ktor.utils.io/-byte-read-channel/index.html">ByteReadChannel</a></div><div class="brief "><p class="paragraph">Open a read channel, could be done only once</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="29638033%2FFunctions%2F596625932" anchor-label="openWriteChannel" id="29638033%2FFunctions%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="open-write-channel.html"><span>open</span><wbr><span>Write</span><wbr><span><span>Channel</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="29638033%2FFunctions%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-a-writable/index.html">AWritable</a><span class="token punctuation">.</span><a href="open-write-channel.html"><span class="token function">openWriteChannel</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">autoFlush<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../ktor-io/io.ktor.utils.io/-byte-write-channel/index.html">ByteWriteChannel</a></div><div class="brief "><p class="paragraph">Open a write channel, could be opened only once</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2110137695%2FFunctions%2F596625932" anchor-label="port" id="2110137695%2FFunctions%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="port.html"><span><span>port</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2110137695%2FFunctions%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-socket-address/index.html">SocketAddress</a><span class="token punctuation">.</span><a href="port.html"><span class="token function">port</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Retrieves the port number associated with this socket address.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2144325243%2FFunctions%2F596625932" anchor-label="tcpNoDelay" id="-2144325243%2FFunctions%2F596625932" data-filterable-set=":ktor-network/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="tcp-no-delay.html"><span>tcp</span><wbr><span>No</span><wbr><span><span>Delay</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2144325243%2FFunctions%2F596625932"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":ktor-network/commonMain" data-filterable-set=":ktor-network/commonMain" data-active="" data-toggle=":ktor-network/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":ktor-network/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="tcp-no-delay.html">T</a><span class="token operator"> : </span><a href="-configurable/index.html">Configurable</a><span class="token operator">&lt;</span><a href="tcp-no-delay.html">T</a><span class="token punctuation">, </span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token operator">&gt; </span><a href="tcp-no-delay.html">T</a><span class="token punctuation">.</span><a href="tcp-no-delay.html"><span class="token function"><strike>tcpNoDelay</strike></span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="tcp-no-delay.html">T</a></div><div class="brief "><p class="paragraph">Set TCP_NODELAY socket option to disable the Nagle algorithm.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

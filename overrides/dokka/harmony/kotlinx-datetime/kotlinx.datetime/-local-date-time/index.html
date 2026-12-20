@@ -1,0 +1,488 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>LocalDateTime</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":kotlinx-datetime/commonKotlinMain">commonKotlin</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":kotlinx-datetime/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kotlinx-datetime/commonKotlinMain" data-filter=":kotlinx-datetime/commonKotlinMain">
+                                <span class="checkbox--icon"></span>
+                                commonKotlin
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kotlinx-datetime/commonMain" data-filter=":kotlinx-datetime/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.kotlinx:kotlinx-datetime::kotlinx.datetime/LocalDateTime///PointingToDeclaration//-205613900">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.kotlinx:kotlinx-datetime</a><span class="delimiter">/</span><a href="../index.html">kotlinx.datetime</a><span class="delimiter">/</span><span class="current">LocalDateTime</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Local</span><wbr><span>Date</span><wbr><span><span>Time</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain" data-active="" data-toggle=":kotlinx-datetime/commonKotlinMain">commonKotlin</button><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":kotlinx-datetime/commonKotlinMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../kotlinx-serialization-core/kotlinx.serialization/-serializable/index.html"><span class="token annotation builtin">Serializable</span></a><span class="token punctuation">(</span><span>with<span class="token operator"> = </span><a href="../../../kotlinx-datetime/kotlinx.datetime.serializers/-local-date-time-serializer/index.html">LocalDateTimeSerializer::class</a></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">actual </span><span class="token keyword">class </span><a href="index.html">LocalDateTime</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>date<span class="token operator">: </span><a href="../-local-date/index.html">LocalDate</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>time<span class="token operator">: </span><a href="../-local-time/index.html">LocalTime</a></span></span><span class="token punctuation">)</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-comparable/index.html">Comparable</a><span class="token operator">&lt;</span><a href="index.html">LocalDateTime</a><span class="token operator">&gt; </span></div><p class="paragraph">The representation of a specific civil date and time without a reference to a particular time zone.</p><p class="paragraph">This class does not describe specific <em>moments in time</em>. For that, use <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a> values instead. Instead, you can think of its instances as clock readings, which can be observed in a particular time zone. For example, <code class="lang-kotlin">2020-08-30T18:43</code> is not a <em>moment in time</em> since someone in Berlin and Tokyo would witness this on their clocks at different times, but it is a <a href="index.html">LocalDateTime</a>.</p><p class="paragraph">The main purpose of this class is to provide human-readable representations of <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a> values, to transfer them as data, or to define future planned events that will have the same local datetime even if the time zone rules change. In all other cases, when a specific time zone is known, it is recommended to use <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a> instead.</p><h3 class="">Arithmetic operations</h3><p class="paragraph">The arithmetic on <a href="index.html">LocalDateTime</a> values is not provided since it may give misleading results without accounting for time zone transitions.</p><p class="paragraph">For example, in Berlin, naively adding one day to <code class="lang-kotlin">2021-03-27T02:16:20</code> without accounting for the time zone would result in <code class="lang-kotlin">2021-03-28T02:16:20</code>. However, the resulting local datetime cannot be observed in that time zone because the clocks moved forward from <code class="lang-kotlin">02:00</code> to <code class="lang-kotlin">03:00</code> on that day. This is known as a "time gap" or a "spring forward" transition.</p><p class="paragraph">Similarly, the local datetime <code class="lang-kotlin">2021-10-31T02:16:20</code> is ambiguous, because the clocks moved back from <code class="lang-kotlin">03:00</code> to <code class="lang-kotlin">02:00</code>. This is known as a "time overlap" or a "fall back" transition.</p><p class="paragraph">For these reasons, using <a href="index.html">LocalDateTime</a> as an input to arithmetic operations is discouraged.</p><p class="paragraph">When only the date component is needed, without the time, use <a href="../-local-date/index.html">LocalDate</a> instead. It provides well-defined date arithmetic.</p><p class="paragraph">If the time component must be taken into account, <a href="index.html">LocalDateTime</a> should be converted to <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a> using a specific time zone, and the arithmetic on <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a> should be used.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val timeZone = TimeZone.of("Europe/Berlin")<br>val localDateTime = LocalDateTime(2021, 3, 27, 2, 16, 20)<br>val instant = localDateTime.toInstant(timeZone)<br><br>val instantOneDayLater = instant.plus(1, DateTimeUnit.DAY, timeZone)<br>val localDateTimeOneDayLater = instantOneDayLater.toLocalDateTime(timeZone)<br>// 2021-03-28T03:16:20, as 02:16:20 that day is in a time gap<br><br>val instantTwoDaysLater = instant.plus(2, DateTimeUnit.DAY, timeZone)<br>val localDateTimeTwoDaysLater = instantTwoDaysLater.toLocalDateTime(timeZone)<br>// 2021-03-29T02:16:20</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h3 class="">Platform specifics</h3><p class="paragraph">The range of supported years is unspecified, but at least is enough to represent dates of all instants between Instant.DISTANT_PAST and Instant.DISTANT_FUTURE.</p><p class="paragraph">On the JVM, there are <code class="lang-kotlin">LocalDateTime.toJavaLocalDateTime()</code> and <code class="lang-kotlin">java.time.LocalDateTime.toKotlinLocalDateTime()</code> extension functions to convert between <code class="lang-kotlin">kotlinx.datetime</code> and <code class="lang-kotlin">java.time</code> objects used for the same purpose. Similarly, on the Darwin platforms, there is a <code class="lang-kotlin">LocalDateTime.toNSDateComponents()</code> extension function.</p><h3 class="">Construction, serialization, and deserialization</h3><p class="paragraph"><strong>Pitfall</strong>: since <a href="index.html">LocalDateTime</a> is always constructed without specifying the time zone, it cannot validate whether the given date and time components are valid in the implied time zone. For example, <code class="lang-kotlin">2021-03-28T02:16:20</code> is invalid in Berlin, as it falls into a time gap, but nothing prevents one from constructing such a <a href="index.html">LocalDateTime</a>. Before using a <a href="index.html">LocalDateTime</a> constructed using any API, please ensure that the result is valid in the implied time zone. The recommended pattern is to convert a <a href="index.html">LocalDateTime</a> to <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a> as soon as possible (see <a href="../to-instant.html">LocalDateTime.toInstant</a>) and work with <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a> values instead.</p><p class="paragraph"><a href="index.html">LocalDateTime</a> can be constructed directly from its components, <a href="../-local-date/index.html">LocalDate</a> and <a href="../-local-time/index.html">LocalTime</a>, using the constructor. See sample 1.</p><p class="paragraph">A non-throwing version of the constructor is the <a href="-companion/or-null.html">orNull</a> function.</p><p class="paragraph">Some additional constructors that directly accept the values from date and time fields are provided for convenience. See sample 2.</p><p class="paragraph"><a href="-companion/parse.html">parse</a>, <a href="../parse-or-null.html">parseOrNull</a>, and <a href="to-string.html">toString</a> methods can be used to obtain a <a href="index.html">LocalDateTime</a> from and convert it to a string in the ISO 8601 extended format (for example, <code class="lang-kotlin">2023-01-02T22:35:01</code>). See sample 3.</p><p class="paragraph"><a href="-companion/parse.html">parse</a>, <a href="../parse-or-null.html">parseOrNull</a>, and <a href="../format.html">LocalDateTime.format</a> all support custom formats created with <a href="-companion/-format.html">Format</a> or defined in <a href="-formats/index.html">Formats</a>. See sample 4.</p><p class="paragraph">Additionally, there are several <code class="lang-kotlin">kotlinx-serialization</code> serializers for <a href="index.html">LocalDateTime</a>:</p><ul><li><p class="paragraph">The default serializer, delegating to <a href="to-string.html">toString</a> and <a href="-companion/parse.html">parse</a>.</p></li><li><p class="paragraph"><a href="../../kotlinx.datetime.serializers/-local-date-time-iso8601-serializer/index.html">LocalDateTimeIso8601Serializer</a> for the ISO 8601 extended format.</p></li><li><p class="paragraph"><a href="../../kotlinx.datetime.serializers/-local-date-time-component-serializer/index.html">LocalDateTimeComponentSerializer</a> for an object with components.</p></li></ul><h4 class="tableheader">See also</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-local-date/index.html"><span>Local</span><wbr><span><span>Date</span></span></a></div></span></div><div><div class="title"><p class="paragraph">for only the date part of the datetime value.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-local-time/index.html"><span>Local</span><wbr><span><span>Time</span></span></a></div></span></div><div><div class="title"><p class="paragraph">for only the time part of the datetime value.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html"><span><span>Instant</span></span></a></div></span></div><div><div class="title"><p class="paragraph">for the representation of a specific moment in time independent of a time zone.</p></div></div></div></div></div><h4 class="">Samples</h4>kotlinx.datetime.test.samples.LocalDateTimeSamples.fromDateAndTimekotlinx.datetime.test.samples.LocalDateTimeSamples.alternativeConstructionkotlinx.datetime.test.samples.LocalDateTimeSamples.simpleParsingAndFormattingkotlinx.datetime.test.samples.LocalDateTimeSamples.customFormat</div><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../kotlinx-serialization-core/kotlinx.serialization/-serializable/index.html"><span class="token annotation builtin">Serializable</span></a><span class="token punctuation">(</span><span>with<span class="token operator"> = </span><a href="../../../kotlinx-datetime/kotlinx.datetime.serializers/-local-date-time-serializer/index.html">LocalDateTimeSerializer::class</a></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">expect </span><span class="token keyword">class </span><a href="index.html">LocalDateTime</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">date<span class="token operator">: </span><a href="../-local-date/index.html">LocalDate</a><span class="token punctuation">, </span></span><span class="parameter ">time<span class="token operator">: </span><a href="../-local-time/index.html">LocalTime</a></span></span><span class="token punctuation">)</span> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-comparable/index.html">Comparable</a><span class="token operator">&lt;</span><a href="index.html">LocalDateTime</a><span class="token operator">&gt; </span></div><p class="paragraph">The representation of a specific civil date and time without a reference to a particular time zone.</p><p class="paragraph">This class does not describe specific <em>moments in time</em>. For that, use <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a> values instead. Instead, you can think of its instances as clock readings, which can be observed in a particular time zone. For example, <code class="lang-kotlin">2020-08-30T18:43</code> is not a <em>moment in time</em> since someone in Berlin and Tokyo would witness this on their clocks at different times, but it is a <a href="index.html">LocalDateTime</a>.</p><p class="paragraph">The main purpose of this class is to provide human-readable representations of <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a> values, to transfer them as data, or to define future planned events that will have the same local datetime even if the time zone rules change. In all other cases, when a specific time zone is known, it is recommended to use <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a> instead.</p><h3 class="">Arithmetic operations</h3><p class="paragraph">The arithmetic on <a href="index.html">LocalDateTime</a> values is not provided since it may give misleading results without accounting for time zone transitions.</p><p class="paragraph">For example, in Berlin, naively adding one day to <code class="lang-kotlin">2021-03-27T02:16:20</code> without accounting for the time zone would result in <code class="lang-kotlin">2021-03-28T02:16:20</code>. However, the resulting local datetime cannot be observed in that time zone because the clocks moved forward from <code class="lang-kotlin">02:00</code> to <code class="lang-kotlin">03:00</code> on that day. This is known as a "time gap" or a "spring forward" transition.</p><p class="paragraph">Similarly, the local datetime <code class="lang-kotlin">2021-10-31T02:16:20</code> is ambiguous, because the clocks moved back from <code class="lang-kotlin">03:00</code> to <code class="lang-kotlin">02:00</code>. This is known as a "time overlap" or a "fall back" transition.</p><p class="paragraph">For these reasons, using <a href="index.html">LocalDateTime</a> as an input to arithmetic operations is discouraged.</p><p class="paragraph">When only the date component is needed, without the time, use <a href="../-local-date/index.html">LocalDate</a> instead. It provides well-defined date arithmetic.</p><p class="paragraph">If the time component must be taken into account, <a href="index.html">LocalDateTime</a> should be converted to <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a> using a specific time zone, and the arithmetic on <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a> should be used.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val timeZone = TimeZone.of("Europe/Berlin")<br>val localDateTime = LocalDateTime(2021, 3, 27, 2, 16, 20)<br>val instant = localDateTime.toInstant(timeZone)<br><br>val instantOneDayLater = instant.plus(1, DateTimeUnit.DAY, timeZone)<br>val localDateTimeOneDayLater = instantOneDayLater.toLocalDateTime(timeZone)<br>// 2021-03-28T03:16:20, as 02:16:20 that day is in a time gap<br><br>val instantTwoDaysLater = instant.plus(2, DateTimeUnit.DAY, timeZone)<br>val localDateTimeTwoDaysLater = instantTwoDaysLater.toLocalDateTime(timeZone)<br>// 2021-03-29T02:16:20</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><h3 class="">Platform specifics</h3><p class="paragraph">The range of supported years is unspecified, but at least is enough to represent dates of all instants between Instant.DISTANT_PAST and Instant.DISTANT_FUTURE.</p><p class="paragraph">On the JVM, there are <code class="lang-kotlin">LocalDateTime.toJavaLocalDateTime()</code> and <code class="lang-kotlin">java.time.LocalDateTime.toKotlinLocalDateTime()</code> extension functions to convert between <code class="lang-kotlin">kotlinx.datetime</code> and <code class="lang-kotlin">java.time</code> objects used for the same purpose. Similarly, on the Darwin platforms, there is a <code class="lang-kotlin">LocalDateTime.toNSDateComponents()</code> extension function.</p><h3 class="">Construction, serialization, and deserialization</h3><p class="paragraph"><strong>Pitfall</strong>: since <a href="index.html">LocalDateTime</a> is always constructed without specifying the time zone, it cannot validate whether the given date and time components are valid in the implied time zone. For example, <code class="lang-kotlin">2021-03-28T02:16:20</code> is invalid in Berlin, as it falls into a time gap, but nothing prevents one from constructing such a <a href="index.html">LocalDateTime</a>. Before using a <a href="index.html">LocalDateTime</a> constructed using any API, please ensure that the result is valid in the implied time zone. The recommended pattern is to convert a <a href="index.html">LocalDateTime</a> to <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a> as soon as possible (see <a href="../to-instant.html">LocalDateTime.toInstant</a>) and work with <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a> values instead.</p><p class="paragraph"><a href="index.html">LocalDateTime</a> can be constructed directly from its components, <a href="../-local-date/index.html">LocalDate</a> and <a href="../-local-time/index.html">LocalTime</a>, using the constructor. See sample 1.</p><p class="paragraph">A non-throwing version of the constructor is the <a href="-companion/or-null.html">orNull</a> function.</p><p class="paragraph">Some additional constructors that directly accept the values from date and time fields are provided for convenience. See sample 2.</p><p class="paragraph"><a href="-companion/parse.html">parse</a>, <a href="../parse-or-null.html">parseOrNull</a>, and <a href="to-string.html">toString</a> methods can be used to obtain a <a href="index.html">LocalDateTime</a> from and convert it to a string in the ISO 8601 extended format (for example, <code class="lang-kotlin">2023-01-02T22:35:01</code>). See sample 3.</p><p class="paragraph"><a href="-companion/parse.html">parse</a>, <a href="../parse-or-null.html">parseOrNull</a>, and <a href="../format.html">LocalDateTime.format</a> all support custom formats created with <a href="-companion/-format.html">Format</a> or defined in <a href="-formats/index.html">Formats</a>. See sample 4.</p><p class="paragraph">Additionally, there are several <code class="lang-kotlin">kotlinx-serialization</code> serializers for <a href="index.html">LocalDateTime</a>:</p><ul><li><p class="paragraph">The default serializer, delegating to <a href="to-string.html">toString</a> and <a href="-companion/parse.html">parse</a>.</p></li><li><p class="paragraph"><a href="../../kotlinx.datetime.serializers/-local-date-time-iso8601-serializer/index.html">LocalDateTimeIso8601Serializer</a> for the ISO 8601 extended format.</p></li><li><p class="paragraph"><a href="../../kotlinx.datetime.serializers/-local-date-time-component-serializer/index.html">LocalDateTimeComponentSerializer</a> for an object with components.</p></li></ul><h4 class="tableheader">See also</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-local-date/index.html"><span>Local</span><wbr><span><span>Date</span></span></a></div></span></div><div><div class="title"><p class="paragraph">for only the date part of the datetime value.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../-local-time/index.html"><span>Local</span><wbr><span><span>Time</span></span></a></div></span></div><div><div class="title"><p class="paragraph">for only the time part of the datetime value.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html"><span><span>Instant</span></span></a></div></span></div><div><div class="title"><p class="paragraph">for the representation of a specific moment in time independent of a time zone.</p></div></div></div></div></div><h4 class="">Samples</h4>kotlinx.datetime.test.samples.LocalDateTimeSamples.fromDateAndTimekotlinx.datetime.test.samples.LocalDateTimeSamples.alternativeConstructionkotlinx.datetime.test.samples.LocalDateTimeSamples.simpleParsingAndFormattingkotlinx.datetime.test.samples.LocalDateTimeSamples.customFormat</div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="tableheader">Constructors</h2>
+        <div class="table"><a data-name="761535365%2FConstructors%2F-205613900" anchor-label="LocalDateTime" id="761535365%2FConstructors%2F-205613900" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-local-date-time.html"><span>Local</span><wbr><span>Date</span><wbr><span><span>Time</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="761535365%2FConstructors%2F-205613900"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain" data-active="" data-toggle=":kotlinx-datetime/commonKotlinMain">commonKotlin</button><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":kotlinx-datetime/commonKotlinMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">year<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">month<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">day<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">hour<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">minute<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">second<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">nanosecond<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Constructs a <a href="index.html">LocalDateTime</a> instance from the given date and time components.</p></div><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">year<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">month<span class="token operator">: </span><a href="../-month/index.html">Month</a><span class="token punctuation">, </span></span><span class="parameter ">day<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">hour<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">minute<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">second<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">nanosecond<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Constructs a <a href="index.html">LocalDateTime</a> instance from the given date and time components.</p></div><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">date<span class="token operator">: </span><a href="../-local-date/index.html">LocalDate</a><span class="token punctuation">, </span></span><span class="parameter ">time<span class="token operator">: </span><a href="../-local-time/index.html">LocalTime</a></span></span><span class="token punctuation">)</span></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">year<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">month<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">day<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">hour<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">minute<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">second<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter ">nanosecond<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Constructs a <a href="index.html">LocalDateTime</a> instance from the given date and time components.</p></div><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">year<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">month<span class="token operator">: </span><a href="../-month/index.html">Month</a><span class="token punctuation">, </span></span><span class="parameter ">day<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">hour<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">minute<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">second<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter ">nanosecond<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Constructs a <a href="index.html">LocalDateTime</a> instance from the given date and time components.</p></div><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">date<span class="token operator">: </span><a href="../-local-date/index.html">LocalDate</a><span class="token punctuation">, </span></span><span class="parameter ">time<span class="token operator">: </span><a href="../-local-time/index.html">LocalTime</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Constructs a <a href="index.html">LocalDateTime</a> instance by combining the given <a href="-local-date-time.html">date</a> and <a href="-local-date-time.html">time</a> parts.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-1168710614%2FClasslikes%2F-205613900" anchor-label="Companion" id="-1168710614%2FClasslikes%2F-205613900" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-companion/index.html"><span><span>Companion</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1168710614%2FClasslikes%2F-205613900"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain" data-active="" data-toggle=":kotlinx-datetime/commonKotlinMain">commonKotlin</button><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":kotlinx-datetime/commonKotlinMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1028958438%2FClasslikes%2F-205613900" anchor-label="Formats" id="-1028958438%2FClasslikes%2F-205613900" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-formats/index.html"><span><span>Formats</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1028958438%2FClasslikes%2F-205613900"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain" data-active="" data-toggle=":kotlinx-datetime/commonKotlinMain">commonKotlin</button><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":kotlinx-datetime/commonKotlinMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">object </span><a href="-formats/index.html">Formats</a></div><div class="brief "><p class="paragraph">A collection of predefined formats for parsing and formatting <a href="index.html">LocalDateTime</a> values.</p></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">object </span><a href="-formats/index.html">Formats</a></div><div class="brief "><p class="paragraph">A collection of predefined formats for parsing and formatting <a href="index.html">LocalDateTime</a> values.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-859028247%2FProperties%2F-205613900" anchor-label="date" id="-859028247%2FProperties%2F-205613900" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="date.html"><span><span>date</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-859028247%2FProperties%2F-205613900"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain" data-active="" data-toggle=":kotlinx-datetime/commonKotlinMain">commonKotlin</button><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":kotlinx-datetime/commonKotlinMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="date.html">date</a><span class="token operator">: </span><a href="../-local-date/index.html">LocalDate</a></div><div class="brief "><p class="paragraph">Returns the date part of this datetime value.</p></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="date.html">date</a><span class="token operator">: </span><a href="../-local-date/index.html">LocalDate</a></div><div class="brief "><p class="paragraph">Returns the date part of this datetime value.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-324768953%2FProperties%2F-205613900" anchor-label="day" id="-324768953%2FProperties%2F-205613900" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="day.html"><span><span>day</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-324768953%2FProperties%2F-205613900"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain" data-active="" data-toggle=":kotlinx-datetime/commonKotlinMain">commonKotlin</button><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":kotlinx-datetime/commonKotlinMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="day.html">day</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the day-of-month (<code class="lang-kotlin">1..31</code>) component of the <a href="date.html">date</a>.</p></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="day.html">day</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the day-of-month (<code class="lang-kotlin">1..31</code>) component of the <a href="date.html">date</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1205941148%2FProperties%2F-205613900" anchor-label="dayOfWeek" id="1205941148%2FProperties%2F-205613900" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="day-of-week.html"><span>day</span><wbr><span>Of</span><wbr><span><span>Week</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1205941148%2FProperties%2F-205613900"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain" data-active="" data-toggle=":kotlinx-datetime/commonKotlinMain">commonKotlin</button><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":kotlinx-datetime/commonKotlinMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="day-of-week.html">dayOfWeek</a><span class="token operator">: </span><a href="../-day-of-week/index.html">DayOfWeek</a></div><div class="brief "><p class="paragraph">Returns the day-of-week component of the <a href="date.html">date</a>.</p></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="day-of-week.html">dayOfWeek</a><span class="token operator">: </span><a href="../-day-of-week/index.html">DayOfWeek</a></div><div class="brief "><p class="paragraph">Returns the day-of-week component of the <a href="date.html">date</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1037172877%2FProperties%2F-205613900" anchor-label="dayOfYear" id="-1037172877%2FProperties%2F-205613900" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="day-of-year.html"><span>day</span><wbr><span>Of</span><wbr><span><span>Year</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1037172877%2FProperties%2F-205613900"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain" data-active="" data-toggle=":kotlinx-datetime/commonKotlinMain">commonKotlin</button><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":kotlinx-datetime/commonKotlinMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="day-of-year.html">dayOfYear</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the 1-based day-of-year component of the <a href="date.html">date</a>.</p></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="day-of-year.html">dayOfYear</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the 1-based day-of-year component of the <a href="date.html">date</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-288061581%2FProperties%2F-205613900" anchor-label="hour" id="-288061581%2FProperties%2F-205613900" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="hour.html"><span><span>hour</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-288061581%2FProperties%2F-205613900"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain" data-active="" data-toggle=":kotlinx-datetime/commonKotlinMain">commonKotlin</button><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":kotlinx-datetime/commonKotlinMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="hour.html">hour</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the hour-of-day (<code class="lang-kotlin">0..23</code>) <a href="time.html">time</a> component of this datetime value.</p></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="hour.html">hour</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the hour-of-day (<code class="lang-kotlin">0..23</code>) <a href="time.html">time</a> component of this datetime value.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1818726083%2FProperties%2F-205613900" anchor-label="minute" id="1818726083%2FProperties%2F-205613900" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="minute.html"><span><span>minute</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1818726083%2FProperties%2F-205613900"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain" data-active="" data-toggle=":kotlinx-datetime/commonKotlinMain">commonKotlin</button><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":kotlinx-datetime/commonKotlinMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="minute.html">minute</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the minute-of-hour (<code class="lang-kotlin">0..59</code>) <a href="time.html">time</a> component of this datetime value.</p></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="minute.html">minute</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the minute-of-hour (<code class="lang-kotlin">0..59</code>) <a href="time.html">time</a> component of this datetime value.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="353059683%2FProperties%2F-205613900" anchor-label="month" id="353059683%2FProperties%2F-205613900" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="month.html"><span><span>month</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="353059683%2FProperties%2F-205613900"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain" data-active="" data-toggle=":kotlinx-datetime/commonKotlinMain">commonKotlin</button><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":kotlinx-datetime/commonKotlinMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="month.html">month</a><span class="token operator">: </span><a href="../-month/index.html">Month</a></div><div class="brief "><p class="paragraph">Returns the month (<a href="../-month/index.html">Month</a>) component of the <a href="date.html">date</a>.</p></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="month.html">month</a><span class="token operator">: </span><a href="../-month/index.html">Month</a></div><div class="brief "><p class="paragraph">Returns the month (<a href="../-month/index.html">Month</a>) component of the <a href="date.html">date</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1927294511%2FProperties%2F-205613900" anchor-label="nanosecond" id="1927294511%2FProperties%2F-205613900" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="nanosecond.html"><span><span>nanosecond</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1927294511%2FProperties%2F-205613900"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain" data-active="" data-toggle=":kotlinx-datetime/commonKotlinMain">commonKotlin</button><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":kotlinx-datetime/commonKotlinMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="nanosecond.html">nanosecond</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the nanosecond-of-second (<code class="lang-kotlin">0..999_999_999</code>) <a href="time.html">time</a> component of this datetime value.</p></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="nanosecond.html">nanosecond</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the nanosecond-of-second (<code class="lang-kotlin">0..999_999_999</code>) <a href="time.html">time</a> component of this datetime value.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="571792483%2FProperties%2F-205613900" anchor-label="second" id="571792483%2FProperties%2F-205613900" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="second.html"><span><span>second</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="571792483%2FProperties%2F-205613900"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain" data-active="" data-toggle=":kotlinx-datetime/commonKotlinMain">commonKotlin</button><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":kotlinx-datetime/commonKotlinMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="second.html">second</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the second-of-minute (<code class="lang-kotlin">0..59</code>) <a href="time.html">time</a> component of this datetime value.</p></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="second.html">second</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the second-of-minute (<code class="lang-kotlin">0..59</code>) <a href="time.html">time</a> component of this datetime value.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1461408426%2FProperties%2F-205613900" anchor-label="time" id="1461408426%2FProperties%2F-205613900" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="time.html"><span><span>time</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1461408426%2FProperties%2F-205613900"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain" data-active="" data-toggle=":kotlinx-datetime/commonKotlinMain">commonKotlin</button><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":kotlinx-datetime/commonKotlinMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="time.html">time</a><span class="token operator">: </span><a href="../-local-time/index.html">LocalTime</a></div><div class="brief "><p class="paragraph">Returns the time part of this datetime value.</p></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="time.html">time</a><span class="token operator">: </span><a href="../-local-time/index.html">LocalTime</a></div><div class="brief "><p class="paragraph">Returns the time part of this datetime value.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-895280326%2FProperties%2F-205613900" anchor-label="year" id="-895280326%2FProperties%2F-205613900" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="year.html"><span><span>year</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-895280326%2FProperties%2F-205613900"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain" data-active="" data-toggle=":kotlinx-datetime/commonKotlinMain">commonKotlin</button><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":kotlinx-datetime/commonKotlinMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="year.html">year</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the year component of the <a href="date.html">date</a>. Can be negative.</p></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="year.html">year</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Returns the year component of the <a href="date.html">date</a>. Can be negative.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-872403239%2FFunctions%2F-205613900" anchor-label="compareTo" id="-872403239%2FFunctions%2F-205613900" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="compare-to.html"><span>compare</span><wbr><span><span>To</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-872403239%2FFunctions%2F-205613900"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain" data-active="" data-toggle=":kotlinx-datetime/commonKotlinMain">commonKotlin</button><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":kotlinx-datetime/commonKotlinMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">open </span><span class="token keyword">operator override </span><span class="token keyword">fun </span><a href="compare-to.html"><span class="token function">compareTo</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="index.html">LocalDateTime</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Compares <code class="lang-kotlin">this</code> datetime value with the <a href="compare-to.html">other</a> datetime value. Returns zero if this value is equal to the other, a negative number if this value represents earlier civil time than the other, and a positive number if this value represents later civil time than the other.</p></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">open </span><span class="token keyword">operator override </span><span class="token keyword">fun </span><a href="compare-to.html"><span class="token function">compareTo</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="index.html">LocalDateTime</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">Compares <code class="lang-kotlin">this</code> datetime value with the <a href="compare-to.html">other</a> datetime value. Returns zero if this value is equal to the other, a negative number if this value represents earlier civil time than the other, and a positive number if this value represents later civil time than the other.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="285119882%2FFunctions%2F1613837872" anchor-label="equals" id="285119882%2FFunctions%2F1613837872" data-filterable-set=":kotlinx-datetime/commonKotlinMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="equals.html"><span><span>equals</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="285119882%2FFunctions%2F1613837872"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain" data-active="" data-toggle=":kotlinx-datetime/commonKotlinMain">commonKotlin</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonKotlinMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">operator override </span><span class="token keyword">fun </span><a href="equals.html"><span class="token function">equals</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">?</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-738959623%2FFunctions%2F-353707504" anchor-label="format" id="-738959623%2FFunctions%2F-353707504" data-filterable-set=":kotlinx-datetime/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../format.html"><span><span>format</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-738959623%2FFunctions%2F-353707504"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-active="" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="index.html">LocalDateTime</a><span class="token punctuation">.</span><a href="../format.html"><span class="token function">format</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">format<span class="token operator">: </span><a href="../../kotlinx.datetime.format/-date-time-format/index.html">DateTimeFormat</a><span class="token operator">&lt;</span><a href="index.html">LocalDateTime</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Formats this value using the given <a href="../format.html">format</a>. Equivalent to calling <a href="../../kotlinx.datetime.format/-date-time-format/format.html">DateTimeFormat.format</a> on <a href="../format.html">format</a> with <code class="lang-kotlin">this</code>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1332695068%2FFunctions%2F1613837872" anchor-label="hashCode" id="1332695068%2FFunctions%2F1613837872" data-filterable-set=":kotlinx-datetime/commonKotlinMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="hash-code.html"><span>hash</span><wbr><span><span>Code</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1332695068%2FFunctions%2F1613837872"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain" data-active="" data-toggle=":kotlinx-datetime/commonKotlinMain">commonKotlin</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonKotlinMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="hash-code.html"><span class="token function">hashCode</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-705704180%2FFunctions%2F-205613900" anchor-label="toInstant" id="-705704180%2FFunctions%2F-205613900" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../to-instant.html"><span>to</span><wbr><span><span>Instant</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-705704180%2FFunctions%2F-205613900"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain" data-active="" data-toggle=":kotlinx-datetime/commonKotlinMain">commonKotlin</button><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":kotlinx-datetime/commonKotlinMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="index.html">LocalDateTime</a><span class="token punctuation">.</span><a href="../to-instant.html"><span class="token function">toInstant</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">timeZone<span class="token operator">: </span><a href="../-time-zone/index.html">TimeZone</a><span class="token punctuation">, </span></span><span class="parameter ">youShallNotPass<span class="token operator">: </span><a href="../../../kotlinx-datetime/kotlinx.datetime/-overload-marker/index.html">OverloadMarker</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a></div><div class="brief "><p class="paragraph">Returns an instant that corresponds to this civil datetime value in the specified <a href="../to-instant.html">timeZone</a>.</p></div><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="index.html">LocalDateTime</a><span class="token punctuation">.</span><a href="../to-instant.html"><span class="token function">toInstant</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">offset<span class="token operator">: </span><a href="../-utc-offset/index.html">UtcOffset</a><span class="token punctuation">, </span></span><span class="parameter ">youShallNotPass<span class="token operator">: </span><a href="../../../kotlinx-datetime/kotlinx.datetime/-overload-marker/index.html">OverloadMarker</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a></div><div class="brief "><p class="paragraph">Returns an instant that corresponds to this civil datetime value that happens at the specified <a href="../to-instant.html">UTC offset</a>.</p></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="index.html">LocalDateTime</a><span class="token punctuation">.</span><a href="../to-instant.html"><span class="token function">toInstant</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">timeZone<span class="token operator">: </span><a href="../-time-zone/index.html">TimeZone</a><span class="token punctuation">, </span></span><span class="parameter ">youShallNotPass<span class="token operator">: </span><a href="../../../kotlinx-datetime/kotlinx.datetime/-overload-marker/index.html">OverloadMarker</a><span class="token operator"> = </span>OverloadMarker.INSTANCE</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a></div><div class="brief "><p class="paragraph">Returns an instant that corresponds to this civil datetime value in the specified <a href="../to-instant.html">timeZone</a>.</p></div><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="index.html">LocalDateTime</a><span class="token punctuation">.</span><a href="../to-instant.html"><span class="token function">toInstant</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">offset<span class="token operator">: </span><a href="../-utc-offset/index.html">UtcOffset</a><span class="token punctuation">, </span></span><span class="parameter ">youShallNotPass<span class="token operator">: </span><a href="../../../kotlinx-datetime/kotlinx.datetime/-overload-marker/index.html">OverloadMarker</a><span class="token operator"> = </span>OverloadMarker.INSTANCE</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/index.html">Instant</a></div><div class="brief "><p class="paragraph">Returns an instant that corresponds to this civil datetime value that happens at the specified <a href="../to-instant.html">UTC offset</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1154529003%2FFunctions%2F-205613900" anchor-label="toString" id="1154529003%2FFunctions%2F-205613900" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonMain,:kotlinx-datetime/commonKotlinMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-string.html"><span>to</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1154529003%2FFunctions%2F-205613900"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonKotlinMain" data-filterable-set=":kotlinx-datetime/commonKotlinMain" data-active="" data-toggle=":kotlinx-datetime/commonKotlinMain">commonKotlin</button><button class="platform-bookmark" data-filterable-current=":kotlinx-datetime/commonMain" data-filterable-set=":kotlinx-datetime/commonMain" data-toggle=":kotlinx-datetime/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":kotlinx-datetime/commonKotlinMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="to-string.html"><span class="token function">toString</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Converts this datetime value to the ISO 8601 string representation.</p></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-datetime/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="to-string.html"><span class="token function">toString</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Converts this datetime value to the ISO 8601 string representation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>SharedTransitionScope</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":animation/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":animation/commonMain" data-filter=":animation/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="org.jetbrains.compose.animation:animation::androidx.compose.animation/SharedTransitionScope///PointingToDeclaration//1860214033">
+  <div class="breadcrumbs"><a href="../../index.html">org.jetbrains.compose.animation:animation</a><span class="delimiter">/</span><a href="../index.html">androidx.compose.animation</a><span class="delimiter">/</span><span class="current">SharedTransitionScope</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Shared</span><wbr><span>Transition</span><wbr><span><span>Scope</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../runtime-annotation/androidx.compose.runtime/-stable/index.html"><span class="token annotation builtin">Stable</span></a></div></div><span class="token keyword">interface </span><a href="index.html">SharedTransitionScope</a> : <a href="../../../ui/androidx.compose.ui.layout/-lookahead-scope/index.html">LookaheadScope</a></div><p class="paragraph"><a href="index.html">SharedTransitionScope</a> provides a coordinator space in which shared elements/ shared bounds (when matched) will transform their bounds from one to another. Their position animation is always relative to the origin defined by where <a href="index.html">SharedTransitionScope</a> is in the tree.</p><p class="paragraph"><a href="index.html">SharedTransitionScope</a> also creates an overlay, in which all shared elements and shared bounds are rendered by default, so that they are not subject to their parent's fading or clipping, and can therefore transform the bounds without alpha jumps or being unintentionally clipped.</p><p class="paragraph">It is also <a href="index.html">SharedTransitionScope</a>'s responsibility to do the <a href="-shared-content-state/index.html">SharedContentState</a> key match for all the <a href="shared-element.html">sharedElement</a> or <a href="shared-bounds.html">sharedBounds</a> defined in this scope. Note: key match will not work for <a href="-shared-content-state/index.html">SharedContentState</a> created in different <a href="index.html">SharedTransitionScope</a>s.</p><p class="paragraph"><a href="index.html">SharedTransitionScope</a> oversees all the animations in its scope. When any of the animations is active, <a href="is-transition-active.html">isTransitionActive</a> will be true. Once a bounds transform starts, by default the shared element or shared bounds will render the content in the overlay. The rendering will remain in the overlay until all other animations in the <a href="index.html">SharedTransitionScope</a> are finished (i.e. when <a href="is-transition-active.html">isTransitionActive</a> == false).</p><h4 class="">Samples</h4>androidx.compose.animation.samples.SharedElementInAnimatedContentSample</div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="1337287537%2FClasslikes%2F1860214033" anchor-label="OverlayClip" id="1337287537%2FClasslikes%2F1860214033" data-filterable-set=":animation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-overlay-clip/index.html"><span>Overlay</span><wbr><span><span>Clip</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1337287537%2FClasslikes%2F1860214033"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-overlay-clip/index.html">OverlayClip</a></div><div class="brief "><p class="paragraph"><a href="-overlay-clip/index.html">OverlayClip</a> defines a specific clipping that should be applied to a <a href="shared-bounds.html">sharedBounds</a> or <a href="shared-element.html">sharedElement</a> in the overlay.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="110785949%2FClasslikes%2F1860214033" anchor-label="PlaceholderSize" id="110785949%2FClasslikes%2F1860214033" data-filterable-set=":animation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-placeholder-size/index.html"><span>Placeholder</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="110785949%2FClasslikes%2F1860214033"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token keyword">interface </span><a href="-placeholder-size/index.html">PlaceholderSize</a></div><div class="brief "><p class="paragraph">PlaceholderSize defines the size of the space that was or will be occupied by the exiting or entering <a href="shared-element.html">sharedElement</a>/<a href="shared-bounds.html">sharedBounds</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1543569562%2FClasslikes%2F1860214033" anchor-label="ResizeMode" id="1543569562%2FClasslikes%2F1860214033" data-filterable-set=":animation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-resize-mode/index.html"><span>Resize</span><wbr><span><span>Mode</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1543569562%2FClasslikes%2F1860214033"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">interface </span><a href="-resize-mode/index.html">ResizeMode</a></div><div class="brief "><p class="paragraph">There are two different modes to resize child layout of <a href="shared-bounds.html">sharedBounds</a> during bounds transform: 1) <a href="-resize-mode/-companion/scale-to-bounds.html">scaleToBounds</a> and 2) <a href="-resize-mode/-companion/-remeasure-to-bounds.html">RemeasureToBounds</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1253229371%2FClasslikes%2F1860214033" anchor-label="SharedContentConfig" id="1253229371%2FClasslikes%2F1860214033" data-filterable-set=":animation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-shared-content-config/index.html"><span>Shared</span><wbr><span>Content</span><wbr><span><span>Config</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1253229371%2FClasslikes%2F1860214033"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-shared-content-config/index.html">SharedContentConfig</a></div><div class="brief "><p class="paragraph"><a href="-shared-content-config/index.html">SharedContentConfig</a> allows a shared element to be disabled or enabled dynamically through <a href="-shared-content-config/is-enabled.html">isEnabled</a> property. By default, <a href="-shared-content-config/should-keep-enabled-for-ongoing-animation.html">shouldKeepEnabledForOngoingAnimation</a> is true. This means if the shared element transition is already running for the layout that this <a href="-shared-content-config/index.html">SharedContentConfig</a> is applied to, we will keep the shared element enabled until the animation is finished. In other words, disabling shared element while the animation is in-flight will have no effect, unless <a href="-shared-content-config/should-keep-enabled-for-ongoing-animation.html">shouldKeepEnabledForOngoingAnimation</a> is overridden.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-846032076%2FClasslikes%2F1860214033" anchor-label="SharedContentState" id="-846032076%2FClasslikes%2F1860214033" data-filterable-set=":animation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-shared-content-state/index.html"><span>Shared</span><wbr><span>Content</span><wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-846032076%2FClasslikes%2F1860214033"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-shared-content-state/index.html">SharedContentState</a></div><div class="brief "><p class="paragraph"><a href="-shared-content-state/index.html">SharedContentState</a> is designed to allow access of the properties of <a href="shared-bounds.html">sharedBounds</a>/<a href="shared-element.html">sharedElement</a>, such as whether a match of the same <a href="-shared-content-state/key.html">key</a> has been found in the <a href="index.html">SharedTransitionScope</a>, its <a href="-shared-content-state/clip-path-in-overlay.html">clipPathInOverlay</a> and <a href="-shared-content-state/parent-shared-content-state.html">parentSharedContentState</a> if there is a parent <a href="shared-bounds.html">sharedBounds</a> in the layout tree.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-852551209%2FProperties%2F1860214033" anchor-label="isTransitionActive" id="-852551209%2FProperties%2F1860214033" data-filterable-set=":animation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-transition-active.html"><span>is</span><wbr><span>Transition</span><wbr><span><span>Active</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-852551209%2FProperties%2F1860214033"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="is-transition-active.html">isTransitionActive</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Indicates whether there is any ongoing transition between matched <a href="shared-element.html">sharedElement</a> or <a href="shared-bounds.html">sharedBounds</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-633373410%2FProperties%2F1860214033" anchor-label="lookaheadScopeCoordinates" id="-633373410%2FProperties%2F1860214033" data-filterable-set=":animation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-633373410%2FProperties%2F1860214033"><span>lookahead</span><wbr><span>Scope</span><wbr><span><span>Coordinates</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-633373410%2FProperties%2F1860214033"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="../../../ui/androidx.compose.ui.layout/-placeable/-placement-scope/index.html">Placeable.PlacementScope</a><span class="token punctuation">.</span><a href="index.html#-633373410%2FProperties%2F1860214033">lookaheadScopeCoordinates</a><span class="token operator">: </span><a href="../../../ui/androidx.compose.ui.layout/-layout-coordinates/index.html">LayoutCoordinates</a></div><div class="brief "><p class="paragraph">Returns the LayoutCoordinates of the LookaheadScope. This is only accessible from Placeable.PlacementScope (i.e. during placement time).</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-649629182%2FFunctions%2F1860214033" anchor-label="localLookaheadPositionOf" id="-649629182%2FFunctions%2F1860214033" data-filterable-set=":animation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-649629182%2FFunctions%2F1860214033"><span>local</span><wbr><span>Lookahead</span><wbr><span>Position</span><wbr><span><span>Of</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-649629182%2FFunctions%2F1860214033"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="../../../ui/androidx.compose.ui.layout/-layout-coordinates/index.html">LayoutCoordinates</a><span class="token punctuation">.</span><a href="index.html#-649629182%2FFunctions%2F1860214033"><span class="token function">localLookaheadPositionOf</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">sourceCoordinates<span class="token operator">: </span><a href="../../../ui/androidx.compose.ui.layout/-layout-coordinates/index.html">LayoutCoordinates</a><span class="token punctuation">, </span></span><span class="parameter ">relativeToSource<span class="token operator">: </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a><span class="token punctuation">, </span></span><span class="parameter ">includeMotionFrameOfReference<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui-geometry/androidx.compose.ui.geometry/-offset/index.html">Offset</a></div><div class="brief "><p class="paragraph">Converts relativeToSource in sourceCoordinates's lookahead coordinate space into local lookahead coordinates. This is a convenient method for 1) converting both this coordinates and sourceCoordinates into lookahead space coordinates using toLookaheadCoordinates, and 2) invoking LayoutCoordinates.localPositionOf with the converted coordinates.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2111226489%2FFunctions%2F1860214033" anchor-label="OverlayClip" id="-2111226489%2FFunctions%2F1860214033" data-filterable-set=":animation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-overlay-clip.html"><span>Overlay</span><wbr><span><span>Clip</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2111226489%2FFunctions%2F1860214033"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="-overlay-clip.html"><span class="token function">OverlayClip</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">clipShape<span class="token operator">: </span><a href="../../../ui-graphics/androidx.compose.ui.graphics/-shape/index.html">Shape</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-overlay-clip/index.html">SharedTransitionScope.OverlayClip</a></div><div class="brief "><p class="paragraph">Creates an <a href="-overlay-clip.html">OverlayClip</a> based on a specific <a href="-overlay-clip.html">clipShape</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1267008676%2FFunctions%2F1860214033" anchor-label="rememberSharedContentState" id="-1267008676%2FFunctions%2F1860214033" data-filterable-set=":animation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="remember-shared-content-state.html"><span>remember</span><wbr><span>Shared</span><wbr><span>Content</span><wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1267008676%2FFunctions%2F1860214033"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">open </span><span class="token keyword">fun </span><a href="remember-shared-content-state.html"><span class="token function">rememberSharedContentState</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-shared-content-state/index.html">SharedTransitionScope.SharedContentState</a></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="../../../compose-runtime/androidx.compose.runtime/-composable/index.html"><span class="token annotation builtin">Composable</span></a></div></div><span class="token keyword">open </span><span class="token keyword">fun </span><a href="remember-shared-content-state.html"><span class="token function">rememberSharedContentState</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token punctuation">, </span></span><span class="parameter ">config<span class="token operator">: </span><a href="-shared-content-config/index.html">SharedTransitionScope.SharedContentConfig</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-shared-content-state/index.html">SharedTransitionScope.SharedContentState</a></div><div class="brief "><p class="paragraph">Creates and remembers a <a href="-shared-content-state/index.html">SharedContentState</a> with a given <a href="remember-shared-content-state.html">key</a> and a given <a href="-shared-content-config/index.html">SharedContentConfig</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2136662017%2FFunctions%2F1860214033" anchor-label="renderInSharedTransitionScopeOverlay" id="2136662017%2FFunctions%2F1860214033" data-filterable-set=":animation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="render-in-shared-transition-scope-overlay.html"><span>render</span><wbr><span>In</span><wbr><span>Shared</span><wbr><span>Transition</span><wbr><span>Scope</span><wbr><span><span>Overlay</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2136662017%2FFunctions%2F1860214033"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="../../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a><span class="token punctuation">.</span><a href="render-in-shared-transition-scope-overlay.html"><span class="token function">renderInSharedTransitionScopeOverlay</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">zIndexInOverlay<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">renderInOverlay<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span>{ isTransitionActive }</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a></div><div class="brief "><p class="paragraph">Renders the content in the <a href="index.html">SharedTransitionScope</a>'s overlay, where shared content (i.e. shared elements and shared bounds) is rendered by default. This is useful for rendering content that is not shared on top of shared content to preserve a specific spatial relationship.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1138199741%2FFunctions%2F1860214033" anchor-label="sharedBounds" id="1138199741%2FFunctions%2F1860214033" data-filterable-set=":animation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="shared-bounds.html"><span>shared</span><wbr><span><span>Bounds</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1138199741%2FFunctions%2F1860214033"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="../../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a><span class="token punctuation">.</span><a href="shared-bounds.html"><span class="token function">sharedBounds</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">sharedContentState<span class="token operator">: </span><a href="-shared-content-state/index.html">SharedTransitionScope.SharedContentState</a><span class="token punctuation">, </span></span><span class="parameter ">animatedVisibilityScope<span class="token operator">: </span><a href="../-animated-visibility-scope/index.html">AnimatedVisibilityScope</a><span class="token punctuation">, </span></span><span class="parameter ">enter<span class="token operator">: </span><a href="../-enter-transition/index.html">EnterTransition</a><span class="token operator"> = </span>SharedTransitionDefaults.EnterTransition<span class="token punctuation">, </span></span><span class="parameter ">exit<span class="token operator">: </span><a href="../-exit-transition/index.html">ExitTransition</a><span class="token operator"> = </span>SharedTransitionDefaults.ExitTransition<span class="token punctuation">, </span></span><span class="parameter ">boundsTransform<span class="token operator">: </span><a href="../-bounds-transform/index.html">BoundsTransform</a><span class="token operator"> = </span>SharedTransitionDefaults.BoundsTransform<span class="token punctuation">, </span></span><span class="parameter ">resizeMode<span class="token operator">: </span><a href="-resize-mode/index.html">SharedTransitionScope.ResizeMode</a><span class="token operator"> = </span>SharedTransitionDefaults.ResizeMode<span class="token punctuation">, </span></span><span class="parameter ">placeholderSize<span class="token operator">: </span><a href="-placeholder-size/index.html">SharedTransitionScope.PlaceholderSize</a><span class="token operator"> = </span>ContentSize<span class="token punctuation">, </span></span><span class="parameter ">renderInOverlayDuringTransition<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">true</span><span class="token punctuation">, </span></span><span class="parameter ">zIndexInOverlay<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">clipInOverlayDuringTransition<span class="token operator">: </span><a href="-overlay-clip/index.html">SharedTransitionScope.OverlayClip</a><span class="token operator"> = </span>ParentClip</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a></div><div class="brief "><p class="paragraph"><a href="shared-bounds.html">sharedBounds</a> is a modifier that tags a layout with a <a href="-shared-content-state/key.html">SharedContentState.key</a>, such that entering and exiting shared bounds of the same key share the animated and continuously changing bounds during the layout change. The bounds will be animated from the initial bounds defined by the exiting shared bounds to the target bounds calculated based on the incoming shared shared bounds. The animation for the bounds can be customized using <a href="shared-bounds.html">boundsTransform</a>. The target bounds for <a href="shared-bounds.html">sharedBounds</a> are determined by the bounds of the <a href="shared-bounds.html">sharedBounds</a> becoming visible based on the target state of <a href="shared-bounds.html">animatedVisibilityScope</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="66959441%2FFunctions%2F1860214033" anchor-label="SharedContentConfig" id="66959441%2FFunctions%2F1860214033" data-filterable-set=":animation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-shared-content-config.html"><span>Shared</span><wbr><span>Content</span><wbr><span><span>Config</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="66959441%2FFunctions%2F1860214033"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="-shared-content-config.html"><span class="token function">SharedContentConfig</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-shared-content-config/index.html">SharedTransitionScope.SharedContentConfig</a></div><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="-shared-content-config.html"><span class="token function">SharedContentConfig</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">permitTransformDuringDeferredTransition<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-shared-content-config/index.html">SharedTransitionScope.SharedContentConfig</a></div><div class="brief "><p class="paragraph"><a href="-shared-content-config.html">SharedContentConfig</a> is a factory method that returns an <a href="-shared-content-config.html">SharedContentConfig</a> object with default implementations for all the functions and properties defined in the <a href="-shared-content-config.html">SharedContentConfig</a> interface. More specifically, the returned <a href="-shared-content-config/index.html">SharedTransitionScope.SharedContentConfig</a> enables shared elements and bounds, and keeps them enabled while the animation is in-flight. It also sets the <a href="-shared-content-config/alternative-target-bounds-in-transition-scope-after-removal.html">SharedContentConfig.alternativeTargetBoundsInTransitionScopeAfterRemoval</a> to null, ensuring the shared element transition is canceled immediately if the incoming shared element is removed during the animation.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1476305569%2FFunctions%2F1860214033" anchor-label="sharedElement" id="-1476305569%2FFunctions%2F1860214033" data-filterable-set=":animation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="shared-element.html"><span>shared</span><wbr><span><span>Element</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1476305569%2FFunctions%2F1860214033"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="../../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a><span class="token punctuation">.</span><a href="shared-element.html"><span class="token function">sharedElement</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">sharedContentState<span class="token operator">: </span><a href="-shared-content-state/index.html">SharedTransitionScope.SharedContentState</a><span class="token punctuation">, </span></span><span class="parameter ">animatedVisibilityScope<span class="token operator">: </span><a href="../-animated-visibility-scope/index.html">AnimatedVisibilityScope</a><span class="token punctuation">, </span></span><span class="parameter ">boundsTransform<span class="token operator">: </span><a href="../-bounds-transform/index.html">BoundsTransform</a><span class="token operator"> = </span>SharedTransitionDefaults.BoundsTransform<span class="token punctuation">, </span></span><span class="parameter ">placeholderSize<span class="token operator">: </span><a href="-placeholder-size/index.html">SharedTransitionScope.PlaceholderSize</a><span class="token operator"> = </span>ContentSize<span class="token punctuation">, </span></span><span class="parameter ">renderInOverlayDuringTransition<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">true</span><span class="token punctuation">, </span></span><span class="parameter ">zIndexInOverlay<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">clipInOverlayDuringTransition<span class="token operator">: </span><a href="-overlay-clip/index.html">SharedTransitionScope.OverlayClip</a><span class="token operator"> = </span>ParentClip</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a></div><div class="brief "><p class="paragraph"><a href="shared-element.html">sharedElement</a> is a modifier that tags a layout with a <a href="-shared-content-state/key.html">SharedContentState.key</a>, such that entering and exiting shared elements of the same key share the animated and continuously changing bounds during the layout change. The bounds will be animated from the initial bounds defined by the exiting shared element to the target bounds calculated based on the incoming shared element. The animation for the bounds can be customized using <a href="shared-element.html">boundsTransform</a>. During the bounds transform, <a href="shared-element.html">sharedElement</a> will re-measure and relayout its child layout using fixed constraints derived from its animated size, similar to <a href="-resize-mode/-companion/-remeasure-to-bounds.html">RemeasureToBounds</a> resizeMode in <a href="shared-bounds.html">sharedBounds</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="784469498%2FFunctions%2F1860214033" anchor-label="sharedElementWithCallerManagedVisibility" id="784469498%2FFunctions%2F1860214033" data-filterable-set=":animation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="shared-element-with-caller-managed-visibility.html"><span>shared</span><wbr><span>Element</span><wbr><span>With</span><wbr><span>Caller</span><wbr><span>Managed</span><wbr><span><span>Visibility</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="784469498%2FFunctions%2F1860214033"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="../../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a><span class="token punctuation">.</span><a href="shared-element-with-caller-managed-visibility.html"><span class="token function">sharedElementWithCallerManagedVisibility</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">sharedContentState<span class="token operator">: </span><a href="-shared-content-state/index.html">SharedTransitionScope.SharedContentState</a><span class="token punctuation">, </span></span><span class="parameter ">visible<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">boundsTransform<span class="token operator">: </span><a href="../-bounds-transform/index.html">BoundsTransform</a><span class="token operator"> = </span>SharedTransitionDefaults.BoundsTransform<span class="token punctuation">, </span></span><span class="parameter ">placeholderSize<span class="token operator">: </span><a href="-placeholder-size/index.html">SharedTransitionScope.PlaceholderSize</a><span class="token operator"> = </span>ContentSize<span class="token punctuation">, </span></span><span class="parameter ">renderInOverlayDuringTransition<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">true</span><span class="token punctuation">, </span></span><span class="parameter ">zIndexInOverlay<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">clipInOverlayDuringTransition<span class="token operator">: </span><a href="-overlay-clip/index.html">SharedTransitionScope.OverlayClip</a><span class="token operator"> = </span>ParentClip</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a></div><div class="brief "><p class="paragraph"><a href="shared-element-with-caller-managed-visibility.html">sharedElementWithCallerManagedVisibility</a> is a modifier that tags a layout with a <a href="-shared-content-state/key.html">SharedContentState.key</a>, such that entering and exiting shared elements of the same key share the animated and continuously changing bounds during the layout change. The bounds will be animated from the initial bounds defined by the exiting shared element to the target bounds calculated based on the incoming shared element. The animation for the bounds can be customized using <a href="shared-element-with-caller-managed-visibility.html">boundsTransform</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1913364181%2FFunctions%2F1860214033" anchor-label="skipToLookaheadPosition" id="-1913364181%2FFunctions%2F1860214033" data-filterable-set=":animation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="skip-to-lookahead-position.html"><span>skip</span><wbr><span>To</span><wbr><span>Lookahead</span><wbr><span><span>Position</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1913364181%2FFunctions%2F1860214033"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="../../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a><span class="token punctuation">.</span><a href="skip-to-lookahead-position.html"><span class="token function">skipToLookaheadPosition</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enabled<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span>{ isTransitionActive }</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a></div><div class="brief "><p class="paragraph">A modifier that anchors a layout at the target position obtained from the lookahead pass during shared element transitions.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1012763181%2FFunctions%2F1860214033" anchor-label="skipToLookaheadSize" id="-1012763181%2FFunctions%2F1860214033" data-filterable-set=":animation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="skip-to-lookahead-size.html"><span>skip</span><wbr><span>To</span><wbr><span>Lookahead</span><wbr><span><span>Size</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1012763181%2FFunctions%2F1860214033"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="../../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a><span class="token punctuation">.</span><a href="skip-to-lookahead-size.html"><span class="token function">skipToLookaheadSize</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enabled<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span>{ isTransitionActive }</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui/androidx.compose.ui/-modifier/index.html">Modifier</a></div><div class="brief "><p class="paragraph"><a href="skip-to-lookahead-size.html">skipToLookaheadSize</a> enables a layout to measure its child with the lookahead constraints, therefore laying out the child as if the transition has finished. This is particularly helpful for layouts where re-flowing content based on animated constraints is undesirable, such as texts.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1434859454%2FFunctions%2F1860214033" anchor-label="toLookaheadCoordinates" id="1434859454%2FFunctions%2F1860214033" data-filterable-set=":animation/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#1434859454%2FFunctions%2F1860214033"><span>to</span><wbr><span>Lookahead</span><wbr><span><span>Coordinates</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1434859454%2FFunctions%2F1860214033"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":animation/commonMain" data-filterable-set=":animation/commonMain" data-active="" data-toggle=":animation/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":animation/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">fun </span><a href="../../../ui/androidx.compose.ui.layout/-layout-coordinates/index.html">LayoutCoordinates</a><span class="token punctuation">.</span><a href="index.html#1434859454%2FFunctions%2F1860214033"><span class="token function">toLookaheadCoordinates</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../ui/androidx.compose.ui.layout/-layout-coordinates/index.html">LayoutCoordinates</a></div><div class="brief "><p class="paragraph">Converts a LayoutCoordinates into a LayoutCoordinates in the Lookahead coordinate space. This can be used for layouts within LookaheadScope.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

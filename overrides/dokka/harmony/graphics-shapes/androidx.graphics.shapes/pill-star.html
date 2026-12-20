@@ -1,0 +1,117 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>pillStar</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":graphics-shapes/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":graphics-shapes/commonMain" data-filter=":graphics-shapes/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="member" id="content" pageids="androidx.graphics:graphics-shapes::androidx.graphics.shapes//pillStar/androidx.graphics.shapes.RoundedPolygon.Companion#kotlin.Float#kotlin.Float#kotlin.Int#kotlin.Float#androidx.graphics.shapes.CornerRounding#androidx.graphics.shapes.CornerRounding?#kotlin.collections.List[androidx.graphics.shapes.CornerRounding]?#kotlin.Float#kotlin.Float#kotlin.Float#kotlin.Float/PointingToDeclaration//85842625">
+  <div class="breadcrumbs"><a href="../index.html">androidx.graphics:graphics-shapes</a><span class="delimiter">/</span><a href="index.html">androidx.graphics.shapes</a><span class="delimiter">/</span><span class="current">pillStar</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>pill</span><wbr><span><span>Star</span></span></h1>
+  </div>
+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":graphics-shapes/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-overloads/index.html"><span class="token annotation builtin">JvmOverloads</span></a></div></div><span class="token keyword">fun </span><a href="-rounded-polygon/-companion/index.html">RoundedPolygon.Companion</a><span class="token punctuation">.</span><a href="pill-star.html"><span class="token function">pillStar</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">width<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">2.0f</span><span class="token punctuation">, </span></span><span class="parameter ">height<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">1.0f</span><span class="token punctuation">, </span></span><span class="parameter ">numVerticesPerRadius<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">8</span><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-float-range/index.html"><span class="token annotation builtin">FloatRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0.0</span></span><span class="token punctuation">, </span></span><wbr><span>fromInclusive<span class="token operator"> = </span><span class="breakable-word"><span class="token boolean">false</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">1.0</span></span><span class="token punctuation">, </span></span><wbr><span>toInclusive<span class="token operator"> = </span><span class="breakable-word"><span class="token boolean">false</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>innerRadiusRatio<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.5f</span><span class="token punctuation">, </span></span><span class="parameter ">rounding<span class="token operator">: </span><a href="-corner-rounding/index.html">CornerRounding</a><span class="token operator"> = </span>CornerRounding.Unrounded<span class="token punctuation">, </span></span><span class="parameter ">innerRounding<span class="token operator">: </span><a href="-corner-rounding/index.html">CornerRounding</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">perVertexRounding<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="-corner-rounding/index.html">CornerRounding</a><span class="token operator">&gt;</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-float-range/index.html"><span class="token annotation builtin">FloatRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0.0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">1.0</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>vertexSpacing<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.5f</span><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="../../annotation/androidx.annotation/-float-range/index.html"><span class="token annotation builtin">FloatRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">0.0</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">1.0</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>startLocation<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">centerX<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span><span class="token punctuation">, </span></span><span class="parameter ">centerY<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html">Float</a><span class="token operator"> = </span><span class="token constant">0.0f</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-rounded-polygon/index.html">RoundedPolygon</a></div><p class="paragraph">A pillStar shape is like a <a href="pill.html">pill</a> except it has inner and outer radii along its pill-shaped outline, just like a <a href="star.html">star</a> has inner and outer radii along its circular outline. The parameters for a <a href="pill-star.html">pillStar</a> are similar to those of a <a href="star.html">star</a> except, like <a href="pill.html">pill</a>, it has a <a href="pill-star.html">width</a> and <a href="pill-star.html">height</a> to determine the general shape of the underlying pill. Also, there is a subtle complication with the way that inner and outer vertices proceed along the circular ends of the shape, depending on the magnitudes of the <a href="pill-star.html">rounding</a>, <a href="pill-star.html">innerRounding</a>, and <a href="pill-star.html">innerRadiusRatio</a> parameters. For example, a shape with outer vertices that lie along the curved end outline will necessarily have inner vertices that are closer to each other, because of the curvature of that part of the shape. Conversely, if the inner vertices are lined up along the pill outline at the ends, then the outer vertices will be much further apart from each other.</p><p class="paragraph">The default approach, reflected by the default value of <a href="pill-star.html">vertexSpacing</a>, is to use the average of the outer and inner radii, such that each set of vertices falls equally to the other side of the pill outline on the curved ends. Depending on the values used for the various rounding and radius parameters, you may want to change that value to suit the look you want. A value of 0 for <a href="pill-star.html">vertexSpacing</a> is equivalent to aligning the inner vertices along the circular curve, and a value of 1 is equivalent to aligning the outer vertices along that curve.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":graphics-shapes/commonMain" data-filterable-set=":graphics-shapes/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>width</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The width of the resulting shape.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":graphics-shapes/commonMain" data-filterable-set=":graphics-shapes/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>height</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The height of the resulting shape.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":graphics-shapes/commonMain" data-filterable-set=":graphics-shapes/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>num</span><wbr><span>Vertices</span><wbr><span>Per</span><wbr><span><span>Radius</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The number of vertices along each of the two radii.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":graphics-shapes/commonMain" data-filterable-set=":graphics-shapes/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>inner</span><wbr><span>Radius</span><wbr><span><span>Ratio</span></span></u></div></span></div><div><div class="title"><p class="paragraph">Inner radius ratio for this star shape, must be greater than 0 and less than or equal to 1. Note that a value of 1 would be similar to creating a <a href="pill.html">pill</a>, but with more vertices. The default value is .5.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":graphics-shapes/commonMain" data-filterable-set=":graphics-shapes/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>rounding</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The <a href="-corner-rounding/index.html">CornerRounding</a> properties of every vertex. If some vertices should have different rounding properties, then use <a href="pill-star.html">perVertexRounding</a> instead. The default rounding value is <a href="-corner-rounding/-companion/-unrounded.html">CornerRounding.Unrounded</a>, meaning that the polygon will use the vertices themselves in the final shape and not curves rounded around the vertices.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":graphics-shapes/commonMain" data-filterable-set=":graphics-shapes/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>inner</span><wbr><span><span>Rounding</span></span></u></div></span></div><div><div class="title"><p class="paragraph">Optional rounding parameters for the vertices on the <a href="pill-star.html">innerRadiusRatio</a>. If null (the default value), inner vertices will use the <a href="pill-star.html">rounding</a> or <a href="pill-star.html">perVertexRounding</a> parameters instead.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":graphics-shapes/commonMain" data-filterable-set=":graphics-shapes/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>per</span><wbr><span>Vertex</span><wbr><span><span>Rounding</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The <a href="-corner-rounding/index.html">CornerRounding</a> properties of every vertex. If this parameter is not null, then it must have the same size as 2 * <a href="pill-star.html">numVerticesPerRadius</a>. If this parameter is null, then the polygon will use the <a href="pill-star.html">rounding</a> parameter for every vertex instead. The default value is null.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":graphics-shapes/commonMain" data-filterable-set=":graphics-shapes/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>vertex</span><wbr><span><span>Spacing</span></span></u></div></span></div><div><div class="title"><p class="paragraph">This factor determines how the vertices on the circular ends are laid out along the outline. A value of 0 aligns spaces the inner vertices the same as those along the straight edges, with the outer vertices then being spaced further apart. A value of 1 does the opposite, with the outer vertices spaced the same as the vertices on the straight edges. The default value is .5, which takes the average of these two extremes.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":graphics-shapes/commonMain" data-filterable-set=":graphics-shapes/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>start</span><wbr><span><span>Location</span></span></u></div></span></div><div><div class="title"><p class="paragraph">A value from 0 to 1 which determines how far along the perimeter of this shape to start the underlying curves of which it is comprised. This is not usually needed or noticed by the user. But if the caller wants to manually and gradually stroke the path when drawing it, it might matter where that path outline begins and ends. The default value is 0.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":graphics-shapes/commonMain" data-filterable-set=":graphics-shapes/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>center</span><wbr><span><span>X</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The X coordinate of the center of the polygon, around which all vertices will be placed. The default center is at (0,0).</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":graphics-shapes/commonMain" data-filterable-set=":graphics-shapes/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>center</span><wbr><span><span>Y</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The Y coordinate of the center of the polygon, around which all vertices will be placed. The default center is at (0,0).</p></div></div></div></div></div><h4 class="tableheader">Throws</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":graphics-shapes/commonMain" data-filterable-set=":graphics-shapes/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-argument-exception/index.html"><span>Illegal</span><wbr><span>Argument</span><wbr><span><span>Exception</span></span></a></div></span></div><div><div class="title"><p class="paragraph">if either <a href="pill-star.html">width</a> or <a href="pill-star.html">height</a> are &lt;= 0 or if <a href="pill-star.html">innerRadiusRatio</a> is outside the range of (0, 1].</p></div></div></div></div></div></div></div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

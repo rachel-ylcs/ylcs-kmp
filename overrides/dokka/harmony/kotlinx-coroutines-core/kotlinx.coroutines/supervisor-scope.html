@@ -1,0 +1,119 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>supervisorScope</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Rachel OpenHarmony
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":kotlinx-coroutines-core/commonMain">common</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kotlinx-coroutines-core/commonMain" data-filter=":kotlinx-coroutines-core/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Rachel OpenHarmony
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="member" id="content" pageids="org.jetbrains.kotlinx:kotlinx-coroutines-core::kotlinx.coroutines//supervisorScope/#kotlin.coroutines.SuspendFunction1[kotlinx.coroutines.CoroutineScope,TypeParam(bounds=[kotlin.Any?])]/PointingToDeclaration//701562408">
+  <div class="breadcrumbs"><a href="../index.html">org.jetbrains.kotlinx:kotlinx-coroutines-core</a><span class="delimiter">/</span><a href="index.html">kotlinx.coroutines</a><span class="delimiter">/</span><span class="current">supervisorScope</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>supervisor</span><wbr><span><span>Scope</span></span></h1>
+  </div>
+  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kotlinx-coroutines-core/commonMain" data-filterable-set=":kotlinx-coroutines-core/commonMain" data-active="" data-toggle=":kotlinx-coroutines-core/commonMain">common</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kotlinx-coroutines-core/commonMain"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="supervisor-scope.html">R</a><span class="token operator">&gt; </span><a href="supervisor-scope.html"><span class="token function">supervisorScope</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">block<span class="token operator">: </span><span class="token keyword">suspend </span><a href="-coroutine-scope/index.html">CoroutineScope</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="supervisor-scope.html">R</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="supervisor-scope.html">R</a></div><p class="paragraph">Runs the given <a href="supervisor-scope.html">block</a> in-place in a new <a href="-coroutine-scope/index.html">CoroutineScope</a> that contains a <a href="-supervisor-job.html">SupervisorJob</a> and is based on the caller coroutine context. The result of <a href="supervisor-scope.html">block</a> is returned.</p><p class="paragraph">The lifecycle of the new <a href="-supervisor-job.html">SupervisorJob</a> begins with starting the <a href="supervisor-scope.html">block</a> and completes when both the <a href="supervisor-scope.html">block</a> and all the coroutines launched in the scope complete.</p><p class="paragraph">The context of the new scope is obtained by combining the <a href="current-coroutine-context.html">currentCoroutineContext</a> with a new <a href="-supervisor-job.html">SupervisorJob</a> whose parent is the <a href="-job/index.html">Job</a> of the caller <a href="current-coroutine-context.html">currentCoroutineContext</a> (if any). This parent-child relationship ensures that whenever the caller gets cancelled, so does the new scope.</p><p class="paragraph">The <a href="-supervisor-job.html">SupervisorJob</a> of the new scope is not a normal child of the caller coroutine but a <strong>lexically scoped</strong> one, meaning that the failure of the <a href="-supervisor-job.html">SupervisorJob</a> will not affect the parent <a href="-job/index.html">Job</a>. Instead, the exception leading to the failure will be rethrown to the caller of this function.</p><p class="paragraph">If a child coroutine launched in the new scope fails, it will not affect the other children of the scope. However, if the <a href="supervisor-scope.html">block</a> finishes with an exception, it will cancel the scope and all its children. See <a href="coroutine-scope.html">coroutineScope</a> for a similar function that treats every child coroutine as crucial for obtaining the result and cancels the whole computation if one of them fails.</p><p class="paragraph"><a href="supervisor-scope.html">supervisorScope</a> is a good choice for launching multiple coroutines where some failures are acceptable and should not affect the others.</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">// cancelling the caller's coroutine will cancel the new scope and all its children<br>suspend fun tryDownloadFiles(urls: List&lt;String&gt;): List&lt;Deferred&lt;ByteArray&gt;&gt; =<br>    supervisorScope {<br>        urls.map { url -&gt;<br>            async {<br>                // if one of the downloads fails, the others will continue<br>                downloadFileContent(url)<br>            }<br>        }<br>    } // every download will fail or complete by the time this function returns</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">There is a <strong>prompt cancellation guarantee</strong>: even if this function is ready to return the result, but was cancelled while suspended, <a href="-cancellation-exception/index.html">CancellationException</a> will be thrown. See <a href="suspend-cancellable-coroutine.html">suspendCancellableCoroutine</a> for low-level details.</p><h2 class="">Pitfalls</h2><h3 class="">Uncaught exceptions in child coroutines</h3><p class="paragraph"><a href="supervisor-scope.html">supervisorScope</a> does not install a <a href="-coroutine-exception-handler/index.html">CoroutineExceptionHandler</a> in the new scope. This means that if a child coroutine started with <a href="launch.html">launch</a> fails, its exception will be unhandled, possibly crashing the program. Use the following pattern to avoid this:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">withContext(CoroutineExceptionHandler { _, exception -&gt;<br>    // handle the exceptions as needed<br>}) {<br>    supervisorScope {<br>        // launch child coroutines here<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">Alternatively, the <a href="-coroutine-exception-handler/index.html">CoroutineExceptionHandler</a> can be supplied to the newly launched coroutines themselves.</p><h3 class="">Returning closeable resources</h3><p class="paragraph">Values returned from <a href="supervisor-scope.html">supervisorScope</a> will be lost if the caller is cancelled. See the corresponding section in the <a href="coroutine-scope.html">coroutineScope</a> documentation for details.</p></div>  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
