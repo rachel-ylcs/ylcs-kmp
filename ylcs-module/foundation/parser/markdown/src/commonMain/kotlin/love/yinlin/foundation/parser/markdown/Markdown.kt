@@ -6,7 +6,7 @@ class Markdown(val configuration: MarkdownConfiguration = MarkdownConfiguration(
     fun parse(@Language("MARKDOWN") source: String): MarkdownDocument = MarkdownParser(source, configuration).parse()
     fun encodeToString(element: MarkdownElement): String = MarkdownWriter(configuration).write(element)
 
-    companion {
+    companion object {
         val Default: Markdown = Markdown()
 
         fun parse(@Language("MARKDOWN") source: String): MarkdownDocument = Default.parse(source)
