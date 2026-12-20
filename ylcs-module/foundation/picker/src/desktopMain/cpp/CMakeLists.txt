@@ -38,6 +38,11 @@ if(MINGW AND CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
         target_compile_definitions(${target} PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:__MINGW_FORCE_SYS_INTRINS>")
     endforeach()
 endif()
+# SDL bundles its own GameInput header, which needs the WinRT APP_LOCAL_DEVICE_ID type that the
+# Kotlin/Native MinGW sysroot does not provide.
+if(MINGW)
+    target_compile_options(SDL3-static PRIVATE -include "${CMAKE_CURRENT_SOURCE_DIR}/mingw-gameinput-compat.h")
+endif()
 if(APPLE)
     target_sources(picker PRIVATE DialogMainThread.mm)
     target_link_libraries(picker PRIVATE "-framework Cocoa")

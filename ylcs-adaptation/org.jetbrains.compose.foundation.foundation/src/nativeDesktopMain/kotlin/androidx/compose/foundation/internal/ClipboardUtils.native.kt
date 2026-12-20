@@ -20,11 +20,9 @@ import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.Clipboard
 import androidx.compose.ui.text.AnnotatedString
 
-internal actual suspend fun ClipEntry.readText(): String? = if (hasText()) getPlainText() else null
-
 internal actual suspend fun ClipEntry.readAnnotatedString(): AnnotatedString? {
-    val text = readText() ?: return null
-    return AnnotatedString(text)
+    if (!hasText()) return null
+    return AnnotatedString(getPlainText())
 }
 
 internal actual fun AnnotatedString?.toClipEntry(): ClipEntry? {

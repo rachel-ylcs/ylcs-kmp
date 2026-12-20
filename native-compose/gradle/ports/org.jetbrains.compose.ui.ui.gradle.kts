@@ -6,7 +6,7 @@ plugins {
 }
 
 kotlin {
-    compilerOptions.optIn.addAll("androidx.compose.ui.InternalComposeUiApi", "androidx.compose.ui.text.ExperimentalTextApi")
+    compilerOptions.optIn.addAll("androidx.compose.ui.InternalComposeUiApi", "androidx.compose.ui.platform.ExperimentalComposeUiHostApi", "androidx.compose.ui.text.ExperimentalTextApi")
     sourceSets {
         commonMain.dependencies {
             api(project(":ui-geometry"))

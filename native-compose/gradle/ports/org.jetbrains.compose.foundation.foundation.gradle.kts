@@ -6,7 +6,7 @@ plugins {
 }
 
 kotlin {
-    compilerOptions.optIn.addAll("androidx.compose.foundation.ExperimentalFoundationApi", "androidx.compose.ui.InternalComposeUiApi", "androidx.compose.ui.text.InternalTextApi")
+    compilerOptions.optIn.addAll("androidx.compose.foundation.ExperimentalFoundationApi", "androidx.compose.ui.InternalComposeUiApi", "androidx.compose.ui.text.InternalTextApi", "kotlin.experimental.ExperimentalNativeApi")
     sourceSets {
         commonMain.dependencies {
             api(libs.androidx.collection)
