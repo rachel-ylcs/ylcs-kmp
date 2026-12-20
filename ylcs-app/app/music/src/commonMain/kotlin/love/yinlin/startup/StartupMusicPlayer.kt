@@ -308,7 +308,7 @@ class StartupMusicPlayer(pool: StartupPool) : AsyncStartup(pool) {
 
     override suspend fun init() {
         coroutineScope {
-            awaitAll(
+            val _ = awaitAll(
                 // 初始化曲库
                 async { DataSourceMusic.initLibrary() },
                 // 初始化播放器

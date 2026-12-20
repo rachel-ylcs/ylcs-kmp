@@ -4,6 +4,8 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import love.yinlin.exception.catchingDefault
@@ -11,7 +13,7 @@ import love.yinlin.exception.catchingNull
 import kotlin.time.Instant
 
 @PublishedApi
-internal val DefaultTimeZone = catchingDefault(TimeZone.UTC) { TimeZone.currentSystemDefault() }
+internal val DefaultTimeZone = catchingDefault(TimeZone.UTC) { TimeZoneContext.System.currentTimeZone() }
 
 @PublishedApi
 internal val DefaultTime = LocalTime(0, 0, 0)
@@ -30,7 +32,7 @@ inline val Instant.toLocalTime: LocalTime? get() = this.toLocalDateTime?.time
 
 inline val Long.toLocalTime: LocalTime? get() = this.toLocalDateTime?.time
 
-inline val LocalDateTime.toInstant: Instant get() = this.toInstant(DefaultTimeZone)
+inline val LocalDateTime.toInstant: Instant get() = this.toInstant(DefaultTimeZone, TransitionHandler.USE_OFFSET_BEFORE)
 
 inline val LocalDateTime.toLong: Long get() = this.toInstant.toEpochMilliseconds()
 

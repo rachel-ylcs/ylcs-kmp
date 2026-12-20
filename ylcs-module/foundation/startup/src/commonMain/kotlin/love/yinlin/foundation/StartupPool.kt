@@ -119,7 +119,7 @@ open class StartupPool(
             coroutineScope {
                 val mutex = Mutex()
                 // 遍历依赖表
-                dependenciesList.mapNotNull { factory ->
+                val _ = dependenciesList.mapNotNull { factory ->
                     val id = factory.id
                     val dependencies = dependenciesMap[id] ?: []
                     val dispatcher = factory.dispatcher
@@ -160,7 +160,7 @@ open class StartupPool(
     fun initPoolLater(scope: CoroutineScope) {
         scope.launch(mainContext) {
             coroutineScope {
-                dependenciesList.map { factory ->
+                val _ = dependenciesList.map { factory ->
                     val id = factory.id
                     val task = taskLock.synchronized { taskMap[id] }
                     // 并行加载

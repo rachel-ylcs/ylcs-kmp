@@ -2,6 +2,7 @@ package love.yinlin.coroutines
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.nonCancellable
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
@@ -59,7 +60,8 @@ object Coroutines {
         contract {
             callsInPlace(block, InvocationKind.EXACTLY_ONCE)
         }
-        return withContext(waitContext, block)
+
+        return nonCancellable(block)
     }
 
     suspend inline fun <T> timeout(limit: Int, noinline block: suspend CoroutineScope.() -> T): T {

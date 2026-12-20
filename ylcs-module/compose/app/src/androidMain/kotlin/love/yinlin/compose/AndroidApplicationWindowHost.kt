@@ -30,7 +30,9 @@ internal class AndroidApplicationWindowHost(
     private val windows = ApplicationWindowManager(application)
     private val scope = CoroutineScope(SupervisorJob() + AndroidUiDispatcher.Main)
     private val changes = Channel<Unit>(Channel.CONFLATED)
-    private val snapshotObserver = Snapshot.registerGlobalWriteObserver { changes.trySend(Unit) }
+    private val snapshotObserver = Snapshot.registerGlobalWriteObserver {
+        val _ = changes.trySend(Unit)
+    }
     private val recomposer = Recomposer(scope.coroutineContext)
     private val composition = Composition(object : AbstractApplier<Unit>(Unit) {
         override fun onClear() = Unit
@@ -47,7 +49,7 @@ internal class AndroidApplicationWindowHost(
         scope.launch { for (_: Unit in changes) Snapshot.sendApplyNotifications() }
         scope.launch { recomposer.runRecomposeAndApplyChanges() }
         scope.launch {
-            snapshotFlow { windows.isEmpty }.first { it }
+            val _ = snapshotFlow { windows.isEmpty }.first { it }
             close()
         }
         throwSuppressed({

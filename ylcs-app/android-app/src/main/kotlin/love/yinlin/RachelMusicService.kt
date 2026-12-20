@@ -12,6 +12,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import love.yinlin.exception.cleaning
 import love.yinlin.media.MusicService
 import love.yinlin.media.lyrics.FloatingLyrics
 import love.yinlin.startup.StartupMusicPlayer
@@ -36,10 +37,13 @@ class RachelMusicService : MusicService(), LifecycleOwner {
     private suspend fun awaitMusicPlayer(): StartupMusicPlayer = coroutineScope {
         // Service 冷启动时可能还没有 Activity，不能依赖 Activity 启动 Compose 的全局快照通知。
         val changes = Channel<Unit>(Channel.CONFLATED)
-        val observer = Snapshot.registerGlobalWriteObserver { changes.trySend(Unit) }
-        val notifications = launch { for (change in changes) Snapshot.sendApplyNotifications() }
-        try { snapshotFlow { app.requireClassOrNull<StartupMusicPlayer>() }.filterNotNull().first() }
-        finally {
+        val observer = Snapshot.registerGlobalWriteObserver {
+            val _ = changes.trySend(Unit)
+        }
+        val notifications = launch { for (_: Unit in changes) Snapshot.sendApplyNotifications() }
+        cleaning({
+            snapshotFlow { app.requireClassOrNull<StartupMusicPlayer>() }.filterNotNull().first()
+        }) {
             observer.dispose()
             changes.close()
             notifications.cancel()
@@ -47,11 +51,13 @@ class RachelMusicService : MusicService(), LifecycleOwner {
     }
 
     override fun onDestroy() {
-        try { floatingLyrics?.detachService(this) }
-        finally {
+        cleaning({
+            floatingLyrics?.detachService(this)
+        }) {
             floatingLyrics = null
-            try { lifecycle.currentState = Lifecycle.State.DESTROYED }
-            finally { super.onDestroy() }
+            cleaning({
+                lifecycle.currentState = Lifecycle.State.DESTROYED
+            }) { super.onDestroy() }
         }
     }
 }

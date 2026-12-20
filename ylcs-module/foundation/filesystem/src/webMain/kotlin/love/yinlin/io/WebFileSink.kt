@@ -67,8 +67,10 @@ class WebFileSink(private val stream: FileSystemWritableFileStream) : RawSink {
     // 在 [close] 之后等待 OPFS 提交并传播写入失败
     suspend fun awaitClosed() {
         val completion = checkNotNull(closing) { "Close the sink before awaiting its completion" }
-        val failure = catchingError { completion.await() } ?: return
-        lastWrite?.await()
+        val failure = catchingError {
+            val _ = completion.await()
+        } ?: return
+        val _ = lastWrite?.await()
         throw failure
     }
 }

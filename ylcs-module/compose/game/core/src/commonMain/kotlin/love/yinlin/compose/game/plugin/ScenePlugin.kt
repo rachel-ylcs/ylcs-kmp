@@ -142,7 +142,7 @@ class ScenePlugin private constructor(
                                     val event = Event.Pointer.Down(id, transformPosition, layer, visible, arg)
                                     pointerMap[id] = event
                                     // 发送按下事件到消息队列
-                                    eventChannel.trySend(event)
+                                    val _ = eventChannel.trySend(event)
                                     break
                                 }
                             }
@@ -162,7 +162,7 @@ class ScenePlugin private constructor(
                                 // 转换坐标
                                 val transformPosition = camera.transformPointer(layer.layerType == LayerType.Absolute, position, eventSize)
                                 // 发送抬起事件到消息队列
-                                eventChannel.trySend(Event.Pointer.Up(id, transformPosition, layer, visible, event.position, event.arg))
+                                val _ = eventChannel.trySend(Event.Pointer.Up(id, transformPosition, layer, visible, event.position, event.arg))
                             }
                         }
 
@@ -176,7 +176,7 @@ class ScenePlugin private constructor(
                                 // 转换坐标
                                 val transformPosition = camera.transformPointer(layer.layerType == LayerType.Absolute, position, eventSize)
                                 // 发送移动事件到消息队列
-                                eventChannel.trySend(Event.Pointer.Move(id, transformPosition, layer, visible, event.position, event.arg))
+                                val _ = eventChannel.trySend(Event.Pointer.Move(id, transformPosition, layer, visible, event.position, event.arg))
                             }
                         }
                     }

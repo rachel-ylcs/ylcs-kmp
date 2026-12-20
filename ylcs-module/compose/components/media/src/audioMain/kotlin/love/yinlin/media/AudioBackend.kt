@@ -47,7 +47,9 @@ internal class AudioBackend(
     }
 
     private fun onEvent(revision: Long, kind: Int, value: Long, message: String?) {
-        if (!isClosed) events.trySend(AudioEvent(revision, kind, value, message))
+        if (!isClosed) {
+            val _ = events.trySend(AudioEvent(revision, kind, value, message))
+        }
     }
 
     fun <T> withHandle(default: T, action: (Long) -> T): T {

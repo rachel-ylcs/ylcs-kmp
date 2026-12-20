@@ -12,13 +12,13 @@ internal class BlurFrameRequests(scope: CoroutineScope, onFrame: () -> Unit) {
     private val consumer = scope.launch {
         for (_: Unit in pending) {
             withFrameNanos { }
-            pending.tryReceive()
+            val _ = pending.tryReceive()
             onFrame()
         }
     }
 
     fun request() {
-        pending.trySend(Unit)
+        val _ = pending.trySend(Unit)
     }
 
     fun close() {

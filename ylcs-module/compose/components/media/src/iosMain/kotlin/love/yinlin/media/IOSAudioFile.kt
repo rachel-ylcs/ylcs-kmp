@@ -1,12 +1,12 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class, kotlinx.cinterop.BetaInteropApi::class)
+@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.media
 
-import kotlinx.coroutines.NonCancellable
+import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlinx.coroutines.withContext
-import love.yinlin.coroutines.ioContext
+import love.yinlin.coroutines.Coroutines
 import love.yinlin.exception.catching
 import love.yinlin.exception.catchingError
+import love.yinlin.exception.cleaning
 import love.yinlin.fs.File
 import platform.Foundation.*
 import kotlin.coroutines.resumeWithException
@@ -18,8 +18,13 @@ internal suspend fun <T> withIOSAudioFile(path: String, load: suspend (String) -
 
     // NSURLSession owns its download URL until the callback returns. The decoder keeps its file open after load.
     val file = downloadIOSAudio(url)
-    try { return load(file.path) }
-    finally { withContext(NonCancellable + ioContext) { catching { file.deleteSync() } } }
+    return cleaning({
+        load(file.path)
+    }) {
+        Coroutines.wait {
+            catching { file.delete() }
+        }
+    }
 }
 
 private suspend fun downloadIOSAudio(url: NSURL): File = suspendCancellableCoroutine { continuation ->

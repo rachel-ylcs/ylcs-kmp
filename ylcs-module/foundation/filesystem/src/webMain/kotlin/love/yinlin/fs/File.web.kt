@@ -1,6 +1,7 @@
 @file:OptIn(ExperimentalWasmJsInterop::class)
 package love.yinlin.fs
 
+import kotlinx.coroutines.asDeferred
 import kotlinx.coroutines.await
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -41,7 +42,9 @@ private suspend fun FileSystemFileHandle.openWritable(append: Boolean = false): 
 
     try {
         currentCoroutineContext().ensureActive()
-        if (append) stream.seek(getFile().await().size.toDouble()).await()
+        if (append) {
+            val _ = stream.seek(getFile().await().size.toDouble()).await()
+        }
         return stream
     }
     catch (error: Throwable) {
@@ -116,7 +119,7 @@ private class WebFile private constructor(private val uri: String, private val s
         require(segments.isNotEmpty()) { "Cannot delete the OPFS root" }
 
         val parent = parentHandle() ?: return@io
-        ignoreMissingEntry(parent.removeEntry(name)).await()
+        val _ = ignoreMissingEntry(parent.removeEntry(name)).await()
     }
 
     override fun deleteSync(): Unit = unsupportedPlatform()
@@ -166,12 +169,12 @@ private class WebFile private constructor(private val uri: String, private val s
 
             // 按从叶到根的顺序删除已复制条目，保留移动期间新建的其他条目
             for ([directory, entry] in copiedEntries) {
-                ignoreMissingEntry(directory.removeEntry(entry)).await()
+                val _ = ignoreMissingEntry(directory.removeEntry(entry)).await()
             }
         }
 
         // 保留已经提交的目标，即使删除源失败
-        sourceParent.removeEntry(name).await()
+        val _ = sourceParent.removeEntry(name).await()
     }
 
     private suspend fun copyDirectory(

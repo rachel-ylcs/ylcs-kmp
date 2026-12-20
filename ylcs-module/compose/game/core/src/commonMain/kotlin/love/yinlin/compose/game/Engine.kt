@@ -94,7 +94,9 @@ class Engine(
                             // 并行加载
                             val task = async {
                                 // 等待依赖插件完成
-                                for (dependencyTask in dependencyTasks) dependencyTask.await()
+                                for (dependencyTask in dependencyTasks) {
+                                    val _ = dependencyTask.await()
+                                }
                                 if (!plugin.isInitialized) {
                                     val pluginResult = plugin.onInitialize()
                                     Coroutines.main { plugin.isInitialized = pluginResult }

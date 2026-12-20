@@ -95,7 +95,9 @@ internal class PCVideoController(topBar: VideoActionBar.Factory, bottomBar: Vide
                     AudioEvent.PLAYBACK_STATE -> updatePlayback(backend.query().isPlaying)
                     AudioEvent.FRAME -> {
                         if (VideoNative.requiresRenderingContext) ++frameVersion
-                        else if (activeSurfaces > 0) frameRequests.trySend(Unit)
+                        else if (activeSurfaces > 0) {
+                            val _ = frameRequests.trySend(Unit)
+                        }
                     }
                     AudioEvent.ERROR -> {
                         desiredPlaying = false
@@ -219,7 +221,9 @@ internal class PCVideoController(topBar: VideoActionBar.Factory, bottomBar: Vide
     override fun SurfaceContent(modifier: Modifier) {
         DisposableEffect(Unit) {
             ++activeSurfaces
-            if (!VideoNative.requiresRenderingContext) frameRequests.trySend(Unit)
+            if (!VideoNative.requiresRenderingContext) {
+                val _ = frameRequests.trySend(Unit)
+            }
             onDispose { --activeSurfaces }
         }
 

@@ -65,8 +65,6 @@ import love.yinlin.compose.image.input.ImageSource
 import love.yinlin.compose.platform.inspector
 import love.yinlin.compose.window.rememberOffScreenWindowState
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.coroutines.cpuContext
-import love.yinlin.coroutines.waitContext
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
 import kotlin.math.abs
@@ -434,7 +432,9 @@ private fun rememberAnimatedImageFrame(result: ImageResult, state: ImageState): 
                     deadline = maxOf(deadline, now) + animation.durations[next] * 1000000L
                 }
             }) {
-                Coroutines.with(waitContext, cpuContext) { decoder?.close() }
+                Coroutines.wait {
+                    Coroutines.cpu { decoder?.close() }
+                }
             }
         }
 
