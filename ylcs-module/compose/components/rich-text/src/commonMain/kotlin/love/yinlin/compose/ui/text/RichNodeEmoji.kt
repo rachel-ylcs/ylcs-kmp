@@ -4,7 +4,7 @@ import androidx.compose.runtime.Stable
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.int
-import love.yinlin.extension.json
+import love.yinlin.serialization.json
 
 @RichExternal(RichDrawer::class)
 @Stable

@@ -10,8 +10,8 @@ import love.yinlin.data.rachel.game.info.AQInfo
 import love.yinlin.data.rachel.game.info.AQQuestion
 import love.yinlin.data.rachel.game.info.AQResult
 import love.yinlin.data.rachel.game.info.AQUserAnswer
-import love.yinlin.extension.to
-import love.yinlin.extension.toJson
+import love.yinlin.serialization.to
+import love.yinlin.serialization.toJson
 
 // 答题
 class AnswerQuestionManager : RankGameManager() {

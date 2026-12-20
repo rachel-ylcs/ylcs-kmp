@@ -13,11 +13,11 @@ import androidx.compose.ui.unit.sp
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import love.yinlin.compose.Colors
-import love.yinlin.extension.Array
-import love.yinlin.extension.Boolean
-import love.yinlin.extension.Float
-import love.yinlin.extension.Int
-import love.yinlin.extension.JsonObjectScope
+import love.yinlin.serialization.Array
+import love.yinlin.serialization.Boolean
+import love.yinlin.serialization.Float
+import love.yinlin.serialization.Int
+import love.yinlin.serialization.JsonObjectScope
 import love.yinlin.lang.then
 
 @Stable

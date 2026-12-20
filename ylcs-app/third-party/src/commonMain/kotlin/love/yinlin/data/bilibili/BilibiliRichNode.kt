@@ -3,10 +3,10 @@ package love.yinlin.data.bilibili
 import androidx.compose.runtime.Stable
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonArray
-import love.yinlin.extension.Object
-import love.yinlin.extension.String
-import love.yinlin.extension.arr
-import love.yinlin.extension.obj
+import love.yinlin.serialization.Object
+import love.yinlin.serialization.String
+import love.yinlin.serialization.arr
+import love.yinlin.serialization.obj
 
 @Stable
 @Serializable

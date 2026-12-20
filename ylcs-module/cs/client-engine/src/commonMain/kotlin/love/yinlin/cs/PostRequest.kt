@@ -8,9 +8,9 @@ import kotlinx.serialization.json.JsonArray
 import love.yinlin.exception.catchingDefault
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.makeArray
-import love.yinlin.extension.to
-import love.yinlin.extension.toJson
+import love.yinlin.serialization.jsonArray
+import love.yinlin.serialization.to
+import love.yinlin.serialization.toJson
 
 suspend inline fun API<APIType.Post>.internalRequestCallback(
     noinline builder: HttpRequestBuilder.() -> Unit,
@@ -32,21 +32,21 @@ suspend inline fun <reified R : Any> API<APIType.Post>.internalRequestReturnNull
 // 回调版
 
 suspend inline fun API00<APIType.Post>.request(crossinline block: suspend () -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
 
     }) }) {
         block()
     }
 
 suspend inline fun <reified I1> API10<APIType.Post, I1>.request(i1: I1, crossinline block: suspend () -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
     }) }) {
         block()
     }
 
 suspend inline fun <reified I1, reified I2> API20<APIType.Post, I1, I2>.request(i1: I1, i2: I2, crossinline block: suspend () -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
     }) }) {
@@ -54,7 +54,7 @@ suspend inline fun <reified I1, reified I2> API20<APIType.Post, I1, I2>.request(
     }
 
 suspend inline fun <reified I1, reified I2, reified I3> API30<APIType.Post, I1, I2, I3>.request(i1: I1, i2: I2, i3: I3, crossinline block: suspend () -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -63,7 +63,7 @@ suspend inline fun <reified I1, reified I2, reified I3> API30<APIType.Post, I1, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4> API40<APIType.Post, I1, I2, I3, I4>.request(i1: I1, i2: I2, i3: I3, i4: I4, crossinline block: suspend () -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -73,7 +73,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4> API40<APITyp
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5> API50<APIType.Post, I1, I2, I3, I4, I5>.request(i1: I1, i2: I2, i3: I3, i4: I4, i5: I5, crossinline block: suspend () -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -84,7 +84,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5> 
     }
 
 suspend inline fun <reified O1> API01<APIType.Post, O1>.request(crossinline block: suspend (O1) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
 
     }) }) {
         val [o1] = it.body<JsonArray>()
@@ -92,7 +92,7 @@ suspend inline fun <reified O1> API01<APIType.Post, O1>.request(crossinline bloc
     }
 
 suspend inline fun <reified I1, reified O1> API11<APIType.Post, I1, O1>.request(i1: I1, crossinline block: suspend (O1) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
     }) }) {
         val [o1] = it.body<JsonArray>()
@@ -100,7 +100,7 @@ suspend inline fun <reified I1, reified O1> API11<APIType.Post, I1, O1>.request(
     }
 
 suspend inline fun <reified I1, reified I2, reified O1> API21<APIType.Post, I1, I2, O1>.request(i1: I1, i2: I2, crossinline block: suspend (O1) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
     }) }) {
@@ -109,7 +109,7 @@ suspend inline fun <reified I1, reified I2, reified O1> API21<APIType.Post, I1, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified O1> API31<APIType.Post, I1, I2, I3, O1>.request(i1: I1, i2: I2, i3: I3, crossinline block: suspend (O1) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -119,7 +119,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified O1> API31<APITyp
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1> API41<APIType.Post, I1, I2, I3, I4, O1>.request(i1: I1, i2: I2, i3: I3, i4: I4, crossinline block: suspend (O1) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -130,7 +130,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1> 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, reified O1> API51<APIType.Post, I1, I2, I3, I4, I5, O1>.request(i1: I1, i2: I2, i3: I3, i4: I4, i5: I5, crossinline block: suspend (O1) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -142,7 +142,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, 
     }
 
 suspend inline fun <reified O1, reified O2> API02<APIType.Post, O1, O2>.request(crossinline block: suspend (O1, O2) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
 
     }) }) {
         val [o1, o2] = it.body<JsonArray>()
@@ -150,7 +150,7 @@ suspend inline fun <reified O1, reified O2> API02<APIType.Post, O1, O2>.request(
     }
 
 suspend inline fun <reified I1, reified O1, reified O2> API12<APIType.Post, I1, O1, O2>.request(i1: I1, crossinline block: suspend (O1, O2) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
     }) }) {
         val [o1, o2] = it.body<JsonArray>()
@@ -158,7 +158,7 @@ suspend inline fun <reified I1, reified O1, reified O2> API12<APIType.Post, I1, 
     }
 
 suspend inline fun <reified I1, reified I2, reified O1, reified O2> API22<APIType.Post, I1, I2, O1, O2>.request(i1: I1, i2: I2, crossinline block: suspend (O1, O2) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
     }) }) {
@@ -167,7 +167,7 @@ suspend inline fun <reified I1, reified I2, reified O1, reified O2> API22<APITyp
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2> API32<APIType.Post, I1, I2, I3, O1, O2>.request(i1: I1, i2: I2, i3: I3, crossinline block: suspend (O1, O2) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -177,7 +177,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2> 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, reified O2> API42<APIType.Post, I1, I2, I3, I4, O1, O2>.request(i1: I1, i2: I2, i3: I3, i4: I4, crossinline block: suspend (O1, O2) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -188,7 +188,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, reified O1, reified O2> API52<APIType.Post, I1, I2, I3, I4, I5, O1, O2>.request(i1: I1, i2: I2, i3: I3, i4: I4, i5: I5, crossinline block: suspend (O1, O2) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -200,7 +200,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, 
     }
 
 suspend inline fun <reified O1, reified O2, reified O3> API03<APIType.Post, O1, O2, O3>.request(crossinline block: suspend (O1, O2, O3) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
 
     }) }) {
         val [o1, o2, o3] = it.body<JsonArray>()
@@ -208,7 +208,7 @@ suspend inline fun <reified O1, reified O2, reified O3> API03<APIType.Post, O1, 
     }
 
 suspend inline fun <reified I1, reified O1, reified O2, reified O3> API13<APIType.Post, I1, O1, O2, O3>.request(i1: I1, crossinline block: suspend (O1, O2, O3) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
     }) }) {
         val [o1, o2, o3] = it.body<JsonArray>()
@@ -216,7 +216,7 @@ suspend inline fun <reified I1, reified O1, reified O2, reified O3> API13<APITyp
     }
 
 suspend inline fun <reified I1, reified I2, reified O1, reified O2, reified O3> API23<APIType.Post, I1, I2, O1, O2, O3>.request(i1: I1, i2: I2, crossinline block: suspend (O1, O2, O3) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
     }) }) {
@@ -225,7 +225,7 @@ suspend inline fun <reified I1, reified I2, reified O1, reified O2, reified O3> 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2, reified O3> API33<APIType.Post, I1, I2, I3, O1, O2, O3>.request(i1: I1, i2: I2, i3: I3, crossinline block: suspend (O1, O2, O3) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -235,7 +235,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, reified O2, reified O3> API43<APIType.Post, I1, I2, I3, I4, O1, O2, O3>.request(i1: I1, i2: I2, i3: I3, i4: I4, crossinline block: suspend (O1, O2, O3) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -246,7 +246,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, reified O1, reified O2, reified O3> API53<APIType.Post, I1, I2, I3, I4, I5, O1, O2, O3>.request(i1: I1, i2: I2, i3: I3, i4: I4, i5: I5, crossinline block: suspend (O1, O2, O3) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -258,7 +258,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, 
     }
 
 suspend inline fun <reified O1, reified O2, reified O3, reified O4> API04<APIType.Post, O1, O2, O3, O4>.request(crossinline block: suspend (O1, O2, O3, O4) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
 
     }) }) {
         val [o1, o2, o3, o4] = it.body<JsonArray>()
@@ -266,7 +266,7 @@ suspend inline fun <reified O1, reified O2, reified O3, reified O4> API04<APITyp
     }
 
 suspend inline fun <reified I1, reified O1, reified O2, reified O3, reified O4> API14<APIType.Post, I1, O1, O2, O3, O4>.request(i1: I1, crossinline block: suspend (O1, O2, O3, O4) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
     }) }) {
         val [o1, o2, o3, o4] = it.body<JsonArray>()
@@ -274,7 +274,7 @@ suspend inline fun <reified I1, reified O1, reified O2, reified O3, reified O4> 
     }
 
 suspend inline fun <reified I1, reified I2, reified O1, reified O2, reified O3, reified O4> API24<APIType.Post, I1, I2, O1, O2, O3, O4>.request(i1: I1, i2: I2, crossinline block: suspend (O1, O2, O3, O4) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
     }) }) {
@@ -283,7 +283,7 @@ suspend inline fun <reified I1, reified I2, reified O1, reified O2, reified O3, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2, reified O3, reified O4> API34<APIType.Post, I1, I2, I3, O1, O2, O3, O4>.request(i1: I1, i2: I2, i3: I3, crossinline block: suspend (O1, O2, O3, O4) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -293,7 +293,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, reified O2, reified O3, reified O4> API44<APIType.Post, I1, I2, I3, I4, O1, O2, O3, O4>.request(i1: I1, i2: I2, i3: I3, i4: I4, crossinline block: suspend (O1, O2, O3, O4) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -304,7 +304,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, reified O1, reified O2, reified O3, reified O4> API54<APIType.Post, I1, I2, I3, I4, I5, O1, O2, O3, O4>.request(i1: I1, i2: I2, i3: I3, i4: I4, i5: I5, crossinline block: suspend (O1, O2, O3, O4) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -316,7 +316,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, 
     }
 
 suspend inline fun <reified O1, reified O2, reified O3, reified O4, reified O5> API05<APIType.Post, O1, O2, O3, O4, O5>.request(crossinline block: suspend (O1, O2, O3, O4, O5) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
 
     }) }) {
         val [o1, o2, o3, o4, o5] = it.body<JsonArray>()
@@ -324,7 +324,7 @@ suspend inline fun <reified O1, reified O2, reified O3, reified O4, reified O5> 
     }
 
 suspend inline fun <reified I1, reified O1, reified O2, reified O3, reified O4, reified O5> API15<APIType.Post, I1, O1, O2, O3, O4, O5>.request(i1: I1, crossinline block: suspend (O1, O2, O3, O4, O5) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
     }) }) {
         val [o1, o2, o3, o4, o5] = it.body<JsonArray>()
@@ -332,7 +332,7 @@ suspend inline fun <reified I1, reified O1, reified O2, reified O3, reified O4, 
     }
 
 suspend inline fun <reified I1, reified I2, reified O1, reified O2, reified O3, reified O4, reified O5> API25<APIType.Post, I1, I2, O1, O2, O3, O4, O5>.request(i1: I1, i2: I2, crossinline block: suspend (O1, O2, O3, O4, O5) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
     }) }) {
@@ -341,7 +341,7 @@ suspend inline fun <reified I1, reified I2, reified O1, reified O2, reified O3, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2, reified O3, reified O4, reified O5> API35<APIType.Post, I1, I2, I3, O1, O2, O3, O4, O5>.request(i1: I1, i2: I2, i3: I3, crossinline block: suspend (O1, O2, O3, O4, O5) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -351,7 +351,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, reified O2, reified O3, reified O4, reified O5> API45<APIType.Post, I1, I2, I3, I4, O1, O2, O3, O4, O5>.request(i1: I1, i2: I2, i3: I3, i4: I4, crossinline block: suspend (O1, O2, O3, O4, O5) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -362,7 +362,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, reified O1, reified O2, reified O3, reified O4, reified O5> API55<APIType.Post, I1, I2, I3, I4, I5, O1, O2, O3, O4, O5>.request(i1: I1, i2: I2, i3: I3, i4: I4, i5: I5, crossinline block: suspend (O1, O2, O3, O4, O5) -> Unit) =
-    internalRequestCallback({ setBody(makeArray {
+    internalRequestCallback({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -378,30 +378,30 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, 
 
 
 suspend inline fun API00<APIType.Post>.request() =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
 
     }) }) { }
 
 suspend inline fun <reified I1> API10<APIType.Post, I1>.request(i1: I1) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
     }) }) { }
 
 suspend inline fun <reified I1, reified I2> API20<APIType.Post, I1, I2>.request(i1: I1, i2: I2) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
     }) }) { }
 
 suspend inline fun <reified I1, reified I2, reified I3> API30<APIType.Post, I1, I2, I3>.request(i1: I1, i2: I2, i3: I3) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
     }) }) { }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4> API40<APIType.Post, I1, I2, I3, I4>.request(i1: I1, i2: I2, i3: I3, i4: I4) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -409,7 +409,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4> API40<APITyp
     }) }) { }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5> API50<APIType.Post, I1, I2, I3, I4, I5>.request(i1: I1, i2: I2, i3: I3, i4: I4, i5: I5) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -418,7 +418,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5> 
     }) }) { }
 
 suspend inline fun <reified O1> API01<APIType.Post, O1>.request() =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
 
     }) }) {
         val [o1] = it.body<JsonArray>()
@@ -426,7 +426,7 @@ suspend inline fun <reified O1> API01<APIType.Post, O1>.request() =
     }
 
 suspend inline fun <reified I1, reified O1> API11<APIType.Post, I1, O1>.request(i1: I1) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
     }) }) {
         val [o1] = it.body<JsonArray>()
@@ -434,7 +434,7 @@ suspend inline fun <reified I1, reified O1> API11<APIType.Post, I1, O1>.request(
     }
 
 suspend inline fun <reified I1, reified I2, reified O1> API21<APIType.Post, I1, I2, O1>.request(i1: I1, i2: I2) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
     }) }) {
@@ -443,7 +443,7 @@ suspend inline fun <reified I1, reified I2, reified O1> API21<APIType.Post, I1, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified O1> API31<APIType.Post, I1, I2, I3, O1>.request(i1: I1, i2: I2, i3: I3) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -453,7 +453,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified O1> API31<APITyp
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1> API41<APIType.Post, I1, I2, I3, I4, O1>.request(i1: I1, i2: I2, i3: I3, i4: I4) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -464,7 +464,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1> 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, reified O1> API51<APIType.Post, I1, I2, I3, I4, I5, O1>.request(i1: I1, i2: I2, i3: I3, i4: I4, i5: I5) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -476,7 +476,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, 
     }
 
 suspend inline fun <reified O1, reified O2> API02<APIType.Post, O1, O2>.request() =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
 
     }) }) {
         val [o1, o2] = it.body<JsonArray>()
@@ -484,7 +484,7 @@ suspend inline fun <reified O1, reified O2> API02<APIType.Post, O1, O2>.request(
     }
 
 suspend inline fun <reified I1, reified O1, reified O2> API12<APIType.Post, I1, O1, O2>.request(i1: I1) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
     }) }) {
         val [o1, o2] = it.body<JsonArray>()
@@ -492,7 +492,7 @@ suspend inline fun <reified I1, reified O1, reified O2> API12<APIType.Post, I1, 
     }
 
 suspend inline fun <reified I1, reified I2, reified O1, reified O2> API22<APIType.Post, I1, I2, O1, O2>.request(i1: I1, i2: I2) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
     }) }) {
@@ -501,7 +501,7 @@ suspend inline fun <reified I1, reified I2, reified O1, reified O2> API22<APITyp
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2> API32<APIType.Post, I1, I2, I3, O1, O2>.request(i1: I1, i2: I2, i3: I3) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -511,7 +511,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2> 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, reified O2> API42<APIType.Post, I1, I2, I3, I4, O1, O2>.request(i1: I1, i2: I2, i3: I3, i4: I4) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -522,7 +522,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, reified O1, reified O2> API52<APIType.Post, I1, I2, I3, I4, I5, O1, O2>.request(i1: I1, i2: I2, i3: I3, i4: I4, i5: I5) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -534,7 +534,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, 
     }
 
 suspend inline fun <reified O1, reified O2, reified O3> API03<APIType.Post, O1, O2, O3>.request() =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
 
     }) }) {
         val [o1, o2, o3] = it.body<JsonArray>()
@@ -542,7 +542,7 @@ suspend inline fun <reified O1, reified O2, reified O3> API03<APIType.Post, O1, 
     }
 
 suspend inline fun <reified I1, reified O1, reified O2, reified O3> API13<APIType.Post, I1, O1, O2, O3>.request(i1: I1) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
     }) }) {
         val [o1, o2, o3] = it.body<JsonArray>()
@@ -550,7 +550,7 @@ suspend inline fun <reified I1, reified O1, reified O2, reified O3> API13<APITyp
     }
 
 suspend inline fun <reified I1, reified I2, reified O1, reified O2, reified O3> API23<APIType.Post, I1, I2, O1, O2, O3>.request(i1: I1, i2: I2) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
     }) }) {
@@ -559,7 +559,7 @@ suspend inline fun <reified I1, reified I2, reified O1, reified O2, reified O3> 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2, reified O3> API33<APIType.Post, I1, I2, I3, O1, O2, O3>.request(i1: I1, i2: I2, i3: I3) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -569,7 +569,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, reified O2, reified O3> API43<APIType.Post, I1, I2, I3, I4, O1, O2, O3>.request(i1: I1, i2: I2, i3: I3, i4: I4) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -580,7 +580,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, reified O1, reified O2, reified O3> API53<APIType.Post, I1, I2, I3, I4, I5, O1, O2, O3>.request(i1: I1, i2: I2, i3: I3, i4: I4, i5: I5) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -592,7 +592,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, 
     }
 
 suspend inline fun <reified O1, reified O2, reified O3, reified O4> API04<APIType.Post, O1, O2, O3, O4>.request() =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
 
     }) }) {
         val [o1, o2, o3, o4] = it.body<JsonArray>()
@@ -600,7 +600,7 @@ suspend inline fun <reified O1, reified O2, reified O3, reified O4> API04<APITyp
     }
 
 suspend inline fun <reified I1, reified O1, reified O2, reified O3, reified O4> API14<APIType.Post, I1, O1, O2, O3, O4>.request(i1: I1) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
     }) }) {
         val [o1, o2, o3, o4] = it.body<JsonArray>()
@@ -608,7 +608,7 @@ suspend inline fun <reified I1, reified O1, reified O2, reified O3, reified O4> 
     }
 
 suspend inline fun <reified I1, reified I2, reified O1, reified O2, reified O3, reified O4> API24<APIType.Post, I1, I2, O1, O2, O3, O4>.request(i1: I1, i2: I2) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
     }) }) {
@@ -617,7 +617,7 @@ suspend inline fun <reified I1, reified I2, reified O1, reified O2, reified O3, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2, reified O3, reified O4> API34<APIType.Post, I1, I2, I3, O1, O2, O3, O4>.request(i1: I1, i2: I2, i3: I3) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -627,7 +627,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, reified O2, reified O3, reified O4> API44<APIType.Post, I1, I2, I3, I4, O1, O2, O3, O4>.request(i1: I1, i2: I2, i3: I3, i4: I4) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -638,7 +638,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, reified O1, reified O2, reified O3, reified O4> API54<APIType.Post, I1, I2, I3, I4, I5, O1, O2, O3, O4>.request(i1: I1, i2: I2, i3: I3, i4: I4, i5: I5) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -650,7 +650,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, 
     }
 
 suspend inline fun <reified O1, reified O2, reified O3, reified O4, reified O5> API05<APIType.Post, O1, O2, O3, O4, O5>.request() =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
 
     }) }) {
         val [o1, o2, o3, o4, o5] = it.body<JsonArray>()
@@ -658,7 +658,7 @@ suspend inline fun <reified O1, reified O2, reified O3, reified O4, reified O5> 
     }
 
 suspend inline fun <reified I1, reified O1, reified O2, reified O3, reified O4, reified O5> API15<APIType.Post, I1, O1, O2, O3, O4, O5>.request(i1: I1) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
     }) }) {
         val [o1, o2, o3, o4, o5] = it.body<JsonArray>()
@@ -666,7 +666,7 @@ suspend inline fun <reified I1, reified O1, reified O2, reified O3, reified O4, 
     }
 
 suspend inline fun <reified I1, reified I2, reified O1, reified O2, reified O3, reified O4, reified O5> API25<APIType.Post, I1, I2, O1, O2, O3, O4, O5>.request(i1: I1, i2: I2) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
     }) }) {
@@ -675,7 +675,7 @@ suspend inline fun <reified I1, reified I2, reified O1, reified O2, reified O3, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2, reified O3, reified O4, reified O5> API35<APIType.Post, I1, I2, I3, O1, O2, O3, O4, O5>.request(i1: I1, i2: I2, i3: I3) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -685,7 +685,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, reified O2, reified O3, reified O4, reified O5> API45<APIType.Post, I1, I2, I3, I4, O1, O2, O3, O4, O5>.request(i1: I1, i2: I2, i3: I3, i4: I4) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -696,7 +696,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, reified O1, reified O2, reified O3, reified O4, reified O5> API55<APIType.Post, I1, I2, I3, I4, I5, O1, O2, O3, O4, O5>.request(i1: I1, i2: I2, i3: I3, i4: I4, i5: I5) =
-    internalRequestReturn({ setBody(makeArray {
+    internalRequestReturn({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -712,30 +712,30 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, 
 
 
 suspend inline fun API00<APIType.Post>.requestNull() =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
 
     }) }) { }
 
 suspend inline fun <reified I1> API10<APIType.Post, I1>.requestNull(i1: I1) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
     }) }) { }
 
 suspend inline fun <reified I1, reified I2> API20<APIType.Post, I1, I2>.requestNull(i1: I1, i2: I2) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
     }) }) { }
 
 suspend inline fun <reified I1, reified I2, reified I3> API30<APIType.Post, I1, I2, I3>.requestNull(i1: I1, i2: I2, i3: I3) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
     }) }) { }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4> API40<APIType.Post, I1, I2, I3, I4>.requestNull(i1: I1, i2: I2, i3: I3, i4: I4) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -743,7 +743,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4> API40<APITyp
     }) }) { }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5> API50<APIType.Post, I1, I2, I3, I4, I5>.requestNull(i1: I1, i2: I2, i3: I3, i4: I4, i5: I5) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -752,7 +752,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5> 
     }) }) { }
 
 suspend inline fun <reified O1> API01<APIType.Post, O1>.requestNull() =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
 
     }) }) {
         val [o1] = it.body<JsonArray>()
@@ -760,7 +760,7 @@ suspend inline fun <reified O1> API01<APIType.Post, O1>.requestNull() =
     }
 
 suspend inline fun <reified I1, reified O1> API11<APIType.Post, I1, O1>.requestNull(i1: I1) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
     }) }) {
         val [o1] = it.body<JsonArray>()
@@ -768,7 +768,7 @@ suspend inline fun <reified I1, reified O1> API11<APIType.Post, I1, O1>.requestN
     }
 
 suspend inline fun <reified I1, reified I2, reified O1> API21<APIType.Post, I1, I2, O1>.requestNull(i1: I1, i2: I2) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
     }) }) {
@@ -777,7 +777,7 @@ suspend inline fun <reified I1, reified I2, reified O1> API21<APIType.Post, I1, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified O1> API31<APIType.Post, I1, I2, I3, O1>.requestNull(i1: I1, i2: I2, i3: I3) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -787,7 +787,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified O1> API31<APITyp
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1> API41<APIType.Post, I1, I2, I3, I4, O1>.requestNull(i1: I1, i2: I2, i3: I3, i4: I4) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -798,7 +798,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1> 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, reified O1> API51<APIType.Post, I1, I2, I3, I4, I5, O1>.requestNull(i1: I1, i2: I2, i3: I3, i4: I4, i5: I5) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -810,7 +810,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, 
     }
 
 suspend inline fun <reified O1, reified O2> API02<APIType.Post, O1, O2>.requestNull() =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
 
     }) }) {
         val [o1, o2] = it.body<JsonArray>()
@@ -818,7 +818,7 @@ suspend inline fun <reified O1, reified O2> API02<APIType.Post, O1, O2>.requestN
     }
 
 suspend inline fun <reified I1, reified O1, reified O2> API12<APIType.Post, I1, O1, O2>.requestNull(i1: I1) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
     }) }) {
         val [o1, o2] = it.body<JsonArray>()
@@ -826,7 +826,7 @@ suspend inline fun <reified I1, reified O1, reified O2> API12<APIType.Post, I1, 
     }
 
 suspend inline fun <reified I1, reified I2, reified O1, reified O2> API22<APIType.Post, I1, I2, O1, O2>.requestNull(i1: I1, i2: I2) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
     }) }) {
@@ -835,7 +835,7 @@ suspend inline fun <reified I1, reified I2, reified O1, reified O2> API22<APITyp
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2> API32<APIType.Post, I1, I2, I3, O1, O2>.requestNull(i1: I1, i2: I2, i3: I3) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -845,7 +845,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2> 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, reified O2> API42<APIType.Post, I1, I2, I3, I4, O1, O2>.requestNull(i1: I1, i2: I2, i3: I3, i4: I4) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -856,7 +856,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, reified O1, reified O2> API52<APIType.Post, I1, I2, I3, I4, I5, O1, O2>.requestNull(i1: I1, i2: I2, i3: I3, i4: I4, i5: I5) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -868,7 +868,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, 
     }
 
 suspend inline fun <reified O1, reified O2, reified O3> API03<APIType.Post, O1, O2, O3>.requestNull() =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
 
     }) }) {
         val [o1, o2, o3] = it.body<JsonArray>()
@@ -876,7 +876,7 @@ suspend inline fun <reified O1, reified O2, reified O3> API03<APIType.Post, O1, 
     }
 
 suspend inline fun <reified I1, reified O1, reified O2, reified O3> API13<APIType.Post, I1, O1, O2, O3>.requestNull(i1: I1) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
     }) }) {
         val [o1, o2, o3] = it.body<JsonArray>()
@@ -884,7 +884,7 @@ suspend inline fun <reified I1, reified O1, reified O2, reified O3> API13<APITyp
     }
 
 suspend inline fun <reified I1, reified I2, reified O1, reified O2, reified O3> API23<APIType.Post, I1, I2, O1, O2, O3>.requestNull(i1: I1, i2: I2) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
     }) }) {
@@ -893,7 +893,7 @@ suspend inline fun <reified I1, reified I2, reified O1, reified O2, reified O3> 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2, reified O3> API33<APIType.Post, I1, I2, I3, O1, O2, O3>.requestNull(i1: I1, i2: I2, i3: I3) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -903,7 +903,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, reified O2, reified O3> API43<APIType.Post, I1, I2, I3, I4, O1, O2, O3>.requestNull(i1: I1, i2: I2, i3: I3, i4: I4) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -914,7 +914,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, reified O1, reified O2, reified O3> API53<APIType.Post, I1, I2, I3, I4, I5, O1, O2, O3>.requestNull(i1: I1, i2: I2, i3: I3, i4: I4, i5: I5) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -926,7 +926,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, 
     }
 
 suspend inline fun <reified O1, reified O2, reified O3, reified O4> API04<APIType.Post, O1, O2, O3, O4>.requestNull() =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
 
     }) }) {
         val [o1, o2, o3, o4] = it.body<JsonArray>()
@@ -934,7 +934,7 @@ suspend inline fun <reified O1, reified O2, reified O3, reified O4> API04<APITyp
     }
 
 suspend inline fun <reified I1, reified O1, reified O2, reified O3, reified O4> API14<APIType.Post, I1, O1, O2, O3, O4>.requestNull(i1: I1) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
     }) }) {
         val [o1, o2, o3, o4] = it.body<JsonArray>()
@@ -942,7 +942,7 @@ suspend inline fun <reified I1, reified O1, reified O2, reified O3, reified O4> 
     }
 
 suspend inline fun <reified I1, reified I2, reified O1, reified O2, reified O3, reified O4> API24<APIType.Post, I1, I2, O1, O2, O3, O4>.requestNull(i1: I1, i2: I2) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
     }) }) {
@@ -951,7 +951,7 @@ suspend inline fun <reified I1, reified I2, reified O1, reified O2, reified O3, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2, reified O3, reified O4> API34<APIType.Post, I1, I2, I3, O1, O2, O3, O4>.requestNull(i1: I1, i2: I2, i3: I3) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -961,7 +961,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, reified O2, reified O3, reified O4> API44<APIType.Post, I1, I2, I3, I4, O1, O2, O3, O4>.requestNull(i1: I1, i2: I2, i3: I3, i4: I4) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -972,7 +972,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, reified O1, reified O2, reified O3, reified O4> API54<APIType.Post, I1, I2, I3, I4, I5, O1, O2, O3, O4>.requestNull(i1: I1, i2: I2, i3: I3, i4: I4, i5: I5) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -984,7 +984,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, 
     }
 
 suspend inline fun <reified O1, reified O2, reified O3, reified O4, reified O5> API05<APIType.Post, O1, O2, O3, O4, O5>.requestNull() =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
 
     }) }) {
         val [o1, o2, o3, o4, o5] = it.body<JsonArray>()
@@ -992,7 +992,7 @@ suspend inline fun <reified O1, reified O2, reified O3, reified O4, reified O5> 
     }
 
 suspend inline fun <reified I1, reified O1, reified O2, reified O3, reified O4, reified O5> API15<APIType.Post, I1, O1, O2, O3, O4, O5>.requestNull(i1: I1) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
     }) }) {
         val [o1, o2, o3, o4, o5] = it.body<JsonArray>()
@@ -1000,7 +1000,7 @@ suspend inline fun <reified I1, reified O1, reified O2, reified O3, reified O4, 
     }
 
 suspend inline fun <reified I1, reified I2, reified O1, reified O2, reified O3, reified O4, reified O5> API25<APIType.Post, I1, I2, O1, O2, O3, O4, O5>.requestNull(i1: I1, i2: I2) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
     }) }) {
@@ -1009,7 +1009,7 @@ suspend inline fun <reified I1, reified I2, reified O1, reified O2, reified O3, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2, reified O3, reified O4, reified O5> API35<APIType.Post, I1, I2, I3, O1, O2, O3, O4, O5>.requestNull(i1: I1, i2: I2, i3: I3) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -1019,7 +1019,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified O1, reified O2, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, reified O2, reified O3, reified O4, reified O5> API45<APIType.Post, I1, I2, I3, I4, O1, O2, O3, O4, O5>.requestNull(i1: I1, i2: I2, i3: I3, i4: I4) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())
@@ -1030,7 +1030,7 @@ suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified O1, 
     }
 
 suspend inline fun <reified I1, reified I2, reified I3, reified I4, reified I5, reified O1, reified O2, reified O3, reified O4, reified O5> API55<APIType.Post, I1, I2, I3, I4, I5, O1, O2, O3, O4, O5>.requestNull(i1: I1, i2: I2, i3: I3, i4: I4, i5: I5) =
-    internalRequestReturnNull({ setBody(makeArray {
+    internalRequestReturnNull({ setBody(jsonArray {
         add(i1.toJson())
         add(i2.toJson())
         add(i3.toJson())

@@ -4,7 +4,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.offsetAt
 import kotlinx.serialization.Serializable
 import love.yinlin.annotation.CompatibleRachelApi
-import love.yinlin.extension.StringSerializer
+import love.yinlin.serialization.StringSerializer
 import love.yinlin.reflect.metaClassName
 import love.yinlin.time.Clock
 

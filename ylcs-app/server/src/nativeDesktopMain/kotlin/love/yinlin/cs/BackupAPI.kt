@@ -3,7 +3,9 @@ package love.yinlin.cs
 import love.yinlin.cs.service.throwExecuteSQL
 import love.yinlin.cs.service.throwQuerySQLSingle
 import love.yinlin.data.rachel.profile.UserPrivilege
-import love.yinlin.extension.*
+import love.yinlin.serialization.Int
+import love.yinlin.serialization.obj
+import love.yinlin.serialization.toJsonString
 
 fun ServerScope.backupAPI() {
     ApiBackupUploadPlaylist.response { token, playlist ->

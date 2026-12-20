@@ -4,8 +4,8 @@ import androidx.compose.runtime.Stable
 import love.yinlin.bit.highNibble
 import love.yinlin.bit.lowNibble
 import love.yinlin.encoding.convert
-import love.yinlin.extension.makeObject
-import love.yinlin.extension.toJsonString
+import love.yinlin.serialization.jsonObject
+import love.yinlin.serialization.toJsonString
 import love.yinlin.foundation.cryptography.MD5
 import love.yinlin.time.Clock
 
@@ -62,7 +62,7 @@ object BilibiliEncoder {
         "dm_img_list" to "[]",
         "dm_img_str" to "V2ViR0wgMS4wIChPcGVuR0wgRVMgMi4wIENocm9taXVtKQ",
         "dm_cover_img_str" to "QU5HTEUgKE5WSURJQSwgTlZJRElBIEdlRm9yY2UgUlRYIDQwNjAgKDB4MDAwMDI4ODIpIERpcmVjdDNEMTEgdnNfNV8wIHBzXzVfMCwgRDNEMTEpR29vZ2xlIEluYy4gKE5WSURJQS",
-        "dm_img_inter" to makeObject {
+        "dm_img_inter" to jsonObject {
             arr("ds") { }
             arr("wh") {
                 add(4181)
@@ -80,14 +80,14 @@ object BilibiliEncoder {
     internal val DefaultDeviceInfo: Array<Pair<String, String>> = [
         "platform" to "web",
         "web_location" to "1550101",
-        "x-bili-locale-json" to makeObject {
+        "x-bili-locale-json" to jsonObject {
             obj("c_locale") {
                 "language" with "zh"
                 "script" with "Hans"
             }
             "always_translate" with false
         }.toJsonString(),
-        "x-bili-device-req-json" to makeObject {
+        "x-bili-device-req-json" to jsonObject {
             "platform" with "web"
             "device" with "pc"
             "spmid" with "333.1387"

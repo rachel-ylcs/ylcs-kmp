@@ -4,7 +4,7 @@ import androidx.compose.runtime.Stable
 import kotlinx.serialization.Serializable
 import love.yinlin.annotation.CompatibleRachelApi
 import love.yinlin.cs.ServerStaticRes
-import love.yinlin.extension.IntSerializer
+import love.yinlin.serialization.IntSerializer
 import love.yinlin.enums.enum
 import love.yinlin.reflect.metaClassName
 

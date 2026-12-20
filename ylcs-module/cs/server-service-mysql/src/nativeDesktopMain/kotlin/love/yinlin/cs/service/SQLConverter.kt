@@ -4,9 +4,9 @@ import io.github.smyrgeorge.sqlx4k.ResultSet
 import io.github.smyrgeorge.sqlx4k.impl.extensions.*
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
-import love.yinlin.extension.json
-import love.yinlin.extension.parseJson
-import love.yinlin.extension.toJson
+import love.yinlin.serialization.json
+import love.yinlin.serialization.parseJson
+import love.yinlin.serialization.toJson
 import love.yinlin.time.StandardFormatter
 
 internal object SQLConverter {

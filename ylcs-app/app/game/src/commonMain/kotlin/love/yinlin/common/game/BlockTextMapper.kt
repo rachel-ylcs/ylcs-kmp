@@ -46,13 +46,13 @@ import love.yinlin.data.rachel.game.GameResult
 import love.yinlin.data.rachel.game.PreflightResult
 import love.yinlin.data.rachel.game.info.BTConfig
 import love.yinlin.data.rachel.game.info.BTResult
-import love.yinlin.extension.String
+import love.yinlin.serialization.String
 import love.yinlin.exception.catchingNull
 import love.yinlin.enums.enumNext
-import love.yinlin.extension.json
+import love.yinlin.serialization.json
 import love.yinlin.lang.then
-import love.yinlin.extension.to
-import love.yinlin.extension.toJson
+import love.yinlin.serialization.to
+import love.yinlin.serialization.toJson
 import kotlin.jvm.JvmInline
 import kotlin.math.sqrt
 

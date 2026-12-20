@@ -6,7 +6,7 @@ import love.yinlin.cs.service.throwQuerySQLSingle
 import love.yinlin.data.rachel.mail.Mail
 import love.yinlin.data.rachel.mail.MailEntry
 import love.yinlin.enums.enum
-import love.yinlin.extension.to
+import love.yinlin.serialization.to
 
 fun ServerScope.mailAPI() {
     ApiMailGetMails.response { token, isProcessed, mid, num ->

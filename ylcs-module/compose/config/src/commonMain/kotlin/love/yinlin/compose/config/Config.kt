@@ -5,8 +5,8 @@ import kotlinx.serialization.serializer
 import love.yinlin.foundation.kv.KV
 import love.yinlin.foundation.kv.getJson
 import love.yinlin.foundation.kv.setJson
-import love.yinlin.extension.parseJsonValue
-import love.yinlin.extension.toJsonString
+import love.yinlin.serialization.parseJsonValue
+import love.yinlin.serialization.toJsonString
 import love.yinlin.lazy.lazyName
 
 @Stable

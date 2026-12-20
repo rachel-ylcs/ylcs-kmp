@@ -17,8 +17,8 @@ import love.yinlin.encoding.convert
 import love.yinlin.exception.catchingDefault
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.to
-import love.yinlin.extension.toJsonString
+import love.yinlin.serialization.to
+import love.yinlin.serialization.toJsonString
 import love.yinlin.fs.File
 import love.yinlin.io.Sources
 import love.yinlin.reflect.metaClassName

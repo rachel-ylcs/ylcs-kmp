@@ -64,11 +64,11 @@ import love.yinlin.data.music.RhymeAction
 import love.yinlin.data.music.RhymeLine
 import love.yinlin.data.music.RhymeLyricsConfig
 import love.yinlin.exception.catchingError
-import love.yinlin.extension.*
 import love.yinlin.fs.*
 import love.yinlin.lang.then
 import love.yinlin.mod_manager.resources.Res
 import love.yinlin.mod_manager.resources.music
+import love.yinlin.serialization.parseJsonValue
 import love.yinlin.uri.RegularUri
 import love.yinlin.util.QrcDecrypter
 import kotlin.collections.plusAssign

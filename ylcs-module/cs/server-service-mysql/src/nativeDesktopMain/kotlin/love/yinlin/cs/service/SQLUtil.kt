@@ -5,10 +5,10 @@ import io.github.smyrgeorge.sqlx4k.SQLError
 import io.github.smyrgeorge.sqlx4k.Statement
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
-import love.yinlin.extension.Object
+import love.yinlin.serialization.Object
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.makeArray
+import love.yinlin.serialization.jsonArray
 import org.intellij.lang.annotations.Language
 
 fun values(count: Int): String = if (count > 0) buildString {
@@ -40,7 +40,7 @@ suspend fun QueryExecutor.throwQuerySQL(@Language("SQL") sql: String, vararg arg
         colTypes += type
     }
 
-    return makeArray {
+    return jsonArray {
         for (row in resultSet) {
             obj {
                 repeat(colCount) { index ->

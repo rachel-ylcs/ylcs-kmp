@@ -29,13 +29,13 @@ import kotlinx.serialization.json.JsonObject
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.IOCoroutine
 import love.yinlin.encoding.convert
-import love.yinlin.extension.Json
 import love.yinlin.exception.catchingDefault
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.parseJsonValue
+import love.yinlin.serialization.parseJsonValue
 import love.yinlin.lang.then
 import love.yinlin.foundation.http.NetCookie
 import love.yinlin.foundation.http.NetHeader
+import love.yinlin.serialization.GlobalJson
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.jvm.JvmName
 
@@ -190,13 +190,13 @@ internal fun <T : HttpClientEngineConfig> HttpClientConfig<T>.useJson() {
     }
 
     install(ContentNegotiation) {
-        json(Json)
+        json(GlobalJson)
     }
 }
 
 internal fun <T : HttpClientEngineConfig> HttpClientConfig<T>.useWebSockets() {
     install(WebSockets) {
-        contentConverter = KotlinxWebsocketSerializationConverter(Json)
+        contentConverter = KotlinxWebsocketSerializationConverter(GlobalJson)
     }
 }
 

@@ -3,11 +3,11 @@ package love.yinlin.benchmark.core
 import kotlinx.benchmark.*
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
-import love.yinlin.extension.Json
-import love.yinlin.extension.makeObject
-import love.yinlin.extension.parseJson
-import love.yinlin.extension.parseJsonValue
-import love.yinlin.extension.toJsonString
+import love.yinlin.serialization.GlobalJson
+import love.yinlin.serialization.jsonObject
+import love.yinlin.serialization.parseJson
+import love.yinlin.serialization.parseJsonValue
+import love.yinlin.serialization.toJsonString
 
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.AverageTime)
@@ -41,13 +41,13 @@ open class JsonBenchmark {
     open fun parseDecoded(): Int = source.parseJsonValue<List<Map<String, JsonElement>>>().size
 
     @Benchmark
-    open fun encodeTree(): Int = Json.encodeToString(JsonElement.serializer(), tree).length
+    open fun encodeTree(): Int = GlobalJson.encodeToString(JsonElement.serializer(), tree).length
 
     @Benchmark
     open fun encodeDecoded(): Int = decoded.toJsonString().length
 
     @Benchmark
-    open fun buildDsl(): Int = makeObject {
+    open fun buildDsl(): Int = jsonObject {
         arr("records") {
             for (index in 0 ..< records) {
                 obj {

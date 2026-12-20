@@ -1,11 +1,11 @@
 package love.yinlin.foundation.exception
 
-import love.yinlin.extension.ObjectEmpty
-import love.yinlin.extension.ObjectNull
-import love.yinlin.extension.StringNull
+import love.yinlin.serialization.ObjectEmpty
+import love.yinlin.serialization.ObjectNull
+import love.yinlin.serialization.StringNull
 import love.yinlin.exception.catchingNull
 import love.yinlin.exception.cleaning
-import love.yinlin.extension.parseJson
+import love.yinlin.serialization.parseJson
 import love.yinlin.platform.harmony.core.HarmonyAppCrashWatcher
 import love.yinlin.platform.harmony.core.HarmonyLog
 import kotlin.experimental.ExperimentalNativeApi

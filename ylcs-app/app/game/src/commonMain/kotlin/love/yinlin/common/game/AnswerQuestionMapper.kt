@@ -52,8 +52,8 @@ import love.yinlin.data.rachel.game.info.AQResult
 import love.yinlin.data.rachel.game.info.AQUserAnswer
 import love.yinlin.exception.catchingNull
 import love.yinlin.lang.then
-import love.yinlin.extension.to
-import love.yinlin.extension.toJson
+import love.yinlin.serialization.to
+import love.yinlin.serialization.toJson
 
 @Stable
 object AnswerQuestionMapper : GameMapper(), GameItemExtraInfo, GameAnswerInfo, GameRecordInfo {

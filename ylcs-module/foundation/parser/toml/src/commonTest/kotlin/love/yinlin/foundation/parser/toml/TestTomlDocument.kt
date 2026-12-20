@@ -4,8 +4,8 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonPrimitive
-import love.yinlin.extension.parseJsonValue
-import love.yinlin.extension.toJsonString
+import love.yinlin.serialization.parseJsonValue
+import love.yinlin.serialization.toJsonString
 import kotlin.test.*
 
 class TestTomlDocument {

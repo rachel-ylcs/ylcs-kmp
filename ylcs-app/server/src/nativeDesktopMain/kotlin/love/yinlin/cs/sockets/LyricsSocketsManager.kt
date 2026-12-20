@@ -13,9 +13,9 @@ import love.yinlin.cs.service.values
 import love.yinlin.cs.user.Authorization
 import love.yinlin.data.rachel.game.Game
 import love.yinlin.encoding.convert
-import love.yinlin.extension.String
-import love.yinlin.extension.parseJsonValue
-import love.yinlin.extension.toJsonString
+import love.yinlin.serialization.String
+import love.yinlin.serialization.parseJsonValue
+import love.yinlin.serialization.toJsonString
 import love.yinlin.lang.then
 import love.yinlin.platform.native.resources.NativeResources
 import love.yinlin.time.Clock

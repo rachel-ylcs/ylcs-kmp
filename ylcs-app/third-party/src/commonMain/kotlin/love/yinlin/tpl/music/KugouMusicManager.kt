@@ -6,8 +6,13 @@ import love.yinlin.data.music.KugouMusicInfo
 import love.yinlin.data.music.PlatformMusicInfo
 import love.yinlin.data.music.PlatformMusicType
 import love.yinlin.encoding.convert
-import love.yinlin.extension.*
 import love.yinlin.foundation.NetClient
+import love.yinlin.serialization.Object
+import love.yinlin.serialization.ObjectEmpty
+import love.yinlin.serialization.ObjectNull
+import love.yinlin.serialization.StringNull
+import love.yinlin.serialization.arr
+import love.yinlin.serialization.obj
 import love.yinlin.tpl.music.PlatformMusicRule.Kind
 import love.yinlin.uri.Uri
 import kotlin.io.encoding.Base64

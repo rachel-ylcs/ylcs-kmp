@@ -9,7 +9,8 @@ import love.yinlin.cs.service.*
 import love.yinlin.data.rachel.profile.UserConstraint
 import love.yinlin.data.rachel.profile.UserPrivilege
 import love.yinlin.data.rachel.topic.Comment
-import love.yinlin.extension.*
+import love.yinlin.serialization.Int
+import love.yinlin.serialization.to
 
 private const val MAX_TOPIC_CONTENT_LENGTH = 16 * 1024
 private const val MAX_TOPIC_COMMENT_LENGTH = 8 * 1024

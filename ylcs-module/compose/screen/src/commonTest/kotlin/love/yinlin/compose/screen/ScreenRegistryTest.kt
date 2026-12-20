@@ -3,7 +3,7 @@ package love.yinlin.compose.screen
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.Serializable
 import love.yinlin.annotation.CompatibleRachelApi
-import love.yinlin.extension.makeArray
+import love.yinlin.serialization.jsonArray
 import love.yinlin.reflect.metaClassName
 import kotlin.test.*
 
@@ -218,7 +218,7 @@ class ScreenRegistryTest {
         val invalidArgs: List<ScreenArgs> = [
             ScreenArgs.Empty,
             ScreenArgs.build<Long, String?, Boolean, Payload?>(1L, null, true, null),
-            ScreenArgs(makeArray { for (value in 1 .. 6) add(value) }),
+            ScreenArgs(jsonArray { for (value in 1 .. 6) add(value) }),
         ]
 
         assertFailsWith<IllegalArgumentException> { registry.create(key<Screen0>(ScreenArgs.build(1))) }

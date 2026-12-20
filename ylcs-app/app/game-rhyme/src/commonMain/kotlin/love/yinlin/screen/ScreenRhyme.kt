@@ -89,7 +89,7 @@ import love.yinlin.exception.catchingError
 import love.yinlin.enums.enum
 import love.yinlin.enums.enumSize
 import love.yinlin.lang.forever
-import love.yinlin.extension.parseJsonValue
+import love.yinlin.serialization.parseJsonValue
 import love.yinlin.time.Clock
 import kotlin.time.Duration.Companion.seconds
 

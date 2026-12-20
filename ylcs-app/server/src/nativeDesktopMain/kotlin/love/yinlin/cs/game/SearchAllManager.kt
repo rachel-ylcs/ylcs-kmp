@@ -9,9 +9,9 @@ import love.yinlin.data.rachel.game.GameResult
 import love.yinlin.data.rachel.game.info.SAConfig
 import love.yinlin.data.rachel.game.info.SAInfo
 import love.yinlin.data.rachel.game.info.SAResult
-import love.yinlin.extension.Int
-import love.yinlin.extension.to
-import love.yinlin.extension.toJson
+import love.yinlin.serialization.Int
+import love.yinlin.serialization.to
+import love.yinlin.serialization.toJson
 import love.yinlin.time.StandardFormatter
 
 // 词寻

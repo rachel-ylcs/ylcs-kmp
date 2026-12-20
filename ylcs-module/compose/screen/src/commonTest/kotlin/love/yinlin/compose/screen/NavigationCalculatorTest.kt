@@ -1,6 +1,6 @@
 package love.yinlin.compose.screen
 
-import love.yinlin.extension.makeArray
+import love.yinlin.serialization.jsonArray
 import kotlin.test.*
 
 class NavigationCalculatorTest {
@@ -8,7 +8,7 @@ class NavigationCalculatorTest {
         ClearPolicy.entries.map { clear -> create + clear }
     }
 
-    private fun arguments(value: String): ScreenArgs = ScreenArgs(makeArray { add(value) })
+    private fun arguments(value: String): ScreenArgs = ScreenArgs(jsonArray { add(value) })
 
     private fun entry(type: String, value: String = "initial"): ScreenKey = ScreenKey(type, arguments(value))
 
@@ -20,7 +20,7 @@ class NavigationCalculatorTest {
         entry("D")
     ]
 
-    private fun largeArguments(): ScreenArgs = ScreenArgs(makeArray {
+    private fun largeArguments(): ScreenArgs = ScreenArgs(jsonArray {
         obj {
             "payload" with "x".repeat(256 * 1024)
             arr("children") {

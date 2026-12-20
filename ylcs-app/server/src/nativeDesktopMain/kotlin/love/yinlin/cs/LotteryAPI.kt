@@ -16,8 +16,13 @@ import love.yinlin.data.rachel.lottery.LotteryState
 import love.yinlin.data.rachel.lottery.LotteryProof
 import love.yinlin.data.rachel.profile.UserPrivilege
 import love.yinlin.enums.enum
-import love.yinlin.extension.*
 import love.yinlin.foundation.cryptography.SecureEntropy
+import love.yinlin.serialization.Int
+import love.yinlin.serialization.Long
+import love.yinlin.serialization.Object
+import love.yinlin.serialization.String
+import love.yinlin.serialization.to
+import love.yinlin.serialization.toJsonString
 import love.yinlin.time.Clock
 
 private suspend fun <T> ServerScope.lotteryAdmin(token: String, block: suspend QueryExecutor.(Int) -> T): T {

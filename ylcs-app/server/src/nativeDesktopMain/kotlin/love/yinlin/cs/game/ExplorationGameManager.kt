@@ -12,11 +12,11 @@ import love.yinlin.data.rachel.game.GameDetails
 import love.yinlin.data.rachel.game.GameRecord
 import love.yinlin.data.rachel.game.GameResult
 import love.yinlin.data.rachel.game.PreflightResult
-import love.yinlin.extension.ArrayEmpty
-import love.yinlin.extension.Long
-import love.yinlin.extension.Object
-import love.yinlin.extension.toJson
-import love.yinlin.extension.toJsonString
+import love.yinlin.serialization.ArrayEmpty
+import love.yinlin.serialization.Long
+import love.yinlin.serialization.Object
+import love.yinlin.serialization.toJson
+import love.yinlin.serialization.toJsonString
 
 // 探索
 abstract class ExplorationGameManager : GameManager() {

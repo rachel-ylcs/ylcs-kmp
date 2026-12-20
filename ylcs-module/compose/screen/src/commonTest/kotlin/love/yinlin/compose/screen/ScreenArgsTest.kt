@@ -2,7 +2,7 @@ package love.yinlin.compose.screen
 
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.Serializable
-import love.yinlin.extension.parseJsonValue
+import love.yinlin.serialization.parseJsonValue
 import kotlin.test.*
 
 class ScreenArgsTest {

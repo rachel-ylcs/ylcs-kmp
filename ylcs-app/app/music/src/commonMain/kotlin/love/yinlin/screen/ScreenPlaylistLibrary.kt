@@ -54,14 +54,14 @@ import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
 import love.yinlin.data.music.MusicPlaylist
 import love.yinlin.data.music.Playlist
-import love.yinlin.extension.Object
+import love.yinlin.serialization.Object
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.parseJsonValue
+import love.yinlin.serialization.parseJsonValue
 import love.yinlin.lang.then
-import love.yinlin.extension.to
-import love.yinlin.extension.toJson
-import love.yinlin.extension.toJsonString
+import love.yinlin.serialization.to
+import love.yinlin.serialization.toJson
+import love.yinlin.serialization.toJsonString
 import love.yinlin.fs.File
 import love.yinlin.startup.StartupMusicPlayer
 

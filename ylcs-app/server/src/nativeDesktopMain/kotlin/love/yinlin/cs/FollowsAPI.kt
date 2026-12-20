@@ -4,7 +4,10 @@ import love.yinlin.cs.APIConfig.coercePageNum
 
 import io.github.smyrgeorge.sqlx4k.QueryExecutor
 import love.yinlin.cs.service.*
-import love.yinlin.extension.*
+import love.yinlin.serialization.Boolean
+import love.yinlin.serialization.Int
+import love.yinlin.serialization.Object
+import love.yinlin.serialization.to
 
 private suspend fun QueryExecutor.queryRelationship(uid1: Int, uid2: Int): Pair<Boolean?, Boolean?> {
     val follow = throwQuerySQL("""

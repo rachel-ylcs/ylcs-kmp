@@ -2,9 +2,16 @@ package love.yinlin.foundation.kv
 
 import kotlinx.browser.localStorage
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.*
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.fs.File
+import love.yinlin.serialization.Array
+import love.yinlin.serialization.ByteArraySerializer
+import love.yinlin.serialization.Int
+import love.yinlin.serialization.String
+import love.yinlin.serialization.jsonArray
+import love.yinlin.serialization.parseJson
+import love.yinlin.serialization.parseJsonValue
+import love.yinlin.serialization.toJsonString
 import love.yinlin.time.Clock
 
 actual class KV actual constructor(context: PlatformContext, initPath: File) : AutoCloseable {
@@ -16,7 +23,7 @@ actual class KV actual constructor(context: PlatformContext, initPath: File) : A
 
     private fun setItem(key: String, value: String, expire: Int) {
         val time = if (expire == KVExpire.NEVER) expire else (Clock.CurrentLong / 1000L).toInt() + expire
-        localStorage.setItem(storageKey(key), makeArray {
+        localStorage.setItem(storageKey(key), jsonArray {
             add(time)
             add(value)
         }.toJsonString())

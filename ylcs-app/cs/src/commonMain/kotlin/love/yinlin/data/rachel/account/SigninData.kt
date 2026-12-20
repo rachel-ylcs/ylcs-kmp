@@ -5,8 +5,8 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.daysUntil
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
-import love.yinlin.extension.ByteArraySerializer
-import love.yinlin.extension.DelegateSerializer
+import love.yinlin.serialization.ByteArraySerializer
+import love.yinlin.serialization.DelegateSerializer
 import love.yinlin.time.Clock
 import love.yinlin.time.Current
 

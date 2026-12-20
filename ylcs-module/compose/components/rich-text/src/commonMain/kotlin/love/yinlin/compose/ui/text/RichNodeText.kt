@@ -3,7 +3,7 @@ package love.yinlin.compose.ui.text
 import androidx.compose.runtime.Stable
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
-import love.yinlin.extension.json
+import love.yinlin.serialization.json
 
 @Stable
 class RichNodeText internal constructor(val text: String) : RichObject {

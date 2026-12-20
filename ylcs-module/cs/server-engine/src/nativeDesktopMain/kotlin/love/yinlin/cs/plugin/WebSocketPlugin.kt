@@ -7,7 +7,7 @@ import io.ktor.server.websocket.WebSockets
 import io.ktor.server.websocket.pingPeriod
 import io.ktor.server.websocket.timeout
 import love.yinlin.cs.BasicServerPlugin
-import love.yinlin.extension.Json
+import love.yinlin.serialization.GlobalJson
 import kotlin.time.Duration
 
 class WebSocketPlugin(
@@ -22,7 +22,7 @@ class WebSocketPlugin(
             timeout = socketTimeout
             maxFrameSize = socketMaxFrameSize
             masking = socketMasking
-            contentConverter = KotlinxWebsocketSerializationConverter(Json)
+            contentConverter = KotlinxWebsocketSerializationConverter(GlobalJson)
         }
     }
 }

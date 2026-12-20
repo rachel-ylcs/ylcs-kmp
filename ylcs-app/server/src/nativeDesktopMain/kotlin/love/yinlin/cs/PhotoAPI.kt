@@ -1,7 +1,7 @@
 package love.yinlin.cs
 
 import love.yinlin.cs.APIConfig.coercePageNum
-import love.yinlin.extension.to
+import love.yinlin.serialization.to
 
 fun ServerScope.photoAPI() {
     ApiPhotoSearchPhotoAlbums.response { keyword, ts, aid, num ->

@@ -10,7 +10,7 @@ import love.yinlin.cs.APIScope
 import love.yinlin.cs.ServerService
 import love.yinlin.exception.catchingNull
 import love.yinlin.exception.cleaning
-import love.yinlin.extension.to
+import love.yinlin.serialization.to
 import org.intellij.lang.annotations.Language
 import kotlin.time.Duration.Companion.milliseconds
 

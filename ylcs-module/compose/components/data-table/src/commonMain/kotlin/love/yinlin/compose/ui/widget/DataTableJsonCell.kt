@@ -7,8 +7,8 @@ import androidx.compose.runtime.setValue
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.parseJsonValue
-import love.yinlin.extension.toJsonString
+import love.yinlin.serialization.parseJsonValue
+import love.yinlin.serialization.toJsonString
 
 @Stable
 open class DataTableJsonCell(initialValue: JsonElement = JsonNull) : DataTableCell() {

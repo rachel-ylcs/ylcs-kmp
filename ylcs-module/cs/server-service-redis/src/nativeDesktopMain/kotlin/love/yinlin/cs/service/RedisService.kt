@@ -9,7 +9,7 @@ import eu.vendeli.rethis.types.interfaces.LoggerFactory
 import love.yinlin.cs.APIScope
 import love.yinlin.cs.ServerService
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.to
+import love.yinlin.serialization.to
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 

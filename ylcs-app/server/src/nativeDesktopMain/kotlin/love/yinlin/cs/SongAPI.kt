@@ -6,7 +6,7 @@ import love.yinlin.cs.service.throwExecuteSQL
 import love.yinlin.cs.service.throwQuerySQL
 import love.yinlin.cs.service.values
 import love.yinlin.data.rachel.profile.UserPrivilege
-import love.yinlin.extension.to
+import love.yinlin.serialization.to
 
 fun ServerScope.songAPI() {
     ApiSongGetSongLibrary.response {

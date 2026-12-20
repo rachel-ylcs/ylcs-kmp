@@ -47,9 +47,9 @@ import love.yinlin.cs.url
 import love.yinlin.data.rachel.game.Game
 import love.yinlin.lang.cast
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.parseJsonValue
+import love.yinlin.serialization.parseJsonValue
 import love.yinlin.text.facade.MediaDuration
-import love.yinlin.extension.toJsonString
+import love.yinlin.serialization.toJsonString
 import love.yinlin.foundation.WebSocketClient
 import love.yinlin.time.Clock
 import love.yinlin.time.TodayNum

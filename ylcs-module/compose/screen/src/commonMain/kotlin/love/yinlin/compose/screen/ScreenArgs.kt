@@ -4,7 +4,12 @@ import androidx.compose.runtime.Stable
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonArray
-import love.yinlin.extension.*
+import love.yinlin.serialization.Array
+import love.yinlin.serialization.DelegateSerializer
+import love.yinlin.serialization.jsonArray
+import love.yinlin.serialization.parseJson
+import love.yinlin.serialization.to
+import love.yinlin.serialization.toJson
 
 @PublishedApi
 @Stable
@@ -18,31 +23,31 @@ internal class ScreenArgs(raw: JsonArray) {
 
     companion object {
         @Stable
-        val Empty: ScreenArgs = ScreenArgs(makeArray { })
+        val Empty: ScreenArgs = ScreenArgs(jsonArray { })
 
-        inline fun <reified A1> build(arg1: A1): ScreenArgs = ScreenArgs(makeArray {
+        inline fun <reified A1> build(arg1: A1): ScreenArgs = ScreenArgs(jsonArray {
             add(arg1.toJson())
         })
 
-        inline fun <reified A1, reified A2> build(arg1: A1, arg2: A2): ScreenArgs = ScreenArgs(makeArray {
+        inline fun <reified A1, reified A2> build(arg1: A1, arg2: A2): ScreenArgs = ScreenArgs(jsonArray {
             add(arg1.toJson())
             add(arg2.toJson())
         })
 
-        inline fun <reified A1, reified A2, reified A3> build(arg1: A1, arg2: A2, arg3: A3): ScreenArgs = ScreenArgs(makeArray {
+        inline fun <reified A1, reified A2, reified A3> build(arg1: A1, arg2: A2, arg3: A3): ScreenArgs = ScreenArgs(jsonArray {
             add(arg1.toJson())
             add(arg2.toJson())
             add(arg3.toJson())
         })
 
-        inline fun <reified A1, reified A2, reified A3, reified A4> build(arg1: A1, arg2: A2, arg3: A3, arg4: A4): ScreenArgs = ScreenArgs(makeArray {
+        inline fun <reified A1, reified A2, reified A3, reified A4> build(arg1: A1, arg2: A2, arg3: A3, arg4: A4): ScreenArgs = ScreenArgs(jsonArray {
             add(arg1.toJson())
             add(arg2.toJson())
             add(arg3.toJson())
             add(arg4.toJson())
         })
 
-        inline fun <reified A1, reified A2, reified A3, reified A4, reified A5> build(arg1: A1, arg2: A2, arg3: A3, arg4: A4, arg5: A5): ScreenArgs = ScreenArgs(makeArray {
+        inline fun <reified A1, reified A2, reified A3, reified A4, reified A5> build(arg1: A1, arg2: A2, arg3: A3, arg4: A4, arg5: A5): ScreenArgs = ScreenArgs(jsonArray {
             add(arg1.toJson())
             add(arg2.toJson())
             add(arg3.toJson())

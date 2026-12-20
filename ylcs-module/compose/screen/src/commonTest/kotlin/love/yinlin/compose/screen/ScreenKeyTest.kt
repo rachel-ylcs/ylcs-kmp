@@ -6,13 +6,19 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
-import love.yinlin.extension.*
+import love.yinlin.serialization.Boolean
+import love.yinlin.serialization.Object
+import love.yinlin.serialization.jsonArray
+import love.yinlin.serialization.jsonObject
+import love.yinlin.serialization.parseJsonValue
+import love.yinlin.serialization.toJson
+import love.yinlin.serialization.toJsonString
 import kotlin.test.*
 
 class ScreenKeyTest {
     @Test
     fun jsonRoundTripPreservesIdentityAndNestedArguments() {
-        val args = ScreenArgs(makeArray {
+        val args = ScreenArgs(jsonArray {
             add("中文 | ? \" \\ \n")
             add(123)
             add(null)
@@ -46,7 +52,7 @@ class ScreenKeyTest {
     @Test
     fun callerMutationsCannotChangeRestoredSnapshot() {
         val values: MutableList<JsonElement> = [JsonPrimitive("before")]
-        (val args, val id) = ScreenKey.parse(makeObject {
+        (val args, val id) = ScreenKey.parse(jsonObject {
             "args" with JsonArray(values)
             "id" with "550e8400-e29b-41d4-a716-446655440000"
             "type" with "ScreenUser"
@@ -61,7 +67,7 @@ class ScreenKeyTest {
     @Test
     fun objectFieldOrderDoesNotChangeKeyEquality() {
         val key = ScreenKey("ScreenUser")
-        val reordered = makeObject {
+        val reordered = jsonObject {
             "args" with key.args.toJson()
             "id" with key.id.toJson()
             "type" with key.type

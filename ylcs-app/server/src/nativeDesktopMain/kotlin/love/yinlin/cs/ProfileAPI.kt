@@ -10,8 +10,13 @@ import love.yinlin.data.rachel.profile.UserConstraint
 import love.yinlin.data.rachel.profile.UserNotification
 import love.yinlin.data.rachel.profile.UserProfile
 import love.yinlin.exception.catchingError
-import love.yinlin.extension.*
 import love.yinlin.lang.then
+import love.yinlin.serialization.Int
+import love.yinlin.serialization.IntNull
+import love.yinlin.serialization.Object
+import love.yinlin.serialization.jsonObject
+import love.yinlin.serialization.to
+import love.yinlin.serialization.toJson
 import love.yinlin.time.Clock
 import love.yinlin.time.CurrentString
 
@@ -64,7 +69,7 @@ fun ServerScope.profileAPI() {
             else if (relationship1 == true) FollowStatus.BIDIRECTIONAL_BLOCK
             else FollowStatus.BLOCK
         }
-        result(makeObject {
+        result(jsonObject {
             merge(user)
             "status" with status.toJson()
         }.to())

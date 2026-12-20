@@ -7,8 +7,16 @@ import love.yinlin.data.music.PlatformMusicInfo
 import love.yinlin.data.music.PlatformMusicType
 import love.yinlin.encoding.convert
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.*
 import love.yinlin.foundation.NetClient
+import love.yinlin.serialization.ArrayNull
+import love.yinlin.serialization.JsonObjectScope
+import love.yinlin.serialization.ObjectEmpty
+import love.yinlin.serialization.ObjectNull
+import love.yinlin.serialization.StringNull
+import love.yinlin.serialization.arr
+import love.yinlin.serialization.jsonObject
+import love.yinlin.serialization.obj
+import love.yinlin.serialization.toJsonString
 import love.yinlin.tpl.music.PlatformMusicRule.Kind
 import love.yinlin.uri.Uri
 import kotlin.io.encoding.Base64
@@ -45,7 +53,7 @@ object QQMusicManager : PlatformMusicManager(PlatformMusicType.QQMusic) {
         PlatformMusicRule.trackId("单曲MID", Regex("(?=.*[A-Za-z])(?=.*[0-9])[A-Za-z0-9]{14}")),
     ]
 
-    private inline fun buildUrl(data: JsonObjectScope.() -> Unit): String = "https://u.y.qq.com/cgi-bin/musicu.fcg?data=${Uri.encodeUri(makeObject(data).toJsonString())}"
+    private inline fun buildUrl(data: JsonObjectScope.() -> Unit): String = "https://u.y.qq.com/cgi-bin/musicu.fcg?data=${Uri.encodeUri(jsonObject(data).toJsonString())}"
 
     private fun cover(track: JsonObject): String {
         val album = track["album"].ObjectEmpty

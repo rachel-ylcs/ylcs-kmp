@@ -11,7 +11,7 @@ import love.yinlin.data.rachel.game.GameRecord
 import love.yinlin.data.rachel.game.GameResult
 import love.yinlin.data.rachel.game.PreflightResult
 import love.yinlin.data.rachel.game.SpeedConfig
-import love.yinlin.extension.toJsonString
+import love.yinlin.serialization.toJsonString
 
 // 竞速
 abstract class SpeedGameManager : GameManager() {

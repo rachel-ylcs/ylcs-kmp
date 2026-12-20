@@ -1,7 +1,5 @@
 package love.yinlin.compatible
 
-import love.yinlin.extension.*
-
 /**
  * external 互操作 Kotlin <-> Js
  * 1. [Byte], [Short], [Char], [Int], [Float], [Double] <-> Number

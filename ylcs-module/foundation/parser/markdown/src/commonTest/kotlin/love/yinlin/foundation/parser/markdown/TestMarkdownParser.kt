@@ -1,7 +1,7 @@
 package love.yinlin.foundation.parser.markdown
 
-import love.yinlin.extension.parseJsonValue
-import love.yinlin.extension.toJsonString
+import love.yinlin.serialization.parseJsonValue
+import love.yinlin.serialization.toJsonString
 import kotlin.test.*
 
 class TestMarkdownParser {

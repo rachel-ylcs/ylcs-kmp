@@ -3,7 +3,7 @@ package love.yinlin.tpl
 import kotlinx.coroutines.test.runTest
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.toJsonString
+import love.yinlin.serialization.toJsonString
 import kotlin.properties.ReadOnlyProperty
 import kotlin.reflect.KClass
 import kotlin.reflect.KProperty

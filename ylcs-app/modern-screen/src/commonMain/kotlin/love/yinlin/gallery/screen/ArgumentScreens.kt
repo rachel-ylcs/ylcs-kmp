@@ -19,7 +19,7 @@ import love.yinlin.compose.ui.input.PrimaryButton
 import love.yinlin.compose.ui.input.SecondaryButton
 import love.yinlin.compose.ui.input.TextButton
 import love.yinlin.compose.ui.text.Text
-import love.yinlin.extension.toJsonString
+import love.yinlin.serialization.toJsonString
 import kotlinx.serialization.Serializable
 import love.yinlin.compose.screen.ScreenModel
 

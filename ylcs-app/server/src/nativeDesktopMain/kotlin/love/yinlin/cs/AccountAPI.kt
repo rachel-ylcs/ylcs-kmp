@@ -9,8 +9,11 @@ import love.yinlin.cs.service.values
 import love.yinlin.cs.user.Token
 import love.yinlin.data.rachel.mail.Mail
 import love.yinlin.data.rachel.profile.UserPrivilege
-import love.yinlin.extension.*
 import love.yinlin.foundation.cryptography.MD5
+import love.yinlin.serialization.Int
+import love.yinlin.serialization.IntNull
+import love.yinlin.serialization.Object
+import love.yinlin.serialization.String
 import love.yinlin.time.Clock
 import love.yinlin.time.CurrentString
 

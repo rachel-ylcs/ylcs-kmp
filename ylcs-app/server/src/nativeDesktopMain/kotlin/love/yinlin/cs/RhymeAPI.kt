@@ -7,7 +7,10 @@ import love.yinlin.data.rachel.rhyme.CharacterInfo
 import love.yinlin.data.rachel.rhyme.RhymeDifficulty
 import love.yinlin.data.rachel.rhyme.RhymeRepository
 import love.yinlin.enums.enumSize
-import love.yinlin.extension.*
+import love.yinlin.serialization.Int
+import love.yinlin.serialization.obj
+import love.yinlin.serialization.to
+import love.yinlin.serialization.toJsonString
 
 fun ServerScope.rhymeAPI() {
     ApiRhymeGetUserRepository.response { token ->

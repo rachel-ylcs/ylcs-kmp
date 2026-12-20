@@ -8,10 +8,10 @@ import io.ktor.server.engine.embeddedServer
 import io.ktor.server.routing.routing
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonObject
-import love.yinlin.extension.Object
+import love.yinlin.serialization.Object
 import love.yinlin.exception.catching
-import love.yinlin.extension.makeObject
-import love.yinlin.extension.parseJson
+import love.yinlin.serialization.jsonObject
+import love.yinlin.serialization.parseJson
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.fs.File
 import love.yinlin.fs.PlatformFileSystem
@@ -37,7 +37,7 @@ abstract class ServerEngine(cmdLine: Array<String>) {
     /**
      * 配置
      */
-    var config: JsonObject = makeObject { }
+    var config: JsonObject = jsonObject { }
         private set
 
     /**

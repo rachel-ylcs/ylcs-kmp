@@ -11,10 +11,10 @@ import love.yinlin.data.rachel.concert.Concert
 import love.yinlin.data.rachel.concert.ConcertSong
 import love.yinlin.data.rachel.photo.PhotoAlbumList
 import love.yinlin.data.rachel.profile.UserPrivilege
-import love.yinlin.extension.Int
-import love.yinlin.extension.Object
-import love.yinlin.extension.to
-import love.yinlin.extension.toJsonString
+import love.yinlin.serialization.Int
+import love.yinlin.serialization.Object
+import love.yinlin.serialization.to
+import love.yinlin.serialization.toJsonString
 import love.yinlin.time.StandardFormatter
 
 private suspend fun QueryExecutor.concerts(): List<Concert> = throwQuerySQL("SELECT cid, date, location, title, poster, songs FROM concert ORDER BY cid").to()

@@ -2,7 +2,7 @@ package love.yinlin.foundation.parser.markdown
 
 import kotlinx.serialization.Serializable
 import love.yinlin.annotation.CompatibleRachelApi
-import love.yinlin.extension.StringSerializer
+import love.yinlin.serialization.StringSerializer
 import love.yinlin.reflect.metaClassName
 
 @Serializable(MarkdownDocument.Serializer::class)

@@ -3,9 +3,9 @@ package love.yinlin.compose.ui.text
 import androidx.compose.runtime.Stable
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
-import love.yinlin.extension.FloatNull
-import love.yinlin.extension.JsonObjectScope
-import love.yinlin.extension.String
+import love.yinlin.serialization.FloatNull
+import love.yinlin.serialization.JsonObjectScope
+import love.yinlin.serialization.String
 
 @RichExternal(RichDrawer::class)
 @Stable

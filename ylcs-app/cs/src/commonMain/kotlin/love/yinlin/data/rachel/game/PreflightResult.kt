@@ -3,7 +3,7 @@ package love.yinlin.data.rachel.game
 import androidx.compose.runtime.Stable
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
-import love.yinlin.extension.toJson
+import love.yinlin.serialization.toJson
 
 @Stable
 @Serializable

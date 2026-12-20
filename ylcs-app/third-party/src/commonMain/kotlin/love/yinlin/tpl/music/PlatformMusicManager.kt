@@ -11,7 +11,7 @@ import love.yinlin.data.music.PlatformMusicType
 import love.yinlin.encoding.convert
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
-import love.yinlin.extension.toJsonString
+import love.yinlin.serialization.toJsonString
 import love.yinlin.foundation.NetClient
 import love.yinlin.foundation.http.NetHeader
 import love.yinlin.foundation.parser.lrc.Lrc

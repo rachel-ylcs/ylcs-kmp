@@ -6,8 +6,8 @@ import love.yinlin.data.rachel.game.GameRecord
 import love.yinlin.data.rachel.game.GameResult
 import love.yinlin.data.rachel.game.info.BTConfig
 import love.yinlin.data.rachel.game.info.BTResult
-import love.yinlin.extension.String
-import love.yinlin.extension.toJson
+import love.yinlin.serialization.String
+import love.yinlin.serialization.toJson
 import kotlin.math.sqrt
 
 // 网格填词

@@ -2,8 +2,8 @@ package love.yinlin.compose.ui.text
 
 import androidx.compose.runtime.Stable
 import kotlinx.serialization.json.JsonElement
-import love.yinlin.extension.makeObject
-import love.yinlin.extension.toJsonString
+import love.yinlin.serialization.jsonObject
+import love.yinlin.serialization.toJsonString
 
 @Stable
 @RichStringDsl
@@ -12,7 +12,7 @@ abstract class RichList : RichValue() {
     internal val items: MutableList<RichObject> = []
 
     final override val json: JsonElement by lazy {
-        makeObject {
+        jsonObject {
             RichArg.Type.value with type
             arr(RichArg.Member.value) {
                 for (item in items) add(item.json)

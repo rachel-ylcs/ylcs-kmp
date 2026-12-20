@@ -6,9 +6,13 @@ import kotlinx.serialization.json.JsonObject
 import love.yinlin.data.music.MiguMusicInfo
 import love.yinlin.data.music.PlatformMusicInfo
 import love.yinlin.data.music.PlatformMusicType
-import love.yinlin.extension.*
 import love.yinlin.foundation.NetClient
 import love.yinlin.foundation.http.NetHeader
+import love.yinlin.serialization.ArrayNull
+import love.yinlin.serialization.ObjectNull
+import love.yinlin.serialization.StringNull
+import love.yinlin.serialization.arr
+import love.yinlin.serialization.obj
 import love.yinlin.tpl.music.PlatformMusicRule.Kind
 import love.yinlin.uri.Scheme
 import love.yinlin.uri.Uri

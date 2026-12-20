@@ -5,7 +5,7 @@ import androidx.compose.ui.util.*
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import love.yinlin.collection.replaceAll
-import love.yinlin.extension.DelegateSerializer
+import love.yinlin.serialization.DelegateSerializer
 import kotlin.uuid.Uuid
 
 @Stable

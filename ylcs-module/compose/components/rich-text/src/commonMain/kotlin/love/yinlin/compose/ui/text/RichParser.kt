@@ -2,7 +2,7 @@ package love.yinlin.compose.ui.text
 
 import androidx.compose.runtime.Stable
 import love.yinlin.exception.catchingDefault
-import love.yinlin.extension.parseJson
+import love.yinlin.serialization.parseJson
 
 @Stable
 class RichParser(converters: List<RichConverter>) {

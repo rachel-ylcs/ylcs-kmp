@@ -73,11 +73,11 @@ import love.yinlin.enums.enumAssociateWith
 import love.yinlin.exception.catching
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.*
 import love.yinlin.foundation.parser.lrc.Lrc
 import love.yinlin.fs.*
 import love.yinlin.lang.then
 import love.yinlin.mod.ModFactory
+import love.yinlin.serialization.toJsonString
 import love.yinlin.startup.StartupMusicPlayer
 import love.yinlin.text.facade.FileSize
 import love.yinlin.time.Clock

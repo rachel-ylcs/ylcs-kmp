@@ -10,9 +10,9 @@ import androidx.compose.ui.text.withLink
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import love.yinlin.compose.Colors
-import love.yinlin.extension.Int
-import love.yinlin.extension.JsonObjectScope
-import love.yinlin.extension.String
+import love.yinlin.serialization.Int
+import love.yinlin.serialization.JsonObjectScope
+import love.yinlin.serialization.String
 
 @Stable
 class RichNodeLink internal constructor(

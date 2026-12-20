@@ -4,8 +4,8 @@ import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.SerializationStrategy
 import love.yinlin.exception.catching
 import love.yinlin.exception.catchingDefault
-import love.yinlin.extension.parseJsonValue
-import love.yinlin.extension.toJsonString
+import love.yinlin.serialization.parseJsonValue
+import love.yinlin.serialization.toJsonString
 
 inline fun <reified T> KV.setJson(key: String, value: T, expire: Int = KVExpire.NEVER) = catching { set(key, value.toJsonString(), expire) }
 

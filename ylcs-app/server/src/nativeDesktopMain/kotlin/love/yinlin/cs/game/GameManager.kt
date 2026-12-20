@@ -6,7 +6,7 @@ import love.yinlin.cs.service.throwExecuteSQL
 import love.yinlin.cs.service.throwQuerySQL
 import love.yinlin.cs.service.updateSQL
 import love.yinlin.data.rachel.game.*
-import love.yinlin.extension.toJsonString
+import love.yinlin.serialization.toJsonString
 
 internal fun Game.manager(): GameManager = when (this) {
     Game.AnswerQuestion -> AnswerQuestionManager()

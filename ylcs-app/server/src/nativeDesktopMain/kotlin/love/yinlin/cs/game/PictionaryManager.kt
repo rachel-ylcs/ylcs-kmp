@@ -6,9 +6,9 @@ import love.yinlin.data.rachel.game.GameRecord
 import love.yinlin.data.rachel.game.GameResult
 import love.yinlin.data.rachel.game.info.PConfig
 import love.yinlin.data.rachel.game.info.PictionaryQuestion
-import love.yinlin.extension.String
-import love.yinlin.extension.to
-import love.yinlin.extension.toJson
+import love.yinlin.serialization.String
+import love.yinlin.serialization.to
+import love.yinlin.serialization.toJson
 
 // 你画我猜
 class PictionaryManager : RankGameManager() {

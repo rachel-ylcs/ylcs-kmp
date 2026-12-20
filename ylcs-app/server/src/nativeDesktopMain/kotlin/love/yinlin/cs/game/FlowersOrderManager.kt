@@ -7,10 +7,10 @@ import love.yinlin.data.rachel.game.GameResult
 import love.yinlin.data.rachel.game.info.FOConfig
 import love.yinlin.data.rachel.game.info.FOInfo
 import love.yinlin.data.rachel.game.info.FOType
-import love.yinlin.extension.Int
-import love.yinlin.extension.String
-import love.yinlin.extension.to
-import love.yinlin.extension.toJson
+import love.yinlin.serialization.Int
+import love.yinlin.serialization.String
+import love.yinlin.serialization.to
+import love.yinlin.serialization.toJson
 
 // 寻花令
 class FlowersOrderManager : ExplorationGameManager() {

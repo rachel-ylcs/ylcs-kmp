@@ -1,7 +1,7 @@
 package love.yinlin.compose.data
 
 import love.yinlin.annotation.CompatibleRachelApi
-import love.yinlin.extension.StringSerializer
+import love.yinlin.serialization.StringSerializer
 import love.yinlin.reflect.metaClassName
 
 @OptIn(CompatibleRachelApi::class)

@@ -40,10 +40,10 @@ import love.yinlin.compose.ui.text.TextIconAdapter
 import love.yinlin.cs.*
 import love.yinlin.data.rachel.game.GameRecordWithName
 import love.yinlin.data.rachel.game.GameResult
-import love.yinlin.extension.Array
+import love.yinlin.serialization.Array
 import love.yinlin.exception.catchingDefault
-import love.yinlin.extension.makeArray
-import love.yinlin.extension.to
+import love.yinlin.serialization.jsonArray
+import love.yinlin.serialization.to
 
 @Stable
 class ScreenGameRecordHistory : Screen() {
@@ -164,7 +164,7 @@ class ScreenGameRecordHistory : Screen() {
                 verticalArrangement = Arrangement.spacedBy(Theme.padding.v)
             ) {
                 val [answers, results] = remember(args) {
-                    catchingDefault({ makeArray { } to [] }) {
+                    catchingDefault({ jsonArray { } to [] }) {
                         val [results, answers] = when (val tmp = args.result) {
                             null -> emptyList<GameResult>() to []
                             is JsonArray -> tmp.map { it.to<GameResult>() } to args.answer.Array

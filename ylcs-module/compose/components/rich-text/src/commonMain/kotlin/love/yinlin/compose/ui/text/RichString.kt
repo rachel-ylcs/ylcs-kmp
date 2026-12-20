@@ -3,8 +3,8 @@ package love.yinlin.compose.ui.text
 import androidx.compose.runtime.Stable
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
-import love.yinlin.extension.Array
-import love.yinlin.extension.JsonObjectScope
+import love.yinlin.serialization.Array
+import love.yinlin.serialization.JsonObjectScope
 
 @Stable
 class RichString @PublishedApi internal constructor() : RichList() {

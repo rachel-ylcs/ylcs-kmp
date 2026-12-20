@@ -3,7 +3,7 @@ package love.yinlin.tpl.bilibili
 import love.yinlin.compose.ui.text.*
 import love.yinlin.data.bilibili.BilibiliRichNode
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.parseJsonValue
+import love.yinlin.serialization.parseJsonValue
 
 fun bilibiliRichTextToRichString(richText: String): RichString = buildRichString {
     val items: List<BilibiliRichNode> = catchingNull { richText.parseJsonValue() } ?: [BilibiliRichNode.Text(text = richText)]

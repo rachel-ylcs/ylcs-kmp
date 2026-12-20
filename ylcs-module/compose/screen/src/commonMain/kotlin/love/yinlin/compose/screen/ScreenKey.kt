@@ -4,8 +4,8 @@ import androidx.compose.runtime.Stable
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Required
 import kotlinx.serialization.Serializable
-import love.yinlin.extension.parseJsonValue
-import love.yinlin.extension.toJsonString
+import love.yinlin.serialization.parseJsonValue
+import love.yinlin.serialization.toJsonString
 
 /**
  * 一份导航条目的创建描述，不包含 Screen 实例及其当前状态。
