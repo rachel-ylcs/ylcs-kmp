@@ -1,33 +1,44 @@
 ---
 title: 使用指南
 description: 银临茶舍的安装、账号、资讯、音乐、世界与反馈说明。
-hide:
-  - navigation
+template: landing-page.html
 ---
 
-<div class="app-page app-faq" markdown>
-
-<div class="app-page-head">
-  <div class="rc-kicker">使用指南</div>
+<div class="yl-doc__head">
+  <p class="yl-doc__eyebrow"><span>Guide</span>使用指南<em>v{{rachel_version}}</em></p>
   <h1>从安装到日常使用</h1>
-  <p>以下内容按获取、资讯、音乐、世界与账号五个部分组织。当前版本为 v{{rachel_version}}，不同平台的安装与更新方式略有差异。</p>
+  <p class="yl-doc__lead">以下内容按获取、资讯、音乐、世界与账号五个部分组织。当前版本为 v{{rachel_version}}，不同平台的安装与更新方式略有差异。</p>
+  <nav class="yl-doc__toc" aria-label="本页目录">
+    <a href="#start"><i>01</i>开始使用</a>
+    <a href="#information"><i>02</i>资讯与影像</a>
+    <a href="#music"><i>03</i>音乐与曲库</a>
+    <a href="#world"><i>04</i>世界与社区</a>
+    <a href="#account"><i>05</i>账号与反馈</a>
+  </nav>
 </div>
 
-## 开始使用 {: #start }
+<div class="yl-doc__section" id="start" markdown>
+
+## 开始使用
+
+<div class="yl-faq" markdown>
 
 ??? question "什么是银临茶舍 APP？"
     银临茶舍是基于 Rachel 框架开发的跨平台应用，集资讯、听歌、美图、社区与轻量游戏于一体，面向银临及相关作品的爱好者。
 
 ??? question "在哪里可以下载最新版？"
-    官网 [yinlin.love](https://yinlin.love) 始终提供最新版本的下载入口，也可以在首页的[平台下载区](index.md#download)选择对应平台。交流 QQ 群也会同步版本消息。
+    官网 [yinlin.love](https://yinlin.love) 始终提供最新版本的下载入口，也可以在首页的下载入口选择对应平台。交流 QQ 群也会同步版本消息。
 
 ??? question "APP 支持哪些平台？"
-    - Android：手机与平板，可直接安装
-    - iOS：iPhone 与 iPad，需要自签侧载
+    目前八个平台均已稳定支持：
+    - Android：手机与平板，使用 APK 安装
+    - iOS：iPhone 与 iPad，使用 IPA 安装
+    - HarmonyOS：鸿蒙手机与平板，使用 HAP 安装
     - Windows、Linux、macOS：解压后运行
-    - Web / PWA：[web.yinlin.love](https://web.yinlin.love)
+    - 网页版：[web.yinlin.love](https://web.yinlin.love)
+    - 服务端：在 [GitHub 仓库](https://github.com/rachel-ylcs/ylcs-kmp) 获取并自行部署
 
-    鸿蒙、手表、电视和车载平台暂未支持。
+    手表、电视和车载平台暂未支持。
 
 ??? question "如何更新 APP？"
     手机端直接覆盖安装，但覆盖前请保留本地数据；桌面端下载新版本压缩包后替换原目录；网页端会自动更新，未生效时可以清理浏览器缓存。
@@ -38,7 +49,14 @@ hide:
 ??? question "忘记密码怎么办？"
     如果记得账号，可以在设置页直接修改密码。如果忘记密码但仍记得 ID，可以在登录页填写 ID 和新密码，并联系邀请人协助审核。如果不记得 ID，可以检查社区或游戏页中留下的发帖、对局记录。
 
-## 资讯与影像 {: #information }
+</div>
+</div>
+
+<div class="yl-doc__section" id="information" markdown>
+
+## 资讯与影像
+
+<div class="yl-faq" markdown>
 
 ??? question "资讯页提供哪些内容？"
     资讯板块汇集银临的最新演出活动、微博、超话和抖音内容。日历与活动条展示近六个月的演出信息，点击活动项或资讯轮播图可以进入详情。
@@ -55,7 +73,14 @@ hide:
 ??? question "抖音内容在哪些平台可用？"
     抖音板块可以浏览银临相关视频并支持下载，目前仅 Android 端支持。
 
-## 音乐与曲库 {: #music }
+</div>
+</div>
+
+<div class="yl-doc__section" id="music" markdown>
+
+## 音乐与曲库
+
+<div class="yl-faq" markdown>
 
 ??? question "曲库与音质如何？"
     曲库包含 200 余首银临歌曲的最高音质曲目，使用 Rachel 的 MOD 格式组织。MOD 资源仅用于银临茶舍，无法在外部音乐平台直接播放。
@@ -78,7 +103,14 @@ hide:
 ??? question "睡眠模式与 MOD 资源有什么作用？"
     睡眠模式会在设定时间结束后自动停止播放器，也可以提前终止。部分 MOD 还包含壁纸、动画、PV 视频与伴奏，可在 MOD 详情页单独管理、替换或删除。
 
-## 世界与社区 {: #world }
+</div>
+</div>
+
+<div class="yl-doc__section" id="world" markdown>
+
+## 世界与社区
+
+<div class="yl-faq" markdown>
 
 ??? question "世界页包含哪些游戏？"
     世界页收录与银临歌词相关的互动小游戏，对局来自其他小银子提供的出题与解题。部分对局需要消耗银币，参与前请确认规则。小游戏提供排行榜与历史记录，也包含在线歌词默写和测试期音游。
@@ -95,7 +127,14 @@ hide:
 ??? question "徽章功能开放了吗？"
     徽章功能暂未开放。
 
-## 账号与反馈 {: #account }
+</div>
+</div>
+
+<div class="yl-doc__section" id="account" markdown>
+
+## 账号与反馈
+
+<div class="yl-faq" markdown>
 
 ??? question "设置页可以调整哪些内容？"
     设置页可以修改账号资料、密码，重置信息或退出登录。还可以配置主题风格、动画速度、音频焦点和悬浮提示等应用偏好。
@@ -109,4 +148,10 @@ hide:
 ??? question "卸载 APP 会丢失哪些数据？"
     歌曲 MOD 与本地文件保存在设备上，卸载后会全部丢失。歌单与部分账号数据支持云备份，但 MOD 文件本身不参与备份，请在卸载前自行确认。
 
+</div>
+</div>
+
+<div class="yl-doc__foot">
+  <p>还有没写清的地方？<a href="../recruitment/">来茶舍招新页</a>找到我们，或者在 APP 内提交反馈。</p>
+  <a class="yl-link" href="../#download">下载最新版<span class="yl-link__arrow yl-link__arrow--line" aria-hidden="true">→</span></a>
 </div>

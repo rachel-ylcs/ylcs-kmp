@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="yl-html yl-html--page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>document.documentElement.classList.add('yl-js');try{if(localStorage.getItem('yl-motion')==='off')document.documentElement.classList.add('yl-motion-off');}catch(e){}</script>
+  <title>{{ page.title }} · {{ config.site_name }}</title>
+  <meta name="description" content="{{ page.meta.description or config.site_description }}">
+  <meta name="author" content="{{ config.site_author }}">
+  <meta name="theme-color" content="#05070d">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page.title }} · {{ config.site_name }}">
+  <meta property="og:description" content="{{ page.meta.description or config.site_description }}">
+  <link rel="icon" href="{{ 'assets/favicon.ico' | url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;family=Noto+Serif+SC:wght@500;600;700;900&amp;display=swap">
+  <link rel="stylesheet" href="{{ 'assets/stylesheets/landing.css' | url }}">
+  <script type="module" src="{{ 'assets/javascripts/landing-page.js' | url }}"></script>
+</head>
+<body class="yl-body yl-body--page">
+  <div class="yl-paper" aria-hidden="true">
+    <span class="yl-paper__glow yl-paper__glow--a"></span>
+    <span class="yl-paper__glow yl-paper__glow--b"></span>
+    <span class="yl-paper__moon"></span>
+    <span class="yl-paper__bamboo yl-paper__bamboo--left"></span>
+    <span class="yl-paper__bamboo yl-paper__bamboo--right"></span>
+    <span class="yl-paper__veil"></span>
+  </div>
+  <a class="yl-skip" href="#yl-content">跳到主要内容</a>
+
+  <header class="yl-top yl-top--page">
+    <a class="yl-brand" href="{{ nav.homepage.url | url }}" aria-label="银临茶舍 · 首页">
+      <span class="yl-brand__mark"><img src="{{ 'assets/logo.webp' | url }}" alt="" width="38" height="38" decoding="async"></span>
+      <span class="yl-brand__name">银临茶舍</span>
+    </a>
+    <nav class="yl-nav" aria-label="主导航">
+      <a class="yl-nav__link{% if page.file.src_uri == 'guide.md' %} is-current{% endif %}" href="{{ 'guide/' | url }}"{% if page.file.src_uri == 'guide.md' %} aria-current="page"{% endif %}>使用指南</a>
+      <a class="yl-nav__link{% if page.file.src_uri == 'recruitment.md' %} is-current{% endif %}" href="{{ 'recruitment/' | url }}"{% if page.file.src_uri == 'recruitment.md' %} aria-current="page"{% endif %}>茶舍招新</a>
+      <a class="yl-nav__link" href="https://github.com/rachel-ylcs/ylcs-kmp" target="_blank" rel="noopener noreferrer">GitHub<span class="yl-nav__arrow" aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main class="yl-doc" id="yl-content" tabindex="-1">
+    {{ page.content }}
+  </main>
+
+  <footer class="yl-foot yl-foot--page" id="yl-foot">
+    <div class="yl-foot__inner">
+      <div class="yl-foot__brand">
+        <a class="yl-foot__mark" href="{{ nav.homepage.url | url }}" aria-label="银临茶舍 · 首页">
+          <img src="{{ 'assets/logo.webp' | url }}" alt="" width="30" height="30" decoding="async">
+          <span class="yl-foot__id"><strong>银临茶舍</strong></span>
+        </a>
+      </div>
+      <div class="yl-foot__links" id="yl-foot-links">
+        <nav class="yl-foot__group" aria-label="社区">
+          <h2>社区</h2>
+          <div class="yl-foot__row">
+            <a href="{{ config.extra.qq_url }}" target="_blank" rel="noopener noreferrer">QQ 水群</a>
+            <a href="{{ config.extra.weibo_url }}" target="_blank" rel="noopener noreferrer">微博</a>
+            <a href="{{ config.extra.bilibili_url }}" target="_blank" rel="noopener noreferrer">哔哩哔哩</a>
+          </div>
+        </nav>
+        <nav class="yl-foot__group" aria-label="生态">
+          <h2>生态</h2>
+          <div class="yl-foot__row">
+            <a href="{{ config.extra.switch_url }}" target="_blank" rel="noopener noreferrer">Rachel 框架<span aria-hidden="true"> ↗</span></a>
+            <a href="{{ config.extra.web_app_url }}" target="_blank" rel="noopener noreferrer">Web 版应用<span aria-hidden="true"> ↗</span></a>
+            <a href="{{ config.extra.github_url }}" target="_blank" rel="noopener noreferrer">GitHub 开源仓库<span aria-hidden="true"> ↗</span></a>
+          </div>
+        </nav>
+      </div>
+      <div class="yl-foot__legal">
+        <span>{{ config.copyright }}</span>
+        <span><a href="{{ config.extra.beian_url }}" target="_blank" rel="noopener noreferrer">{{ config.extra.beian_number }}</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

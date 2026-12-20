@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="yl-html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>document.documentElement.classList.add('yl-js');try{if(localStorage.getItem('yl-motion')==='off')document.documentElement.classList.add('yl-motion-off');}catch(e){}</script>
+  <title>{{ config.site_name }} · 晚安，好梦</title>
+  <meta name="description" content="{{ page.meta.description or config.site_description }}">
+  <meta name="author" content="{{ config.site_author }}">
+  <meta name="theme-color" content="#05070d">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ config.site_name }} · 晚安，好梦">
+  <meta property="og:description" content="{{ page.meta.description or config.site_description }}">
+  <meta property="og:url" content="{{ config.site_url }}">
+  <link rel="icon" href="{{ 'assets/favicon.ico' | url }}">
+  <link rel="preload" as="image" href="{{ 'assets/media/preview.webp' | url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;family=Noto+Serif+SC:wght@500;600;700;900&amp;display=swap">
+  <link rel="stylesheet" href="{{ 'assets/stylesheets/landing.css' | url }}">
+  <script type="module" src="{{ 'assets/javascripts/landing.js' | url }}"></script>
+</head>
+<body class="yl-body">
+  <a class="yl-skip" href="#yl-main">跳到主要内容</a>
+  {{ page.content }}
+</body>
+</html>
