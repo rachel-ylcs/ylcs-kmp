@@ -34,7 +34,7 @@ val androidx = mapOf(
     "androidx.savedstate:savedstate-compose" to version("savedstate"),
     "androidx.navigationevent:navigationevent" to version("navigation-event"),
     "androidx.navigationevent:navigationevent-compose" to version("navigation-event"),
-    "androidx.navigation3:navigation3-runtime" to version("navigation3")
+    "androidx.navigation3:navigation3-runtime" to version("navigation3-runtime")
 )
 val composeMavenModules =
     listOf("material-ripple", "material").associateWith { "org.jetbrains.compose.material" to version("cmp") } +
@@ -42,7 +42,7 @@ val composeMavenModules =
             .associateWith { "org.jetbrains.compose.material3" to version("cmp") } +
         listOf("adaptive", "adaptive-layout", "adaptive-navigation", "adaptive-navigation3")
             .associateWith { "org.jetbrains.compose.material3.adaptive" to version("material3-adaptive") } +
-        ("navigation3-ui" to ("org.jetbrains.androidx.navigation3" to version("navigation3")))
+        ("navigation3-ui" to ("org.jetbrains.androidx.navigation3" to version("navigation3-ui")))
 val ktorModules = listOf(
     "ktor-io", "ktor-utils", "ktor-http", "ktor-http/ktor-http-cio", "ktor-network", "ktor-network/ktor-network-tls",
     "ktor-shared/ktor-events", "ktor-shared/ktor-sse", "ktor-shared/ktor-websockets", "ktor-shared/ktor-websocket-serialization",

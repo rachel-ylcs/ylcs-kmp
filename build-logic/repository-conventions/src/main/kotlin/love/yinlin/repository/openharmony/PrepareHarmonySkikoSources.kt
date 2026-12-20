@@ -29,7 +29,10 @@ abstract class PrepareHarmonySkikoSources @Inject constructor(
             val selected = SourceArchive.extract(archive.file, staging, stripRoot = true) {
                 it.takeIf { path -> path == "skiko/gradle.properties" || path == "LICENSE" ||
                     listOf("commonMain", "nativeMain", "nativeJsMain").any { set ->
-                        path.startsWith("skiko/src/$set/") || path.startsWith("skiko/skiko-skottie/src/$set/")
+                        path.startsWith("skiko/src/$set/") ||
+                            path.startsWith("skiko/skiko-skottie/src/$set/") ||
+                            path.startsWith("skiko/skiko-ganesh/src/$set/") ||
+                            path.startsWith("skiko/skiko-platform/src/$set/")
                     } }
             }
             check("skiko/gradle.properties" in selected)

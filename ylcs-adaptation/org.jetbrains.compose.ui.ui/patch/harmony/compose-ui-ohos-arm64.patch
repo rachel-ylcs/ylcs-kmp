@@ -1,267 +1,9 @@
-diff --git a/compose/ui/ui-text/src/commonMain/kotlin/androidx/compose/ui/text/AnnotatedString.kt b/compose/ui/ui-text/src/commonMain/kotlin/androidx/compose/ui/text/AnnotatedString.kt
-index 016d8c88ebe..0ce10badb0f 100644
---- a/compose/ui/ui-text/src/commonMain/kotlin/androidx/compose/ui/text/AnnotatedString.kt
-+++ b/compose/ui/ui-text/src/commonMain/kotlin/androidx/compose/ui/text/AnnotatedString.kt
-@@ -144,12 +144,12 @@ internal constructor(
-                 if (spanStyles == null) {
-                     spanStyles = mutableListOf()
-                 }
--                spanStyles!!.add(annotation as Range<SpanStyle>)
-+                spanStyles.add(annotation as Range<SpanStyle>)
-             } else if (annotation.item is ParagraphStyle) {
-                 if (paragraphStyles == null) {
-                     paragraphStyles = mutableListOf()
-                 }
--                paragraphStyles!!.add(annotation as Range<ParagraphStyle>)
-+                paragraphStyles.add(annotation as Range<ParagraphStyle>)
-             }
-         }
-         spanStylesOrNull = spanStyles
-diff --git a/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/Paragraph.nonAndroid.kt b/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/Paragraph.nonAndroid.kt
-index 4c4c4733771..39942a0907f 100644
---- a/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/Paragraph.nonAndroid.kt
-+++ b/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/Paragraph.nonAndroid.kt
-@@ -165,6 +165,7 @@ actual fun Paragraph(
-             defaultLocaleList = LocaleList.current,
-         )
- 
-+@Suppress("DEPRECATION")
- actual fun Paragraph(
-     text: String,
-     style: TextStyle,
-@@ -225,6 +226,7 @@ actual fun Paragraph(
-         "androidx.compose.ui.unit.Constraints",
-     ),
- )
-+@Suppress("DEPRECATION")
- actual fun Paragraph(
-     text: String,
-     style: TextStyle,
-@@ -254,6 +256,7 @@ actual fun Paragraph(
-     "Paragraph that takes `ellipsis: Boolean` is deprecated, pass TextOverflow instead.",
-     level = DeprecationLevel.HIDDEN,
- )
-+@Suppress("DEPRECATION")
- actual fun Paragraph(
-     text: String,
-     style: TextStyle,
-diff --git a/compose/ui/ui-text/src/nonJvmMain/kotlin/androidx/compose/ui/text/AnnotatedString.nonJvm.kt b/compose/ui/ui-text/src/nonJvmMain/kotlin/androidx/compose/ui/text/AnnotatedString.nonJvm.kt
-index ac20954648d..2eb7d2d0276 100644
---- a/compose/ui/ui-text/src/nonJvmMain/kotlin/androidx/compose/ui/text/AnnotatedString.nonJvm.kt
-+++ b/compose/ui/ui-text/src/nonJvmMain/kotlin/androidx/compose/ui/text/AnnotatedString.nonJvm.kt
-@@ -37,7 +37,9 @@ internal actual fun AnnotatedString.transform(
-     var resultStr = ""
-     val offsetMap = mutableMapOf(0 to 0)
-     transitions.sort()
--    transitions.windowed(size = 2) { (start, end) ->
-+    for (index in 0 ..< transitions.lastIndex) {
-+        val start = transitions[index]
-+        val end = transitions[index + 1]
-         resultStr += transform(text, start, end)
-         offsetMap.put(end, resultStr.length)
-     }
-diff --git a/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/HostDefaultProviderImpl.kt b/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/HostDefaultProviderImpl.kt
---- a/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/HostDefaultProviderImpl.kt
-+++ b/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/HostDefaultProviderImpl.kt
-@@ -18,8 +18,10 @@
- 
- import androidx.compose.runtime.HostDefaultKey
- import androidx.compose.runtime.HostDefaultProvider
-+import androidx.lifecycle.compose.LifecycleOwnerHostDefaultKey
- import androidx.lifecycle.viewmodel.compose.ViewModelStoreOwnerHostDefaultKey
- import androidx.navigationevent.compose.NavigationEventDispatcherOwnerHostDefaultKey
-+import androidx.savedstate.compose.SavedStateRegistryOwnerHostDefaultKey
- 
- internal class HostDefaultProviderImpl(
-     private val platformContext: PlatformContext
-@@ -28,6 +30,10 @@
-     // Potentially unsafe casts are intentional here.
-     @Suppress("UNCHECKED_CAST")
-     override fun <T> getHostDefault(key: HostDefaultKey<T>): T = when (key) {
-+        LifecycleOwnerHostDefaultKey ->
-+            platformContext.architectureComponentsOwner.lifecycleOwner
-+        SavedStateRegistryOwnerHostDefaultKey ->
-+            platformContext.architectureComponentsOwner.savedStateRegistryOwner
-         NavigationEventDispatcherOwnerHostDefaultKey ->
-             platformContext.architectureComponentsOwner.navigationEventDispatcherOwner
-         ViewModelStoreOwnerHostDefaultKey ->
-diff --git a/compose/ui/ui-skiko/src/nativeMain/kotlin/androidx/compose/ui/graphics/NativeImageAsset.native.kt b/compose/ui/ui-skiko/src/nativeMain/kotlin/androidx/compose/ui/graphics/NativeImageAsset.native.kt
---- a/compose/ui/ui-skiko/src/nativeMain/kotlin/androidx/compose/ui/graphics/NativeImageAsset.native.kt
-+++ b/compose/ui/ui-skiko/src/nativeMain/kotlin/androidx/compose/ui/graphics/NativeImageAsset.native.kt
-@@ -19,7 +19,7 @@
- import kotlinx.cinterop.ExperimentalForeignApi
- import kotlinx.cinterop.addressOf
- import kotlinx.cinterop.usePinned
--import platform.posix.memcpy
-+import platform.harmony.posix.memcpy
- 
- @OptIn(ExperimentalForeignApi::class)
- internal actual fun ByteArray.putBytesInto(array: IntArray, offset: Int, length: Int) {
-diff --git a/compose/ui/ui-skiko/src/nativeMain/kotlin/androidx/compose/ui/text/Cache.native.kt b/compose/ui/ui-skiko/src/nativeMain/kotlin/androidx/compose/ui/text/Cache.native.kt
-index 7c43b1d1fbb..e0866a969c0 100644
---- a/compose/ui/ui-skiko/src/nativeMain/kotlin/androidx/compose/ui/text/Cache.native.kt
-+++ b/compose/ui/ui-skiko/src/nativeMain/kotlin/androidx/compose/ui/text/Cache.native.kt
-@@ -33,12 +33,11 @@ internal actual class WeakKeysCache<K : Any, V: Any> {
-         private val ref = WeakReference(key)
-         private val hash: Int = key.hashCode()
- 
--        val isAvailable get() = ref.value != null
-+        val isAvailable get() = ref.get() != null
- 
-         override fun equals(other: Any?): Boolean {
-             if (this === other) return true
--            if (other == null) return false
--            other as Key<*>
-+            if (other !is Key<*>) return false
-             val a = ref.get()
-             val b = other.ref.get()
-             if (a == null || b == null) {
-diff --git a/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/platform/Synchronization.nonAndroid.kt b/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/platform/Synchronization.nonAndroid.kt
-deleted file mode 100644
-index 310c0c790e3..00000000000
---- a/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/platform/Synchronization.nonAndroid.kt
-+++ /dev/null
-@@ -1,36 +0,0 @@
--/*
-- * Copyright 2024 The Android Open Source Project
-- *
-- * Licensed under the Apache License, Version 2.0 (the "License");
-- * you may not use this file except in compliance with the License.
-- * You may obtain a copy of the License at
-- *
-- *      http://www.apache.org/licenses/LICENSE-2.0
-- *
-- * Unless required by applicable law or agreed to in writing, software
-- * distributed under the License is distributed on an "AS IS" BASIS,
-- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-- * See the License for the specific language governing permissions and
-- * limitations under the License.
-- */
--@file:JvmName("SynchronizationKt")
--
--package androidx.compose.ui.text.platform
--
--import kotlin.contracts.ExperimentalContracts
--import kotlin.contracts.InvocationKind
--import kotlin.contracts.contract
--import kotlin.jvm.JvmName
--
--internal actual class SynchronizedObject : kotlinx.atomicfu.locks.SynchronizedObject()
--
--@Suppress("NOTHING_TO_INLINE")
--internal actual inline fun makeSynchronizedObject(ref: Any?) = SynchronizedObject()
--
--@PublishedApi
--@Suppress("BanInlineOptIn")
--@OptIn(ExperimentalContracts::class)
--internal actual inline fun <R> synchronized(lock: SynchronizedObject, block: () -> R): R {
--    contract { callsInPlace(block, InvocationKind.EXACTLY_ONCE) }
--    return kotlinx.atomicfu.locks.synchronized(lock, block)
--}
-diff --git a/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/UnresolvedSymbolsRegistry.nonAndroid.kt b/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/UnresolvedSymbolsRegistry.nonAndroid.kt
---- a/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/UnresolvedSymbolsRegistry.nonAndroid.kt
-+++ b/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/UnresolvedSymbolsRegistry.nonAndroid.kt
-@@ -17,7 +17,7 @@
- package androidx.compose.ui.text
- 
- import androidx.compose.runtime.InternalComposeApi
--import androidx.compose.ui.text.platform.SynchronizedObject
-+import androidx.compose.ui.text.platform.makeSynchronizedObject
- import androidx.compose.ui.text.platform.synchronized
- 
- @InternalComposeApi
-@@ -29,7 +29,7 @@ class UnresolvedSymbolsRegistry {
-         fun onNewFontInstalled() {}
-     }
- 
--    private val lock = SynchronizedObject()
-+    private val lock = makeSynchronizedObject()
-     private val unresolvedCodepoints = mutableSetOf<Int>()
-     private val listeners = mutableListOf<WeakReference<Listener>>()
- 
-diff --git a/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/Synchronization.skiko.kt b/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/Synchronization.skiko.kt
-deleted file mode 100644
-index d0e956c9373..00000000000
---- a/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/Synchronization.skiko.kt
-+++ /dev/null
-@@ -1,36 +0,0 @@
--/*
-- * Copyright 2024 The Android Open Source Project
-- *
-- * Licensed under the Apache License, Version 2.0 (the "License");
-- * you may not use this file except in compliance with the License.
-- * You may obtain a copy of the License at
-- *
-- *      http://www.apache.org/licenses/LICENSE-2.0
-- *
-- * Unless required by applicable law or agreed to in writing, software
-- * distributed under the License is distributed on an "AS IS" BASIS,
-- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-- * See the License for the specific language governing permissions and
-- * limitations under the License.
-- */
--@file:JvmName("SynchronizationKt")
--
--package androidx.compose.ui.platform
--
--import kotlin.contracts.ExperimentalContracts
--import kotlin.contracts.InvocationKind
--import kotlin.contracts.contract
--import kotlin.jvm.JvmName
--
--internal actual class SynchronizedObject : kotlinx.atomicfu.locks.SynchronizedObject()
--
--@Suppress("NOTHING_TO_INLINE")
--internal actual inline fun makeSynchronizedObject(ref: Any?) = SynchronizedObject()
--
--@PublishedApi
--@Suppress("BanInlineOptIn")
--@OptIn(ExperimentalContracts::class)
--internal actual inline fun <R> synchronized(lock: SynchronizedObject, block: () -> R): R {
--    contract { callsInPlace(block, InvocationKind.EXACTLY_ONCE) }
--    return kotlinx.atomicfu.locks.synchronized(lock, block)
--}
-diff --git a/compose/foundation/foundation/src/commonMain/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridCacheWindowLogic.kt b/compose/foundation/foundation/src/commonMain/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridCacheWindowLogic.kt
-index 6ba2cedd347..e213e0ec97f 100644
---- a/compose/foundation/foundation/src/commonMain/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridCacheWindowLogic.kt
-+++ b/compose/foundation/foundation/src/commonMain/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridCacheWindowLogic.kt
-@@ -188,7 +188,7 @@ internal class LazyStaggeredGridCacheWindowScope(
-             return@with nextItemIndex
-         }
- 
--    override fun getNextStartItemIndexInLane(lane: Int, currentItemIndex: Int) =
-+    override fun getNextStartItemIndexInLane(lane: Int, currentItemIndex: Int): Int =
-         with(laneInfo) {
-             if (currentItemIndex < layoutInfo.laneCount) return -1
-             val previousItemIndex = findPreviousItemIndex(currentItemIndex, lane)
-diff --git a/compose/foundation/foundation/src/commonMain/kotlin/androidx/compose/foundation/pager/PagerState.kt b/compose/foundation/foundation/src/commonMain/kotlin/androidx/compose/foundation/pager/PagerState.kt
-index 702c6f07452..674dff8cabb 100644
---- a/compose/foundation/foundation/src/commonMain/kotlin/androidx/compose/foundation/pager/PagerState.kt
-+++ b/compose/foundation/foundation/src/commonMain/kotlin/androidx/compose/foundation/pager/PagerState.kt
-@@ -783,7 +783,7 @@ internal constructor(
-         }
-     }
- 
--    private fun tryRunPrefetch(result: PagerMeasureResult) = Snapshot.withoutReadObservation {
-+    private fun tryRunPrefetch(result: PagerMeasureResult): Unit = Snapshot.withoutReadObservation {
-         if (!prefetchingEnabled) return
-         if (result.beyondViewportPageCount >= pageCount) return
-         if (abs(previousPassDelta) <= 0.5f) return
-diff --git a/compose/foundation/foundation/src/skikoMain/kotlin/androidx/compose/foundation/text/ContextMenuStrings.skiko.kt b/compose/foundation/foundation/src/skikoMain/kotlin/androidx/compose/foundation/text/ContextMenuStrings.skiko.kt
-index e9a3d15f3c7..c42b12da99b 100644
---- a/compose/foundation/foundation/src/skikoMain/kotlin/androidx/compose/foundation/text/ContextMenuStrings.skiko.kt
-+++ b/compose/foundation/foundation/src/skikoMain/kotlin/androidx/compose/foundation/text/ContextMenuStrings.skiko.kt
-@@ -40,7 +40,7 @@ internal actual value class ContextMenuStrings actual constructor(actual val val
-     }
- }
- 
--private fun getTranslation(string: ContextMenuStrings, locale: Locale): String {
-+internal fun getTranslation(string: ContextMenuStrings, locale: Locale): String {
-     val tag = localeTag(language = locale.language, region = locale.region)
-     val translation = translationByLocaleTag.getOrPut(tag) {
-         findTranslation(locale)
+diff --git a/compose/animation/animation-graphics/src/androidMain/kotlin/androidx/compose/animation/graphics/res/AnimatedVectorPainterResources.android.kt b/compose/animation/animation-graphics/src/commonMain/kotlin/androidx/compose/animation/graphics/res/AnimatedVectorPainterResources.kt
+similarity index 100%
+rename from compose/animation/animation-graphics/src/androidMain/kotlin/androidx/compose/animation/graphics/res/AnimatedVectorPainterResources.android.kt
+rename to compose/animation/animation-graphics/src/commonMain/kotlin/androidx/compose/animation/graphics/res/AnimatedVectorPainterResources.kt
 diff --git a/compose/animation/animation-graphics/src/commonMain/kotlin/androidx/compose/animation/graphics/vector/Animator.kt b/compose/animation/animation-graphics/src/commonMain/kotlin/androidx/compose/animation/graphics/vector/Animator.kt
-index fe574939c76..e6e4cca5e6e 100644
+index fe57493..e6e4cca 100644
 --- a/compose/animation/animation-graphics/src/commonMain/kotlin/androidx/compose/animation/graphics/vector/Animator.kt
 +++ b/compose/animation/animation-graphics/src/commonMain/kotlin/androidx/compose/animation/graphics/vector/Animator.kt
 @@ -19,6 +19,7 @@ package androidx.compose.animation.graphics.vector
@@ -460,16 +202,273 @@ index fe574939c76..e6e4cca5e6e 100644
 +        }
      }
  }
-diff --git a/compose/animation/animation-graphics/src/androidMain/kotlin/androidx/compose/animation/graphics/res/AnimatedVectorPainterResources.android.kt b/compose/animation/animation-graphics/src/commonMain/kotlin/androidx/compose/animation/graphics/res/AnimatedVectorPainterResources.kt
-similarity index 100%
-rename from compose/animation/animation-graphics/src/androidMain/kotlin/androidx/compose/animation/graphics/res/AnimatedVectorPainterResources.android.kt
-rename to compose/animation/animation-graphics/src/commonMain/kotlin/androidx/compose/animation/graphics/res/AnimatedVectorPainterResources.kt
+diff --git a/compose/foundation/foundation/src/commonMain/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridCacheWindowLogic.kt b/compose/foundation/foundation/src/commonMain/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridCacheWindowLogic.kt
+index 6ba2ced..e213e0e 100644
+--- a/compose/foundation/foundation/src/commonMain/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridCacheWindowLogic.kt
++++ b/compose/foundation/foundation/src/commonMain/kotlin/androidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridCacheWindowLogic.kt
+@@ -188,7 +188,7 @@ internal class LazyStaggeredGridCacheWindowScope(
+             return@with nextItemIndex
+         }
+ 
+-    override fun getNextStartItemIndexInLane(lane: Int, currentItemIndex: Int) =
++    override fun getNextStartItemIndexInLane(lane: Int, currentItemIndex: Int): Int =
+         with(laneInfo) {
+             if (currentItemIndex < layoutInfo.laneCount) return -1
+             val previousItemIndex = findPreviousItemIndex(currentItemIndex, lane)
+diff --git a/compose/foundation/foundation/src/commonMain/kotlin/androidx/compose/foundation/pager/PagerState.kt b/compose/foundation/foundation/src/commonMain/kotlin/androidx/compose/foundation/pager/PagerState.kt
+index 9603c57..f20db95 100644
+--- a/compose/foundation/foundation/src/commonMain/kotlin/androidx/compose/foundation/pager/PagerState.kt
++++ b/compose/foundation/foundation/src/commonMain/kotlin/androidx/compose/foundation/pager/PagerState.kt
+@@ -781,7 +781,7 @@ internal constructor(
+         }
+     }
+ 
+-    private fun tryRunPrefetch(result: PagerMeasureResult) = Snapshot.withoutReadObservation {
++    private fun tryRunPrefetch(result: PagerMeasureResult): Unit = Snapshot.withoutReadObservation {
+         if (!prefetchingEnabled) return
+         if (result.beyondViewportPageCount >= pageCount) return
+         if (abs(previousPassDelta) <= 0.5f) return
+diff --git a/compose/foundation/foundation/src/skikoMain/kotlin/androidx/compose/foundation/text/ContextMenuStrings.skiko.kt b/compose/foundation/foundation/src/skikoMain/kotlin/androidx/compose/foundation/text/ContextMenuStrings.skiko.kt
+index 2896b34..51c7efd 100644
+--- a/compose/foundation/foundation/src/skikoMain/kotlin/androidx/compose/foundation/text/ContextMenuStrings.skiko.kt
++++ b/compose/foundation/foundation/src/skikoMain/kotlin/androidx/compose/foundation/text/ContextMenuStrings.skiko.kt
+@@ -44,7 +44,7 @@ internal actual value class ContextMenuStrings actual constructor(actual val val
+     }
+ }
+ 
+-private fun getTranslation(string: ContextMenuStrings, locale: Locale): String {
++internal fun getTranslation(string: ContextMenuStrings, locale: Locale): String {
+     val tag = localeTag(language = locale.language, region = locale.region)
+     val translation = translationByLocaleTag.getOrPut(tag) {
+         findTranslation(locale)
+diff --git a/compose/ui/ui-skiko/src/nativeMain/kotlin/androidx/compose/ui/graphics/NativeImageAsset.native.kt b/compose/ui/ui-skiko/src/nativeMain/kotlin/androidx/compose/ui/graphics/NativeImageAsset.native.kt
+index 489235e..9b2cc8b 100644
+--- a/compose/ui/ui-skiko/src/nativeMain/kotlin/androidx/compose/ui/graphics/NativeImageAsset.native.kt
++++ b/compose/ui/ui-skiko/src/nativeMain/kotlin/androidx/compose/ui/graphics/NativeImageAsset.native.kt
+@@ -18,7 +18,7 @@ package androidx.compose.ui.graphics
+ 
+ import kotlinx.cinterop.addressOf
+ import kotlinx.cinterop.usePinned
+-import platform.posix.memcpy
++import platform.harmony.posix.memcpy
+ 
+ internal actual fun ByteArray.putBytesInto(array: IntArray, offset: Int, length: Int) {
+     this.usePinned { bytes ->
+diff --git a/compose/ui/ui-skiko/src/nativeMain/kotlin/androidx/compose/ui/text/Cache.native.kt b/compose/ui/ui-skiko/src/nativeMain/kotlin/androidx/compose/ui/text/Cache.native.kt
+index 1124037..aa2dc7a 100644
+--- a/compose/ui/ui-skiko/src/nativeMain/kotlin/androidx/compose/ui/text/Cache.native.kt
++++ b/compose/ui/ui-skiko/src/nativeMain/kotlin/androidx/compose/ui/text/Cache.native.kt
+@@ -31,12 +31,11 @@ internal actual class WeakKeysCache<K : Any, V: Any> {
+         private val ref = WeakReference(key)
+         private val hash: Int = key.hashCode()
+ 
+-        val isAvailable get() = ref.value != null
++        val isAvailable get() = ref.get() != null
+ 
+         override fun equals(other: Any?): Boolean {
+             if (this === other) return true
+-            if (other == null) return false
+-            other as Key<*>
++            if (other !is Key<*>) return false
+             val a = ref.get()
+             val b = other.ref.get()
+             if (a == null || b == null) {
+diff --git a/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/Paragraph.nonAndroid.kt b/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/Paragraph.nonAndroid.kt
+index 4c4c473..39942a0 100644
+--- a/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/Paragraph.nonAndroid.kt
++++ b/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/Paragraph.nonAndroid.kt
+@@ -165,6 +165,7 @@ actual fun Paragraph(
+             defaultLocaleList = LocaleList.current,
+         )
+ 
++@Suppress("DEPRECATION")
+ actual fun Paragraph(
+     text: String,
+     style: TextStyle,
+@@ -225,6 +226,7 @@ actual fun Paragraph(
+         "androidx.compose.ui.unit.Constraints",
+     ),
+ )
++@Suppress("DEPRECATION")
+ actual fun Paragraph(
+     text: String,
+     style: TextStyle,
+@@ -254,6 +256,7 @@ actual fun Paragraph(
+     "Paragraph that takes `ellipsis: Boolean` is deprecated, pass TextOverflow instead.",
+     level = DeprecationLevel.HIDDEN,
+ )
++@Suppress("DEPRECATION")
+ actual fun Paragraph(
+     text: String,
+     style: TextStyle,
+diff --git a/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/UnresolvedSymbolsRegistry.nonAndroid.kt b/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/UnresolvedSymbolsRegistry.nonAndroid.kt
+index 4fe2174..4f5d2d0 100644
+--- a/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/UnresolvedSymbolsRegistry.nonAndroid.kt
++++ b/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/UnresolvedSymbolsRegistry.nonAndroid.kt
+@@ -17,7 +17,7 @@
+ package androidx.compose.ui.text
+ 
+ import androidx.compose.runtime.InternalComposeApi
+-import androidx.compose.ui.text.platform.SynchronizedObject
++import androidx.compose.ui.text.platform.makeSynchronizedObject
+ import androidx.compose.ui.text.platform.synchronized
+ 
+ @InternalComposeApi
+@@ -29,7 +29,7 @@ class UnresolvedSymbolsRegistry {
+         fun onNewFontInstalled() {}
+     }
+ 
+-    private val lock = SynchronizedObject()
++    private val lock = makeSynchronizedObject()
+     private val unresolvedCodepoints = mutableSetOf<Int>()
+     private val listeners = mutableListOf<WeakReference<Listener>>()
+ 
+diff --git a/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/platform/Synchronization.nonAndroid.kt b/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/platform/Synchronization.nonAndroid.kt
+deleted file mode 100644
+index 310c0c7..0000000
+--- a/compose/ui/ui-text/src/nonAndroidMain/kotlin/androidx/compose/ui/text/platform/Synchronization.nonAndroid.kt
++++ /dev/null
+@@ -1,36 +0,0 @@
+-/*
+- * Copyright 2024 The Android Open Source Project
+- *
+- * Licensed under the Apache License, Version 2.0 (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License at
+- *
+- *      http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-@file:JvmName("SynchronizationKt")
+-
+-package androidx.compose.ui.text.platform
+-
+-import kotlin.contracts.ExperimentalContracts
+-import kotlin.contracts.InvocationKind
+-import kotlin.contracts.contract
+-import kotlin.jvm.JvmName
+-
+-internal actual class SynchronizedObject : kotlinx.atomicfu.locks.SynchronizedObject()
+-
+-@Suppress("NOTHING_TO_INLINE")
+-internal actual inline fun makeSynchronizedObject(ref: Any?) = SynchronizedObject()
+-
+-@PublishedApi
+-@Suppress("BanInlineOptIn")
+-@OptIn(ExperimentalContracts::class)
+-internal actual inline fun <R> synchronized(lock: SynchronizedObject, block: () -> R): R {
+-    contract { callsInPlace(block, InvocationKind.EXACTLY_ONCE) }
+-    return kotlinx.atomicfu.locks.synchronized(lock, block)
+-}
+diff --git a/compose/ui/ui-text/src/nonJvmMain/kotlin/androidx/compose/ui/text/AnnotatedString.nonJvm.kt b/compose/ui/ui-text/src/nonJvmMain/kotlin/androidx/compose/ui/text/AnnotatedString.nonJvm.kt
+index ac20954..2eb7d2d 100644
+--- a/compose/ui/ui-text/src/nonJvmMain/kotlin/androidx/compose/ui/text/AnnotatedString.nonJvm.kt
++++ b/compose/ui/ui-text/src/nonJvmMain/kotlin/androidx/compose/ui/text/AnnotatedString.nonJvm.kt
+@@ -37,7 +37,9 @@ internal actual fun AnnotatedString.transform(
+     var resultStr = ""
+     val offsetMap = mutableMapOf(0 to 0)
+     transitions.sort()
+-    transitions.windowed(size = 2) { (start, end) ->
++    for (index in 0 ..< transitions.lastIndex) {
++        val start = transitions[index]
++        val end = transitions[index + 1]
+         resultStr += transform(text, start, end)
+         offsetMap.put(end, resultStr.length)
+     }
+diff --git a/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/HostDefaultProviderImpl.kt b/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/HostDefaultProviderImpl.kt
+index a88b8fc..e32fcd7 100644
+--- a/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/HostDefaultProviderImpl.kt
++++ b/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/HostDefaultProviderImpl.kt
+@@ -18,8 +18,10 @@ package androidx.compose.ui.platform
+ 
+ import androidx.compose.runtime.HostDefaultKey
+ import androidx.compose.runtime.HostDefaultProvider
++import androidx.lifecycle.compose.LifecycleOwnerHostDefaultKey
+ import androidx.lifecycle.viewmodel.compose.ViewModelStoreOwnerHostDefaultKey
+ import androidx.navigationevent.compose.NavigationEventDispatcherOwnerHostDefaultKey
++import androidx.savedstate.compose.SavedStateRegistryOwnerHostDefaultKey
+ 
+ internal class HostDefaultProviderImpl(
+     private val platformContext: PlatformContext
+@@ -28,6 +30,10 @@ internal class HostDefaultProviderImpl(
+     // Potentially unsafe casts are intentional here.
+     @Suppress("UNCHECKED_CAST")
+     override fun <T> getHostDefault(key: HostDefaultKey<T>): T = when (key) {
++        LifecycleOwnerHostDefaultKey ->
++            platformContext.architectureComponentsOwner.lifecycleOwner
++        SavedStateRegistryOwnerHostDefaultKey ->
++            platformContext.architectureComponentsOwner.savedStateRegistryOwner
+         NavigationEventDispatcherOwnerHostDefaultKey ->
+             platformContext.architectureComponentsOwner.navigationEventDispatcherOwner
+         ViewModelStoreOwnerHostDefaultKey ->
 diff --git a/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/PlatformClipboard.skiko.kt b/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/PlatformClipboard.skiko.kt
+index 415959b..2bd3749 100644
 --- a/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/PlatformClipboard.skiko.kt
 +++ b/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/PlatformClipboard.skiko.kt
-@@ -19,5 +19,2 @@ package androidx.compose.ui.platform
+@@ -16,19 +16,6 @@
+ 
+ package androidx.compose.ui.platform
+ 
 -// TODO: https://youtrack.jetbrains.com/issue/CMP-1260
--actual class ClipMetadata private constructor()
+-// TODO(Merge) Major, Implement after merging 437520c6f81b48618204661cefa664e599147763
+-// Implement clipboard metadata inspection for non-Android targets; until then all metadata queries return false.
+-actual class ClipMetadata internal constructor() {
+-    actual fun hasText(): Boolean = false
+-
+-    actual fun hasPlainText(): Boolean = false
+-
+-    actual fun hasHtml(): Boolean = false
+-
+-    actual fun hasUrl(): Boolean = false
+-}
 -
  @Suppress("DEPRECATION")
  internal expect fun createPlatformClipboardManager(): ClipboardManager
+ 
+diff --git a/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/Synchronization.skiko.kt b/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/Synchronization.skiko.kt
+deleted file mode 100644
+index d0e956c..0000000
+--- a/compose/ui/ui/src/skikoMain/kotlin/androidx/compose/ui/platform/Synchronization.skiko.kt
++++ /dev/null
+@@ -1,36 +0,0 @@
+-/*
+- * Copyright 2024 The Android Open Source Project
+- *
+- * Licensed under the Apache License, Version 2.0 (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License at
+- *
+- *      http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-@file:JvmName("SynchronizationKt")
+-
+-package androidx.compose.ui.platform
+-
+-import kotlin.contracts.ExperimentalContracts
+-import kotlin.contracts.InvocationKind
+-import kotlin.contracts.contract
+-import kotlin.jvm.JvmName
+-
+-internal actual class SynchronizedObject : kotlinx.atomicfu.locks.SynchronizedObject()
+-
+-@Suppress("NOTHING_TO_INLINE")
+-internal actual inline fun makeSynchronizedObject(ref: Any?) = SynchronizedObject()
+-
+-@PublishedApi
+-@Suppress("BanInlineOptIn")
+-@OptIn(ExperimentalContracts::class)
+-internal actual inline fun <R> synchronized(lock: SynchronizedObject, block: () -> R): R {
+-    contract { callsInPlace(block, InvocationKind.EXACTLY_ONCE) }
+-    return kotlinx.atomicfu.locks.synchronized(lock, block)
+-}

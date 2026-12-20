@@ -5,12 +5,12 @@ import org.jetbrains.skiko.SystemTheme
 import org.jetbrains.skiko.window.NativeDesktop
 
 @Suppress("DEPRECATION")
+internal actual fun getSystemLocales(): List<ResourceLocale> =
+    NativeDesktop.preferredLocales().map { ResourceLocale(Locale(it)) }.ifEmpty { [ResourceLocale(Locale.current)] }
+
 internal actual fun getSystemEnvironment(): ResourceEnvironment {
-    val locale = NativeDesktop.preferredLocales().firstOrNull()?.let(::Locale) ?: Locale.current
     return ResourceEnvironment(
-        language = LanguageQualifier(locale.language),
-        script = ScriptQualifier(locale.script),
-        region = RegionQualifier(locale.region),
+        locales = getSystemLocales(),
         theme = ThemeQualifier.selectByValue(NativeDesktop.systemTheme() == SystemTheme.DARK),
         density = DensityQualifier.selectByDensity(resourceDisplayScale()),
     )

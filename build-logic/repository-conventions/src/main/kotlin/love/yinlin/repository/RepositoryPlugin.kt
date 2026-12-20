@@ -5,6 +5,7 @@ import love.yinlin.adaptation.AdaptationSettingsPlugin
 import love.yinlin.adaptation.AdaptationModules
 import love.yinlin.adaptation.declaresHarmonyTarget
 import love.yinlin.repository.environment.RepositoryEnvironmentCheck
+import love.yinlin.repository.nativecompose.NativeSourceCatalog
 import love.yinlin.repository.nativecompose.nativeComposeMaintainer
 import love.yinlin.repository.openharmony.configureRepositoryHarmonyDistribution
 import love.yinlin.repository.openharmony.configureRepositoryHarmonyTasks
@@ -58,11 +59,13 @@ class RepositoryPlugin @Inject constructor(private val objects: ObjectFactory) :
         println(UpstreamSources.report(target.settingsDir, nativeWorkspace, harmonyWorkspace))
         target.gradle.settingsEvaluated {
             configureSettings(target, configuration)
+            // The project version catalog extension is not installed yet in beforeProject.
+            val skikoVersion = NativeSourceCatalog(target.settingsDir).versions.getValue("skiko")
             val bytes = ByteArrayOutputStream().use { buffer ->
                 ObjectOutputStream(buffer).use { it.writeObject(configuration) }
                 buffer.toByteArray()
             }
-            target.gradle.lifecycle.beforeProject(ConfigureRepository(bytes, target.settingsDir.absolutePath, localProperties, nativeWorkspace))
+            target.gradle.lifecycle.beforeProject(ConfigureRepository(bytes, target.settingsDir.absolutePath, localProperties, nativeWorkspace, skikoVersion))
             target.gradle.lifecycle.afterProject(ConfigureCommonizerDiagnostics())
         }
     }
@@ -107,12 +110,24 @@ internal class ConfigureRepository(
     private val rootDirectory: String,
     private val localProperties: LocalProperties,
     private val nativeWorkspace: File?,
+    private val skikoVersion: String,
 ) : IsolatedAction<Project> {
     override fun execute(target: Project) {
         val configuration = ObjectInputStream(ByteArrayInputStream(data)).use { it.readObject() as RepositorySettings }
         val defaults = configuration.rachel
         val app = configuration.ylcs.app
         val root = File(rootDirectory)
+        target.dependencies.components.all {
+            if (id.group.startsWith("org.jetbrains.compose.")) {
+                allVariants {
+                    withDependencies {
+                        filter { it.group == "org.jetbrains.skiko" }.forEach { dependency ->
+                            dependency.version { require(skikoVersion) }
+                        }
+                    }
+                }
+            }
+        }
         defaults.namespace = configuration.namespace
         defaults.organization = configuration.organization
         defaults.copyright = configuration.copyright

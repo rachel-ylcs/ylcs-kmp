@@ -2,6 +2,7 @@ package org.jetbrains.skiko
 
 import kotlinx.cinterop.*
 import org.jetbrains.skia.*
+import org.jetbrains.skia.gpu.ganesh.makeFromBackendRenderTarget
 import platform.harmony.graphics.*
 
 internal class HarmonyEglSurface(window: CPointer<OHNativeWindow>) : AutoCloseable {

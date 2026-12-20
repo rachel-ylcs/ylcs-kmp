@@ -17,6 +17,7 @@ import love.yinlin.coroutines.ioContext
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
 import org.jetbrains.skia.*
+import org.jetbrains.skia.gpu.ganesh.recordingContext
 
 @Stable
 internal class PCVideoController(topBar: VideoActionBar.Factory, bottomBar: VideoActionBar.Factory) : VideoController(topBar, bottomBar) {

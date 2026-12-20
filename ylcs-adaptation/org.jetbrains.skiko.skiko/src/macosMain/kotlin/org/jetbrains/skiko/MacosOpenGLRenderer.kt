@@ -2,6 +2,8 @@ package org.jetbrains.skiko
 
 import org.jetbrains.skia.*
 import org.jetbrains.skia.impl.Native.Companion.NullPointer
+import org.jetbrains.skia.gpu.ganesh.flushAndSubmit
+import org.jetbrains.skia.gpu.ganesh.makeFromBackendRenderTarget
 
 internal class MacosOpenGLRenderer(
     private val component: MacosSkiaLayerComponent,

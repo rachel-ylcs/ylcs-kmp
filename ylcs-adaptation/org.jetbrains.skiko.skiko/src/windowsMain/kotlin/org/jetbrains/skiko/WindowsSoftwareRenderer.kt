@@ -1,6 +1,7 @@
 package org.jetbrains.skiko
 
 import org.jetbrains.skia.*
+import org.jetbrains.skia.gpu.ganesh.flush
 
 internal class WindowsSoftwareRenderer(
     private val window: WindowsNativeWindow,

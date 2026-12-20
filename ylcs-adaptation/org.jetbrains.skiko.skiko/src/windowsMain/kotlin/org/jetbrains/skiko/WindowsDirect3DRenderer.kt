@@ -9,6 +9,8 @@ import kotlinx.cinterop.toKString
 import org.jetbrains.skia.*
 import org.jetbrains.skia.impl.NativePointer
 import org.jetbrains.skia.impl.getPtr
+import org.jetbrains.skia.gpu.ganesh.flushAndSubmit
+import org.jetbrains.skia.gpu.ganesh.makeFromBackendRenderTarget
 import kotlin.native.internal.NativePtr
 
 /** D3D12/Ganesh renderer for a native Win32-backed [SkiaLayer]. */

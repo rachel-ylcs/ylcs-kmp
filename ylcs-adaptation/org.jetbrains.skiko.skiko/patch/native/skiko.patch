@@ -1,4 +1,5 @@
 diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
+index 00a8893..05a5b2c 100644
 --- a/skiko/build.gradle.kts
 +++ b/skiko/build.gradle.kts
 @@ -1,6 +1,8 @@
@@ -11,7 +12,7 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
  import org.gradle.api.tasks.compile.JavaCompile
  import org.gradle.api.tasks.testing.logging.TestExceptionFormat
  import org.gradle.kotlin.dsl.withType
-@@ -8,6 +10,8 @@ import org.jetbrains.compose.internal.publishing.MavenCentralProperties
+@@ -8,14 +10,14 @@ import org.jetbrains.compose.internal.publishing.MavenCentralProperties
  import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
  import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
  import org.jetbrains.kotlin.gradle.dsl.KotlinJsCompile
@@ -20,7 +21,15 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
  import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsEnvSpec
  import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsPlugin
  import org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmNodeJsEnvSpec
-@@ -33,7 +37,6 @@ import org.jetbrains.skiko.build.context.SkikoProjectContext
+ import org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmNodeJsPlugin
+ import org.jetbrains.skiko.build.configuration.WasmImportsGeneratorCompilerPluginSupportPlugin
+ import org.jetbrains.skiko.build.configuration.WasmImportsGeneratorForTestCompilerPluginSupportPlugin
+-import org.jetbrains.skiko.build.configuration.configureAndroidDeviceTest
+-import org.jetbrains.skiko.build.configuration.configureAndroidTestInputs
+ import org.jetbrains.skiko.build.configuration.configureGenerateSymbolsList
+ import org.jetbrains.skiko.build.configuration.configureIOSTestsWithMetal
+ import org.jetbrains.skiko.build.configuration.configureKotlinCompilerOptions
+@@ -35,7 +37,6 @@ import org.jetbrains.skiko.build.context.SkikoProjectContext
  import org.jetbrains.skiko.build.context.androidMainSourceSet
  import org.jetbrains.skiko.build.context.awtMainSourceSet
  import org.jetbrains.skiko.build.context.awtTestSourceSet
@@ -28,7 +37,7 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
  import org.jetbrains.skiko.build.context.jvmMainSourceSet
  import org.jetbrains.skiko.build.context.jvmTestSourceSet
  import org.jetbrains.skiko.build.context.registerOrGetSkiaDirProvider
-@@ -45,6 +48,8 @@ import org.jetbrains.skiko.build.context.supportNativeIosArm64
+@@ -47,6 +48,8 @@ import org.jetbrains.skiko.build.context.supportNativeIosArm64
  import org.jetbrains.skiko.build.context.supportNativeIosSimulatorArm64
  import org.jetbrains.skiko.build.context.supportNativeIosX64
  import org.jetbrains.skiko.build.context.supportNativeLinux
@@ -37,8 +46,8 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
  import org.jetbrains.skiko.build.context.supportNativeMac
  import org.jetbrains.skiko.build.context.supportNativeTvosArm64
  import org.jetbrains.skiko.build.context.supportNativeTvosSimulatorArm64
-@@ -64,23 +69,17 @@ import org.jetbrains.skiko.build.utils.Arch
- import org.jetbrains.skiko.build.utils.OS
+@@ -67,23 +70,17 @@ import org.jetbrains.skiko.build.utils.OS
+ import org.jetbrains.skiko.build.utils.SkiaBuildType
  import org.jetbrains.skiko.build.utils.SkikoArtifacts
  import org.jetbrains.skiko.build.utils.SkikoProperties
 +import org.jetbrains.skiko.build.utils.hostArch
@@ -67,7 +76,7 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
  
  apply<WasmImportsGeneratorCompilerPluginSupportPlugin>()
  apply<WasmImportsGeneratorForTestCompilerPluginSupportPlugin>()
-@@ -89,7 +88,7 @@ val skiko = SkikoProperties(rootProject)
+@@ -92,7 +89,7 @@ val skiko = SkikoProperties(rootProject)
  val buildType = skiko.buildType
  val targetOs = hostOs
  val targetArch = skiko.targetArch
@@ -76,7 +85,7 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
  
  val coreDependencies: SkikoDependencyScope.() -> Unit = {
      targets {
-@@ -161,12 +160,8 @@ val coreDependencies: SkikoDependencyScope.() -> Unit = {
+@@ -163,12 +160,11 @@ val coreDependencies: SkikoDependencyScope.() -> Unit = {
              }
          }
          native {
@@ -85,21 +94,25 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
 -                "dng_sdk",
 -            )
 -
++            staticSkiaLibs("skia_ganesh_ext")
++            compilerFlags("-DSK_SUPPORT_GPU=1", "-DSK_GANESH", "-DSK_GL")
              linux {
++                compilerFlags("-DSK_VULKAN")
 +                staticSkiaLibs("piex", "dng_sdk")
                  // Hack to fix problem with linker not always finding certain declarations.
                  directStaticSkiaLibs(
                      "skshaper",
-@@ -175,13 +170,37 @@ val coreDependencies: SkikoDependencyScope.() -> Unit = {
-                     "skia",
-                     "skia_ganesh_ext"
+@@ -176,11 +172,39 @@ val coreDependencies: SkikoDependencyScope.() -> Unit = {
+                     "skunicode_icu",
+                     "skia"
                  )
--                dynamicSystemLibs("fontconfig", "GL")
+-                dynamicSystemLibs("fontconfig")
 +                dynamicSystemLibs("fontconfig", "GL", "dl")
-                 arm64 { dynamicSystemLibs("EGL") }
-             }
- 
++                arm64 { dynamicSystemLibs("EGL") }
++            }
++
 +            windows {
++                compilerFlags("-DSK_DIRECT3D")
 +                staticSkiaLibs(
 +                    "d3d12allocator",
 +                    "raw_ptr",
@@ -118,34 +131,37 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
 +                    "d3dcompiler",
 +                    "opengl32",
 +                )
-+            }
-+
+             }
+ 
              macos {
++                compilerFlags("-DSK_METAL", "-DSK_VULKAN")
 +                staticSkiaLibs("piex", "dng_sdk")
                  frameworks(
-                     "Metal",
++                    "Metal",
 +                    "OpenGL",
 +                    "QuartzCore",
                      "CoreGraphics",
                      "CoreText",
                      "CoreServices",
-@@ -189,6 +208,7 @@ val coreDependencies: SkikoDependencyScope.() -> Unit = {
+@@ -188,6 +212,8 @@ val coreDependencies: SkikoDependencyScope.() -> Unit = {
              }
  
              ios {
++                compilerFlags("-DSK_METAL")
 +                staticSkiaLibs("piex", "dng_sdk")
                  frameworks(
-                     "Metal",
                      "CoreGraphics",
-@@ -198,6 +218,7 @@ val coreDependencies: SkikoDependencyScope.() -> Unit = {
+                     "CoreText",
+@@ -196,6 +222,8 @@ val coreDependencies: SkikoDependencyScope.() -> Unit = {
              }
  
              tvos {
++                compilerFlags("-DSK_METAL")
 +                staticSkiaLibs("piex", "dng_sdk")
                  frameworks(
-                     "Metal",
                      "CoreGraphics",
-@@ -247,7 +268,7 @@ val skikoProjectContext = SkikoProjectContext(
+                     "CoreText",
+@@ -244,7 +272,7 @@ val skikoProjectContext = SkikoProjectContext(
  )
  
  allprojects {
@@ -154,7 +170,7 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
      version = skiko.deployVersion
  
      // TODO https://youtrack.jetbrains.com/issue/CMP-11110 Remove compromised root certificate workaround after updating to Kotlin 2.5.0
-@@ -264,30 +285,16 @@ allprojects {
+@@ -261,30 +289,21 @@ allprojects {
  
  repositories {
      mavenCentral {
@@ -167,20 +183,24 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
  kotlin {
      applyHierarchyTemplate(skikoSourceSetHierarchyTemplate)
 -    skikoProjectContext.declareSkiaTasks()
- 
+-
 -    if (supportAwt) {
 -        jvm("awt") {
 -            generateVersion(targetOs, targetArch, skiko)
 -        }
--    }
--
++    sourceSets.configureEach {
++        val splitSources = project.file("skiko-ganesh/src/$name/kotlin")
++        if (splitSources.isDirectory) this.kotlin.srcDir(splitSources)
++        if (name == "commonMain") this.kotlin.srcDir(project.file("skiko-platform/src/commonMain/kotlin"))
+     }
+ 
 -    if (supportAndroid) {
 -        targets.withType<KotlinMultiplatformAndroidLibraryTarget>().configureEach {
 -            namespace = "org.jetbrains.skiko"
 -            compileSdk = 35
 -            minSdk = 24
 -            withJava()
--            withHostTest {}
+-            configureAndroidDeviceTest()
 -        }
 -    }
 +    @Suppress("UNCHECKED_CAST")
@@ -188,7 +208,7 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
  
  
      if (supportWeb) {
-@@ -346,35 +353,18 @@ kotlin {
+@@ -343,35 +362,18 @@ kotlin {
      }
  
      if (supportNativeMac) {
@@ -202,7 +222,7 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
 -    }
 -    if (supportNativeIosArm64) {
 -        skikoProjectContext.configureNativeTarget(OS.IOS, Arch.Arm64, iosArm64())
--    }
+     }
 -    if (supportNativeIosSimulatorArm64) {
 -        skikoProjectContext.configureNativeTarget(OS.IOS, Arch.Arm64, iosSimulatorArm64())
 -    }
@@ -211,7 +231,7 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
 -    }
 -    if (supportNativeTvosArm64) {
 -        skikoProjectContext.configureNativeTarget(OS.TVOS, Arch.Arm64, tvosArm64())
-     }
+-    }
 -    if (supportNativeTvosSimulatorArm64) {
 -        skikoProjectContext.configureNativeTarget(OS.TVOS, Arch.Arm64, tvosSimulatorArm64())
 -    }
@@ -228,7 +248,7 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
      }
  
      sourceSets.commonTest.dependencies {
-@@ -385,23 +375,19 @@ kotlin {
+@@ -382,23 +384,19 @@ kotlin {
  
      skikoProjectContext.jvmMainSourceSet?.dependencies {
          implementation(kotlin("stdlib"))
@@ -243,20 +263,20 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
  
      skikoProjectContext.awtMainSourceSet?.dependencies {
 -        implementation(libs.jetbrainsRuntime.api)
+-    }
+-
+-    skikoProjectContext.awtTestSourceSet?.dependencies {
+-        implementation(libs.kotlinx.benchmark.runtime)
 +        implementation(rachelCatalog.findLibrary("jetbrainsRuntime-api").get())
      }
  
--    skikoProjectContext.awtTestSourceSet?.dependencies {
--        implementation(libs.kotlinx.benchmark.runtime)
--    }
--
      skikoProjectContext.androidMainSourceSet?.dependencies {
 -        implementation(libs.coroutines.android)
 +        implementation(rachelCatalog.findLibrary("coroutines-android").get())
      }
  
      if (supportAndroid && supportAwt) {
-@@ -411,7 +397,7 @@ kotlin {
+@@ -408,7 +406,7 @@ kotlin {
      }
  
      skikoProjectContext.jvmTestSourceSet?.dependencies {
@@ -265,7 +285,7 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
          implementation(kotlin("test-junit"))
          implementation(kotlin("test"))
      }
-@@ -434,44 +420,6 @@ kotlin {
+@@ -431,45 +429,6 @@ kotlin {
  /**
   * Setup JVM benchmarks
   */
@@ -282,6 +302,7 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
 -
 -
 -if (supportAndroid) {
+-    skikoProjectContext.configureAndroidTestInputs()
 -    val os = OS.Android
 -    kotlin.targets.getByName("android").generateVersion(os, Arch.Arm64, skiko)
 -    val skikoAndroidArtifact by project.tasks.registering(Jar::class) {
@@ -310,7 +331,19 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
  
  afterEvaluate {
      tasks.named("clean").configure {
-@@ -503,23 +451,6 @@ fun configureSymbolsFor(os: OS, arch: Arch) {
+@@ -487,11 +446,6 @@ fun configureSymbolsFor(os: OS, arch: Arch) {
+     val coreObjcCompile = if (os.isMacOs) tasks.named<CompileSkikoObjCTask>("objcCompile$suffix") else null
+     val requiredSymbols = skikoProjectContext.jvmRequiredSymbolsFor(os, arch)
+     dependencies.add(requiredSymbols.name, project(":skiko-skottie"))
+-    dependencies.add(requiredSymbols.name, project(":skiko-platform"))
+-    dependencies.add(requiredSymbols.name, project(":skiko-ganesh"))
+-    if (os != OS.Android && supportAwt) {
+-        dependencies.add(requiredSymbols.name, project(":skiko-graphite"))
+-    }
+     val requiredSymbolFiles = files(requiredSymbols)
+ 
+     skikoProjectContext.configureGenerateSymbolsList(
+@@ -503,33 +457,14 @@ fun configureSymbolsFor(os: OS, arch: Arch) {
      }
  }
  
@@ -334,7 +367,17 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
  
  if (supportWeb) {
      skikoProjectContext.provideWasmTestResources()
-@@ -538,11 +469,55 @@ if (supportWeb) {
+ 
+     val linkWasmSideModules = skikoProjectContext.wasmSideModulesFor("linkWasm").also {
+-        dependencies.add(it.name, project(":skiko-ganesh"))
+         dependencies.add(it.name, project(":skiko-skottie"))
+     }
+     val linkWasmD8SideModules = skikoProjectContext.wasmSideModulesFor("linkWasmD8WithES6").also {
+-        dependencies.add(it.name, project(":skiko-ganesh"))
+         dependencies.add(it.name, project(":skiko-skottie"))
+     }
+     skikoProjectContext.configureWasmMainModuleSideModuleInputs(
+@@ -540,11 +475,55 @@ if (supportWeb) {
  
  skikoProjectContext.declarePublications()
  
@@ -392,7 +435,7 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
      }
      configureSignAndPublishDependencies()
  }
-@@ -592,3 +567,47 @@ tasks.register("printSkiaVersion") {
+@@ -594,3 +573,47 @@ tasks.register("printSkiaVersion") {
  }
  
  configureKotlinCompilerOptions()
@@ -441,6 +484,7 @@ diff --git a/skiko/build.gradle.kts b/skiko/build.gradle.kts
 +    }
 +}
 diff --git a/skiko/buildSrc/build.gradle.kts b/skiko/buildSrc/build.gradle.kts
+index 32fd2b3..9358c16 100644
 --- a/skiko/buildSrc/build.gradle.kts
 +++ b/skiko/buildSrc/build.gradle.kts
 @@ -1,17 +1,37 @@
@@ -486,6 +530,7 @@ diff --git a/skiko/buildSrc/build.gradle.kts b/skiko/buildSrc/build.gradle.kts
 +    }
  }
 diff --git a/skiko/buildSrc/settings.gradle.kts b/skiko/buildSrc/settings.gradle.kts
+index 517dffe..345f129 100644
 --- a/skiko/buildSrc/settings.gradle.kts
 +++ b/skiko/buildSrc/settings.gradle.kts
 @@ -1,7 +1,7 @@
@@ -514,6 +559,7 @@ diff --git a/skiko/buildSrc/settings.gradle.kts b/skiko/buildSrc/settings.gradle
              from(files("../../dependencies.toml"))
          }
 diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/CommonTasksConfiguration.kt b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/CommonTasksConfiguration.kt
+index 25d629d..3cf3c7c 100644
 --- a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/CommonTasksConfiguration.kt
 +++ b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/CommonTasksConfiguration.kt
 @@ -33,6 +33,9 @@ import org.jetbrains.skiko.build.utils.skikoKotlinLanguageVersion
@@ -526,7 +572,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
  
  private fun Project.appleToolchainOutputOrNull(vararg args: String): String? =
      runCatching {
-@@ -184,18 +187,26 @@ fun Project.configureSignAndPublishDependencies() {
+@@ -174,18 +177,26 @@ fun Project.configureSignAndPublishDependencies() {
          tasks.configureEach {
              when {
                  name.startsWith(publishLinuxX64) -> {
@@ -556,9 +602,44 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
          val publishMacosArm64 = "publishMacosArm64PublicationTo"
          val publishMacosX64 = "publishMacosX64PublicationTo"
 diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/JvmTasksConfiguration.kt b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/JvmTasksConfiguration.kt
+index ede2d02..951155c 100644
 --- a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/JvmTasksConfiguration.kt
 +++ b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/JvmTasksConfiguration.kt
-@@ -43,6 +43,7 @@ import org.jetbrains.skiko.build.utils.linkerForTarget
+@@ -1,7 +1,5 @@
+ package org.jetbrains.skiko.build.configuration
+ 
+-import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
+-import com.android.build.api.variant.KotlinMultiplatformAndroidComponentsExtension
+ import java.io.File
+ import org.gradle.api.GradleException
+ import org.gradle.api.JavaVersion
+@@ -10,25 +8,20 @@ import org.gradle.api.artifacts.Configuration
+ import org.gradle.api.attributes.Attribute
+ import org.gradle.api.attributes.Usage
+ import org.gradle.api.file.ConfigurableFileCollection
+-import org.gradle.api.file.DirectoryProperty
+ import org.gradle.api.file.DuplicatesStrategy
+ import org.gradle.api.file.FileCollection
+ import org.gradle.api.provider.Provider
+ import org.gradle.api.tasks.Copy
+-import org.gradle.api.tasks.OutputDirectory
+-import org.gradle.api.tasks.Sync
+ import org.gradle.api.tasks.TaskProvider
+ import org.gradle.api.tasks.bundling.Jar
+ import org.gradle.api.tasks.testing.Test
+ import org.gradle.crypto.checksum.Checksum
+-import org.gradle.kotlin.dsl.configure
+ import org.gradle.kotlin.dsl.named
+ import org.gradle.kotlin.dsl.project
+ import org.gradle.kotlin.dsl.register
+ import org.gradle.kotlin.dsl.withType
+ import org.jetbrains.skiko.build.context.SkikoModuleKind
+ import org.jetbrains.skiko.build.context.SkikoProjectContext
+-import org.jetbrains.skiko.build.context.jvmTestSourceSet
+ import org.jetbrains.skiko.build.context.registerOrGetSkiaDirProvider
+ import org.jetbrains.skiko.build.cpp.CompileSkikoCppTask
+ import org.jetbrains.skiko.build.cpp.CompileSkikoObjCTask
+@@ -51,6 +44,7 @@ import org.jetbrains.skiko.build.utils.linkerForTarget
  import org.jetbrains.skiko.build.utils.projectDirs
  import org.jetbrains.skiko.build.utils.registerSkikoTask
  import org.jetbrains.skiko.build.utils.targetId
@@ -566,7 +647,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
  
  private val jvmTargetOsAttribute =
      Attribute.of("org.jetbrains.skiko.jvm.target-os", String::class.java)
-@@ -169,7 +170,7 @@ private fun SkikoProjectContext.createGenerateRequiredSymbolsTask(
+@@ -178,7 +172,7 @@ private fun SkikoProjectContext.createGenerateRequiredSymbolsTask(
      this.symbolExtractorCommand.set(
          when (targetOs) {
              OS.Android -> project.androidLlvmNm().map { listOf(it) }
@@ -575,7 +656,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
              else -> project.provider { listOf("nm") }
          }
      )
-@@ -436,7 +437,7 @@ fun SkikoProjectContext.configureGenerateSymbolsList(
+@@ -459,7 +453,7 @@ fun SkikoProjectContext.configureGenerateSymbolsList(
          this.symbolExtractorCommand.set(
              when (targetOs) {
                  OS.Android -> project.androidLlvmNm().map { listOf(it) }
@@ -584,10 +665,63 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
                  else -> project.provider { listOf("nm") }
              }
          )
+@@ -813,51 +807,6 @@ fun SkikoProjectContext.createSkikoJvmJarTask(
+     return skikoJvmRuntimeJar
+ }
+ 
+-fun KotlinMultiplatformAndroidLibraryTarget.configureAndroidDeviceTest() {
+-    withDeviceTest {
+-        instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+-    }
+-}
+-
+-fun SkikoProjectContext.configureAndroidTestInputs(vararg nativeDependencies: String) = with(project) {
+-    val sharedTests = jvmTestSourceSet ?: kotlin.sourceSets.getByName("commonTest")
+-    kotlin.sourceSets.named("androidDeviceTest") {
+-        dependsOn(sharedTests)
+-    }
+-
+-    val arch = skiko.targetArch
+-    val abi = when (arch) {
+-        Arch.X64 -> "x86_64"
+-        Arch.Arm64 -> "arm64-v8a"
+-        else -> error("Unsupported Android test architecture: $arch")
+-    }
+-    val nativeLibraries = jvmLinkedLibraryFor(OS.Android, arch, "androidTestNativeLibraries")
+-    (listOf(path) + nativeDependencies).forEach { module ->
+-        dependencies.add(nativeLibraries.name, dependencies.project(module))
+-    }
+-    val stageNativeLibraries = tasks.register<StageAndroidTestLibraries>("stageAndroidTestLibraries") {
+-        outputDirectory.set(layout.buildDirectory.dir("android-test/jniLibs"))
+-        into(outputDirectory)
+-        into(abi) {
+-            from(nativeLibraries)
+-        }
+-    }
+-
+-    extensions.configure<KotlinMultiplatformAndroidComponentsExtension> {
+-        onVariants { variant ->
+-            variant.deviceTests.values.forEach { deviceTest ->
+-                checkNotNull(deviceTest.sources.jniLibs)
+-                    .addGeneratedSourceDirectory(stageNativeLibraries, StageAndroidTestLibraries::outputDirectory)
+-            }
+-        }
+-    }
+-}
+-
+-abstract class StageAndroidTestLibraries : Sync() {
+-    @get:OutputDirectory
+-    abstract val outputDirectory: DirectoryProperty
+-}
+-
+ fun SkikoProjectContext.skikoRuntimeDirForTestsTask(
+     targetOs: OS,
+     targetArch: Arch,
 diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/NativeTasksConfiguration.kt b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/NativeTasksConfiguration.kt
+index a098ae9..da874ff 100644
 --- a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/NativeTasksConfiguration.kt
 +++ b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/NativeTasksConfiguration.kt
-@@ -7,9 +7,15 @@ import org.gradle.api.Project
+@@ -8,10 +8,15 @@ import org.gradle.api.Project
  import org.gradle.api.artifacts.Configuration
  import org.gradle.api.attributes.Attribute
  import org.gradle.api.attributes.Usage
@@ -598,16 +732,15 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
  import org.gradle.api.tasks.TaskProvider
 +import org.gradle.kotlin.dsl.configure
  import org.gradle.kotlin.dsl.getByName
-+import org.gradle.kotlin.dsl.register
+ import org.gradle.kotlin.dsl.register
 +import org.gradle.kotlin.dsl.withType
  import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
  import org.jetbrains.kotlin.gradle.plugin.KotlinTarget
  import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
-@@ -18,11 +24,14 @@ import org.jetbrains.skiko.build.context.SkikoModuleKind
- import org.jetbrains.skiko.build.context.SkikoProjectContext
+@@ -21,11 +26,13 @@ import org.jetbrains.skiko.build.context.SkikoProjectContext
  import org.jetbrains.skiko.build.context.registerOrGetSkiaDirProvider
  import org.jetbrains.skiko.build.cpp.CompileSkikoCppTask
-+import org.jetbrains.skiko.build.cpp.MergeStaticArchivesTask
+ import org.jetbrains.skiko.build.cpp.MergeStaticArchivesTask
 +import org.jetbrains.skiko.build.cpp.StripCoffDirectivesTask
  import org.jetbrains.skiko.build.cpp.PatchSkiaSymbolsTask
  import org.jetbrains.skiko.build.cpp.WriteCInteropDefFile
@@ -618,7 +751,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
  import org.jetbrains.skiko.build.utils.OS
  import org.jetbrains.skiko.build.utils.compilerForTarget
  import org.jetbrains.skiko.build.utils.hostArch
-@@ -43,6 +52,9 @@ private val nativeSymbolSourcesUikitSimAttribute =
+@@ -46,6 +53,9 @@ private val nativeSymbolSourcesUikitSimAttribute =
  
  private const val NATIVE_SYMBOL_SOURCES_USAGE = "skiko-native-symbol-sources"
  
@@ -628,7 +761,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
  fun String.withSuffix(isUikitSim: Boolean = false) =
      this + if (isUikitSim) "Sim" else ""
  
-@@ -186,6 +198,7 @@ fun SkikoProjectContext.compileNativeBridgesTask(
+@@ -189,6 +199,7 @@ fun SkikoProjectContext.compileNativeBridgesTask(
                  compiler.set(project.appleToolchainExecutableOrDefault("clang++", compiler.get()))
                  flags.set(listOf(
                      *project.appleMacOsSdkFlags().toTypedArray(),
@@ -636,7 +769,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
                      *buildType.clangFlags,
                      *skiaPreprocessorFlags(OS.MacOS, buildType),
                      when(arch) {
-@@ -212,22 +225,53 @@ fun SkikoProjectContext.compileNativeBridgesTask(
+@@ -215,23 +226,55 @@ fun SkikoProjectContext.compileNativeBridgesTask(
                  )
                  // Add sysroot for ARM64 cross-compilation
                  if (arch == Arch.Arm64 && hostArch != Arch.Arm64) {
@@ -677,8 +810,9 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
 +            }
              else -> throw GradleException("$os not yet supported")
          }
+         flags.addAll(compilerFlags(os, arch, TargetEnv.NATIVE))
  
--        val srcDirs = projectDirs("src/commonMain/cpp/common", "src/nativeNativeJs/cpp", "src/nativeJsMain/cpp") +
+-        val srcDirs = projectDirs("src/commonMain/cpp/common", "src/nativeJsMain/cpp") +
 -                if (skiko.includeTestHelpers) projectDirs("src/nativeJsTest/cpp") else emptyList()
 +        val srcDirs = projectDirs("src/commonMain/cpp/common", "src/nativeMain/cpp") +
 +                (if (os == OS.Windows) projectDirs("src/windowsMain/cpp") else emptyList()) +
@@ -688,6 +822,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
 -        includeHeadersNonRecursive(projectDir.resolve("src/nativeJsMain/cpp"))
 +        includeHeadersNonRecursive(projectDir.resolve("src/nativeMain/cpp"))
          includeHeadersNonRecursive(projectDir.resolve("src/commonMain/cpp/common/include"))
++        includeHeadersNonRecursive(projectDir.resolve("skiko-ganesh/src/commonMain/cpp/common/include"))
          if (kind == SkikoModuleKind.EXTENSION) {
              val coreProjectDir = project.rootProject.projectDir
 -            includeHeadersNonRecursive(coreProjectDir.resolve("src/nativeJsMain/cpp"))
@@ -695,7 +830,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
              includeHeadersNonRecursive(coreProjectDir.resolve("src/commonMain/cpp/common/include"))
          }
          includeHeadersNonRecursive(skiaHeadersDirs(unpackedSkia))
-@@ -265,12 +309,22 @@ fun SkikoProjectContext.configureNativeTarget(
+@@ -269,12 +312,22 @@ fun SkikoProjectContext.configureNativeTarget(
      arch: Arch,
      target: KotlinNativeTarget,
      coreNativeSymbolSourcesFor: ((OS, Arch, Boolean) -> Configuration)? = null
@@ -721,7 +856,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
      val isUikitSim = target.isUikitSimulator()
  
      val targetString = "${os.idWithSuffix(isUikitSim = isUikitSim)}-${arch.id}"
-@@ -279,7 +333,10 @@ fun SkikoProjectContext.configureNativeTarget(
+@@ -283,7 +336,10 @@ fun SkikoProjectContext.configureNativeTarget(
      val unpackedSkia = unzipper.get()
      val skiaDir = unpackedSkia.absolutePath
  
@@ -733,7 +868,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
      val bridgesLibraryPath = bridgesLibrary.get().asFile.absolutePath
  
      // For iOS/tvOS we patch every library so that public Skia symbols are
-@@ -289,17 +346,78 @@ fun SkikoProjectContext.configureNativeTarget(
+@@ -293,24 +349,78 @@ fun SkikoProjectContext.configureNativeTarget(
      // unsupported shapes fall back to a "_skiko" suffix.
      val requiresSymbolPatching = os == OS.IOS || os == OS.TVOS
      val patchedLibsDir = layout.buildDirectory.dir("nativeBridges/patched/$targetString").get().asFile
@@ -742,12 +877,18 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
  
      val skiaBinDir = "$skiaDir/out/${buildType.id}-$targetString"
      val resolvedBinaryInputs = resolveBinaryInputs(os, arch, TargetEnv.NATIVE, skiaBinDir)
--    val nativeArchives = resolvedBinaryInputs.staticArchivePaths.distinct()
+     val mergedArchive = layout.buildDirectory.file("mergedSkiaArchives/$targetString/libskia_static.a")
+-    val mergeArchivesTask = project.tasks.register<MergeStaticArchivesTask>("mergeSkiaArchives$targetString") {
+-        dependsOn(unzipper)
+-        targetOs.set(os)
+-        archives.set(resolvedBinaryInputs.staticArchivePaths.distinct().map(::File))
+-        output.set(mergedArchive)
+-    }
+-    val nativeArchives = listOf(mergedArchive.get().asFile.absolutePath)
 -    val allLibraries = if (requiresSymbolPatching) {
 -        nativeArchives.map { lib ->
 -            "${patchedLibsDir.absolutePath}/${File(lib).name}"
 -        } + "${patchedLibsDir.absolutePath}/$nativeBridgesLibPrefix-$targetString.a"
-+    val mergedArchive = layout.buildDirectory.file("mergedSkiaArchives/$targetString/libskia_static.a")
 +    val mergeArchivesTask = if (os == OS.Windows) null else
 +        project.tasks.register<MergeStaticArchivesTask>("mergeSkiaArchives$targetString") {
 +            dependsOn(unzipper)
@@ -818,7 +959,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
  
      val hiddenSymbolsFile = layout.buildDirectory.file(
          "nativeHiddenSymbols/$targetString/${if (os.isLinux) "symbols.map" else "symbols.txt"}"
-@@ -311,24 +429,26 @@ fun SkikoProjectContext.configureNativeTarget(
+@@ -322,24 +432,26 @@ fun SkikoProjectContext.configureNativeTarget(
      } else {
          nativeArchives
      }
@@ -858,7 +999,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
          }
          OS.IOS -> {
              // list of linker options to be included into klib, which are needed for skiko consumers
-@@ -353,23 +473,34 @@ fun SkikoProjectContext.configureNativeTarget(
+@@ -364,23 +476,34 @@ fun SkikoProjectContext.configureNativeTarget(
                  "-L/usr/lib64",
                  "-L/usr/lib/${if (arch == Arch.Arm64) "aarch64" else "x86_64"}-linux-gnu",
              )
@@ -904,7 +1045,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
              mutableListOfLinkerOptions(options)
          }
          else -> mutableListOf()
-@@ -386,7 +517,9 @@ fun SkikoProjectContext.configureNativeTarget(
+@@ -397,7 +520,9 @@ fun SkikoProjectContext.configureNativeTarget(
  
      // For some reason since 1.8.0 we need to set freeCompilerArgs for binaries AND for compilations
      target.binaries.all {
@@ -915,7 +1056,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
      }
  
      target.compilations.all {
-@@ -409,13 +542,17 @@ fun SkikoProjectContext.configureNativeTarget(
+@@ -420,13 +545,17 @@ fun SkikoProjectContext.configureNativeTarget(
          }
          inputs.files(objectFiles)
          val outDir = layout.buildDirectory.dir("nativeBridges/static/$targetString").get().asFile
@@ -934,7 +1075,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
              OS.MacOS, OS.IOS, OS.TVOS -> {
                  executable = "libtool"
                  argumentProviders.add { listOf("-static", "-o", staticLib) }
-@@ -427,6 +564,24 @@ fun SkikoProjectContext.configureNativeTarget(
+@@ -438,6 +567,24 @@ fun SkikoProjectContext.configureNativeTarget(
          outputs.dir(outDir)
      }
  
@@ -959,15 +1100,16 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
      // For iOS/tvOS: patch all Skia + skiko-bridge symbols after linking.
      val compilationDependency = if (requiresSymbolPatching) {
          val patchActionName = "patchSkikoSymbols".withSuffix(isUikitSim = isUikitSim)
-@@ -439,6 +594,7 @@ fun SkikoProjectContext.configureNativeTarget(
+@@ -450,7 +597,7 @@ fun SkikoProjectContext.configureNativeTarget(
          }
          project.registerSkikoTask<PatchSkiaSymbolsTask>(patchActionName, os, arch) {
              dependsOn(unzipper)
+-            dependsOn(mergeArchivesTask)
 +            mergeArchivesTask?.let { dependsOn(it) }
              dependsOn(linkTask)
              if (coreSymbolSources != null) {
                  dependsOn(coreSymbolSources)
-@@ -452,18 +608,24 @@ fun SkikoProjectContext.configureNativeTarget(
+@@ -464,13 +611,11 @@ fun SkikoProjectContext.configureNativeTarget(
                  configureNativeSymbolSourcesElements(os, arch, isUikitSim, nativeArchives + bridgesLibraryPath, patchTask)
              }
          }
@@ -979,10 +1121,13 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
 -    hideSkiaSymbols.configure {
 +    hideSkiaSymbols?.configure {
          dependsOn(unzipper)
+-        dependsOn(mergeArchivesTask)
 +        mergeArchivesTask?.let { dependsOn(it) }
          dependsOn(compilationDependency)
      }
  
+@@ -481,7 +626,14 @@ fun SkikoProjectContext.configureNativeTarget(
+     val konanTargetName = target.konanTarget.name
      target.compilations.all {
          compileTaskProvider.configure {
 -            dependsOn(hideSkiaSymbols)
@@ -996,8 +1141,9 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
 +            }
          }
      }
- }
+     target.compilations.named("main").configure {
 diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/WasmTasksConfiguration.kt b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/WasmTasksConfiguration.kt
+index 9ca92c8..2db4aaa 100644
 --- a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/WasmTasksConfiguration.kt
 +++ b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/WasmTasksConfiguration.kt
 @@ -100,16 +100,16 @@ fun SkikoProjectContext.declareWasmTasks() {
@@ -1022,6 +1168,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configurat
          }
          includeHeadersNonRecursive(skiaHeadersDirs(skiaWasmDir.get()))
 diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/context/SkiaTarget.kt b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/context/SkiaTarget.kt
+index 5ef6d38..5e5c1f2 100644
 --- a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/context/SkiaTarget.kt
 +++ b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/context/SkiaTarget.kt
 @@ -10,7 +10,10 @@ enum class SkiaTarget(
@@ -1037,6 +1184,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/context/Sk
      WASM("wasm", listOf("-P${SkikoGradleProperties.WASM_ENABLED}=true", "-P${SkikoGradleProperties.AWT_ENABLED}=false"));
  
 diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/context/SkikoProjectContext.kt b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/context/SkikoProjectContext.kt
+index ca4222f..83b8e45 100644
 --- a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/context/SkikoProjectContext.kt
 +++ b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/context/SkikoProjectContext.kt
 @@ -1,15 +1,12 @@
@@ -1055,7 +1203,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/context/Sk
  import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
  import org.jetbrains.skiko.build.cpp.WindowsSdkPaths
  import org.jetbrains.skiko.build.dependencies.AdditionalRuntimeLibrary
-@@ -102,90 +99,20 @@ class SkikoProjectContext(
+@@ -105,90 +102,20 @@ class SkikoProjectContext(
      }
  }
  
@@ -1156,7 +1304,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/context/Sk
  }
  
  internal val Project.isInIdea: Boolean
-@@ -194,55 +121,70 @@ internal val Project.isInIdea: Boolean
+@@ -197,55 +124,70 @@ internal val Project.isInIdea: Boolean
      }
  
  val Project.supportAndroid: Boolean
@@ -1243,6 +1391,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/context/Sk
  fun Project.skiaVersion(target: String): String {
      val platformSpecificVersion = "dependencies.skia.$target"
 diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/context/sourceHierarchy.kt b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/context/sourceHierarchy.kt
+index d839b03..1a8b2b9 100644
 --- a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/context/sourceHierarchy.kt
 +++ b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/context/sourceHierarchy.kt
 @@ -38,27 +38,16 @@ val skikoSourceSetHierarchyTemplate = KotlinHierarchyTemplate {
@@ -1282,6 +1431,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/context/so
      }
  }
 diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/cpp/MergeStaticArchivesTask.kt b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/cpp/MergeStaticArchivesTask.kt
+index 5bb0cca..440eed7 100644
 --- a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/cpp/MergeStaticArchivesTask.kt
 +++ b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/cpp/MergeStaticArchivesTask.kt
 @@ -94,7 +94,7 @@ abstract class MergeStaticArchivesTask : DefaultTask() {
@@ -1295,6 +1445,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/cpp/MergeS
          val out = ByteArrayOutputStream()
 diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/cpp/StripCoffDirectivesTask.kt b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/cpp/StripCoffDirectivesTask.kt
 new file mode 100644
+index 0000000..3e8825e
 --- /dev/null
 +++ b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/cpp/StripCoffDirectivesTask.kt
 @@ -0,0 +1,83 @@
@@ -1382,6 +1533,7 @@ new file mode 100644
 +    }
 +}
 diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/cpp/windowsSdkPaths.kt b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/cpp/windowsSdkPaths.kt
+index 08f2491..77c39fa 100644
 --- a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/cpp/windowsSdkPaths.kt
 +++ b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/cpp/windowsSdkPaths.kt
 @@ -16,18 +16,36 @@ import org.jetbrains.skiko.build.utils.hostOs
@@ -1531,6 +1683,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/cpp/window
          val vsLocator = gradle.serviceOf<VisualStudioLocator>()
          val vsComponent = if (skikoVsbtPath != null) {
 diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/dependencies/SkikoDependency.kt b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/dependencies/SkikoDependency.kt
+index 6769256..18641b2 100644
 --- a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/dependencies/SkikoDependency.kt
 +++ b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/dependencies/SkikoDependency.kt
 @@ -22,8 +22,8 @@ annotation class SkikoBinaryDsl
@@ -1545,6 +1698,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/dependenci
          OS.Wasm -> listOf(TargetEnv.WASM)
      }
 diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/publishing/publishing.kt b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/publishing/publishing.kt
+index eb06dd5..b8d777f 100644
 --- a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/publishing/publishing.kt
 +++ b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/publishing/publishing.kt
 @@ -13,7 +13,6 @@ import org.gradle.kotlin.dsl.named
@@ -1614,6 +1768,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/publishing
              )
          }
 diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/utils/ArgBuilder.kt b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/utils/ArgBuilder.kt
+index 22b9121..7ad33f2 100644
 --- a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/utils/ArgBuilder.kt
 +++ b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/utils/ArgBuilder.kt
 @@ -78,6 +78,10 @@ internal abstract class AbstractArgBuilder : ArgBuilder {
@@ -1628,6 +1783,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/utils/ArgB
              .replace("/", "\\")
              .replace("\\", "\\\\")
 diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/utils/properties.kt b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/utils/properties.kt
+index b08a021..0dabf4a 100644
 --- a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/utils/properties.kt
 +++ b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/utils/properties.kt
 @@ -6,6 +6,7 @@ import org.gradle.api.GradleException
@@ -1696,6 +1852,7 @@ diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/utils/prop
      companion object {
          const val DEFAULT_ARTIFACT_ID_PREFIX = "skiko"
 diff --git a/skiko/gradle.properties b/skiko/gradle.properties
+index 2c4cbce..f6aa1ee 100644
 --- a/skiko/gradle.properties
 +++ b/skiko/gradle.properties
 @@ -38,14 +38,28 @@ dependencies.angle=ec4d8f8e4d
@@ -1730,6 +1887,7 @@ diff --git a/skiko/gradle.properties b/skiko/gradle.properties
 +
 +kotlin.native.ignoreDisabledTargets=true
 diff --git a/skiko/settings.gradle.kts b/skiko/settings.gradle.kts
+index 9facb55..8f6c324 100644
 --- a/skiko/settings.gradle.kts
 +++ b/skiko/settings.gradle.kts
 @@ -1,3 +1,6 @@
@@ -1739,7 +1897,7 @@ diff --git a/skiko/settings.gradle.kts b/skiko/settings.gradle.kts
  dependencyResolutionManagement {
      versionCatalogs {
          register("libs") {
-@@ -7,19 +10,29 @@ dependencyResolutionManagement {
+@@ -7,38 +10,29 @@ dependencyResolutionManagement {
  }
  
  pluginManagement {
@@ -1762,8 +1920,27 @@ diff --git a/skiko/settings.gradle.kts b/skiko/settings.gradle.kts
 +// Rachel: import-generator is outside the core Native build.
  include("test-utils")
  include("skiko-skottie")
+-val supportGpuProviders = System.getProperty("idea.active")?.toBoolean() == true || listOf(
+-    "skiko.native.enabled",
+-    "skiko.native.mac.enabled",
+-    "skiko.native.ios.enabled",
+-    "skiko.native.ios.arm64.enabled",
+-    "skiko.native.ios.simulatorArm64.enabled",
+-    "skiko.native.ios.x64.enabled",
+-    "skiko.native.tvos.enabled",
+-    "skiko.native.tvos.arm64.enabled",
+-    "skiko.native.tvos.simulatorArm64.enabled",
+-    "skiko.native.tvos.x64.enabled",
+-).any { providers.gradleProperty(it).orNull == "true" }
+-if (supportGpuProviders) {
+-    include("skiko-gpu")
+-    include("skiko-ganesh-gpu-provider")
+-    include("skiko-graphite-gpu-provider")
+-}
 -include("skiko-graphite")
 -include("runtime-publications")
+-include("skiko-platform")
+-include("skiko-ganesh")
 +// Rachel: skiko-graphite and runtime-publications are outside the core Native build.
 +
 +rootProject.buildFileName = "__REPOSITORY__/native-compose/gradle/ports/org.jetbrains.skiko.skiko.gradle.kts"
@@ -1775,7 +1952,99 @@ diff --git a/skiko/settings.gradle.kts b/skiko/settings.gradle.kts
 +val catalog = settingsDir.resolve("__REPOSITORY__/libs.versions.toml")
 +val catalogHash = MessageDigest.getInstance("SHA-256").digest(catalog.readBytes()).joinToString("") { "%02x".format(it) }
 +check(ready["catalogSha256"] == catalogHash) { "Prepared Skiko sources are stale; use the root build to synchronize sources" }
+diff --git a/skiko/skiko-ganesh/src/commonMain/kotlin/org/jetbrains/skiko/OpenGLLibrary.kt b/skiko/skiko-ganesh/src/commonMain/kotlin/org/jetbrains/skiko/OpenGLLibrary.kt
+index db83d94..ff4f941 100644
+--- a/skiko/skiko-ganesh/src/commonMain/kotlin/org/jetbrains/skiko/OpenGLLibrary.kt
++++ b/skiko/skiko-ganesh/src/commonMain/kotlin/org/jetbrains/skiko/OpenGLLibrary.kt
+@@ -11,5 +11,4 @@ package org.jetbrains.skiko
+  *
+  * @throws RenderException if OpenGL library can't be loaded.
+  */
+-@InternalSkikoApi
+-expect fun loadOpenGLLibrary()
++internal expect fun loadOpenGLLibrary()
+diff --git a/skiko/skiko-ganesh/src/jvmMain/kotlin/org/jetbrains/skia/DirectContext.jvm.kt b/skiko/skiko-ganesh/src/jvmMain/kotlin/org/jetbrains/skia/DirectContext.jvm.kt
+index d783579..2541828 100644
+--- a/skiko/skiko-ganesh/src/jvmMain/kotlin/org/jetbrains/skia/DirectContext.jvm.kt
++++ b/skiko/skiko-ganesh/src/jvmMain/kotlin/org/jetbrains/skia/DirectContext.jvm.kt
+@@ -44,7 +44,7 @@ private external fun _nMakeVulkanJvmAllocator(
+  * this function will fail.
+  * For more information refer to skia `GrGLMakeAssembledInterface` function.
+  */
+-fun DirectContext.Companion.makeGLWithInterface(assembledInterface: GLAssembledInterface): DirectContext {
++actual fun DirectContext.Companion.makeGLWithInterface(assembledInterface: GLAssembledInterface): DirectContext {
+     if (assembledInterface.nativePtr == NullPointer) throw RenderException("Interface pointer must not be null")
+     Stats.onNativeCall()
+     val ptr = _nMakeGLWithInterface(assembledInterface.nativePtr)
+diff --git a/skiko/skiko-ganesh/src/jvmMain/kotlin/org/jetbrains/skia/GLAssembledInterface.kt b/skiko/skiko-ganesh/src/jvmMain/kotlin/org/jetbrains/skia/GLAssembledInterface.kt
+index 7563af3..5139196 100644
+--- a/skiko/skiko-ganesh/src/jvmMain/kotlin/org/jetbrains/skia/GLAssembledInterface.kt
++++ b/skiko/skiko-ganesh/src/jvmMain/kotlin/org/jetbrains/skia/GLAssembledInterface.kt
+@@ -6,8 +6,8 @@ import org.jetbrains.skia.impl.RefCnt
+ import org.jetbrains.skia.impl.Stats
+ import org.jetbrains.skiko.RenderException
+ 
+-class GLAssembledInterface internal constructor(ptr: NativePointer) : RefCnt(ptr) {
+-    companion object {
++actual class GLAssembledInterface actual internal constructor(ptr: NativePointer) : RefCnt(ptr) {
++    actual companion object {
+         /**
+          * Creates an OpenGL interface object.
+          *
+@@ -25,7 +25,7 @@ class GLAssembledInterface internal constructor(ptr: NativePointer) : RefCnt(ptr
+          * @param fPtr    native pointer to the function that takes [ctxPtr] and the OpenGL function name,
+          *                and returns a function pointer of that OpenGL function (see skia `GrGLGetProc`).
+          */
+-        fun createFromNativePointers(ctxPtr: NativePointer, fPtr: NativePointer): GLAssembledInterface {
++        actual fun createFromNativePointers(ctxPtr: NativePointer, fPtr: NativePointer): GLAssembledInterface {
+             if (fPtr == NullPointer) throw RenderException("Function pointer must not be null")
+             Stats.onNativeCall()
+             val ptr = _nCreateFromNativePointers(ctxPtr, fPtr)
+@@ -34,7 +34,7 @@ class GLAssembledInterface internal constructor(ptr: NativePointer) : RefCnt(ptr
+         }
+ 
+         init {
+-            GaneshLibrary.load()
++            staticLoad()
+         }
+     }
+ }
+diff --git a/skiko/skiko-ganesh/src/jvmMain/kotlin/org/jetbrains/skiko/OpenGLLibrary.jvm.kt b/skiko/skiko-ganesh/src/jvmMain/kotlin/org/jetbrains/skiko/OpenGLLibrary.jvm.kt
+index 34b693e..9cd1f20 100644
+--- a/skiko/skiko-ganesh/src/jvmMain/kotlin/org/jetbrains/skiko/OpenGLLibrary.jvm.kt
++++ b/skiko/skiko-ganesh/src/jvmMain/kotlin/org/jetbrains/skiko/OpenGLLibrary.jvm.kt
+@@ -7,8 +7,7 @@ private external fun loadOpenGLLibraryWindows()
+ private var isLoaded = false
+ 
+ @Synchronized
+-@InternalSkikoApi
+-actual fun loadOpenGLLibrary() {
++internal actual fun loadOpenGLLibrary() {
+     if (!isLoaded) {
+         when {
+             // On Windows it is linked dynamically
+diff --git a/skiko/skiko-ganesh/src/nativeMain/kotlin/org/jetbrains/skiko/OpenGLLibrary.native.kt b/skiko/skiko-ganesh/src/nativeMain/kotlin/org/jetbrains/skiko/OpenGLLibrary.native.kt
+deleted file mode 100644
+index 1b21aa2..0000000
+--- a/skiko/skiko-ganesh/src/nativeMain/kotlin/org/jetbrains/skiko/OpenGLLibrary.native.kt
++++ /dev/null
+@@ -1,14 +0,0 @@
+-package org.jetbrains.skiko
+-
+-@InternalSkikoApi
+-actual fun loadOpenGLLibrary() {
+-    when (hostOs) {
+-        // It is deprecated. See https://developer.apple.com/documentation/opengles
+-        OS.Ios -> throw RenderException("OpenGL on iOS isn't supported")
+-        // Do nothing as we don't know for sure which OS supports OpenGL.
+-        // If there is support, we assume that it is already linked.
+-        // If there is no support, there will be a native crash
+-        // (to throw a RenderException we need to investigate case by case)
+-        else -> Unit
+-    }
+-}
 diff --git a/skiko/skiko-skottie/build.gradle.kts b/skiko/skiko-skottie/build.gradle.kts
+index bddd90c..8612ce9 100644
 --- a/skiko/skiko-skottie/build.gradle.kts
 +++ b/skiko/skiko-skottie/build.gradle.kts
 @@ -1,6 +1,5 @@
@@ -1785,7 +2054,16 @@ diff --git a/skiko/skiko-skottie/build.gradle.kts b/skiko/skiko-skottie/build.gr
  import org.gradle.api.tasks.compile.JavaCompile
  import org.gradle.kotlin.dsl.named
  import org.gradle.kotlin.dsl.withType
-@@ -37,6 +36,7 @@ import org.jetbrains.skiko.build.context.supportNativeIosArm64
+@@ -8,8 +7,6 @@ import org.jetbrains.compose.internal.publishing.MavenCentralProperties
+ import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+ import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+ import org.jetbrains.skiko.build.configuration.SideWasmImportsGeneratorPlugin
+-import org.jetbrains.skiko.build.configuration.configureAndroidDeviceTest
+-import org.jetbrains.skiko.build.configuration.configureAndroidTestInputs
+ import org.jetbrains.skiko.build.configuration.configureIOSTestsWithMetal
+ import org.jetbrains.skiko.build.configuration.configureKotlinCompilerOptions
+ import org.jetbrains.skiko.build.configuration.configureNativeTarget
+@@ -39,6 +36,7 @@ import org.jetbrains.skiko.build.context.supportNativeIosArm64
  import org.jetbrains.skiko.build.context.supportNativeIosSimulatorArm64
  import org.jetbrains.skiko.build.context.supportNativeIosX64
  import org.jetbrains.skiko.build.context.supportNativeLinux
@@ -1793,7 +2071,7 @@ diff --git a/skiko/skiko-skottie/build.gradle.kts b/skiko/skiko-skottie/build.gr
  import org.jetbrains.skiko.build.context.supportNativeMac
  import org.jetbrains.skiko.build.context.supportNativeTvosArm64
  import org.jetbrains.skiko.build.context.supportNativeTvosSimulatorArm64
-@@ -52,27 +52,22 @@ import org.jetbrains.skiko.build.utils.Arch
+@@ -54,27 +52,22 @@ import org.jetbrains.skiko.build.utils.Arch
  import org.jetbrains.skiko.build.utils.OS
  import org.jetbrains.skiko.build.utils.SkikoArtifacts
  import org.jetbrains.skiko.build.utils.SkikoProperties
@@ -1828,7 +2106,7 @@ diff --git a/skiko/skiko-skottie/build.gradle.kts b/skiko/skiko-skottie/build.gr
      artifactIdPrefix = "skiko-skottie",
      displayName = "Skiko Skottie",
      pomDescription = "Kotlin Skia Skottie bindings",
-@@ -114,7 +109,7 @@ val skikoSkottieProjectContext = SkikoProjectContext(
+@@ -116,7 +109,7 @@ val skikoSkottieProjectContext = SkikoProjectContext(
  
  repositories {
      mavenCentral {
@@ -1837,7 +2115,7 @@ diff --git a/skiko/skiko-skottie/build.gradle.kts b/skiko/skiko-skottie/build.gr
      }
      google()
  }
-@@ -122,69 +117,9 @@ repositories {
+@@ -124,70 +117,9 @@ repositories {
  kotlin {
      applyHierarchyTemplate(skikoSourceSetHierarchyTemplate)
  
@@ -1847,11 +2125,12 @@ diff --git a/skiko/skiko-skottie/build.gradle.kts b/skiko/skiko-skottie/build.gr
 -
 -    if (supportAndroid) {
 -        targets.withType<KotlinMultiplatformAndroidLibraryTarget>().configureEach {
--            namespace = "org.jetbrains.skiko"
+-            namespace = "org.jetbrains.skiko.skottie"
+-            testNamespace = "org.jetbrains.skiko.skottie.test"
 -            compileSdk = 35
 -            minSdk = 24
 -            withJava()
--            withHostTest {}
+-            configureAndroidDeviceTest()
 -        }
 -    }
 -
@@ -1909,7 +2188,7 @@ diff --git a/skiko/skiko-skottie/build.gradle.kts b/skiko/skiko-skottie/build.gr
  
      fun coreNativeSymbolSources(os: OS, arch: Arch, isUikitSim: Boolean) =
          skikoSkottieProjectContext.nativeSymbolSourcesFor(os, arch, isUikitSim).also {
-@@ -192,38 +127,13 @@ kotlin {
+@@ -195,38 +127,13 @@ kotlin {
          }
  
      if (supportNativeMac) {
@@ -1949,7 +2228,7 @@ diff --git a/skiko/skiko-skottie/build.gradle.kts b/skiko/skiko-skottie/build.gr
  
      sourceSets.commonMain.dependencies {
          implementation(kotlin("stdlib"))
-@@ -242,24 +152,21 @@ kotlin {
+@@ -245,24 +152,21 @@ kotlin {
      }
  
      skikoSkottieProjectContext.jvmTestSourceSet?.dependencies {
@@ -1978,7 +2257,7 @@ diff --git a/skiko/skiko-skottie/build.gradle.kts b/skiko/skiko-skottie/build.gr
      }
  
      if (supportAndroid && supportAwt) {
-@@ -272,7 +179,7 @@ kotlin {
+@@ -275,7 +179,7 @@ kotlin {
          implementation(kotlin("test-wasm-js"))
      }
      skikoSkottieProjectContext.webTestSourceSet?.dependencies {
@@ -1987,7 +2266,7 @@ diff --git a/skiko/skiko-skottie/build.gradle.kts b/skiko/skiko-skottie/build.gr
      }
  
      skikoSkottieProjectContext.webTestSourceSet?.apply {
-@@ -292,69 +199,6 @@ kotlin {
+@@ -295,70 +199,6 @@ kotlin {
      }
  }
  
@@ -1996,6 +2275,7 @@ diff --git a/skiko/skiko-skottie/build.gradle.kts b/skiko/skiko-skottie/build.gr
 -}
 -
 -if (supportAndroid) {
+-    skikoSkottieProjectContext.configureAndroidTestInputs(":")
 -    val os = OS.Android
 -    val skikoAndroidArtifact by project.tasks.registering(Jar::class) {
 -        archiveBaseName.set("skiko-skottie-android")
@@ -2057,7 +2337,7 @@ diff --git a/skiko/skiko-skottie/build.gradle.kts b/skiko/skiko-skottie/build.gr
  
  skikoSkottieProjectContext.declarePublications()
  
-@@ -368,3 +212,36 @@ if (skiko.isTeamcityCIBuild || mavenCentral.signArtifacts) {
+@@ -372,3 +212,36 @@ if (skiko.isTeamcityCIBuild || mavenCentral.signArtifacts) {
  }
  
  configureKotlinCompilerOptions()
@@ -2096,6 +2376,7 @@ diff --git a/skiko/skiko-skottie/build.gradle.kts b/skiko/skiko-skottie/build.gr
 +}
 diff --git a/skiko/skiko-skottie/src/nativeMain/cpp/skottie/Animation.cc b/skiko/skiko-skottie/src/nativeMain/cpp/skottie/Animation.cc
 new file mode 100644
+index 0000000..16ec897
 --- /dev/null
 +++ b/skiko/skiko-skottie/src/nativeMain/cpp/skottie/Animation.cc
 @@ -0,0 +1,109 @@
@@ -2210,6 +2491,7 @@ new file mode 100644
 +
 diff --git a/skiko/skiko-skottie/src/nativeMain/cpp/skottie/AnimationBuilder.cc b/skiko/skiko-skottie/src/nativeMain/cpp/skottie/AnimationBuilder.cc
 new file mode 100644
+index 0000000..f9a896c
 --- /dev/null
 +++ b/skiko/skiko-skottie/src/nativeMain/cpp/skottie/AnimationBuilder.cc
 @@ -0,0 +1,58 @@
@@ -2273,6 +2555,7 @@ new file mode 100644
 +}
 diff --git a/skiko/skiko-skottie/src/nativeMain/cpp/skottie/Logger.cc b/skiko/skiko-skottie/src/nativeMain/cpp/skottie/Logger.cc
 new file mode 100644
+index 0000000..8edb517
 --- /dev/null
 +++ b/skiko/skiko-skottie/src/nativeMain/cpp/skottie/Logger.cc
 @@ -0,0 +1,73 @@
@@ -2351,6 +2634,7 @@ new file mode 100644
 +}
 diff --git a/skiko/skiko-skottie/src/nativeMain/cpp/sksg/InvalidationController.cc b/skiko/skiko-skottie/src/nativeMain/cpp/sksg/InvalidationController.cc
 new file mode 100644
+index 0000000..4992f48
 --- /dev/null
 +++ b/skiko/skiko-skottie/src/nativeMain/cpp/sksg/InvalidationController.cc
 @@ -0,0 +1,36 @@
@@ -2392,6 +2676,7 @@ new file mode 100644
 +}
 diff --git a/skiko/skiko-skottie/src/nativeMain/kotlin/org/jetbrains/skia/skottie/Logger.shared.kt b/skiko/skiko-skottie/src/nativeMain/kotlin/org/jetbrains/skia/skottie/Logger.shared.kt
 new file mode 100644
+index 0000000..b6f05bb
 --- /dev/null
 +++ b/skiko/skiko-skottie/src/nativeMain/kotlin/org/jetbrains/skia/skottie/Logger.shared.kt
 @@ -0,0 +1,18 @@
@@ -2414,6 +2699,7 @@ new file mode 100644
 +    }
 +}
 diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/Bitmap.kt b/skiko/src/commonMain/kotlin/org/jetbrains/skia/Bitmap.kt
+index 913f8d2..b3851fd 100644
 --- a/skiko/src/commonMain/kotlin/org/jetbrains/skia/Bitmap.kt
 +++ b/skiko/src/commonMain/kotlin/org/jetbrains/skia/Bitmap.kt
 @@ -6,6 +6,8 @@ import kotlin.math.min
@@ -2425,7 +2711,7 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/Bitmap.kt b/skiko/sr
          fun makeFromImage(image: Image): Bitmap {
              val bitmap = Bitmap()
              bitmap.allocPixels(image.imageInfo)
-@@ -31,6 +33,89 @@ class Bitmap internal constructor(ptr: NativePointer) : Managed(ptr, _FinalizerH
+@@ -22,6 +24,89 @@ class Bitmap internal constructor(ptr: NativePointer) : Managed(ptr, _FinalizerH
  
      internal var _imageInfo: ImageInfo? = null
  
@@ -2516,9 +2802,10 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/Bitmap.kt b/skiko/sr
       * Creates an empty Bitmap without pixels, with [ColorType.UNKNOWN],
       * [ColorAlphaType.UNKNOWN], and with a width and height of zero.
 diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/Canvas.kt b/skiko/src/commonMain/kotlin/org/jetbrains/skia/Canvas.kt
+index d517c5a..c06bf46 100644
 --- a/skiko/src/commonMain/kotlin/org/jetbrains/skia/Canvas.kt
 +++ b/skiko/src/commonMain/kotlin/org/jetbrains/skia/Canvas.kt
-@@ -601,15 +601,33 @@ open class Canvas internal constructor(ptr: NativePointer, managed: Boolean, int
+@@ -586,15 +586,33 @@ open class Canvas internal constructor(ptr: NativePointer, managed: Boolean, int
          paint: Paint?,
          strict: Boolean
      ): Canvas {
@@ -2557,7 +2844,7 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/Canvas.kt b/skiko/sr
                  dstLeft,
                  dstTop,
                  dstRight,
-@@ -620,6 +638,8 @@ open class Canvas internal constructor(ptr: NativePointer, managed: Boolean, int
+@@ -605,6 +623,8 @@ open class Canvas internal constructor(ptr: NativePointer, managed: Boolean, int
                  strict
              )
          } finally {
@@ -2566,7 +2853,7 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/Canvas.kt b/skiko/sr
              reachabilityBarrier(image)
              reachabilityBarrier(paint)
              reachabilityBarrier(this)
-@@ -651,6 +671,52 @@ open class Canvas internal constructor(ptr: NativePointer, managed: Boolean, int
+@@ -636,6 +656,52 @@ open class Canvas internal constructor(ptr: NativePointer, managed: Boolean, int
          )
      }
  
@@ -2621,6 +2908,7 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/Canvas.kt b/skiko/sr
          try {
 diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/GLAssembledInterface.kt b/skiko/src/commonMain/kotlin/org/jetbrains/skia/GLAssembledInterface.kt
 new file mode 100644
+index 0000000..08417db
 --- /dev/null
 +++ b/skiko/src/commonMain/kotlin/org/jetbrains/skia/GLAssembledInterface.kt
 @@ -0,0 +1,23 @@
@@ -2648,13 +2936,16 @@ new file mode 100644
 +    assembledInterface: GLAssembledInterface,
 +): DirectContext
 diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/Image.kt b/skiko/src/commonMain/kotlin/org/jetbrains/skia/Image.kt
+index f6d33ca..4ee7f7e 100644
 --- a/skiko/src/commonMain/kotlin/org/jetbrains/skia/Image.kt
 +++ b/skiko/src/commonMain/kotlin/org/jetbrains/skia/Image.kt
-@@ -3,7 +3,10 @@ package org.jetbrains.skia
+@@ -2,9 +2,11 @@ package org.jetbrains.skia
+ 
  import org.jetbrains.skia.impl.*
  import org.jetbrains.skia.impl.Library.Companion.staticLoad
+-import org.jetbrains.skiko.InternalSkikoApi
  
--class Image internal constructor(ptr: NativePointer) : RefCnt(ptr), IHasImageInfo {
+-class Image @InternalSkikoApi constructor(ptr: NativePointer) : RefCnt(ptr), IHasImageInfo {
 +class Image internal constructor(
 +    ptr: NativePointer,
 +    private val sourceBitmap: Bitmap? = null,
@@ -2662,7 +2953,7 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/Image.kt b/skiko/src
      companion object {
          /**
           *
-@@ -107,12 +110,14 @@ class Image internal constructor(ptr: NativePointer) : RefCnt(ptr), IHasImageInf
+@@ -108,12 +110,14 @@ class Image @InternalSkikoApi constructor(ptr: NativePointer) : RefCnt(ptr), IHa
           *
           * @see [https://fiddle.skia.org/c/@Image_MakeFromBitmap](https://fiddle.skia.org/c/@Image_MakeFromBitmap)
           */
@@ -2679,10 +2970,48 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/Image.kt b/skiko/src
              } finally {
                  reachabilityBarrier(bitmap)
              }
-@@ -176,6 +181,34 @@ class Image internal constructor(ptr: NativePointer) : RefCnt(ptr), IHasImageInf
-             }
+@@ -139,6 +143,113 @@ class Image @InternalSkikoApi constructor(ptr: NativePointer) : RefCnt(ptr), IHa
+             return Image(ptr)
          }
  
++        /**
++         * Creates GPU-backed SkImage from backendTexture associated with context.
++         *
++         * Skia will assume ownership of the resource and will release it when no longer needed.
++         * A non-null Image is returned if format of backendTexture is recognized and supported.
++         * Recognized formats vary by GPU backend.
++         *
++         * @param context         GPU context
++         * @param backendTexture  texture residing on GPU
++         * @param origin          origin of backendTexture
++         * @param colorType       color type of the resulting Image
++         * @return                created Image
++         *
++         * @throws RuntimeException - if nullPtr is returned.
++         */
++        fun adoptTextureFrom(
++            context: DirectContext,
++            backendTexture: BackendTexture,
++            origin: SurfaceOrigin,
++            colorType: ColorType,
++        ): Image {
++            return try {
++                Stats.onNativeCall()
++                val ptr = _nAdoptTextureFrom(
++                    getPtr(context),
++                    getPtr(backendTexture),
++                    origin.ordinal,
++                    colorType.ordinal
++                )
++                if (ptr == NullPointer) throw RuntimeException("Failed to Image::makeFromTexture")
++                Image(ptr)
++            }
++            finally {
++                reachabilityBarrier(context)
++                reachabilityBarrier(backendTexture)
++            }
++        }
++
 +        /**
 +         * Wraps a GPU texture without transferring ownership to Skia.
 +         * The caller must keep the texture alive until the returned image is closed.
@@ -2711,10 +3040,51 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/Image.kt b/skiko/src
 +            }
 +        }
 +
-         /**
-          * Creates GPU-backed SkImage from backendTexture associated with context.
-          *
-@@ -440,6 +473,14 @@ class Image internal constructor(ptr: NativePointer) : RefCnt(ptr), IHasImageInf
++        /**
++         * Creates GPU-backed SkImage from backendTexture associated with context.
++         *
++         * Skia will assume ownership of the resource and will release it when no longer needed.
++         * A non-null Image is returned if format of backendTexture is recognized and supported.
++         * Recognized formats vary by GPU backend.
++         *
++         * @param context         GPU context
++         * @param backendTexture  texture residing on GPU
++         * @param origin          origin of backendTexture
++         * @param colorType       color type of the resulting Image
++         * @param alphaType       alpha type of the resulting Image
++         * @return                created Image
++         *
++         * @throws RuntimeException - if nullPtr is returned.
++         */
++        fun adoptTextureFrom(
++            context: DirectContext,
++            backendTexture: BackendTexture,
++            origin: SurfaceOrigin,
++            colorType: ColorType,
++            alphaType: ColorAlphaType,
++        ): Image {
++            return try {
++                Stats.onNativeCall()
++                val ptr = _nAdoptTextureFromAlphaType(
++                    getPtr(context),
++                    getPtr(backendTexture),
++                    origin.ordinal,
++                    colorType.ordinal,
++                    alphaType.ordinal,
++                )
++                if (ptr == NullPointer) throw RuntimeException("Failed to Image::makeFromTexture")
++                Image(ptr)
++            }
++            finally {
++                reachabilityBarrier(context)
++                reachabilityBarrier(backendTexture)
++            }
++        }
++
+         init {
+             staticLoad()
+         }
+@@ -348,6 +459,14 @@ class Image @InternalSkikoApi constructor(ptr: NativePointer) : RefCnt(ptr), IHa
          }
      }
  
@@ -2729,10 +3099,32 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/Image.kt b/skiko/src
      fun scalePixels(dst: Pixmap, samplingMode: SamplingMode, cache: Boolean): Boolean {
          return try {
              _nScalePixels(
-@@ -590,3 +631,12 @@ private external fun _nAdoptTextureFromAlphaType(
-     colorType: Int,
-     alphaType: Int
- ): NativePointer
+@@ -476,3 +595,34 @@ private external fun _nReadPixelsBitmap(
+ @ForceNativeThreadState
+ private external fun _nReadPixelsPixmap(ptr: NativePointer, pixmapPtr: NativePointer, srcX: Int, srcY: Int, cache: Boolean): Boolean
+ 
++@ExternalSymbolName("org_jetbrains_skia_Image__1nAdoptTextureFrom")
++// Needs ForceNativeThreadState: wraps a Metal GPU texture and reads its properties through Metal.
++// Native call path: SkImages::AdoptTextureFrom -> wrapBackendTexture -> GrMtlGpu::onWrapBackendTexture
++@ForceNativeThreadState
++private external fun _nAdoptTextureFrom(
++    contextPtr: NativePointer,
++    backendTexture: NativePointer,
++    surfaceOrigin: Int,
++    colorType: Int
++): NativePointer
++
++@ExternalSymbolName("org_jetbrains_skia_Image__1nAdoptTextureFromAlphaType")
++// Needs ForceNativeThreadState: wraps a Metal GPU texture and reads its properties through Metal.
++// Native call path: SkImages::AdoptTextureFrom -> wrapBackendTexture -> GrMtlGpu::onWrapBackendTexture
++@ForceNativeThreadState
++private external fun _nAdoptTextureFromAlphaType(
++    contextPtr: NativePointer,
++    backendTexture: NativePointer,
++    surfaceOrigin: Int,
++    colorType: Int,
++    alphaType: Int
++): NativePointer
 +
 +@ExternalSymbolName("org_jetbrains_skia_Image__1nBorrowTextureFrom")
 +private external fun _nBorrowTextureFrom(
@@ -2743,6 +3135,7 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/Image.kt b/skiko/src
 +    alphaType: Int,
 +): NativePointer
 diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/Matrix33.kt b/skiko/src/commonMain/kotlin/org/jetbrains/skia/Matrix33.kt
+index 37c89ed..86b2246 100644
 --- a/skiko/src/commonMain/kotlin/org/jetbrains/skia/Matrix33.kt
 +++ b/skiko/src/commonMain/kotlin/org/jetbrains/skia/Matrix33.kt
 @@ -8,6 +8,7 @@ import kotlin.math.sin
@@ -2754,6 +3147,7 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/Matrix33.kt b/skiko/
  
  /**
 diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/PathSegmentIterator.kt b/skiko/src/commonMain/kotlin/org/jetbrains/skia/PathSegmentIterator.kt
+index f0982a2..5d04e47 100644
 --- a/skiko/src/commonMain/kotlin/org/jetbrains/skia/PathSegmentIterator.kt
 +++ b/skiko/src/commonMain/kotlin/org/jetbrains/skia/PathSegmentIterator.kt
 @@ -53,7 +53,7 @@ class PathSegmentIterator internal constructor(val _path: Path?, ptr: NativePoin
@@ -2766,6 +3160,7 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/PathSegmentIterator.
  
      private fun nextSegment() = pathSegmentFromIntArray(withResult(IntArray(10)) {
 diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/FontMgrRunIterator.kt b/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/FontMgrRunIterator.kt
+index 00ef144..d01b790 100644
 --- a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/FontMgrRunIterator.kt
 +++ b/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/FontMgrRunIterator.kt
 @@ -44,6 +44,7 @@ class FontMgrRunIterator(text: ManagedString, manageText: Boolean, font: Font, o
@@ -2786,6 +3181,7 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/FontMgrRunIte
  }
  
 diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/HbIcuScriptRunIterator.kt b/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/HbIcuScriptRunIterator.kt
+index 9d8f764..0d0cc24 100644
 --- a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/HbIcuScriptRunIterator.kt
 +++ b/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/HbIcuScriptRunIterator.kt
 @@ -21,6 +21,7 @@ class HbIcuScriptRunIterator(text: ManagedString, manageText: Boolean) : Managed
@@ -2806,6 +3202,7 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/HbIcuScriptRu
  }
  
 diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/IcuBidiRunIterator.kt b/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/IcuBidiRunIterator.kt
+index 9bbced8..b6a9419 100644
 --- a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/IcuBidiRunIterator.kt
 +++ b/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/IcuBidiRunIterator.kt
 @@ -32,6 +32,7 @@ class IcuBidiRunIterator(text: ManagedString, manageText: Boolean, bidiLevel: In
@@ -2826,6 +3223,7 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/IcuBidiRunIte
  }
  
 diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/ManagedRunIterator.kt b/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/ManagedRunIterator.kt
+index 292e392..c9980bf 100644
 --- a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/ManagedRunIterator.kt
 +++ b/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/ManagedRunIterator.kt
 @@ -20,10 +20,11 @@ abstract class ManagedRunIterator<T> internal constructor(
@@ -2851,6 +3249,7 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/ManagedRunIte
  }
  
 diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TextBlobBuilderRunHandler.kt b/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TextBlobBuilderRunHandler.kt
+index 3d02e0f..43c1078 100644
 --- a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TextBlobBuilderRunHandler.kt
 +++ b/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TextBlobBuilderRunHandler.kt
 @@ -24,6 +24,7 @@ class TextBlobBuilderRunHandler internal constructor(
@@ -2881,6 +3280,7 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TextBlobBuild
      }
  }
 diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TrivialBidiRunIterator.kt b/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TrivialBidiRunIterator.kt
+index 5a2fb80..267f174 100644
 --- a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TrivialBidiRunIterator.kt
 +++ b/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TrivialBidiRunIterator.kt
 @@ -7,6 +7,7 @@ class TrivialBidiRunIterator(text: String, level: Int) : MutableIterator<BidiRun
@@ -2901,6 +3301,7 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TrivialBidiRu
  }
 \ No newline at end of file
 diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TrivialFontRunIterator.kt b/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TrivialFontRunIterator.kt
+index 0d8a66d..f2455e2 100644
 --- a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TrivialFontRunIterator.kt
 +++ b/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TrivialFontRunIterator.kt
 @@ -9,6 +9,7 @@ class TrivialFontRunIterator(text: String, font: Font) : MutableIterator<FontRun
@@ -2921,6 +3322,7 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TrivialFontRu
  }
 \ No newline at end of file
 diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TrivialLanguageRunIterator.kt b/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TrivialLanguageRunIterator.kt
+index c03388d..53c5f3e 100644
 --- a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TrivialLanguageRunIterator.kt
 +++ b/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TrivialLanguageRunIterator.kt
 @@ -7,6 +7,7 @@ class TrivialLanguageRunIterator(text: String, language: String) : MutableIterat
@@ -2941,6 +3343,7 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TrivialLangua
  }
 \ No newline at end of file
 diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TrivialScriptRunIterator.kt b/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TrivialScriptRunIterator.kt
+index 1b9c3db..3d7cea0 100644
 --- a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TrivialScriptRunIterator.kt
 +++ b/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TrivialScriptRunIterator.kt
 @@ -7,6 +7,7 @@ class TrivialScriptRunIterator(text: String, script: String) : MutableIterator<S
@@ -2962,6 +3365,7 @@ diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skia/shaper/TrivialScript
 \ No newline at end of file
 diff --git a/skiko/src/commonMain/kotlin/org/jetbrains/skiko/GraphicsApiSupport.kt b/skiko/src/commonMain/kotlin/org/jetbrains/skiko/GraphicsApiSupport.kt
 new file mode 100644
+index 0000000..b2ffe7a
 --- /dev/null
 +++ b/skiko/src/commonMain/kotlin/org/jetbrains/skiko/GraphicsApiSupport.kt
 @@ -0,0 +1,34 @@
@@ -3000,6 +3404,7 @@ new file mode 100644
 +        if (adapter.exactPattern) adapter.pattern == name else name.startsWith(adapter.pattern)
 +    }
 diff --git a/skiko/src/commonTest/kotlin/org/jetbrains/skia/BitmapTest.kt b/skiko/src/commonTest/kotlin/org/jetbrains/skia/BitmapTest.kt
+index 95b20ae..cbd1e47 100644
 --- a/skiko/src/commonTest/kotlin/org/jetbrains/skia/BitmapTest.kt
 +++ b/skiko/src/commonTest/kotlin/org/jetbrains/skia/BitmapTest.kt
 @@ -158,6 +158,31 @@ class BitmapTest {
@@ -3034,91 +3439,9 @@ diff --git a/skiko/src/commonTest/kotlin/org/jetbrains/skia/BitmapTest.kt b/skik
      @Test
      fun canMakeShader() = runTest {
          val bitmap = Bitmap()
-diff --git a/skiko/src/jvmMain/kotlin/org/jetbrains/skia/DirectContext.jvm.kt b/skiko/src/jvmMain/kotlin/org/jetbrains/skia/DirectContext.jvm.kt
---- a/skiko/src/jvmMain/kotlin/org/jetbrains/skia/DirectContext.jvm.kt
-+++ b/skiko/src/jvmMain/kotlin/org/jetbrains/skia/DirectContext.jvm.kt
-@@ -44,7 +44,7 @@ private external fun _nMakeVulkanJvmAllocator(
-  * this function will fail.
-  * For more information refer to skia `GrGLMakeAssembledInterface` function.
-  */
--fun DirectContext.Companion.makeGLWithInterface(assembledInterface: GLAssembledInterface): DirectContext {
-+actual fun DirectContext.Companion.makeGLWithInterface(assembledInterface: GLAssembledInterface): DirectContext {
-     if (assembledInterface._ptr == NullPointer) throw RenderException("Interface pointer must not be null")
-     Stats.onNativeCall()
-     val ptr = _nMakeGLWithInterface(assembledInterface._ptr)
-diff --git a/skiko/src/jvmMain/kotlin/org/jetbrains/skia/GLAssembledInterface.kt b/skiko/src/jvmMain/kotlin/org/jetbrains/skia/GLAssembledInterface.kt
---- a/skiko/src/jvmMain/kotlin/org/jetbrains/skia/GLAssembledInterface.kt
-+++ b/skiko/src/jvmMain/kotlin/org/jetbrains/skia/GLAssembledInterface.kt
-@@ -6,8 +6,8 @@ import org.jetbrains.skia.impl.RefCnt
- import org.jetbrains.skia.impl.Stats
- import org.jetbrains.skiko.RenderException
- 
--class GLAssembledInterface internal constructor(ptr: NativePointer) : RefCnt(ptr) {
--    companion object {
-+actual class GLAssembledInterface actual internal constructor(ptr: NativePointer) : RefCnt(ptr) {
-+    actual companion object {
-         /**
-          * Creates an OpenGL interface object.
-          *
-@@ -25,7 +25,7 @@ class GLAssembledInterface internal constructor(ptr: NativePointer) : RefCnt(ptr
-          * @param fPtr    native pointer to the function that takes [ctxPtr] and the OpenGL function name,
-          *                and returns a function pointer of that OpenGL function (see skia `GrGLGetProc`).
-          */
--        fun createFromNativePointers(ctxPtr: NativePointer, fPtr: NativePointer): GLAssembledInterface {
-+        actual fun createFromNativePointers(ctxPtr: NativePointer, fPtr: NativePointer): GLAssembledInterface {
-             if (fPtr == NullPointer) throw RenderException("Function pointer must not be null")
-             Stats.onNativeCall()
-             val ptr = _nCreateFromNativePointers(ctxPtr, fPtr)
-diff --git a/skiko/src/linuxMain/kotlin/org/jetbrains/skiko/SkiaLayer.linux.kt b/skiko/src/linuxMain/kotlin/org/jetbrains/skiko/SkiaLayer.linux.kt
-deleted file mode 100644
---- a/skiko/src/linuxMain/kotlin/org/jetbrains/skiko/SkiaLayer.linux.kt
-+++ /dev/null
-@@ -1,42 +0,0 @@
--package org.jetbrains.skiko
--
--import org.jetbrains.skia.Canvas
--import org.jetbrains.skia.PixelGeometry
--
--actual open class SkiaLayer  {
--    actual var renderApi: GraphicsApi
--        get() = TODO("Not yet implemented")
--        set(value) {}
--    actual val contentScale: Float
--        get() = TODO("Not yet implemented")
--    actual var fullscreen: Boolean
--        get() = TODO("Not yet implemented")
--        set(value) {}
--    actual val component: Any?
--        get() = TODO("Not yet implemented")
--    actual fun needRender(throttledToVsync: Boolean) {
--        TODO("unimplemented")
--    }
--    @Deprecated(
--        message = "Use needRender() instead",
--        replaceWith = ReplaceWith("needRender()")
--    )
--    actual fun needRedraw() = needRender()
--    actual fun attachTo(container: Any) {
--        TODO("unimplemented")
--    }
--    actual fun detach() {
--        TODO("unimplemented")
--    }
--
--    internal actual fun draw(canvas: Canvas) {
--        TODO("unimplemented")
--    }
--
--    actual var renderDelegate: SkikoRenderDelegate? = null
--    actual val pixelGeometry: PixelGeometry
--        get() = TODO("Not yet implemented")
--}
--
--actual val currentSystemTheme: SystemTheme
--    get() = SystemTheme.UNKNOWN
-\ No newline at end of file
 diff --git a/skiko/src/linuxTest/kotlin/org/jetbrains/skiko/SkiaLayerLinuxTest.kt b/skiko/src/linuxTest/kotlin/org/jetbrains/skiko/SkiaLayerLinuxTest.kt
 new file mode 100644
+index 0000000..c7d0571
 --- /dev/null
 +++ b/skiko/src/linuxTest/kotlin/org/jetbrains/skiko/SkiaLayerLinuxTest.kt
 @@ -0,0 +1,432 @@
@@ -3556,6 +3879,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/macosMain/kotlin/org/jetbrains/skia/Image.macos.kt b/skiko/src/macosMain/kotlin/org/jetbrains/skia/Image.macos.kt
 new file mode 100644
+index 0000000..41ad122
 --- /dev/null
 +++ b/skiko/src/macosMain/kotlin/org/jetbrains/skia/Image.macos.kt
 @@ -0,0 +1,14 @@
@@ -3576,6 +3900,7 @@ new file mode 100644
 \ No newline at end of file
 diff --git a/skiko/src/macosMain/kotlin/org/jetbrains/skiko/Dispatchers.kt b/skiko/src/macosMain/kotlin/org/jetbrains/skiko/Dispatchers.kt
 new file mode 100644
+index 0000000..02a8e6b
 --- /dev/null
 +++ b/skiko/src/macosMain/kotlin/org/jetbrains/skiko/Dispatchers.kt
 @@ -0,0 +1,93 @@
@@ -3674,6 +3999,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/macosMain/kotlin/org/jetbrains/skiko/OsVersion.apple.kt b/skiko/src/macosMain/kotlin/org/jetbrains/skiko/OsVersion.apple.kt
 new file mode 100644
+index 0000000..a1613a1
 --- /dev/null
 +++ b/skiko/src/macosMain/kotlin/org/jetbrains/skiko/OsVersion.apple.kt
 @@ -0,0 +1,16 @@
@@ -3693,463 +4019,13 @@ new file mode 100644
 +
 +fun available(vararg pairs: Pair<OS, OSVersion>) =
 +    pairs.find { it.first == hostOs }?.let { it.second <= hostOSVersion } ?: false
-diff --git a/skiko/src/macosMain/kotlin/org/jetbrains/skiko/SkiaLayer.macos.kt b/skiko/src/macosMain/kotlin/org/jetbrains/skiko/SkiaLayer.macos.kt
-deleted file mode 100644
---- a/skiko/src/macosMain/kotlin/org/jetbrains/skiko/SkiaLayer.macos.kt
-+++ /dev/null
-@@ -1,184 +0,0 @@
--package org.jetbrains.skiko
--
--import kotlinx.cinterop.BetaInteropApi
--import kotlinx.cinterop.ObjCAction
--import kotlinx.cinterop.useContents
--import org.jetbrains.skia.*
--import org.jetbrains.skiko.redrawer.Redrawer
--import platform.AppKit.*
--import platform.Foundation.NSNotification
--import platform.Foundation.NSNotificationCenter
--import platform.Foundation.NSSelectorFromString
--import platform.darwin.NSObject
--
--/**
-- * SkiaLayer implementation for macOS.
-- * Supports only [GraphicsApi.METAL]
-- */
--@OptIn(BetaInteropApi::class)
--actual open class SkiaLayer {
--    fun isShowing(): Boolean {
--        return true
--    }
--
--    /**
--     * [GraphicsApi.METAL] is the only GraphicsApi supported for macOS.
--     * Setter throws an IllegalArgumentException if the value is not [GraphicsApi.METAL].
--     */
--    actual var renderApi: GraphicsApi = GraphicsApi.METAL
--        set(value) {
--            if (value != GraphicsApi.METAL) {
--                throw IllegalArgumentException("$field is not supported in macOS")
--            }
--            field = value
--        }
--
--    /**
--     * The scale factor of [NSWindow]
--     * https://developer.apple.com/documentation/appkit/nswindow/1419459-backingscalefactor
--     */
--    actual val contentScale: Float
--        get() = if (this::nsView.isInitialized) (nsView.window?.backingScaleFactor?.toFloat() ?: 1.0f) else 1.0f
--
--    /**
--     * Fullscreen is not supported
--     */
--    actual var fullscreen: Boolean
--        get() = false
--        set(value) {
--            if (value) throw IllegalArgumentException("fullscreen unsupported")
--        }
--
--    /**
--     * Underlying [NSView]
--     */
--    lateinit var nsView: NSView
--        private set
--
--    actual val component: Any?
--        get() = this.nsView
--
--    /**
--     * Implements rendering logic and events processing.
--     */
--    actual var renderDelegate: SkikoRenderDelegate? = null
--
--    internal var redrawer: Redrawer? = null
--
--    /**
--     * Created/updated by recording in [update].
--     * It's used as a source for drawing on canvas in [draw].
--     */
--    private var picture: PictureHolder? = null
--    private val pictureRecorder = PictureRecorder()
--
--    private val nsViewObserver = object : NSObject() {
--        @ObjCAction
--        fun frameDidChange(notification: NSNotification) {
--            redrawer?.syncBoundsFromPlatformComponent()
--            redrawer?.renderImmediately()
--        }
--
--        @ObjCAction
--        fun windowDidChangeBackingProperties(notification: NSNotification) {
--            redrawer?.syncBoundsFromPlatformComponent()
--            redrawer?.renderImmediately()
--        }
--
--        fun addObserver() {
--            val center = NSNotificationCenter.defaultCenter()
--            center.addObserver(
--                    observer = this,
--                    selector = NSSelectorFromString("frameDidChange:"),
--                    name = NSViewFrameDidChangeNotification,
--                    `object` = nsView,
--                )
--            center.addObserver(
--                observer = this,
--                selector = NSSelectorFromString("windowDidChangeBackingProperties:"),
--                name = NSWindowDidChangeBackingPropertiesNotification,
--                `object` = nsView.window,
--            )
--        }
--
--        fun removeObserver() {
--            val center = NSNotificationCenter.defaultCenter()
--            center.removeObserver(this)
--        }
--    }
--
--    /**
--     * @param container - should be an instance of [NSView]
--     */
--    actual fun attachTo(container: Any) {
--        check(!this::nsView.isInitialized) { "Already attached to another NSView" }
--        check(container is NSView) { "container should be an instance of NSView" }
--        nsView = container
--        nsView.postsFrameChangedNotifications = true
--        nsViewObserver.addObserver()
--        redrawer = createNativeRedrawer(this, renderApi).apply {
--            syncBoundsFromPlatformComponent()
--            needRender()
--        }
--    }
--
--    actual fun detach() {
--        nsViewObserver.removeObserver()
--        redrawer?.dispose()
--        redrawer = null
--    }
--
--    /**
--     * Schedules a frame to an appropriate moment.
--     */
--    actual fun needRender(throttledToVsync: Boolean) {
--        redrawer?.needRender(throttledToVsync)
--    }
--
--    @Deprecated(
--        message = "Use needRender() instead",
--        replaceWith = ReplaceWith("needRender()")
--    )
--    actual fun needRedraw() = needRender()
--
--    /**
--     * Updates the [picture] according to current [nanoTime]
--     */
--    internal fun update(nanoTime: Long) {
--        val width = nsView.frame.useContents { size.width }
--        val height = nsView.frame.useContents { size.height }
--
--        val pictureWidth = (width * contentScale).coerceAtLeast(0.0)
--        val pictureHeight = (height * contentScale).coerceAtLeast(0.0)
--
--        val canvas = pictureRecorder.beginRecording(0f, 0f, pictureWidth.toFloat(), pictureHeight.toFloat()).apply {
--            clear(Color.WHITE)
--        }
--        renderDelegate?.onRender(canvas, pictureWidth.toInt(), pictureHeight.toInt(), nanoTime)
--
--        val picture = pictureRecorder.finishRecordingAsPicture()
--        this.picture = PictureHolder(picture, pictureWidth.toInt(), pictureHeight.toInt())
--    }
--
--    internal actual fun draw(canvas: Canvas) {
--        picture?.also {
--            canvas.drawPicture(it.instance)
--        }
--    }
--
--    actual val pixelGeometry: PixelGeometry
--        get() = PixelGeometry.UNKNOWN
--
--    private fun createDrawScope() = LayerDrawScope(
--        pixelGeometry = pixelGeometry,
--        layerWidth = nsView.frame.useContents { size.width },
--        layerHeight = nsView.frame.useContents { size.height },
--        scale = contentScale
--    )
--
--    internal fun inDrawScope(block: LayerDrawScope.() -> Unit) {
--        with(createDrawScope()) {
--            block()
--        }
--    }
--}
-diff --git a/skiko/src/macosMain/kotlin/org/jetbrains/skiko/redrawer/OpenGLRedrawer.macos.kt b/skiko/src/macosMain/kotlin/org/jetbrains/skiko/redrawer/OpenGLRedrawer.macos.kt
-deleted file mode 100644
---- a/skiko/src/macosMain/kotlin/org/jetbrains/skiko/redrawer/OpenGLRedrawer.macos.kt
-+++ /dev/null
-@@ -1,261 +0,0 @@
--@file:OptIn(BetaInteropApi::class)
--
--package org.jetbrains.skiko.redrawer
--
--import kotlinx.cinterop.BetaInteropApi
--import kotlinx.cinterop.CPointer
--import kotlinx.cinterop.IntVar
--import kotlinx.cinterop.alloc
--import kotlinx.cinterop.memScoped
--import kotlinx.cinterop.ptr
--import kotlinx.cinterop.useContents
--import kotlinx.cinterop.value
--import org.jetbrains.skia.BackendRenderTarget
--import org.jetbrains.skia.Canvas
--import org.jetbrains.skia.Color
--import org.jetbrains.skia.ColorSpace
--import org.jetbrains.skia.DirectContext
--import org.jetbrains.skia.FramebufferFormat
--import org.jetbrains.skia.Surface
--import org.jetbrains.skia.SurfaceColorFormat
--import org.jetbrains.skia.SurfaceOrigin
--import org.jetbrains.skia.SurfaceProps
--import org.jetbrains.skia.runRestoringState
--import org.jetbrains.skiko.FrameDispatcher
--import org.jetbrains.skiko.LayerDrawScope
--import org.jetbrains.skiko.RenderException
--import org.jetbrains.skiko.SkiaLayer
--import org.jetbrains.skiko.SkikoDispatchers
--import org.jetbrains.skiko.currentNanoTime
--import platform.CoreFoundation.CFTimeInterval
--import platform.CoreGraphics.CGRectMake
--import platform.CoreVideo.CVTimeStamp
--import platform.OpenGL.GL_DRAW_FRAMEBUFFER_BINDING
--import platform.OpenGL.glGetIntegerv
--import platform.OpenGLCommon.CGLContextObj
--import platform.OpenGLCommon.CGLPixelFormatObj
--import platform.OpenGLCommon.CGLSetCurrentContext
--import platform.OpenGLCommon.GLenum
--import platform.QuartzCore.CAOpenGLLayer
--import platform.QuartzCore.*
--
--/**
-- * OpenGL [Redrawer] implementation for the native (Kotlin/Native) macOS target.
-- *
-- * Not actually used. See [SkiaLayer.renderApi]
-- */
--internal class MacOsOpenGLRedrawer(
--    private val skiaLayer: SkiaLayer
--) : Redrawer {
--    private var context: DirectContext? = null
--    private var renderTarget: BackendRenderTarget? = null
--    private var surface: Surface? = null
--    private var canvas: Canvas? = null
--
--    private var currentWidth = 0
--    private var currentHeight = 0
--
--    private val glLayer = MacosGLLayer()
--
--    init {
--        glLayer.init(skiaLayer, this)
--    }
--
--    override val renderInfo: String
--        get() = "GraphicsApi: ${skiaLayer.renderApi}\nOS: macOS (native OpenGL)\n"
--
--    private val frameDispatcher = FrameDispatcher(SkikoDispatchers.Main) {
--        renderImmediately()
--    }
--
--    override fun dispose() {
--        disposeSurface()
--        context?.close()
--        context = null
--        glLayer.dispose()
--    }
--
--    override fun syncBoundsFromPlatformComponent() {
--        syncContentScale()
--        skiaLayer.nsView.frame.useContents {
--            glLayer.setFrame(
--                origin.x.toInt(),
--                origin.y.toInt(),
--                size.width.toInt().coerceAtLeast(0),
--                size.height.toInt().coerceAtLeast(0)
--            )
--        }
--    }
--
--    private fun syncContentScale() {
--        CATransaction.begin()
--        CATransaction.setDisableActions(true)
--        glLayer.contentsScale = skiaLayer.nsView.window?.backingScaleFactor ?: 1.0
--        CATransaction.commit()
--        CATransaction.flush()
--    }
--
--    override fun update(nanoTime: Long) {
--        skiaLayer.update(nanoTime)
--    }
--
--    override fun needRender(throttledToVsync: Boolean) {
--        frameDispatcher.scheduleFrame()
--    }
--
--    override fun renderImmediately() {
--        glLayer.setNeedsDisplay()
--        skiaLayer.nsView.setNeedsDisplay(true)
--    }
--
--    internal fun drawInLayerContext() {
--        skiaLayer.update(currentNanoTime())
--        skiaLayer.inDrawScope {
--            performDraw()
--        }
--    }
--
--    private fun LayerDrawScope.performDraw() {
--        if (!initContext()) {
--            throw RenderException("Cannot init graphic OpenGL context")
--        }
--        initSurface()
--        canvas?.runRestoringState {
--            clear(Color.TRANSPARENT)
--            skiaLayer.draw(this)
--        }
--        context?.flush()
--    }
--
--    private fun initContext(): Boolean {
--        try {
--            if (context == null) {
--                context = DirectContext.makeGL()
--            }
--        } catch (_: Exception) {
--            println("Failed to create Skia OpenGL context!")
--            return false
--        }
--        return true
--    }
--
--    @ExperimentalUnsignedTypes
--    private fun openglGetIntegerv(pname: GLenum): UInt {
--        var result = 0U
--        memScoped {
--            val data = alloc<IntVar>()
--            glGetIntegerv(pname, data.ptr)
--            result = data.value.toUInt()
--        }
--        return result
--    }
--
--    private fun isSizeChanged(width: Int, height: Int): Boolean {
--        if (width != currentWidth || height != currentHeight) {
--            currentWidth = width
--            currentHeight = height
--            return true
--        }
--        return false
--    }
--
--    private fun LayerDrawScope.initSurface() {
--        val w = scaledLayerWidth
--        val h = scaledLayerHeight
--        if (isSizeChanged(w, h) || surface == null) {
--            disposeSurface()
--            if (w <= 0 || h <= 0) return
--            val fbId = openglGetIntegerv(GL_DRAW_FRAMEBUFFER_BINDING.toUInt())
--            renderTarget = BackendRenderTarget.makeGL(
--                w,
--                h,
--                0,
--                8,
--                fbId.toInt(),
--                FramebufferFormat.GR_GL_RGBA8
--            )
--            surface = Surface.makeFromBackendRenderTarget(
--                context!!,
--                renderTarget!!,
--                SurfaceOrigin.BOTTOM_LEFT,
--                SurfaceColorFormat.RGBA_8888,
--                ColorSpace.sRGB,
--                SurfaceProps(pixelGeometry = skiaLayer.pixelGeometry)
--            ) ?: throw RenderException("Cannot create surface")
--
--            canvas = surface?.canvas
--                ?: error("Could not obtain Canvas from Surface")
--        }
--    }
--
--    private fun disposeSurface() {
--        surface?.close()
--        surface = null
--        renderTarget?.close()
--        renderTarget = null
--        canvas = null
--    }
--}
--
--internal class MacosGLLayer : CAOpenGLLayer {
--    private lateinit var skiaLayer: SkiaLayer
--    private lateinit var redrawer: MacOsOpenGLRedrawer
--
--    @OverrideInit
--    constructor(): super()
--    @OverrideInit
--    constructor(layer: Any): super(layer)
--
--    fun init(layer: SkiaLayer, redrawer: MacOsOpenGLRedrawer) {
--        skiaLayer = layer
--        this.redrawer = redrawer
--        this.setNeedsDisplayOnBoundsChange(true)
--        this.removeAllAnimations()
--        this.setAutoresizingMask(kCALayerWidthSizable or kCALayerHeightSizable )
--        skiaLayer.nsView.layer = this
--        skiaLayer.nsView.wantsLayer = true
--        this.contentsGravity = kCAGravityTopLeft
--    }
--
--    fun setFrame(x: Int, y: Int, width: Int, height: Int) {
--        CATransaction.begin()
--        CATransaction.setDisableActions(true)
--        this.frame = CGRectMake(x.toDouble(), y.toDouble(), width.toDouble(), height.toDouble())
--        CATransaction.commit()
--        CATransaction.flush()
--    }
--
--    fun dispose() {
--        this.removeFromSuperlayer()
--        if (this::skiaLayer.isInitialized && skiaLayer.nsView.layer == this) {
--            skiaLayer.nsView.layer = null
--            skiaLayer.nsView.wantsLayer = false
--        }
--    }
--
--    override fun canDrawInCGLContext(
--        ctx: CGLContextObj?,
--        pixelFormat: CGLPixelFormatObj?,
--        forLayerTime: CFTimeInterval,
--        displayTime: CPointer<CVTimeStamp>?
--    ): Boolean {
--        return true
--    }
--
--    override fun drawInCGLContext(
--        ctx: CGLContextObj?,
--        pixelFormat: CGLPixelFormatObj?,
--        forLayerTime: CFTimeInterval,
--        displayTime: CPointer<CVTimeStamp>?
--    ) {
--        CGLSetCurrentContext(ctx)
--        try {
--            redrawer.drawInLayerContext()
--        } catch (e: Throwable) {
--            e.printStackTrace()
--            throw e
--        }
--
--        super.drawInCGLContext(ctx, pixelFormat, forLayerTime, displayTime)
--    }
--}
+diff --git a/skiko/skiko-platform/src/macosMain/kotlin/org/jetbrains/skiko/SystemTheme.macos.kt b/skiko/src/macosMain/kotlin/org/jetbrains/skiko/SystemTheme.macos.kt
+similarity index 100%
+rename from skiko/skiko-platform/src/macosMain/kotlin/org/jetbrains/skiko/SystemTheme.macos.kt
+rename to skiko/src/macosMain/kotlin/org/jetbrains/skiko/SystemTheme.macos.kt
 diff --git a/skiko/src/macosTest/kotlin/org/jetbrains/skia/ImageTest.macos.kt b/skiko/src/macosTest/kotlin/org/jetbrains/skia/ImageTest.macos.kt
 new file mode 100644
+index 0000000..89baff4
 --- /dev/null
 +++ b/skiko/src/macosTest/kotlin/org/jetbrains/skia/ImageTest.macos.kt
 @@ -0,0 +1,54 @@
@@ -4210,21 +4086,20 @@ new file mode 100644
 \ No newline at end of file
 diff --git a/skiko/src/nativeJsMain/cpp/Image.cc b/skiko/src/nativeJsMain/cpp/Image.cc
 deleted file mode 100644
+index 3e41dbf..0000000
 --- a/skiko/src/nativeJsMain/cpp/Image.cc
 +++ /dev/null
-@@ -1,189 +0,0 @@
+@@ -1,156 +0,0 @@
 -#include <iostream>
 -#include "SkData.h"
 -#include "SkImage.h"
 -#include "SkBitmap.h"
--#include "ganesh/GrDirectContext.h"
 -#include "SkShader.h"
 -#include "SkEncodedImageFormat.h"
 -#include "encode/SkPngEncoder.h"
 -#include "encode/SkJpegEncoder.h"
 -#include "encode/SkWebpEncoder.h"
 -#include "common.h"
--#include "include/gpu/ganesh/SkImageGanesh.h"
 -
 -
 -SKIKO_EXPORT KNativePointer org_jetbrains_skia_Image__1nMakeRaster
@@ -4350,10 +4225,9 @@ deleted file mode 100644
 -SKIKO_EXPORT KBoolean org_jetbrains_skia_Image__1nReadPixelsBitmap
 -  (KNativePointer ptr, KNativePointer contextPtr, KNativePointer bitmapPtr, KInt srcX, KInt srcY, KBoolean cache) {
 -    SkImage* instance = reinterpret_cast<SkImage*>((ptr));
--    GrDirectContext* context = reinterpret_cast<GrDirectContext*>((contextPtr));
 -    SkBitmap* bitmap = reinterpret_cast<SkBitmap*>((bitmapPtr));
 -    auto cachingHint = cache ? SkImage::CachingHint::kAllow_CachingHint : SkImage::CachingHint::kDisallow_CachingHint;
--    return instance->readPixels(context, bitmap->info(), bitmap->getPixels(), bitmap->pixmap().rowBytes(), srcX, srcY, cachingHint);
+-    return instance->readPixels(bitmap->pixmap(), srcX, srcY, cachingHint);
 -}
 -
 -SKIKO_EXPORT KBoolean org_jetbrains_skia_Image__1nReadPixelsPixmap
@@ -4372,38 +4246,9 @@ deleted file mode 100644
 -    return instance->scalePixels(*pixmap, skija::SamplingMode::unpackFrom2Ints(samplingOptionsVal1, samplingOptionsVal2), cachingHint);
 -}
 -
--SKIKO_EXPORT KNativePointer org_jetbrains_skia_Image__1nAdoptTextureFrom
--  (KNativePointer contextPtr, KNativePointer backendTexturePtr, KInt surfaceOrigin, KInt colorType) {
--    GrDirectContext* context = reinterpret_cast<GrDirectContext*>(contextPtr);
--    GrBackendTexture* backendTexture = reinterpret_cast<GrBackendTexture*>(backendTexturePtr);
--
--    sk_sp<SkImage> image = SkImages::AdoptTextureFrom(
--        static_cast<GrRecordingContext*>(context),
--        *backendTexture,
--        static_cast<GrSurfaceOrigin>(surfaceOrigin),
--        static_cast<SkColorType>(colorType)
--    );
--
--    return reinterpret_cast<KNativePointer>(image.release());
--}
--
--SKIKO_EXPORT KNativePointer org_jetbrains_skia_Image__1nAdoptTextureFromAlphaType
--  (KNativePointer contextPtr, KNativePointer backendTexturePtr, KInt surfaceOrigin, KInt colorType, KInt alphaType) {
--    GrDirectContext* context = reinterpret_cast<GrDirectContext*>(contextPtr);
--    GrBackendTexture* backendTexture = reinterpret_cast<GrBackendTexture*>(backendTexturePtr);
--
--    sk_sp<SkImage> image = SkImages::AdoptTextureFrom(
--        static_cast<GrRecordingContext*>(context),
--        *backendTexture,
--        static_cast<GrSurfaceOrigin>(surfaceOrigin),
--        static_cast<SkColorType>(colorType),
--        static_cast<SkAlphaType>(alphaType)
--    );
--
--    return reinterpret_cast<KNativePointer>(image.release());
--}
 diff --git a/skiko/src/nativeMain/cpp/BBHFactory.cc b/skiko/src/nativeMain/cpp/BBHFactory.cc
 new file mode 100644
+index 0000000..314c7f7
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/BBHFactory.cc
 @@ -0,0 +1,17 @@
@@ -4426,6 +4271,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/BackendRenderTarget.cc b/skiko/src/nativeMain/cpp/BackendRenderTarget.cc
 new file mode 100644
+index 0000000..b03d99d
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/BackendRenderTarget.cc
 @@ -0,0 +1,92 @@
@@ -4523,6 +4369,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/BackendTexture.cc b/skiko/src/nativeMain/cpp/BackendTexture.cc
 new file mode 100644
+index 0000000..9be2ced
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/BackendTexture.cc
 @@ -0,0 +1,38 @@
@@ -4567,6 +4414,7 @@ new file mode 100644
 \ No newline at end of file
 diff --git a/skiko/src/nativeMain/cpp/Bitmap.cc b/skiko/src/nativeMain/cpp/Bitmap.cc
 new file mode 100644
+index 0000000..86b3321
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/Bitmap.cc
 @@ -0,0 +1,322 @@
@@ -4894,6 +4742,7 @@ new file mode 100644
 +
 diff --git a/skiko/src/nativeMain/cpp/Blender.cc b/skiko/src/nativeMain/cpp/Blender.cc
 new file mode 100644
+index 0000000..49bf916
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/Blender.cc
 @@ -0,0 +1,15 @@
@@ -4914,6 +4763,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/BreakIterator.cc b/skiko/src/nativeMain/cpp/BreakIterator.cc
 new file mode 100644
+index 0000000..688f5a3
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/BreakIterator.cc
 @@ -0,0 +1,113 @@
@@ -5033,6 +4883,7 @@ new file mode 100644
 \ No newline at end of file
 diff --git a/skiko/src/nativeMain/cpp/Canvas.cc b/skiko/src/nativeMain/cpp/Canvas.cc
 new file mode 100644
+index 0000000..6d6188e
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/Canvas.cc
 @@ -0,0 +1,391 @@
@@ -5429,6 +5280,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/Codec.cc b/skiko/src/nativeMain/cpp/Codec.cc
 new file mode 100644
+index 0000000..ac17c3d
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/Codec.cc
 @@ -0,0 +1,108 @@
@@ -5543,6 +5395,7 @@ new file mode 100644
 \ No newline at end of file
 diff --git a/skiko/src/nativeMain/cpp/ColorFilter.cc b/skiko/src/nativeMain/cpp/ColorFilter.cc
 new file mode 100644
+index 0000000..2e42e23
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/ColorFilter.cc
 @@ -0,0 +1,112 @@
@@ -5660,6 +5513,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/ColorSpace.cc b/skiko/src/nativeMain/cpp/ColorSpace.cc
 new file mode 100644
+index 0000000..eb33f3c
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/ColorSpace.cc
 @@ -0,0 +1,64 @@
@@ -5729,6 +5583,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/ColorType.cc b/skiko/src/nativeMain/cpp/ColorType.cc
 new file mode 100644
+index 0000000..455c6e5
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/ColorType.cc
 @@ -0,0 +1,7 @@
@@ -5739,8 +5594,13 @@ new file mode 100644
 +  (KInt value) {
 +    return SkColorTypeIsAlwaysOpaque(static_cast<SkColorType>(value));
 +}
+diff --git a/skiko/skiko-ganesh/src/nativeJsMain/cpp/ContextExtensions.cc b/skiko/src/nativeMain/cpp/ContextExtensions.cc
+similarity index 100%
+rename from skiko/skiko-ganesh/src/nativeJsMain/cpp/ContextExtensions.cc
+rename to skiko/src/nativeMain/cpp/ContextExtensions.cc
 diff --git a/skiko/src/nativeMain/cpp/Data.cc b/skiko/src/nativeMain/cpp/Data.cc
 new file mode 100644
+index 0000000..aa2695c
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/Data.cc
 @@ -0,0 +1,78 @@
@@ -5824,6 +5684,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/DirectContext.cc b/skiko/src/nativeMain/cpp/DirectContext.cc
 new file mode 100644
+index 0000000..d2d0e96
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/DirectContext.cc
 @@ -0,0 +1,156 @@
@@ -5985,6 +5846,7 @@ new file mode 100644
 +
 diff --git a/skiko/src/nativeMain/cpp/Drawable.cc b/skiko/src/nativeMain/cpp/Drawable.cc
 new file mode 100644
+index 0000000..0216187
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/Drawable.cc
 @@ -0,0 +1,98 @@
@@ -6088,6 +5950,7 @@ new file mode 100644
 +
 diff --git a/skiko/src/nativeMain/cpp/DynamicMemoryWStream.cc b/skiko/src/nativeMain/cpp/DynamicMemoryWStream.cc
 new file mode 100644
+index 0000000..a1a4f4f
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/DynamicMemoryWStream.cc
 @@ -0,0 +1,29 @@
@@ -6123,6 +5986,7 @@ new file mode 100644
 \ No newline at end of file
 diff --git a/skiko/src/nativeMain/cpp/Font.cc b/skiko/src/nativeMain/cpp/Font.cc
 new file mode 100644
+index 0000000..4dfe921
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/Font.cc
 @@ -0,0 +1,361 @@
@@ -6489,6 +6353,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/FontMgr.cc b/skiko/src/nativeMain/cpp/FontMgr.cc
 new file mode 100644
+index 0000000..44fe80d
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/FontMgr.cc
 @@ -0,0 +1,111 @@
@@ -6606,6 +6471,7 @@ new file mode 100644
 \ No newline at end of file
 diff --git a/skiko/src/nativeMain/cpp/FontStyleSet.cc b/skiko/src/nativeMain/cpp/FontStyleSet.cc
 new file mode 100644
+index 0000000..a86e93b
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/FontStyleSet.cc
 @@ -0,0 +1,47 @@
@@ -6658,6 +6524,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/Graphics.cc b/skiko/src/nativeMain/cpp/Graphics.cc
 new file mode 100644
+index 0000000..af186e4
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/Graphics.cc
 @@ -0,0 +1,72 @@
@@ -6733,8 +6600,13 @@ new file mode 100644
 +  () {
 +  SkGraphics::PurgeAllCaches();
 +}
+diff --git a/skiko/skiko-ganesh/src/nativeJsMain/cpp/ImageFactory.cc b/skiko/src/nativeMain/cpp/ImageFactory.cc
+similarity index 100%
+rename from skiko/skiko-ganesh/src/nativeJsMain/cpp/ImageFactory.cc
+rename to skiko/src/nativeMain/cpp/ImageFactory.cc
 diff --git a/skiko/src/nativeMain/cpp/ImageFilter.cc b/skiko/src/nativeMain/cpp/ImageFilter.cc
 new file mode 100644
+index 0000000..c27c115
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/ImageFilter.cc
 @@ -0,0 +1,249 @@
@@ -6989,6 +6861,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/Managed.cc b/skiko/src/nativeMain/cpp/Managed.cc
 new file mode 100644
+index 0000000..f59f437
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/Managed.cc
 @@ -0,0 +1,8 @@
@@ -7002,6 +6875,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/ManagedString.cc b/skiko/src/nativeMain/cpp/ManagedString.cc
 new file mode 100644
+index 0000000..0beb8bb
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/ManagedString.cc
 @@ -0,0 +1,57 @@
@@ -7064,6 +6938,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/MaskFilter.cc b/skiko/src/nativeMain/cpp/MaskFilter.cc
 new file mode 100644
+index 0000000..9098790
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/MaskFilter.cc
 @@ -0,0 +1,40 @@
@@ -7109,6 +6984,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/OutputWStream.cc b/skiko/src/nativeMain/cpp/OutputWStream.cc
 new file mode 100644
+index 0000000..b974038
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/OutputWStream.cc
 @@ -0,0 +1,32 @@
@@ -7146,6 +7022,7 @@ new file mode 100644
 +
 diff --git a/skiko/src/nativeMain/cpp/Paint.cc b/skiko/src/nativeMain/cpp/Paint.cc
 new file mode 100644
+index 0000000..ece9c35
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/Paint.cc
 @@ -0,0 +1,257 @@
@@ -7408,6 +7285,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/PaintFilterCanvas.cc b/skiko/src/nativeMain/cpp/PaintFilterCanvas.cc
 new file mode 100644
+index 0000000..93b1017
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/PaintFilterCanvas.cc
 @@ -0,0 +1,64 @@
@@ -7477,6 +7355,7 @@ new file mode 100644
 +
 diff --git a/skiko/src/nativeMain/cpp/Path.cc b/skiko/src/nativeMain/cpp/Path.cc
 new file mode 100644
+index 0000000..01d8d6b
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/Path.cc
 @@ -0,0 +1,404 @@
@@ -7886,6 +7765,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/PathBuilder.cc b/skiko/src/nativeMain/cpp/PathBuilder.cc
 new file mode 100644
+index 0000000..6b0ae76
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/PathBuilder.cc
 @@ -0,0 +1,202 @@
@@ -8093,6 +7973,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/PathEffect.cc b/skiko/src/nativeMain/cpp/PathEffect.cc
 new file mode 100644
+index 0000000..191b186
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/PathEffect.cc
 @@ -0,0 +1,65 @@
@@ -8163,6 +8044,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/PathMeasure.cc b/skiko/src/nativeMain/cpp/PathMeasure.cc
 new file mode 100644
+index 0000000..8f72624
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/PathMeasure.cc
 @@ -0,0 +1,117 @@
@@ -8285,6 +8167,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/PathSegmentIterator.cc b/skiko/src/nativeMain/cpp/PathSegmentIterator.cc
 new file mode 100644
+index 0000000..936dc75
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/PathSegmentIterator.cc
 @@ -0,0 +1,50 @@
@@ -8341,6 +8224,7 @@ new file mode 100644
 \ No newline at end of file
 diff --git a/skiko/src/nativeMain/cpp/PathUtils.cc b/skiko/src/nativeMain/cpp/PathUtils.cc
 new file mode 100644
+index 0000000..a19212e
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/PathUtils.cc
 @@ -0,0 +1,39 @@
@@ -8385,6 +8269,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/Picture.cc b/skiko/src/nativeMain/cpp/Picture.cc
 new file mode 100644
+index 0000000..42b139d
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/Picture.cc
 @@ -0,0 +1,96 @@
@@ -8486,6 +8371,7 @@ new file mode 100644
 +
 diff --git a/skiko/src/nativeMain/cpp/PictureRecorder.cc b/skiko/src/nativeMain/cpp/PictureRecorder.cc
 new file mode 100644
+index 0000000..cdfe70a
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/PictureRecorder.cc
 @@ -0,0 +1,57 @@
@@ -8548,6 +8434,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/PixelRef.cc b/skiko/src/nativeMain/cpp/PixelRef.cc
 new file mode 100644
+index 0000000..23c37df
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/PixelRef.cc
 @@ -0,0 +1,50 @@
@@ -8603,6 +8490,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/Pixmap.cc b/skiko/src/nativeMain/cpp/Pixmap.cc
 new file mode 100644
+index 0000000..800c69c
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/Pixmap.cc
 @@ -0,0 +1,177 @@
@@ -8785,6 +8673,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/RefCnt.cc b/skiko/src/nativeMain/cpp/RefCnt.cc
 new file mode 100644
+index 0000000..4c94c68
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/RefCnt.cc
 @@ -0,0 +1,31 @@
@@ -8822,6 +8711,7 @@ new file mode 100644
 \ No newline at end of file
 diff --git a/skiko/src/nativeMain/cpp/Region.cc b/skiko/src/nativeMain/cpp/Region.cc
 new file mode 100644
+index 0000000..7bf34dc
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/Region.cc
 @@ -0,0 +1,176 @@
@@ -9003,6 +8893,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/RuntimeEffect.cc b/skiko/src/nativeMain/cpp/RuntimeEffect.cc
 new file mode 100644
+index 0000000..cfb20b7
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/RuntimeEffect.cc
 @@ -0,0 +1,80 @@
@@ -9088,6 +8979,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/RuntimeShaderBuilder.cc b/skiko/src/nativeMain/cpp/RuntimeShaderBuilder.cc
 new file mode 100644
+index 0000000..6c4df7b
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/RuntimeShaderBuilder.cc
 @@ -0,0 +1,122 @@
@@ -9215,6 +9107,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/Shader.cc b/skiko/src/nativeMain/cpp/Shader.cc
 new file mode 100644
+index 0000000..bc63d56
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/Shader.cc
 @@ -0,0 +1,133 @@
@@ -9353,6 +9246,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/ShadowUtils.cc b/skiko/src/nativeMain/cpp/ShadowUtils.cc
 new file mode 100644
+index 0000000..0454f2e
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/ShadowUtils.cc
 @@ -0,0 +1,25 @@
@@ -9383,6 +9277,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/StdVectorDecoder.cc b/skiko/src/nativeMain/cpp/StdVectorDecoder.cc
 new file mode 100644
+index 0000000..a1302ea
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/StdVectorDecoder.cc
 @@ -0,0 +1,32 @@
@@ -9420,6 +9315,7 @@ new file mode 100644
 +    }
 diff --git a/skiko/src/nativeMain/cpp/Surface.cc b/skiko/src/nativeMain/cpp/Surface.cc
 new file mode 100644
+index 0000000..70ddcd8
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/Surface.cc
 @@ -0,0 +1,279 @@
@@ -9702,8 +9598,13 @@ new file mode 100644
 +    SkSurface* surface = reinterpret_cast<SkSurface*>((ptr));
 +    return reinterpret_cast<KNativePointer>(surface->recordingContext());
 +}
+diff --git a/skiko/skiko-ganesh/src/nativeJsMain/cpp/SurfaceFactory.cc b/skiko/src/nativeMain/cpp/SurfaceFactory.cc
+similarity index 100%
+rename from skiko/skiko-ganesh/src/nativeJsMain/cpp/SurfaceFactory.cc
+rename to skiko/src/nativeMain/cpp/SurfaceFactory.cc
 diff --git a/skiko/src/nativeMain/cpp/TextBlob.cc b/skiko/src/nativeMain/cpp/TextBlob.cc
 new file mode 100644
+index 0000000..cdef0f5
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/TextBlob.cc
 @@ -0,0 +1,211 @@
@@ -9920,6 +9821,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/TextBlobBuilder.cc b/skiko/src/nativeMain/cpp/TextBlobBuilder.cc
 new file mode 100644
+index 0000000..2363536
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/TextBlobBuilder.cc
 @@ -0,0 +1,70 @@
@@ -9995,6 +9897,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/TextLine.cc b/skiko/src/nativeMain/cpp/TextLine.cc
 new file mode 100644
+index 0000000..423afc1
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/TextLine.cc
 @@ -0,0 +1,224 @@
@@ -10224,6 +10127,7 @@ new file mode 100644
 +
 diff --git a/skiko/src/nativeMain/cpp/Typeface.cc b/skiko/src/nativeMain/cpp/Typeface.cc
 new file mode 100644
+index 0000000..f3e0685
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/Typeface.cc
 @@ -0,0 +1,200 @@
@@ -10430,6 +10334,7 @@ new file mode 100644
 \ No newline at end of file
 diff --git a/skiko/src/nativeMain/cpp/U16String.cc b/skiko/src/nativeMain/cpp/U16String.cc
 new file mode 100644
+index 0000000..80d673f
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/U16String.cc
 @@ -0,0 +1,11 @@
@@ -10446,6 +10351,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/common.h b/skiko/src/nativeMain/cpp/common.h
 new file mode 100644
+index 0000000..4208fa3
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/common.h
 @@ -0,0 +1,223 @@
@@ -10674,6 +10580,7 @@ new file mode 100644
 +
 diff --git a/skiko/src/nativeMain/cpp/common/svg/SVGCanvas.cc b/skiko/src/nativeMain/cpp/common/svg/SVGCanvas.cc
 new file mode 100644
+index 0000000..fc3d04f
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/common/svg/SVGCanvas.cc
 @@ -0,0 +1,13 @@
@@ -10692,6 +10599,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/common_interop.cc b/skiko/src/nativeMain/cpp/common_interop.cc
 new file mode 100644
+index 0000000..5937723
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/common_interop.cc
 @@ -0,0 +1,441 @@
@@ -11138,6 +11046,7 @@ new file mode 100644
 +
 diff --git a/skiko/src/nativeMain/cpp/icu/Unicode.cc b/skiko/src/nativeMain/cpp/icu/Unicode.cc
 new file mode 100644
+index 0000000..3471258
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/icu/Unicode.cc
 @@ -0,0 +1,10 @@
@@ -11153,6 +11062,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/node/RenderNode.native.cpp b/skiko/src/nativeMain/cpp/node/RenderNode.native.cpp
 new file mode 100644
+index 0000000..5384c6f
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/node/RenderNode.native.cpp
 @@ -0,0 +1,247 @@
@@ -11405,6 +11315,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/node/RenderNodeContext.native.cpp b/skiko/src/nativeMain/cpp/node/RenderNodeContext.native.cpp
 new file mode 100644
+index 0000000..d548eae
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/node/RenderNodeContext.native.cpp
 @@ -0,0 +1,22 @@
@@ -11432,6 +11343,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/paragraph/FontCollection.cc b/skiko/src/nativeMain/cpp/paragraph/FontCollection.cc
 new file mode 100644
+index 0000000..e65ff38
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/paragraph/FontCollection.cc
 @@ -0,0 +1,110 @@
@@ -11547,6 +11459,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/paragraph/LineMetrics.cc b/skiko/src/nativeMain/cpp/paragraph/LineMetrics.cc
 new file mode 100644
+index 0000000..f741579
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/paragraph/LineMetrics.cc
 @@ -0,0 +1,43 @@
@@ -11595,6 +11508,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/paragraph/Paragraph.cc b/skiko/src/nativeMain/cpp/paragraph/Paragraph.cc
 new file mode 100644
+index 0000000..7181d82
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/paragraph/Paragraph.cc
 @@ -0,0 +1,196 @@
@@ -11796,6 +11710,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/paragraph/ParagraphBuilder.cc b/skiko/src/nativeMain/cpp/paragraph/ParagraphBuilder.cc
 new file mode 100644
+index 0000000..be3b9fa
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/paragraph/ParagraphBuilder.cc
 @@ -0,0 +1,62 @@
@@ -11863,6 +11778,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/paragraph/ParagraphCache.cc b/skiko/src/nativeMain/cpp/paragraph/ParagraphCache.cc
 new file mode 100644
+index 0000000..ac4744e
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/paragraph/ParagraphCache.cc
 @@ -0,0 +1,50 @@
@@ -11918,6 +11834,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/paragraph/ParagraphStyle.cc b/skiko/src/nativeMain/cpp/paragraph/ParagraphStyle.cc
 new file mode 100644
+index 0000000..2793cbd
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/paragraph/ParagraphStyle.cc
 @@ -0,0 +1,189 @@
@@ -12112,6 +12029,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/paragraph/StrutStyle.cc b/skiko/src/nativeMain/cpp/paragraph/StrutStyle.cc
 new file mode 100644
+index 0000000..17389d2
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/paragraph/StrutStyle.cc
 @@ -0,0 +1,159 @@
@@ -12276,6 +12194,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/paragraph/TextBox.cc b/skiko/src/nativeMain/cpp/paragraph/TextBox.cc
 new file mode 100644
+index 0000000..7f8e469
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/paragraph/TextBox.cc
 @@ -0,0 +1,34 @@
@@ -12315,6 +12234,7 @@ new file mode 100644
 +
 diff --git a/skiko/src/nativeMain/cpp/paragraph/TextStyle.cc b/skiko/src/nativeMain/cpp/paragraph/TextStyle.cc
 new file mode 100644
+index 0000000..960d593
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/paragraph/TextStyle.cc
 @@ -0,0 +1,428 @@
@@ -12748,6 +12668,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/paragraph/TypefaceFontProvider.cc b/skiko/src/nativeMain/cpp/paragraph/TypefaceFontProvider.cc
 new file mode 100644
+index 0000000..7d02478
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/paragraph/TypefaceFontProvider.cc
 @@ -0,0 +1,41 @@
@@ -12794,6 +12715,7 @@ new file mode 100644
 +
 diff --git a/skiko/src/nativeMain/cpp/render.cc b/skiko/src/nativeMain/cpp/render.cc
 new file mode 100644
+index 0000000..565caf5
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/render.cc
 @@ -0,0 +1,56 @@
@@ -12855,6 +12777,7 @@ new file mode 100644
 +
 diff --git a/skiko/src/nativeMain/cpp/shaper/FontMgrRunIterator.cc b/skiko/src/nativeMain/cpp/shaper/FontMgrRunIterator.cc
 new file mode 100644
+index 0000000..9ed634a
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/shaper/FontMgrRunIterator.cc
 @@ -0,0 +1,39 @@
@@ -12899,6 +12822,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/shaper/HbIcuScriptRunIterator.cc b/skiko/src/nativeMain/cpp/shaper/HbIcuScriptRunIterator.cc
 new file mode 100644
+index 0000000..aadf22a
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/shaper/HbIcuScriptRunIterator.cc
 @@ -0,0 +1,15 @@
@@ -12919,6 +12843,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/shaper/IcuBidiRunIterator.cc b/skiko/src/nativeMain/cpp/shaper/IcuBidiRunIterator.cc
 new file mode 100644
+index 0000000..124c7ab
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/shaper/IcuBidiRunIterator.cc
 @@ -0,0 +1,15 @@
@@ -12939,6 +12864,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/shaper/ManagedRunIterator.cc b/skiko/src/nativeMain/cpp/shaper/ManagedRunIterator.cc
 new file mode 100644
+index 0000000..28fba93
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/shaper/ManagedRunIterator.cc
 @@ -0,0 +1,31 @@
@@ -12975,6 +12901,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/shaper/Shaper.cc b/skiko/src/nativeMain/cpp/shaper/Shaper.cc
 new file mode 100644
+index 0000000..856ae9e
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/shaper/Shaper.cc
 @@ -0,0 +1,460 @@
@@ -13440,6 +13367,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/shaper/TextBlobBuilderRunHandler.cc b/skiko/src/nativeMain/cpp/shaper/TextBlobBuilderRunHandler.cc
 new file mode 100644
+index 0000000..31f7534
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/shaper/TextBlobBuilderRunHandler.cc
 @@ -0,0 +1,25 @@
@@ -13470,6 +13398,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/svg/SVGCanvas.cc b/skiko/src/nativeMain/cpp/svg/SVGCanvas.cc
 new file mode 100644
+index 0000000..7efa931
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/svg/SVGCanvas.cc
 @@ -0,0 +1,13 @@
@@ -13488,6 +13417,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/svg/SVGDOM.cc b/skiko/src/nativeMain/cpp/svg/SVGDOM.cc
 new file mode 100644
+index 0000000..38057eb
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/svg/SVGDOM.cc
 @@ -0,0 +1,72 @@
@@ -13565,6 +13495,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/svg/SVGNode.cc b/skiko/src/nativeMain/cpp/svg/SVGNode.cc
 new file mode 100644
+index 0000000..066fb04
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/svg/SVGNode.cc
 @@ -0,0 +1,8 @@
@@ -13578,6 +13509,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/svg/SVGSVG.cc b/skiko/src/nativeMain/cpp/svg/SVGSVG.cc
 new file mode 100644
+index 0000000..db6e6d3
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/svg/SVGSVG.cc
 @@ -0,0 +1,96 @@
@@ -13679,6 +13611,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/cpp/types.h b/skiko/src/nativeMain/cpp/types.h
 new file mode 100644
+index 0000000..606574b
 --- /dev/null
 +++ b/skiko/src/nativeMain/cpp/types.h
 @@ -0,0 +1,22 @@
@@ -13705,9 +13638,10 @@ new file mode 100644
 +#endif /* SKIKO_TYPES_H */
 +
 diff --git a/skiko/src/nativeMain/kotlin/org/jetbrains/skia/Actuals.native.kt b/skiko/src/nativeMain/kotlin/org/jetbrains/skia/Actuals.native.kt
+index d2ceb1e..9b8bb59 100644
 --- a/skiko/src/nativeMain/kotlin/org/jetbrains/skia/Actuals.native.kt
 +++ b/skiko/src/nativeMain/kotlin/org/jetbrains/skia/Actuals.native.kt
-@@ -9,7 +9,7 @@ import org.jetbrains.skiko.ExperimentalSkikoApi
+@@ -7,7 +7,7 @@ import org.jetbrains.skia.impl.withResult
  import org.jetbrains.skiko.InternalSkikoApi
  
  internal actual fun <R> commonSynchronized(lock: Any, block: () -> R) {
@@ -13718,6 +13652,7 @@ diff --git a/skiko/src/nativeMain/kotlin/org/jetbrains/skia/Actuals.native.kt b/
  actual class Pattern constructor(regex: String) {
 diff --git a/skiko/src/nativeMain/kotlin/org/jetbrains/skia/Drawable.shared.kt b/skiko/src/nativeMain/kotlin/org/jetbrains/skia/Drawable.shared.kt
 new file mode 100644
+index 0000000..658ec0e
 --- /dev/null
 +++ b/skiko/src/nativeMain/kotlin/org/jetbrains/skia/Drawable.shared.kt
 @@ -0,0 +1,19 @@
@@ -13742,6 +13677,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/kotlin/org/jetbrains/skia/PaintFilterCanvas.shared.kt b/skiko/src/nativeMain/kotlin/org/jetbrains/skia/PaintFilterCanvas.shared.kt
 new file mode 100644
+index 0000000..8528d8a
 --- /dev/null
 +++ b/skiko/src/nativeMain/kotlin/org/jetbrains/skia/PaintFilterCanvas.shared.kt
 @@ -0,0 +1,20 @@
@@ -13767,6 +13703,7 @@ new file mode 100644
 +internal external fun PaintFilterCanvas_nGetOnFilterPaint(ptr: NativePointer): NativePointer
 diff --git a/skiko/src/nativeMain/kotlin/org/jetbrains/skia/RuntimeEffect.shared.kt b/skiko/src/nativeMain/kotlin/org/jetbrains/skia/RuntimeEffect.shared.kt
 new file mode 100644
+index 0000000..90f618e
 --- /dev/null
 +++ b/skiko/src/nativeMain/kotlin/org/jetbrains/skia/RuntimeEffect.shared.kt
 @@ -0,0 +1,19 @@
@@ -13791,6 +13728,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/nativeMain/kotlin/org/jetbrains/skia/impl/Native.shared.kt b/skiko/src/nativeMain/kotlin/org/jetbrains/skia/impl/Native.shared.kt
 new file mode 100644
+index 0000000..0972275
 --- /dev/null
 +++ b/skiko/src/nativeMain/kotlin/org/jetbrains/skia/impl/Native.shared.kt
 @@ -0,0 +1,12 @@
@@ -13808,6 +13746,7 @@ new file mode 100644
 +}
 \ No newline at end of file
 diff --git a/skiko/src/nativeMain/kotlin/org/jetbrains/skia/impl/Stats.native.kt b/skiko/src/nativeMain/kotlin/org/jetbrains/skia/impl/Stats.native.kt
+index 1f72c4c..977a35e 100644
 --- a/skiko/src/nativeMain/kotlin/org/jetbrains/skia/impl/Stats.native.kt
 +++ b/skiko/src/nativeMain/kotlin/org/jetbrains/skia/impl/Stats.native.kt
 @@ -8,19 +8,21 @@ actual object Stats {
@@ -13837,6 +13776,7 @@ diff --git a/skiko/src/nativeMain/kotlin/org/jetbrains/skia/impl/Stats.native.kt
      }
 diff --git a/skiko/src/nativeMain/kotlin/org/jetbrains/skia/shaper/Shaper.shared.kt b/skiko/src/nativeMain/kotlin/org/jetbrains/skia/shaper/Shaper.shared.kt
 new file mode 100644
+index 0000000..c2e9377
 --- /dev/null
 +++ b/skiko/src/nativeMain/kotlin/org/jetbrains/skia/shaper/Shaper.shared.kt
 @@ -0,0 +1,239 @@
@@ -14081,43 +14021,20 @@ new file mode 100644
 +
 diff --git a/skiko/src/nativeMain/kotlin/org/jetbrains/skiko/Actuals.native.kt b/skiko/src/nativeMain/kotlin/org/jetbrains/skiko/Actuals.native.kt
 deleted file mode 100644
+index e77460b..0000000
 --- a/skiko/src/nativeMain/kotlin/org/jetbrains/skiko/Actuals.native.kt
 +++ /dev/null
-@@ -1,13 +0,0 @@
+@@ -1,6 +0,0 @@
 -package org.jetbrains.skiko
 -
 -import kotlin.time.TimeSource
 -
--internal actual inline fun <R> maybeSynchronized(lock: Any, block: () -> R): R =
--    block()
--
 -private val markNow = TimeSource.Monotonic.markNow()
 -actual fun currentNanoTime(): Long = markNow.elapsedNow().inWholeNanoseconds
--
--internal actual fun loadAngleLibrary() {
--    // Nothing to do here
--}
-diff --git a/skiko/src/nativeMain/kotlin/org/jetbrains/skiko/OpenGLLibrary.native.kt b/skiko/src/nativeMain/kotlin/org/jetbrains/skiko/OpenGLLibrary.native.kt
-deleted file mode 100644
---- a/skiko/src/nativeMain/kotlin/org/jetbrains/skiko/OpenGLLibrary.native.kt
-+++ /dev/null
-@@ -1,13 +0,0 @@
--package org.jetbrains.skiko
--
--internal actual fun loadOpenGLLibrary() {
--    when (hostOs) {
--        // It is deprecated. See https://developer.apple.com/documentation/opengles
--        OS.Ios -> throw RenderException("OpenGL on iOS isn't supported")
--        // Do nothing as we don't know for sure which OS supports OpenGL.
--        // If there is support, we assume that it is already linked.
--        // If there is no support, there will be a native crash
--        // (to throw a RenderException we need to investigate case by case)
--        else -> Unit
--    }
--}
 \ No newline at end of file
 diff --git a/skiko/src/nativeMain/kotlin/org/jetbrains/skiko/Resources.native.kt b/skiko/src/nativeMain/kotlin/org/jetbrains/skiko/Resources.native.kt
 deleted file mode 100644
+index 2b587ac..0000000
 --- a/skiko/src/nativeMain/kotlin/org/jetbrains/skiko/Resources.native.kt
 +++ /dev/null
 @@ -1,47 +0,0 @@
@@ -14170,6 +14087,7 @@ deleted file mode 100644
 -}
 diff --git a/skiko/src/nativeTest/cpp/TestHelpers.cc b/skiko/src/nativeTest/cpp/TestHelpers.cc
 new file mode 100644
+index 0000000..6766b66
 --- /dev/null
 +++ b/skiko/src/nativeTest/cpp/TestHelpers.cc
 @@ -0,0 +1,183 @@
@@ -14358,6 +14276,7 @@ new file mode 100644
 +#endif // SKIKO_TEST_GL_INCLUDED
 diff --git a/skiko/src/uikitMain/kotlin/org/jetbrains/skiko/NativeLibraries.uikit.kt b/skiko/src/uikitMain/kotlin/org/jetbrains/skiko/NativeLibraries.uikit.kt
 new file mode 100644
+index 0000000..cbf7806
 --- /dev/null
 +++ b/skiko/src/uikitMain/kotlin/org/jetbrains/skiko/NativeLibraries.uikit.kt
 @@ -0,0 +1,7 @@
@@ -14370,6 +14289,7 @@ new file mode 100644
 +}
 diff --git a/skiko/src/windowsTest/kotlin/org/jetbrains/skiko/SkiaLayerWindowsTest.kt b/skiko/src/windowsTest/kotlin/org/jetbrains/skiko/SkiaLayerWindowsTest.kt
 new file mode 100644
+index 0000000..76b9f4f
 --- /dev/null
 +++ b/skiko/src/windowsTest/kotlin/org/jetbrains/skiko/SkiaLayerWindowsTest.kt
 @@ -0,0 +1,646 @@
@@ -15020,6 +14940,7 @@ new file mode 100644
 +    }
 +}
 diff --git a/skiko/test-utils/build.gradle.kts b/skiko/test-utils/build.gradle.kts
+index d201639..f6b5ad5 100644
 --- a/skiko/test-utils/build.gradle.kts
 +++ b/skiko/test-utils/build.gradle.kts
 @@ -1,7 +1,5 @@
@@ -15106,10 +15027,10 @@ diff --git a/skiko/test-utils/build.gradle.kts b/skiko/test-utils/build.gradle.k
 -    }
 -    if (supportNativeIosX64) {
 -        iosX64()
-     }
+-    }
 -    if (supportNativeTvosArm64) {
 -        tvosArm64()
--    }
+     }
 -    if (supportNativeTvosSimulatorArm64) {
 -        tvosSimulatorArm64()
 +    if (supportNativeLinuxArm64) {
@@ -15135,22 +15056,33 @@ diff --git a/skiko/test-utils/build.gradle.kts b/skiko/test-utils/build.gradle.k
  
      sourceSets.commonMain.dependencies {
          implementation(kotlin("stdlib"))
-@@ -110,11 +91,8 @@ kotlin {
+@@ -110,22 +91,8 @@ kotlin {
          implementation(libs.coroutines.core)
      }
  
--    if (supportAwt) {
+-    if (supportAwt || supportAndroid) {
 -        sourceSets.jvmMain.dependencies {
 -            implementation(kotlin("test-junit"))
 -        }
 -    }
 +    // Rachel core build excludes Android configuration.
-+
+ 
+-    if (supportAndroid) {
+-        sourceSets.named("androidMain") {
+-            if (supportAwt) {
+-                dependsOn(sourceSets.getByName("jvmMain"))
+-            }
+-            dependencies {
+-                api(libs.androidx.test.runner)
+-            }
+-        }
+-    }
  }
  
  tasks.withType<KotlinNativeCompile>().configureEach {
 diff --git a/skiko/test-utils/src/macosMain/kotlin/org/jetbrains/skiko/resourcePath.kt b/skiko/test-utils/src/macosMain/kotlin/org/jetbrains/skiko/resourcePath.kt
 new file mode 100644
+index 0000000..f6fbc5e
 --- /dev/null
 +++ b/skiko/test-utils/src/macosMain/kotlin/org/jetbrains/skiko/resourcePath.kt
 @@ -0,0 +1,14 @@
@@ -15170,6 +15102,7 @@ new file mode 100644
 +}
 diff --git a/skiko/test-utils/src/windowsMain/kotlin/org/jetbrains/skiko/resourcePath.kt b/skiko/test-utils/src/windowsMain/kotlin/org/jetbrains/skiko/resourcePath.kt
 new file mode 100644
+index 0000000..92a6ea3
 --- /dev/null
 +++ b/skiko/test-utils/src/windowsMain/kotlin/org/jetbrains/skiko/resourcePath.kt
 @@ -0,0 +1,5 @@

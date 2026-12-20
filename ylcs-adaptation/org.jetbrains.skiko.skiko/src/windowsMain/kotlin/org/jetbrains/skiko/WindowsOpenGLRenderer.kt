@@ -4,6 +4,8 @@ package org.jetbrains.skiko
 
 import kotlinx.cinterop.*
 import org.jetbrains.skia.*
+import org.jetbrains.skia.gpu.ganesh.flushAndSubmit
+import org.jetbrains.skia.gpu.ganesh.makeFromBackendRenderTarget
 import platform.opengl32.GL_RENDERER
 import platform.opengl32.glFlush
 import platform.opengl32.glGetString

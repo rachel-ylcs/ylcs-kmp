@@ -1,5 +1,6 @@
 diff --git a/include/SDL3/SDL_racheldrop.h b/include/SDL3/SDL_racheldrop.h
 new file mode 100644
+index 0000000..c1df4d1
 --- /dev/null
 +++ b/include/SDL3/SDL_racheldrop.h
 @@ -0,0 +1,58 @@
@@ -63,9 +64,10 @@ new file mode 100644
 +#endif
 diff --git a/include/SDL3/SDL_rachelwindow.h b/include/SDL3/SDL_rachelwindow.h
 new file mode 100644
+index 0000000..f0b1b40
 --- /dev/null
 +++ b/include/SDL3/SDL_rachelwindow.h
-@@ -0,0 +1,47 @@
+@@ -0,0 +1,46 @@
 +/*
 +  Simple DirectMedia Layer
 +  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
@@ -94,7 +96,6 @@ new file mode 100644
 +#include "SDL_properties.h"
 +#include "SDL_begin_code.h"
 +
-+#define RACHEL_SDL_MOUSE_PASSTHROUGH "rachel.window.mouse_passthrough"
 +#define RACHEL_SDL_MAXIMIZE_BUTTON_BOUNDS "rachel.window.maximize_button_bounds"
 +
 +#ifdef __cplusplus
@@ -108,92 +109,55 @@ new file mode 100644
 +
 +static inline bool RachelSDL_WindowMousePassthrough(SDL_Window *window)
 +{
-+    return SDL_GetBooleanProperty(SDL_GetWindowProperties(window), RACHEL_SDL_MOUSE_PASSTHROUGH, false);
++    return (SDL_GetWindowFlags(window) & SDL_WINDOW_MOUSE_PASSTHROUGH) != 0;
 +}
 +
 +#include "SDL_close_code.h"
 +#endif
 diff --git a/src/events/SDL_dropevents.c b/src/events/SDL_dropevents.c
+index 9a93f9c..3c43799 100644
 --- a/src/events/SDL_dropevents.c
 +++ b/src/events/SDL_dropevents.c
-@@ -111,5 +111,6 @@
-
+@@ -111,5 +111,6 @@ bool SDL_SendDropText(SDL_Window *window, const char *text)
+ 
  bool SDL_SendDropComplete(SDL_Window *window)
  {
 +    RachelSDL_EndDrop(window);
      return SDL_SendDrop(window, SDL_EVENT_DROP_COMPLETE, NULL, NULL, 0, 0);
  }
 diff --git a/src/events/SDL_dropevents_c.h b/src/events/SDL_dropevents_c.h
+index dc987db..5b9c8be 100644
 --- a/src/events/SDL_dropevents_c.h
 +++ b/src/events/SDL_dropevents_c.h
 @@ -23,6 +23,8 @@
  #ifndef SDL_dropevents_c_h_
  #define SDL_dropevents_c_h_
-
+ 
 +#include <SDL3/SDL_racheldrop.h>
 +
  extern bool SDL_SendDropFile(SDL_Window *window, const char *source, const char *file);
  extern bool SDL_SendDropPosition(SDL_Window *window, float x, float y);
  extern bool SDL_SendDropText(SDL_Window *window, const char *text);
 diff --git a/src/video/SDL_video.c b/src/video/SDL_video.c
+index 1177aa3..0bdb883 100644
 --- a/src/video/SDL_video.c
 +++ b/src/video/SDL_video.c
 @@ -24,6 +24,7 @@
  // The high-level video driver subsystem
-
+ 
  #include "SDL_sysvideo.h"
 +#include <SDL3/SDL_rachelwindow.h>
  #include "SDL_clipboard_c.h"
  #include "SDL_egl_c.h"
  #include "SDL_surface_c.h"
-@@ -6170,6 +6171,87 @@
+@@ -6360,6 +6361,47 @@ bool SDL_SetWindowHitTest(SDL_Window *window, SDL_HitTest callback, void *callba
      return _this->SetWindowHitTest(window, callback != NULL);
  }
-
-+
-+#ifdef SDL_VIDEO_DRIVER_WINDOWS
-+extern bool WIN_RachelMousePassthrough(SDL_VideoDevice *_this, SDL_Window *window, bool enabled);
-+#endif
-+#ifdef SDL_VIDEO_DRIVER_COCOA
-+extern bool Cocoa_RachelMousePassthrough(SDL_VideoDevice *_this, SDL_Window *window, bool enabled);
-+#endif
-+#ifdef SDL_VIDEO_DRIVER_X11
-+extern bool X11_RachelMousePassthrough(SDL_VideoDevice *_this, SDL_Window *window, bool enabled);
-+#endif
-+#ifdef SDL_VIDEO_DRIVER_WAYLAND
-+extern bool Wayland_RachelMousePassthrough(SDL_VideoDevice *_this, SDL_Window *window, bool enabled);
-+#endif
+ 
 +
 +bool SDLCALL RachelSDL_SetWindowMousePassthrough(SDL_Window *window, bool enabled)
 +{
-+    CHECK_WINDOW_MAGIC(window, false);
-+    if (enabled && !(window->flags & SDL_WINDOW_BORDERLESS)) {
-+        return SDL_SetError("Mouse passthrough requires a borderless window");
-+    }
-+    const bool previous = RachelSDL_WindowMousePassthrough(window);
-+    if (previous == enabled) return true;
-+    SDL_PropertiesID props = SDL_GetWindowProperties(window);
-+    if (!SDL_SetBooleanProperty(props, RACHEL_SDL_MOUSE_PASSTHROUGH, enabled)) return false;
-+    bool result = false;
-+#ifdef SDL_VIDEO_DRIVER_WINDOWS
-+    if (SDL_strcmp(_this->name, "windows") == 0) result = WIN_RachelMousePassthrough(_this, window, enabled);
-+    else
-+#endif
-+#ifdef SDL_VIDEO_DRIVER_COCOA
-+    if (SDL_strcmp(_this->name, "cocoa") == 0) result = Cocoa_RachelMousePassthrough(_this, window, enabled);
-+    else
-+#endif
-+#ifdef SDL_VIDEO_DRIVER_X11
-+    if (SDL_strcmp(_this->name, "x11") == 0) result = X11_RachelMousePassthrough(_this, window, enabled);
-+    else
-+#endif
-+#ifdef SDL_VIDEO_DRIVER_WAYLAND
-+    if (SDL_strcmp(_this->name, "wayland") == 0) result = Wayland_RachelMousePassthrough(_this, window, enabled);
-+    else
-+#endif
-+    result = SDL_Unsupported();
-+    if (!result) SDL_SetBooleanProperty(props, RACHEL_SDL_MOUSE_PASSTHROUGH, previous);
-+    return result;
++    return SDL_SetWindowMousePassthrough(window, enabled);
 +}
 +
 +/* Rachel extension: start moving only after the application accepts a pointer gesture. */
@@ -234,129 +198,12 @@ diff --git a/src/video/SDL_video.c b/src/video/SDL_video.c
  bool SDL_SetWindowShape(SDL_Window *window, SDL_Surface *shape)
  {
      SDL_PropertiesID props;
-diff --git a/src/video/cocoa/SDL_cocoashape.m b/src/video/cocoa/SDL_cocoashape.m
---- a/src/video/cocoa/SDL_cocoashape.m
-+++ b/src/video/cocoa/SDL_cocoashape.m
-@@ -19,6 +19,7 @@
-   3. This notice may not be removed or altered from any source distribution.
- */
- #include "SDL_internal.h"
-+#include <SDL3/SDL_rachelwindow.h>
-
- #ifdef SDL_VIDEO_DRIVER_COCOA
-
-@@ -31,6 +32,10 @@
-     SDL_CocoaWindowData *data = (__bridge SDL_CocoaWindowData *)window->internal;
-     BOOL ignoresMouseEvents = NO;
-
-+    if (RachelSDL_WindowMousePassthrough(window)) {
-+        data.nswindow.ignoresMouseEvents = YES;
-+        return true;
-+    }
-     if (shape) {
-         SDL_FPoint point;
-         SDL_GetGlobalMouseState(&point.x, &point.y);
-diff --git a/src/video/cocoa/SDL_cocoawindow.m b/src/video/cocoa/SDL_cocoawindow.m
---- a/src/video/cocoa/SDL_cocoawindow.m
-+++ b/src/video/cocoa/SDL_cocoawindow.m
-@@ -19,6 +19,7 @@
-   3. This notice may not be removed or altered from any source distribution.
- */
- #include "SDL_internal.h"
-+#include <SDL3/SDL_rachelwindow.h>
-
- #ifdef SDL_VIDEO_DRIVER_COCOA
-
-@@ -163,13 +164,7 @@
-
- - (NSDragOperation)draggingEntered:(id<NSDraggingInfo>)sender
- {
--    if (([sender draggingSourceOperationMask] & NSDragOperationGeneric) == NSDragOperationGeneric) {
--        return NSDragOperationGeneric;
--    } else if (([sender draggingSourceOperationMask] & NSDragOperationCopy) == NSDragOperationCopy) {
--        return NSDragOperationCopy;
--    }
--
--    return NSDragOperationNone; // no idea what to do with this, reject it.
-+    return [self draggingUpdated:sender];
- }
-
- - (void)draggingExited:(id<NSDraggingInfo>)sender
-@@ -180,29 +175,29 @@
-
- - (NSDragOperation)draggingUpdated:(id<NSDraggingInfo>)sender
- {
--    if (([sender draggingSourceOperationMask] & NSDragOperationGeneric) == NSDragOperationGeneric) {
--        SDL_Window *sdlwindow = [self findSDLWindow];
--        NSPoint point = [sender draggingLocation];
--        float x, y;
--        x = point.x;
--        y = (sdlwindow->h - point.y);
--        SDL_SendDropPosition(sdlwindow, x, y);
--        return NSDragOperationGeneric;
--    } else if (([sender draggingSourceOperationMask] & NSDragOperationCopy) == NSDragOperationCopy) {
--        SDL_Window *sdlwindow = [self findSDLWindow];
--        NSPoint point = [sender draggingLocation];
--        float x, y;
--        x = point.x;
--        y = (sdlwindow->h - point.y);
--        SDL_SendDropPosition(sdlwindow, x, y);
--        return NSDragOperationCopy;
--    }
--
--    return NSDragOperationNone; // no idea what to do with this, reject it.
-+    SDL_Window *window = [self findSDLWindow];
-+    if (!window) return NSDragOperationNone;
-+    NSPasteboard *pasteboard = [sender draggingPasteboard];
-+    Uint32 types = 0;
-+    if ([pasteboard availableTypeFromArray:@[NSFilenamesPboardType]]) types |= RACHEL_SDL_DROP_FILE;
-+    if ([pasteboard availableTypeFromArray:@[NSPasteboardTypeString]]) types |= RACHEL_SDL_DROP_TEXT;
-+    NSPoint point = [sender draggingLocation];
-+    float x = point.x, y = window->h - point.y;
-+    SDL_SendDropPosition(window, x, y);
-+    Uint32 accepted = RachelSDL_QueryDrop(window, types, x, y);
-+    if (!accepted) return NSDragOperationNone;
-+    NSDragOperation mask = [sender draggingSourceOperationMask];
-+    if (mask & NSDragOperationCopy) return NSDragOperationCopy;
-+    if (mask & NSDragOperationGeneric) return NSDragOperationGeneric;
-+    return NSDragOperationNone;
- }
-
- - (BOOL)performDragOperation:(id<NSDraggingInfo>)sender
- {
-+    if ([self draggingUpdated:sender] == NSDragOperationNone) {
-+        SDL_SendDropComplete([self findSDLWindow]);
-+        return NO;
-+    }
-     SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
-                  ". [SDL] In performDragOperation, draggingSourceOperationMask %lx, "
-                  "expected Generic %lx, others Copy %lx, Link %lx, Private %lx, Move %lx, Delete %lx\n",
-@@ -223,7 +218,8 @@
-     }
-     @autoreleasepool {
-         NSPasteboard *pasteboard = [sender draggingPasteboard];
--        NSString *desiredType = [pasteboard availableTypeFromArray:@[ NSFilenamesPboardType, NSPasteboardTypeString ]];
-+        Uint32 accepted = RachelSDL_AcceptedDrop([self findSDLWindow]);
-+        NSString *desiredType = [pasteboard availableTypeFromArray:accepted == RACHEL_SDL_DROP_FILE ? @[NSFilenamesPboardType] : @[NSPasteboardTypeString]];
-         SDL_Window *sdlwindow = [self findSDLWindow];
-         NSData *pboardData;
-         id pboardPlist;
-@@ -1057,6 +1053,10 @@
-     SDL_Surface *shape = (SDL_Surface *)SDL_GetPointerProperty(SDL_GetWindowProperties(window), SDL_PROP_WINDOW_SHAPE_POINTER, NULL);
-     BOOL ignoresMouseEvents = NO;
-
-+    if (RachelSDL_WindowMousePassthrough(window)) {
-+        _data.nswindow.ignoresMouseEvents = YES;
-+        return;
-+    }
-     if (shape) {
-         NSPoint point = [theEvent locationInWindow];
-         NSRect windowRect = [[_data.nswindow contentView] frame];
 diff --git a/src/video/cocoa/SDL_rachelwindow.m b/src/video/cocoa/SDL_rachelwindow.m
 new file mode 100644
+index 0000000..00d87a3
 --- /dev/null
 +++ b/src/video/cocoa/SDL_rachelwindow.m
-@@ -0,0 +1,64 @@
+@@ -0,0 +1,50 @@
 +/*
 +  Simple DirectMedia Layer
 +  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
@@ -384,20 +231,6 @@ new file mode 100644
 +#include "SDL_cocoavideo.h"
 +#include "SDL_cocoashape.h"
 +
-+bool Cocoa_RachelMousePassthrough(SDL_VideoDevice *_this, SDL_Window *window, bool enabled);
-+bool Cocoa_RachelMousePassthrough(SDL_VideoDevice *_this, SDL_Window *window, bool enabled)
-+{
-+    @autoreleasepool {
-+        SDL_CocoaWindowData *data = (__bridge SDL_CocoaWindowData *)window->internal;
-+        if (enabled) data.nswindow.ignoresMouseEvents = YES;
-+        else {
-+            SDL_Surface *shape = (SDL_Surface *)SDL_GetPointerProperty(SDL_GetWindowProperties(window), SDL_PROP_WINDOW_SHAPE_POINTER, NULL);
-+            return Cocoa_UpdateWindowShape(_this, window, shape);
-+        }
-+    }
-+    return true;
-+}
-+
 +bool Cocoa_RachelStartWindowDrag(SDL_VideoDevice *_this, SDL_Window *window);
 +bool Cocoa_RachelStartWindowDrag(SDL_VideoDevice *_this, SDL_Window *window)
 +{
@@ -423,9 +256,10 @@ new file mode 100644
 +#endif
 diff --git a/src/video/wayland/SDL_rachelwindow.c b/src/video/wayland/SDL_rachelwindow.c
 new file mode 100644
+index 0000000..cc8dff9
 --- /dev/null
 +++ b/src/video/wayland/SDL_rachelwindow.c
-@@ -0,0 +1,70 @@
+@@ -0,0 +1,53 @@
 +/*
 +  Simple DirectMedia Layer
 +  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
@@ -458,23 +292,6 @@ new file mode 100644
 +#include <libdecor.h>
 +#endif
 +
-+bool Wayland_RachelMousePassthrough(SDL_VideoDevice *_this, SDL_Window *window, bool enabled);
-+bool Wayland_RachelMousePassthrough(SDL_VideoDevice *_this, SDL_Window *window, bool enabled)
-+{
-+    SDL_VideoData *video = _this->internal;
-+    SDL_WindowData *data = window->internal;
-+    struct wl_region *region = NULL;
-+    if (enabled) {
-+        region = wl_compositor_create_region(video->compositor);
-+        if (!region) return SDL_OutOfMemory();
-+    }
-+    wl_surface_set_input_region(data->surface, region);
-+    if (region) wl_region_destroy(region);
-+    wl_surface_commit(data->surface);
-+    WAYLAND_wl_display_flush(video->display);
-+    return true;
-+}
-+
 +bool Wayland_RachelStartWindowDrag(SDL_VideoDevice *_this, SDL_Window *window);
 +bool Wayland_RachelStartWindowDrag(SDL_VideoDevice *_this, SDL_Window *window)
 +{
@@ -496,75 +313,85 @@ new file mode 100644
 +    return true;
 +}
 +#endif
-diff --git a/src/video/wayland/SDL_waylandevents.c b/src/video/wayland/SDL_waylandevents.c
---- a/src/video/wayland/SDL_waylandevents.c
-+++ b/src/video/wayland/SDL_waylandevents.c
-@@ -2755,12 +2755,41 @@
+diff --git a/src/video/wayland/SDL_waylanddatamanager.c b/src/video/wayland/SDL_waylanddatamanager.c
+index 0851225..691ff6a 100644
+--- a/src/video/wayland/SDL_waylanddatamanager.c
++++ b/src/video/wayland/SDL_waylanddatamanager.c
+@@ -20,6 +20,7 @@
+ */
+ 
+ #include "SDL_internal.h"
++#include <SDL3/SDL_racheldrop.h>
+ 
+ #ifdef SDL_VIDEO_DRIVER_WAYLAND
+ 
+@@ -795,6 +796,38 @@ static void data_device_handle_data_offer(void *data, struct wl_data_device *wl_
      }
  }
-
-+/* Rachel: negotiate without reading the offered data before the user drops it. */
-+static void Wayland_RachelDropTarget(SDL_WaylandDataDevice *device, float x, float y)
+ 
++static void Wayland_RachelDropTarget(Wayland_DataDevice *device, float x, float y)
 +{
-+    const char *file = NULL, *text = NULL;
++    Wayland_DataOffer *offer = device->drag_offer;
++    const char *file = NULL;
++    const char *text = NULL;
 +#ifdef SDL_USE_LIBDBUS
-+    if (Wayland_data_offer_has_mime(device->drag_offer, FILE_PORTAL_MIME)) file = FILE_PORTAL_MIME;
++    if (MIMEDataListHasType(&offer->mimes, FILE_PORTAL_MIME)) {
++        file = FILE_PORTAL_MIME;
++    }
 +#endif
-+    if (Wayland_data_offer_has_mime(device->drag_offer, FILE_MIME)) file = FILE_MIME;
++    if (!file && MIMEDataListHasType(&offer->mimes, FILE_MIME)) {
++        file = FILE_MIME;
++    }
 +    size_t count = 0;
 +    const char *const *mimes = Wayland_GetTextMimeTypes(SDL_GetVideoDevice(), &count);
 +    for (size_t i = 0; i < count; ++i) {
-+        if (Wayland_data_offer_has_mime(device->drag_offer, mimes[i])) {
++        if (MIMEDataListHasType(&offer->mimes, mimes[i])) {
 +            text = mimes[i];
 +            break;
 +        }
 +    }
-+    Uint32 types = (file ? RACHEL_SDL_DROP_FILE : 0) | (text ? RACHEL_SDL_DROP_TEXT : 0);
-+    Uint32 accepted = RachelSDL_QueryDrop(device->dnd_window, types, x, y);
++    const Uint32 types = (file ? RACHEL_SDL_DROP_FILE : 0) | (text ? RACHEL_SDL_DROP_TEXT : 0);
++    const Uint32 accepted = RachelSDL_QueryDrop(device->dnd_window, types, x, y);
 +    device->has_mime_file = accepted == RACHEL_SDL_DROP_FILE;
-+    device->has_mime_text = accepted == RACHEL_SDL_DROP_TEXT;
-+    device->mime_type = device->has_mime_file ? file : device->has_mime_text ? text : NULL;
-+    wl_data_offer_accept(device->drag_offer->offer, device->drag_serial, device->mime_type);
-+    if (wl_data_offer_get_version(device->drag_offer->offer) >= WL_DATA_OFFER_SET_ACTIONS_SINCE_VERSION) {
-+        uint32_t action = accepted ? WL_DATA_DEVICE_MANAGER_DND_ACTION_COPY : WL_DATA_DEVICE_MANAGER_DND_ACTION_NONE;
-+        wl_data_offer_set_actions(device->drag_offer->offer, action, action);
++    device->text_mime_type = accepted == RACHEL_SDL_DROP_TEXT ? text : NULL;
++    wl_data_offer_accept(offer->offer, device->drag_serial, device->has_mime_file ? file : device->text_mime_type);
++    if (wl_data_offer_get_version(offer->offer) >= WL_DATA_OFFER_SET_ACTIONS_SINCE_VERSION) {
++        const uint32_t action = accepted ? WL_DATA_DEVICE_MANAGER_DND_ACTION_COPY : WL_DATA_DEVICE_MANAGER_DND_ACTION_NONE;
++        wl_data_offer_set_actions(offer->offer, action, action);
 +    }
 +}
 +
  static void data_device_handle_enter(void *data, struct wl_data_device *wl_data_device,
                                       uint32_t serial, struct wl_surface *surface,
                                       wl_fixed_t x, wl_fixed_t y, struct wl_data_offer *id)
- {
-     SDL_WaylandDataDevice *data_device = data;
-     SDL_WindowData *window = surface ? Wayland_GetWindowDataForOwnedSurface(surface) : NULL;
-+    data_device->dnd_window = NULL;
-     data_device->has_mime_file = false;
-     data_device->has_mime_text = false;
-
-@@ -2777,13 +2806,11 @@
-         if (Wayland_data_offer_has_mime(data_device->drag_offer, FILE_PORTAL_MIME)) {
-             data_device->has_mime_file = true;
-             data_device->mime_type = FILE_PORTAL_MIME;
+@@ -812,35 +845,6 @@ static void data_device_handle_enter(void *data, struct wl_data_device *wl_data_
+     }
+ 
+     if (data_device->drag_offer && window && window->accepts_drag_and_drop) {
+-#ifdef SDL_USE_LIBDBUS
+-        if (MIMEDataListHasType(&data_device->drag_offer->mimes, FILE_PORTAL_MIME)) {
+-            data_device->has_mime_file = true;
 -            wl_data_offer_accept(id, serial, FILE_PORTAL_MIME);
-         }
- #endif
-         if (Wayland_data_offer_has_mime(data_device->drag_offer, FILE_MIME)) {
-             data_device->has_mime_file = true;
-             data_device->mime_type = FILE_MIME;
+-        }
+-#endif
+-        if (MIMEDataListHasType(&data_device->drag_offer->mimes, FILE_MIME)) {
+-            data_device->has_mime_file = true;
 -            wl_data_offer_accept(id, serial, FILE_MIME);
-         }
-
-         size_t mime_count = 0;
-@@ -2792,22 +2819,17 @@
-             if (Wayland_data_offer_has_mime(data_device->drag_offer, text_mime_types[i])) {
-                 data_device->has_mime_text = true;
-                 data_device->mime_type = text_mime_types[i];
--                wl_data_offer_accept(id, serial, text_mime_types[i]);
-                 break;
-             }
-         }
-
-         if (data_device->has_mime_file || data_device->has_mime_text) {
+-        }
+-
+-        if (!data_device->has_mime_file) {
+-            size_t mime_count = 0;
+-            const char *const *text_mime_types = Wayland_GetTextMimeTypes(SDL_GetVideoDevice(), &mime_count);
+-            for (size_t i = 0; i < mime_count; ++i) {
+-                if (MIMEDataListHasType(&data_device->drag_offer->mimes, text_mime_types[i])) {
+-                    data_device->text_mime_type = text_mime_types[i];
+-                    wl_data_offer_accept(id, serial, text_mime_types[i]);
+-                    break;
+-                }
+-            }
+-        }
+-
+-        if (data_device->has_mime_file || data_device->text_mime_type) {
 -            // SDL only supports "copy" style drag and drop
 -            if (wl_data_offer_get_version(data_device->drag_offer->offer) >= WL_DATA_OFFER_SET_ACTIONS_SINCE_VERSION) {
 -                wl_data_offer_set_actions(data_device->drag_offer->offer, WL_DATA_DEVICE_MANAGER_DND_ACTION_COPY, WL_DATA_DEVICE_MANAGER_DND_ACTION_COPY);
@@ -572,63 +399,104 @@ diff --git a/src/video/wayland/SDL_waylandevents.c b/src/video/wayland/SDL_wayla
 -
              // Set the destination window and send the initial position.
              data_device->dnd_window = window->sdlwindow;
-             const float dx = (float)(wl_fixed_to_double(x) * data_device->dnd_window->internal->pointer_scale.x);
-             const float dy = (float)(wl_fixed_to_double(y) * data_device->dnd_window->internal->pointer_scale.y);
-             SDL_SendDropPosition(data_device->dnd_window, dx, dy);
-+            Wayland_RachelDropTarget(data_device, dx, dy);
+             data_device->dnd_surface = surface;
+@@ -856,22 +860,12 @@ static void data_device_handle_enter(void *data, struct wl_data_device *wl_data_
+             dx *= window->pointer_scale.x;
+             dy *= window->pointer_scale.y;
+ 
++            Wayland_RachelDropTarget(data_device, (float)dx, (float)dy);
+             SDL_SendDropPosition(data_device->dnd_window, (float)dx, (float)dy);
              SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
                           ". In wl_data_device_listener . data_device_handle_enter on data_offer 0x%08x at %d x %d into window %d for serial %d",
                           WAYLAND_wl_proxy_get_id((struct wl_proxy *)id),
-@@ -2864,6 +2886,7 @@
-                      ". In wl_data_device_listener . data_device_handle_leave on data_offer 0x%08x for serial %d",
-                      -1, -1);
-     }
-+    data_device->dnd_window = NULL;
-     data_device->has_mime_file = false;
-     data_device->has_mime_text = false;
- }
-@@ -2873,7 +2896,7 @@
+                          wl_fixed_to_int(x), wl_fixed_to_int(y), SDL_GetWindowID(data_device->dnd_window), serial);
+-        } else {
+-            // Decline the offer.
+-            wl_data_offer_accept(id, serial, NULL);
+-            if (wl_data_offer_get_version(data_device->drag_offer->offer) >= WL_DATA_OFFER_SET_ACTIONS_SINCE_VERSION) {
+-                wl_data_offer_set_actions(data_device->drag_offer->offer, WL_DATA_DEVICE_MANAGER_DND_ACTION_NONE, WL_DATA_DEVICE_MANAGER_DND_ACTION_NONE);
+-            }
+-
+-            SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
+-                         ". In wl_data_device_listener . data_device_handle_enter on data_offer 0x%08x at %d x %d for serial %d",
+-                         WAYLAND_wl_proxy_get_id((struct wl_proxy *)id), wl_fixed_to_int(x), wl_fixed_to_int(y), serial);
+-        }
+     } else {
+         data_device->dnd_window = NULL;
+         data_device->dnd_surface = NULL;
+@@ -922,7 +916,7 @@ static void data_device_handle_motion(void *data, struct wl_data_device *wl_data
  {
-     SDL_WaylandDataDevice *data_device = data;
-
--    if (data_device->drag_offer && data_device->dnd_window && (data_device->has_mime_file || data_device->has_mime_text)) {
+     Wayland_DataDevice *data_device = data;
+ 
+-    if (data_device->drag_offer && data_device->dnd_window && (data_device->has_mime_file || data_device->text_mime_type)) {
 +    if (data_device->drag_offer && data_device->dnd_window) {
-         const float dx = (float)(wl_fixed_to_double(x) * data_device->dnd_window->internal->pointer_scale.x);
-         const float dy = (float)(wl_fixed_to_double(y) * data_device->dnd_window->internal->pointer_scale.y);
-
-@@ -2882,6 +2905,7 @@
+         SDL_WindowData *window_data = data_device->dnd_window->internal;
+         double dx = wl_fixed_to_double(x);
+         double dy = wl_fixed_to_double(y);
+@@ -940,6 +934,7 @@ static void data_device_handle_motion(void *data, struct wl_data_device *wl_data
+          *      Any future implementation should cache the filenames, as otherwise this could
           *      hammer the DBus interface hundreds or even thousands of times per second.
           */
-         SDL_SendDropPosition(data_device->dnd_window, dx, dy);
-+        Wayland_RachelDropTarget(data_device, dx, dy);
++        Wayland_RachelDropTarget(data_device, (float)dx, (float)dy);
+         SDL_SendDropPosition(data_device->dnd_window, (float)dx, (float)dy);
          SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
                       ". In wl_data_device_listener . data_device_handle_motion on data_offer 0x%08x at %d x %d in window %d serial %d",
-                      WAYLAND_wl_proxy_get_id((struct wl_proxy *)data_device->drag_offer->offer),
-@@ -2897,6 +2921,10 @@
- static void data_device_handle_drop(void *data, struct wl_data_device *wl_data_device)
- {
-     SDL_WaylandDataDevice *data_device = data;
-+    if (data_device->drag_offer && data_device->dnd_window) {
-+        SDL_PropertiesID props = SDL_GetWindowProperties(data_device->dnd_window);
-+        Wayland_RachelDropTarget(data_device, SDL_GetFloatProperty(props, "rachel.drop.x", 0), SDL_GetFloatProperty(props, "rachel.drop.y", 0));
-+    }
-
-     if (data_device->drag_offer && data_device->dnd_window && (data_device->has_mime_file || data_device->has_mime_text)) {
-         SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
-@@ -2907,7 +2935,7 @@
-         size_t length;
+@@ -973,7 +968,7 @@ static void drop_dispatch_handler(void *data)
          bool drop_handled = false;
+ 
  #ifdef SDL_USE_LIBDBUS
--        if (Wayland_data_offer_has_mime(data_device->drag_offer, FILE_PORTAL_MIME)) {
-+        if (data_device->has_mime_file && Wayland_data_offer_has_mime(data_device->drag_offer, FILE_PORTAL_MIME)) {
-             void *buffer = Wayland_data_offer_receive(data_device->drag_offer, FILE_PORTAL_MIME, &length, false);
+-        if (MIMEDataListHasType(&offer->mimes, FILE_PORTAL_MIME)) {
++        if (!drop->text_mime_type && MIMEDataListHasType(&offer->mimes, FILE_PORTAL_MIME)) {
+             void *buffer = ReceiveDataOffer(offer, FILE_PORTAL_MIME, &length);
              if (buffer) {
                  SDL_DBusContext *dbus = SDL_DBus_GetContext();
+@@ -998,7 +993,7 @@ static void drop_dispatch_handler(void *data)
+          * non-paths that are not visible to the application.
+          */
+         if (!drop_handled) {
+-            if (MIMEDataListHasType(&offer->mimes, FILE_MIME)) {
++            if (!drop->text_mime_type && MIMEDataListHasType(&offer->mimes, FILE_MIME)) {
+                 void *buffer = ReceiveDataOffer(offer, FILE_MIME, &length);
+                 if (buffer) {
+                     char *saveptr = NULL;
+@@ -1012,7 +1007,7 @@ static void drop_dispatch_handler(void *data)
+                     SDL_free(buffer);
+                     drop_handled = true;
+                 }
+-            } else if (MIMEDataListHasType(&offer->mimes, drop->text_mime_type)) {
++            } else if (drop->text_mime_type) {
+                 void *buffer = ReceiveDataOffer(offer, drop->text_mime_type, &length);
+                 if (buffer) {
+                     char *saveptr = NULL;
+@@ -1046,6 +1041,12 @@ static void data_device_handle_drop(void *data, struct wl_data_device *wl_data_d
+ {
+     Wayland_DataDevice *data_device = data;
+ 
++    if (data_device->drag_offer && data_device->dnd_window) {
++        SDL_PropertiesID props = SDL_GetWindowProperties(data_device->dnd_window);
++        Wayland_RachelDropTarget(data_device, SDL_GetFloatProperty(props, "rachel.drop.x", 0),
++                                 SDL_GetFloatProperty(props, "rachel.drop.y", 0));
++    }
++
+     if (data_device->drag_offer && data_device->dnd_window &&
+         (data_device->has_mime_file || data_device->text_mime_type)) {
+         SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
+@@ -1074,6 +1075,9 @@ static void data_device_handle_drop(void *data, struct wl_data_device *wl_data_d
+                      ". In wl_data_device_listener . data_device_handle_drop on data_offer 0x%08x serial %d",
+                      -1, -1);
+ 
++        if (data_device->dnd_window) {
++            SDL_SendDropComplete(data_device->dnd_window);
++        }
+         DestroyDataOffer(data_device->drag_offer);
+     }
+ 
 diff --git a/src/video/windows/SDL_rachelwindow.c b/src/video/windows/SDL_rachelwindow.c
 new file mode 100644
+index 0000000..a90e146
 --- /dev/null
 +++ b/src/video/windows/SDL_rachelwindow.c
-@@ -0,0 +1,66 @@
+@@ -0,0 +1,36 @@
 +/*
 +  Simple DirectMedia Layer
 +  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
@@ -655,36 +523,6 @@ new file mode 100644
 +#if defined(SDL_VIDEO_DRIVER_WINDOWS) && !defined(SDL_PLATFORM_XBOXONE) && !defined(SDL_PLATFORM_XBOXSERIES)
 +#include "SDL_windowsvideo.h"
 +
-+bool WIN_RachelMousePassthrough(SDL_VideoDevice *_this, SDL_Window *window, bool enabled);
-+bool WIN_RachelMousePassthrough(SDL_VideoDevice *_this, SDL_Window *window, bool enabled)
-+{
-+    HWND hwnd = window->internal->hwnd;
-+    if (enabled && (GetClassLongPtrW(hwnd, GCL_STYLE) & (CS_OWNDC | CS_CLASSDC))) {
-+        return SDL_SetError("Mouse passthrough requires a window class without CS_OWNDC or CS_CLASSDC");
-+    }
-+    SDL_PropertiesID props = SDL_GetWindowProperties(window);
-+    const LONG_PTR mask = WS_EX_LAYERED | WS_EX_TRANSPARENT;
-+    const LONG_PTR style = GetWindowLongPtrW(hwnd, GWL_EXSTYLE);
-+    const LONG_PTR original = enabled ? (style & mask) : (LONG_PTR)SDL_GetNumberProperty(props, "rachel.window.mouse.original_style", 0);
-+    if (enabled && !SDL_SetNumberProperty(props, "rachel.window.mouse.original_style", (Sint64)original)) return false;
-+    const LONG_PTR next = enabled ? (style | mask) : ((style & ~mask) | original);
-+    SetLastError(0);
-+    if (!SetWindowLongPtrW(hwnd, GWL_EXSTYLE, next) && GetLastError()) return WIN_SetError("SetWindowLongPtrW");
-+    if (enabled && !(style & WS_EX_LAYERED) && !SetLayeredWindowAttributes(hwnd, 0, 255, LWA_ALPHA)) {
-+        DWORD error = GetLastError();
-+        SetWindowLongPtrW(hwnd, GWL_EXSTYLE, style);
-+        SetLastError(error);
-+        return WIN_SetError("SetLayeredWindowAttributes");
-+    }
-+    if (!SetWindowPos(hwnd, NULL, 0, 0, 0, 0, SWP_FRAMECHANGED | SWP_NOSIZE | SWP_NOMOVE | SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_NOACTIVATE)) {
-+        DWORD error = GetLastError();
-+        SetWindowLongPtrW(hwnd, GWL_EXSTYLE, style);
-+        SetLastError(error);
-+        return WIN_SetError("SetWindowPos");
-+    }
-+    return true;
-+}
-+
 +bool WIN_RachelStartWindowDrag(SDL_VideoDevice *_this, SDL_Window *window);
 +bool WIN_RachelStartWindowDrag(SDL_VideoDevice *_this, SDL_Window *window)
 +{
@@ -695,13 +533,73 @@ new file mode 100644
 +    return true;
 +}
 +#endif
+diff --git a/src/video/windows/SDL_windowsevents.c b/src/video/windows/SDL_windowsevents.c
+index fa7eb4d..41c0c5f 100644
+--- a/src/video/windows/SDL_windowsevents.c
++++ b/src/video/windows/SDL_windowsevents.c
+@@ -23,6 +23,7 @@
+ #ifdef SDL_VIDEO_DRIVER_WINDOWS
+ 
+ #include "SDL_windowsvideo.h"
++#include <SDL3/SDL_rachelwindow.h>
+ #include "../../events/SDL_events_c.h"
+ #include "../../events/SDL_touch_c.h"
+ #include "../../events/scancodes_windows.h"
+@@ -1806,8 +1807,24 @@ LRESULT CALLBACK WIN_WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
+         break;
+ #endif // WM_INPUTLANGCHANGE
+ 
++    case WM_NCLBUTTONDBLCLK:
++    case WM_NCLBUTTONUP:
+     case WM_NCLBUTTONDOWN:
+     {
++        if (wParam == HTMAXBUTTON && (data->window->flags & SDL_WINDOW_BORDERLESS) &&
++            SDL_GetPointerProperty(SDL_GetWindowProperties(data->window), RACHEL_SDL_MAXIMIZE_BUTTON_BOUNDS, NULL)) {
++            // The custom control handles the click. SDL's mouse capture delivers a client release.
++            POINT point = { GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) };
++            if (ScreenToClient(hwnd, &point)) {
++                const Uint64 timestamp = WIN_GetEventTimestamp();
++                SDL_SendMouseMotion(timestamp, data->window, SDL_GLOBAL_MOUSE_ID, false, (float)point.x, (float)point.y);
++                SDL_SendMouseButton(timestamp, data->window, SDL_GLOBAL_MOUSE_ID, SDL_BUTTON_LEFT, msg != WM_NCLBUTTONUP);
++                return 0;
++            }
++        }
++        if (msg != WM_NCLBUTTONDOWN) {
++            break;
++        }
+         data->in_title_click = true;
+ 
+         // Fix for 500ms hang after user clicks on the title bar, but before moving mouse
+@@ -2441,6 +2458,21 @@ LRESULT CALLBACK WIN_WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
+             return HTTRANSPARENT;
+         }
+ 
++        if ((window->flags & (SDL_WINDOW_BORDERLESS | SDL_WINDOW_RESIZABLE | SDL_WINDOW_FULLSCREEN)) ==
++            (SDL_WINDOW_BORDERLESS | SDL_WINDOW_RESIZABLE) && !RachelSDL_WindowMousePassthrough(window)) {
++            const SDL_FRect *bounds = SDL_GetPointerProperty(SDL_GetWindowProperties(window), RACHEL_SDL_MAXIMIZE_BUTTON_BOUNDS, NULL);
++            if (bounds && WIN_IsWindows11OrGreater()) {
++                POINT point = { GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) };
++                if (ScreenToClient(hwnd, &point)) {
++                    // Win32 client coordinates and SDL's Windows window pixels share the same units.
++                    if (point.x >= bounds->x && point.x < bounds->x + bounds->w &&
++                        point.y >= bounds->y && point.y < bounds->y + bounds->h) {
++                        return HTMAXBUTTON;
++                    }
++                }
++            }
++        }
++
+         if (window->hit_test) {
+             POINT winpoint;
+             winpoint.x = GET_X_LPARAM(lParam);
 diff --git a/src/video/windows/SDL_windowswindow.c b/src/video/windows/SDL_windowswindow.c
+index 0fbb9b6..57d3a96 100644
 --- a/src/video/windows/SDL_windowswindow.c
 +++ b/src/video/windows/SDL_windowswindow.c
-@@ -1764,22 +1764,35 @@
+@@ -1930,22 +1930,35 @@ static STDMETHODIMP SDLDropTarget_QueryInterface(SDLDropTarget *target, REFIID r
      return E_NOINTERFACE;
  }
-
+ 
 +/* Rachel: negotiate the format and hit target before advertising COPY to OLE. */
 +static Uint32 WIN_RachelDropTypes(SDLDropTarget *target, IDataObject *data)
 +{
@@ -731,42 +629,42 @@ diff --git a/src/video/windows/SDL_windowswindow.c b/src/video/windows/SDL_windo
                                              POINTL pt, DWORD *pdwEffect)
  {
 -    SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
--                 ". In DragEnter at %ld, %ld", pt.x, pt.y);
+-                 ". In DragEnter at %" SDL_PRIdSLONG ", %" SDL_PRIdSLONG, pt.x, pt.y);
 -    *pdwEffect = DROPEFFECT_COPY;
 -    POINT pnt = { pt.x, pt.y };
 -    if (ScreenToClient(target->hwnd, &pnt)) {
 -        SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
--                     ". In DragEnter at %ld, %ld => window %u at %ld, %ld", pt.x, pt.y, target->window->id, pnt.x, pnt.y);
+-                     ". In DragEnter at %" SDL_PRIdSLONG ", %" SDL_PRIdSLONG " => window %u at %" SDL_PRIdSLONG ", %" SDL_PRIdSLONG, pt.x, pt.y, target->window->id, pnt.x, pnt.y);
 -        SDL_SendDropPosition(target->window, pnt.x, pnt.y);
 -    } else {
 -        SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
--                     ". In DragEnter at %ld, %ld => nil, nil", pt.x, pt.y);
+-                     ". In DragEnter at %" SDL_PRIdSLONG ", %" SDL_PRIdSLONG " => nil, nil", pt.x, pt.y);
 -    }
 +    *pdwEffect = WIN_RachelDropEffect(target, *pdwEffect, pt, WIN_RachelDropTypes(target, pDataObject));
      return S_OK;
  }
-
-@@ -1787,18 +1800,7 @@
+ 
+@@ -1953,18 +1966,7 @@ static STDMETHODIMP SDLDropTarget_DragOver(SDLDropTarget *target,
                                             DWORD grfKeyState,
                                             POINTL pt, DWORD *pdwEffect)
  {
 -    SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
--                 ". In DragOver at %ld, %ld", pt.x, pt.y);
+-                 ". In DragOver at %" SDL_PRIdSLONG ", %" SDL_PRIdSLONG, pt.x, pt.y);
 -    *pdwEffect = DROPEFFECT_COPY;
 -    POINT pnt = { pt.x, pt.y };
 -    if (ScreenToClient(target->hwnd, &pnt)) {
 -        SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
--                     ". In DragOver at %ld, %ld => window %u at %ld, %ld", pt.x, pt.y, target->window->id, pnt.x, pnt.y);
+-                     ". In DragOver at %" SDL_PRIdSLONG ", %" SDL_PRIdSLONG " => window %u at %" SDL_PRIdSLONG ", %" SDL_PRIdSLONG, pt.x, pt.y, target->window->id, pnt.x, pnt.y);
 -        SDL_SendDropPosition(target->window, pnt.x, pnt.y);
 -    } else {
 -        SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
--                     ". In DragOver at %ld, %ld => nil, nil", pt.x, pt.y);
+-                     ". In DragOver at %" SDL_PRIdSLONG ", %" SDL_PRIdSLONG " => nil, nil", pt.x, pt.y);
 -    }
 +    *pdwEffect = WIN_RachelDropEffect(target, *pdwEffect, pt, RachelSDL_DropTypes(target->window));
      return S_OK;
  }
-
-@@ -1814,15 +1816,11 @@
+ 
+@@ -1980,15 +1982,11 @@ static STDMETHODIMP SDLDropTarget_Drop(SDLDropTarget *target,
                                         IDataObject *pDataObject, DWORD grfKeyState,
                                         POINTL pt, DWORD *pdwEffect)
  {
@@ -774,20 +672,20 @@ diff --git a/src/video/windows/SDL_windowswindow.c b/src/video/windows/SDL_windo
 -    POINT pnt = { pt.x, pt.y };
 -    if (ScreenToClient(target->hwnd, &pnt)) {
 -        SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
--                     ". In Drop at %ld, %ld => window %u at %ld, %ld", pt.x, pt.y, target->window->id, pnt.x, pnt.y);
+-                     ". In Drop at %" SDL_PRIdSLONG ", %" SDL_PRIdSLONG " => window %u at %" SDL_PRIdSLONG ", %" SDL_PRIdSLONG, pt.x, pt.y, target->window->id, pnt.x, pnt.y);
 -        SDL_SendDropPosition(target->window, pnt.x, pnt.y);
 -    } else {
 -        SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
--                     ". In Drop at %ld, %ld => nil, nil", pt.x, pt.y);
+-                     ". In Drop at %" SDL_PRIdSLONG ", %" SDL_PRIdSLONG " => nil, nil", pt.x, pt.y);
 +    *pdwEffect = WIN_RachelDropEffect(target, *pdwEffect, pt, WIN_RachelDropTypes(target, pDataObject));
 +    const Uint32 accepted = RachelSDL_AcceptedDrop(target->window);
 +    if (*pdwEffect == DROPEFFECT_NONE) {
 +        SDL_SendDropComplete(target->window);
 +        return S_OK;
      }
-
+ 
      {
-@@ -1855,7 +1853,7 @@
+@@ -2021,7 +2019,7 @@ static STDMETHODIMP SDLDropTarget_Drop(SDLDropTarget *target,
          fetc.lindex = -1;
          fetc.tymed = TYMED_HGLOBAL;
          const char *format_mime = "text/uri-list";
@@ -796,7 +694,7 @@ diff --git a/src/video/windows/SDL_windowswindow.c b/src/video/windows/SDL_windo
              SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
                           ". In Drop File for QueryGetData, format %08x '%s', success",
                           fetc.cfFormat, format_mime);
-@@ -1903,7 +1901,7 @@
+@@ -2069,7 +2067,7 @@ static STDMETHODIMP SDLDropTarget_Drop(SDLDropTarget *target,
          fetc.lindex = -1;
          fetc.tymed = TYMED_HGLOBAL;
          const char *format_mime = "text/plain;charset=utf-8";
@@ -805,7 +703,7 @@ diff --git a/src/video/windows/SDL_windowswindow.c b/src/video/windows/SDL_windo
              SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
                           ". In Drop Text for QueryGetData, format %08x '%s', success",
                           fetc.cfFormat, format_mime);
-@@ -1949,7 +1947,7 @@
+@@ -2115,7 +2113,7 @@ static STDMETHODIMP SDLDropTarget_Drop(SDLDropTarget *target,
          fetc.lindex = -1;
          fetc.tymed = TYMED_HGLOBAL;
          const char *format_mime = "CF_UNICODETEXT";
@@ -814,7 +712,7 @@ diff --git a/src/video/windows/SDL_windowswindow.c b/src/video/windows/SDL_windo
              SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
                           ". In Drop Text for QueryGetData, format %08x '%s', success",
                           fetc.cfFormat, format_mime);
-@@ -2003,7 +2001,7 @@
+@@ -2169,7 +2167,7 @@ static STDMETHODIMP SDLDropTarget_Drop(SDLDropTarget *target,
          fetc.lindex = -1;
          fetc.tymed = TYMED_HGLOBAL;
          const char *format_mime = "CF_TEXT";
@@ -823,7 +721,7 @@ diff --git a/src/video/windows/SDL_windowswindow.c b/src/video/windows/SDL_windo
              SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
                           ". In Drop Text for QueryGetData, format %08x '%s', success",
                           fetc.cfFormat, format_mime);
-@@ -2049,7 +2047,7 @@
+@@ -2215,7 +2213,7 @@ static STDMETHODIMP SDLDropTarget_Drop(SDLDropTarget *target,
          fetc.lindex = -1;
          fetc.tymed = TYMED_HGLOBAL;
          const char *format_mime = "CF_HDROP";
@@ -834,9 +732,10 @@ diff --git a/src/video/windows/SDL_windowswindow.c b/src/video/windows/SDL_windo
                           fetc.cfFormat, format_mime);
 diff --git a/src/video/x11/SDL_rachelwindow.c b/src/video/x11/SDL_rachelwindow.c
 new file mode 100644
+index 0000000..ab19353
 --- /dev/null
 +++ b/src/video/x11/SDL_rachelwindow.c
-@@ -0,0 +1,78 @@
+@@ -0,0 +1,52 @@
 +/*
 +  Simple DirectMedia Layer
 +  Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
@@ -864,32 +763,6 @@ new file mode 100644
 +#include "SDL_x11video.h"
 +#include "SDL_x11shape.h"
 +
-+bool X11_RachelMousePassthrough(SDL_VideoDevice *_this, SDL_Window *window, bool enabled);
-+bool X11_RachelMousePassthrough(SDL_VideoDevice *_this, SDL_Window *window, bool enabled)
-+{
-+#ifdef SDL_VIDEO_DRIVER_X11_XSHAPE
-+    SDL_WindowData *data = window->internal;
-+    Display *display = data->videodata->display;
-+    int major = 0, minor = 0;
-+    if (!SDL_X11_HAVE_XSHAPE || !X11_XShapeQueryVersion(display, &major, &minor) || major < 1 || (major == 1 && minor < 1)) {
-+        return SDL_SetError("Mouse passthrough requires X11 SHAPE 1.1");
-+    }
-+    if (enabled) {
-+        Region region = X11_XCreateRegion();
-+        if (!region) return SDL_OutOfMemory();
-+        X11_XShapeCombineRegion(display, data->xwindow, ShapeInput, 0, 0, region, ShapeSet);
-+        X11_XDestroyRegion(region);
-+    } else {
-+        SDL_Surface *shape = (SDL_Surface *)SDL_GetPointerProperty(SDL_GetWindowProperties(window), SDL_PROP_WINDOW_SHAPE_POINTER, NULL);
-+        if (!X11_UpdateWindowShape(_this, window, shape)) return false;
-+    }
-+    X11_XFlush(display);
-+    return true;
-+#else
-+    return SDL_Unsupported();
-+#endif
-+}
-+
 +bool X11_RachelStartWindowDrag(SDL_VideoDevice *_this, SDL_Window *window);
 +bool X11_RachelStartWindowDrag(SDL_VideoDevice *_this, SDL_Window *window)
 +{
@@ -916,14 +789,13 @@ new file mode 100644
 +}
 +#endif
 diff --git a/src/video/x11/SDL_x11events.c b/src/video/x11/SDL_x11events.c
+index abf8271..eed71eb 100644
 --- a/src/video/x11/SDL_x11events.c
 +++ b/src/video/x11/SDL_x11events.c
-@@ -170,6 +170,34 @@
-         atom[count++] = a2;
-     }
+@@ -172,6 +172,34 @@ static Atom X11_PickTargetFromAtoms(Display *disp, Atom a0, Atom a1, Atom a2)
      return X11_PickTarget(disp, atom, count);
-+}
-+
+ }
+ 
 +/* Rachel: retain both advertised formats so hit testing can choose the matching one. */
 +static void X11_RachelDropTargets(SDL_Window *window, Display *display, Atom *atoms, int count)
 +{
@@ -950,10 +822,12 @@ diff --git a/src/video/x11/SDL_x11events.c b/src/video/x11/SDL_x11events.c
 +    Uint32 types = (file != None ? RACHEL_SDL_DROP_FILE : 0) | (text != None ? RACHEL_SDL_DROP_TEXT : 0);
 +    Uint32 accepted = RachelSDL_QueryDrop(window, types, x, y);
 +    return accepted == RACHEL_SDL_DROP_FILE ? file : accepted == RACHEL_SDL_DROP_TEXT ? text : None;
- }
-
++}
++
  struct KeyRepeatCheckData
-@@ -1754,10 +1782,13 @@
+ {
+     XEvent *event;
+@@ -1806,10 +1834,13 @@ static void X11_DispatchEvent(SDL_VideoDevice *_this, XEvent *xevent)
                  X11_ReadProperty(&p, display, data->xdnd_source, videodata->atoms.XdndTypeList);
                  // pick one
                  data->xdnd_req = X11_PickTarget(display, (Atom *)p.data, p.count);
@@ -967,15 +841,15 @@ diff --git a/src/video/x11/SDL_x11events.c b/src/video/x11/SDL_x11events.c
              }
          } else if (xevent->xclient.message_type == videodata->atoms.XdndLeave) {
  #ifdef DEBUG_XEVENTS
-@@ -1784,6 +1815,7 @@
+@@ -1840,6 +1871,7 @@ static void X11_DispatchEvent(SDL_VideoDevice *_this, XEvent *xevent)
                                            root_x, root_y, &window_x, &window_y, &ChildReturn);
-
+ 
                  SDL_SendDropPosition(data->window, (float)window_x, (float)window_y);
 +                data->xdnd_req = X11_RachelDropTarget(data->window, (float)window_x, (float)window_y);
              }
-
+ 
              // reply with status
-@@ -1824,15 +1856,17 @@
+@@ -1850,15 +1882,17 @@ static void X11_DispatchEvent(SDL_VideoDevice *_this, XEvent *xevent)
              m.message_type = videodata->atoms.XdndStatus;
              m.format = 32;
              m.data.l[0] = data->xwindow;
@@ -985,7 +859,7 @@ diff --git a/src/video/x11/SDL_x11events.c b/src/video/x11/SDL_x11events.c
              m.data.l[3] = 0;
 -            m.data.l[4] = videodata->atoms.XdndActionCopy; // we only accept copying anyway
 +            m.data.l[4] = data->xdnd_req != None ? videodata->atoms.XdndActionCopy : None;
-
+ 
              X11_XSendEvent(display, xevent->xclient.data.l[0], False, NoEventMask, (XEvent *)&m);
              X11_XFlush(display);
          } else if (xevent->xclient.message_type == videodata->atoms.XdndDrop) {
@@ -995,95 +869,15 @@ diff --git a/src/video/x11/SDL_x11events.c b/src/video/x11/SDL_x11events.c
              if (data->xdnd_req == None) {
                  // say again - not interested!
                  SDL_zero(m);
-diff --git a/src/video/x11/SDL_x11shape.c b/src/video/x11/SDL_x11shape.c
---- a/src/video/x11/SDL_x11shape.c
-+++ b/src/video/x11/SDL_x11shape.c
-@@ -19,6 +19,7 @@
-   3. This notice may not be removed or altered from any source distribution.
- */
- #include "SDL_internal.h"
-+#include <SDL3/SDL_rachelwindow.h>
-
- #ifdef SDL_VIDEO_DRIVER_X11
-
-@@ -53,8 +54,11 @@
- }
- #endif // SDL_VIDEO_DRIVER_X11_XSHAPE
-
-+extern bool X11_RachelMousePassthrough(SDL_VideoDevice *_this, SDL_Window *window, bool enabled);
-+
- bool X11_UpdateWindowShape(SDL_VideoDevice *_this, SDL_Window *window, SDL_Surface *shape)
- {
-+    if (RachelSDL_WindowMousePassthrough(window)) return X11_RachelMousePassthrough(_this, window, true);
-     bool result = false;
-
- #ifdef SDL_VIDEO_DRIVER_X11_XSHAPE
 diff --git a/src/video/x11/SDL_x11sym.h b/src/video/x11/SDL_x11sym.h
+index e195346..6946508 100644
 --- a/src/video/x11/SDL_x11sym.h
 +++ b/src/video/x11/SDL_x11sym.h
-@@ -358,6 +358,7 @@
-
+@@ -358,6 +358,7 @@ SDL_X11_SYM(void,XScreenSaverSuspend,(Display *dpy,Bool suspend))
+ 
  #ifdef SDL_VIDEO_DRIVER_X11_XSHAPE
  SDL_X11_MODULE(XSHAPE)
 +SDL_X11_SYM(Status,XShapeQueryVersion,(Display *a,int *b,int *c))
  SDL_X11_SYM(void,XShapeCombineMask,(Display *dpy,Window dest,int dest_kind,int x_off,int y_off,Pixmap src,int op))
  SDL_X11_SYM(void,XShapeCombineRegion,(Display *a,Window b,int c,int d,int e,Region f,int g))
  #endif
-diff --git a/src/video/windows/SDL_windowsevents.c b/src/video/windows/SDL_windowsevents.c
---- a/src/video/windows/SDL_windowsevents.c
-+++ b/src/video/windows/SDL_windowsevents.c
-@@ -23,6 +23,7 @@
- #ifdef SDL_VIDEO_DRIVER_WINDOWS
- 
- #include "SDL_windowsvideo.h"
-+#include <SDL3/SDL_rachelwindow.h>
- #include "../../events/SDL_events_c.h"
- #include "../../events/SDL_touch_c.h"
- #include "../../events/scancodes_windows.h"
-@@ -1680,8 +1681,24 @@
-         break;
- #endif // WM_INPUTLANGCHANGE
- 
-+    case WM_NCLBUTTONDBLCLK:
-+    case WM_NCLBUTTONUP:
-     case WM_NCLBUTTONDOWN:
-     {
-+        if (wParam == HTMAXBUTTON && (data->window->flags & SDL_WINDOW_BORDERLESS) &&
-+            SDL_GetPointerProperty(SDL_GetWindowProperties(data->window), RACHEL_SDL_MAXIMIZE_BUTTON_BOUNDS, NULL)) {
-+            // The custom control handles the click. SDL's mouse capture delivers a client release.
-+            POINT point = { GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) };
-+            if (ScreenToClient(hwnd, &point)) {
-+                const Uint64 timestamp = WIN_GetEventTimestamp();
-+                SDL_SendMouseMotion(timestamp, data->window, SDL_GLOBAL_MOUSE_ID, false, (float)point.x, (float)point.y);
-+                SDL_SendMouseButton(timestamp, data->window, SDL_GLOBAL_MOUSE_ID, SDL_BUTTON_LEFT, msg != WM_NCLBUTTONUP);
-+                return 0;
-+            }
-+        }
-+        if (msg != WM_NCLBUTTONDOWN) {
-+            break;
-+        }
-         data->in_title_click = true;
- 
-         // Fix for 500ms hang after user clicks on the title bar, but before moving mouse
-@@ -2313,6 +2330,21 @@
- 
-         if (window->flags & SDL_WINDOW_TOOLTIP) {
-             return HTTRANSPARENT;
-+        }
-+
-+        if ((window->flags & (SDL_WINDOW_BORDERLESS | SDL_WINDOW_RESIZABLE | SDL_WINDOW_FULLSCREEN)) ==
-+            (SDL_WINDOW_BORDERLESS | SDL_WINDOW_RESIZABLE) && !RachelSDL_WindowMousePassthrough(window)) {
-+            const SDL_FRect *bounds = SDL_GetPointerProperty(SDL_GetWindowProperties(window), RACHEL_SDL_MAXIMIZE_BUTTON_BOUNDS, NULL);
-+            if (bounds && WIN_IsWindows11OrGreater()) {
-+                POINT point = { GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) };
-+                if (ScreenToClient(hwnd, &point)) {
-+                    // Win32 client coordinates and SDL's Windows window pixels share the same units.
-+                    if (point.x >= bounds->x && point.x < bounds->x + bounds->w &&
-+                        point.y >= bounds->y && point.y < bounds->y + bounds->h) {
-+                        return HTMAXBUTTON;
-+                    }
-+                }
-+            }
-         }
- 
-         if (window->hit_test) {

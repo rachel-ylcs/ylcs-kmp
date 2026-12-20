@@ -5,6 +5,8 @@ package org.jetbrains.skiko
 import kotlinx.cinterop.ExperimentalForeignApi
 import org.jetbrains.skia.*
 import org.jetbrains.skia.impl.Native.Companion.NullPointer
+import org.jetbrains.skia.gpu.ganesh.flushAndSubmit
+import org.jetbrains.skia.gpu.ganesh.makeFromBackendRenderTarget
 
 internal class LinuxOpenGLRenderer(
     private val component: LinuxSkiaLayerComponent,

@@ -1,8 +1,8 @@
 diff --git a/kotlinx-coroutines-core/common/src/channels/BufferedChannel.kt b/kotlinx-coroutines-core/common/src/channels/BufferedChannel.kt
+index c19f5b3..e30d65a 100644
 --- a/kotlinx-coroutines-core/common/src/channels/BufferedChannel.kt
 +++ b/kotlinx-coroutines-core/common/src/channels/BufferedChannel.kt
-@@ -89,6 +89,10 @@
-     private val sendSegment: AtomicRef<ChannelSegment<E>>
+@@ -96,6 +96,10 @@ internal open class BufferedChannel<E>(
      private val receiveSegment: AtomicRef<ChannelSegment<E>>
      private val bufferEndSegment: AtomicRef<ChannelSegment<E>>
  
@@ -12,7 +12,8 @@ diff --git a/kotlinx-coroutines-core/common/src/channels/BufferedChannel.kt b/ko
 +
      init {
          @Suppress("LeakingThis")
-@@ -267,11 +271,11 @@
+         val firstSegment = ChannelSegment(id = 0, prev = null, channel = this, pointers = 3)
+@@ -273,11 +277,11 @@ internal open class BufferedChannel<E>(
      ): R {
          // Read the segment reference before the counter increment;
          // it is crucial to be able to find the required segment later.
@@ -26,29 +27,22 @@ diff --git a/kotlinx-coroutines-core/common/src/channels/BufferedChannel.kt b/ko
              val s = sendersAndCloseStatusCur.sendersCounter
              // Is this channel already closed? Keep the information.
              val closed = sendersAndCloseStatusCur.isClosedForSend0
-diff --git a/kotlinx-coroutines-core/common/src/channels/Deprecated.kt b/kotlinx-coroutines-core/common/src/channels/Deprecated.kt
---- a/kotlinx-coroutines-core/common/src/channels/Deprecated.kt
-+++ b/kotlinx-coroutines-core/common/src/channels/Deprecated.kt
-@@ -656,6 +656,6 @@
- public fun <E> CoroutineScope.produce(
-     context: Job,
-     capacity: Int = Channel.RENDEZVOUS,
--    @BuilderInference block: suspend ProducerScope<E>.() -> Unit
-+    block: suspend ProducerScope<E>.() -> Unit
- ): ReceiveChannel<E> =
-     produce(context as CoroutineContext, capacity, block)
 diff --git a/kotlinx-coroutines-core/nativeOther/src/Dispatchers.kt b/kotlinx-coroutines-core/nativeOther/src/Dispatchers.kt
+index b8d4ce9..3cbdaee 100644
 --- a/kotlinx-coroutines-core/nativeOther/src/Dispatchers.kt
 +++ b/kotlinx-coroutines-core/nativeOther/src/Dispatchers.kt
-@@ -3,7 +3,4 @@
+@@ -3,9 +3,6 @@ package kotlinx.coroutines
  import kotlin.coroutines.*
  import kotlin.native.*
--
+ 
 -internal actual fun createMainDispatcher(default: CoroutineDispatcher): MainCoroutineDispatcher =
 -    MissingMainDispatcher
- 
+-
  internal actual fun createDefaultDispatcher(): CoroutineDispatcher = DefaultDispatcher
-@@ -18,13 +15,3 @@
+ 
+ private object DefaultDispatcher : CoroutineDispatcher() {
+@@ -17,14 +14,4 @@ private object DefaultDispatcher : CoroutineDispatcher() {
+     }
  }
  
 -private object MissingMainDispatcher : MainCoroutineDispatcher() {

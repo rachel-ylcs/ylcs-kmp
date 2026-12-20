@@ -17,7 +17,7 @@ internal class NativeSourceCatalog(private val repository: File, val file: File 
     val versions: Map<String, String> = Regex("(?m)^([A-Za-z0-9_.-]+)\\s*=\\s*\"([^\"]+)\"\\s*$").findAll(section("versions")).associate { it.groupValues[1] to it.groupValues[2] }
 
     /** Source releases select a workspace; compilation dependencies keep their own Gradle identity. */
-    fun upstreamVersions(modules: SourceObject): Map<String, String> = (listOf("kotlin", "cmp", "skiko", "sdl", "icu") +
+    fun upstreamVersions(modules: SourceObject): Map<String, String> = (listOf("kotlin", "cmp", "skiko", "sdl", "icu", "navigation3-runtime") +
         modules.values.map { it.sourceObject()["versionRef"] as? String ?: "cmp" }).distinct().sorted().associateWith { name ->
         versions.getValue(name).also {
             check(Regex("[0-9]+(?:[.][0-9]+)+(?:-[A-Za-z0-9.-]+)?").matches(it)) { "Invalid upstream version for $name: $it" }

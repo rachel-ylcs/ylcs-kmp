@@ -1,22 +1,21 @@
 diff --git a/components/resources/library/src/commonMain/kotlin/org/jetbrains/compose/resources/ResourceEnvironment.kt b/components/resources/library/src/commonMain/kotlin/org/jetbrains/compose/resources/ResourceEnvironment.kt
-index c40c2d5..940ada8 100644
+index aa4c48e..85e7517 100644
 --- a/components/resources/library/src/commonMain/kotlin/org/jetbrains/compose/resources/ResourceEnvironment.kt
 +++ b/components/resources/library/src/commonMain/kotlin/org/jetbrains/compose/resources/ResourceEnvironment.kt
-@@ -3,7 +3,7 @@ package org.jetbrains.compose.resources
+@@ -3,6 +3,7 @@ package org.jetbrains.compose.resources
  import androidx.compose.foundation.isSystemInDarkTheme
  import androidx.compose.runtime.*
  import androidx.compose.ui.platform.LocalDensity
--import androidx.compose.ui.text.intl.Locale
-+import androidx.compose.ui.platform.LocalLocale
++import androidx.compose.ui.platform.LocalLocaleList
+ import androidx.compose.ui.text.intl.Locale
  
- class ResourceEnvironment internal constructor(
-     internal val language: LanguageQualifier,
-@@ -45,7 +45,7 @@ internal interface ComposeEnvironment {
+ // Without an explicit English variant, unqualified items participate as English when the user explicitly requests it;
+@@ -57,7 +58,7 @@ internal interface ComposeEnvironment {
  internal val DefaultComposeEnvironment = object : ComposeEnvironment {
      @Composable
      override fun rememberEnvironment(): ResourceEnvironment {
--        val composeLocale = Locale.current
-+        val composeLocale = LocalLocale.current
+-        val composeLocales = getSystemLocales()
++        val composeLocales = LocalLocaleList.current.map(::ResourceLocale).ifEmpty { getSystemLocales() }
          val composeTheme = isSystemInDarkTheme()
          val composeDensity = LocalDensity.current
  

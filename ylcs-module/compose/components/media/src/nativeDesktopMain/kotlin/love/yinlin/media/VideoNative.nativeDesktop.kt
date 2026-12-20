@@ -9,6 +9,7 @@ import love.yinlin.platform.platform
 import org.jetbrains.skia.*
 import org.jetbrains.skia.impl.getPtr
 import org.jetbrains.skia.impl.use
+import org.jetbrains.skia.gpu.ganesh.makeFromBackendRenderTarget
 import org.jetbrains.skiko.InternalSkikoApi
 
 internal actual object VideoNative {

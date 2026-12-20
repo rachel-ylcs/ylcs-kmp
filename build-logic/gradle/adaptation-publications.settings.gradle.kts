@@ -10,7 +10,7 @@ val versions = Regex("""(?m)^([a-zA-Z0-9_.-]+)\s*=\s*"([^"]+)"\s*$""")
     .associate { it.groupValues[1] to it.groupValues[2] }
 val compose = JsonSlurper().parse(repository.resolve("native-compose/upstream/compose.json")) as Map<*, *>
 val modules = compose["modules"] as Map<*, *>
-val commonKeys = listOf("kotlin", "cmp", "skiko", "sdl", "icu") + modules.values.map { module ->
+val commonKeys = listOf("kotlin", "cmp", "skiko", "sdl", "icu", "navigation3-runtime") + modules.values.map { module ->
     ((module as Map<*, *>)["versionRef"] as? String) ?: "cmp"
 }
 val harmonyKeys = listOf("annotation", "collection", "graphics-shapes", "window-core", "lifecycle", "savedstate", "navigation-event",

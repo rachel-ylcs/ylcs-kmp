@@ -15,7 +15,7 @@
             "family": "navigation3",
             "group": "love.yinlin.native.androidx.navigation3",
             "upstreamGroup": "org.jetbrains.androidx.navigation3",
-            "versionRef": "navigation3",
+            "versionRef": "navigation3-ui",
             "adaptation": "org.jetbrains.androidx.navigation3_navigation3-ui",
             "sourceRepository": "maven",
             "sourcePath": "navigation3-ui",

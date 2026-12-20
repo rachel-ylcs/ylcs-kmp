@@ -115,7 +115,7 @@ val androidxDependencies = mapOf(
         "lifecycle-viewmodel", "lifecycle-viewmodel-savedstate", "kotlinx-serialization-core"),
     "savedstate-compose" to listOf("compose-runtime", "savedstate"),
     "navigationevent-compose" to listOf("compose-runtime", "navigationevent"),
-    "navigation3-runtime" to listOf("collection", "compose-runtime", "runtime-saveable", "savedstate", "savedstate-compose",
+    "navigation3-runtime" to listOf("collection", "compose-runtime", "runtime-saveable", "lifecycle-runtime", "navigationevent", "savedstate", "savedstate-compose",
         "kotlinx-coroutines-core", "kotlinx-serialization-core"),
     "lifecycle-viewmodel-navigation3" to listOf("collection", "compose-runtime", "runtime-saveable", "lifecycle-viewmodel",
         "lifecycle-viewmodel-compose", "lifecycle-viewmodel-savedstate", "navigation3-runtime", "savedstate", "savedstate-compose")

@@ -142,7 +142,9 @@ def skiko_objects(skia, skiko, adaptation, sdk, output, vulkan_window_source, wo
     src = skiko / "src"
     common = src / "commonMain/cpp/common"
     native = src / "nativeJsMain/cpp"
-    includes = [common / "include", native, skia]
+    ganesh = skiko / "skiko-ganesh/src"
+    ganesh_native = ganesh / "nativeJsMain/cpp"
+    includes = [common / "include", native, ganesh / "commonMain/cpp/common/include", ganesh_native, skia]
     includes += [skia / f"include/{name}" for name in ("", "core", "gpu", "effects", "pathops", "utils", "codec", "svg")]
     includes += [skia / f"modules/{name}/include" for name in ("skparagraph", "skshaper", "skunicode", "svg")]
     includes += [skia / name for name in ("modules/jsonreader", "third_party/icu",
@@ -156,7 +158,7 @@ def skiko_objects(skia, skiko, adaptation, sdk, output, vulkan_window_source, wo
                "U_HAVE_LIB_SUFFIX=1", "U_LIB_SUFFIX_C_NAME=_skiko"]
     flags += [f"-D{define}" for define in defines]
     flags += [f"-I{directory}" for directory in includes]
-    sources = sorted(file for folder in (common, native) for file in folder.rglob("*")
+    sources = sorted(file for folder in (common, native, ganesh_native) for file in folder.rglob("*")
                      if file.suffix in (".cc", ".cpp") and file.name != "FontMgrDefaultFactory.cc")
     sources += sorted((adaptation / "src/harmonyMain/cpp").glob("*.cc"))
     sources.append(vulkan_window_source)
