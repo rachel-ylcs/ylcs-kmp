@@ -5,8 +5,8 @@
 # Usage: bash .github/scripts/gradle_retry.sh ./gradlew <tasks...>
 #
 # Environment:
-#   GRADLE_RETRY_LOG    Build log captured for classification (default: build/gradle-retry.log).
-#                       Gradle output is still streamed to the step console.
+#   GRADLE_RETRY_LOG    Full build log captured for classification (default: build/gradle-retry.log).
+#                       The console omits Dokka unresolved-link warnings.
 #   GRADLE_RETRY_DELAY  Seconds to wait before each retry (default: 30).
 #   GRADLE_RETRY_RATE_LIMIT_DELAY
 #                       Seconds to wait after HTTP 429 (default: 90, or the
@@ -63,8 +63,11 @@ attempt() {
   local label="$1"
   shift
   echo "::group::Gradle $label"
-  # pipefail makes the pipeline report the Gradle status, not that of tee.
-  "$@" 2>&1 | tee "$log"
+  # Capture the full log before filtering the console stream.
+  "$@" 2>&1 | tee "$log" | awk '
+    /^w: \[[^]]*:dokka[^]]*\] Couldn\047t resolve link:/ { next }
+    { print; fflush() }
+  '
   local status=$?
   echo '::endgroup::'
   return "$status"

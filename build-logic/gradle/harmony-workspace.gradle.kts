@@ -21,6 +21,7 @@ import love.yinlin.repository.RepositorySettings
 import love.yinlin.repository.loadApplicationSettings
 import org.jetbrains.dokka.gradle.DokkaExtension
 import org.jetbrains.dokka.gradle.engine.parameters.VisibilityModifier
+import org.jetbrains.dokka.gradle.engine.plugins.DokkaHtmlPluginParameters
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.InternalKotlinGradlePluginApi
 import java.net.URI
@@ -220,16 +221,27 @@ idea.module {
     excludeDirs.addAll(files(".gradle", ".kotlin", "hap").files)
 }
 
+fun DokkaExtension.configureHarmonySiteHeader() {
+    pluginsConfiguration.named("html", DokkaHtmlPluginParameters::class.java) {
+        templatesDir.fileValue(repository.resolve("ylcs-module/dokka/templates"))
+        homepageLink.set("../index.html")
+    }
+}
+
 fun Project.configurePortPublication(coordinate: String, upstreamVersion: String? = null) {
     val docs = if (publishPorts || buildDocs) {
         apply(plugin = "org.jetbrains.dokka")
         val documentation = extensions.getByType<DokkaExtension>().apply {
+            if (buildDocs) configureHarmonySiteHeader()
             dokkaPublications.named("html") {
                 moduleName.set(coordinate)
                 moduleVersion.set(portVersion)
                 failOnWarning.set(false)
                 val moduleDocumentation = adaptationRoot.resolve(coordinate.replace(':', '.')).resolve("MODULE.md")
                 if (moduleDocumentation.isFile) includes.from(moduleDocumentation)
+            }
+            if (buildDocs) dokkaSourceSets.configureEach {
+                if (name == "ohosArm64Main" || name == "harmonyMain") displayName.set("OpenHarmony")
             }
             val source = adaptationRoot.resolve(coordinate.replace(':', '.')).resolve("src")
             if (source.isDirectory) dokkaSourceSets.configureEach {
@@ -589,6 +601,7 @@ if (buildDocs) {
     for (path in libraries.filter { it.startsWith(":ylcs-module:") }) {
         val library = project(path)
         library.pluginManager.withPlugin("org.jetbrains.dokka") {
+            library.extensions.getByType<DokkaExtension>().configureHarmonySiteHeader()
             library.afterEvaluate {
                 val kotlin = extensions.getByType<KotlinMultiplatformExtension>()
                 val harmonyMain = kotlin.targets.getByName("ohosArm64").compilations.getByName("main")
@@ -597,6 +610,7 @@ if (buildDocs) {
                     if (name in documented) {
                         // Use the same dependency variants as the OHOS compiler for shared source sets.
                         classpath.setFrom(harmonyMain.compileDependencyFiles)
+                        if (name == harmonyMain.defaultSourceSet.name || name == "harmonyMain") displayName.set("OpenHarmony")
                     }
                     else suppress.set(true)
                 }
@@ -605,6 +619,7 @@ if (buildDocs) {
         }
     }
     extensions.configure<DokkaExtension> {
+        configureHarmonySiteHeader()
         dokkaPublications.named("html") {
             moduleName.set("Rachel OpenHarmony")
             failOnWarning.set(false)

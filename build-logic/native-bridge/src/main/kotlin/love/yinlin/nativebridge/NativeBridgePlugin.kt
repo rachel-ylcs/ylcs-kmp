@@ -42,6 +42,7 @@ class NativeBridgePlugin : Plugin<Project> {
         val compatibility = Properties().apply {
             checkNotNull(NativeBridgePlugin::class.java.classLoader.getResourceAsStream("rachel-native-bridge.properties")).use { load(it) }
         }
+        val compilerArgs = compatibility.getProperty("native.compiler.args").split(',')
         bridge.redirect("skiko-core") {
             upstream.set("org.jetbrains.skiko:skiko")
             upstreamVersion.set(selectedVersion(project, "skiko-core", compatibility.getProperty("skiko.upstream.version")))
@@ -78,6 +79,12 @@ class NativeBridgePlugin : Plugin<Project> {
             project.configureNativeForwardDeclarationsIde()
             val kotlin = project.extensions.getByType(KotlinMultiplatformExtension::class.java)
             kotlin.targets.withType(KotlinNativeTarget::class.java).configureEach {
+                if (konanTarget.name in NativeRuntimeAttributes.artifactSuffixes) {
+                    // Port KLIBs record their pre-release features. Kotlin checks them when loading the library.
+                    compilations.configureEach {
+                        compileTaskProvider.configure { compilerOptions.freeCompilerArgs.addAll(compilerArgs) }
+                    }
+                }
                 if (konanTarget.name == "mingw_x64" && System.getProperty("os.name").startsWith("Windows")) {
                     binaries.withType(Executable::class.java).configureEach {
                         val binary = this

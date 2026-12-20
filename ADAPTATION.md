@@ -188,4 +188,6 @@ Maven 验证使用独立仓库和解析配置，分别核对项目替换与 Mave
 
 发布工作流还用独立的 `global-consumer:verifyReleaseKar` 编译真实 Compose Material API。该工程从已验证的完整 Maven 仓库解析 Gradle Module Metadata，检查桥插件选中的发布坐标、目标变体及提取出的 KLIB。签名上传在这项验收通过后执行。
 
-OpenHarmony 发布暂存先生成真实的 Dokka HTML 文档 JAR。正式 Maven 导入会检查其索引。文档流水线也从相同的源集模型生成独立的鸿蒙 API 参考。
+Native Compose 和 OpenHarmony 的发布暂存会生成包含 Dokka HTML 的 `-javadoc.jar`，Maven 导入会检查文档索引。CI 控制台省略 Dokka 链接解析警告，完整内容保留在该步骤的 Gradle 日志中。
+
+网站分别生成通用 API 和 OpenHarmony API，页面顶部可以切换版本。两版的侧栏都按包名层级展示 `ylcs-module`，上游鸿蒙移植 API 可以从 OpenHarmony 首页的模块列表访问。

@@ -1,6 +1,7 @@
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinPublicationFormat
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
+import java.util.Properties
 
 plugins {
     `maven-publish`
@@ -26,6 +27,12 @@ extensions.configure<KotlinMultiplatformExtension> {
         target.compilations.getByName("main").cinterops.create("probePosix") {
             definitionFile.set(rootProject.layout.projectDirectory.file("maven-producer/src/harmonyMain/cinterop/probePosix.def"))
         }
+    }
+    else {
+        val compilerProfile = Properties().apply {
+            rootDir.resolve("../../../gradle.properties").inputStream().use { load(it) }
+        }
+        compilerOptions.freeCompilerArgs.addAll(compilerProfile.getProperty("rachel.kotlin.compilerArgs").split(','))
     }
 }
 

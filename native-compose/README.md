@@ -16,6 +16,6 @@
 
 ## 使用桥插件
 
-独立消费工程在已有 Kotlin Multiplatform 模块上应用 `love.yinlin.native-bridge`，插件版本跟随所选的 Rachel 发行版。继续在 `commonMain` 声明标准 Compose 依赖。桥插件按目标选用桌面移植工件。仅消费已发布工件时，构建依赖从 Maven Central 解析。
+独立消费工程在已有 Kotlin Multiplatform 模块上应用 `love.yinlin.native-bridge`，插件版本跟随所选的 Rachel 发行版。继续在 `commonMain` 声明标准 Compose 依赖。桥插件按目标选用桌面移植工件，并为桌面 Native 编译应用发布端的 Kotlin 编译选项。仅消费已发布工件时，构建依赖从 Maven Central 解析。
 
 桌面应用入口、窗口 API 和分发任务见 [Rachel 开发向导](https://rachel-ylcs.github.io/ylcs-kmp/native/bridge/)。

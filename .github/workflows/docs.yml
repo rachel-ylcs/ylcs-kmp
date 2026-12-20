@@ -124,6 +124,10 @@ jobs:
           pip install mkdocs-material
           pip install mkdocs-statistics-plugin
           pip install jieba
+          pip install beautifulsoup4
+
+      - name: Prepare API navigation
+        run: python .github/scripts/prepare_api_navigation.py ylcs-docs/docs/overrides/dokka
 
       - name: Deploy
         run: |

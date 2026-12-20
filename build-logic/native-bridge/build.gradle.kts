@@ -1,4 +1,6 @@
 import groovy.json.JsonSlurper
+import java.io.StringReader
+import java.util.Properties
 
 plugins {
     id("org.jetbrains.kotlin.jvm")
@@ -22,8 +24,12 @@ dependencies {
     compileOnly(libs.gradle.plugin.compose)
 }
 
+val compilerProfile = providers.fileContents(rootProject.layout.projectDirectory.file("../gradle.properties")).asText.map { text ->
+    Properties().apply { load(StringReader(text)) }.getProperty("rachel.kotlin.compilerArgs")
+}
 val writeCompatibility = tasks.register<WriteProperties>("writeCompatibility") {
     destinationFile.set(layout.buildDirectory.file("generated/compatibility/rachel-native-bridge.properties"))
+    property("native.compiler.args", compilerProfile)
     property("skiko.upstream.version", libs.versions.skiko.get())
     val portVersion = gradle.extensions.extraProperties.get("rachel.adaptation.native.version") as String
     property("skiko.port.module", "love.yinlin.adaptation.native.org.jetbrains.skiko:skiko:$portVersion")

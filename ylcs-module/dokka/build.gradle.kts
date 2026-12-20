@@ -1,34 +1,35 @@
-import love.yinlin.adaptation.localAdaptation
 import love.yinlin.repository.C
+import org.jetbrains.dokka.gradle.DokkaExtension
 import org.jetbrains.dokka.gradle.DokkaPlugin
+import org.jetbrains.dokka.gradle.engine.plugins.DokkaHtmlPluginParameters
 
 plugins {
     install(
         libs.plugins.rachel,
         libs.plugins.dokka,
-        libs.plugins.nativeBridge,
     )
+}
+
+val siteDocs = providers.gradleProperty("rachel.dokka").orNull == "true"
+val siteTemplates = layout.projectDirectory.dir("templates")
+fun DokkaExtension.configureSiteHeader() {
+    pluginsConfiguration.named("html", DokkaHtmlPluginParameters::class.java) {
+        templatesDir.set(siteTemplates)
+        homepageLink.set("harmony/index.html")
+    }
 }
 
 parent!!.subprojects.forEach { p ->
     if (p != project) {
         p.plugins.withType<DokkaPlugin> {
             dependencies.dokka(dependencies.project(mapOf("path" to p.path)))
-        }
-    }
-}
-
-if (providers.gradleProperty("rachel.dokka").orNull == "true") {
-    dependencies {
-        for (port in nativeBridge.redirects) {
-            val local = gradle.localAdaptation(port.upstream.get(), port.targets.get())?.projectPath
-            if (local == null) port.module.orNull?.let { dokka(it) }
-            else dokka(project(mapOf("path" to local)))
+            if (siteDocs) p.extensions.getByType<DokkaExtension>().configureSiteHeader()
         }
     }
 }
 
 dokka {
+    if (siteDocs) configureSiteHeader()
     dokkaPublications.html {
         moduleName = "Rachel"
         moduleVersion = C.versionName
