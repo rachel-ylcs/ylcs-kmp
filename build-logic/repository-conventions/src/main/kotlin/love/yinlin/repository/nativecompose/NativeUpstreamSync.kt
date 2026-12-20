@@ -27,7 +27,7 @@ class NativeUpstreamSync(directory: File) {
     internal fun kotlinProperties(): Map<String, String> {
         val properties = Properties().apply { repository.resolve("gradle.properties").inputStream().use(::load) }
         return properties.stringPropertyNames().filter {
-            it.startsWith("rachel.kotlin.") || it in setOf("kotlin.native.ignoreDisabledTargets", "kotlin.native.jvmArgs")
+            it.startsWith("rachel.kotlin.") || it in setOf("kotlin.native.ignoreDisabledTargets", "kotlin.native.jvmArgs", "kotlin.native.ignoreDisabledTargets", "kotlin.suppressGradlePluginWarnings")
         }.sorted().associateWith(properties::getProperty)
     }
 
