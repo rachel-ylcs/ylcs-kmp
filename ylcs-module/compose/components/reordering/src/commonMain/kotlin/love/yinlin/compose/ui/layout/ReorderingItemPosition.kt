@@ -8,8 +8,8 @@ import androidx.compose.ui.layout.PinnableContainer
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.toSize
-import love.yinlin.compose.extension.mutableIntSizeStateOf
-import love.yinlin.compose.extension.mutableOffsetStateOf
+import love.yinlin.compose.state.mutableIntSizeStateOf
+import love.yinlin.compose.state.mutableOffsetStateOf
 
 internal class ReorderingItemPosition(private val container: PinnableContainer?) {
     var coordinates: LayoutCoordinates? = null

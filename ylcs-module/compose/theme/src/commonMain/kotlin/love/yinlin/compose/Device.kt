@@ -7,7 +7,7 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.serialization.Serializable
-import love.yinlin.compose.extension.rememberDerivedState
+import love.yinlin.compose.state.rememberDerivedState
 
 @Stable
 @Serializable

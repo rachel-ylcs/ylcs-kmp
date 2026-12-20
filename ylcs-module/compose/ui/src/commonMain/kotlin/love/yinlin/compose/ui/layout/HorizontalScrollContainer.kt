@@ -21,8 +21,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.util.fastCoerceAtLeast
 import androidx.compose.ui.util.fastCoerceAtMost
 import kotlinx.coroutines.launch
-import love.yinlin.compose.extension.rememberDerivedState
-import love.yinlin.compose.extension.rememberTrue
+import love.yinlin.compose.state.rememberDerivedState
+import love.yinlin.compose.state.rememberTrue
 
 @Stable
 @PublishedApi

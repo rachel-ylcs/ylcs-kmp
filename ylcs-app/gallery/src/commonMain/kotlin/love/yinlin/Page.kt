@@ -16,8 +16,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import love.yinlin.compose.Theme
-import love.yinlin.compose.extension.rememberValueState
-import love.yinlin.compose.extension.staticLocalComposition
+import love.yinlin.compose.state.rememberValueState
+import love.yinlin.compose.state.staticLocalComposition
 import love.yinlin.compose.ui.layout.HorizontalDivider
 import love.yinlin.compose.ui.navigation.TabBar
 import love.yinlin.compose.ui.text.Text

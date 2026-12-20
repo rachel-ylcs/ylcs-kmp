@@ -17,7 +17,7 @@ import love.yinlin.compose.Theme
 import love.yinlin.compose.data.ImageQuality
 import love.yinlin.compose.data.getByData
 import love.yinlin.compose.data.keyList
-import love.yinlin.compose.extension.movableComposable
+import love.yinlin.compose.state.movableComposable
 import love.yinlin.compose.image.data.ImageOptions
 import love.yinlin.compose.image.input.ImageSource
 import love.yinlin.compose.rememberDeviceType

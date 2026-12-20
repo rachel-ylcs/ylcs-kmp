@@ -6,7 +6,7 @@ import androidx.compose.runtime.getValue
 import love.yinlin.GalleryCaption
 import love.yinlin.Page
 import love.yinlin.PageGroup
-import love.yinlin.compose.extension.rememberState
+import love.yinlin.compose.state.rememberState
 import love.yinlin.compose.ui.icon.Icons
 import love.yinlin.compose.ui.input.ColorPicker
 import love.yinlin.compose.ui.input.DatePicker

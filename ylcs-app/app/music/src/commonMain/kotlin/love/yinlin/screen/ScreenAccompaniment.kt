@@ -17,9 +17,9 @@ import love.yinlin.app
 import love.yinlin.app.music.resources.Res
 import love.yinlin.app.music.resources.img_music_record
 import love.yinlin.compose.*
-import love.yinlin.compose.extension.rememberDerivedState
-import love.yinlin.compose.extension.rememberRefState
-import love.yinlin.compose.extension.rememberValueState
+import love.yinlin.compose.state.rememberDerivedState
+import love.yinlin.compose.state.rememberRefState
+import love.yinlin.compose.state.rememberValueState
 import love.yinlin.compose.screen.Screen
 import love.yinlin.compose.ui.icon.Icons
 import love.yinlin.compose.ui.image.Icon

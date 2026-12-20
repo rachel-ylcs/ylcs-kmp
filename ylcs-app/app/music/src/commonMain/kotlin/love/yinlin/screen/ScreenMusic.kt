@@ -41,8 +41,11 @@ import love.yinlin.app.music.resources.img_music_record
 import love.yinlin.compose.*
 import love.yinlin.compose.data.media.MediaPlayMode
 import love.yinlin.compose.ds.DataSourceMusic
-import love.yinlin.compose.extension.*
 import love.yinlin.compose.screen.BasicScreen
+import love.yinlin.compose.state.movableComposable
+import love.yinlin.compose.state.rememberDerivedState
+import love.yinlin.compose.state.rememberFalse
+import love.yinlin.compose.state.rememberValueState
 import love.yinlin.compose.ui.animation.AnimationContent
 import love.yinlin.compose.ui.animation.WaveLoading
 import love.yinlin.compose.ui.floating.Sheet

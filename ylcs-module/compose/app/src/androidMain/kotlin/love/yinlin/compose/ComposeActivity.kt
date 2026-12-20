@@ -12,6 +12,8 @@ import kotlinx.coroutines.launch
 import love.yinlin.exception.catching
 import love.yinlin.exception.cleaning
 import love.yinlin.lang.then
+import love.yinlin.platform.Fixup
+import love.yinlin.platform.StatusBarAutoTheme
 
 abstract class ComposeActivity : ComponentActivity() {
     private val instance by lazy { (application as ComposeApplication).instance }

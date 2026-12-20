@@ -23,7 +23,7 @@ import kotlinx.datetime.plus
 import love.yinlin.compose.LocalColor
 import love.yinlin.compose.LocalColorVariant
 import love.yinlin.compose.Theme
-import love.yinlin.compose.extension.localComposition
+import love.yinlin.compose.state.localComposition
 import love.yinlin.compose.scaleSize
 import love.yinlin.compose.ui.layout.HorizontalScrollContainer
 import love.yinlin.compose.ui.node.keepSize

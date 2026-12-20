@@ -17,7 +17,7 @@ import love.yinlin.app
 import love.yinlin.app.activity.resources.*
 import love.yinlin.compose.*
 import love.yinlin.compose.ds.DataSourceActivity
-import love.yinlin.compose.extension.movableComposable
+import love.yinlin.compose.state.movableComposable
 import love.yinlin.compose.screen.Screen
 import love.yinlin.compose.ui.collection.TagView
 import love.yinlin.compose.ui.layout.HorizontalScrollContainer

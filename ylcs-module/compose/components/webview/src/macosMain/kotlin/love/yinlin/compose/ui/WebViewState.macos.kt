@@ -3,7 +3,7 @@ package love.yinlin.compose.ui
 import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import kotlinx.cinterop.ObjCSignatureOverride
-import love.yinlin.compose.extension.mutableRefStateOf
+import love.yinlin.compose.state.mutableRefStateOf
 import platform.Foundation.NSError
 import platform.Foundation.NSMutableURLRequest
 import platform.Foundation.NSURL

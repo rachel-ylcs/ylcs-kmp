@@ -35,8 +35,8 @@ import love.yinlin.compose.Colors
 import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
-import love.yinlin.compose.extension.rememberDerivedState
-import love.yinlin.compose.extension.rememberFalse
+import love.yinlin.compose.state.rememberDerivedState
+import love.yinlin.compose.state.rememberFalse
 import love.yinlin.compose.interaction.collectState
 import love.yinlin.compose.screen.Screen
 import love.yinlin.data.common.WorldActivity

@@ -19,10 +19,10 @@ import love.yinlin.PageGroup
 import love.yinlin.compose.Theme
 import love.yinlin.compose.data.CropRegion
 import love.yinlin.compose.data.ImageQuality
-import love.yinlin.compose.extension.rememberFalse
-import love.yinlin.compose.extension.rememberState
-import love.yinlin.compose.extension.rememberTrue
-import love.yinlin.compose.extension.rememberValueState
+import love.yinlin.compose.state.rememberFalse
+import love.yinlin.compose.state.rememberState
+import love.yinlin.compose.state.rememberTrue
+import love.yinlin.compose.state.rememberValueState
 import love.yinlin.compose.image.ImageManager
 import love.yinlin.compose.image.data.ImageLoadStatus
 import love.yinlin.compose.image.data.ImageOptions

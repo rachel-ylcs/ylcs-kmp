@@ -3,7 +3,7 @@ package love.yinlin.compose.ui.text
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.NonRestartableComposable
-import love.yinlin.compose.extension.rememberMovableContent
+import love.yinlin.compose.state.rememberMovableContent
 
 @Composable
 @NonRestartableComposable

@@ -16,7 +16,7 @@ import love.yinlin.compose.Device
 import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.Theme
 import love.yinlin.compose.ds.DataSourceActivity
-import love.yinlin.compose.extension.movableComposable
+import love.yinlin.compose.state.movableComposable
 import love.yinlin.compose.rememberDeviceType
 import love.yinlin.compose.screen.Screen
 import love.yinlin.compose.ui.common.SettingsLayout

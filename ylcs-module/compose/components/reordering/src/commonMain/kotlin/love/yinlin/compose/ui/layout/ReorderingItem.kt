@@ -10,7 +10,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.LocalPinnableContainer
 import androidx.compose.ui.zIndex
-import love.yinlin.compose.extension.rememberDerivedState
+import love.yinlin.compose.state.rememberDerivedState
 
 /**
  * 包裹一个 Lazy item，key 必须与 items 的 key 相同。普通项使用容器的 animateItem 动画，

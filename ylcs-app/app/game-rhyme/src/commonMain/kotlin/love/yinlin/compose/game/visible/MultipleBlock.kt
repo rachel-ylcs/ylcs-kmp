@@ -11,7 +11,7 @@ import androidx.compose.ui.util.fastForEachIndexed
 import androidx.compose.ui.util.fastMap
 import love.yinlin.compose.Colors
 import love.yinlin.compose.animation.Interpolator
-import love.yinlin.compose.extension.Path
+import love.yinlin.compose.graphics.Path
 import love.yinlin.compose.game.character.Character
 import love.yinlin.compose.game.character.CharacterLiDiShiGongFenA
 import love.yinlin.compose.game.character.CharacterLiDiShiGongFenB

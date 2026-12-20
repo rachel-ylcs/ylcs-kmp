@@ -2,7 +2,7 @@ package love.yinlin.compose.image
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import love.yinlin.compose.extension.mutableRefStateOf
+import love.yinlin.compose.state.mutableRefStateOf
 import love.yinlin.compose.image.data.ImageConfiguration
 import love.yinlin.concurrent.Lock
 import love.yinlin.exception.catchingError

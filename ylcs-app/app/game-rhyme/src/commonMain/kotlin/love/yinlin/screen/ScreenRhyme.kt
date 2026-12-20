@@ -31,7 +31,7 @@ import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
 import love.yinlin.compose.ds.DataSourceMusic
-import love.yinlin.compose.extension.rememberState
+import love.yinlin.compose.state.rememberState
 import love.yinlin.compose.game.Engine
 import love.yinlin.compose.game.character.Character
 import love.yinlin.compose.game.data.RhymeIllustration

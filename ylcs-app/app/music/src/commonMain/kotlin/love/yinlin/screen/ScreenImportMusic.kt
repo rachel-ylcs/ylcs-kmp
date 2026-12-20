@@ -10,7 +10,7 @@ import love.yinlin.compose.LocalColor
 import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.Theme
 import love.yinlin.compose.ds.DataSourceMusic
-import love.yinlin.compose.extension.mutableRefStateOf
+import love.yinlin.compose.state.mutableRefStateOf
 import love.yinlin.compose.screen.Screen
 import love.yinlin.compose.ui.animation.CircleLoading
 import love.yinlin.compose.ui.icon.Icons

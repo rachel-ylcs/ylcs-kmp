@@ -5,7 +5,7 @@ import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.viewinterop.UIKitInteropInteractionMode
 import androidx.compose.ui.viewinterop.UIKitInteropProperties
 import kotlinx.cinterop.ObjCSignatureOverride
-import love.yinlin.compose.extension.mutableRefStateOf
+import love.yinlin.compose.state.mutableRefStateOf
 import platform.Foundation.NSError
 import platform.Foundation.NSMutableURLRequest
 import platform.Foundation.NSURL

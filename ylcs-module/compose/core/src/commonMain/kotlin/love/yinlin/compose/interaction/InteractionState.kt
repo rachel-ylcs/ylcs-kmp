@@ -9,7 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
-import love.yinlin.compose.extension.rememberState
+import love.yinlin.compose.state.rememberState
 
 @Stable
 data class InteractionState(

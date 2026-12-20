@@ -22,7 +22,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import love.yinlin.annotation.LooseTyped
 import love.yinlin.collection.replaceAll
-import love.yinlin.compose.extension.mutableRefStateOf
+import love.yinlin.compose.state.mutableRefStateOf
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.compose.data.media.MediaPlayMode
 import love.yinlin.coroutines.MainCoroutine

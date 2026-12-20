@@ -25,7 +25,7 @@ import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
 import love.yinlin.compose.ds.DataSourceAccount
-import love.yinlin.compose.extension.movableComposable
+import love.yinlin.compose.state.movableComposable
 import love.yinlin.compose.graphics.qrcode.QrcodeShape
 import love.yinlin.compose.image.data.ImageOptions
 import love.yinlin.compose.rememberDeviceType

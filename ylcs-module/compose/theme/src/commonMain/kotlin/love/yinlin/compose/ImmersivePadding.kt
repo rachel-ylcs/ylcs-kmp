@@ -10,7 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
-import love.yinlin.compose.extension.staticLocalComposition
+import love.yinlin.compose.state.staticLocalComposition
 
 @Stable
 data class ImmersivePadding(

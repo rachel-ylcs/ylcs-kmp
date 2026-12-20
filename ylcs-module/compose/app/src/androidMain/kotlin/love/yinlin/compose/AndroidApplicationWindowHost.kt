@@ -16,7 +16,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import love.yinlin.compose.extension.staticLocalComposition
+import love.yinlin.compose.state.staticLocalComposition
 import love.yinlin.exception.cleaning
 import love.yinlin.exception.throwSuppressed
 

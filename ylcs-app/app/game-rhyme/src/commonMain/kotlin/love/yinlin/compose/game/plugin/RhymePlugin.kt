@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.zIndex
 import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
-import love.yinlin.compose.extension.mutableRefStateOf
+import love.yinlin.compose.state.mutableRefStateOf
 import love.yinlin.compose.game.Engine
 import love.yinlin.compose.game.character.Character
 import love.yinlin.compose.game.data.RhymePlayInfo

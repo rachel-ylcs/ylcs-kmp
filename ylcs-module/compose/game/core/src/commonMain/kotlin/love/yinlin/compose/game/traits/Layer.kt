@@ -8,8 +8,8 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.util.fastForEach
 import androidx.compose.ui.util.fastForEachReversed
-import love.yinlin.compose.extension.translate
-import love.yinlin.compose.extension.scale
+import love.yinlin.compose.graphics.translate
+import love.yinlin.compose.graphics.scale
 import love.yinlin.compose.game.drawer.Drawer
 import love.yinlin.compose.game.drawer.InitialDrawer
 import love.yinlin.compose.game.event.Event

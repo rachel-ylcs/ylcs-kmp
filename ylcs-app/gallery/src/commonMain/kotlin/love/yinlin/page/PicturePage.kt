@@ -18,7 +18,7 @@ import love.yinlin.GalleryCaption
 import love.yinlin.Page
 import love.yinlin.PageGroup
 import love.yinlin.compose.Theme
-import love.yinlin.compose.extension.rememberNull
+import love.yinlin.compose.state.rememberNull
 import love.yinlin.compose.graphics.decode
 import love.yinlin.compose.ui.animation.CircleLoading
 import love.yinlin.compose.ui.container.rememberPalette

@@ -11,7 +11,7 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
-import love.yinlin.compose.extension.mutableRefStateOf
+import love.yinlin.compose.state.mutableRefStateOf
 import love.yinlin.coroutines.mainImmediateContext
 import org.jetbrains.skiko.window.NativeTray
 import org.jetbrains.skiko.window.NativeWindowScope

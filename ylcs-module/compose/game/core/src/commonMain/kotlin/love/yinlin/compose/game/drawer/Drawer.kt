@@ -10,9 +10,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.roundToIntSize
 import androidx.compose.ui.util.unpackFloat1
 import androidx.compose.ui.util.unpackFloat2
-import love.yinlin.compose.extension.Path
-import love.yinlin.compose.extension.roundToIntOffset
-import love.yinlin.compose.extension.translate
+import love.yinlin.compose.graphics.Path
+import love.yinlin.compose.graphics.roundToIntOffset
+import love.yinlin.compose.graphics.translate
 import love.yinlin.compose.game.asset.AssetProvider
 import love.yinlin.compose.game.font.FontProvider
 

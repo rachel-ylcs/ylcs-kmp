@@ -4,7 +4,7 @@ import android.graphics.drawable.AnimatedImageDrawable
 import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.painter.Painter
-import love.yinlin.compose.extension.rememberState
+import love.yinlin.compose.state.rememberState
 import love.yinlin.compose.image.data.ImageQualityPolicy
 import love.yinlin.compose.image.data.ImageResult
 import love.yinlin.compose.image.decoder.AndroidAnimationFactory

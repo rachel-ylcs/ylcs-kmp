@@ -13,7 +13,7 @@ import love.yinlin.app.game_rhyme.resources.rhyme
 import love.yinlin.app.global.resources.Res as GlobalRes
 import love.yinlin.app.global.resources.xwwk
 import love.yinlin.compose.Colors
-import love.yinlin.compose.extension.scale
+import love.yinlin.compose.graphics.scale
 import love.yinlin.compose.game.character.Character
 import love.yinlin.compose.game.character.CharacterChuXing
 import love.yinlin.compose.game.character.CharacterLiDiShiGongFenB

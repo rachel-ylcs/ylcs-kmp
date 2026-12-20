@@ -21,8 +21,8 @@ import love.yinlin.LocalGalleryCompact
 import love.yinlin.Page
 import love.yinlin.PageGroup
 import love.yinlin.compose.Theme
-import love.yinlin.compose.extension.rememberTrue
-import love.yinlin.compose.extension.rememberValueState
+import love.yinlin.compose.state.rememberTrue
+import love.yinlin.compose.state.rememberValueState
 import love.yinlin.compose.graphics.ShaderProgram
 import love.yinlin.compose.ui.icon.Icons
 import love.yinlin.compose.ui.input.PrimaryTextButton

@@ -20,6 +20,7 @@ import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.compose.ui.window.DragArea
+import love.yinlin.concurrent.Launcher
 import love.yinlin.lazy.BaseLazyReference
 import love.yinlin.exception.catchingDefault
 import love.yinlin.exception.cleaning
@@ -73,7 +74,7 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
         )
     }
 
-    private val windowStarter = LaunchFlag()
+    private val windowLauncher = Launcher()
 
     val mainScope = MainScope()
 
@@ -126,7 +127,7 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
                 applicationContent = { windows.Content() },
             ) {
                 LaunchedEffect(Unit) {
-                    windowStarter { initPoolLater(this) }
+                    windowLauncher { initPoolLater(this) }
                 }
 
                 val useRoundedCorner = controller.undecorated && !controller.maximize && controller.roundedCorner

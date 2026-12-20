@@ -38,7 +38,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import love.yinlin.compose.Colors
-import love.yinlin.compose.extension.translate
+import love.yinlin.compose.graphics.translate
 import love.yinlin.compose.image.input.ImageSource
 import love.yinlin.compose.platform.inspector
 import love.yinlin.compose.ui.image.CropImageState

@@ -12,8 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
-import love.yinlin.compose.extension.localComposition
-import love.yinlin.compose.extension.staticLocalComposition
+import love.yinlin.compose.state.localComposition
+import love.yinlin.compose.state.staticLocalComposition
 import org.jetbrains.compose.resources.FontResource
 
 private val LocalColorSystem = staticLocalComposition { ColorSystem.Default }

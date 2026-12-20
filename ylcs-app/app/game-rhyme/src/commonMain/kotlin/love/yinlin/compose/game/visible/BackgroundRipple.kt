@@ -12,7 +12,7 @@ import androidx.compose.ui.util.fastCoerceIn
 import love.yinlin.app.game_rhyme.resources.Res
 import love.yinlin.app.game_rhyme.resources.rhyme
 import love.yinlin.compose.Colors
-import love.yinlin.compose.extension.translate
+import love.yinlin.compose.graphics.translate
 import love.yinlin.compose.game.character.Character
 import love.yinlin.compose.game.drawer.Drawer
 import love.yinlin.compose.game.drawer.PrepareDrawer

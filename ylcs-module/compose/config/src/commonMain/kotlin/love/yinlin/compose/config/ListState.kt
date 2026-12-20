@@ -6,7 +6,7 @@ import androidx.compose.ui.util.fastAny
 import androidx.compose.ui.util.fastMap
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.ListSerializer
-import love.yinlin.compose.collection.remove
+import love.yinlin.collection.remove
 import love.yinlin.collection.replaceAll
 import love.yinlin.foundation.kv.KV
 

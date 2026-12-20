@@ -7,7 +7,7 @@ import androidx.compose.foundation.lazy.staggeredgrid.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
-import love.yinlin.compose.extension.rememberDerivedState
+import love.yinlin.compose.state.rememberDerivedState
 import love.yinlin.compose.ui.container.itemKey
 
 @Composable

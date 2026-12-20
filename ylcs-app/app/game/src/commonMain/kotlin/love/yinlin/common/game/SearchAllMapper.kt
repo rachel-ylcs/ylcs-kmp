@@ -19,7 +19,7 @@ import love.yinlin.common.GameRecordInfo
 import love.yinlin.common.PlayGameState
 import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
-import love.yinlin.compose.extension.mutableRefStateOf
+import love.yinlin.compose.state.mutableRefStateOf
 import love.yinlin.compose.screen.BasicScreen
 import love.yinlin.compose.ui.collection.TagView
 import love.yinlin.compose.ui.common.ArgsSlider

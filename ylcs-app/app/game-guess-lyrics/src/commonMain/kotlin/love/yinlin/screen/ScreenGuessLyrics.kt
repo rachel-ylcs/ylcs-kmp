@@ -22,8 +22,8 @@ import love.yinlin.compose.LocalColor
 import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
-import love.yinlin.compose.extension.mutableRefStateOf
-import love.yinlin.compose.extension.rememberValueState
+import love.yinlin.compose.state.mutableRefStateOf
+import love.yinlin.compose.state.rememberValueState
 import love.yinlin.compose.image.data.ImageOptions
 import love.yinlin.compose.screen.Screen
 import love.yinlin.compose.ui.container.Surface

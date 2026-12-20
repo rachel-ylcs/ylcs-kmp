@@ -12,8 +12,8 @@ import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.pointerInput
 import kotlinx.coroutines.coroutineScope
 import love.yinlin.compose.Theme
-import love.yinlin.compose.extension.rememberFalse
-import love.yinlin.compose.extension.rememberMovableContent
+import love.yinlin.compose.state.rememberFalse
+import love.yinlin.compose.state.rememberMovableContent
 import love.yinlin.compose.ui.container.Surface
 import love.yinlin.compose.ui.text.Text
 

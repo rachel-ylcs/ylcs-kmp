@@ -2,7 +2,7 @@ package love.yinlin.compose.window
 
 import androidx.compose.runtime.*
 import androidx.lifecycle.compose.LifecycleStartEffect
-import love.yinlin.compose.extension.rememberFalse
+import love.yinlin.compose.state.rememberFalse
 
 /**
  * 当前屏幕或窗口是否处于离屏状态

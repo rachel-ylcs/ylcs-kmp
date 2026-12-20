@@ -20,12 +20,16 @@ import androidx.compose.ui.window.v2.Window
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
-import love.yinlin.compose.extension.rememberDerivedState
+import love.yinlin.compose.state.rememberDerivedState
 import love.yinlin.compose.ui.window.DragArea
+import love.yinlin.concurrent.Launcher
 import love.yinlin.lazy.BaseLazyReference
 import love.yinlin.exception.catchingDefault
 import love.yinlin.exception.cleaning
 import love.yinlin.foundation.PlatformContext
+import love.yinlin.platform.Fixup
+import love.yinlin.platform.SwingWindowMaximizeBounds
+import love.yinlin.platform.SwingWindowMinimize
 import love.yinlin.uri.ImplicitUri
 import love.yinlin.uri.RegularUri
 import love.yinlin.uri.Uri
@@ -115,7 +119,7 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
         )
     }
 
-    private val windowStarter = LaunchFlag()
+    private val windowLauncher = Launcher()
 
     val mainScope = MainScope()
 
@@ -171,10 +175,10 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
                     }
 
                     LaunchedEffect(window) {
-                        Fixup.swingWindowMaximizeBounds(window)
+                        Fixup.SwingWindowMaximizeBounds(window)
                         this@PlatformApplication.windowHandle = handle.value
 
-                        windowStarter { initPoolLater(this) }
+                        windowLauncher { initPoolLater(this) }
                     }
 
                     Fixup.SwingWindowMinimize(this, minSize)

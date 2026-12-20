@@ -35,7 +35,7 @@ import androidx.compose.ui.util.lerp
 import love.yinlin.compose.LocalColorVariant
 import love.yinlin.compose.LocalStyle
 import love.yinlin.compose.Theme
-import love.yinlin.compose.extension.rememberNull
+import love.yinlin.compose.state.rememberNull
 import kotlin.math.ceil
 
 private const val FLOATING_HINT_SCALE = 0.85f

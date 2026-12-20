@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import love.yinlin.compose.ColorSystem
 import love.yinlin.compose.Theme
-import love.yinlin.compose.extension.staticLocalComposition
+import love.yinlin.compose.state.staticLocalComposition
 import love.yinlin.compose.ui.container.Surface
 import love.yinlin.compose.ui.image.Icon
 import love.yinlin.compose.ui.text.Text

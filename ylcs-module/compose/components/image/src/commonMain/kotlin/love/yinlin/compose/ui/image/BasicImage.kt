@@ -55,8 +55,8 @@ import androidx.compose.ui.unit.*
 import kotlinx.coroutines.*
 import love.yinlin.compose.Theme
 import love.yinlin.compose.data.ImageQuality
-import love.yinlin.compose.extension.rememberDerivedState
-import love.yinlin.compose.extension.rememberState
+import love.yinlin.compose.state.rememberDerivedState
+import love.yinlin.compose.state.rememberState
 import love.yinlin.compose.image.ImageLoader
 import love.yinlin.compose.image.ImageManager
 import love.yinlin.compose.image.data.*

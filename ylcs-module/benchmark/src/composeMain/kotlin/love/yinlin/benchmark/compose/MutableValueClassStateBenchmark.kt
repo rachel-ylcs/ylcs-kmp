@@ -7,8 +7,18 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.*
 import kotlinx.benchmark.*
-import love.yinlin.compose.extension.*
 import love.yinlin.compose.graphics.HSV
+import love.yinlin.compose.state.mutableBiasAlignmentStateOf
+import love.yinlin.compose.state.mutableColorStateOf
+import love.yinlin.compose.state.mutableDpOffsetStateOf
+import love.yinlin.compose.state.mutableDpSizeStateOf
+import love.yinlin.compose.state.mutableDpStateOf
+import love.yinlin.compose.state.mutableEnumStateOf
+import love.yinlin.compose.state.mutableHSVStateOf
+import love.yinlin.compose.state.mutableIntOffsetStateOf
+import love.yinlin.compose.state.mutableIntSizeStateOf
+import love.yinlin.compose.state.mutableOffsetStateOf
+import love.yinlin.compose.state.mutableSizeStateOf
 
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.AverageTime)

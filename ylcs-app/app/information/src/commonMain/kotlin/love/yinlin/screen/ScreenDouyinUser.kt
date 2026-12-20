@@ -25,8 +25,8 @@ import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
 import love.yinlin.compose.ds.DataSourceInformation
-import love.yinlin.compose.extension.movableComposable
-import love.yinlin.compose.extension.mutableRefStateOf
+import love.yinlin.compose.state.movableComposable
+import love.yinlin.compose.state.mutableRefStateOf
 import love.yinlin.compose.image.data.ImageOptions
 import love.yinlin.compose.rememberDeviceType
 import love.yinlin.compose.screen.Screen

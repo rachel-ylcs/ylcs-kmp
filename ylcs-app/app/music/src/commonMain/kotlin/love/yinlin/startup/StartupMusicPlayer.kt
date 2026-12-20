@@ -14,7 +14,7 @@ import love.yinlin.common.SleepTimer
 import love.yinlin.compose.data.media.MediaInfo
 import love.yinlin.compose.data.media.MediaPlayMode
 import love.yinlin.compose.ds.DataSourceMusic
-import love.yinlin.compose.extension.mutableRefStateOf
+import love.yinlin.compose.state.mutableRefStateOf
 import love.yinlin.coroutines.ioContext
 import love.yinlin.coroutines.mainContext
 import love.yinlin.data.mod.ModResourceType

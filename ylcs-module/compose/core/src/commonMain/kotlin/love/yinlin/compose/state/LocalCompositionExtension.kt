@@ -1,4 +1,4 @@
-package love.yinlin.compose.extension
+package love.yinlin.compose.state
 
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.referentialEqualityPolicy

@@ -8,8 +8,8 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.skiaCanvas
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
-import love.yinlin.compose.extension.rememberRefNull
-import love.yinlin.compose.extension.rememberValueState
+import love.yinlin.compose.state.rememberRefNull
+import love.yinlin.compose.state.rememberValueState
 import love.yinlin.compose.window.rememberOffScreenWindowState
 import love.yinlin.exception.catchingNull
 import love.yinlin.lang.then

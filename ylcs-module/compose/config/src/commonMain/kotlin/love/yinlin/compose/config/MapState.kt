@@ -5,7 +5,7 @@ import androidx.compose.runtime.snapshots.SnapshotStateMap
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.MapSerializer
 import love.yinlin.collection.replaceAll
-import love.yinlin.compose.extension.toMutableStateMap
+import love.yinlin.collection.toMutableStateMap
 import love.yinlin.foundation.kv.KV
 
 @Stable

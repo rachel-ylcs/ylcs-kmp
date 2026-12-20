@@ -17,7 +17,7 @@ import love.yinlin.compose.Colors
 import love.yinlin.compose.OverlayWindow
 import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
-import love.yinlin.compose.extension.rememberDerivedState
+import love.yinlin.compose.state.rememberDerivedState
 import love.yinlin.compose.window.FloatingView
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.startup.StartupMusicPlayer

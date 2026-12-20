@@ -16,8 +16,8 @@ import love.yinlin.Page
 import love.yinlin.PageGroup
 import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
-import love.yinlin.compose.extension.rememberState
-import love.yinlin.compose.extension.rememberTrue
+import love.yinlin.compose.state.rememberState
+import love.yinlin.compose.state.rememberTrue
 import love.yinlin.compose.ui.icon.Icons
 import love.yinlin.compose.ui.input.TextButton
 import love.yinlin.compose.ui.text.Input

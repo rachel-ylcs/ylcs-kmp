@@ -33,8 +33,8 @@ import love.yinlin.compose.data.ImageQuality
 import love.yinlin.compose.image.data.ImageOptions
 import love.yinlin.compose.ui.image.ResourceFileImage
 import love.yinlin.compose.bold
-import love.yinlin.compose.extension.rememberFalse
-import love.yinlin.compose.extension.rememberValueState
+import love.yinlin.compose.state.rememberFalse
+import love.yinlin.compose.state.rememberValueState
 import love.yinlin.compose.graphics.HSV
 import love.yinlin.compose.ui.layout.ActionScope
 import love.yinlin.compose.ui.layout.HorizontalComparator

@@ -38,8 +38,8 @@ import love.yinlin.compose.Device
 import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
-import love.yinlin.compose.extension.mutableRefStateOf
-import love.yinlin.compose.extension.rememberValueState
+import love.yinlin.compose.state.mutableRefStateOf
+import love.yinlin.compose.state.rememberValueState
 import love.yinlin.compose.rememberDeviceType
 import love.yinlin.compose.screen.BasicScreen
 import love.yinlin.compose.ui.animation.CircleLoading

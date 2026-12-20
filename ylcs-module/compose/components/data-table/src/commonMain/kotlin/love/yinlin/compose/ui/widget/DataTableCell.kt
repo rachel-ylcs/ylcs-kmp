@@ -24,7 +24,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import love.yinlin.compose.Theme
-import love.yinlin.compose.extension.rememberFalse
+import love.yinlin.compose.state.rememberFalse
 import love.yinlin.compose.ui.text.SimpleEllipsisText
 
 /**

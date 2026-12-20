@@ -17,8 +17,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.MainScope
 import love.yinlin.compose.Theme
-import love.yinlin.compose.extension.mutableEnumStateOf
-import love.yinlin.compose.extension.mutableRefStateOf
+import love.yinlin.compose.state.mutableEnumStateOf
+import love.yinlin.compose.state.mutableRefStateOf
 import love.yinlin.compose.ui.animation.AnimationContent
 import love.yinlin.compose.ui.container.Surface
 import love.yinlin.compose.ui.container.itemKey

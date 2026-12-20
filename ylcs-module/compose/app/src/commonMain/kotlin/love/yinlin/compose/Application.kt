@@ -10,6 +10,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.CoroutineScope
+import love.yinlin.foundation.LocalPlatformContext
 import love.yinlin.lazy.BaseLazyReference
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.foundation.StartupPool

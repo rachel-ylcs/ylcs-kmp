@@ -3,7 +3,7 @@ package love.yinlin.compose.ui.widget
 import androidx.compose.runtime.*
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.runtime.toMutableStateList
-import love.yinlin.compose.extension.mutableRefStateOf
+import love.yinlin.compose.state.mutableRefStateOf
 import love.yinlin.reflect.metaRawSimpleClassName
 import love.yinlin.reflect.metaSimpleClassName
 import kotlin.reflect.KClass

@@ -12,7 +12,7 @@ import android.webkit.WebViewClient
 import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
-import love.yinlin.compose.extension.mutableRefStateOf
+import love.yinlin.compose.state.mutableRefStateOf
 
 @Stable
 actual class WebViewState actual constructor(initUrl: String) : PlatformViewState<AndroidWebView, WebViewParameters>() {

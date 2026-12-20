@@ -13,7 +13,7 @@ import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.GraphicsLayerScope
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.unit.IntSize
-import love.yinlin.compose.extension.mutableSizeStateOf
+import love.yinlin.compose.state.mutableSizeStateOf
 import kotlin.math.abs
 import kotlin.math.exp
 

@@ -25,7 +25,7 @@ import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
 import love.yinlin.compose.ds.DataSourceMusic
-import love.yinlin.compose.extension.mutableRefStateOf
+import love.yinlin.compose.state.mutableRefStateOf
 import love.yinlin.compose.screen.ClearPolicy
 import love.yinlin.compose.screen.CreatePolicy
 import love.yinlin.compose.screen.Screen

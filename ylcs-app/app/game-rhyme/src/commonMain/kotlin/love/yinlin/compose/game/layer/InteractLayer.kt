@@ -11,8 +11,8 @@ import androidx.compose.ui.util.fastCoerceAtLeast
 import androidx.compose.ui.util.fastCoerceAtMost
 import androidx.compose.ui.util.fastForEachIndexed
 import love.yinlin.compose.Colors
-import love.yinlin.compose.extension.scale
-import love.yinlin.compose.extension.translate
+import love.yinlin.compose.graphics.scale
+import love.yinlin.compose.graphics.translate
 import love.yinlin.compose.game.common.InteractStatus
 import love.yinlin.compose.game.drawer.Drawer
 import love.yinlin.compose.game.drawer.LayerType

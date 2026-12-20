@@ -15,7 +15,7 @@ import androidx.compose.ui.Modifier
 import love.yinlin.Page
 import love.yinlin.PageGroup
 import love.yinlin.compose.Theme
-import love.yinlin.compose.extension.rememberFalse
+import love.yinlin.compose.state.rememberFalse
 import love.yinlin.compose.ui.animation.CircleLoading
 import love.yinlin.compose.ui.animation.ExpandableContent
 import love.yinlin.compose.ui.animation.WaveLoading

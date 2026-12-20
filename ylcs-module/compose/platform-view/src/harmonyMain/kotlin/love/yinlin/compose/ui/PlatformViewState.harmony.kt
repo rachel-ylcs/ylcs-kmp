@@ -9,9 +9,9 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import love.yinlin.compose.LocalHarmonySurfaceId
-import love.yinlin.compose.LocalPlatformContext
-import love.yinlin.compose.extension.rememberNull
-import love.yinlin.compose.extension.rememberState
+import love.yinlin.foundation.LocalPlatformContext
+import love.yinlin.compose.state.rememberNull
+import love.yinlin.compose.state.rememberState
 
 @Stable
 abstract class PlatformViewState<V : HarmonyPlatformView, P : Any> : BasicPlatformViewState<V, P>() {

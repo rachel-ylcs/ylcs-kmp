@@ -4,7 +4,7 @@ package love.yinlin.compose.ui
 import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import kotlinx.cinterop.*
-import love.yinlin.compose.extension.mutableRefStateOf
+import love.yinlin.compose.state.mutableRefStateOf
 import com.microsoft.webview2.interop.*
 
 @Stable

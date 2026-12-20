@@ -38,9 +38,9 @@ import kotlinx.coroutines.flow.collectLatest
 import love.yinlin.compose.LocalColor
 import love.yinlin.compose.LocalColorVariant
 import love.yinlin.compose.Theme
-import love.yinlin.compose.extension.rememberFalse
-import love.yinlin.compose.extension.rememberIntState
-import love.yinlin.compose.extension.rememberOffsetState
+import love.yinlin.compose.state.rememberFalse
+import love.yinlin.compose.state.rememberIntState
+import love.yinlin.compose.state.rememberOffsetState
 import love.yinlin.exception.cleaning
 import kotlin.math.roundToInt
 

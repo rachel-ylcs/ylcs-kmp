@@ -9,8 +9,8 @@ import androidx.compose.ui.Modifier
 import love.yinlin.app
 import love.yinlin.common.GameMapper
 import love.yinlin.compose.*
-import love.yinlin.compose.extension.movableComposable
-import love.yinlin.compose.extension.mutableRefStateOf
+import love.yinlin.compose.state.movableComposable
+import love.yinlin.compose.state.mutableRefStateOf
 import love.yinlin.compose.screen.Screen
 import love.yinlin.compose.ui.common.GameItem
 import love.yinlin.compose.ui.container.Surface

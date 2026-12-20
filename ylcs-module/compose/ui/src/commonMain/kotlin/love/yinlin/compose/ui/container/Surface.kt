@@ -22,7 +22,7 @@ import androidx.compose.ui.util.fastCoerceIn
 import love.yinlin.compose.LocalColor
 import love.yinlin.compose.LocalColorVariant
 import love.yinlin.compose.Theme
-import love.yinlin.compose.extension.localComposition
+import love.yinlin.compose.state.localComposition
 import love.yinlin.compose.ui.node.condition
 import love.yinlin.compose.ui.node.silentClick
 import kotlin.math.ln

@@ -9,7 +9,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import love.yinlin.annotation.CompatibleRachelApi
 import love.yinlin.compatible.ThrowableCompatible
-import love.yinlin.compose.extension.mutableRefStateOf
+import love.yinlin.compose.state.mutableRefStateOf
 import love.yinlin.compose.ui.PlatformViewEnvironment
 import love.yinlin.compose.ui.PlatformViewHost
 import love.yinlin.compose.ui.PlatformViewState

@@ -15,7 +15,7 @@ import love.yinlin.compose.LocalColor
 import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
-import love.yinlin.compose.extension.rememberState
+import love.yinlin.compose.state.rememberState
 import love.yinlin.compose.game.data.RhymePlayConfig
 import love.yinlin.compose.game.data.RhymeRankItem
 import love.yinlin.compose.image.data.ImageOptions

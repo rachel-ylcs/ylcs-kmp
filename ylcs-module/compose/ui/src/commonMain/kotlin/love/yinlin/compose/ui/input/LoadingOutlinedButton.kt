@@ -13,7 +13,7 @@ import androidx.compose.ui.text.TextStyle
 import love.yinlin.compose.LocalStyle
 import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
-import love.yinlin.compose.extension.rememberFalse
+import love.yinlin.compose.state.rememberFalse
 import love.yinlin.compose.ui.animation.CircleLoading
 import love.yinlin.compose.ui.animation.IndeterminateLoadingAnimation
 import love.yinlin.concurrent.Mutex

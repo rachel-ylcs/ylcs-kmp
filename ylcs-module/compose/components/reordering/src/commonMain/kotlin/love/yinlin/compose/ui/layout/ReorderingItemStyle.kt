@@ -14,7 +14,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import love.yinlin.compose.Theme
-import love.yinlin.compose.extension.staticLocalComposition
+import love.yinlin.compose.state.staticLocalComposition
 
 /**
  * 默认提供拖动态的状态层和抬升阴影。

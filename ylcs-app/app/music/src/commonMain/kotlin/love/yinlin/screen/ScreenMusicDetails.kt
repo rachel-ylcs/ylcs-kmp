@@ -23,11 +23,11 @@ import love.yinlin.collection.replaceAll
 import love.yinlin.compose.*
 import love.yinlin.compose.data.ImageQuality
 import love.yinlin.compose.ds.DataSourceMusic
-import love.yinlin.compose.extension.movableComposable
-import love.yinlin.compose.extension.mutableRefStateOf
-import love.yinlin.compose.extension.rememberDerivedState
-import love.yinlin.compose.extension.rememberFalse
-import love.yinlin.compose.extension.rememberState
+import love.yinlin.compose.state.movableComposable
+import love.yinlin.compose.state.mutableRefStateOf
+import love.yinlin.compose.state.rememberDerivedState
+import love.yinlin.compose.state.rememberFalse
+import love.yinlin.compose.state.rememberState
 import love.yinlin.compose.graphics.PlatformImage
 import love.yinlin.compose.graphics.crop
 import love.yinlin.compose.graphics.decode

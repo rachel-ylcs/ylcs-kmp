@@ -4,7 +4,7 @@ import androidx.compose.runtime.*
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import love.yinlin.compose.extension.rememberFalse
+import love.yinlin.compose.state.rememberFalse
 
 /**
  * 当前屏幕或窗口是否处于焦点状态

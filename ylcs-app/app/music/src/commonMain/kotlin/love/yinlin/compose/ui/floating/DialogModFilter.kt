@@ -10,7 +10,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import love.yinlin.app
 import love.yinlin.collection.replaceAll
 import love.yinlin.compose.Theme
-import love.yinlin.compose.extension.rememberFalse
+import love.yinlin.compose.state.rememberFalse
 import love.yinlin.compose.ui.animation.ExpandableContent
 import love.yinlin.compose.ui.icon.Icons
 import love.yinlin.compose.ui.image.Icon

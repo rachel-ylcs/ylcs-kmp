@@ -1,7 +1,7 @@
 package love.yinlin.compose.screen
 
 import androidx.compose.runtime.*
-import love.yinlin.compose.extension.staticLocalComposition
+import love.yinlin.compose.state.staticLocalComposition
 
 private val LocalBrowserNavigationHost = staticLocalComposition { false }
 
