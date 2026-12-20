@@ -25,7 +25,8 @@ class Drawer internal constructor(
 ) : PrepareDrawer(fontFamilyResolver, fontProvider, assetProvider, localeList) {
     @PublishedApi internal var rawScope: DrawScope? = null
 
-    internal inline fun withRawScope(scope: DrawScope, block: Drawer.() -> Unit) {
+    context(scope: DrawScope)
+    internal inline fun withRawScope(block: Drawer.() -> Unit) {
         rawScope = scope
         block()
         rawScope = null

@@ -3,7 +3,6 @@ package love.yinlin.compose
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.IntOffset
-import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -24,7 +23,8 @@ internal class HarmonyApplicationWindows(
     private val windows = mutableMapOf<String, Window>()
     private var foreground = false
 
-    fun bind(scope: HarmonyNapi, host: ArkValue?) {
+    context(scope: HarmonyNapi)
+    fun bind(host: ArkValue?) {
         releaseFactory()
         if (host != null) factory = HarmonyWindowFactory(scope, host)
     }

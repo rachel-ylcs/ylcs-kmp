@@ -46,7 +46,8 @@ class HarmonyComposeSurface(
     private var windowOrientation: HarmonyWindowOrientation? = null
     private var closed = false
 
-    fun register(scope: HarmonyNapi, exports: ArkValue, resolve: (String) -> HarmonyComposeSurface? = { this }) {
+    context(scope: HarmonyNapi)
+    fun register(exports: ArkValue, resolve: (String) -> HarmonyComposeSurface? = { this }) {
         check(!closed)
         scope.runtime.initializeMainDispatcher()
         val name = HarmonyXComponent.ExportName

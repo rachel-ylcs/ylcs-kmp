@@ -11,7 +11,8 @@ actual open class PlatformContextProvider actual constructor(actual val rawConte
 
     val abilityBinding: Long? get() = if (reference == null) null else generation
 
-    fun bindAbility(scope: HarmonyNapi, context: ArkValue): Long {
+    context(scope: HarmonyNapi)
+    fun bindAbility(context: ArkValue): Long {
         check(scope.runtime.isMainThread) { "Bind the UIAbilityContext on the ArkTS main thread" }
         check(reference == null) { "Detach the current UIAbilityContext before binding another one" }
         reference = scope.retain(context)

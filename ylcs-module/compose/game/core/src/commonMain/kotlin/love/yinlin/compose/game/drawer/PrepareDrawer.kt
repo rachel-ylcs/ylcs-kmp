@@ -16,7 +16,8 @@ open class PrepareDrawer internal constructor(
 ) : InitialDrawer(fontFamilyResolver, fontProvider, assetProvider, localeList) {
     private var rawCacheScope: CacheDrawScope? = null
 
-    internal inline fun withRawCacheScope(scope: CacheDrawScope, block: PrepareDrawer.() -> Unit) {
+    context(scope: CacheDrawScope)
+    internal inline fun withRawCacheScope(block: PrepareDrawer.() -> Unit) {
         rawCacheScope = scope
         block()
         rawCacheScope = null

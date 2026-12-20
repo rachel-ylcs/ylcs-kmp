@@ -214,11 +214,12 @@ open class Layer(
         }
     }
 
-    internal fun drawCacheVisibleLayerRelative(scope: CacheDrawScope, drawer: Drawer, viewportSize: Size, bounds: Rect): DrawResult {
+    context(scope: CacheDrawScope)
+    internal fun drawCacheVisibleLayerRelative(drawer: Drawer, viewportSize: Size, bounds: Rect): DrawResult {
         return whenDirty {
             if (visible) {
                 // 绘制预处理
-                drawer.withRawCacheScope(scope) {
+                drawer.withRawCacheScope {
                     prePrepareDraw(viewportSize, bounds)
 
                     // 遍历元素
@@ -238,7 +239,7 @@ open class Layer(
             // 绘制
             scope.onDrawWithContent {
                 if (visible) {
-                    drawer.withRawScope(this) {
+                    drawer.withRawScope {
                         preOnDraw()
 
                         items.fastForEach { item ->
@@ -251,11 +252,12 @@ open class Layer(
         }
     }
 
-    internal fun drawCacheVisibleLayerAbsolute(scope: CacheDrawScope, drawer: Drawer, viewportSize: Size): DrawResult {
+    context(scope: CacheDrawScope)
+    internal fun drawCacheVisibleLayerAbsolute(drawer: Drawer, viewportSize: Size): DrawResult {
         return whenDirty {
             if (visible) {
                 // 绘制预处理
-                drawer.withRawCacheScope(scope) {
+                drawer.withRawCacheScope {
                     val viewportBounds = Rect(Offset.Zero, viewportSize)
                     prePrepareDraw(viewportSize, viewportBounds)
 
@@ -270,7 +272,7 @@ open class Layer(
             // 绘制
             scope.onDrawWithContent {
                 if (visible) {
-                    drawer.withRawScope(this) {
+                    drawer.withRawScope {
                         preOnDraw()
 
                         items.fastForEach { drawVisibleAbsolute(it) }

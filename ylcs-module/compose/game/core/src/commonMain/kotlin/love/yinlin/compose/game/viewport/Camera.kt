@@ -153,7 +153,8 @@ class Camera internal constructor(private val config: Config) {
         (pointer - size.center) / totalScale + position
     }
 
-    internal fun transformLayerRelative(scope: GraphicsLayerScope, size: Size) {
+    context(scope: GraphicsLayerScope)
+    internal fun transformLayerRelative(size: Size) {
         val _ = dirtyValue
         val totalScale = rawViewportScale * scale
         val [centerX, centerY] = size / 2f
@@ -166,7 +167,8 @@ class Camera internal constructor(private val config: Config) {
         scope.translationY = centerY - cameraY
     }
 
-    internal fun transformLayerAbsolute(scope: GraphicsLayerScope) {
+    context(scope: GraphicsLayerScope)
+    internal fun transformLayerAbsolute() {
         scope.transformOrigin = TransformOrigin(0f, 0f)
         scope.scaleX = rawViewportScale
         scope.scaleY = rawViewportScale

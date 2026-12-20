@@ -34,24 +34,24 @@ internal class BlurSourceNode(private var state: BlurState) : BlurNode(), Global
     internal fun update(newState: BlurState) {
         if (state === newState) return
 
-        if (isAttached) state.detachSource(this)
+        if (isAttached) state.detachSource()
         releaseResources()
 
         state = newState
 
         if (isAttached) {
-            state.attachSource(this)
+            state.attachSource()
             invalidatePlacement()
             invalidateDraw()
         }
     }
 
-    override fun attachBlur() = state.attachSource(this)
+    override fun attachBlur() = state.attachSource()
 
     override fun detachBlur() {
         setFrameRefresh(false)
         changeWindowObservation(false)
-        state.detachSource(this)
+        state.detachSource()
     }
 
     internal fun updateCaptureDemand() {

@@ -62,8 +62,9 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
     @Composable
     open fun BeginContent() {}
 
-    internal fun attachAbility(js: HarmonyNapi, context: ArkValue) {
-        val active = AbilitySession(this, bindAbility(js, context))
+    context(js: HarmonyNapi)
+    internal fun attachAbility(context: ArkValue) {
+        val active = AbilitySession(this, bindAbility(context))
         session = active
         throwSuppressed({ initPoolLater(active.scope) }, ::detachAbility)
     }
@@ -88,7 +89,8 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
         }
     }
 
-    internal fun bindWindowOrientation(js: HarmonyNapi, orientation: ArkValue?) {
+    context(js: HarmonyNapi)
+    internal fun bindWindowOrientation(orientation: ArkValue?) {
         clearWindowOrientation()
         if (orientation == null) return
         val binding = HarmonyNapiWindowOrientation(js, orientation)
@@ -108,8 +110,9 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
     internal fun surfaceFor(id: String): HarmonyComposeSurface? =
         if (id.startsWith(HarmonyApplicationWindows.COMPONENT_PREFIX)) session?.windows?.surface(id) else surface
 
-    internal fun bindWindowHost(js: HarmonyNapi, host: ArkValue?) {
-        session?.windows?.bind(js, host)
+    context(js: HarmonyNapi)
+    internal fun bindWindowHost(host: ArkValue?) {
+        session?.windows?.bind(host)
     }
 
     internal fun closeWindow(id: String) {
@@ -170,8 +173,8 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
 
     companion {
         @OptIn(InternalResourceApi::class)
+        context(js: HarmonyNapi)
         internal fun attachApplication(
-            js: HarmonyNapi,
             context: ArkValue,
             applicationContext: ArkValue,
             application: PlatformApplication<*>?,
@@ -188,12 +191,12 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
             }
             setHarmonyResourceManager(manager)
             return application ?: throwSuppressed({
-                createProcess(js, applicationContext, createApplication)
+                createProcess(applicationContext, createApplication)
             }) { setHarmonyResourceManager(null) }
         }
 
+        context(js: HarmonyNapi)
         private fun createProcess(
-            js: HarmonyNapi,
             context: ArkValue,
             createApplication: (PlatformContext) -> PlatformApplication<*>,
         ): PlatformApplication<*> {

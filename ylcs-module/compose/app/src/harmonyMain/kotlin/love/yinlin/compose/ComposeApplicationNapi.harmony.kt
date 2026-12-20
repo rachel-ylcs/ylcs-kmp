@@ -26,14 +26,14 @@ fun HarmonyNapi.installComposeApplication(
         check(runtime.isSameEnvironment(environment)) { "Use the Compose application on its main ArkTS environment" }
         if (has(module, HarmonyXComponent.ExportName)) {
             val instance = checkNotNull(application) { "Attach the UIAbility before registering its XComponent" }
-            instance.surface.register(this, module, instance::surfaceFor)
+            instance.surface.register(module, instance::surfaceFor)
         }
         else runtime.initializeMainDispatcher()
 
         export(module, "attachAbility", 2) { args ->
-            val instance = PlatformApplication.attachApplication(this, args[0], args[1], application, createApplication)
+            val instance = PlatformApplication.attachApplication(args[0], args[1], application, createApplication)
             application = instance
-            instance.attachAbility(this, args[0])
+            instance.attachAbility(args[0])
             null
         }
 
@@ -57,12 +57,12 @@ fun HarmonyNapi.installComposeApplication(
         }
 
         export(module, "bindWindowOrientation", 1) { args ->
-            application?.bindWindowOrientation(this, nullable(args[0]))
+            application?.bindWindowOrientation(nullable(args[0]))
             null
         }
 
         export(module, "bindWindowHost", 1) { args ->
-            application?.bindWindowHost(this, nullable(args[0]))
+            application?.bindWindowHost(nullable(args[0]))
             null
         }
 

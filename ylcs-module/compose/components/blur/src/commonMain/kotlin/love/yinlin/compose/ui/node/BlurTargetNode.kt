@@ -22,18 +22,18 @@ internal class BlurTargetNode(private var state: BlurState, private var paramete
 
     internal fun update(newState: BlurState, newParameters: BlurParameters) {
         if (state !== newState) {
-            if (isAttached) state.detachTarget(this)
+            if (isAttached) state.detachTarget()
             releaseResources()
             state = newState
-            if (isAttached) state.attachTarget(this)
+            if (isAttached) state.attachTarget()
         }
         parameters = newParameters
         invalidateDraw()
     }
 
-    override fun attachBlur() = state.attachTarget(this)
+    override fun attachBlur() = state.attachTarget()
 
-    override fun detachBlur() = state.detachTarget(this)
+    override fun detachBlur() = state.detachTarget()
 
     internal fun invalidateSource() {
         if (isAttached) invalidateDraw()

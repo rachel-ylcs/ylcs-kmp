@@ -266,15 +266,15 @@ class ScenePlugin private constructor(
                     }
 
                     Box(modifier = Modifier.fillMaxSize().graphicsLayer {
-                        if (layer.layerType == LayerType.Relative) camera.transformLayerRelative(this, size)
-                        else camera.transformLayerAbsolute(this)
+                        if (layer.layerType == LayerType.Relative) camera.transformLayerRelative(size)
+                        else camera.transformLayerAbsolute()
                     }.drawWithCache {
                         if (layer.layerType == LayerType.Relative) {
                             camera.whenDirty { viewportSize, bounds ->
-                                layer.drawCacheVisibleLayerRelative(this, drawer, viewportSize, bounds)
+                                layer.drawCacheVisibleLayerRelative(drawer, viewportSize, bounds)
                             }
                         }
-                        else layer.drawCacheVisibleLayerAbsolute(this, drawer, camera.viewportSize)
+                        else layer.drawCacheVisibleLayerAbsolute(drawer, camera.viewportSize)
                     }.zIndex(layer.layerOrder.toFloat()))
                 }
             }

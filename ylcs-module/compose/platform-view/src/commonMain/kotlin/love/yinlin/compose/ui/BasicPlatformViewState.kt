@@ -64,12 +64,14 @@ abstract class BasicPlatformViewState<V : Any, P : Any> : PlatformViewStateOwner
     @Composable
     internal abstract fun Render(parameters: P, modifier: Modifier)
 
-    internal fun register(binding: PlatformViewBinding<V, P>) {
+    context(binding: PlatformViewBinding<V, P>)
+    internal fun register() {
         check(!releaseRequested) { "A released platform state cannot create another view" }
         bindings.add(binding)
     }
 
-    internal fun activate(binding: PlatformViewBinding<V, P>) {
+    context(binding: PlatformViewBinding<V, P>)
+    internal fun activate() {
         check(!releaseRequested) { "A released platform state cannot attach another host" }
         check(activeBinding == null || activeBinding === binding) { "A platform state cannot be mounted in two places" }
         activeBinding = binding
@@ -78,7 +80,8 @@ abstract class BasicPlatformViewState<V : Any, P : Any> : PlatformViewStateOwner
         attach(binding.requireView())
     }
 
-    internal fun deactivate(binding: PlatformViewBinding<V, P>) {
+    context(binding: PlatformViewBinding<V, P>)
+    internal fun deactivate() {
         binding.active = false
         if (activeBinding === binding) {
             activeBinding = null
@@ -86,12 +89,14 @@ abstract class BasicPlatformViewState<V : Any, P : Any> : PlatformViewStateOwner
         }
     }
 
-    internal fun synchronize(binding: PlatformViewBinding<V, P>, previous: P?, next: P) {
+    context(binding: PlatformViewBinding<V, P>)
+    internal fun synchronize(previous: P?, next: P) {
         if (!releaseRequested && activeBinding === binding && binding.active) synchronize(binding.requireView(), previous, next)
     }
 
-    internal fun finish(binding: PlatformViewBinding<V, P>) {
-        deactivate(binding)
+    context(binding: PlatformViewBinding<V, P>)
+    internal fun finish() {
+        deactivate()
         platformViewCleanup(
             binding::cancelTasks,
             { binding.view?.let(::detach) },

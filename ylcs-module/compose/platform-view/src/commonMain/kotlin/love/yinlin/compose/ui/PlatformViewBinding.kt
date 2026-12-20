@@ -18,14 +18,14 @@ internal class PlatformViewBinding<V : Any, P : Any>(private val state: BasicPla
     fun requireView(): V = requireNotNull(view) { "The platform view has not been created" }
 
     fun create(factory: () -> V): V {
-        state.register(this)
+        state.register()
         return throwSuppressed({ factory().also { view = it } }, ::finish)
     }
 
     fun activate() {
         if (closed || active) return
         throwSuppressed({
-            state.activate(this)
+            state.activate()
             applyParameters()
         }, ::finish)
     }
@@ -40,14 +40,14 @@ internal class PlatformViewBinding<V : Any, P : Any>(private val state: BasicPla
     private fun applyParameters() {
         if (active && hasUpdate && applied != parameters) {
             val next = parameters
-            state.synchronize(this, applied, next)
+            state.synchronize(applied, next)
             applied = next
         }
     }
 
     fun deactivate() {
         if (!closed) {
-            state.deactivate(this)
+            state.deactivate()
             cancelTasks()
         }
     }
@@ -66,7 +66,7 @@ internal class PlatformViewBinding<V : Any, P : Any>(private val state: BasicPla
     fun finish() {
         if (closed) return
         closed = true
-        state.finish(this)
+        state.finish()
     }
 
     fun clear() {
