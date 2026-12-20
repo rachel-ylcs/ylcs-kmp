@@ -24,7 +24,7 @@ class HarmonyUdmfData internal constructor(private var handle: CPointer<HarmonyU
 
     internal fun requireHandle(): CPointer<HarmonyUdmfDataType> = checkNotNull(handle) { "The UDMF data is destroyed" }
 
-    companion object {
+    companion {
         fun create(): HarmonyUdmfData? = OH_UdmfData_Create()?.let(::HarmonyUdmfData)
     }
 }

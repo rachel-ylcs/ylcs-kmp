@@ -40,7 +40,7 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlin.jvm.JvmName
 
 class NetClient internal constructor(val delegate: HttpClient) : AutoCloseable {
-    companion object {
+    companion {
         val Common by lazy { buildCommonNetClient() }
         val File by lazy { buildFileClient() }
     }

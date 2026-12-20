@@ -177,7 +177,7 @@ class HarmonyNativeWindow private constructor(private val handle: COpaquePointer
         LastFlushed(HarmonyNativeWindowBuffer(flushed), fence.value, FloatArray(16) { index -> matrix[index] })
     }
 
-    companion object {
+    companion {
         fun fromNative(handle: COpaquePointer): HarmonyNativeWindow = HarmonyNativeWindow(handle)
 
         fun create(surface: COpaquePointer?): HarmonyNativeWindow? = OH_NativeWindow_CreateNativeWindow(surface)?.let { HarmonyNativeWindow(it) }

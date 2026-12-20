@@ -119,7 +119,7 @@ class ScreenConcert : BasicScreen() {
             )
         }
 
-        companion object {
+        companion {
             val Empty = ConcertMemoryState([], [])
 
             fun create(concerts: List<Concert>, songs: List<ConcertSong>, attended: List<Int>): ConcertMemoryState {

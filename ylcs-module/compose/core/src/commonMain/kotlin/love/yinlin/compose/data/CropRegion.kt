@@ -27,7 +27,7 @@ data class CropRegion(
         size = Size(container.width * widthPercent, container.height * heightPercent)
     )
 
-    companion object {
+    companion {
         val Center = CropRegion(0.25f, 0.25f, 0.5f, 0.5f)
     }
 }

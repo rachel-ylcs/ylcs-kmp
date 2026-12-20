@@ -113,7 +113,7 @@ internal class CompressionOutput private constructor(
 
     fun toByteArray(): ByteArray = if (start == 0 && position == bytes.size) bytes else bytes.copyOfRange(start, position)
 
-    companion object {
+    companion {
         internal inline fun decompressBytes(limit: Int, block: (CompressionOutput) -> Unit): ByteArray {
             val output = CompressionOutput(limit)
             block(output)

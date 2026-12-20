@@ -14,7 +14,7 @@ open class CipherBenchmark {
     @Param("AES", "RC4", "XChaCha20")
     var cipherName: String = "AES"
 
-    private companion object {
+    companion {
         const val SIZE = 65536
         const val SENTENCE = "The quick brown fox jumps over the lazy dog. "
         val AES_KEY: ByteArray = ByteArray(32) { (it + 1).toByte() }

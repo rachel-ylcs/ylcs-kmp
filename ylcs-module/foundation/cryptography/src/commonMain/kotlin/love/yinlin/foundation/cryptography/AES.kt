@@ -23,7 +23,7 @@ class AES(
         NONE
     }
 
-    companion object {
+    companion {
         fun generateKey(keySize: KeySize = KeySize.B256): ByteArray = SecureEntropy.bytes(keySize.bytes)
 
         private const val BLOCK_SIZE = 16

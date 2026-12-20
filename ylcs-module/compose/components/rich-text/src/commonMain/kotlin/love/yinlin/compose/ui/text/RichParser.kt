@@ -33,7 +33,7 @@ class RichParser(converters: List<RichConverter>) {
         }
     }
 
-    companion object {
+    companion {
         val Default = RichParser([])
     }
 }

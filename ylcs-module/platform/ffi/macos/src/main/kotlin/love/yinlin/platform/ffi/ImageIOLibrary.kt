@@ -5,8 +5,7 @@ inline val FFI.imageIO: ImageIOLibrary get() = ImageIOLibrary.Instance
 
 @Suppress("PropertyName", "unused", "SpellCheckingInspection")
 class ImageIOLibrary private constructor() : NativeLibrary("/System/Library/Frameworks/ImageIO.framework/ImageIO") {
-    @PublishedApi
-    internal companion object {
+    companion {
         @PublishedApi
         internal val Instance = ImageIOLibrary()
 

@@ -43,7 +43,7 @@ sealed interface BilibiliRichNode {
     @Serializable
     data class Picture(val id: String, val urlList: List<String>) : BilibiliRichNode
 
-    companion object {
+    companion {
         fun parse(nodes: JsonArray): Pair<List<BilibiliRichNode>, List<Picture>> {
             val pictures: MutableList<Picture> = []
             val items = buildList {

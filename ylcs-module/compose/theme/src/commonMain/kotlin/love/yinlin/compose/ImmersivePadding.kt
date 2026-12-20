@@ -37,7 +37,7 @@ data class ImmersivePadding(
     val withoutHorizontal: ImmersivePadding get() = this.copy(start = Dp.Hairline, end = Dp.Hairline)
     val withoutVertical: ImmersivePadding get() = this.copy(top = Dp.Hairline, bottom = Dp.Hairline)
 
-    companion object {
+    companion {
         val Zero = ImmersivePadding(PaddingValues.Zero)
     }
 }

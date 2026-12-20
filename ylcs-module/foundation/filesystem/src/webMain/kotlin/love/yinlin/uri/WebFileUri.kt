@@ -18,7 +18,7 @@ class WebFileUri private constructor(override val path: String, private val getF
 
     override suspend fun write(block: suspend (Sink) -> Unit): Unit = throw IOException("The browser grants read access to this file")
 
-    companion object {
+    companion {
         private const val LAUNCH_AUTHORITY = "web-file"
         private var pendingLaunch: Pair<Uri, WebFileUri>? = null
 

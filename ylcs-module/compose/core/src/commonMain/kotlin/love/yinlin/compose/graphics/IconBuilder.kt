@@ -15,7 +15,7 @@ import love.yinlin.lazy.lazyName
 
 @Stable
 class IconBuilder @PublishedApi internal constructor(private val builder: ImageVector.Builder) {
-    companion object {
+    companion {
         val BaseColor by lazy { SolidColor(Color.Black) }
     }
 

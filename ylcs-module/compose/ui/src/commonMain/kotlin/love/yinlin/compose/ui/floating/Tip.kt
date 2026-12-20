@@ -38,7 +38,7 @@ class Tip(private val scope: CoroutineScope) : Floating<Tip.Data>() {
     @Stable
     data class Data(val type: Type, val text: String)
 
-    companion object {
+    companion {
         private const val DEFAULT_DURATION = 3000L
     }
 

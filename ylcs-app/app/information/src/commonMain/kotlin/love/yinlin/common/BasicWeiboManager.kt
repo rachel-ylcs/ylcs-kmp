@@ -33,7 +33,7 @@ import love.yinlin.tpl.weibo.weiboHtmlToRichString
 
 @Stable
 abstract class BasicWeiboManager : MessageManager<Weibo>() {
-    companion object {
+    companion {
         private val searchUserMutex = Mutex()
 
         private val cookieMutex = Mutex()

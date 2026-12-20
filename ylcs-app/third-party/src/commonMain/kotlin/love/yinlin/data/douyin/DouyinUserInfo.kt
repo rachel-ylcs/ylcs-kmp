@@ -12,7 +12,7 @@ data class DouyinUserInfo(
     override val avatar: String, // 头像
     val uid: String, // 抖音的UID
 ) : UnifiedUserInfo {
-    companion object {
+    companion {
         val Default = [
             DouyinUserInfo("MS4wLjABAAAATAf7yHksdW6CBPSjl9CW8k3c_x_drbwg0CVLTowlwzE", "银临", "", "589727862"),
         ]

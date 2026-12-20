@@ -28,7 +28,7 @@ import kotlin.native.OsFamily
 import kotlin.native.Platform
 
 actual class Picker actual constructor(@Suppress("UNUSED_PARAMETER") context: PlatformContextProvider) : AutoCloseable {
-    companion object {
+    companion {
         @OptIn(DelicateCoroutinesApi::class, ExperimentalCoroutinesApi::class, ExperimentalNativeApi::class)
         private val dialogScope: CoroutineScope by lazy {
             val dispatcher = if (Platform.osFamily == OsFamily.MACOSX) Dispatchers.Main else newSingleThreadContext("Rachel Picker")

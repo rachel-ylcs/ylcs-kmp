@@ -32,7 +32,7 @@ class NetCookie private constructor(private val raw: RawMap) : Map<String, Cooki
         }
     })
 
-    companion object {
+    companion {
         operator fun of(): NetCookie = Empty
         operator fun of(item: Pair<String, String>): NetCookie = NetCookie(item)
         operator fun of(vararg items: Pair<String, String>): NetCookie = NetCookie(*items)

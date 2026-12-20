@@ -29,7 +29,7 @@ interface CompressionCodec {
      */
     fun decompressPlaceable(src: ByteArray, dst: ByteArray, dstOffset: Int = 0): Int
 
-    companion object {
+    companion {
         internal const val DEFAULT_DECOMPRESSION_LIMIT = 64 * 1024 * 1024
 
         internal fun checkDecompressionLimit(limit: Int) {

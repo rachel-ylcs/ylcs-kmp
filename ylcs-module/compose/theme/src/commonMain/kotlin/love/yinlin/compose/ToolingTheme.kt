@@ -6,7 +6,7 @@ import androidx.compose.runtime.Stable
 data class ToolingTheme(
     val enableBallonTip: Boolean
 ) {
-    companion object {
+    companion {
         val Default: ToolingTheme = ToolingTheme(
             enableBallonTip = false
         )

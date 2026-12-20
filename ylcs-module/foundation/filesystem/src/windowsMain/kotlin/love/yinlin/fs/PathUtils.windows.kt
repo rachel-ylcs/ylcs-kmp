@@ -54,7 +54,7 @@ data class DriverInfo(
     val totalSpace: Long, // 总空间 Byte
     val freeSpace: Long, // 剩余空间 Byte
 ) {
-    companion object {
+    companion {
         internal fun getDriversBitmap(): List<Char> {
             var value = GetLogicalDrives()
             val bm: MutableList<Char> = []

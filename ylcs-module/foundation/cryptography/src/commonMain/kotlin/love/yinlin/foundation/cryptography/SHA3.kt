@@ -12,16 +12,16 @@ class SHA3(type: BitType = BitType.B256) : ByteDigest() {
         B512(512)
     }
 
-    private companion object {
-        val Rotations: IntArray = [0, 1, 62, 28, 27, 36, 44, 6, 55, 20, 3, 10, 43, 25, 39, 41, 45, 15, 21, 8, 18, 2, 61, 56, 14]
+    companion {
+        private val Rotations: IntArray = [0, 1, 62, 28, 27, 36, 44, 6, 55, 20, 3, 10, 43, 25, 39, 41, 45, 15, 21, 8, 18, 2, 61, 56, 14]
 
-        val Destinations: IntArray = IntArray(25) { source ->
+        private val Destinations: IntArray = IntArray(25) { source ->
             val x = source % 5
             val y = source / 5
             y + 5 * ((2 * x + 3 * y) % 5)
         }
 
-        val Rounds: LongArray = [
+        private val Rounds: LongArray = [
             0x0000000000000001uL.toLong(), 0x0000000000008082uL.toLong(),
             0x800000000000808auL.toLong(), 0x8000000080008000uL.toLong(),
             0x000000000000808buL.toLong(), 0x0000000080000001uL.toLong(),

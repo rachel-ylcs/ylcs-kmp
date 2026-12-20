@@ -5,8 +5,7 @@ inline val FFI.ntdll: NtLayerLibrary get() = NtLayerLibrary.Instance
 
 @Suppress("PropertyName", "unused", "SpellCheckingInspection")
 class NtLayerLibrary private constructor() : NativeLibrary("ntdll") {
-    @PublishedApi
-    internal companion object {
+    companion {
         @PublishedApi
         internal val Instance = NtLayerLibrary()
 

@@ -8,7 +8,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class LrcTest {
-    companion object {
+    companion {
         private const val SOURCE = """
             [00:17.03]謇傲花瓣在烈火中惊艳成灰
             [00:23.67]灼烫的夜凝视某些虚伪

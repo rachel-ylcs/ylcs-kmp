@@ -72,7 +72,7 @@ class MultipleBlock(
         ) : Status, BlockStatus.Done
     }
 
-    companion object {
+    companion {
         private const val INTERACT_NEW_NOTE_DURATION = 200 // 新音符添加动画时长
 
         private const val INNER_TIP_ALPHA = 0.3f

@@ -10,11 +10,11 @@ internal enum class TomlScalarKind {
     LocalDate,
     LocalTime;
 
-    internal companion object {
-        fun isBareKey(char: Char): Boolean =
+    companion {
+        internal fun isBareKey(char: Char): Boolean =
             char in 'a' .. 'z' || char in 'A' .. 'Z' || char in '0' .. '9' || char == '_' || char == '-'
 
-        fun digit(char: Char): Int = when (char) {
+        internal fun digit(char: Char): Int = when (char) {
             in '0' .. '9' -> char - '0'
             in 'a' .. 'f' -> char - 'a' + 10
             in 'A' .. 'F' -> char - 'A' + 10
@@ -39,7 +39,7 @@ internal enum class TomlScalarKind {
             return if (digitSeen) i else -1
         }
 
-        fun numberKind(text: String): TomlScalarKind? {
+        internal fun numberKind(text: String): TomlScalarKind? {
             if (text.isEmpty()) return null
             if (text == "inf" || text == "+inf" || text == "-inf" ||
                 text == "nan" || text == "+nan" || text == "-nan") return TomlScalarKind.Float
@@ -67,7 +67,7 @@ internal enum class TomlScalarKind {
         }
 
         /** Called after lexical validation. Accumulating negatively includes Long.MIN_VALUE exactly. */
-        fun scalarLong(text: String): Long? {
+        internal fun scalarLong(text: String): Long? {
             var i = 0
             val negative = text[0] == '-'
             if (negative || text[0] == '+') ++i
@@ -101,7 +101,7 @@ internal enum class TomlScalarKind {
             return result
         }
 
-        fun dateTimeKind(text: String, version: TomlVersion): TomlScalarKind? {
+        internal fun dateTimeKind(text: String, version: TomlVersion): TomlScalarKind? {
             if (text.length < 5) return null
             val hasDate = text.length >= 10 && text[4] == '-' && text[7] == '-'
             var i = 0
@@ -140,10 +140,10 @@ internal enum class TomlScalarKind {
                     text[i + 3] != ':' || decimal(text, i + 4, 2) !in 0 .. 59) return null
                 else -> return null
             }
-            return TomlScalarKind.OffsetDateTime
+            return OffsetDateTime
         }
 
-        fun scalarDouble(text: String, kind: TomlScalarKind?): Double? = when (kind) {
+        internal fun scalarDouble(text: String, kind: TomlScalarKind?): Double? = when (kind) {
             Integer -> scalarLong(text)?.toDouble()
             Float -> when (text) {
                 "inf", "+inf" -> Double.POSITIVE_INFINITY

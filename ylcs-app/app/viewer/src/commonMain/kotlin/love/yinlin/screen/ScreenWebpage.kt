@@ -18,7 +18,7 @@ import love.yinlin.platform.Platform
 
 @Stable
 class ScreenWebpage(url: String) : Screen() {
-    companion object {
+    companion {
         fun navigateFrom(previous: BasicScreen, arg: String) {
             Platform.use(
                 *Platform.Desktop, Platform.LinuxNative,

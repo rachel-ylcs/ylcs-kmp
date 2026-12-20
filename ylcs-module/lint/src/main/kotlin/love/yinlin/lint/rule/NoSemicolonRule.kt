@@ -84,7 +84,7 @@ internal class NoSemicolonRule : RuleV2(RuleId(ID), About(maintainer = "YLCS")) 
             else -> false
         }
 
-    companion object {
+    companion {
         const val ID = "ylcs:no-semi"
     }
 }

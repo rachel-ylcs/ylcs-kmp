@@ -11,7 +11,7 @@ class Authorization(
     private val logger: ServerLogger,
     private val redis: RedisService
 ) {
-    companion object {
+    companion {
         const val TOKEN_SECRET_KEY = "TokenSecretKey"
     }
 

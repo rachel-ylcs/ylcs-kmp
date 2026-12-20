@@ -9,7 +9,7 @@ import kotlin.reflect.KProperty
 
 @Stable
 abstract class CacheState : ConfigState, ReadWriteProperty<Any?, Long> {
-    companion object {
+    companion {
         const val UPDATE = Long.MAX_VALUE
     }
 

@@ -245,12 +245,12 @@ internal class ColorCutQuantizer(
         }
     }
 
-    private companion object {
-        const val QUANTIZE_WORD_WIDTH = 5
-        const val QUANTIZE_WORD_MASK = (1 shl QUANTIZE_WORD_WIDTH) - 1
-        const val COMPONENT_RED = -3
-        const val COMPONENT_GREEN = -2
-        const val COMPONENT_BLUE = -1
-        const val WORD_WIDTH = 8
+    companion {
+        private const val QUANTIZE_WORD_WIDTH = 5
+        private const val QUANTIZE_WORD_MASK = (1 shl QUANTIZE_WORD_WIDTH) - 1
+        private const val COMPONENT_RED = -3
+        private const val COMPONENT_GREEN = -2
+        private const val COMPONENT_BLUE = -1
+        private const val WORD_WIDTH = 8
     }
 }

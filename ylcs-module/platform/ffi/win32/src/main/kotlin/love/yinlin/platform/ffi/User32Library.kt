@@ -5,8 +5,7 @@ inline val FFI.user32: User32Library get() = User32Library.Instance
 
 @Suppress("PropertyName", "unused", "SpellCheckingInspection")
 class User32Library private constructor() : NativeLibrary("user32") {
-    @PublishedApi
-    internal companion object {
+    companion {
         @PublishedApi
         internal val Instance = User32Library()
 

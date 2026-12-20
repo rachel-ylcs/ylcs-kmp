@@ -55,7 +55,7 @@ private fun DrawScope.drawPaintPath(paths: List<Long>, ratio: Float, width: Floa
 
 @Stable
 class PaintCanvasState(basePaths: List<PaintPath> = []) {
-    companion object {
+    companion {
         val defaultColor = Colors.Black
         val defaultBackground = Colors.White
         val colors1: Array<Color> = [

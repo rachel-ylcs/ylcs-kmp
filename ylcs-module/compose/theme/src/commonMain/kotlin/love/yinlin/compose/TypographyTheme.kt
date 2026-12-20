@@ -5,6 +5,14 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 
+internal val Number.style: TextStyle get() = this.toDouble().sp.let {
+    TextStyle(
+        fontSize = it,
+        lineHeight = it * 1.3333f,
+        letterSpacing = it * 0.0125f
+    )
+}
+
 @Stable
 data class TypographyTheme(
     val v1: TextStyle,
@@ -20,15 +28,7 @@ data class TypographyTheme(
 ) {
     internal val default = v7
 
-    companion object {
-        internal val Number.style: TextStyle get() = this.toDouble().sp.let {
-            TextStyle(
-                fontSize = it,
-                lineHeight = it * 1.3333f,
-                letterSpacing = it * 0.0125f
-            )
-        }
-
+    companion {
         val Default = TypographyTheme(
             v1 = 64.style,
             v2 = 48.style,

@@ -55,7 +55,7 @@ private suspend fun FileSystemWritableFileStream.abortAfter(error: Throwable) = 
 }
 
 private class WebFile private constructor(private val uri: String, private val segments: List<String>) : File() {
-    companion object {
+    companion {
         fun from(path: String): WebFile {
             val separators = path.replace('\\', '/')
             val absolute = separators.startsWith('/')

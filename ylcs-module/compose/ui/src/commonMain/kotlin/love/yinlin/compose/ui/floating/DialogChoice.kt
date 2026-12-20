@@ -102,7 +102,7 @@ abstract class DialogChoice : Dialog<Int>() {
         } else null
     }
 
-    companion object {
+    companion {
         @Stable
         fun fromItems(items: List<String>, title: String? = ValueTheme.runtime()): DialogChoice = object : ByList() {
             override val title: String? = title

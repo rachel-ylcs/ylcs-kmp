@@ -5,9 +5,9 @@ import androidx.compose.ui.util.*
 import kotlin.math.*
 
 @Stable
+@Suppress("NOTHING_TO_INLINE")
 interface Interpolator {
-    @Suppress("NOTHING_TO_INLINE")
-    companion object {
+    companion {
         const val PI = 3.141592f
 
         // 映射

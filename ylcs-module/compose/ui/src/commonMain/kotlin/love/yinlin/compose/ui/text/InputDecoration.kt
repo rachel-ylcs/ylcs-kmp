@@ -68,7 +68,7 @@ interface InputDecoration {
             else Layout(modifier = Modifier.size(Theme.size.icon), MeasurePolicies.Empty)
         }
 
-        companion object {
+        companion {
             val Clear = Icon(
                 icon = { Icons.Clear },
                 visible = InputState::isNotEmpty,

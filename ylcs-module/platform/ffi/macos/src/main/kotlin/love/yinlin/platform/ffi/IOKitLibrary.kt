@@ -5,8 +5,7 @@ inline val FFI.iokit: IOKitLibrary get() = IOKitLibrary.Instance
 
 @Suppress("PropertyName", "unused", "SpellCheckingInspection")
 class IOKitLibrary private constructor() : NativeLibrary("/System/Library/Frameworks/IOKit.framework/IOKit") {
-    @PublishedApi
-    internal companion object {
+    companion {
         @PublishedApi
         internal val Instance = IOKitLibrary()
 

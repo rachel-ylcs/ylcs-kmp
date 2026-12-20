@@ -1,3 +1,4 @@
+@file:Suppress("UnusedReceiverParameter")
 package love.yinlin.compose.graphics
 
 import androidx.compose.ui.graphics.ImageBitmap
@@ -7,7 +8,8 @@ import love.yinlin.compose.data.ImageQuality
 
 // ByteArray <-> ImageBitmap
 
-expect fun ImageBitmap.Companion.decode(data: ByteArray): ImageBitmap?
+internal expect fun decodeImageBitmap(data: ByteArray): ImageBitmap?
+companion fun ImageBitmap.decode(data: ByteArray): ImageBitmap? = decodeImageBitmap(data)
 expect fun ImageBitmap.encode(format: ImageFormat = ImageFormat.WEBP, quality: ImageQuality = ImageQuality.Full): ByteArray?
 
 // Image process
@@ -16,16 +18,13 @@ expect class PlatformImage {
     val width: Int
     val height: Int
     val hasAlpha: Boolean
-
-    companion object
 }
 
-expect fun PlatformImage.Companion.decode(data: ByteArray): PlatformImage?
+internal expect fun decodePlatformImage(data: ByteArray): PlatformImage?
+companion fun PlatformImage.decode(data: ByteArray): PlatformImage? = decodePlatformImage(data)
 expect fun PlatformImage.encode(format: ImageFormat = ImageFormat.WEBP, quality: ImageQuality = ImageQuality.Full): ByteArray?
 expect fun PlatformImage.detachImageBitmap(): ImageBitmap
 expect fun PlatformImage.copy(): PlatformImage?
-
-
 expect fun PlatformImage.crop(rect: CropRegion)
 
 internal fun calculateThumbnailScale(width: Int, height: Int, longImageThreshold: Float, maxSizeNormal: Int, minSizeLong: Int): Triple<Int, Int, Boolean> {

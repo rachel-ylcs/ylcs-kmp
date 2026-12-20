@@ -9,7 +9,7 @@ class TomlArray private constructor(
     override fun equals(other: Any?): Boolean = other is TomlArray && content == other.content
     override fun hashCode(): Int = content.hashCode()
 
-    internal companion object {
-        fun owned(content: List<TomlElement>): TomlArray = TomlArray(content, Unit)
+    companion {
+        internal fun owned(content: List<TomlElement>): TomlArray = TomlArray(content, Unit)
     }
 }

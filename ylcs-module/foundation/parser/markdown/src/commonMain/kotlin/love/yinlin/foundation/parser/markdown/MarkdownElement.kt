@@ -5,8 +5,8 @@ sealed class MarkdownElement {
 
     final override fun toString(): String = Markdown.encodeToString(this)
 
-    internal companion object {
-        fun normalizeMarkdownInlines(content: List<MarkdownInline>): List<MarkdownInline> {
+    companion {
+        internal fun normalizeMarkdownInlines(content: List<MarkdownInline>): List<MarkdownInline> {
             val result = ArrayList<MarkdownInline>(minOf(content.size, 64))
             var pending: MarkdownText? = null
             var text: StringBuilder? = null

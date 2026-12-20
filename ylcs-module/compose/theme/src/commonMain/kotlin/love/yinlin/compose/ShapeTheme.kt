@@ -10,6 +10,8 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
+private val Number.shape: RoundedCornerShape get() = RoundedCornerShape(this.toDouble().dp)
+
 @Stable
 data class ShapeTheme(
     val v1: RoundedCornerShape,
@@ -23,13 +25,11 @@ data class ShapeTheme(
     val v9: RoundedCornerShape,
     val v10: RoundedCornerShape,
 ) {
-    companion object {
+    companion {
         private val Circle = RoundedCornerShape(50)
         private val Rectangle = object : Shape {
             override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density) = Outline.Rectangle(size.toRect())
         }
-
-        private val Number.shape: RoundedCornerShape get() = RoundedCornerShape(this.toDouble().dp)
 
         val Default = ShapeTheme(
             v1 = 20.shape,

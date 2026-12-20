@@ -7,7 +7,7 @@ import java.lang.invoke.MethodHandle
 import java.lang.invoke.MethodType
 
 class ErrorBinder(handle: MethodHandle) {
-    internal companion object {
+    companion {
         private val capturedStateLayout = Linker.Option.captureStateLayout()
         private val errorHandle = capturedStateLayout.varHandle(PathElement.groupElement("GetLastError"))
         internal val errorLinkerOption = Linker.Option.captureCallState("GetLastError")

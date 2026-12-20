@@ -12,7 +12,7 @@ class YamlObject private constructor(
     override fun equals(other: Any?): Boolean = other is YamlObject && content == other.content
     override fun hashCode(): Int = content.hashCode()
 
-    internal companion object {
-        fun owned(content: Map<String, YamlElement>): YamlObject = YamlObject(content, Unit)
+    companion {
+        internal fun owned(content: Map<String, YamlElement>): YamlObject = YamlObject(content, Unit)
     }
 }

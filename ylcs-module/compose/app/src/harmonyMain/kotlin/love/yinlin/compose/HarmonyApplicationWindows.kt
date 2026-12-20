@@ -1,4 +1,3 @@
-@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.compose
 
 import androidx.compose.runtime.Composable
@@ -61,7 +60,7 @@ internal class HarmonyApplicationWindows(
             return {}
         }
 
-        val id = "$ComponentPrefix${++nextId}"
+        val id = "$COMPONENT_PREFIX${++nextId}"
         val firstFrame = CompletableDeferred<Unit>()
 
         val surface = HarmonyComposeSurface(
@@ -129,8 +128,8 @@ internal class HarmonyApplicationWindows(
         var opening: Job? = null
     }
 
-    companion object {
-        const val ComponentPrefix = "rachel-compose-window-"
+    companion {
+        const val COMPONENT_PREFIX = "rachel-compose-window-"
         private var nextId = 0L
     }
 }

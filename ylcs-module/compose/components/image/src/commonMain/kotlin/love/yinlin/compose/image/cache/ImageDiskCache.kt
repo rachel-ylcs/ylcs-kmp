@@ -15,7 +15,7 @@ internal class ImageDiskCache(
     maxBytes: Long,
     private val maxSourceBytes: Int
 ) {
-    companion object {
+    companion {
         const val MAGIC = 0x19911211
 
         private fun imageCacheMix(value: Int): Int {

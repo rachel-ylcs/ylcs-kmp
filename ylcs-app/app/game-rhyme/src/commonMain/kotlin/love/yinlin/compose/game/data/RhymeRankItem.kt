@@ -18,7 +18,7 @@ data class RhymeRankItem(
     val score: Int,
     val statistics: List<Int>
 ) {
-    companion object {
+    companion {
         fun parse(rankList: List<RhymeRank>): Map<RhymeDifficulty, List<RhymeRankItem>> {
             return rankList.groupBy { enum(it.result.difficulty, RhymeDifficulty.Easy) }.mapValues { [_, items] ->
                 items.asSequence().sortedByDescending { it.result.score }.map { (val rid, val uid, val name, val result) ->

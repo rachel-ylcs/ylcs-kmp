@@ -6,7 +6,7 @@ import java.lang.ref.Cleaner
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 class RAII(constructor: () -> Long, private val destructor: (Long) -> Unit) : Runnable {
-    internal companion object {
+    companion {
         internal val cleaner: Cleaner = Cleaner.create()
     }
 

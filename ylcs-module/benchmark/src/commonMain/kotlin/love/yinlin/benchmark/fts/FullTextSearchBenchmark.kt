@@ -12,7 +12,7 @@ open class FullTextSearchBenchmark {
     @Param("1000", "5000")
     var documents: Int = 1000
 
-    private companion object {
+    companion {
         const val QUERY = "brown river"
     }
 

@@ -26,7 +26,7 @@ class HarmonyUdmfRecord internal constructor(
         return checkNotNull(handle) { "The UDMF record is destroyed" }
     }
 
-    companion object {
+    companion {
         fun create(): HarmonyUdmfRecord? = OH_UdmfRecord_Create()?.let { HarmonyUdmfRecord(it, null) }
     }
 }

@@ -13,8 +13,8 @@ internal class ScreenStore : AutoCloseable {
         var removed: Boolean = false
     )
 
-    internal companion object {
-        const val DEFAULT_SCREEN_VIEWMODEL_KEY = "love.yinlin.screen"
+    companion {
+        internal const val DEFAULT_SCREEN_VIEWMODEL_KEY = "love.yinlin.screen"
     }
 
     internal val provider: ViewModelStoreProvider = ViewModelStoreProvider(parentStore = null)

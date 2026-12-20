@@ -28,7 +28,7 @@ internal data class ScreenKey(
 
     override fun toString(): String = toJsonString()
 
-    companion object {
+    companion {
         fun parse(json: String): ScreenKey = json.parseJsonValue()
     }
 }

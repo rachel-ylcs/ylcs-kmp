@@ -21,7 +21,7 @@ internal class ScreenArgs(raw: JsonArray) {
         override fun decode(value: JsonArray): ScreenArgs = ScreenArgs(value)
     }
 
-    companion object {
+    companion {
         @Stable
         val Empty: ScreenArgs = ScreenArgs(jsonArray { })
 

@@ -5,8 +5,7 @@ inline val FFI.security: SecurityLibrary get() = SecurityLibrary.Instance
 
 @Suppress("PropertyName", "unused", "SpellCheckingInspection")
 class SecurityLibrary private constructor() : NativeLibrary("/System/Library/Frameworks/Security.framework/Security") {
-    @PublishedApi
-    internal companion object {
+    companion {
         @PublishedApi
         internal val Instance = SecurityLibrary()
 

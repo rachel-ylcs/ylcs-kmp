@@ -7,7 +7,7 @@ import love.yinlin.foundation.parser.arguments.Arguments
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class ArgumentsBenchmark {
-    private companion object {
+    companion {
         const val COMMAND_LINE = "app.exe --input=input.txt --output=output.txt --level=3 --workers=8 --verbose --timeout=1500 --label=\"benchmark payload\" --mode=strict"
 
         val ARGS: Array<out String> = [

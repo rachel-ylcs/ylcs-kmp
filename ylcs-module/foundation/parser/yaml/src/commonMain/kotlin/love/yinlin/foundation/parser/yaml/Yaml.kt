@@ -6,7 +6,7 @@ class Yaml(val configuration: YamlConfiguration = YamlConfiguration()) {
     fun parse(@Language("YAML") source: String): YamlDocument = YamlParser(source, configuration).parse()
     fun encodeToString(element: YamlElement): String = YamlWriter(configuration).write(element)
 
-    companion object {
+    companion {
         val Default: Yaml = Yaml()
 
         fun parse(@Language("YAML") source: String): YamlDocument = Default.parse(source)

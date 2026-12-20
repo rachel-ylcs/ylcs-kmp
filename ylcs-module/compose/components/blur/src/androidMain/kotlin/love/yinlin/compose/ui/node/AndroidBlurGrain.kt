@@ -33,7 +33,7 @@ internal class AndroidBlurGrain : BlurGrain {
         repeating = null
     }
 
-    private companion object {
+    companion {
         private const val TILE_SIZE = 64
         private var sharedTile = WeakReference<Bitmap>(null)
 

@@ -34,7 +34,7 @@ class ValueTheme(
     val windowAlwaysTopEnableText: String,
     val windowAlwaysTopDisableText: String,
 ) {
-    companion object {
+    companion {
         /**
          * 空值的形式表述, 在Composable作用域内默认值会被替换成 LocalValueTheme 中的值
          */

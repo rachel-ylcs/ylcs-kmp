@@ -26,7 +26,7 @@ enum class FOType {
     INVALID_POS, // 位置错误
     INCORRECT; // 错误
 
-    companion object {
+    companion {
         private val symbol: Set<Char> = ['，', '。', '：', '！', '？']
 
         fun check(ch: Char): Boolean = ch.code !in 0 .. 127 && ch !in symbol

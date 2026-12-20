@@ -50,7 +50,7 @@ class HarmonyAVPlaybackStrategy private constructor(private var handle: CPointer
 
     internal fun requireHandle(): CPointer<HarmonyAVPlaybackStrategyType> = checkNotNull(handle) { "The playback strategy is destroyed" }
 
-    companion object {
+    companion {
         fun create(): HarmonyAVPlaybackStrategy? = OH_AVPlaybackStrategy_Create()?.let(::HarmonyAVPlaybackStrategy)
     }
 }

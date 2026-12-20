@@ -6,7 +6,7 @@ import kotlin.collections.plus
 
 @Stable
 class DouyinParameters(private val items: List<Pair<String, String>>) {
-    companion object {
+    companion {
         val Common = DouyinParameters([
             "device_platform" to "webapp",
             "aid" to "6383",

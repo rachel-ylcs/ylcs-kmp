@@ -73,7 +73,7 @@ interface VideoActionBar {
         }
     }
 
-    companion object {
+    companion {
         val None: Factory = { null }
         val Progress: Factory = ::ProgressActionBar
         fun topDefault(context: PlatformContextProvider, onBack: () -> Unit): Factory = { TopDefaultActionBar(context, onBack) }

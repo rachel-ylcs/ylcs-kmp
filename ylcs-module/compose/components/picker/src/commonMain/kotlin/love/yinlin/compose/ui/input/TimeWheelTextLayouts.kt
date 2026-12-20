@@ -7,7 +7,7 @@ import androidx.compose.ui.text.TextStyle
 
 @Stable
 internal class TimeWheelTextLayouts(private val measurer: TextMeasurer, private val style: TextStyle) {
-    companion object {
+    companion {
         private val TimeWheelLabels = Array(TimePickerState.MINUTES) { it.toString().padStart(2, '0') }
     }
 

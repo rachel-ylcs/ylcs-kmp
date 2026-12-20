@@ -79,7 +79,7 @@ internal class DialogModFilter : DialogTemplate<DialogModFilter.ModFilter>() {
         val composerList: List<FilterInfo>,
     )
 
-    companion object {
+    companion {
         val SplitChain = { raw: String ->
             raw.splitToSequence(',').map(String::trim)
         }

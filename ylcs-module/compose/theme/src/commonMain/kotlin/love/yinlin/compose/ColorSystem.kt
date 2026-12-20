@@ -29,7 +29,7 @@ data class ColorTheme(
     val disabledContainer: Color, // 禁止容器色
     val scrim: Color, // 遮罩色
 ) {
-    companion object {
+    companion {
         internal val DefaultLight = ColorTheme(
             primary = Color(0xff356b82),
             primaryContainer = Color(0xff2d5c70),
@@ -91,7 +91,7 @@ data class ColorTheme(
 
 @Stable
 data class ColorSystem(val light: ColorTheme, val dark: ColorTheme) {
-    companion object {
+    companion {
         val Default = ColorSystem(light = ColorTheme.DefaultLight, dark = ColorTheme.DefaultDark)
     }
 }

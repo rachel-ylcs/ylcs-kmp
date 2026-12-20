@@ -21,7 +21,7 @@ data class DurationTheme(
     val v9: Int,
     val v10: Int,
 ) {
-    companion object {
+    companion {
         val Default = DurationTheme(
             v1 = 1500,
             v2 = 1000,
@@ -58,7 +58,7 @@ data class AnimationTheme(
     val enter: (duration: Int) -> EnterTransition,
     val exit: (duration: Int) -> ExitTransition,
 ) {
-    companion object {
+    companion {
         val Default: AnimationTheme = AnimationTheme(
             duration = DurationTheme.Default,
             enter = {

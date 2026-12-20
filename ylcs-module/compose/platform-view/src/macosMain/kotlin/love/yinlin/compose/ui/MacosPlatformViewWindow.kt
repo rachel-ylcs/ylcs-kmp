@@ -76,7 +76,7 @@ internal class MacosPlatformViewWindow private constructor(private val context: 
         }
     }
 
-    companion object {
+    companion {
         private val windows = mutableMapOf<NativeWindowScope, MacosPlatformViewWindow>()
 
         fun acquire(context: NativeWindowContext): MacosPlatformViewWindow = windows.getOrPut(context.window) { MacosPlatformViewWindow(context) }

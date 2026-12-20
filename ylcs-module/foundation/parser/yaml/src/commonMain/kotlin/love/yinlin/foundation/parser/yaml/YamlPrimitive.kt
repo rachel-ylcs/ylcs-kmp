@@ -16,12 +16,10 @@ sealed class YamlPrimitive : YamlElement() {
     internal val internalDouble: Double? get() = YamlScalarKind.scalarDouble(content)
     internal val internalFloat: Float? get() = internalDouble?.toFloat()
 
-    companion object {
-        operator fun invoke(value: String?): YamlPrimitive =
-            if (value == null) YamlNull else YamlLiteral(value, YamlScalarKind.String)
+    companion {
+        operator fun invoke(value: String?): YamlPrimitive = if (value == null) YamlNull else YamlLiteral(value, YamlScalarKind.String)
 
-        operator fun invoke(value: Boolean?): YamlPrimitive =
-            if (value == null) YamlNull else YamlLiteral(value.toString(), YamlScalarKind.Boolean)
+        operator fun invoke(value: Boolean?): YamlPrimitive = if (value == null) YamlNull else YamlLiteral(value.toString(), YamlScalarKind.Boolean)
 
         operator fun invoke(value: Number?): YamlPrimitive {
             if (value == null) return YamlNull

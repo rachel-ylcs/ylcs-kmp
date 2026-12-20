@@ -22,7 +22,7 @@ class HarmonyAVMediaSource private constructor(private var handle: CPointer<Harm
 
     internal fun requireHandle(): CPointer<HarmonyAVMediaSourceType> = checkNotNull(handle) { "The media source is destroyed" }
 
-    companion object {
+    companion {
         fun createWithUrl(url: String): HarmonyAVMediaSource? {
             require('\u0000' !in url)
             return OH_AVMediaSource_CreateWithUrl(url, null)?.let(::HarmonyAVMediaSource)

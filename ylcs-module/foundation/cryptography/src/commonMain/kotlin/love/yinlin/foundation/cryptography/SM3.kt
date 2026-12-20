@@ -4,8 +4,8 @@ import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 
 class SM3 : ByteDigest() {
-    private companion object {
-        val ROT: IntArray = IntArray(64) { i ->
+    companion {
+        private val ROT: IntArray = IntArray(64) { i ->
             (if (i < 16) 0x79CC4519 else 0x7A879D8A).rotateLeft(i)
         }
     }

@@ -7,7 +7,7 @@ class HarmonyWebSession internal constructor(
     internal val id: Int,
     internal val client: HarmonyWebClient
 ) : HarmonyPlatformView, AutoCloseable {
-    internal companion object {
+    companion {
         val Pool = mutableMapOf<Int, HarmonyWebSession>()
     }
 

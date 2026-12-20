@@ -11,7 +11,7 @@ private val environments = mutableMapOf<napi_env, ArkEnvironmentLifetime>()
 
 @OptIn(ExperimentalForeignApi::class)
 internal class ArkEnvironmentLifetime {
-    companion object {
+    companion {
         fun from(raw: RawHarmonyNapi): ArkEnvironmentLifetime = environments.getOrPut(raw.env) {
             val lifetime = ArkEnvironmentLifetime()
             installCleanup(raw) {

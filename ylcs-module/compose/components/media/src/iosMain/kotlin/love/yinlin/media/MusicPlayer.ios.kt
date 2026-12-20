@@ -19,9 +19,9 @@ import kotlin.time.Duration.Companion.milliseconds
 @Stable
 @OptIn(ExperimentalForeignApi::class)
 class IOSMusicPlayer(fetcher: MediaMetadataFetcher) : CommonMusicPlayer(fetcher) {
-    private companion object {
+    companion {
         // 系统锁屏信息和遥控命令也是应用级资源，只交给一个 MusicPlayer。
-        var remoteOwner: IOSMusicPlayer? = null
+        private var remoteOwner: IOSMusicPlayer? = null
     }
 
     private data class CommandBinding(

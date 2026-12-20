@@ -27,7 +27,7 @@ import love.yinlin.compose.LocalStyle
 data class AutoSizer(private val min: TextUnit, private val max: TextUnit, private val step: TextUnit = 0.25.sp) {
     internal val delegate: TextAutoSize = TextAutoSize.StepBased(min, max, step)
 
-    companion object {
+    companion {
         val Default = AutoSizer(10.sp, 100.sp)
     }
 }

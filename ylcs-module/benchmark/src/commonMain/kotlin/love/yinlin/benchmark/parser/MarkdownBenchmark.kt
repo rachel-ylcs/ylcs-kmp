@@ -7,7 +7,7 @@ import love.yinlin.foundation.parser.markdown.Markdown
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class MarkdownBenchmark {
-    private companion object {
+    companion {
         val SOURCE: String = buildString {
             repeat(48) { index ->
                 appendLine("# Section $index")

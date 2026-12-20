@@ -10,7 +10,7 @@ enum class MessageType {
     RedBook,
     Douyin;
 
-    companion object {
+    companion {
         val Default = Weibo
     }
 }

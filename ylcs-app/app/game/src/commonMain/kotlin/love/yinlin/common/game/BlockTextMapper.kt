@@ -67,7 +67,7 @@ object BlockTextMapper : GameMapper(), GameAnswerInfo, GameRecordInfo {
 
         inline fun <R> decode(block: (Char, Boolean) -> R) = block(value.lowChar, value.anyFlag(0x10000))
 
-        companion object {
+        companion {
             val Empty = BlockCharacter(BTConfig.CHAR_EMPTY, false)
             val Blank = BlockCharacter(BTConfig.CHAR_BLANK, true)
         }

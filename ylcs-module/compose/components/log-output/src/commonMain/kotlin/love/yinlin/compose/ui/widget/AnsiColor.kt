@@ -14,7 +14,7 @@ sealed interface AnsiColor {
     @Stable
     data class Rgb(val red: Int, val green: Int, val blue: Int) : AnsiColor
 
-    companion object {
+    companion {
         private val ResolveSteps: IntArray = [0, 95, 135, 175, 215, 255]
 
         @Composable

@@ -2,7 +2,7 @@ package love.yinlin.foundation.fts
 
 /** 两个 Int 编码 gram，避免 HashMap<Long, ...> 的装箱和 JS 的 Long 运算。high 的低两位保存长度。 */
 internal class GramTable(val high: IntArray, val low: IntArray, val values: Array<PostingList?>) {
-    companion object {
+    companion {
         internal fun hash(high: Int, low: Int): Int {
             var value = low xor (high * -1640531527)
             value = (value xor (value ushr 16)) * -2048144789

@@ -22,7 +22,7 @@ inline fun Offset.slope(other: Offset): Float = (other.x - this.x).let { if (it 
 
 inline fun Offset.distance(other: Offset): Float = (this - other).getDistance()
 
-fun Offset.Companion.cramerCenter(pos1: Offset, pos2: Offset, pos3: Offset, pos4: Offset): Offset {
+companion fun Offset.cramerCenter(pos1: Offset, pos2: Offset, pos3: Offset, pos4: Offset): Offset {
     // Cramer Rule
     val a1 = pos1.y - pos3.y
     val b1 = pos3.x - pos1.x

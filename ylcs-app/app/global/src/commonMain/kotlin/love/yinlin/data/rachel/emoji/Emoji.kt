@@ -21,7 +21,7 @@ data class Emoji(
         EmojiType.Lottie -> lottiePath
     } }
 
-    companion object {
+    companion {
         fun fromId(id: Int): Emoji? = when (id) {
             in EmojiType.Static.start .. EmojiType.Static.tail -> Emoji(id, EmojiType.Static)
             in EmojiType.Dynamic.start .. EmojiType.Dynamic.tail -> Emoji(id, EmojiType.Dynamic)

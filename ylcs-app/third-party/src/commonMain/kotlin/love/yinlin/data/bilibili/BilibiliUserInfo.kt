@@ -11,7 +11,7 @@ data class BilibiliUserInfo(
     override val name: String,
     override val avatar: String
 ) : UnifiedUserInfo {
-    companion object {
+    companion {
         val Default = [
             BilibiliUserInfo(id = "2460656", name = "银临", avatar = "")
         ]

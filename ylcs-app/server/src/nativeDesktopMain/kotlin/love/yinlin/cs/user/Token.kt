@@ -15,7 +15,7 @@ data class Token(
     val magic: Int = MAGIC,
     val timestamp: Long = Clock.CurrentLong
 ) {
-    companion object {
+    companion {
         const val MAGIC = 19911211
 
         fun fromBytes(bytes: ByteArray): Token? = catchingNull {

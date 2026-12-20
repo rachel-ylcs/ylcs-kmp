@@ -19,7 +19,7 @@ class BackgroundWave(
     val amplitudeRatio: Float,
     override val layerOrder: Int
 ) : Visible(), Dynamic {
-    companion object {
+    companion {
         private const val STEP = 20f
         private const val WAVE_ALPHA = 0.15f
         private val WaveStroke = Stroke(width = 16f)

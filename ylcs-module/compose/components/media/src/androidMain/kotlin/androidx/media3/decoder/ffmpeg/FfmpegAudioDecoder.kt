@@ -154,7 +154,7 @@ class FfmpegAudioDecoder(
 
     private external fun ffmpegRelease(context: Long)
 
-    companion object {
+    companion {
         private const val INITIAL_OUTPUT_BUFFER_SIZE_16BIT = 65535
         private const val INITIAL_OUTPUT_BUFFER_SIZE_32BIT = INITIAL_OUTPUT_BUFFER_SIZE_16BIT * 2
 

@@ -7,7 +7,7 @@ import kotlin.text.iterator
 
 @Stable
 class LogOutputState(val capacity: Int = DEFAULT_CAPACITY) {
-    companion object {
+    companion {
         const val DEFAULT_CAPACITY = 10000
     }
 

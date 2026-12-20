@@ -14,7 +14,7 @@ sealed class Character {
 
     var showText: String? = null
 
-    companion object {
+    companion {
         val Factory = mapOf(
             CharacterInfo.BuLi to ::CharacterBuLi,
             CharacterInfo.ChiChi to ::CharacterChiChi,

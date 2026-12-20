@@ -53,7 +53,7 @@ private fun VideoPlayerControlBar(
 
 @Stable
 abstract class VideoController(topBar: VideoActionBar.Factory, bottomBar: VideoActionBar.Factory) : VideoState() {
-    companion object {
+    companion {
         val DefaultUpdateFrequency = 100.milliseconds
     }
 

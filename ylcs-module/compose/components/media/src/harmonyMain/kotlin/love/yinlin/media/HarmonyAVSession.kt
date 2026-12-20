@@ -6,7 +6,6 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
@@ -428,7 +427,7 @@ internal class HarmonyAVSession private constructor(
         MediaPlayMode.Random -> LoopModeShuffle
     }
 
-    companion object {
+    companion {
         private const val Tag = "RachelMusic"
         private const val MaxLyricBytes = 40960
 

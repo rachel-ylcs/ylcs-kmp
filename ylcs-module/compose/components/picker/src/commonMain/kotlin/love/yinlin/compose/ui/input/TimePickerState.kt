@@ -11,13 +11,13 @@ import love.yinlin.time.Current
 
 @Stable
 class TimePickerState(initialTime: LocalTime = Clock.Current.time) {
-    internal companion object {
+    companion {
         private const val CENTER_PAGE = 1_000_000_080
         internal const val HOURS = 24
         internal const val MINUTES = 60
         internal const val SECONDS = 60
 
-        fun wheelValue(page: Int, range: Int): Int = (page - CENTER_PAGE).mod(range)
+        internal fun wheelValue(page: Int, range: Int): Int = (page - CENTER_PAGE).mod(range)
     }
 
     internal val hours = PagerState(currentPage = CENTER_PAGE + initialTime.hour) { Int.MAX_VALUE }

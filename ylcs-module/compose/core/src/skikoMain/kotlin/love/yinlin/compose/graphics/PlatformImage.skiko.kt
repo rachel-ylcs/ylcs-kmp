@@ -26,7 +26,7 @@ private val ImageFormat.encodedImageFormat: EncodedImageFormat get() = when (thi
     ImageFormat.WEBP -> EncodedImageFormat.WEBP
 }
 
-actual fun ImageBitmap.Companion.decode(data: ByteArray): ImageBitmap? = catchingNull {
+internal actual fun decodeImageBitmap(data: ByteArray): ImageBitmap? = catchingNull {
     Image.makeFromEncoded(data).use { image ->
         Bitmap.makeFromImage(image)
     }.asComposeImageBitmap()
@@ -44,10 +44,9 @@ actual class PlatformImage(internal var image: Image) {
     actual val width: Int get() = image.width
     actual val height: Int get() = image.height
     actual val hasAlpha: Boolean get() = !image.isOpaque
-    actual companion object
 }
 
-actual fun PlatformImage.Companion.decode(data: ByteArray): PlatformImage? = catchingNull {
+internal actual fun decodePlatformImage(data: ByteArray): PlatformImage? = catchingNull {
     PlatformImage(Image.makeFromEncoded(data))
 }
 

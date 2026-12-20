@@ -5,8 +5,7 @@ inline val FFI.coreAudio: CoreAudioLibrary get() = CoreAudioLibrary.Instance
 
 @Suppress("PropertyName", "unused", "SpellCheckingInspection")
 class CoreAudioLibrary private constructor() : NativeLibrary("/System/Library/Frameworks/CoreAudio.framework/CoreAudio") {
-    @PublishedApi
-    internal companion object {
+    companion {
         @PublishedApi
         internal val Instance = CoreAudioLibrary()
 

@@ -18,7 +18,7 @@ data class LotteryRules(
         prizes.all { it.name.isNotBlank() && it.name.length <= MAX_PRIZE_NAME && it.count in 1 .. MAX_SLOTS } &&
         prizes.sumOf { it.count } <= MAX_SLOTS
 
-    companion object {
+    companion {
         const val MAX_TITLE = 100
         const val MAX_DESCRIPTION = 2000
         const val MAX_PRIZES = 20

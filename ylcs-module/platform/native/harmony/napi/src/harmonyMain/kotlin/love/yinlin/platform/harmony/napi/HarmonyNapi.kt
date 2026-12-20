@@ -3,17 +3,10 @@ package love.yinlin.platform.harmony.napi
 
 import kotlinx.cinterop.COpaquePointer
 import kotlinx.cinterop.ExperimentalForeignApi
-import kotlinx.cinterop.reinterpret
-import kotlinx.coroutines.InternalCoroutinesApi
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.initializeHarmonyMainDispatcher
-import kotlin.native.concurrent.ThreadLocal
 import platform.harmony.napi.*
-import platform.harmony.posix.pthread_self
 
 class HarmonyNapi internal constructor(internal val raw: RawHarmonyNapi) {
-    companion object {
+    companion {
         internal fun <T> withArkScope(raw: RawHarmonyNapi, block: HarmonyNapi.() -> T): T {
             val scope = HarmonyNapi(raw)
             return try { scope.block() }

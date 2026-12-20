@@ -33,7 +33,7 @@ interface BasicTextGraph {
     fun height(width: Float): Float
     fun size(height: Float): Size
 
-    companion object {
+    companion {
         private val DefaultPlatformTextStyle = buildPlatformTextStyle()
 
         internal fun widthScale(paragraph: Paragraph, height: Float): Long {

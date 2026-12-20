@@ -5,8 +5,7 @@ inline val FFI.systemConfiguration: SystemConfigurationLibrary get() = SystemCon
 
 @Suppress("PropertyName", "unused", "SpellCheckingInspection")
 class SystemConfigurationLibrary private constructor() : NativeLibrary("/System/Library/Frameworks/SystemConfiguration.framework/SystemConfiguration") {
-    @PublishedApi
-    internal companion object {
+    companion {
         @PublishedApi
         internal val Instance = SystemConfigurationLibrary()
 

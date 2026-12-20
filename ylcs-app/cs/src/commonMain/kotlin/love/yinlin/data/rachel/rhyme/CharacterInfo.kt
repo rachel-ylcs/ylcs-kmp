@@ -275,7 +275,7 @@ A. 你的连击奖励要求降低{range}
         return raw
     }
 
-    companion object {
+    companion {
         val Default = ChuXing
         val Pool = enumSequence<CharacterInfo>().filter { it.enabled }.sortedBy(CharacterInfo::id).associateBy(CharacterInfo::id)
     }

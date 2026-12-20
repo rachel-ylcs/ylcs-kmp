@@ -7,7 +7,7 @@ import kotlin.reflect.KProperty
 interface API<T : APIType> {
     val route: String
 
-    companion object {
+    companion {
         val post = APIChainPost()
         val form = APIChainForm()
     }

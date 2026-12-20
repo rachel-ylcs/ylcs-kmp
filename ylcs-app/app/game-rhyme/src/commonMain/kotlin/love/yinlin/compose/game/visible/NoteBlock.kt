@@ -54,7 +54,7 @@ class NoteBlock(
         class Done(val isMissing: Boolean, val result: BlockResult) : Status, BlockStatus.Done
     }
 
-    companion object {
+    companion {
         //   PERFECT  ->  GOOD  ->   BAD  ->  MISS
         // 0         0.4        0.7        1
         private const val PERFECT_RANGE = 0.4f

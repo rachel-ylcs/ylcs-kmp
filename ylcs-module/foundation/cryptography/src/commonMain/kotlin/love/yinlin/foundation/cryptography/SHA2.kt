@@ -12,8 +12,8 @@ class SHA2(type: BitType = BitType.B256) : ByteDigest() {
         B512(512)
     }
 
-    private companion object {
-        val K256: IntArray = [
+    companion {
+        private val K256: IntArray = [
             0x428a2f98u.toInt(), 0x71374491u.toInt(), 0xb5c0fbcfu.toInt(), 0xe9b5dba5u.toInt(),
             0x3956c25bu.toInt(), 0x59f111f1u.toInt(), 0x923f82a4u.toInt(), 0xab1c5ed5u.toInt(),
             0xd807aa98u.toInt(), 0x12835b01u.toInt(), 0x243185beu.toInt(), 0x550c7dc3u.toInt(),
@@ -32,7 +32,7 @@ class SHA2(type: BitType = BitType.B256) : ByteDigest() {
             0x90befffau.toInt(), 0xa4506cebu.toInt(), 0xbef9a3f7u.toInt(), 0xc67178f2u.toInt(),
         ]
 
-        val K512: LongArray = [
+        private val K512: LongArray = [
             0x428a2f98d728ae22uL.toLong(), 0x7137449123ef65cduL.toLong(),
             0xb5c0fbcfec4d3b2fuL.toLong(), 0xe9b5dba58189dbbcuL.toLong(),
             0x3956c25bf348b538uL.toLong(), 0x59f111f1b605d019uL.toLong(),
@@ -75,7 +75,7 @@ class SHA2(type: BitType = BitType.B256) : ByteDigest() {
             0x5fcb6fab3ad6faecuL.toLong(), 0x6c44198c4a475817uL.toLong(),
         ]
 
-        val Initial224: IntArray = [
+        private val Initial224: IntArray = [
             0xc1059ed8u.toInt(),
             0x367cd507u.toInt(),
             0x3070dd17u.toInt(),
@@ -86,7 +86,7 @@ class SHA2(type: BitType = BitType.B256) : ByteDigest() {
             0xbefa4fa4u.toInt(),
         ]
 
-        val Initial256: IntArray = [
+        private val Initial256: IntArray = [
             0x6a09e667u.toInt(),
             0xbb67ae85u.toInt(),
             0x3c6ef372u.toInt(),
@@ -97,7 +97,7 @@ class SHA2(type: BitType = BitType.B256) : ByteDigest() {
             0x5be0cd19u.toInt(),
         ]
 
-        val Initial384: LongArray = [
+        private val Initial384: LongArray = [
             0xcbbb9d5dc1059ed8uL.toLong(),
             0x629a292a367cd507uL.toLong(),
             0x9159015a3070dd17uL.toLong(),
@@ -108,7 +108,7 @@ class SHA2(type: BitType = BitType.B256) : ByteDigest() {
             0x47b5481dbefa4fa4uL.toLong(),
         ]
 
-        val Initial512: LongArray = [
+        private val Initial512: LongArray = [
             0x6a09e667f3bcc908uL.toLong(),
             0xbb67ae8584caa73buL.toLong(),
             0x3c6ef372fe94f82buL.toLong(),

@@ -87,7 +87,7 @@ sealed interface Argument {
         override fun toString(): String = values.toString()
     }
 
-    companion object {
+    companion {
         private val StringListSerializer = ListSerializer(String.serializer())
 
         internal fun serializeClass(encoder: Encoder, value: Argument) {

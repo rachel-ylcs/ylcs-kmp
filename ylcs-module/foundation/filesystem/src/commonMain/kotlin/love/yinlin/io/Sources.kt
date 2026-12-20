@@ -11,7 +11,7 @@ import love.yinlin.exception.throwSuppressed
 import love.yinlin.fs.File
 
 class Sources<S : RawSource>(private val sources: MutableList<S> = []) : AutoCloseable, MutableList<S> by sources {
-    companion object {
+    companion {
         inline fun <T, S : RawSource> convertSync(items: Iterable<T>, crossinline block: (T) -> S?): Sources<S>? = catchingNull {
             val sources = Sources<S>()
             throwSuppressed({

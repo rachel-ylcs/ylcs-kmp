@@ -106,7 +106,7 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
     }
 
     internal fun surfaceFor(id: String): HarmonyComposeSurface? =
-        if (id.startsWith(HarmonyApplicationWindows.ComponentPrefix)) session?.windows?.surface(id) else surface
+        if (id.startsWith(HarmonyApplicationWindows.COMPONENT_PREFIX)) session?.windows?.surface(id) else surface
 
     internal fun bindWindowHost(js: HarmonyNapi, host: ArkValue?) {
         session?.windows?.bind(js, host)
@@ -168,7 +168,7 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
         val windows = HarmonyApplicationWindows(application, scope)
     }
 
-    companion object {
+    companion {
         @OptIn(InternalResourceApi::class)
         internal fun attachApplication(
             js: HarmonyNapi,

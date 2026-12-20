@@ -9,7 +9,7 @@ class MarkdownList private constructor(
     val tight: Boolean,
     @Suppress("unused") owned: Unit,
 ) : MarkdownBlock(), List<MarkdownListItem> by children {
-    private companion object {
+    companion {
         private fun requiresLooseMarkdownItem(item: MarkdownListItem): Boolean {
             for (index in 1 until item.size) if (item[index - 1] is MarkdownParagraph) {
                 val next = item[index]

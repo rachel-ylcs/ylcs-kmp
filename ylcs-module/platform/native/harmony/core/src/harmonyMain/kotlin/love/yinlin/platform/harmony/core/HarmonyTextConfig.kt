@@ -129,7 +129,7 @@ class HarmonyTextConfig internal constructor(private var handle: HarmonyInputTex
         CharArray(size) { buffer[it].toInt().toChar() }.concatToString()
     }
 
-    companion object {
+    companion {
         fun create(): HarmonyTextConfig? = OH_TextConfig_Create()?.let { HarmonyTextConfig(it, true) }
 
         internal fun borrowed(handle: HarmonyInputTextConfigHandle): HarmonyTextConfig = HarmonyTextConfig(handle, false)

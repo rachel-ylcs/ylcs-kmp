@@ -10,7 +10,7 @@ open class ByteArrayIOBenchmark {
     @Param("64", "1024")
     var count: Int = 0
 
-    private companion object {
+    companion {
         const val MAX_COUNT = 1024
     }
 

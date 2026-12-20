@@ -21,7 +21,8 @@ import platform.harmony.posix.SEEK_SET
 import platform.harmony.posix.free
 import platform.harmony.resources.*
 
-fun HarmonyResourceManager.Companion.initNativeResourceManager(napi: HarmonyNapi, resources: ArkValue): HarmonyResourceManager? = napi.withNativeValue(resources) { env, value ->
+@Suppress("UnusedReceiverParameter")
+companion fun HarmonyResourceManager.initNativeResourceManager(napi: HarmonyNapi, resources: ArkValue): HarmonyResourceManager? = napi.withNativeValue(resources) { env, value ->
     OH_ResourceManager_InitNativeResourceManager(env.reinterpret(), value.reinterpret())?.let(::NativeHarmonyResourceManager)
 }
 

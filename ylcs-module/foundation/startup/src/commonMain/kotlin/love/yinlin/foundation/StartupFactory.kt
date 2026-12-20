@@ -28,7 +28,7 @@ sealed interface StartupFactory<S : Startup> {
      */
     fun build(pool: StartupPool): S
 
-    companion object {
+    companion {
         @PublishedApi
         internal inline fun sync(
             id: String,

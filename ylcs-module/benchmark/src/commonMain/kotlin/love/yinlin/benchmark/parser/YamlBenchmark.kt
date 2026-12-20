@@ -8,7 +8,7 @@ import love.yinlin.foundation.parser.yaml.YamlObject
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class YamlBenchmark {
-    private companion object {
+    companion {
         val SOURCE: String = buildString {
             repeat(64) { index ->
                 appendLine("section$index:")

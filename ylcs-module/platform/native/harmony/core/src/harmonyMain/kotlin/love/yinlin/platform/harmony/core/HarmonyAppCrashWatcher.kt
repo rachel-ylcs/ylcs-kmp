@@ -22,7 +22,7 @@ class HarmonyAppCrashWatcher private constructor(
         }
     }
 
-    companion object {
+    companion {
         private val active = AtomicReference<HarmonyAppCrashWatcher?>(null)
 
         fun subscribe(onCrash: (String) -> Unit): HarmonyAppCrashWatcher {

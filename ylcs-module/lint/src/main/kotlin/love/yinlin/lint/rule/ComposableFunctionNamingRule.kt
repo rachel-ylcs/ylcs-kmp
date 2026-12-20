@@ -28,7 +28,7 @@ internal class ComposableFunctionNamingRule : RuleV2(RuleId(ID), About(maintaine
         }
     }
 
-    companion object {
+    companion {
         const val ID = "ylcs:composable-function-naming"
     }
 }

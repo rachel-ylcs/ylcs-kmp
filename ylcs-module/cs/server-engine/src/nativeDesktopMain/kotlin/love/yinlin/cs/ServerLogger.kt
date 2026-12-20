@@ -18,7 +18,7 @@ class ServerLogger(
     private val file: File?, // 开启文件输出
     defaultLevel: LogLevel = LogLevel.TRACE,
 ) : Logger {
-    companion object {
+    companion {
         val Default = ServerLogger(true, null)
     }
 

@@ -32,7 +32,7 @@ import love.yinlin.lang.then
 
 @Stable
 open class FAB {
-    companion object {
+    companion {
         val Empty = FAB()
     }
 

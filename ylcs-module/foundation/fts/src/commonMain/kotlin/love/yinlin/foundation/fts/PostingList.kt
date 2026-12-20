@@ -4,7 +4,7 @@ package love.yinlin.foundation.fts
 internal class PostingList(val data: IntArray, val size: Int, val bitmap: Boolean, val last: Int) {
     fun cursor(): DocumentCursor = if (size == 0) EmptyCursor else PostingCursor(this)
 
-    companion object {
+    companion {
         /** 构建前缀区间索引使用，产生不可变并集。不会为稀疏的巨大文档编号区间分配 bitmap。 */
         internal fun mergePostings(left: PostingList, right: PostingList): PostingList {
             if (left === right || right.size == 0) return left

@@ -5,8 +5,7 @@ inline val FFI.coreGraphics: CoreGraphicsLibrary get() = CoreGraphicsLibrary.Ins
 
 @Suppress("PropertyName", "unused", "SpellCheckingInspection")
 class CoreGraphicsLibrary private constructor() : NativeLibrary("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics") {
-    @PublishedApi
-    internal companion object {
+    companion {
         @PublishedApi
         internal val Instance = CoreGraphicsLibrary()
 

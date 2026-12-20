@@ -505,8 +505,8 @@ internal class MarkdownParser(source: String, private val config: MarkdownConfig
         return if (tag in HTMLBlockTags) "" else null
     }
 
-    private companion object {
-        val HTMLBlockTags: Set<String> = [
+    companion {
+        private val HTMLBlockTags: Set<String> = [
             "address", "article", "aside", "base", "blockquote", "body", "caption", "center", "col", "colgroup",
             "dd", "details", "dialog", "dir", "div", "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form",
             "frame", "frameset", "h1", "h2", "h3", "h4", "h5", "h6", "head", "header", "hr", "html", "iframe",

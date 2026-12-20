@@ -15,7 +15,7 @@ import love.yinlin.reflect.metaClassName
 
 @Serializable(File.FileSerializer::class)
 abstract class File {
-    companion object {
+    companion {
         operator fun invoke(uri: String): File = buildFile(uri)
         operator fun invoke(uri: String, vararg parts: String): File = buildFile(File(uri), *parts)
         operator fun invoke(parent: File, vararg parts: String): File = buildFile(parent, *parts)

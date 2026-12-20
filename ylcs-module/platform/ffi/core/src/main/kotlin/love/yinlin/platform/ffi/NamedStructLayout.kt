@@ -37,7 +37,7 @@ class NamedStructLayout private constructor(
         return layout
     }
 
-    companion object {
+    companion {
         operator fun invoke(name: String? = null, alignment: Long? = null, builder: NamedStructLayout.() -> Unit): StructLayout {
             val layout = NamedStructLayout(name, alignment)
             layout.builder()

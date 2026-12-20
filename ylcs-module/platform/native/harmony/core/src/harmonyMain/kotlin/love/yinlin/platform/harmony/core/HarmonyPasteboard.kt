@@ -32,7 +32,7 @@ class HarmonyPasteboard private constructor(private var handle: HarmonyPasteboar
 
     private fun requireHandle(): HarmonyPasteboardHandle = checkNotNull(handle) { "The pasteboard is destroyed" }
 
-    companion object {
+    companion {
         fun create(): HarmonyPasteboard? = OH_Pasteboard_Create()?.let(::HarmonyPasteboard)
     }
 }

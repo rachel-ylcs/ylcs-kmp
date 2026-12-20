@@ -36,7 +36,7 @@ sealed interface BatteryLevel {
         override val percent: Int = 0
     }
 
-    companion object {
+    companion {
         internal fun fromPercentage(percent: Int): BatteryLevel = if (percent in 0 .. 100) Value(percent) else Unknown
         internal fun fromFraction(fraction: Double): BatteryLevel = if (fraction in 0.0 .. 1.0) Value((fraction * 100).roundToInt()) else Unknown
         internal fun fromWindows(flag: Int, percent: Int): BatteryLevel = if (flag != 255 && flag.anyFlag(128)) NoBattery else fromPercentage(percent)

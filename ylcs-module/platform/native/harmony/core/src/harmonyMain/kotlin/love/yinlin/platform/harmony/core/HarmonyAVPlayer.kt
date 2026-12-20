@@ -379,7 +379,7 @@ class HarmonyAVPlayer private constructor(private var handle: HarmonyAVPlayerHan
         if (read(output.ptr).toInt() == Success) output.value else null
     }
 
-    companion object {
+    companion {
         val Success: Int get() = AV_ERR_OK.toInt()
 
         fun create(): HarmonyAVPlayer? = OH_AVPlayer_Create()?.let(::HarmonyAVPlayer)

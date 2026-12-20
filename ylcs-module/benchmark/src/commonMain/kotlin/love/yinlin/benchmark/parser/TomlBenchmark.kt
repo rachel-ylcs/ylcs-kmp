@@ -7,7 +7,7 @@ import love.yinlin.foundation.parser.toml.Toml
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class TomlBenchmark {
-    private companion object {
+    companion {
         val SOURCE: String = buildString {
             repeat(64) { index ->
                 appendLine("[section$index]")

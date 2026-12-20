@@ -18,7 +18,7 @@ open class DigestBenchmark {
     @Param("1024", "65536")
     var size: Int = 1024
 
-    private companion object {
+    companion {
         const val SENTENCE = "The quick brown fox jumps over the lazy dog. "
     }
 

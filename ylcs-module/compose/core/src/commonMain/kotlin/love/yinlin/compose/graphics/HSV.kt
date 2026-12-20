@@ -67,7 +67,7 @@ value class HSV(val packedValue: Long) {
 
     override fun toString(): String = "HSV(hue=$hue, saturation=$saturation, value=$value)"
 
-    companion object {
+    companion {
         private const val HUE_SHIFT = 42
         private const val SATURATION_SHIFT = 21
         private const val VALUE_SHIFT = 0

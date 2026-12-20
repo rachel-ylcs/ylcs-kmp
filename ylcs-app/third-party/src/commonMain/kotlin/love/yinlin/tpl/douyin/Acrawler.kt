@@ -29,7 +29,7 @@ class Acrawler private constructor(
         vm.callFunction(initFn, acrawlerObj, [opt])
     }
 
-    companion object {
+    companion {
         suspend fun create(
             userAgent: String,
             clock: () -> Long = { Clock.CurrentLong },

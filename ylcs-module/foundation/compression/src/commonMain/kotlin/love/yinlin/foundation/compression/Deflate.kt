@@ -7,20 +7,20 @@ import love.yinlin.bit.bitMask
  * 解码支持 stored、fixed、dynamic 全部三种块格式。
  */
 class Deflate(private val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_LIMIT) : CompressionCodec {
-    private companion object {
-        val LENGTH_BASE: IntArray = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258]
-        val LENGTH_EXTRA: IntArray = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0]
-        val DISTANCE_BASE: IntArray = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577]
-        val DISTANCE_EXTRA: IntArray = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13]
-        val CODE_LENGTH_ORDER: IntArray = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15]
-        val LENGTH_CODES = IntArray(259).apply {
+    companion {
+        private val LENGTH_BASE: IntArray = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258]
+        private val LENGTH_EXTRA: IntArray = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0]
+        private val DISTANCE_BASE: IntArray = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577]
+        private val DISTANCE_EXTRA: IntArray = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13]
+        private val CODE_LENGTH_ORDER: IntArray = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15]
+        private val LENGTH_CODES = IntArray(259).apply {
             var code = 0
             for (length in 3 .. 258) {
                 while (code < 28 && length >= LENGTH_BASE[code + 1]) code++
                 this[length] = code
             }
         }
-        val FIXED_LENGTHS = IntArray(288) { symbol ->
+        private val FIXED_LENGTHS = IntArray(288) { symbol ->
             when (symbol) {
                 in 0 .. 143 -> 8
                 in 144 .. 255 -> 9
@@ -28,7 +28,7 @@ class Deflate(private val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DE
                 else -> 8
             }
         }
-        val FIXED_CODES = IntArray(288) { symbol ->
+        private val FIXED_CODES = IntArray(288) { symbol ->
             val code = when (symbol) {
                 in 0 .. 143 -> 0x30 + symbol
                 in 144 .. 255 -> 0x190 + symbol - 144
@@ -37,10 +37,10 @@ class Deflate(private val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DE
             }
             reverseBits(code, FIXED_LENGTHS[symbol])
         }
-        val FIXED_LITERALS = DeflateHuffman(FIXED_LENGTHS)
-        val FIXED_DISTANCES = DeflateHuffman(IntArray(32) { 5 })
+        private val FIXED_LITERALS = DeflateHuffman(FIXED_LENGTHS)
+        private val FIXED_DISTANCES = DeflateHuffman(IntArray(32) { 5 })
 
-        fun reverseBits(value: Int, width: Int): Int {
+        private fun reverseBits(value: Int, width: Int): Int {
             var source = value
             var result = 0
             repeat(width) {

@@ -7,7 +7,7 @@ class ArkModule private constructor(private val exports: ArkReference) : AutoClo
 
     override fun close() = exports.close()
 
-    companion object {
+    companion {
         fun load(runtime: ArkRuntime, source: ArkModuleSource, vararg requiredFunctions: String): ArkModule = runtime.withHandleScope {
             val exports = loadArkExports(source)
             for (name in requiredFunctions) {

@@ -251,7 +251,7 @@ class Reg(
     } ?: []
 
     // 刷新环境变量
-    companion object {
+    companion {
         fun flushEnvironment() = memScoped {
             val dwReturnValue = alloc<ULongVar>()
             "Environment".usePinned { pinned ->

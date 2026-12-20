@@ -5,7 +5,7 @@ import java.nio.ByteOrder
 
 @PublishedApi
 internal actual class ByteArrayAccess actual constructor(private val bytes: ByteArray) {
-    companion object {
+    companion {
         private val bigShort = MethodHandles.byteArrayViewVarHandle(ShortArray::class.java, ByteOrder.BIG_ENDIAN)
         private val littleShort = MethodHandles.byteArrayViewVarHandle(ShortArray::class.java, ByteOrder.LITTLE_ENDIAN)
         private val bigInt = MethodHandles.byteArrayViewVarHandle(IntArray::class.java, ByteOrder.BIG_ENDIAN)

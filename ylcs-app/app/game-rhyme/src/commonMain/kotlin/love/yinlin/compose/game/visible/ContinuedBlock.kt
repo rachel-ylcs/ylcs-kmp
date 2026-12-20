@@ -63,7 +63,7 @@ class ContinuedBlock(
         class Done(val isMissing: Boolean, val result: BlockResult) : Status, BlockStatus.Done
     }
 
-    companion object {
+    companion {
         private const val PERFECT_RATIO = 0.6f
         private const val GOOD_RATIO = 0.4f
 

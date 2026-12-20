@@ -37,7 +37,7 @@ class NamedUnionLayout private constructor(
         return layout
     }
 
-    companion object {
+    companion {
         operator fun invoke(
             name: String? = null,
             alignment: Long? = null,

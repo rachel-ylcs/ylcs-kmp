@@ -15,7 +15,7 @@ import love.yinlin.time.Current
 class SigninData(val data: ByteArray) {
     val currentDate = Clock.Current.date
 
-    companion object {
+    companion {
         const val YEAR_DAY_BYTE_COUNT = 46 // 46 * 8 = 368 > 365
         val Empty = SigninData(ByteArray(YEAR_DAY_BYTE_COUNT))
     }

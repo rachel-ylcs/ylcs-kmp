@@ -9,7 +9,7 @@ class YamlArray private constructor(
     override fun equals(other: Any?): Boolean = other is YamlArray && content == other.content
     override fun hashCode(): Int = content.hashCode()
 
-    internal companion object {
-        fun owned(content: List<YamlElement>): YamlArray = YamlArray(content, Unit)
+    companion {
+        internal fun owned(content: List<YamlElement>): YamlArray = YamlArray(content, Unit)
     }
 }

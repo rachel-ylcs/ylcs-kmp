@@ -37,11 +37,12 @@ data class ImagePlaceholder(
     val error: @Composable BoxScope.(ImageState) -> Unit = DefaultBlock,
     val empty: @Composable BoxScope.(ImageState) -> Unit = DefaultBlock,
 ) {
-    companion object {
+    companion {
         private val DefaultBlock: @Composable BoxScope.(ImageState) -> Unit = { DefaultImageFeedback(it) }
 
         @Composable
-        private fun BoxScope.DefaultImageFeedback(state: ImageState) {
+        context(scope: BoxScope)
+        private fun DefaultImageFeedback(state: ImageState) {
             val viewport = state.size ?: return
             if (viewport.width <= 0 || viewport.height <= 0) return
             val viewportSize = with(LocalDensity.current) { DpSize(viewport.width.toDp(), viewport.height.toDp()) }
@@ -49,7 +50,7 @@ data class ImagePlaceholder(
             val iconSize = minOf(Theme.size.icon, availableSize)
 
             Box(
-                modifier = Modifier.matchParentSize().clipToBounds(),
+                modifier = with(scope) { Modifier.matchParentSize().clipToBounds() },
                 contentAlignment = Alignment.Center
             ) {
                 when (state.status) {

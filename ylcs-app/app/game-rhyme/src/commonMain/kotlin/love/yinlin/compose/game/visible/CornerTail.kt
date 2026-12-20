@@ -18,7 +18,7 @@ class CornerTail private constructor(
     private val startAngle: Float,
     endAngle: Float
 ) : Visible(position = position, size = DefaultSize, useCulling = false), Dynamic {
-    companion object {
+    companion {
         const val ANIMATION_DURATION = 750
         val DefaultSize = Block.DefaultSize * 2f
         val ArcStroke = Stroke(20f, cap = StrokeCap.Round)

@@ -32,7 +32,7 @@ class MapLayer(
     private val interactLayer: InteractLayer,
     private val uiLayer: UILayer,
 ) : Layer(layerOrder = 2) {
-    companion object {
+    companion {
         // 镜头跟随安全区域比例
         const val CAMERA_BLOCK_AREA_RATIO = 0.6f
     }

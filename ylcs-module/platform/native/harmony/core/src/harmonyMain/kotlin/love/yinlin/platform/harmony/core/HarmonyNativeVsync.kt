@@ -68,7 +68,7 @@ class HarmonyNativeVsync private constructor(private var handle: HarmonyNativeVs
 
     private class FrameRequest(val owner: HarmonyNativeVsync, val callback: (Long) -> Unit)
 
-    companion object {
+    companion {
         fun create(name: String): HarmonyNativeVsync? = OH_NativeVSync_Create(name, name.encodeToByteArray().size.toUInt())?.let(::HarmonyNativeVsync)
 
         fun createForAssociatedWindow(windowId: ULong, name: String): HarmonyNativeVsync? = OH_NativeVSync_Create_ForAssociatedWindow(windowId, name, name.encodeToByteArray().size.toUInt())?.let(::HarmonyNativeVsync)

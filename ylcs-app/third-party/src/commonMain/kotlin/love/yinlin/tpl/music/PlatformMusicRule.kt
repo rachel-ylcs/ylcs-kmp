@@ -22,7 +22,7 @@ class PlatformMusicRule private constructor(
         constructor(uri: Uri) : this(uri.toString(), [uri])
     }
 
-    companion object {
+    companion {
         private val shareLink = Regex("""https?://[^\s<>"“”。，、；！？）】]+""", RegexOption.IGNORE_CASE)
 
         internal fun isMusicLinkOn(uri: Uri, domain: String): Boolean {

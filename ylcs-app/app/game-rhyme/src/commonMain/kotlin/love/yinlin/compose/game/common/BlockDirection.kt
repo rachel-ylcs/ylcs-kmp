@@ -7,7 +7,7 @@ import androidx.compose.ui.geometry.Offset
 enum class BlockDirection {
     UP, DOWN, LEFT, RIGHT;
 
-    companion object {
+    companion {
         fun calculate(p1: Offset, p2: Offset): BlockDirection = when {
             p1.x > p2.x -> RIGHT
             p1.x < p2.x -> LEFT

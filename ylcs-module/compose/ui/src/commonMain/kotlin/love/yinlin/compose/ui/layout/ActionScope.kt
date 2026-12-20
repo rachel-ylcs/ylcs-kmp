@@ -35,7 +35,7 @@ sealed class ActionScope(@PublishedApi internal val ltr: Boolean) {
         }
     }
 
-    companion object {
+    companion {
         @Composable
         inline fun SplitContainer(
             modifier: Modifier = Modifier,

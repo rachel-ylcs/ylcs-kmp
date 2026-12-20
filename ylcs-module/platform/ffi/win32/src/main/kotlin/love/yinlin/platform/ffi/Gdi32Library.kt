@@ -5,8 +5,7 @@ inline val FFI.gdi32: Gdi32Library get() = Gdi32Library.Instance
 
 @Suppress("PropertyName", "unused", "SpellCheckingInspection")
 class Gdi32Library private constructor() : NativeLibrary("gdi32") {
-    @PublishedApi
-    internal companion object {
+    companion {
         @PublishedApi
         internal val Instance = Gdi32Library()
 

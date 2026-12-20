@@ -12,7 +12,7 @@ class DragFlag private constructor(val value: Int) {
     override fun equals(other: Any?): Boolean = (other as? DragFlag)?.value == value
     override fun hashCode(): Int = value
 
-    companion object {
+    companion {
         val File = DragFlag(1)
         val Text = DragFlag(2)
     }

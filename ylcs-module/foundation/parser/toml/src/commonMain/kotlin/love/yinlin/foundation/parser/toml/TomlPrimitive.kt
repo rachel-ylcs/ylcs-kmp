@@ -20,7 +20,7 @@ sealed class TomlPrimitive : TomlElement() {
     internal val internalDouble: Double? get() = TomlScalarKind.scalarDouble(content, if (isString) TomlScalarKind.numberKind(content) else kind)
     internal val internalFloat: Float? get() = internalDouble?.toFloat()
 
-    companion object {
+    companion {
         operator fun invoke(value: String): TomlPrimitive = TomlLiteral(value, TomlScalarKind.String)
         operator fun invoke(value: Boolean): TomlPrimitive = TomlLiteral(value.toString(), TomlScalarKind.Boolean)
 

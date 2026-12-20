@@ -7,7 +7,7 @@ internal interface DocumentCursor {
     fun next(): Int
     fun advanceTo(target: Int): Int
 
-    companion object {
+    companion {
         internal const val END_DOCUMENT: Int = Int.MAX_VALUE
 
         internal fun intersect(postings: List<PostingList>): DocumentCursor {

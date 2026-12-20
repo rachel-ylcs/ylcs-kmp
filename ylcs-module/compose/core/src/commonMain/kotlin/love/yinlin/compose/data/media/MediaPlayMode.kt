@@ -8,7 +8,7 @@ import kotlinx.serialization.Serializable
 enum class MediaPlayMode {
     Order, Loop, Random;
 
-    companion object {
+    companion {
         val Default = Order
     }
 }

@@ -14,7 +14,7 @@ open class EncodingBenchmark {
     @Param("ascii", "cjk")
     var textKind: String = "ascii"
 
-    private companion object {
+    companion {
         val ASCII_TEXT: String = "The quick brown fox jumps over the lazy dog 0123456789. ".repeat(64)
         val CJK_TEXT: String = "夜饮东坡醒复醉，归来仿佛三更。家童鼻息已雷鸣，敲门都不应，倚杖听江声。".repeat(32)
     }

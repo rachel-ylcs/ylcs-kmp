@@ -33,7 +33,7 @@ class HarmonyMediaKeySession private constructor(
 
     override fun close() { check(destroy() == DRM_ERR_OK.toInt()) { "Could not destroy the media key session" } }
 
-    companion object {
+    companion {
         fun create(systemName: String, protectionLevel: ProtectionLevel): HarmonyMediaKeySession? = memScoped {
             require('\u0000' !in systemName)
             val systemOutput = alloc<CPointerVar<HarmonyMediaKeySystemType>>()

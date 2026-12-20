@@ -17,7 +17,7 @@ open class CompressionBenchmark {
     @Param("Deflate", "Gzip", "Zlib", "LZ4", "Snappy", "RLE")
     var codecName: String = "Deflate"
 
-    private companion object {
+    companion {
         const val SIZE = 65536
         const val SENTENCE = "The quick brown fox jumps over the lazy dog. "
     }

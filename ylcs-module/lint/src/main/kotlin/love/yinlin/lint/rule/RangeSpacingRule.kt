@@ -19,7 +19,7 @@ internal class RangeSpacingRule : RuleV2(RuleId(ID), About(maintainer = "YLCS"))
 
     private fun ASTNode?.hasSpacing(): Boolean = this != null && isWhiteSpace && (textContains(' ') || textContains('\n'))
 
-    companion object {
+    companion {
         const val ID = "ylcs:range-spacing"
     }
 }

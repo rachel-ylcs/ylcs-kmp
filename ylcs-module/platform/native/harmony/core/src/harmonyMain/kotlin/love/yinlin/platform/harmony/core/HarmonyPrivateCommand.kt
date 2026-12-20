@@ -67,7 +67,7 @@ class HarmonyPrivateCommand private constructor(
         bytes.readBytes(length.value.toInt()).decodeToString()
     }
 
-    companion object {
+    companion {
         fun create(key: String): HarmonyPrivateCommand? = memScoped {
             val encoded = key.encodeToByteArray()
             val bytes = allocArray<ByteVar>(maxOf(encoded.size, 1))

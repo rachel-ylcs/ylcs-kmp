@@ -62,7 +62,33 @@ data class Uri(
         }
     }
 
-    companion object {
+    private class ByteBuffer(private val size: Int) {
+        private val buffer by lazy { ByteArray(size) }
+
+        var writePosition = 0
+            private set
+
+        fun writeByte(byte: Byte) {
+            buffer[writePosition++] = byte
+        }
+
+        fun decodeToStringAndReset() = cleaning({
+            buffer.decodeToString(startIndex = 0, endIndex = writePosition, throwOnInvalidSequence = false)
+        }) {
+            writePosition = 0
+        }
+
+        fun flushDecodingByteAccumulator(builder: StringBuilder) {
+            if (writePosition == 0) return
+            catchingError {
+                builder.append(decodeToStringAndReset())
+            }?.then {
+                builder.append('\uFFFD')
+            }
+        }
+    }
+
+    companion {
         val Empty: Uri = Uri(Scheme(""))
 
         fun parse(uri: String): Uri? = parseUri(uri)
@@ -70,32 +96,6 @@ data class Uri(
         private val hexDigits: CharArray = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F']
         private val defaultSet: CharArray = ['_', '-', '!', '.', '~', '\'', '(', ')', '*']
         private fun isAllowed(c: Char): Boolean = c in 'a' .. 'z' || c in 'A' .. 'Z' || c in '0' .. '9' || c in defaultSet
-
-        private class ByteBuffer(private val size: Int) {
-            private val buffer by lazy { ByteArray(size) }
-
-            var writePosition = 0
-                private set
-
-            fun writeByte(byte: Byte) {
-                buffer[writePosition++] = byte
-            }
-
-            fun decodeToStringAndReset() = cleaning({
-                buffer.decodeToString(startIndex = 0, endIndex = writePosition, throwOnInvalidSequence = false)
-            }) {
-                writePosition = 0
-            }
-
-            fun flushDecodingByteAccumulator(builder: StringBuilder) {
-                if (writePosition == 0) return
-                catchingError {
-                    builder.append(decodeToStringAndReset())
-                }?.then {
-                    builder.append('\uFFFD')
-                }
-            }
-        }
 
         private fun parseUri(uri: String): Uri? {
             val schemeEnd = uri.indexOf(':')

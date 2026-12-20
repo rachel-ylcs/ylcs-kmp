@@ -19,7 +19,7 @@ data class PhotoAlbum(
     fun picPath(index: Int) = ServerRes.Photo.pic(name, index, false)
     fun thumbPath(index: Int) = ServerRes.Photo.pic(name, index, true)
 
-    companion object {
+    companion {
         const val MAX_NUM = 100
     }
 }

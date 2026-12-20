@@ -5,8 +5,7 @@ inline val FFI.appKit: AppKitLibrary get() = AppKitLibrary.Instance
 
 @Suppress("PropertyName", "unused", "SpellCheckingInspection")
 class AppKitLibrary private constructor() : NativeLibrary("/System/Library/Frameworks/AppKit.framework/AppKit") {
-    @PublishedApi
-    internal companion object {
+    companion {
         @PublishedApi
         internal val Instance = AppKitLibrary()
 

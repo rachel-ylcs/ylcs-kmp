@@ -162,7 +162,7 @@ data class GeometryTheme(
     val border: BorderTheme,
     val shadow: ShadowTheme,
 ) {
-    companion object {
+    companion {
         val Default = GeometryTheme(
             size = SizeTheme(
                 smallIcon = 18.dp,

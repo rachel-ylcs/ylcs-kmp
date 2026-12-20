@@ -30,11 +30,12 @@ object ModFactory {
         private val sink: Sink,
         private val info: ModInfo = ModInfo()
     ) {
-        companion object {
-            private fun Sink.writeLengthString(str: String) {
+        companion {
+            context(src: Sink)
+            private fun writeLengthString(str: String) {
                 val bytes = str.convert()
-                writeInt(bytes.size)
-                write(bytes)
+                src.writeInt(bytes.size)
+                src.write(bytes)
             }
         }
 
@@ -107,11 +108,12 @@ object ModFactory {
 
     @Stable
     abstract class BaseRelease(protected val source: Source) {
-        companion object {
-            fun Source.readLengthString(): String {
-                val length = readInt()
+        companion {
+            context(src: Source)
+            fun readLengthString(): String {
+                val length = src.readInt()
                 require(length >= 0) { "MOD文件已破坏" }
-                val bytes = readByteArray(length)
+                val bytes = src.readByteArray(length)
                 return bytes.convert()
             }
         }

@@ -18,10 +18,10 @@ import kotlin.jvm.JvmInline
 @JvmInline
 @Stable
 value class GridLayoutBuilder(private val raw: GridConfigurationScope) : Density by raw {
-    private companion object {
-        val Auto = Any()
-        val Min = Any()
-        val Max = Any()
+    companion {
+        private val Auto = Any()
+        private val Min = Any()
+        private val Max = Any()
     }
 
     @Stable

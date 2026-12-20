@@ -19,14 +19,15 @@ internal class WebpFrame(
     private val offset: Int,
     private val length: Int,
 ) {
-    companion object {
+    companion {
         private val RIFF: ByteArray = [0x52, 0x49, 0x46, 0x46]
         private val WEBP_VP8X: ByteArray = [0x57, 0x45, 0x42, 0x50, 0x56, 0x50, 0x38, 0x58]
 
-        private fun ByteArrayIO.writeUInt24(offset: Int, value: Int) {
-            writeByte(offset, value.byte0)
-            writeByte(offset + 1, value.byte1)
-            writeByte(offset + 2, value.byte2)
+        context(io: ByteArrayIO)
+        private fun writeUInt24(offset: Int, value: Int) {
+            io.writeByte(offset, value.byte0)
+            io.writeByte(offset + 1, value.byte1)
+            io.writeByte(offset + 2, value.byte2)
         }
     }
 

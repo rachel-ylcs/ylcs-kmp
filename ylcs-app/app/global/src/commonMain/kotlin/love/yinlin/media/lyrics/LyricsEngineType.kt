@@ -30,7 +30,7 @@ enum class LyricsEngineType(
         resType = ModResourceType.Rhyme
     );
 
-    companion object {
+    companion {
         val DefaultOrder = [Rhyme, Line]
     }
 }

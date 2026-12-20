@@ -7,7 +7,7 @@ import love.yinlin.reflect.metaClassName
 
 @Serializable(Scheme.Serializer::class)
 data class Scheme(val name: String) {
-    companion object {
+    companion {
         val Http = Scheme("http")
         val Https = Scheme("https")
         val File = Scheme("file")

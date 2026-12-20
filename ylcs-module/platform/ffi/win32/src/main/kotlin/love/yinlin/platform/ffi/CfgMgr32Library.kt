@@ -5,8 +5,7 @@ inline val FFI.cfgmgr32: CfgMgr32Library get() = CfgMgr32Library.Instance
 
 @Suppress("PropertyName", "unused", "SpellCheckingInspection")
 class CfgMgr32Library private constructor() : NativeLibrary("cfgmgr32") {
-    @PublishedApi
-    internal companion object {
+    companion {
         @PublishedApi
         internal val Instance = CfgMgr32Library()
 

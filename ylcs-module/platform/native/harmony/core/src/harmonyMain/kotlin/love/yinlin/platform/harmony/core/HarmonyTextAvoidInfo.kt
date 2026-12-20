@@ -32,7 +32,7 @@ class HarmonyTextAvoidInfo internal constructor(private var handle: CPointer<Har
         if (value(current, result.ptr) != IME_ERR_OK) null else result.value
     }
 
-    companion object {
+    companion {
         fun create(positionY: Double, height: Double): HarmonyTextAvoidInfo? =
             OH_TextAvoidInfo_Create(positionY, height)?.let { HarmonyTextAvoidInfo(it, true) }
 

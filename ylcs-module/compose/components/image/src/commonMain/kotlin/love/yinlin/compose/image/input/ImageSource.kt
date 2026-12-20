@@ -42,7 +42,7 @@ interface ImageSource {
         internal val hasContentKey: Boolean get() = key.isInitialized()
     }
 
-    companion object {
+    companion {
         private fun imageFileUriPath(uri: String, windows: Boolean): String {
             val path = uri.substringAfter(':').removePrefix("//")
             require(path.startsWith('/')) { "Only local file URIs are supported" }

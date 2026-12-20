@@ -44,7 +44,7 @@ class UILayer(
     layerOrder = 4,
     layerType = LayerType.Absolute
 ) {
-    companion object {
+    companion {
         private val TextStroke = Stroke(2f)
     }
 
@@ -73,7 +73,7 @@ class UILayer(
         val resultGraph: StrokeTextGraph,
         val comboGraph: StrokeTextGraph?
     ) {
-        companion object {
+        companion {
             private const val ANIMATION_DURATION = 800
             private const val OPEN_INITIAL_SCALE = 0.5f
             private const val OPEN_RATIO = 0.3f

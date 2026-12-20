@@ -7,7 +7,7 @@ package love.yinlin.foundation.fts
 fun interface SearchTokenizer {
     fun tokenize(text: String): List<String>
 
-    companion object {
+    companion {
         /**
          * 连续 Unicode 字母、数字、组合标记和下划线构成一个词项。
          * 不拆分 camelCase，不进行中文语义分词；中文片段可以直接使用 Contains。

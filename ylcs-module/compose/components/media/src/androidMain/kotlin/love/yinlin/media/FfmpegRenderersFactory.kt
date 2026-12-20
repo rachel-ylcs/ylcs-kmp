@@ -19,7 +19,7 @@ import java.util.ArrayList
 @OptIn(UnstableApi::class)
 @Stable
 class FfmpegRenderersFactory(context: Context) : DefaultRenderersFactory(context) {
-    companion object {
+    companion {
         fun build(context: Context, keepFocus: Boolean): ExoPlayer = ExoPlayer.Builder(context)
             .setAudioAttributes(AudioAttributes.Builder()
                 .setUsage(C.USAGE_MEDIA)

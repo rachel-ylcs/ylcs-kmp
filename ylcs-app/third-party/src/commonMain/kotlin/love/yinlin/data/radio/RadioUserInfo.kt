@@ -11,7 +11,7 @@ data class RadioUserInfo(
     val avatar: String = "",
     val signature: String = "", // 个性签名
 ) {
-    companion object {
+    companion {
         val Default = [
             RadioUserInfo(id = "803019", name = "银临的剪刀手")
         ]

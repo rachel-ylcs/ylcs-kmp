@@ -27,7 +27,7 @@ fun mainFont(): FontFamily = LocalMainFontResource.current?.let { rememberFontFa
 val TextStyle.bold: TextStyle get() = this.copy(fontWeight = FontWeight.SemiBold)
 
 fun TextStyle.scaleSize(ratio: Float, isBold: Boolean): TextStyle {
-    val newStyle = with(TypographyTheme.Companion) { (fontSize.value * ratio).style }
+    val newStyle = (fontSize.value * ratio).style
     return this.copy(
         fontSize = newStyle.fontSize,
         fontWeight = if (isBold) FontWeight.SemiBold else this.fontWeight,

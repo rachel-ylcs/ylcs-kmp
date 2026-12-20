@@ -5,8 +5,7 @@ inline val FFI.applicationServices: ApplicationServicesLibrary get() = Applicati
 
 @Suppress("PropertyName", "unused", "SpellCheckingInspection")
 class ApplicationServicesLibrary private constructor() : NativeLibrary("/System/Library/Frameworks/ApplicationServices.framework/ApplicationServices") {
-    @PublishedApi
-    internal companion object {
+    companion {
         @PublishedApi
         internal val Instance = ApplicationServicesLibrary()
 

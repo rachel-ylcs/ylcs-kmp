@@ -52,7 +52,7 @@ class HarmonyFileDescriptor private constructor(private var descriptor: Int) : A
         if (owned >= 0 && close(owned) != 0) throw RuntimeException("Cannot close file descriptor: errno=${posixErrno()}")
     }
 
-    companion object {
+    companion {
         fun duplicate(descriptor: Int): HarmonyFileDescriptor {
             val duplicate = fcntl(descriptor, F_DUPFD_CLOEXEC, 0)
             if (duplicate < 0) throw RuntimeException("Cannot duplicate file descriptor: errno=${posixErrno()}")

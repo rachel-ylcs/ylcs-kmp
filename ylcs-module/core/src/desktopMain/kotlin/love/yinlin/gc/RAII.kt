@@ -3,7 +3,7 @@ package love.yinlin.gc
 import java.lang.ref.Cleaner
 
 class RAII(constructor: () -> Long, private val destructor: (Long) -> Unit) : Runnable {
-    internal companion object {
+    companion {
         internal val cleaner: Cleaner = Cleaner.create()
     }
 

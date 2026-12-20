@@ -27,7 +27,7 @@ import love.yinlin.compose.game.visible.Block
 @Stable
 class InteractLayer : Layer(layerOrder = 3, layerType = LayerType.Absolute) {
     class InteractInfo(index: Int) {
-        companion object {
+        companion {
             const val INDICATOR_RADIUS = 10f
             const val BRUSH_RADIUS = 150f
             const val BRUSH_DURATION = 80f

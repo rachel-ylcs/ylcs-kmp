@@ -10,7 +10,7 @@ data class RhymePlayConfig(
     val audioDelay: Long, // 音频延迟
     val character: CharacterInfo, // 角色
 ) {
-    companion object {
+    companion {
         val Default = RhymePlayConfig(
             difficulty = RhymeDifficulty.Easy,
             audioDelay = 0L,

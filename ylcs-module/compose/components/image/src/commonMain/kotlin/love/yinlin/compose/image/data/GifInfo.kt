@@ -11,7 +11,7 @@ import love.yinlin.io.Endian
 
 @Stable
 internal class GifInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
-    companion object {
+    companion {
         private fun readGifPalette(input: ByteArrayIO, start: Int, count: Int): IntArray = IntArray(count) { index ->
             val offset = start + index * 3
             0xFFu.toUByte().pack(input.readUByte(offset), input.readUByte(offset + 1), input.readUByte(offset + 2))

@@ -26,7 +26,7 @@ fun installHarmonyWebViewHost(scope: HarmonyNapi, exports: ArkValue) = with(scop
 }
 
 internal class HarmonyWebViewHost(scope: HarmonyNapi, factory: ArkValue) {
-    companion object {
+    companion {
         private var nextSessionId = 0
 
         val Pool = mutableStateMapOf<String, HarmonyWebViewHost>()

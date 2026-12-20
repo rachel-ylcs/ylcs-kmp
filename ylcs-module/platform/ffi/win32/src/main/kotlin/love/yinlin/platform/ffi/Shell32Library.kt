@@ -5,8 +5,7 @@ inline val FFI.shell32: Shell32Library get() = Shell32Library.Instance
 
 @Suppress("PropertyName", "unused", "SpellCheckingInspection")
 class Shell32Library private constructor() : NativeLibrary("shell32") {
-    @PublishedApi
-    internal companion object {
+    companion {
         @PublishedApi
         internal val Instance = Shell32Library()
 

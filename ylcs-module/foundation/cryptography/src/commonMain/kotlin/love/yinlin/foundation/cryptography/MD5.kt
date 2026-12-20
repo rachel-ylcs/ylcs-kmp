@@ -4,7 +4,7 @@ import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 
 class MD5(private val half: Boolean = false) : ByteDigest() {
-    companion object {
+    companion {
         private val S: IntArray = [
             7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22,
             5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20,

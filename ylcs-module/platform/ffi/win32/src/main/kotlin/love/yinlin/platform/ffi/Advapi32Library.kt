@@ -5,8 +5,7 @@ inline val FFI.advapi32: Advapi32Library get() = Advapi32Library.Instance
 
 @Suppress("PropertyName", "unused", "SpellCheckingInspection")
 class Advapi32Library private constructor() : NativeLibrary("advapi32") {
-    @PublishedApi
-    internal companion object {
+    companion {
         @PublishedApi
         internal val Instance = Advapi32Library()
 

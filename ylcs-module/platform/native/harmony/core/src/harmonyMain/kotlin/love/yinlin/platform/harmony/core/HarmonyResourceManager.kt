@@ -107,6 +107,4 @@ interface HarmonyResourceManager {
     fun getResourceConfiguration(): Configuration?
     fun releaseConfiguration(configuration: Configuration): Int
     fun releaseNativeResourceManager()
-
-    companion object
 }

@@ -3,7 +3,7 @@ package love.yinlin.tpl.weibo
 import kotlin.test.Test
 
 class TestWeiboHtmlParser {
-    companion object {
+    companion {
         const val TEXT1 = """
             <a  href="https://m.weibo.cn/p/index?extparam=%E9%93%B6%E4%B8%B4&containerid=10080848e33cc4065cd57c5503c2419cdea983&launchid=10000360-page_H5" data-hide=""><span class='url-icon'>
             <img style='width: 1rem;height: 1rem' src='https://n.sinaimg.cn/photo/5213b46e/20180926/timeline_card_small_super_default.png'></span><span class="surl-text">银临</span></a>

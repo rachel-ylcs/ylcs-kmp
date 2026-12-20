@@ -7,8 +7,8 @@ internal enum class YamlScalarKind {
     Integer,
     Float;
 
-    internal companion object {
-        fun fromString(text: String): YamlScalarKind {
+    companion {
+        internal fun fromString(text: String): YamlScalarKind {
             when (text) {
                 "", "~", "null", "Null", "NULL" -> return Null
                 "true", "True", "TRUE", "false", "False", "FALSE" -> return Boolean
@@ -47,13 +47,13 @@ internal enum class YamlScalarKind {
             return if (i != text.length) String else if (floating) Float else Integer
         }
 
-        fun resolveScalar(text: String): YamlPrimitive = when (val kind = fromString(text)) {
+        internal fun resolveScalar(text: String): YamlPrimitive = when (val kind = fromString(text)) {
             Null -> YamlNull
             Boolean -> YamlPrimitive(text[0] == 't' || text[0] == 'T')
             else -> YamlLiteral(text, kind)
         }
 
-        fun scalarLong(text: String): Long? {
+        internal fun scalarLong(text: String): Long? {
             if (text.isEmpty()) return null
             val sign = if (text[0] == '+' || text[0] == '-') 1 else 0
             if (sign + 2 < text.length && text[sign] == '0') {
@@ -66,7 +66,7 @@ internal enum class YamlScalarKind {
             return text.toLongOrNull()
         }
 
-        fun scalarDouble(text: String): Double? {
+        internal fun scalarDouble(text: String): Double? {
             return when (text) {
                 ".inf", ".Inf", ".INF", "+.inf", "+.Inf", "+.INF" -> Double.POSITIVE_INFINITY
                 "-.inf", "-.Inf", "-.INF" -> Double.NEGATIVE_INFINITY

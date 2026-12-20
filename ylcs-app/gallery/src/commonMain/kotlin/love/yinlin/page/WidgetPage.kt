@@ -86,7 +86,7 @@ object WidgetPage : Page(
             DataTableJsonCell(json)
         ]
 
-        companion object {
+        companion {
             private val devices = ["Rachel gateway", "Studio interface", "Sensor array", "Binary inspector", "Edge controller", "Development board", "Telemetry relay"]
             private val transports = ["USB", "WebSocket", "TCP"]
             private val rates = [48000.0, 1000.0, 2000.0, 24000.0, 9600.0]

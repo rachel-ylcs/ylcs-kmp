@@ -130,13 +130,13 @@ class Palette internal constructor(swatches: List<Swatch>, targets: List<Palette
 
         private data class TextColors(val title: Int, val body: Int)
 
-        private companion object {
-            const val WHITE = -1
-            const val BLACK = -0x1000000
-            const val MIN_CONTRAST_TITLE_TEXT = 3f
-            const val MIN_CONTRAST_BODY_TEXT = 4.5f
+        companion {
+            private const val WHITE = -1
+            private const val BLACK = -0x1000000
+            private const val MIN_CONTRAST_TITLE_TEXT = 3f
+            private const val MIN_CONTRAST_BODY_TEXT = 4.5f
 
-            fun setAlpha(color: Int, alpha: Int): Int = (color and 0x00FFFFFF) or (alpha shl 24)
+            private fun setAlpha(color: Int, alpha: Int): Int = (color and 0x00FFFFFF) or (alpha shl 24)
         }
     }
 
@@ -262,7 +262,7 @@ class Palette internal constructor(swatches: List<Swatch>, targets: List<Palette
         private class PixelData(val values: IntArray, val width: Int, val height: Int)
     }
 
-    companion object {
+    companion {
         private const val DEFAULT_FILTER_BLACK_MAX_LIGHTNESS = 0.05f
         private const val DEFAULT_FILTER_WHITE_MIN_LIGHTNESS = 0.95f
         const val DEFAULT_RESIZE_BITMAP_AREA = 112 * 112 // 默认量化采样面积，112×112

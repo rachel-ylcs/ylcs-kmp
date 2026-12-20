@@ -12,7 +12,7 @@ class TomlObject private constructor(
     override fun equals(other: Any?): Boolean = other is TomlObject && content == other.content
     override fun hashCode(): Int = content.hashCode()
 
-    internal companion object {
-        fun owned(content: Map<String, TomlElement>): TomlObject = TomlObject(content, Unit)
+    companion {
+        internal fun owned(content: Map<String, TomlElement>): TomlObject = TomlObject(content, Unit)
     }
 }

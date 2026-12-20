@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.Shader
 import org.intellij.lang.annotations.Language
 
 internal interface AndroidRuntimeShaderBuilder : ShaderBuilder {
-    companion object {
+    companion {
         @RequiresApi(Build.VERSION_CODES.TIRAMISU)
         fun createAndroidShader(@Language("AGSL") source: String, uniforms: List<ShaderUniform>, size: Size): Shader {
             val shader = RuntimeShader(source)

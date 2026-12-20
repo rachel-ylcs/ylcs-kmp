@@ -46,6 +46,8 @@ Kotlin 编译器版本以 `libs.versions.toml` 为准。编写 Kotlin 代码时�
 
 - 集合字面量采用 kotlin 2.5 的语法糖：用 `[]`替换 `emptyList`以及`listOf`等各类`List`、`Array`、`Set`的辅助函数。
 - 结构化绑定采用 kotlin 2.5 的规范，基于位置的使用`[]`，基于名称的使用`()`。
+- 伴生对象和拓展采用 kotlin 2.5 的规范，在不需要 object 的时候使用 companion block 和 companion extension。
+- 调用位置处于隐式接收器 this 环境下，在设计拓展函数时若存在允许作为接受器的参数可以考虑将参数改为使用新语法 context parameters。
 - kotlin 文件即使单行长度过长，非必要不必换行（例如较长字符串、过长 if 判断等）。
 - 所有 kotlin, c++, json 等文件都是用 4 字符缩进。
 - 比较优先使用范围`..`语法，且用`..<`替代`until`，范围左右两边要用空格隔开。

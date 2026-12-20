@@ -226,8 +226,7 @@ class ScreenManager internal constructor(private val registry: ScreenRegistry, i
         return true
     }
 
-    @Stable
-    companion object {
+    companion {
         internal fun obtainScreenManager(
             store: ViewModelStore,
             managerId: String,

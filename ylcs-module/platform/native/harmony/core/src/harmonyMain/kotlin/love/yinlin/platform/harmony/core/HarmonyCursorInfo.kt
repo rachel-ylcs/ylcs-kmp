@@ -28,7 +28,7 @@ class HarmonyCursorInfo internal constructor(internal var handle: CPointer<Harmo
         if (owned) OH_CursorInfo_Destroy(current)
     }
 
-    companion object {
+    companion {
         fun create(left: Double, top: Double, width: Double, height: Double): HarmonyCursorInfo? =
             OH_CursorInfo_Create(left, top, width, height)?.let { HarmonyCursorInfo(it, true) }
 

@@ -5,7 +5,7 @@ import androidx.compose.ui.geometry.Size
 import love.yinlin.exception.cleaning
 
 internal class GlesShaderProgram(vertexSource: String, fragmentSource: String) {
-    companion object {
+    companion {
         private fun linkProgram(vertexSource: String, fragmentSource: String): Int {
             val vertex = compileShader(GLES20.GL_VERTEX_SHADER, vertexSource)
 

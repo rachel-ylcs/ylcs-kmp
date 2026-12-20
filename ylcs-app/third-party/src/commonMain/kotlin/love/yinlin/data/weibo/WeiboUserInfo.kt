@@ -11,7 +11,7 @@ data class WeiboUserInfo(
     override val name: String, // 昵称
     override val avatar: String = "", // 头像
 ) : UnifiedUserInfo {
-    companion object {
+    companion {
         val Default = [
             WeiboUserInfo("2266537042", "银临Rachel"),
             WeiboUserInfo("7802114712", "银临-欢银光临"),

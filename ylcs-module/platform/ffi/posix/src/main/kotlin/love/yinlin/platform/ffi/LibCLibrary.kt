@@ -8,8 +8,7 @@ inline val FFI.libc: LibCLibrary get() = LibCLibrary.Instance
 
 @Suppress("PropertyName", "unused", "SpellCheckingInspection")
 class LibCLibrary private constructor() : NativeLibrary() {
-    @PublishedApi
-    internal companion object {
+    companion {
         private val darwin get() = platform == Platform.MacOS
         private val pointer = NativeType.Pointer
         private val boolean = NativeType.Boolean

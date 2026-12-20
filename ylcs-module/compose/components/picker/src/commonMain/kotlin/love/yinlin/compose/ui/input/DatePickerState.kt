@@ -17,8 +17,8 @@ import love.yinlin.time.Today
 
 @Stable
 class DatePickerState(initialDate: LocalDate? = null) {
-    internal companion object {
-        const val CENTER_PAGE = Int.MAX_VALUE / 2
+    companion {
+         internal const val CENTER_PAGE = Int.MAX_VALUE / 2
     }
 
     private val monthOrigin = (initialDate ?: Clock.Today).yearMonth

@@ -11,7 +11,7 @@ import love.yinlin.exception.catchingDefault
 import org.intellij.lang.annotations.Language
 
 internal class BackdropEffect(private val grainSource: BlurGrain) {
-    companion object {
+    companion {
         // The overlap term follows W3C Compositing and Blending Level 1, section 10.1.10.
         @Language("AGSL")
         private const val BACKDROP_SHADER = """

@@ -183,7 +183,7 @@ class BlockMapGenerator private constructor(
         }.flatten()
     }
 
-    companion object {
+    companion {
         fun generate(
             blockDimension: Float,
             lyricsConfig: RhymeLyricsConfig,

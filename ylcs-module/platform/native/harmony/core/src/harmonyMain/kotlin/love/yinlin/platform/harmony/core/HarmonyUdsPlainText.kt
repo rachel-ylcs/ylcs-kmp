@@ -23,7 +23,7 @@ class HarmonyUdsPlainText private constructor(private var handle: CPointer<Harmo
 
     internal fun requireHandle(): CPointer<HarmonyUdsPlainTextType> = checkNotNull(handle) { "The UDS plain text is destroyed" }
 
-    companion object {
+    companion {
         fun create(): HarmonyUdsPlainText? = OH_UdsPlainText_Create()?.let(::HarmonyUdsPlainText)
     }
 }

@@ -10,7 +10,7 @@ enum class Encoding {
     UTF32LE,
     UTF32BE;
 
-    companion object {
+    companion {
         val Default: Encoding = UTF8
     }
 }

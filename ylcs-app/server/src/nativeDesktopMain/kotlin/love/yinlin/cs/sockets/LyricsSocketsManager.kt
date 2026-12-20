@@ -28,7 +28,7 @@ class LyricsSocketsManager(
     private val logger: ServerLogger,
     session: Any
 ) : SocketsManager(session) {
-    companion object {
+    companion {
         internal val library: List<Lyrics> field = mutableListOf<Lyrics>()
 
         fun initLibrary(): Int {

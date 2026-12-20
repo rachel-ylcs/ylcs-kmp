@@ -7,8 +7,7 @@ inline val FFI.objc: ObjCLibrary get() = ObjCLibrary.Instance
 
 @Suppress("PropertyName", "unused", "SpellCheckingInspection")
 class ObjCLibrary private constructor() : NativeLibrary("/usr/lib/libobjc.A.dylib") {
-    @PublishedApi
-    internal companion object {
+    companion {
         @PublishedApi
         internal val Instance = ObjCLibrary()
 

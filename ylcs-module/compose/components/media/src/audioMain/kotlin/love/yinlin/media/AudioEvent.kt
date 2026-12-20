@@ -4,7 +4,7 @@ import androidx.compose.runtime.Stable
 
 @Stable
 internal data class AudioEvent(val revision: Long, val kind: Int, val value: Long, val message: String?) {
-    companion object {
+    companion {
         const val PLAYBACK_STATE = 0
         const val DURATION = 1
         const val SOURCE = 2

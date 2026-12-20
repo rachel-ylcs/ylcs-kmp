@@ -5,8 +5,7 @@ inline val FFI.foundation: FoundationLibrary get() = FoundationLibrary.Instance
 
 @Suppress("PropertyName", "unused", "SpellCheckingInspection")
 class FoundationLibrary private constructor() : NativeLibrary("/System/Library/Frameworks/Foundation.framework/Foundation") {
-    @PublishedApi
-    internal companion object {
+    companion {
         @PublishedApi
         internal val Instance = FoundationLibrary()
 

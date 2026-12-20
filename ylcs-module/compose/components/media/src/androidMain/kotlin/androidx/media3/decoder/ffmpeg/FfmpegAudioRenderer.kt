@@ -101,7 +101,7 @@ class FfmpegAudioRenderer(
         }
     }
 
-    companion object {
+    companion {
         private const val TAG = "FfmpegAudioRenderer"
 
         /** The number of input and output buffers.  */

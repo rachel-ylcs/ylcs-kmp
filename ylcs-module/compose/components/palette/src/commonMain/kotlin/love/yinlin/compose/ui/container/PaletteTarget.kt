@@ -78,7 +78,7 @@ class PaletteTarget private constructor(
         }
     }
 
-    companion object {
+    companion {
         private const val TARGET_DARK_LIGHTNESS = 0.26f
         private const val MAX_DARK_LIGHTNESS = 0.45f
         private const val MIN_LIGHT_LIGHTNESS = 0.55f

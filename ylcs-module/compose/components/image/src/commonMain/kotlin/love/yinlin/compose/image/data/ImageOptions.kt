@@ -13,7 +13,7 @@ data class ImageOptions(
     val colorFilter: ColorFilter? = null,
     val fadeIn: Boolean = true,
 ) {
-    companion object {
+    companion {
         val Default: ImageOptions = ImageOptions()
 
         val Zoom: ImageOptions = ImageOptions(zoom = true)

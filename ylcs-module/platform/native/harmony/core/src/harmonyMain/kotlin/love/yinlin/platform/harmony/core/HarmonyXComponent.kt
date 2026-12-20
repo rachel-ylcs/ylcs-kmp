@@ -301,7 +301,7 @@ class HarmonyXComponent private constructor(private val component: HarmonyXCompo
         val blur: () -> Unit,
     )
 
-    companion object {
+    companion {
         private const val DEFAULT_HIT_TEST_MODE = 0U
 
         val ExportName: String get() = checkNotNull(OH_NATIVE_XCOMPONENT_OBJ).toKString()

@@ -15,7 +15,8 @@ import platform.CoreGraphics.CGRectMake
 import platform.UIKit.UIColor
 import platform.darwin.Rect as DarwinRect
 
-fun UIColor.Companion.colorWithHex(color: UInt): UIColor {
+@Suppress("UnusedReceiverParameter")
+companion fun UIColor.colorWithHex(color: UInt): UIColor {
     val red = ((color and 0x00FF0000U) shr 16).toFloat() / 255.0
     val green = ((color and 0x0000FF00U) shr 8).toFloat() / 255.0
     val blue = (color and 0x000000FFU).toFloat() / 255.0

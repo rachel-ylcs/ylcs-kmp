@@ -24,7 +24,7 @@ private fun ImageFormat.encodedImageFormat(quality: ImageQuality): Bitmap.Compre
     else -> Bitmap.CompressFormat.WEBP_LOSSY
 }
 
-actual fun ImageBitmap.Companion.decode(data: ByteArray): ImageBitmap? = catchingNull {
+internal actual fun decodeImageBitmap(data: ByteArray): ImageBitmap? = catchingNull {
     BitmapFactory.decodeByteArray(data, 0, data.size).asImageBitmap()
 }
 
@@ -41,10 +41,9 @@ actual class PlatformImage(internal var bitmap: Bitmap) {
     actual val width: Int get() = bitmap.width
     actual val height: Int get() = bitmap.height
     actual val hasAlpha: Boolean get() = bitmap.hasAlpha()
-    actual companion object
 }
 
-actual fun PlatformImage.Companion.decode(data: ByteArray): PlatformImage? = catchingNull {
+internal actual fun decodePlatformImage(data: ByteArray): PlatformImage? = catchingNull {
     PlatformImage(BitmapFactory.decodeByteArray(data, 0, data.size))
 }
 

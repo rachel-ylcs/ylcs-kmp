@@ -12,7 +12,7 @@ data class WeiboAlbum(
     val time: String, // 更新时间
     val pic: String, // 封面图
 ) {
-    companion object {
+    companion {
         const val DEFAULT_LIMIT = 24
         const val MAX_LIMIT = 1000
     }

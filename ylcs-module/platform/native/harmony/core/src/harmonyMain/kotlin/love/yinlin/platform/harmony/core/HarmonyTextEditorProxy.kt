@@ -134,7 +134,7 @@ class HarmonyTextEditorProxy private constructor(private var nativeHandle: Harmo
 
     override fun close() = destroy()
 
-    companion object {
+    companion {
         fun create(): HarmonyTextEditorProxy? = OH_TextEditorProxy_Create()?.let { proxy ->
             HarmonyTextEditorProxy(proxy).also { handlers[proxy] = it }
         }

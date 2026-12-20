@@ -9,7 +9,7 @@ import java.lang.foreign.SymbolLookup
 import java.lang.invoke.MethodHandle
 
 abstract class NativeLibrary(private val libName: String? = null) {
-    companion object {
+    companion {
         private val linker: Linker by lazy { Linker.nativeLinker() }
     }
 

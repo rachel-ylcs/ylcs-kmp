@@ -11,7 +11,7 @@ class HarmonyNativeWindowBuffer internal constructor(internal val handle: CPoint
 
     fun destroy() = OH_NativeWindow_DestroyNativeWindowBuffer(handle)
 
-    companion object {
+    companion {
         fun fromNativeBuffer(buffer: HarmonyNativeBuffer): HarmonyNativeWindowBuffer? = OH_NativeWindow_CreateNativeWindowBufferFromNativeBuffer(buffer.handle)?.let(::HarmonyNativeWindowBuffer)
 
         fun fromSurfaceBuffer(surfaceBuffer: COpaquePointer?): HarmonyNativeWindowBuffer? = OH_NativeWindow_CreateNativeWindowBufferFromSurfaceBuffer(surfaceBuffer)?.let(::HarmonyNativeWindowBuffer)

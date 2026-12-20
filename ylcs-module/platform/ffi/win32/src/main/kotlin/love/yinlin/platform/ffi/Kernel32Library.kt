@@ -8,8 +8,7 @@ inline val FFI.kernel32: Kernel32Library get() = Kernel32Library.Instance
 
 @Suppress("PropertyName", "unused", "SpellCheckingInspection")
 class Kernel32Library private constructor() : NativeLibrary("kernel32") {
-    @PublishedApi
-    internal companion object {
+    companion {
         @PublishedApi
         internal val Instance = Kernel32Library()
 

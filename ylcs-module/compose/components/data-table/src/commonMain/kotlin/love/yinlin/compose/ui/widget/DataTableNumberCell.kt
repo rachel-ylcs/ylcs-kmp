@@ -8,8 +8,8 @@ import androidx.compose.ui.text.input.KeyboardType
 
 @Stable
 open class DataTableNumberCell(initialValue: Double = 0.0) : DataTableCell(), DataTableSortableCell {
-    private companion object {
-        val NumberInput = Regex("[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]*)(?:[eE][+-]?[0-9]*)?|[+-]?")
+    companion {
+        private val NumberInput = Regex("[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]*)(?:[eE][+-]?[0-9]*)?|[+-]?")
     }
 
     init {

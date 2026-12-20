@@ -86,7 +86,7 @@ class KotlinAdler32 {
         return result
     }
 
-    companion object {
+    companion {
         private const val MODULUS: Int = 65521
         private const val BLOCK_SIZE: Int = 5552
     }

@@ -21,7 +21,7 @@ open class InitialDrawer internal constructor(
     val assetProvider: AssetProvider,
     private val localeList: LocaleList,
 ) {
-    companion object {
+    companion {
         private val DefaultDensity = Density(1f)
     }
 

@@ -17,7 +17,7 @@ internal data class HexViewMetrics(
     val asciiGap: Float,
     val showAscii: Boolean,
 ) {
-    companion object {
+    companion {
         const val HEX_VIEW_GROUP_SIZE = 8
     }
 

@@ -25,7 +25,7 @@ import love.yinlin.lang.then
 
 @Stable
 abstract class Floating<A : Any> {
-    companion object {
+    companion {
         const val Z_INDEX_COMMON = 5f
         const val Z_INDEX_FAB = 8f
         const val Z_INDEX_SHEET = 10f

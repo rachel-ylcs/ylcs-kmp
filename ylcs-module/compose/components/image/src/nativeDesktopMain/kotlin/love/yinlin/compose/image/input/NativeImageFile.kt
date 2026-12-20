@@ -8,7 +8,7 @@ import love.yinlin.fs.File
 import platform.posix.*
 
 internal class NativeImageFile private constructor(private val stream: CPointer<FILE>, val size: Int) : AutoCloseable {
-    companion object {
+    companion {
         fun open(file: File, maxBytes: Int): NativeImageFile? {
             if (File(file.path) != file) return null
             require('\u0000' !in file.path) { "Image file path contains a null character" }

@@ -41,7 +41,7 @@ class HarmonyInputMethodProxy private constructor(private var handle: HarmonyInp
 
     private fun requireHandle(): HarmonyInputMethodHandle = checkNotNull(handle) { "The input method connection is detached" }
 
-    companion object {
+    companion {
         fun attach(editor: HarmonyTextEditorProxy, options: HarmonyAttachOptions): HarmonyInputMethodProxy? = memScoped {
             val input = alloc<HarmonyInputMethodHandleVar>()
             input.value = null

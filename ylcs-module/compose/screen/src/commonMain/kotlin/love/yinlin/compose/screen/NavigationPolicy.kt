@@ -10,7 +10,7 @@ import androidx.compose.runtime.Stable
  */
 @Stable
 data class NavigationPolicy(val createPolicy: CreatePolicy, val clearPolicy: ClearPolicy) {
-    companion object {
+    companion {
         val Default = NavigationPolicy(createPolicy = CreatePolicy.New, clearPolicy = ClearPolicy.None)
     }
 }

@@ -9,7 +9,7 @@ internal enum class ImageQualityPolicy(val filterQuality: FilterQuality) {
     High(FilterQuality.Medium),
     Full(FilterQuality.High);
 
-    companion object {
+    companion {
         fun from(quality: ImageQuality): ImageQualityPolicy = when (quality) {
             ImageQuality.Low -> Low
             ImageQuality.Medium -> Medium

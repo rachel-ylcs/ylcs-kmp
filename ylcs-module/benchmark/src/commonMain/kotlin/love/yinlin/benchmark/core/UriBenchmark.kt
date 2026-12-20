@@ -8,7 +8,7 @@ import love.yinlin.uri.Uri
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class UriBenchmark {
-    private companion object {
+    companion {
         const val HOST = "example.com"
         const val PATH = "/api/v1/resources/items"
         val QUERY: String = (0 ..< 16).joinToString("&") { "field$it=value%20$it" }

@@ -17,7 +17,7 @@ class HarmonyAttachOptions internal constructor(internal val handle: HarmonyInpu
 
     override fun close() = OH_AttachOptions_Destroy(handle)
 
-    companion object {
+    companion {
         fun create(showKeyboard: Boolean): HarmonyAttachOptions? = OH_AttachOptions_Create(showKeyboard)?.let(::HarmonyAttachOptions)
 
         fun createWithRequestKeyboardReason(showKeyboard: Boolean, reason: InputMethod_RequestKeyboardReason): HarmonyAttachOptions? =

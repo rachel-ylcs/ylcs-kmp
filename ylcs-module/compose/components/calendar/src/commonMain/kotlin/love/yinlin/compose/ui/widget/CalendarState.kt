@@ -15,7 +15,7 @@ class CalendarState : PagerState(currentPage = 5) {
 
     val currentDate: LocalDate by derivedStateOf { indexShadowDate(settledPage) }
 
-    companion object {
+    companion {
         internal fun indexShadowDate(index: Int, today: LocalDate = Clock.Today): LocalDate {
             val value = index - 5 + today.month.number
             return if (value <= 0) LocalDate(year = today.year - 1, month = value + 12, day = 1)

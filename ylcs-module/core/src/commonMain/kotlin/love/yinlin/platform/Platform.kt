@@ -16,7 +16,7 @@ enum class Platform {
     MacOSNative,
     Harmony;
 
-    companion object {
+    companion {
         val Phone: Array<Platform> = [Android, IOS, Harmony]
         val Desktop: Array<Platform> = [Windows, Linux, MacOS]
         val DesktopNative: Array<Platform> = [WindowsNative, LinuxNative, MacOSNative]

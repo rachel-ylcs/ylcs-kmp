@@ -31,7 +31,7 @@ data class DouyinCookie(
         "msToken" to msToken
     ])
 
-    companion object {
+    companion {
         internal fun captureWebID(headers: NetHeader): String? = headers["Cookie_ttwidinfo_webid"]?.takeIf { it.isNotBlank() }
     }
 }

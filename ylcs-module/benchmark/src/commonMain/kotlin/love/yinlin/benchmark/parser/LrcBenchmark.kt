@@ -7,7 +7,7 @@ import love.yinlin.foundation.parser.lrc.Lrc
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class LrcBenchmark {
-    private companion object {
+    companion {
         val SOURCE: String = buildString {
             appendLine("[ti:Benchmark]")
             appendLine("[ar:Rachel]")

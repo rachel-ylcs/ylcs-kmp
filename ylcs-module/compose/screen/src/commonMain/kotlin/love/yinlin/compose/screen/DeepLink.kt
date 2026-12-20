@@ -15,8 +15,7 @@ import love.yinlin.uri.Uri
 fun interface DeepLink {
     fun onDeepLink(manager: ScreenManager, uri: Uri)
 
-    @Stable
-    companion object {
+    companion {
         private var cached: Uri? = null
         private var listener: ((uri: Uri) -> Unit)? = null
             set(value) {

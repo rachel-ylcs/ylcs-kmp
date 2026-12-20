@@ -32,7 +32,7 @@ internal fun HTMLMediaElement.clearWebMedia() {
 internal fun Double.mediaMilliseconds(): Long = if (isFinite()) (this * 1000).toLong().coerceAtLeast(0L) else 0L
 
 internal class WebMediaSource private constructor(val url: String, private val owned: Boolean) {
-    companion object {
+    companion {
         private fun fromBlob(blob: Blob) = WebMediaSource(URL.createObjectURL(blob), true)
 
         suspend fun fromFile(file: File): WebMediaSource = fromBlob(file.browserSnapshot() ?: mediaBlob(file.read { it.readByteArray().toInt8Array().buffer }))

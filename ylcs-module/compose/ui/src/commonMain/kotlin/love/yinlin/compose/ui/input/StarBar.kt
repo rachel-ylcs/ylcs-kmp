@@ -31,10 +31,10 @@ import kotlin.math.sin
 
 @Stable
 class StarBarState(initialValue: Float = 0f) {
-    internal companion object {
-        const val SPACE_PERCENT = 0.15f
+    companion {
+        internal const val SPACE_PERCENT = 0.15f
 
-        fun ratingAt(x: Float, height: Float, num: Int, half: Boolean): Float {
+        internal fun ratingAt(x: Float, height: Float, num: Int, half: Boolean): Float {
             if (height <= 0f) return 0f
 
             val stride = height * (1f + SPACE_PERCENT)
@@ -43,7 +43,7 @@ class StarBarState(initialValue: Float = 0f) {
             return if (half && fraction < 0.5f) index + 0.5f else index + 1f
         }
 
-        fun buildPath(height: Float): Path = Path().apply {
+        internal fun buildPath(height: Float): Path = Path().apply {
             for (point in 0 ..< 10) {
                 val angle = point * PI / 5 - PI / 2
                 val halfHeight = height / 2

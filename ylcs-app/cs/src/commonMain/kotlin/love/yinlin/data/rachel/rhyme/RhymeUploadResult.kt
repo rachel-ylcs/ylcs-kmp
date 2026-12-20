@@ -18,7 +18,7 @@ data class RhymeUploadResult(
     val statistics: List<Int>, // 统计数据
     val hash: String,
 ) {
-    companion object {
+    companion {
         private fun buildRaw(
             uid: Int,
             sid: String,

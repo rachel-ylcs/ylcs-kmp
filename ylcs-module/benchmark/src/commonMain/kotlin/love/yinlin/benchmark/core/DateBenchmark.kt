@@ -9,7 +9,7 @@ import love.yinlin.time.toLong
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class DateBenchmark {
-    private companion object {
+    companion {
         const val DATE_TIME_SOURCE = "2026-12-13 21:14:57"
         const val DATE_SOURCE = "2026-12-13"
         const val TIME_SOURCE = "21:14:57"
