@@ -22,8 +22,8 @@ import love.yinlin.compose.ui.text.Text
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.catchingNull
 import love.yinlin.exception.cleaning
-import love.yinlin.extension.cast
-import love.yinlin.extension.createElement
+import love.yinlin.lang.cast
+import love.yinlin.w3c.createElement
 import org.w3c.dom.HTMLCanvasElement
 import org.w3c.dom.HTMLDivElement
 import org.w3c.dom.HTMLVideoElement

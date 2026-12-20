@@ -4,7 +4,7 @@ package love.yinlin.compose.image.input
 import kotlinx.coroutines.await
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import love.yinlin.extension.asByteArray
+import love.yinlin.lang.asByteArray
 import love.yinlin.fs.File
 import love.yinlin.fs.browserSnapshot
 import org.khronos.webgl.ArrayBuffer

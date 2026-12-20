@@ -1,22 +1,23 @@
 @file:OptIn(ExperimentalWasmJsInterop::class)
-package love.yinlin.extension
+package love.yinlin.lang
 
 import org.khronos.webgl.ArrayBuffer
 import org.khronos.webgl.Int8Array
 import org.khronos.webgl.toByteArray
 import kotlin.js.*
+import kotlin.js.get
 
 fun <T : JsAny> JsAny.cast() = unsafeCast<T>()
 
-expect val Boolean.raw: JsBoolean
-expect val Double.raw: JsNumber
-expect val Long.raw: JsBigInt
-expect val String.raw: JsString
+expect inline val Boolean.raw: JsBoolean
+expect inline val Double.raw: JsNumber
+expect inline val Long.raw: JsBigInt
+expect inline val String.raw: JsString
 
-expect val JsBoolean.cast: Boolean
-expect val JsNumber.cast: Double
-expect val JsBigInt.cast: Long
-expect val JsString.cast: String
+expect inline val JsBoolean.cast: Boolean
+expect inline val JsNumber.cast: Double
+expect inline val JsBigInt.cast: Long
+expect inline val JsString.cast: String
 
 expect inline fun <reified T : JsAny, reified R> JsArray<out JsAny>.asArray(block: (T) -> R): Array<R>
 

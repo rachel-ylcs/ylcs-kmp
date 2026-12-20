@@ -1,10 +1,7 @@
-package love.yinlin.extension
+package love.yinlin.gc
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import java.lang.ref.Cleaner
 
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 class RAII(constructor: () -> Long, private val destructor: (Long) -> Unit) : Runnable {
     internal companion object {
         internal val cleaner: Cleaner = Cleaner.create()

@@ -12,8 +12,8 @@ import androidx.compose.ui.draganddrop.DragAndDropEvent
 import androidx.compose.ui.draganddrop.DragAndDropTarget
 import androidx.compose.ui.draganddrop.domDataTransferOrNull
 import love.yinlin.data.MimeType
-import love.yinlin.extension.asArray
-import love.yinlin.extension.cast
+import love.yinlin.lang.asArray
+import love.yinlin.lang.cast
 import love.yinlin.uri.WebFileUri
 import org.w3c.files.get
 import kotlin.js.ExperimentalWasmJsInterop

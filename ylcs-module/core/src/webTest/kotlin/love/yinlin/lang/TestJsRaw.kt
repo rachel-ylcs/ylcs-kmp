@@ -1,10 +1,10 @@
 @file:OptIn(ExperimentalWasmJsInterop::class)
-package love.yinlin.extension
+package love.yinlin.lang
 
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 
-class TestWebJsEx {
+class TestJsRaw {
     @Test
     fun convertsNumericArrayElements() {
         val numbers = jsArrayOf(42.75, -8.5, 17.0).cast<JsArray<JsNumber>>()

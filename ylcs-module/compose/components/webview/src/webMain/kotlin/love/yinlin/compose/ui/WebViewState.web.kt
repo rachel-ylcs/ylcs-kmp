@@ -10,11 +10,11 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.await
 import kotlinx.coroutines.job
 import love.yinlin.compose.graphics.decode
-import love.yinlin.extension.asByteArray
+import love.yinlin.lang.asByteArray
 import love.yinlin.exception.catching
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.catchingNull
-import love.yinlin.extension.createElement
+import love.yinlin.w3c.createElement
 import org.w3c.dom.Document
 import org.w3c.dom.HTMLIFrameElement
 import org.w3c.dom.MutationObserver

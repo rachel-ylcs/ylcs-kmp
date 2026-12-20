@@ -12,7 +12,7 @@ import kotlinx.io.Source
 import kotlinx.io.buffered
 import kotlinx.io.files.FileMetadata
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.extension.asArray
+import love.yinlin.lang.asArray
 import love.yinlin.exception.catchingError
 import love.yinlin.lang.then
 import love.yinlin.io.ArrayBufferSource

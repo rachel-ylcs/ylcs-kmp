@@ -1,4 +1,4 @@
-package love.yinlin.extension
+package love.yinlin.gc
 
 import android.os.Build
 import androidx.annotation.RequiresApi

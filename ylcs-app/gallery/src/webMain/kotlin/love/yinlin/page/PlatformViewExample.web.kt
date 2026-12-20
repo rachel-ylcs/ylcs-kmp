@@ -7,7 +7,7 @@ import love.yinlin.compose.ui.PlatformViewEnvironment
 import love.yinlin.compose.ui.PlatformViewHost
 import love.yinlin.compose.ui.PlatformViewState
 import love.yinlin.compose.ui.rememberPlatformViewState
-import love.yinlin.extension.createElement
+import love.yinlin.w3c.createElement
 import org.w3c.dom.HTMLTextAreaElement
 
 internal actual val platformViewName: String? = "HTML textarea"

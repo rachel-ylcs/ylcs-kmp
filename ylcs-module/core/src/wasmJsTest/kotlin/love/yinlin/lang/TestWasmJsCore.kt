@@ -1,5 +1,5 @@
 @file:OptIn(ExperimentalWasmJsInterop::class)
-package love.yinlin.extension
+package love.yinlin.lang
 
 import love.yinlin.encoding.convert
 import org.khronos.webgl.Int8Array

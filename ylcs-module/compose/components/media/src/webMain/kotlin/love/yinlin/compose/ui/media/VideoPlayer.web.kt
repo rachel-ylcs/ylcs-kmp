@@ -15,8 +15,8 @@ import love.yinlin.compose.ui.PlatformViewHost
 import love.yinlin.compose.ui.PlatformViewState
 import love.yinlin.coroutines.mainImmediateContext
 import love.yinlin.exception.catchingError
-import love.yinlin.extension.createElement
-import love.yinlin.extension.raw
+import love.yinlin.w3c.createElement
+import love.yinlin.lang.raw
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.media.WebMediaSource
 import love.yinlin.media.clearWebMedia

@@ -10,7 +10,7 @@ import kotlinx.io.Sink
 import kotlinx.io.Source
 import kotlinx.io.readByteArray
 import love.yinlin.exception.cleaning
-import love.yinlin.extension.createElement
+import love.yinlin.w3c.createElement
 import love.yinlin.uri.ImplicitUri
 import org.khronos.webgl.Int8Array
 import org.khronos.webgl.toInt8Array
