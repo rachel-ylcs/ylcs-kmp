@@ -125,7 +125,10 @@ private class WebQrcodeScanner : PlatformViewState<HTMLDivElement, (String) -> U
 
         launch(view) {
             val enabled = !torchEnabled
-            if (catchingError { setQrTorch(view.video, enabled).await() } == null && !completed) torchEnabled = enabled
+            val result = catchingError {
+                val _ = setQrTorch(view.video, enabled).await()
+            }
+            if (result == null && !completed) torchEnabled = enabled
         }
     }
 

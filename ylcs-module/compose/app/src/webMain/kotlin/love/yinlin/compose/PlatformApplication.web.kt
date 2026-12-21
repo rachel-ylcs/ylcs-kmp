@@ -1,9 +1,11 @@
-@file:OptIn(ExperimentalWasmJsInterop::class)
+@file:OptIn(ExperimentalWasmJsInterop::class, ExperimentalComposeUiApi::class)
 package love.yinlin.compose
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.window.ComposeViewport
+import androidx.compose.ui.window.WebAccessibilityActivation
 import kotlinx.browser.document
 import kotlinx.browser.window
 import kotlinx.coroutines.MainScope
@@ -30,7 +32,7 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
     @Composable
     protected open fun OverlayContent() { }
 
-    protected open val enableAccessibility: Boolean = true
+    protected open val enableAccessibility: WebAccessibilityActivation = WebAccessibilityActivation.Disabled
 
     fun run() {
         val mainScope = MainScope()
@@ -52,7 +54,7 @@ actual abstract class PlatformApplication<out A : PlatformApplication<A>> actual
 
             ComposeViewport(
                 configure = {
-                    isA11YEnabled = enableAccessibility
+                    accessibilityActivation = enableAccessibility
                     fontFallbackUrl = null
                 }
             ) {
