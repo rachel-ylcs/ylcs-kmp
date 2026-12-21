@@ -718,7 +718,7 @@ index ede2d02..951155c 100644
      targetOs: OS,
      targetArch: Arch,
 diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/NativeTasksConfiguration.kt b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/NativeTasksConfiguration.kt
-index a098ae9..da874ff 100644
+index a098ae9..1124202 100644
 --- a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/NativeTasksConfiguration.kt
 +++ b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/NativeTasksConfiguration.kt
 @@ -8,10 +8,15 @@ import org.gradle.api.Project
@@ -1109,7 +1109,7 @@ index a098ae9..da874ff 100644
              dependsOn(linkTask)
              if (coreSymbolSources != null) {
                  dependsOn(coreSymbolSources)
-@@ -464,13 +611,11 @@ fun SkikoProjectContext.configureNativeTarget(
+@@ -464,24 +611,26 @@ fun SkikoProjectContext.configureNativeTarget(
                  configureNativeSymbolSourcesElements(os, arch, isUikitSim, nativeArchives + bridgesLibraryPath, patchTask)
              }
          }
@@ -1126,7 +1126,11 @@ index a098ae9..da874ff 100644
          dependsOn(compilationDependency)
      }
  
-@@ -481,7 +626,14 @@ fun SkikoProjectContext.configureNativeTarget(
+-    val expectedIncludedArchives = setOf(
+-        mergedArchive.get().asFile.name,
+-        "$nativeBridgesLibPrefix-$targetString.a",
+-    )
++    val expectedIncludedArchives = allLibraries.map { File(it).name }.toSet()
      val konanTargetName = target.konanTarget.name
      target.compilations.all {
          compileTaskProvider.configure {
@@ -1142,6 +1146,22 @@ index a098ae9..da874ff 100644
          }
      }
      target.compilations.named("main").configure {
+@@ -511,13 +660,13 @@ private fun verifyIncludedStaticArchives(
+             }
+             includedDir.listFiles()
+                 .orEmpty()
+-                .filter { it.isFile && it.name.endsWith(".a") }
++                .filter { it.isFile && (it.name.endsWith(".a") || it.name.endsWith(".lib")) }
+                 .associate { it.name to it.length() }
+         }
+         klib.isFile -> {
+             ZipFile(klib).use { zip ->
+                 zip.entries().asSequence()
+-                    .filter { !it.isDirectory && it.name.startsWith(includedPathPrefix) && it.name.endsWith(".a") }
++                    .filter { !it.isDirectory && it.name.startsWith(includedPathPrefix) && (it.name.endsWith(".a") || it.name.endsWith(".lib")) }
+                     .associate { it.name.removePrefix(includedPathPrefix) to it.size }
+             }
+         }
 diff --git a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/WasmTasksConfiguration.kt b/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/WasmTasksConfiguration.kt
 index 9ca92c8..2db4aaa 100644
 --- a/skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration/WasmTasksConfiguration.kt
@@ -2023,6 +2043,18 @@ index 34b693e..9cd1f20 100644
      if (!isLoaded) {
          when {
              // On Windows it is linked dynamically
+diff --git a/skiko/skiko-ganesh/src/nativeJsMain/cpp/ContextExtensions.cc b/skiko/src/nativeMain/cpp/ContextExtensions.cc
+similarity index 100%
+rename from skiko/skiko-ganesh/src/nativeJsMain/cpp/ContextExtensions.cc
+rename to skiko/src/nativeMain/cpp/ContextExtensions.cc
+diff --git a/skiko/skiko-ganesh/src/nativeJsMain/cpp/ImageFactory.cc b/skiko/src/nativeMain/cpp/ImageFactory.cc
+similarity index 100%
+rename from skiko/skiko-ganesh/src/nativeJsMain/cpp/ImageFactory.cc
+rename to skiko/src/nativeMain/cpp/ImageFactory.cc
+diff --git a/skiko/skiko-ganesh/src/nativeJsMain/cpp/SurfaceFactory.cc b/skiko/src/nativeMain/cpp/SurfaceFactory.cc
+similarity index 100%
+rename from skiko/skiko-ganesh/src/nativeJsMain/cpp/SurfaceFactory.cc
+rename to skiko/src/nativeMain/cpp/SurfaceFactory.cc
 diff --git a/skiko/skiko-ganesh/src/nativeMain/kotlin/org/jetbrains/skiko/OpenGLLibrary.native.kt b/skiko/skiko-ganesh/src/nativeMain/kotlin/org/jetbrains/skiko/OpenGLLibrary.native.kt
 deleted file mode 100644
 index 1b21aa2..0000000
@@ -2043,6 +2075,123 @@ index 1b21aa2..0000000
 -        else -> Unit
 -    }
 -}
+diff --git a/skiko/skiko-platform/src/macosMain/kotlin/org/jetbrains/skiko/RenderFactory.macos.kt b/skiko/src/macosMain/kotlin/org/jetbrains/skiko/RenderFactory.macos.kt
+similarity index 100%
+rename from skiko/skiko-platform/src/macosMain/kotlin/org/jetbrains/skiko/RenderFactory.macos.kt
+rename to skiko/src/macosMain/kotlin/org/jetbrains/skiko/RenderFactory.macos.kt
+diff --git a/skiko/skiko-platform/src/macosMain/kotlin/org/jetbrains/skiko/SystemTheme.macos.kt b/skiko/src/macosMain/kotlin/org/jetbrains/skiko/SystemTheme.macos.kt
+similarity index 100%
+rename from skiko/skiko-platform/src/macosMain/kotlin/org/jetbrains/skiko/SystemTheme.macos.kt
+rename to skiko/src/macosMain/kotlin/org/jetbrains/skiko/SystemTheme.macos.kt
+diff --git a/skiko/skiko-platform/src/macosMain/kotlin/org/jetbrains/skiko/redrawer/MetalRedrawer.macos.kt b/skiko/src/macosMain/kotlin/org/jetbrains/skiko/redrawer/MetalRedrawer.macos.kt
+similarity index 90%
+rename from skiko/skiko-platform/src/macosMain/kotlin/org/jetbrains/skiko/redrawer/MetalRedrawer.macos.kt
+rename to skiko/src/macosMain/kotlin/org/jetbrains/skiko/redrawer/MetalRedrawer.macos.kt
+index 80e6209..62fdfdb 100644
+--- a/skiko/skiko-platform/src/macosMain/kotlin/org/jetbrains/skiko/redrawer/MetalRedrawer.macos.kt
++++ b/skiko/src/macosMain/kotlin/org/jetbrains/skiko/redrawer/MetalRedrawer.macos.kt
+@@ -1,4 +1,4 @@
+-@file:OptIn(BetaInteropApi::class, ExperimentalSkikoApi::class)
++@file:OptIn(BetaInteropApi::class)
+ 
+ package org.jetbrains.skiko.redrawer
+ 
+@@ -10,17 +10,18 @@ import kotlinx.cinterop.usePinned
+ import kotlinx.cinterop.useContents
+ import kotlinx.coroutines.channels.Channel
+ import kotlinx.coroutines.withTimeoutOrNull
++import org.jetbrains.skia.BackendRenderTarget
+ import org.jetbrains.skia.Canvas
+ import org.jetbrains.skia.Color
+ import org.jetbrains.skia.ColorSpace
++import org.jetbrains.skia.DirectContext
+ import org.jetbrains.skia.Surface
++import org.jetbrains.skia.SurfaceColorFormat
++import org.jetbrains.skia.SurfaceOrigin
+ import org.jetbrains.skia.SurfaceProps
+-import org.jetbrains.skia.gpu.GpuContext
+-import org.jetbrains.skia.gpu.GpuTexture
+-import org.jetbrains.skia.gpu.makeMetalContext
+-import org.jetbrains.skia.gpu.makeMetalTexture
+ import org.jetbrains.skia.runRestoringState
+-import org.jetbrains.skiko.ExperimentalSkikoApi
++import org.jetbrains.skia.gpu.ganesh.flushAndSubmit
++import org.jetbrains.skia.gpu.ganesh.makeFromBackendRenderTarget
+ import org.jetbrains.skiko.FrameDispatcher
+ import org.jetbrains.skiko.LayerDrawScope
+ import org.jetbrains.skiko.RenderException
+@@ -58,8 +59,8 @@ internal class MacOsMetalRedrawer(
+     internal val device = MTLCreateSystemDefaultDevice() ?: throw IllegalStateException("Metal is not supported on this system")
+     private val queue = device.newCommandQueue() ?: throw IllegalStateException("Couldn't create Metal command queue")
+ 
+-    private var context: GpuContext? = null
+-    private var texture: GpuTexture? = null
++    private var context: DirectContext? = null
++    private var renderTarget: BackendRenderTarget? = null
+     private var surface: Surface? = null
+     private var canvas: Canvas? = null
+ 
+@@ -205,7 +206,7 @@ internal class MacOsMetalRedrawer(
+                 clear(Color.TRANSPARENT)
+                 skiaLayer.draw(this)
+             }
+-            context?.submit()
++            surface?.flushAndSubmit()
+             finishFrame()
+         } catch (t: Throwable) {
+             releasePendingDrawable()
+@@ -216,7 +217,7 @@ internal class MacOsMetalRedrawer(
+     private fun initContext(): Boolean {
+         try {
+             if (context == null) {
+-                context = makeMetalContext(device.objcPtr(), queue.objcPtr())
++                context = DirectContext.makeMetal(device.objcPtr(), queue.objcPtr())
+             }
+         } catch (e: Exception) {
+             println("${e.message}\nFailed to create Skia Metal context!")
+@@ -234,18 +235,21 @@ internal class MacOsMetalRedrawer(
+         if (w > 0 && h > 0) {
+             currentDrawable = metalLayer.nextDrawable()
+                 ?: throw RenderException("No Metal drawable available")
+-            val drawableTexture = makeMetalTexture(w, h, currentDrawable!!.texture.objcPtr())
+-            texture = drawableTexture
+-
+-            surface = context!!.makeSurface(
+-                drawableTexture,
++            val target = BackendRenderTarget.makeMetal(w, h, currentDrawable!!.texture.objcPtr())
++            renderTarget = target
++
++            surface = Surface.makeFromBackendRenderTarget(
++                context!!,
++                target,
++                SurfaceOrigin.TOP_LEFT,
++                SurfaceColorFormat.BGRA_8888,
+                 ColorSpace.sRGB,
+                 SurfaceProps(pixelGeometry = skiaLayer.pixelGeometry)
+             ) ?: throw RenderException("Cannot create surface")
+ 
+             canvas = surface!!.canvas
+         } else {
+-            texture = null
++            renderTarget = null
+             surface = null
+             canvas = null
+         }
+@@ -254,8 +258,8 @@ internal class MacOsMetalRedrawer(
+     private fun disposeSurface() {
+         surface?.close()
+         surface = null
+-        texture?.close()
+-        texture = null
++        renderTarget?.close()
++        renderTarget = null
+         canvas = null
+     }
+ 
+diff --git a/skiko/skiko-platform/src/macosMain/kotlin/org/jetbrains/skiko/redrawer/Redrawer.macos.kt b/skiko/src/macosMain/kotlin/org/jetbrains/skiko/redrawer/Redrawer.macos.kt
+similarity index 100%
+rename from skiko/skiko-platform/src/macosMain/kotlin/org/jetbrains/skiko/redrawer/Redrawer.macos.kt
+rename to skiko/src/macosMain/kotlin/org/jetbrains/skiko/redrawer/Redrawer.macos.kt
 diff --git a/skiko/skiko-skottie/build.gradle.kts b/skiko/skiko-skottie/build.gradle.kts
 index bddd90c..8612ce9 100644
 --- a/skiko/skiko-skottie/build.gradle.kts
@@ -4019,10 +4168,6 @@ index 0000000..a1613a1
 +
 +fun available(vararg pairs: Pair<OS, OSVersion>) =
 +    pairs.find { it.first == hostOs }?.let { it.second <= hostOSVersion } ?: false
-diff --git a/skiko/skiko-platform/src/macosMain/kotlin/org/jetbrains/skiko/SystemTheme.macos.kt b/skiko/src/macosMain/kotlin/org/jetbrains/skiko/SystemTheme.macos.kt
-similarity index 100%
-rename from skiko/skiko-platform/src/macosMain/kotlin/org/jetbrains/skiko/SystemTheme.macos.kt
-rename to skiko/src/macosMain/kotlin/org/jetbrains/skiko/SystemTheme.macos.kt
 diff --git a/skiko/src/macosTest/kotlin/org/jetbrains/skia/ImageTest.macos.kt b/skiko/src/macosTest/kotlin/org/jetbrains/skia/ImageTest.macos.kt
 new file mode 100644
 index 0000000..89baff4
@@ -5594,10 +5739,6 @@ index 0000000..455c6e5
 +  (KInt value) {
 +    return SkColorTypeIsAlwaysOpaque(static_cast<SkColorType>(value));
 +}
-diff --git a/skiko/skiko-ganesh/src/nativeJsMain/cpp/ContextExtensions.cc b/skiko/src/nativeMain/cpp/ContextExtensions.cc
-similarity index 100%
-rename from skiko/skiko-ganesh/src/nativeJsMain/cpp/ContextExtensions.cc
-rename to skiko/src/nativeMain/cpp/ContextExtensions.cc
 diff --git a/skiko/src/nativeMain/cpp/Data.cc b/skiko/src/nativeMain/cpp/Data.cc
 new file mode 100644
 index 0000000..aa2695c
@@ -6600,10 +6741,6 @@ index 0000000..af186e4
 +  () {
 +  SkGraphics::PurgeAllCaches();
 +}
-diff --git a/skiko/skiko-ganesh/src/nativeJsMain/cpp/ImageFactory.cc b/skiko/src/nativeMain/cpp/ImageFactory.cc
-similarity index 100%
-rename from skiko/skiko-ganesh/src/nativeJsMain/cpp/ImageFactory.cc
-rename to skiko/src/nativeMain/cpp/ImageFactory.cc
 diff --git a/skiko/src/nativeMain/cpp/ImageFilter.cc b/skiko/src/nativeMain/cpp/ImageFilter.cc
 new file mode 100644
 index 0000000..c27c115
@@ -9598,10 +9735,6 @@ index 0000000..70ddcd8
 +    SkSurface* surface = reinterpret_cast<SkSurface*>((ptr));
 +    return reinterpret_cast<KNativePointer>(surface->recordingContext());
 +}
-diff --git a/skiko/skiko-ganesh/src/nativeJsMain/cpp/SurfaceFactory.cc b/skiko/src/nativeMain/cpp/SurfaceFactory.cc
-similarity index 100%
-rename from skiko/skiko-ganesh/src/nativeJsMain/cpp/SurfaceFactory.cc
-rename to skiko/src/nativeMain/cpp/SurfaceFactory.cc
 diff --git a/skiko/src/nativeMain/cpp/TextBlob.cc b/skiko/src/nativeMain/cpp/TextBlob.cc
 new file mode 100644
 index 0000000..cdef0f5

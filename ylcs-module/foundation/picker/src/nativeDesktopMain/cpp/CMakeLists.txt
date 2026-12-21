@@ -28,11 +28,6 @@ if(MINGW AND CMAKE_C_COMPILER_ID STREQUAL "Clang")
     set_target_properties(SDL3-static PROPERTIES CXX_SCAN_FOR_MODULES OFF)
     target_compile_definitions(SDL3-static PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:__MINGW_FORCE_SYS_INTRINS>")
 endif()
-# SDL bundles its own GameInput header, which needs the WinRT APP_LOCAL_DEVICE_ID type that the
-# Kotlin/Native MinGW sysroot does not provide.
-if(MINGW)
-    target_compile_options(SDL3-static PRIVATE -include "${CMAKE_CURRENT_SOURCE_DIR}/mingw-gameinput-compat.h")
-endif()
 
 add_library(picker_bridge OBJECT picker.c)
 target_link_libraries(picker_bridge PRIVATE SDL3::Headers)

@@ -1,6 +1,7 @@
 package love.yinlin.cs.game
 
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.toInstant
 import kotlinx.serialization.json.JsonElement
 import love.yinlin.data.rachel.game.GameDetails
@@ -53,7 +54,7 @@ class SearchAllManager : SpeedGameManager() {
 
     override suspend fun generateResult(details: GameDetails, record: GameRecord, userAnswer: JsonElement, submittedAt: Long): GameResult {
         (val threshold, val timeLimit) = details.info.to<SAInfo>()
-        val startTime = StandardFormatter.DateTime.parse(record.ts)!!.toInstant(TimeZone.of("Asia/Shanghai")).toEpochMilliseconds()
+        val startTime = StandardFormatter.DateTime.parse(record.ts)!!.toInstant(TimeZoneContext.System.get("Asia/Shanghai"), TransitionHandler.USE_OFFSET_BEFORE).toEpochMilliseconds()
         val duration = ((submittedAt - startTime).coerceAtLeast(0L) / 1000).toInt()
         val saResult = verifyAnswer(details.answer, userAnswer, duration)
         val isCompleted = saResult.correctCount.toFloat() / saResult.totalCount >= threshold && duration <= timeLimit

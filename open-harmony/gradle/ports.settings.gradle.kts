@@ -67,61 +67,46 @@ fun portsPrepared() = workspace.resolve(".toolchain-ready").isFile && nativeUtil
     stdlib.isFile && Regex("""(?m)^native_targets=.*\bohos_arm64\b""").containsMatchIn(stdlib.readText())
 
 if (harmony && extras.properties["rachel.harmony.prepareOnDemand"] == true) {
-    val marker = workspace.resolve(".sources-ready")
+    val marker = workspace.resolve(".ide-inputs-ready")
     val identity = extras.get("rachel.harmony.sourceIdentity") as String
-    val repository = directory.parentFile
-    val parameters = gradle.startParameter
-    val windows = System.getProperty("os.name").startsWith("Windows", ignoreCase = true)
-    val forwarded = setOf("harmony.sdk.dir", "harmony.sdk.archive", "harmony.python", "harmony.jdk17", "harmony.officialNative")
-    fun openHarmony(task: String) = buildList {
-        if (!windows) add("bash")
-        add(repository.resolve(if (windows) "gradlew.bat" else "gradlew").absolutePath)
-        addAll(listOf("-p", directory.absolutePath, "--console=plain", "--gradle-user-home", parameters.gradleUserHomeDir.absolutePath,
-            "-Prachel.harmony=true", "-Prachel.native.compose=false", task))
-        if (parameters.isOffline) add("--offline")
-        if (parameters.isBuildCacheEnabled) add("--build-cache")
-        for ((key, value) in parameters.projectProperties) {
-            if (key in forwarded) add("-P$key=$value")
-        }
-    }
-    fun locked(name: String, prepare: () -> Unit) {
-        val lockFile = workspace.resolveSibling("${workspace.name}.$name.lock").toPath()
+    val archives = listOf("librachel_skiko.a", "librachel_skottie.a").map { directory.resolve("build/skia/$skikoVersion/$it") }
+    fun ready() = marker.isFile && marker.readText() == identity && portsPrepared() && ktorPrepared() &&
+        archives.all { it.isFile && it.length() > 0L }
+
+    if (!ready()) {
+        val lockFile = workspace.resolveSibling("${workspace.name}.sources.lock").toPath()
         Files.createDirectories(lockFile.parent)
         FileChannel.open(lockFile, StandardOpenOption.CREATE, StandardOpenOption.WRITE).use { channel ->
-            channel.lock().use { prepare() }
+            channel.lock().use {
+                if (!ready()) {
+                    val repository = directory.parentFile
+                    val parameters = gradle.startParameter
+                    val windows = System.getProperty("os.name").startsWith("Windows", ignoreCase = true)
+                    val forwarded = setOf("harmony.sdk.dir", "harmony.sdk.archive", "harmony.python", "harmony.jdk17", "harmony.officialNative")
+                    val command = buildList {
+                        if (!windows) add("bash")
+                        add(repository.resolve(if (windows) "gradlew.bat" else "gradlew").absolutePath)
+                        addAll(listOf("-p", directory.absolutePath, "--console=plain", "--gradle-user-home", parameters.gradleUserHomeDir.absolutePath,
+                            "-Prachel.harmony=true", "-Prachel.native.compose=false", "prepareIdeInputs"))
+                        if (parameters.isOffline) add("--offline")
+                        if (parameters.isBuildCacheEnabled) add("--build-cache")
+                        for ((key, value) in parameters.projectProperties) {
+                            if (key in forwarded) add("-P$key=$value")
+                        }
+                    }
+                    val execution = providers.exec {
+                        workingDir(repository)
+                        commandLine(command)
+                        isIgnoreExitValue = true
+                    }
+                    check(execution.result.get().exitValue == 0) {
+                        "OpenHarmony prepareIdeInputs failed:\n${execution.standardOutput.asText.get().takeLast(8000)}\n${execution.standardError.asText.get().takeLast(8000)}"
+                    }
+                    check(ready()) { "OpenHarmony prepareIdeInputs did not prepare all required inputs in $workspace" }
+                }
+            }
         }
     }
-    fun ready() = marker.isFile && marker.readText() == identity && portsPrepared() && ktorPrepared()
-    fun prepareSources() {
-        println("Preparing OpenHarmony sources and toolchain for the versions selected in libs.versions.toml")
-        val execution = providers.exec {
-            workingDir(repository)
-            commandLine(openHarmony("syncUpstream"))
-            isIgnoreExitValue = true
-        }
-        check(execution.result.get().exitValue == 0) {
-            "OpenHarmony syncUpstream failed:\n${execution.standardOutput.asText.get().takeLast(8000)}\n${execution.standardError.asText.get().takeLast(8000)}"
-        }
-        check(ready()) { "OpenHarmony syncUpstream completed without preparing all required sources and platform bindings in $workspace" }
-    }
-    if (!ready()) locked("sources") { if (!ready()) prepareSources() }
-
-    // The Skiko cinterop inputs need the cross-compiled archives, which only the OpenHarmony build produces.
-    val archives = listOf("librachel_skiko.a", "librachel_skottie.a").map { directory.resolve("build/skia/$skikoVersion/$it") }
-    fun archivesReady() = archives.all(File::isFile)
-    fun prepareArchives() {
-        println("Cross-compiling the Skia and Skiko archives for Skiko $skikoVersion")
-        val execution = providers.exec {
-            workingDir(repository)
-            commandLine(openHarmony("buildSkiko"))
-            isIgnoreExitValue = true
-        }
-        check(execution.result.get().exitValue == 0) {
-            "OpenHarmony buildSkiko failed:\n${execution.standardOutput.asText.get().takeLast(8000)}\n${execution.standardError.asText.get().takeLast(8000)}"
-        }
-        check(archivesReady()) { "OpenHarmony buildSkiko completed without producing ${archives.joinToString { it.name }} in ${archives.first().parentFile}" }
-    }
-    if (portsPrepared() && !archivesReady()) locked("skiko") { if (!archivesReady()) prepareArchives() }
 }
 
 if (harmony && portsPrepared()) {

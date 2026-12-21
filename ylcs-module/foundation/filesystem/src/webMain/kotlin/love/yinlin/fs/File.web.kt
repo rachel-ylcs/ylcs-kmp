@@ -1,7 +1,6 @@
 @file:OptIn(ExperimentalWasmJsInterop::class)
 package love.yinlin.fs
 
-import kotlinx.coroutines.asDeferred
 import kotlinx.coroutines.await
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive

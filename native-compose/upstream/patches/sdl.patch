@@ -1,3 +1,38 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index e183d6e..1dbf5e3 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -2519,18 +2519,20 @@ elseif(WINDOWS OR CYGWIN)
+     )
+   endif()
+ 
+-  set(HAVE_GAMEINPUT_H 1)
+-  sdl_include_directories(PRIVATE SYSTEM "${SDL3_SOURCE_DIR}/src/core/windows/gameinput")
+-  sdl_sources("${SDL3_SOURCE_DIR}/src/core/windows/gameinput/gameinput.cpp")
+-  if(USE_GCC OR USE_CLANG)
+-    # Avoid a dependency on libstdc++-X.dll for `__gxx_personality_seh0`
+-    check_c_compiler_flag(-fno-exceptions COMPILER_SUPPORTS_FNO_EXCEPTIONS)
+-    if(COMPILER_SUPPORTS_FNO_EXCEPTIONS)
+-      set_property(SOURCE "${SDL3_SOURCE_DIR}/src/core/windows/gameinput/gameinput.cpp" APPEND PROPERTY COMPILE_OPTIONS "-fno-exceptions")
+-      set_property(SOURCE "${SDL3_SOURCE_DIR}/src/core/windows/gameinput/gameinput.cpp" PROPERTY SKIP_PRECOMPILE_HEADERS 1)
++  if(SDL_VIDEO OR SDL_JOYSTICK)
++    set(HAVE_GAMEINPUT_H 1)
++    sdl_include_directories(PRIVATE SYSTEM "${SDL3_SOURCE_DIR}/src/core/windows/gameinput")
++    sdl_sources("${SDL3_SOURCE_DIR}/src/core/windows/gameinput/gameinput.cpp")
++    if(USE_GCC OR USE_CLANG)
++      # Avoid a dependency on libstdc++-X.dll for `__gxx_personality_seh0`
++      check_c_compiler_flag(-fno-exceptions COMPILER_SUPPORTS_FNO_EXCEPTIONS)
++      if(COMPILER_SUPPORTS_FNO_EXCEPTIONS)
++        set_property(SOURCE "${SDL3_SOURCE_DIR}/src/core/windows/gameinput/gameinput.cpp" APPEND PROPERTY COMPILE_OPTIONS "-fno-exceptions")
++        set_property(SOURCE "${SDL3_SOURCE_DIR}/src/core/windows/gameinput/gameinput.cpp" PROPERTY SKIP_PRECOMPILE_HEADERS 1)
++      endif()
+     endif()
++    set(SDL_GAMEINPUT_DYNAMIC 0)
+   endif()
+-  set(SDL_GAMEINPUT_DYNAMIC 0)
+ 
+   check_include_file(dxgi1_5.h HAVE_DXGI1_5_H)
+   check_include_file(dxgi1_6.h HAVE_DXGI1_6_H)
 diff --git a/include/SDL3/SDL_racheldrop.h b/include/SDL3/SDL_racheldrop.h
 new file mode 100644
 index 0000000..c1df4d1
@@ -256,7 +291,7 @@ index 0000000..00d87a3
 +#endif
 diff --git a/src/video/wayland/SDL_rachelwindow.c b/src/video/wayland/SDL_rachelwindow.c
 new file mode 100644
-index 0000000..cc8dff9
+index 0000000..5fae284
 --- /dev/null
 +++ b/src/video/wayland/SDL_rachelwindow.c
 @@ -0,0 +1,53 @@
@@ -297,7 +332,7 @@ index 0000000..cc8dff9
 +{
 +    SDL_VideoData *video = _this->internal;
 +    SDL_WindowData *data = window->internal;
-+    SDL_WaylandSeat *seat = video->last_implicit_grab_seat;
++    Wayland_Seat *seat = video->last_implicit_grab_seat;
 +    if (!seat || seat->pointer.focus != data || seat->pointer.locked_pointer || !(seat->pointer.buttons_pressed & SDL_BUTTON_LMASK)) return false;
 +#ifdef HAVE_LIBDECOR_H
 +    if (data->shell_surface_type == WAYLAND_SHELL_SURFACE_TYPE_LIBDECOR && data->shell_surface.libdecor.frame) {

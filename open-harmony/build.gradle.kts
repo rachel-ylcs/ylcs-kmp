@@ -102,6 +102,12 @@ if (sdk != null) {
             dependsOn(cache)
             inputs.file(sourceJar)
             from({ zipTree(sourceJar) })
+            if (artifact == "runtime-saveable") {
+                // The selected Compose sources still use the pre-RC SavedStateContainer name.
+                filesMatching("commonMain/androidx/compose/runtime/saveable/SaveableStateRegistry.kt") {
+                    filter { line: String -> line.replace("container.getOrPutSavedStateValue(", "container.getOrPut(") }
+                }
+            }
             into(output)
             doLast {
                 check(output.dir("commonMain").asFile.isDirectory) { "Missing Kotlin sources in $coordinate:$version" }
@@ -336,22 +342,30 @@ if (sdk != null) {
         description = "Prepare the ARM64 Compose application inputs and Skiko archive"
         dependsOn(prepareMaintenanceSources, buildSkiko)
     }
+    val sourceIdentity = extras.get("rachel.harmony.sourceIdentity") as String
+    fun markReady(name: String) {
+        val staging = Files.createTempFile(workspace.toPath(), "$name-", ".tmp")
+        try {
+            Files.writeString(staging, sourceIdentity)
+            Files.move(staging, workspace.resolve(name).toPath(), java.nio.file.StandardCopyOption.ATOMIC_MOVE, java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        }
+        finally { Files.deleteIfExists(staging) }
+    }
     val syncUpstream = tasks.register("syncUpstream") {
         group = "open harmony"
         description = "Prepare the toolchain, platform bindings and upstream sources for Gradle import"
         dependsOn(preparePlatformLibraries, prepareKotlinxSources, prepareAndroidxSources, prepareKtor,
             prepareSkikoSources, prepareComposeUi, prepareComposeResources, prepareComposeMaterialSources)
-        val sourceIdentity = extras.get("rachel.harmony.sourceIdentity") as String
         doLast {
-            val marker = workspace.resolve(".sources-ready")
-            val staging = Files.createTempFile(workspace.toPath(), ".sources-ready-", ".tmp")
-            try {
-                Files.writeString(staging, sourceIdentity)
-                Files.move(staging, marker.toPath(), java.nio.file.StandardCopyOption.ATOMIC_MOVE, java.nio.file.StandardCopyOption.REPLACE_EXISTING)
-            }
-            finally { Files.deleteIfExists(staging) }
+            markReady(".sources-ready")
             logger.lifecycle(upstreamReport())
         }
+    }
+    tasks.register("prepareIdeInputs") {
+        group = "open harmony"
+        description = "Prepare sources, toolchain and Skiko cinterop archives for IDEA import"
+        dependsOn(syncUpstream, buildSkiko)
+        doLast { markReady(".ide-inputs-ready") }
     }
     registerHarmonyGradle("stageHarmonyRelease", repositoryRoot, file("workspace"),
         "-Prachel.adaptation.publish=true", "publishPortsToReleaseRepository") {

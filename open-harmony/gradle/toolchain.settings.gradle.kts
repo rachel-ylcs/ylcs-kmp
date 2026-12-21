@@ -20,7 +20,11 @@ val repository = directory.parentFile
 val compilerArgs = Properties().apply {
     repository.resolve("gradle.properties").inputStream().use(::load)
 }.getProperty("rachel.kotlin.compilerArgs").split(',')
-val sourceInputs = listOf(directory.resolve("build.gradle.kts")) + directory.resolve("upstream").walkTopDown().filter(File::isFile).toList() +
+val skikoAdaptation = repository.resolve("ylcs-adaptation/org.jetbrains.skiko.skiko")
+val sourceInputs = listOf(directory.resolve("build.gradle.kts"), directory.resolve("gradle/ports/build_skia.py"),
+    skikoAdaptation.resolve("src/linuxMain/cpp/LinuxVulkanWindow.cc")) +
+    skikoAdaptation.resolve("src/harmonyMain/cpp").walkTopDown().filter(File::isFile).toList() +
+    directory.resolve("upstream").walkTopDown().filter(File::isFile).toList() +
     directory.resolve("gradle").walkTopDown().filter { it.isFile && it.name.endsWith(".settings.gradle.kts") }.toList() +
     repository.resolve("ylcs-adaptation").walkTopDown().filter {
         it.isFile && it.extension == "patch" && it.parentFile.name in setOf("common", "harmony")

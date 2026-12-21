@@ -1,7 +1,7 @@
 package love.yinlin.cs.service
 
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.offsetAt
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.serialization.Serializable
 import love.yinlin.annotation.CompatibleRachelApi
 import love.yinlin.serialization.StringSerializer
@@ -12,7 +12,7 @@ import love.yinlin.time.Clock
 value class MysqlTimeZone(val value: TimeZone) {
     companion {
         val UTC = MysqlTimeZone(TimeZone.UTC)
-        val Default = MysqlTimeZone(TimeZone.of("Asia/Shanghai"))
+        val Default = MysqlTimeZone(TimeZoneContext.System.get("Asia/Shanghai"))
 
         // MySQL 时区格式：±HH:MM
         private fun formatOffset(totalMinutes: Int): String {
@@ -22,11 +22,7 @@ value class MysqlTimeZone(val value: TimeZone) {
         }
     }
 
-    private val offset: String get() {
-        val totalSeconds = value.offsetAt(Clock.CurrentInstant).totalSeconds
-        val totalMinutes = (if (totalSeconds < 0) -totalSeconds else totalSeconds) / 60 * (if (totalSeconds < 0) -1 else 1)
-        return formatOffset(totalMinutes)
-    }
+    private val offset: String get() = formatOffset(value.offsetAt(Clock.CurrentInstant).totalSeconds / 60)
 
     val urlEncoded: String get() = offset.replace("+", "%2B").replace(":", "%3A")
 
@@ -49,10 +45,10 @@ value class MysqlTimeZone(val value: TimeZone) {
                 val [sign, hourText, minuteText] = result.destructured
                 val minutes = hourText.toInt() * 60 + minuteText.ifEmpty { "0" }.toInt()
                 val totalMinutes = if (sign == "-") -minutes else minutes
-                return if (totalMinutes !in -839 .. 840) Default else MysqlTimeZone(TimeZone.of(formatOffset(totalMinutes)))
+                return if (totalMinutes !in -839 .. 840) Default else MysqlTimeZone(TimeZoneContext.System.get(formatOffset(totalMinutes)))
             }
 
-            return MysqlTimeZone(TimeZone.of(normalized))
+            return MysqlTimeZone(TimeZoneContext.System.get(normalized))
         }
     }
 }
