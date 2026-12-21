@@ -142,6 +142,8 @@ test-native: &test-native
   - 'ylcs-module/**/src/{nativeMain,nativeTest}/**'
   - 'ylcs-module/compose/components/media/src/{audioMain,nativeAudioMain}/**'
 test-nativeDesktop: &test-nativeDesktop
+  - 'native-compose/upstream/**'
+  - 'native-compose/gradle/**'
   - 'ylcs-module/**/src/{nativeDesktopMain,nativeDesktopTest}/**'
 test-apple: &test-apple
   - *test-native

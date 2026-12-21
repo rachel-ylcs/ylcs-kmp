@@ -6,7 +6,7 @@ plugins {
 }
 
 kotlin {
-    compilerOptions.optIn.addAll("androidx.compose.ui.InternalComposeUiApi", "androidx.compose.ui.text.ExperimentalTextApi")
+    compilerOptions.optIn.addAll("androidx.compose.ui.InternalComposeUiApi", "androidx.compose.ui.text.ExperimentalTextApi", "kotlin.experimental.ExperimentalNativeApi")
     sourceSets {
         commonMain.dependencies {
             api(project(":ui-graphics"))

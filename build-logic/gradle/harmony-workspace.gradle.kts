@@ -495,6 +495,7 @@ subprojects {
                     "kotlin.contracts.ExperimentalContracts")
                 if (module in setOf("ui", "ui-graphics", "ui-text", "ui-skiko")) optIn.add("androidx.compose.ui.graphics.ExperimentalGraphicsApi")
                 if (module in setOf("ui", "ui-text", "ui-skiko")) optIn.add("androidx.compose.ui.text.ExperimentalTextApi")
+                if (module == "ui-skiko") optIn.addAll("kotlinx.cinterop.ExperimentalForeignApi", "kotlin.experimental.ExperimentalNativeApi")
                 if (module == "foundation") optIn.addAll("androidx.compose.foundation.ExperimentalFoundationApi", "androidx.compose.ui.text.InternalTextApi")
                 if (module in setOf("material3", "material3-adaptive-navigation-suite")) optIn.addAll("androidx.compose.material3.ExperimentalMaterial3Api",
                     "androidx.compose.material3.ExperimentalMaterial3ExpressiveApi", "androidx.compose.foundation.ExperimentalFoundationApi",

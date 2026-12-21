@@ -765,6 +765,22 @@ index 0fbb9b6..57d3a96 100644
              SDL_LogTrace(SDL_LOG_CATEGORY_INPUT,
                           ". In Drop File for QueryGetData, format %08x '%s', success",
                           fetc.cfFormat, format_mime);
+diff --git a/src/video/wayland/SDL_waylandevents.c b/src/video/wayland/SDL_waylandevents.c
+--- a/src/video/wayland/SDL_waylandevents.c
++++ b/src/video/wayland/SDL_waylandevents.c
+@@ -64,8 +64,12 @@
+ #define BTN_EXTRA   (0x114)
+ #define BTN_STYLUS  (0x14b)
+ #define BTN_STYLUS2 (0x14c)
++#endif
++
++// Older Linux sysroots can provide linux/input.h without BTN_STYLUS3.
++#ifndef BTN_STYLUS3
+ #define BTN_STYLUS3 (0x149)
+ #endif
+ #include "../../events/SDL_keysym_to_scancode_c.h"
+ #include "../../events/imKStoUCS.h"
+ #include <errno.h>
 diff --git a/src/video/x11/SDL_rachelwindow.c b/src/video/x11/SDL_rachelwindow.c
 new file mode 100644
 index 0000000..ab19353
