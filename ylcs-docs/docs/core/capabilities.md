@@ -19,7 +19,7 @@ description: foundation 模块提供的上下文、文件、网络、启动、�
 | `fts` | 内存中的多字段检索 | `love.yinlin.foundation.fts` |
 | `parser/arguments` | 命令行参数 | `love.yinlin.foundation.parser.arguments` |
 | `parser/lrc` | 歌词与时间戳 | `love.yinlin.foundation.parser.lrc` |
-| `parser/markdown`、`toml`、`yaml` | 文档模型、解析、写入与 DSL | `love.yinlin.foundation.parser.<格式>` |
+| `parser/markdown`、`toml`、`yaml`、`csv`、`ini`、`properties` | 文档模型、解析、写入与 DSL | `love.yinlin.foundation.parser.<格式>` |
 | `kv` | 跨平台键值存储 | `love.yinlin.kv` |
 | `picker` | 系统文件与媒体选择器 | `love.yinlin.foundation.picker` |
 | `exception` | 未处理异常收集 | `love.yinlin.foundation.exception` |
@@ -176,6 +176,16 @@ val root = buildYamlObject {
 ```
 
 写入器输出文档模型，不保证保留原始注释、空白或全部源文件排版。解析深度、节点上限、重复键与别名限制由配置控制。
+
+### CSV、INI 与 Properties
+
+三个模块沿用 `parse`、`encodeToString` 与 DSL 构建方式：
+
+- `Csv` 按记录解析 CSV，支持表头、引号内换行、`""` 引号转义、字段内分隔符与列数校验；`CsvReader` 可逐记录读取，解析失败时抛出带行列与偏移的 `CsvParseException`。
+- `Ini` 采用明确的首版方言：节名与键区分大小写，分隔符为 `=` 或 `:`，行首 `#`/`;` 为注释，允许节外键；重复节默认合并、重复键默认后者覆盖，均可通过配置拒绝或保留首值。
+- `Properties` 实现 Java Properties 的键值分隔、注释、续行、反斜杠转义与 `\uXXXX` Unicode 转义；字节输入支持 ISO-8859-1（默认）与 UTF-8，重复键默认后者覆盖。
+
+写入器只输出文档模型，不保留注释与原始排版。INI 与 Properties 通过转义或编码明确不可直接表示的字符；CSV 按需为字段添加引号。
 
 ### Markdown
 

@@ -115,7 +115,7 @@ repository {
                 module("compression", "cryptography", "archive")
                 module("fts")
                 module("parser") {
-                    module("arguments", "lrc", "markdown", "toml", "yaml")
+                    module("arguments", "lrc", "markdown", "toml", "yaml", "csv", "ini", "properties")
                 }
             }
 

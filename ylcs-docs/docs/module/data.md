@@ -194,6 +194,35 @@ val root = buildYamlObject {
 
 需要不同限制时创建带配置的 `Toml` / `Yaml` 实例。写入器输出文档模型，不保证保留原始注释、空白或全部排版。
 
+## CSV、INI 与 Properties
+
+```kotlin title="CSV"
+val table = csv {
+    header("name", "note")
+    row("a,b", "line1\nline2")
+}
+assertEquals(table, Csv.parse(Csv.encodeToString(table)))
+```
+
+```kotlin title="INI 与 Properties"
+val iniDocument = ini {
+    "name" with "demo"
+    section("server") { "port" with 8080 }
+}
+val propertiesDocument = properties {
+    "name" with "demo"
+    "enabled" with true
+}
+```
+
+| 格式 | 解析与写入规则 |
+| --- | --- |
+| CSV | 表头可选，支持引号内换行与 `""` 转义，提供 `CsvReader` 逐记录读取与行列诊断 |
+| INI | 节、键值、行首注释与空值；重复节默认合并，重复键默认覆盖，均可配置为拒绝或保留首值 |
+| Properties | Java Properties 的分隔符、注释、续行、转义与 Unicode 转义；字节输入可选 ISO-8859-1 或 UTF-8 |
+
+两者都不保证保留注释和原始空白。读取大文件时，CSV 可使用逐记录的 `CsvReader`；其余模块通过 `parse` 解析完整文本，写入时通过 `encodeToString` 生成规范化的字符串。
+
 ## Markdown
 
 Markdown 模块处理语法树与文档文本。UI 富文本由独立的 `compose:components:rich-text` 提供，二者不是同一个渲染入口。
