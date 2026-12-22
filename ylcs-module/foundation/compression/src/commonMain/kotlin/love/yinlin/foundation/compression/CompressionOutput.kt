@@ -11,7 +11,7 @@ internal class CompressionOutput private constructor(
     val start: Int,
     private val limit: Int,
     private val growable: Boolean,
-) {
+) : CompressionDecodeOutput {
     constructor(limit: Int) : this(ByteArray(minOf(256, limit)), 0, limit, true)
     constructor(bytes: ByteArray, offset: Int, limit: Int) : this(bytes, offset, limit, false)
 
@@ -19,7 +19,7 @@ internal class CompressionOutput private constructor(
     val bytes: ByteArray get() = io.bytes
     var position: Int = start
         private set
-    val size: Int get() = position - start
+    override val size: Int get() = position - start
 
     fun checkSize(expected: Int) {
         if (expected !in 0 .. limit) throw CompressionOutputLimitExceededException("Decompressed data exceeds the configured limit")
@@ -41,12 +41,12 @@ internal class CompressionOutput private constructor(
         }
     }
 
-    fun writeByte(value: Int) {
+    override fun writeByte(value: Int) {
         ensure(1)
         bytes[position++] = value.toByte()
     }
 
-    fun writeShortLE(value: Int) {
+    override fun writeShortLE(value: Int) {
         ensure(2)
         val target = position
         bytes[target] = value.byte0
@@ -54,7 +54,7 @@ internal class CompressionOutput private constructor(
         position = target + 2
     }
 
-    fun writeIntLE(value: Int) {
+    override fun writeIntLE(value: Int) {
         ensure(4)
         val target = position
         bytes[target] = value.byte0
@@ -64,7 +64,7 @@ internal class CompressionOutput private constructor(
         position = target + 4
     }
 
-    fun writeIntBE(value: Int) {
+    override fun writeIntBE(value: Int) {
         ensure(4)
         val target = position
         bytes[target] = value.byte3
@@ -74,19 +74,19 @@ internal class CompressionOutput private constructor(
         position = target + 4
     }
 
-    fun write(data: ByteArray, offset: Int, count: Int) {
+    override fun write(data: ByteArray, offset: Int, count: Int) {
         ensure(count)
         data.copyInto(bytes, position, offset, offset + count)
         position += count
     }
 
-    fun fill(value: Int, count: Int) {
+    override fun fill(value: Int, count: Int) {
         ensure(count)
         bytes.fill(value.toByte(), position, position + count)
         position += count
     }
 
-    fun copyMatch(distance: Int, count: Int, historyStart: Int = 0) {
+    override fun copyMatch(distance: Int, count: Int, historyStart: Int) {
         if (distance <= 0 || distance > size - historyStart) throw CompressionInvalidDataException("Invalid match distance")
         ensure(count)
         if (distance == 1) bytes.fill(bytes[position - 1], position, position + count)
@@ -100,6 +100,19 @@ internal class CompressionOutput private constructor(
             }
         }
         position += count
+    }
+
+    private var checksumStart = 0
+    private var checksum: ((ByteArray, Int, Int) -> Unit)? = null
+
+    override fun startChecksum(update: (ByteArray, Int, Int) -> Unit) {
+        checksumStart = position
+        checksum = update
+    }
+
+    override fun finishChecksum() {
+        checksum?.invoke(bytes, checksumStart, position)
+        checksum = null
     }
 
     fun writeVarInt(value: Int) {

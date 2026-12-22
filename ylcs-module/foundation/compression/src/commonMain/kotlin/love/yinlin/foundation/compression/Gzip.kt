@@ -1,12 +1,13 @@
 package love.yinlin.foundation.compression
 
+import kotlinx.io.Sink
 import love.yinlin.bit.anyFlag
-import love.yinlin.lang.loop
 import love.yinlin.io.CRC32
+import love.yinlin.io.IncrementalSession
 import love.yinlin.io.calculate
 
 /** RFC 1952 Gzip：支持可选头字段、头部 CRC16、CRC32/ISIZE 和串联成员。 */
-class Gzip(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_LIMIT) : CompressionCodec {
+class Gzip(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_LIMIT) : IncrementalCompressionCodec {
     private val deflate = Deflate(maxDecompressedSize)
 
     override fun maxCompressedSize(sourceSize: Int): Int = CompressionCodec.compressedBound(deflate.maxCompressedSize(sourceSize), 18)
@@ -18,54 +19,88 @@ class Gzip(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION
     }
 
     override fun compressPlaceable(src: ByteArray, dst: ByteArray, dstOffset: Int): Int = CompressionOutput.writeInto(src, dst, dstOffset) { output ->
+        writeHeader(output)
+        deflate.encode(src, output)
+        output.writeIntLE(CRC32().calculate(src))
+        output.writeIntLE(src.size)
+    }
+
+    private fun writeHeader(output: CompressionWriter) {
         output.writeShortLE(0x8B1F)
         output.writeByte(8)
         output.writeByte(0)
         output.writeIntLE(0) // MTIME 固定为 0，输出可复现。
         output.writeByte(0)
         output.writeByte(255) // 未指定 OS。
-        deflate.encode(src, output)
-        output.writeIntLE(CRC32().calculate(src))
-        output.writeIntLE(src.size)
     }
 
-    private fun skipString(input: CompressionInput) {
-        loop { input.readByte() != 0 }
+    private suspend fun readHeaderByte(input: CompressionStreamInput, checksum: CRC32?): Int {
+        val byte = input.readByte()
+        checksum?.update(byte.toByte())
+        return byte
     }
 
-    private fun decode(data: ByteArray, output: CompressionOutput) {
-        val input = CompressionInput(data)
+    private suspend fun decode(input: CompressionStreamInput, output: CompressionDecodeOutput) {
         val crc32 = CRC32()
+        var first = input.readByte()
         do {
-            val headerStart = input.position
-            if (input.readShortLE() != 0x8B1F) throw CompressionInvalidDataException("Invalid Gzip signature", offset = headerStart)
-            if (input.readByte() != 8) throw CompressionUnsupportedFormatException("Unsupported Gzip compression method", headerStart + 2)
+            val headerStart = input.position - 1
+            val second = input.readByte()
+            if ((first or (second shl 8)) != 0x8B1F) throw CompressionInvalidDataException("Invalid Gzip signature", offset = headerStart)
+            val method = input.readByte()
+            if (method != 8) throw CompressionUnsupportedFormatException("Unsupported Gzip compression method", headerStart + 2)
             val flags = input.readByte()
             if (flags.anyFlag(0xE0)) throw CompressionInvalidDataException("Reserved Gzip flags", offset = headerStart + 3)
-            input.skip(6)
-            if (flags.anyFlag(4)) input.skip(input.readShortLE())
-            if (flags.anyFlag(8)) skipString(input)
-            if (flags.anyFlag(16)) skipString(input)
-            if (flags.anyFlag(2)) {
-                val crc = crc32.update(data, headerStart, input.position).reset() and 0xFFFF
-                if (input.readShortLE() != crc) throw CompressionChecksumMismatchException("Gzip header CRC16 mismatch", input.position - 2)
+            val headerChecksum = if (flags.anyFlag(2)) crc32 else null
+            headerChecksum?.update(first.toByte(), second.toByte(), method.toByte())?.update(flags.toByte())
+            repeat(6) { readHeaderByte(input, headerChecksum) }
+            if (flags.anyFlag(4)) {
+                val low = readHeaderByte(input, headerChecksum)
+                val size = low or (readHeaderByte(input, headerChecksum) shl 8)
+                repeat(size) { readHeaderByte(input, headerChecksum) }
             }
-            val begin = output.position
-            input.position = deflate.decode(data, output, input.position)
-            val crc = input.readIntLE()
-            val size = input.readIntLE()
-            if (crc != crc32.update(output.bytes, begin, output.position).reset()) {
-                throw CompressionChecksumMismatchException("Gzip CRC32 mismatch", input.position - 8)
+            if (flags.anyFlag(8)) while (readHeaderByte(input, headerChecksum) != 0) { }
+            if (flags.anyFlag(16)) while (readHeaderByte(input, headerChecksum) != 0) { }
+            if (headerChecksum != null) {
+                val crc = headerChecksum.reset() and 0xFFFF
+                val offset = input.position
+                if (input.readShortLE() != crc) throw CompressionChecksumMismatchException("Gzip header CRC16 mismatch", offset)
             }
-            if (size != output.position - begin) throw CompressionInvalidDataException("Gzip ISIZE mismatch", offset = input.position - 4)
-        } while (input.remaining > 0)
+            val begin = output.size
+            output.startChecksum { bytes, start, end -> crc32.update(bytes, start, end) }
+            deflate.decode(input, output)
+            output.finishChecksum()
+            val trailer = input.position
+            val crc = input.readInt(littleEndian = true)
+            val size = input.readInt(littleEndian = true)
+            if (crc != crc32.reset()) throw CompressionChecksumMismatchException("Gzip CRC32 mismatch", trailer)
+            if (size != output.size - begin) throw CompressionInvalidDataException("Gzip ISIZE mismatch", offset = trailer + 4)
+            first = input.readOrEnd()
+        } while (first >= 0)
     }
 
+    override fun newCompressor(output: Sink): IncrementalSession<ByteArray, Unit> {
+        val crc32 = CRC32()
+        return DeflateEncodeSession(
+            CompressionSinkOutput(output),
+            deflate,
+            ::writeHeader,
+            { bytes, start, end -> crc32.update(bytes, start, end) },
+            { writer, size ->
+                writer.writeIntLE(crc32.value)
+                writer.writeIntLE(size)
+            },
+        )
+    }
+
+    override fun newDecompressor(output: Sink): IncrementalSession<ByteArray, Unit> =
+        CompressionDecodeSession(CompressionSinkOutput(output, maxDecompressedSize, keepHistory = true), ::decode)
+
     override fun decompress(data: ByteArray): ByteArray = CompressionOutput.decompressBytes(maxDecompressedSize) {
-        decode(data, it)
+        decodeOnce(data, it, ::decode)
     }
 
     override fun decompressPlaceable(src: ByteArray, dst: ByteArray, dstOffset: Int): Int = CompressionOutput.writeInto(src, dst, dstOffset, maxDecompressedSize) {
-        decode(src, it)
+        decodeOnce(src, it, ::decode)
     }
 }

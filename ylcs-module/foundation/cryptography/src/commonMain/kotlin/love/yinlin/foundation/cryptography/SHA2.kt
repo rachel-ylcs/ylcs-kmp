@@ -1,10 +1,10 @@
 package love.yinlin.foundation.cryptography
 
-import love.yinlin.exception.cleaning
+import love.yinlin.io.IncrementalSession
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 
-class SHA2(type: BitType = BitType.B256) : ByteDigest() {
+class SHA2(private val type: BitType = BitType.B256) : ByteDigest(), IncrementalDigest<ByteArray, ByteArray> {
     enum class BitType(val bits: Int) {
         B224(224),
         B256(256),
@@ -120,13 +120,7 @@ class SHA2(type: BitType = BitType.B256) : ByteDigest() {
         ]
     }
 
-    private interface Sha2Stream {
-        fun update(data: ByteArray, offset: Int = 0, length: Int = data.size - offset): Sha2Stream
-        fun finish(): ByteArray
-        fun reset(): Sha2Stream
-    }
-
-    private class Sha256Stream(private val type: BitType) : Sha2Stream {
+    private class Sha256Stream(private val type: BitType) : DigestSession<ByteArray, ByteArray>() {
         private val state = IntArray(8)
         private val buffer = ByteArray(64)
         private val words = IntArray(64)
@@ -135,16 +129,15 @@ class SHA2(type: BitType = BitType.B256) : ByteDigest() {
 
         init {
             require(type == BitType.B224 || type == BitType.B256)
-            reset()
+            clear()
         }
 
-        override fun update(data: ByteArray, offset: Int, length: Int): Sha256Stream {
-            require(offset >= 0 && length >= 0 && offset <= data.size - length)
+        override fun sizeOf(data: ByteArray): Int = data.size
 
-            totalBytes += length.toULong()
+        override fun absorb(data: ByteArray, start: Int, end: Int) {
+            totalBytes += (end - start).toULong()
 
-            var cursor = offset
-            val end = offset + length
+            var cursor = start
 
             while (cursor < end) {
                 if (buffered == 0 && end - cursor >= buffer.size) {
@@ -162,11 +155,9 @@ class SHA2(type: BitType = BitType.B256) : ByteDigest() {
                     buffered = 0
                 }
             }
-
-            return this
         }
 
-        override fun finish(): ByteArray {
+        override fun result(): ByteArray {
             buffer[buffered++] = 0x80.toByte()
 
             if (buffered > 56) {
@@ -238,7 +229,7 @@ class SHA2(type: BitType = BitType.B256) : ByteDigest() {
             state[7] += h
         }
 
-        override fun reset(): Sha256Stream {
+        override fun clear() {
             when (type) {
                 BitType.B224 -> Initial224
                 BitType.B256 -> Initial256
@@ -250,11 +241,10 @@ class SHA2(type: BitType = BitType.B256) : ByteDigest() {
             buffered = 0
             totalBytes = 0uL
 
-            return this
         }
     }
 
-    private class Sha512Stream(private val type: BitType) : Sha2Stream {
+    private class Sha512Stream(private val type: BitType) : DigestSession<ByteArray, ByteArray>() {
         private val state = LongArray(8)
         private val buffer = ByteArray(128)
         private val words = LongArray(80)
@@ -263,16 +253,15 @@ class SHA2(type: BitType = BitType.B256) : ByteDigest() {
 
         init {
             require(type == BitType.B384 || type == BitType.B512)
-            reset()
+            clear()
         }
 
-        override fun update(data: ByteArray, offset: Int, length: Int): Sha512Stream {
-            require(offset >= 0 && length >= 0 && offset <= data.size - length)
+        override fun sizeOf(data: ByteArray): Int = data.size
 
-            totalBytes += length.toULong()
+        override fun absorb(data: ByteArray, start: Int, end: Int) {
+            totalBytes += (end - start).toULong()
 
-            var cursor = offset
-            val end = offset + length
+            var cursor = start
 
             while (cursor < end) {
                 if (buffered == 0 && end - cursor >= buffer.size) {
@@ -292,11 +281,9 @@ class SHA2(type: BitType = BitType.B256) : ByteDigest() {
                     buffered = 0
                 }
             }
-
-            return this
         }
 
-        override fun finish(): ByteArray {
+        override fun result(): ByteArray {
             buffer[buffered++] = 0x80.toByte()
 
             if (buffered > 112) {
@@ -373,7 +360,7 @@ class SHA2(type: BitType = BitType.B256) : ByteDigest() {
             state[7] += h
         }
 
-        override fun reset(): Sha512Stream {
+        override fun clear() {
             when (type) {
                 BitType.B384 -> Initial384
                 BitType.B512 -> Initial512
@@ -385,16 +372,13 @@ class SHA2(type: BitType = BitType.B256) : ByteDigest() {
             buffered = 0
             totalBytes = 0uL
 
-            return this
         }
     }
 
-    private val stream: Sha2Stream = when (type) {
+    override fun newDigest(): IncrementalSession<ByteArray, ByteArray> = when (type) {
         BitType.B224, BitType.B256 -> Sha256Stream(type)
         BitType.B384, BitType.B512 -> Sha512Stream(type)
     }
 
-    override fun encode(data: ByteArray): ByteArray = cleaning({
-        stream.update(data).finish()
-    }, stream::reset)
+    override fun encode(data: ByteArray): ByteArray = digestOnce(data, data.size)
 }

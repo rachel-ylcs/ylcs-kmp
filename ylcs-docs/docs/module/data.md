@@ -68,6 +68,10 @@ assertContentEquals(source, codec.decompress(encoded))
 
 LZ4、Snappy 等格式必须与对应 codec 匹配。不能根据文件扩展名自动推断格式，也不要把一个 codec 的输出交给另一个 codec 解压。
 
+### 增量压缩
+
+`RLE`、`Deflate`、`Zlib` 和 `Gzip` 实现 `IncrementalCompressionCodec`。用 `newCompressor(output)` 或 `newDecompressor(output)` 创建独立会话，对已有缓冲区调用 `update(data, start, end)`，输入结束时调用 `finish()`。会话借用 `Sink`，由调用方刷新和关闭。增量解压可能在尾部校验前写出数据，`finish()` 成功后才能认为整条流有效。LZ4 和 Snappy 继续通过原始块接口处理完整数据块。
+
 ## 摘要与加密
 
 ```kotlin title="摘要"
@@ -87,6 +91,19 @@ val hex = sha2.encodeToHex("abc")
 
 !!! danger "安全边界"
     编解码往返测试不证明协议安全。密码存储应使用专门的慢哈希与随机盐；密钥管理、随机数来源、重放保护与认证加密需要单独设计。
+
+### 增量摘要与加解密
+
+```kotlin
+val sha = SHA2()
+val digest = sha.newDigest().use {
+    it.update(firstChunk, 0, firstChunk.size)
+    it.update(secondChunk, 0, secondChunk.size)
+    it.finish()
+}
+```
+
+MD5、SM3、SHA2 和 SHA3 的会话以字节为输入。`XXHash64` 的会话按字符串片段输入，返回和现有字符串接口相同的结果。AES、RC4 和 XChaCha20 通过 `IncrementalCipher` 创建加密或解密会话，沿用现有模式和数据格式。AES 的 PKCS#7 解密在 `finish()` 检查填充，现有 XChaCha20 格式没有认证标签。
 
 ## 全文检索
 

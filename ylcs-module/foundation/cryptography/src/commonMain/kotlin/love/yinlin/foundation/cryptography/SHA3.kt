@@ -1,10 +1,10 @@
 package love.yinlin.foundation.cryptography
 
-import love.yinlin.exception.cleaning
+import love.yinlin.io.IncrementalSession
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 
-class SHA3(type: BitType = BitType.B256) : ByteDigest() {
+class SHA3(private val type: BitType = BitType.B256) : ByteDigest(), IncrementalDigest<ByteArray, ByteArray> {
     enum class BitType(val bits: Int) {
         B224(224),
         B256(256),
@@ -37,7 +37,7 @@ class SHA3(type: BitType = BitType.B256) : ByteDigest() {
         ]
     }
 
-    private class Sha3Stream(private val type: BitType) {
+    private class Sha3Stream(private val type: BitType) : DigestSession<ByteArray, ByteArray>() {
         val rate: Int = (1600 - type.bits * 2) / 8
         val state = LongArray(25)
         val buffer: ByteArray = ByteArray(rate)
@@ -46,11 +46,11 @@ class SHA3(type: BitType = BitType.B256) : ByteDigest() {
         private val rotated = LongArray(25)
         var buffered = 0
 
-        fun update(data: ByteArray, offset: Int = 0, length: Int = data.size - offset): Sha3Stream {
-            require(offset >= 0 && length >= 0 && offset <= data.size - length)
+        override fun sizeOf(data: ByteArray): Int = data.size
+
+        override fun absorb(data: ByteArray, start: Int, end: Int) {
             val sourceIO = ByteArrayIO(data)
-            var cursor = offset
-            val end = offset + length
+            var cursor = start
             while (cursor < end) {
                 if (buffered == 0 && end - cursor >= rate) {
                     absorb(sourceIO, cursor)
@@ -67,10 +67,9 @@ class SHA3(type: BitType = BitType.B256) : ByteDigest() {
                     buffered = 0
                 }
             }
-            return this
         }
 
-        fun finish(): ByteArray {
+        override fun result(): ByteArray {
             buffer.fill(0, buffered, rate)
             buffer[buffered] = 0x06
             buffer[rate - 1] = (buffer[rate - 1].toInt() xor 0x80).toByte()
@@ -123,19 +122,16 @@ class SHA3(type: BitType = BitType.B256) : ByteDigest() {
             }
         }
 
-        fun reset(): Sha3Stream {
+        override fun clear() {
             state.fill(0)
             buffer.fill(0)
             columns.fill(0)
             rotated.fill(0)
             buffered = 0
-            return this
         }
     }
 
-    private val stream = Sha3Stream(type)
+    override fun newDigest(): IncrementalSession<ByteArray, ByteArray> = Sha3Stream(type)
 
-    override fun encode(data: ByteArray): ByteArray = cleaning({
-        stream.update(data).finish()
-    }, stream::reset)
+    override fun encode(data: ByteArray): ByteArray = digestOnce(data, data.size)
 }

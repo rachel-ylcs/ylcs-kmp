@@ -1,8 +1,10 @@
 package love.yinlin.foundation.cryptography
 
+import kotlinx.io.Sink
 import love.yinlin.encoding.convert
+import love.yinlin.io.IncrementalSession
 
-class RC4(private val key: ByteArray) : Cipher() {
+class RC4(private val key: ByteArray) : Cipher(), IncrementalCipher {
     constructor(key: String) : this(key.convert())
 
     init {
@@ -40,34 +42,58 @@ class RC4(private val key: ByteArray) : Cipher() {
         state
     }
 
-    // PRGA
-    private fun run(data: ByteArray): ByteArray {
-        val state = initialState.copyOf()
-        val output = ByteArray(data.size)
+    private class State(private val permutation: IntArray) {
+        private var i = 0
+        private var j = 0
 
-        var i = 0
-        var j = 0
-        var index = 0
+        fun transform(data: ByteArray, start: Int, end: Int, output: ByteArray) {
+            for (index in start ..< end) {
+                i = (i + 1) and 0xFF
+                val si = permutation[i]
+                j = (j + si) and 0xFF
+                val sj = permutation[j]
 
-        val size = data.size
+                permutation[i] = sj
+                permutation[j] = si
 
-        while (index < size) {
-            i = (i + 1) and 0xFF
-            val si = state[i]
-
-            j = (j + si) and 0xFF
-            val sj = state[j]
-
-            state[i] = sj
-            state[j] = si
-
-            val keyByte = state[(si + sj) and 0xFF]
-            output[index] = (data[index].toInt() xor keyByte).toByte()
-            index++
+                val keyByte = permutation[(si + sj) and 0xFF]
+                output[index - start] = (data[index].toInt() xor keyByte).toByte()
+            }
         }
 
+        fun clear() = permutation.fill(0)
+    }
+
+    private class Session(output: Sink, private val state: State) : CipherSession(output) {
+        private val buffer = ByteArray(8192)
+
+        override fun transform(data: ByteArray, start: Int, end: Int) {
+            var cursor = start
+            while (cursor < end) {
+                val count = minOf(buffer.size, end - cursor)
+                state.transform(data, cursor, cursor + count, buffer)
+                output.write(buffer, 0, count)
+                cursor += count
+            }
+        }
+
+        override fun clear() {
+            state.clear()
+            buffer.fill(0)
+        }
+    }
+
+    private fun run(data: ByteArray): ByteArray {
+        val output = ByteArray(data.size)
+        val state = State(initialState.copyOf())
+        state.transform(data, 0, data.size, output)
+        state.clear()
         return output
     }
+
+    override fun newEncryptor(output: Sink): IncrementalSession<ByteArray, Unit> = Session(output, State(initialState.copyOf()))
+
+    override fun newDecryptor(output: Sink): IncrementalSession<ByteArray, Unit> = newEncryptor(output)
 
     override fun encode(data: ByteArray): ByteArray = run(data)
 

@@ -2,10 +2,13 @@ package love.yinlin.foundation.cryptography
 
 import love.yinlin.encoding.convert
 import love.yinlin.exception.cleaning
+import kotlinx.io.Sink
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
+import love.yinlin.io.IncrementalSession
 
-class XChaCha20(private val key: ByteArray) : Cipher() {
+class XChaCha20(key: ByteArray) : Cipher(), IncrementalCipher {
+    private val key = key.copyOf()
     constructor(key: String) : this(key.convert())
 
     private object ChaCha20 {
@@ -69,11 +72,11 @@ class XChaCha20(private val key: ByteArray) : Cipher() {
             }
         }
 
-        fun transform(key: ByteArray, nonce: ByteArray, data: ByteArray, counter: UInt = 0u, byteOffset: Int = 0, inputOffset: Int = 0, outputOffset: Int = 0): ByteArray {
+        fun transform(key: ByteArray, nonce: ByteArray, data: ByteArray, counter: UInt = 0u, byteOffset: Int = 0, inputOffset: Int = 0, outputOffset: Int = 0, inputEnd: Int = data.size): ByteArray {
             require(key.size == 32 && nonce.size == 12)
             require(byteOffset in 0 .. 63)
-            require(inputOffset in 0 .. data.size)
-            val size = data.size - inputOffset
+            require(inputOffset in 0 .. inputEnd && inputEnd <= data.size)
+            val size = inputEnd - inputOffset
             require(outputOffset >= 0 && size <= Int.MAX_VALUE - outputOffset)
             val blocks = (byteOffset.toLong() + size + 63) / 64
             require(blocks == 0L || counter.toLong() + blocks - 1 <= UInt.MAX_VALUE.toLong()) { "ChaCha20 counter overflow" }
@@ -152,6 +155,71 @@ class XChaCha20(private val key: ByteArray) : Cipher() {
     init {
         require(key.size == 32) { "XChaCha20 key size must be 32 bytes." }
     }
+
+    private inner class Session(output: Sink, private val encrypt: Boolean) : CipherSession(output) {
+        private val nonce = if (encrypt) SecureEntropy.bytes(24) else ByteArray(24)
+        private val shortNonce = ByteArray(12)
+        private var nonceBytes = 0
+        private var subkey: ByteArray? = null
+        private var position = 0L
+
+        private fun start() {
+            if (subkey != null) return
+            subkey = ChaCha20.hChaCha20(key, nonce.copyOfRange(0, 16))
+            nonce.copyInto(shortNonce, 4, 16, 24)
+            if (encrypt) output.write(nonce)
+        }
+
+        override fun transform(data: ByteArray, start: Int, end: Int) {
+            var cursor = start
+            if (!encrypt && nonceBytes < nonce.size) {
+                val count = minOf(nonce.size - nonceBytes, end - cursor)
+                data.copyInto(nonce, nonceBytes, cursor, cursor + count)
+                nonceBytes += count
+                cursor += count
+                if (nonceBytes < nonce.size) return
+            }
+            start()
+
+            val derivedKey = checkNotNull(subkey)
+            while (cursor < end) {
+                val count = minOf(8192, end - cursor)
+                require(position + count <= (UInt.MAX_VALUE.toLong() + 1) * 64) { "ChaCha20 counter overflow" }
+                val result = ChaCha20.transform(
+                    derivedKey, shortNonce, data,
+                    counter = (position / 64).toUInt(),
+                    byteOffset = (position % 64).toInt(),
+                    inputOffset = cursor,
+                    inputEnd = cursor + count,
+                )
+                try {
+                    output.write(result)
+                }
+                finally {
+                    result.fill(0)
+                }
+                position += count
+                cursor += count
+            }
+        }
+
+        override fun complete() {
+            if (encrypt) start()
+            else require(nonceBytes == nonce.size) { "Truncated XChaCha20 packet." }
+        }
+
+        override fun clear() {
+            subkey?.fill(0)
+            subkey = null
+            shortNonce.fill(0)
+            nonce.fill(0)
+        }
+    }
+
+    /** 沿用现有的 nonce 前缀格式。此格式没有认证标签。 */
+    override fun newEncryptor(output: Sink): IncrementalSession<ByteArray, Unit> = Session(output, encrypt = true)
+
+    override fun newDecryptor(output: Sink): IncrementalSession<ByteArray, Unit> = Session(output, encrypt = false)
 
     override fun encode(data: ByteArray): ByteArray {
         val nonce = SecureEntropy.bytes(24)

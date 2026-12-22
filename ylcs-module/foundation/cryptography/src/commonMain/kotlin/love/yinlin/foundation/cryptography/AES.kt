@@ -1,13 +1,15 @@
 package love.yinlin.foundation.cryptography
 
+import kotlinx.io.Sink
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
+import love.yinlin.io.IncrementalSession
 
 class AES(
     key: ByteArray,
     val mode: Mode = Mode.ECB,
     val padding: Padding = Padding.PKCS7,
-) : Cipher() {
+) : Cipher(), IncrementalCipher {
     enum class KeySize(val bytes: Int) {
         B128(16),
         B192(24),
@@ -184,14 +186,7 @@ class AES(
         val lastOffset = data.size - BLOCK_SIZE
         decryptBlock(data, lastOffset, lastBlock, 0)
 
-        val padSize = lastBlock[BLOCK_SIZE - 1].toUByte().toInt()
-        var invalidPadding = if (padSize in 1 .. BLOCK_SIZE) 0 else 1
-        for (i in 0 until BLOCK_SIZE) {
-            val mask = if (i < padSize) 0xff else 0
-            invalidPadding = invalidPadding or ((lastBlock[BLOCK_SIZE - 1 - i].toUByte().toInt() xor padSize) and mask)
-        }
-        require(invalidPadding == 0) { "Invalid AES PKCS#7 padding" }
-
+        val padSize = checkPadding(lastBlock)
         val output = ByteArray(data.size - padSize)
         var offset = 0
         while (offset < lastOffset) {
@@ -201,6 +196,68 @@ class AES(
         lastBlock.copyInto(output, lastOffset, 0, BLOCK_SIZE - padSize)
         return output
     }
+
+    private fun checkPadding(lastBlock: ByteArray): Int {
+        val padSize = lastBlock[BLOCK_SIZE - 1].toUByte().toInt()
+        var invalidPadding = if (padSize in 1 .. BLOCK_SIZE) 0 else 1
+        for (i in 0 until BLOCK_SIZE) {
+            val mask = if (i < padSize) 0xff else 0
+            invalidPadding = invalidPadding or ((lastBlock[BLOCK_SIZE - 1 - i].toUByte().toInt() xor padSize) and mask)
+        }
+        require(invalidPadding == 0) { "Invalid AES PKCS#7 padding" }
+
+        return padSize
+    }
+
+    private inner class Session(output: Sink, private val encrypt: Boolean) : CipherSession(output) {
+        private val block = ByteArray(BLOCK_SIZE)
+        private val result = ByteArray(BLOCK_SIZE)
+        private val holdLastBlock = !encrypt && padding == Padding.PKCS7
+        private var buffered = 0
+
+        private fun writeBlock() {
+            if (encrypt) encryptBlock(block, 0, result, 0)
+            else decryptBlock(block, 0, result, 0)
+            output.write(result)
+            buffered = 0
+        }
+
+        override fun transform(data: ByteArray, start: Int, end: Int) {
+            var cursor = start
+            while (cursor < end) {
+                if (buffered == BLOCK_SIZE) writeBlock()
+                val count = minOf(BLOCK_SIZE - buffered, end - cursor)
+                data.copyInto(block, buffered, cursor, cursor + count)
+                cursor += count
+                buffered += count
+                if (buffered == BLOCK_SIZE && !holdLastBlock) writeBlock()
+            }
+        }
+
+        override fun complete() {
+            when {
+                padding == Padding.NONE -> require(buffered == 0) { "AES without padding requires complete blocks" }
+                encrypt -> {
+                    block.fill((BLOCK_SIZE - buffered).toByte(), buffered)
+                    writeBlock()
+                }
+                else -> {
+                    require(buffered == BLOCK_SIZE) { "AES ciphertext must contain a final PKCS#7 block" }
+                    decryptBlock(block, 0, result, 0)
+                    output.write(result, 0, BLOCK_SIZE - checkPadding(result))
+                }
+            }
+        }
+
+        override fun clear() {
+            block.fill(0)
+            result.fill(0)
+        }
+    }
+
+    override fun newEncryptor(output: Sink): IncrementalSession<ByteArray, Unit> = Session(output, encrypt = true)
+
+    override fun newDecryptor(output: Sink): IncrementalSession<ByteArray, Unit> = Session(output, encrypt = false)
 
     private fun encryptBlock(input: ByteArray, inputOffset: Int, output: ByteArray, outputOffset: Int) {
         val io = ByteArrayIO(input)

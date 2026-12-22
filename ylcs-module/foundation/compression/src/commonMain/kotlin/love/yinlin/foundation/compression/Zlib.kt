@@ -1,11 +1,13 @@
 package love.yinlin.foundation.compression
 
+import kotlinx.io.Sink
 import love.yinlin.bit.anyFlag
 import love.yinlin.io.Adler32
+import love.yinlin.io.IncrementalSession
 import love.yinlin.io.calculate
 
 /** RFC 1950 Zlib：Deflate + Adler-32。支持标准窗口大小，不支持预置字典。 */
-class Zlib(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_LIMIT) : CompressionCodec {
+class Zlib(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_LIMIT) : IncrementalCompressionCodec {
     private val deflate = Deflate(maxDecompressedSize)
 
     override fun maxCompressedSize(sourceSize: Int): Int = CompressionCodec.compressedBound(deflate.maxCompressedSize(sourceSize), 6)
@@ -17,31 +19,51 @@ class Zlib(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION
     }
 
     override fun compressPlaceable(src: ByteArray, dst: ByteArray, dstOffset: Int): Int = CompressionOutput.writeInto(src, dst, dstOffset) { output ->
-        output.writeByte(0x78)
-        output.writeByte(0x01)
+        writeHeader(output)
         deflate.encode(src, output)
         output.writeIntBE(Adler32().calculate(src))
     }
 
-    private fun decode(data: ByteArray, output: CompressionOutput) {
-        val input = CompressionInput(data)
+    private fun writeHeader(output: CompressionWriter) {
+        output.writeByte(0x78)
+        output.writeByte(0x01)
+    }
+
+    private suspend fun decode(input: CompressionStreamInput, output: CompressionDecodeOutput) {
         val method = input.readByte()
         val flags = input.readByte()
         if (method and 15 != 8 || method ushr 4 > 7) throw CompressionUnsupportedFormatException("Unsupported Zlib compression method", 0)
         if (((method shl 8) or flags) % 31 != 0) throw CompressionInvalidDataException("Invalid Zlib header check", offset = 1)
         if (flags.anyFlag(0x20)) throw CompressionUnsupportedFormatException("Zlib preset dictionaries are not supported", 1)
-        val begin = output.position
-        input.position = deflate.decode(data, output, input.position, windowSize = 1 shl ((method ushr 4) + 8))
-        val expected = input.readIntBE()
-        if (expected != Adler32().calculate(output.bytes, begin, output.position)) throw CompressionChecksumMismatchException("Zlib Adler-32 mismatch", input.position - 4)
-        if (input.remaining != 0) throw CompressionInvalidDataException("Trailing data after Zlib stream", offset = input.position)
+        val adler32 = Adler32()
+        output.startChecksum { bytes, start, end -> adler32.update(bytes, start, end) }
+        deflate.decode(input, output, windowSize = 1 shl ((method ushr 4) + 8))
+        output.finishChecksum()
+        val trailer = input.position
+        if (input.readInt(littleEndian = false) != adler32.value) throw CompressionChecksumMismatchException("Zlib Adler-32 mismatch", trailer)
+        val end = input.position
+        if (input.readOrEnd() >= 0) throw CompressionInvalidDataException("Trailing data after Zlib stream", offset = end)
     }
 
+    override fun newCompressor(output: Sink): IncrementalSession<ByteArray, Unit> {
+        val adler32 = Adler32()
+        return DeflateEncodeSession(
+            CompressionSinkOutput(output),
+            deflate,
+            ::writeHeader,
+            { bytes, start, end -> adler32.update(bytes, start, end) },
+            { writer, _ -> writer.writeIntBE(adler32.value) },
+        )
+    }
+
+    override fun newDecompressor(output: Sink): IncrementalSession<ByteArray, Unit> =
+        CompressionDecodeSession(CompressionSinkOutput(output, maxDecompressedSize, keepHistory = true), ::decode)
+
     override fun decompress(data: ByteArray): ByteArray = CompressionOutput.decompressBytes(maxDecompressedSize) {
-        decode(data, it)
+        decodeOnce(data, it, ::decode)
     }
 
     override fun decompressPlaceable(src: ByteArray, dst: ByteArray, dstOffset: Int): Int = CompressionOutput.writeInto(src, dst, dstOffset, maxDecompressedSize) {
-        decode(src, it)
+        decodeOnce(src, it, ::decode)
     }
 }
