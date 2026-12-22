@@ -33,6 +33,18 @@ index e183d6e..1dbf5e3 100644
  
    check_include_file(dxgi1_5.h HAVE_DXGI1_5_H)
    check_include_file(dxgi1_6.h HAVE_DXGI1_6_H)
+diff --git a/cmake/sdlchecks.cmake b/cmake/sdlchecks.cmake
+--- a/cmake/sdlchecks.cmake
++++ b/cmake/sdlchecks.cmake
+@@ -785,6 +785,8 @@ macro(CheckCOCOA)
+     if(HAVE_COCOA)
+       sdl_glob_sources("${SDL3_SOURCE_DIR}/src/video/cocoa/*.m")
++      # SDL_cocoamouse.m uses GCMouse even when joystick support is disabled.
++      set(SDL_FRAMEWORK_GAMECONTROLLER 1)
+       set(SDL_FRAMEWORK_IOKIT 1)
+       set(SDL_VIDEO_DRIVER_COCOA 1)
+       set(HAVE_SDL_VIDEO TRUE)
+     endif()
 diff --git a/include/SDL3/SDL_racheldrop.h b/include/SDL3/SDL_racheldrop.h
 new file mode 100644
 index 0000000..c1df4d1
