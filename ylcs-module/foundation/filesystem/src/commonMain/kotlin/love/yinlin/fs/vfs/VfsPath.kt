@@ -1,14 +1,11 @@
 package love.yinlin.fs.vfs
 
-import kotlin.jvm.JvmInline
-
 /**
  * 规范化后的虚拟文件系统路径，始终为以 `/` 开头的绝对路径。
  *
  * 相邻分隔符会被合并，`.` 被忽略，`..` 向上一级移动并在根目录处截断。
  */
-@JvmInline
-value class VfsPath private constructor(val value: String) {
+inline value class VfsPath private constructor(val value: String) {
     companion {
         val Root = VfsPath("/")
 

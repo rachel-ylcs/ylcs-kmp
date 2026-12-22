@@ -53,14 +53,12 @@ import love.yinlin.serialization.json
 import love.yinlin.lang.then
 import love.yinlin.serialization.to
 import love.yinlin.serialization.toJson
-import kotlin.jvm.JvmInline
 import kotlin.math.sqrt
 
 @Stable
 object BlockTextMapper : GameMapper(), GameAnswerInfo, GameRecordInfo {
     @Stable
-    @JvmInline
-    private value class BlockCharacter(val value: Int) {
+    private inline value class BlockCharacter(val value: Int) {
         constructor(ch: Char, hide: Boolean) : this(ch.code or (if (hide) 1 shl 16 else 0))
 
         val ch: Char get() = value.lowChar
@@ -385,10 +383,10 @@ object BlockTextMapper : GameMapper(), GameAnswerInfo, GameRecordInfo {
 
         @Composable
         override fun ColumnScope.Settlement() {
-            result?.then {
+            result?.then { (val correctCount, val totalCount) ->
                 TextIconAdapter { idIcon, idText ->
                     Icon(icon = Icons.Flaky, modifier = Modifier.idIcon())
-                    SimpleEllipsisText(text = "正确率: ${it.correctCount} / ${it.totalCount}", modifier = Modifier.idText())
+                    SimpleEllipsisText(text = "正确率: $correctCount / $totalCount", modifier = Modifier.idText())
                 }
             }
         }

@@ -4,11 +4,9 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonObjectBuilder
-import kotlin.jvm.JvmInline
 
-@JvmInline
 @JsonBuildDsl
-value class JsonObjectScope(@PublishedApi internal val builder: JsonObjectBuilder) {
+inline value class JsonObjectScope(@PublishedApi internal val builder: JsonObjectBuilder) {
     @Suppress("UNUSED")
     infix fun String.with(value: Nothing?) = builder.put(this, JsonNull)
     infix fun String.with(value: Boolean) = builder.put(this, value.json)

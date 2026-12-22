@@ -9,7 +9,7 @@ import love.yinlin.reflect.metaClassName
 import love.yinlin.time.Clock
 
 @Serializable(MysqlTimeZone.Serializer::class)
-value class MysqlTimeZone(val value: TimeZone) {
+inline value class MysqlTimeZone(val value: TimeZone) {
     companion {
         val UTC = MysqlTimeZone(TimeZone.UTC)
         val Default = MysqlTimeZone(TimeZoneContext.System.get("Asia/Shanghai"))

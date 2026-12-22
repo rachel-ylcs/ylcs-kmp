@@ -17,7 +17,7 @@
 package androidx.compose.ui.input.key
 
 /** SDL USB scan codes; values outside SDL's range identify keys absent from desktop keyboards. */
-actual value class Key(actual val keyCode: Long) {
+actual inline value class Key(actual val keyCode: Long) {
     actual companion object {
         actual val Unknown: Key get() = Key(0)
         actual val SoftLeft: Key get() = Key(287)

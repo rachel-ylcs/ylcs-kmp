@@ -2,13 +2,11 @@ package love.yinlin.compose.graphics
 
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.Color
-import kotlin.jvm.JvmInline
 import kotlin.math.abs
 import kotlin.math.roundToLong
 
 @Stable
-@JvmInline
-value class HSV(val packedValue: Long) {
+inline value class HSV(val packedValue: Long) {
     constructor(hue: Float, saturation: Float, value: Float) : this(pack(hue, saturation, value))
 
     val hue: Float get() = unpack(HUE_SHIFT, HUE_MASK, HUE_MAX) * 360f

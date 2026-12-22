@@ -13,11 +13,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import kotlin.jvm.JvmInline
 
-@JvmInline
 @Stable
-value class GridLayoutBuilder(private val raw: GridConfigurationScope) : Density by raw {
+inline value class GridLayoutBuilder(private val raw: GridConfigurationScope) : Density by raw {
     companion {
         private val Auto = Any()
         private val Min = Any()
@@ -75,9 +73,8 @@ value class GridLayoutBuilder(private val raw: GridConfigurationScope) : Density
     fun direction(value: GridFlow) { raw.flow = value }
 }
 
-@JvmInline
 @Stable
-value class GridLayoutScope(private val raw: GridScope) {
+inline value class GridLayoutScope(private val raw: GridScope) {
     @Stable
     fun Modifier.item(x: Int = 0, y: Int = 0, xs: Int = 1, ys: Int = 1, alignment: Alignment = Alignment.TopStart) = with(raw) {
         gridItem(y, x, ys, xs, alignment)

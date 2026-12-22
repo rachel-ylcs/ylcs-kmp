@@ -6,10 +6,8 @@ import kotlinx.datetime.LocalTime
 import kotlinx.datetime.format.DateTimeFormat
 import kotlinx.datetime.format.char
 import love.yinlin.exception.catchingNull
-import kotlin.jvm.JvmInline
 
-@JvmInline
-value class StandardFormatter<T : Any>(private val factory: DateTimeFormat<T>) : Formatter<T> {
+inline value class StandardFormatter<T : Any>(private val factory: DateTimeFormat<T>) : Formatter<T> {
     override fun parse(value: CharSequence): T? = factory.parseOrNull(value)
     override fun format(value: T): String? = catchingNull { factory.format(value) }
 

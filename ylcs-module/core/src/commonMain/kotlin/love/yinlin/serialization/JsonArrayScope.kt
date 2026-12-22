@@ -4,11 +4,9 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonArrayBuilder
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
-import kotlin.jvm.JvmInline
 
-@JvmInline
 @JsonBuildDsl
-value class JsonArrayScope(@PublishedApi internal val builder: JsonArrayBuilder) {
+inline value class JsonArrayScope(@PublishedApi internal val builder: JsonArrayBuilder) {
     @Suppress("UNUSED")
     fun add(value: Nothing?) = builder.add(JsonNull)
     fun add(value: Boolean) = builder.add(value.json)
