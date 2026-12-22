@@ -112,7 +112,7 @@ repository {
                 module("context", "libloader")
                 module("filesystem", "network", "startup", "os")
                 module("picker", "kv", "exception")
-                module("compression", "cryptography")
+                module("compression", "cryptography", "archive")
                 module("fts")
                 module("parser") {
                     module("arguments", "lrc", "markdown", "toml", "yaml")
