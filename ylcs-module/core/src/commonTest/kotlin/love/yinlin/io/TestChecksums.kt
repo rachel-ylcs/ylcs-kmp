@@ -41,6 +41,26 @@ class TestChecksums {
     }
 
     @Test
+    fun crc64StandardVectorAndReset() {
+        val input = "123456789".encodeToByteArray()
+        val crc = CRC64().update(input, 0, input.size)
+        assertEquals(0x995dc9bbdf1939faUL.toLong(), crc.value)
+        assertEquals(crc.value, crc.reset())
+        assertEquals(0L, crc.value)
+        assertEquals(0L, CRC64().calculate(ByteArray(0)))
+    }
+
+    @Test
+    fun crc64RangeOverloadsMatchCalculate() {
+        val data = ByteArray(300) { (it * 37 + 11).toByte() }
+        val expected = CRC64().update(data, 5, 250).value
+        val crc = CRC64().update(*data.copyOfRange(5, 17)).update(data, 17, 100).update(data[100], data[101]).update(data, 102, 250)
+        assertEquals(expected, crc.value)
+        assertFailsWith<IndexOutOfBoundsException> { CRC64().update(data, 10, 9) }
+        assertFailsWith<IndexOutOfBoundsException> { CRC64().update(data, 0, data.size + 1) }
+    }
+
+    @Test
     fun adlerBlockBoundariesMatchWideIntegerReference() {
         for (size in [5551, 5552, 5553, 11104, 65536]) {
             val data = ByteArray(size) { 0xff.toByte() }

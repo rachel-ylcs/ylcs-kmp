@@ -38,10 +38,11 @@ assertContentEquals([0, 0], created.bytes)
 | 能力 | 适用 |
 | --- | --- |
 | CRC32 | 快速完整性校验 |
+| CRC64 | XZ 等格式的完整性校验 |
 | Adler32 | 轻量校验 |
 | SHA2 / SHA3 | 密码学摘要 |
 | SM3 | 国密摘要 |
-| XXHash64 | 非密码学高速散列 |
+| XXHash64 | 标准 xxHash64 字节散列 |
 
 ## 压缩
 
@@ -79,14 +80,15 @@ val sha2 = SHA2()
 val hex = sha2.encodeToHex("abc")
 ```
 
-`SHA2.BitType`、`SHA3.BitType` 选择摘要位数，`encodeToHex` 支持大小写格式。模块还包含 MD5、SM3、XXHash64 与对称加密实现。
+`SHA2.BitType`、`SHA3.BitType` 选择摘要位数，`encodeToHex` 支持大小写格式。模块还包含 MD5、SM3、XXHash64、Murmur3Base26Digest 与对称加密实现。
 
 | 选择 | 注意 |
 | --- | --- |
 | SHA2 / SHA3 | 通用密码学摘要 |
 | SM3 | 国密场景 |
 | MD5 | 仅兼容旧协议，不用于密码存储 |
-| XXHash64 | 非密码学高速散列 |
+| XXHash64 | 标准 xxHash64 字节散列 |
+| Murmur3Base26Digest | 自定义字符串 Base26 摘要 |
 | 对称加密 | 密钥、模式、填充由协议定义 |
 
 !!! danger "安全边界"
@@ -103,7 +105,7 @@ val digest = sha.newDigest().use {
 }
 ```
 
-MD5、SM3、SHA2 和 SHA3 的会话以字节为输入。`XXHash64` 的会话按字符串片段输入，返回和现有字符串接口相同的结果。AES、RC4 和 XChaCha20 通过 `IncrementalCipher` 创建加密或解密会话，沿用现有模式和数据格式。AES 的 PKCS#7 解密在 `finish()` 检查填充，现有 XChaCha20 格式没有认证标签。
+MD5、SM3、SHA2 和 SHA3 的会话以字节为输入。`Murmur3Base26Digest` 的会话按字符串片段输入，返回和现有字符串接口相同的结果。AES、RC4 和 XChaCha20 通过 `IncrementalCipher` 创建加密或解密会话，沿用现有模式和数据格式。AES 的 PKCS#7 解密在 `finish()` 检查填充，现有 XChaCha20 格式没有认证标签。
 
 ## 全文检索
 

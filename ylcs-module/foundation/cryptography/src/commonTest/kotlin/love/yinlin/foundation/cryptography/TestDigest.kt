@@ -13,14 +13,14 @@ class TestDigest {
     }
 
     @Test
-    fun testXXHash64() {
+    fun testMurmur3Base26Digest() {
         [
             "hello world",
             "hello world!",
             "love.yinlin",
-            "XXHash64XXHash64XXHash64XXHash64XXHash64XXHash64XXHash64",
+            "Murmur3Base26Digest".repeat(7),
         ].forEach {
-            println("$it -> ${XXHash64.encode(it)}")
+            println("$it -> ${Murmur3Base26Digest.encode(it)}")
         }
     }
 

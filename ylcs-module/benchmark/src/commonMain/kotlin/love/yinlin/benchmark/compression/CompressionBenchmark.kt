@@ -2,19 +2,22 @@ package love.yinlin.benchmark.compression
 
 import kotlinx.benchmark.*
 import love.yinlin.encoding.convert
+import love.yinlin.foundation.compression.Brotli
 import love.yinlin.foundation.compression.CompressionCodec
 import love.yinlin.foundation.compression.Deflate
 import love.yinlin.foundation.compression.Gzip
 import love.yinlin.foundation.compression.LZ4
 import love.yinlin.foundation.compression.RLE
 import love.yinlin.foundation.compression.Snappy
+import love.yinlin.foundation.compression.XZ
 import love.yinlin.foundation.compression.Zlib
+import love.yinlin.foundation.compression.Zstandard
 
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class CompressionBenchmark {
-    @Param("Deflate", "Gzip", "Zlib", "LZ4", "Snappy", "RLE")
+    @Param("Deflate", "Gzip", "Zlib", "LZ4", "Snappy", "RLE", "XZ", "Brotli", "Zstandard")
     var codecName: String = "Deflate"
 
     companion {
@@ -35,6 +38,9 @@ open class CompressionBenchmark {
             "LZ4" -> LZ4()
             "Snappy" -> Snappy()
             "RLE" -> RLE()
+            "XZ" -> XZ()
+            "Brotli" -> Brotli()
+            "Zstandard" -> Zstandard()
             else -> Deflate()
         }
         codec = instance

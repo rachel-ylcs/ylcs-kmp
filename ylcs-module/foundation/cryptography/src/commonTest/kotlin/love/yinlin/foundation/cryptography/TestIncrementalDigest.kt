@@ -52,9 +52,9 @@ class TestIncrementalDigest {
     @Test
     fun stringDigestKeepsCharacterSemanticsAcrossSurrogateBoundary() {
         val text = "Rachel 银临🍵茶舍"
-        XXHash64.newDigest().use {
+        Murmur3Base26Digest.newDigest().use {
             for (index in text.indices) it.update(text, index, index + 1)
-            assertEquals(XXHash64.encode(text), it.finish())
+            assertEquals(Murmur3Base26Digest.encode(text), it.finish())
         }
     }
 }

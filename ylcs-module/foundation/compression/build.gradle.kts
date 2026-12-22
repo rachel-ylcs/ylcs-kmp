@@ -21,6 +21,7 @@ rachel {
                 lib(
                     ExportLib,
                     projects.ylcsModule.core,
+                    projects.ylcsModule.foundation.cryptography,
                 )
             }
 

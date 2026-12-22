@@ -20,5 +20,8 @@ internal fun compressionCodecs(limit: Int = CompressionCodec.DEFAULT_DECOMPRESSI
     Snappy(limit),
     Deflate(limit),
     Zlib(limit),
-    Gzip(limit)
+    Gzip(limit),
+    XZ(limit),
+    Brotli(limit),
+    Zstandard(limit),
 ]

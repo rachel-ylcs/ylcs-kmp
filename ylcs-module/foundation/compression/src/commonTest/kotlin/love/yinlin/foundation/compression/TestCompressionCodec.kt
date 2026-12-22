@@ -115,7 +115,7 @@ class TestCompressionCodec {
 
     @Test
     fun invalidLimitsAndSizeBoundsAreRejectedWithoutAllocating() {
-        val factories: List<(Int) -> CompressionCodec> = [::RLE, ::LZ4, ::Snappy, ::Deflate, ::Zlib, ::Gzip]
+        val factories: List<(Int) -> CompressionCodec> = [::RLE, ::LZ4, ::Snappy, ::Deflate, ::Zlib, ::Gzip, ::XZ, ::Brotli, ::Zstandard]
         for (factory in factories) assertFailsWith<CompressionInvalidArgumentException> { factory(-1) }
         for (codec in compressionCodecs()) {
             assertFailsWith<CompressionInvalidArgumentException> { codec.maxCompressedSize(-1) }
