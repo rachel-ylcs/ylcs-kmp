@@ -263,19 +263,22 @@ abstract class File {
     @IOCoroutine
     suspend fun rename(filename: String): File? = Coroutines.io {
         catchingNull {
-            val current = this@File
-            val newFile = current.parent?.let { File(it, filename) } ?: File(filename)
+            val newFile = createSibling(filename) ?: return@catchingNull null
             move(newFile)
             newFile
         }
     }
 
     fun renameSync(filename: String): File? = catchingNull {
-        val current = this
-        val newFile = current.parent?.let { File(it, filename) } ?: File(filename)
+        val newFile = createSibling(filename) ?: return@catchingNull null
         moveSync(newFile)
         newFile
     }
+
+    /**
+     * 根据文件名创建同目录下的文件，默认使用平台的全局文件构造器
+     */
+    protected open fun createSibling(filename: String): File? = parent?.let { File(it, filename) } ?: File(filename)
 
     @IOCoroutine
     suspend fun bufferedSource(): Source = rawSource().buffered()

@@ -55,6 +55,7 @@ benchmarks {
         projects.ylcsModule.core,
         projects.ylcsModule.foundation.compression,
         projects.ylcsModule.foundation.archive,
+        projects.ylcsModule.foundation.filesystem,
         projects.ylcsModule.foundation.cryptography,
         projects.ylcsModule.foundation.fts,
         projects.ylcsModule.foundation.parser.arguments,
