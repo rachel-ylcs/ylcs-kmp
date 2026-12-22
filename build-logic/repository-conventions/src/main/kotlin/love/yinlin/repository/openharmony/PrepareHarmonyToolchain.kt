@@ -59,7 +59,7 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
                 val source = vendor.resolve("baseline-$version")
                 if (!source.exists()) git(checkout, "worktree", "add", "--detach", source.absolutePath, tag)
                 check(git(source, "rev-parse", "HEAD") == git(checkout, "rev-parse", "refs/tags/$tag^{commit}"))
-                buildUpstream(source, environment, listOf(":kotlin-native:dist"))
+                buildUpstream(root.parentFile, source, environment, listOf(":kotlin-native:dist"))
             }
             else {
                 prepareDistribution(root, tag, environment)
@@ -115,15 +115,17 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
 
         val jvmCompiler = listOf(java, "-cp", baseCompiler.absolutePath, "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler", "-no-stdlib", "-no-reflect", "-classpath", baseCompiler.absolutePath, "-Xfriend-paths=$baseCompiler")
         val utilsArgs = workspace.resolve("native-utils.args")
-        utilsArgs.writeText(source.resolve("native/utils/src").walkTopDown().filter { it.isFile && it.extension == "kt" }.map { "\"${it.invariantSeparatorsPath}\"" }.joinToString("\n"))
+        val nativeUtilsSources: List<String> = ["native/targets/src", "native/utils/src"]
+        utilsArgs.writeText(nativeUtilsSources.asSequence().flatMap { source.resolve(it).walkTopDown() }
+            .filter { it.isFile && it.extension == "kt" }.joinToString("\n") { "\"${it.invariantSeparatorsPath}\"" })
         process.harmonyCommand(jvmCompiler + listOf("-module-name", "kotlin-native-utils", "-d", nativeUtils.absolutePath, "@$utilsArgs"), workspace)
 
         val overlay = workspace.resolve("ohos-compiler.jar")
-        val changed = git(source, "diff", "--cached", "--name-only", "--", "native/utils/src/*.kt", "kotlin-native/backend.native/*.kt").lines()
+        val changed = git(source, "diff", "--cached", "--name-only", "--", "native/targets/src/*.kt", "native/utils/src/*.kt", "kotlin-native/backend.native/*.kt").lines()
         process.harmonyCommand(jvmCompiler + listOf("-opt-in=kotlinx.cinterop.ExperimentalForeignApi", "-module-name", "rachel_ohos_konan", "-d", overlay.absolutePath) +
             changed.map { source.resolve(it).absolutePath }, workspace)
         installCompiler(stock, dist, source, overlay, sdk)
-        buildUpstream(source, environment, listOf("-PohosNativeUtils=$nativeUtils", "-Pkonan.home=$dist", "-PdeployVersion=$version",
+        buildUpstream(root.parentFile, source, environment, listOf("-PohosNativeUtils=$nativeUtils", "-Pkonan.home=$dist", "-PdeployVersion=$version",
             "-x", ":kotlin-native:distInvalidateStaleCaches", ":kotlin-native:ohos_arm64CrossDistRuntime"))
 
         val libraryExtension = if (harmonyWindows) "dll" else if (harmonyMac) "dylib" else "so"
@@ -190,11 +192,11 @@ abstract class PrepareHarmonyToolchain @Inject constructor(private val process: 
         }
     }
 
-    private fun buildUpstream(source: File, environment: Map<String, String>, tasks: List<String>) {
-        val args = mutableListOf("--no-daemon", "--console=plain", "--max-workers=${maxWorkers.get()}", "-Pkotlin.native.enabled=true",
+    private fun buildUpstream(repository: File, source: File, environment: Map<String, String>, tasks: List<String>) {
+        val args = mutableListOf("-p", source.absolutePath, "--no-daemon", "--console=plain", "--max-workers=${maxWorkers.get()}", "-Pkotlin.native.enabled=true",
             "-Pkotlin.build.internal.gradle.setup=false", "-Porg.gradle.java.installations.fromEnv=JAVA_HOME_17_X64,JAVA_HOME_21_X64")
         if (offlineMode.get()) args.add("--offline")
         jdk17.orNull?.asFile?.let { args.add("-Porg.gradle.java.installations.paths=$it") }
-        process.harmonyCommand(harmonyWrapper(source) + args + tasks, source, environment)
+        process.harmonyCommand(harmonyWrapper(repository) + args + tasks, source, environment)
     }
 }

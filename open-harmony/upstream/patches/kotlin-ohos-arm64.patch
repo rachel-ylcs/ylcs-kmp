@@ -12,10 +12,10 @@ index a367966e8..430034f14 100644
  }
  
 diff --git a/kotlin-native/build-tools/build.gradle.kts b/kotlin-native/build-tools/build.gradle.kts
-index 275cf710d..cdd7299db 100644
+index c1a809912..edbc7332d 100644
 --- a/kotlin-native/build-tools/build.gradle.kts
 +++ b/kotlin-native/build-tools/build.gradle.kts
-@@ -26,7 +26,15 @@ dependencies {
+@@ -26,7 +26,16 @@ dependencies {
  
      implementation("org.jetbrains.kotlin:kotlin-reflect:$embeddedKotlinVersion") { isTransitive = false }
      implementation(kotlinBuildHelpers())
@@ -27,13 +27,14 @@ index 275cf710d..cdd7299db 100644
 +        implementation(files(ohosNativeUtils))
 +        configurations.configureEach {
 +            exclude(group = "org.jetbrains.kotlin", module = "kotlin-native-utils")
++            exclude(group = "org.jetbrains.kotlin", module = "kotlin-konan-targets")
 +        }
 +    }
  
      // To build Konan Gradle plugin
      implementation("org.jetbrains.kotlin:kotlin-gradle-plugin:${project.bootstrapKotlinVersion}")
 diff --git a/kotlin-native/konan/konan.properties b/kotlin-native/konan/konan.properties
-index fbd4c20fb..94805c2e6 100644
+index fbd4c20fb..e4c3c01d2 100644
 --- a/kotlin-native/konan/konan.properties
 +++ b/kotlin-native/konan/konan.properties
 @@ -638,6 +638,19 @@ targetSysRoot.android_arm32 = target-sysroot-1-android_ndk
@@ -57,7 +58,7 @@ index fbd4c20fb..94805c2e6 100644
  targetToolchain.macos_x64-android_arm64 = target-toolchain-2-osx-android_ndk
  dependencies.macos_x64-android_arm64 = \
 diff --git a/kotlin-native/runtime/build.gradle.kts b/kotlin-native/runtime/build.gradle.kts
-index 14937062c..7d8615516 100644
+index ee34c37b0..76d554c42 100644
 --- a/kotlin-native/runtime/build.gradle.kts
 +++ b/kotlin-native/runtime/build.gradle.kts
 @@ -235,7 +235,7 @@ bitcode {
@@ -168,6 +169,43 @@ index 2d05e7754..6295c7d03 100644
  }
  
  /**
+diff --git a/native/targets/src/org/jetbrains/kotlin/konan/target/Family.kt b/native/targets/src/org/jetbrains/kotlin/konan/target/Family.kt
+index 0a1d7ff5a..79cd7f62e 100644
+--- a/native/targets/src/org/jetbrains/kotlin/konan/target/Family.kt
++++ b/native/targets/src/org/jetbrains/kotlin/konan/target/Family.kt
+@@ -18,7 +18,8 @@ enum class Family(
+     WATCHOS("kexe", "lib", "dylib", "lib", "a"),
+     LINUX("kexe", "lib", "so", "lib", "a"),
+     MINGW("exe", "", "dll", "lib", "a"),
+-    ANDROID("kexe", "lib", "so", "lib", "a");
++    ANDROID("kexe", "lib", "so", "lib", "a"),
++    OHOS("kexe", "lib", "so", "lib", "a");
+ 
+     val isAppleFamily: Boolean
+         get() = this == OSX || this == IOS || this == TVOS || this == WATCHOS
+diff --git a/native/targets/src/org/jetbrains/kotlin/konan/target/KonanTarget.kt b/native/targets/src/org/jetbrains/kotlin/konan/target/KonanTarget.kt
+index ad513ff5f..88a02a301 100644
+--- a/native/targets/src/org/jetbrains/kotlin/konan/target/KonanTarget.kt
++++ b/native/targets/src/org/jetbrains/kotlin/konan/target/KonanTarget.kt
+@@ -35,6 +35,8 @@ sealed class KonanTarget(override val name: String, val family: Family, val arch
+     object MACOS_ARM64 : KonanTarget("macos_arm64", Family.OSX, Architecture.ARM64)
+     object LINUX_ARM64 : KonanTarget("linux_arm64", Family.LINUX, Architecture.ARM64)
+ 
++    object OHOS_ARM64 : KonanTarget("ohos_arm64", Family.OHOS, Architecture.ARM64)
++
+     object LINUX_ARM32_HFP : KonanTarget("linux_arm32_hfp", Family.LINUX, Architecture.ARM32)
+ 
+     override fun toString() = name
+@@ -51,7 +53,8 @@ sealed class KonanTarget(override val name: String, val family: Family, val arch
+                 LINUX_X64,
+                 MINGW_X64,
+                 MACOS_X64, MACOS_ARM64,
+-                LINUX_ARM64, LINUX_ARM32_HFP
++                LINUX_ARM64, LINUX_ARM32_HFP,
++                OHOS_ARM64,
+             ).associateBy { it.name }
+         }
+ 
 diff --git a/native/utils/src/org/jetbrains/kotlin/konan/target/ClangArgs.kt b/native/utils/src/org/jetbrains/kotlin/konan/target/ClangArgs.kt
 index ac40df1af..a9302e4bf 100644
 --- a/native/utils/src/org/jetbrains/kotlin/konan/target/ClangArgs.kt
@@ -183,7 +221,7 @@ index ac40df1af..a9302e4bf 100644
                  "-stdlib=libc++"
          )
 diff --git a/native/utils/src/org/jetbrains/kotlin/konan/target/Configurables.kt b/native/utils/src/org/jetbrains/kotlin/konan/target/Configurables.kt
-index 0907a42e0..8b982bc75 100644
+index 0907a42e0..ab2d601ec 100644
 --- a/native/utils/src/org/jetbrains/kotlin/konan/target/Configurables.kt
 +++ b/native/utils/src/org/jetbrains/kotlin/konan/target/Configurables.kt
 @@ -133,3 +133,10 @@ interface GccConfigurables : Configurables, ClangFlags {
@@ -198,7 +236,7 @@ index 0907a42e0..8b982bc75 100644
 +    override val absoluteTargetToolchain get() = "$sdkRoot/llvm"
 +}
 diff --git a/native/utils/src/org/jetbrains/kotlin/konan/target/ConfigurablesImpl.kt b/native/utils/src/org/jetbrains/kotlin/konan/target/ConfigurablesImpl.kt
-index d89b75d4c..a9396a649 100644
+index d89b75d4c..b9051cd4f 100644
 --- a/native/utils/src/org/jetbrains/kotlin/konan/target/ConfigurablesImpl.kt
 +++ b/native/utils/src/org/jetbrains/kotlin/konan/target/ConfigurablesImpl.kt
 @@ -29,6 +29,15 @@ class GccConfigurablesImpl(target: KonanTarget, properties: Properties, dependen
@@ -225,25 +263,12 @@ index d89b75d4c..a9396a649 100644
 +
      Family.MINGW -> MingwConfigurablesImpl(target, properties, dependenciesRoot, progressCallback)
  }
-diff --git a/native/utils/src/org/jetbrains/kotlin/konan/target/Family.kt b/native/utils/src/org/jetbrains/kotlin/konan/target/Family.kt
-index 0a1d7ff5a..79cd7f62e 100644
---- a/native/utils/src/org/jetbrains/kotlin/konan/target/Family.kt
-+++ b/native/utils/src/org/jetbrains/kotlin/konan/target/Family.kt
-@@ -18,7 +18,8 @@ enum class Family(
-     WATCHOS("kexe", "lib", "dylib", "lib", "a"),
-     LINUX("kexe", "lib", "so", "lib", "a"),
-     MINGW("exe", "", "dll", "lib", "a"),
--    ANDROID("kexe", "lib", "so", "lib", "a");
-+    ANDROID("kexe", "lib", "so", "lib", "a"),
-+    OHOS("kexe", "lib", "so", "lib", "a");
- 
-     val isAppleFamily: Boolean
-         get() = this == OSX || this == IOS || this == TVOS || this == WATCHOS
 diff --git a/native/utils/src/org/jetbrains/kotlin/konan/target/HostManager.kt b/native/utils/src/org/jetbrains/kotlin/konan/target/HostManager.kt
-index 5884dde29..5fbd6dbb4 100644
+index 5884dde29..839dc771a 100644
 --- a/native/utils/src/org/jetbrains/kotlin/konan/target/HostManager.kt
 +++ b/native/utils/src/org/jetbrains/kotlin/konan/target/HostManager.kt
-@@ -75,7 +75,7 @@ open class HostManager() {
+@@ -74,8 +74,8 @@ open class HostManager() {
+     )
  
      val enabledByHost: Map<KonanTarget, Set<KonanTarget>> = mapOf(
 -        LINUX_X64 to commonTargets,
@@ -252,29 +277,6 @@ index 5884dde29..5fbd6dbb4 100644
 +        MINGW_X64 to commonTargets + OHOS_ARM64,
          MACOS_ARM64 to commonTargets + appleTargets
      )
- 
-diff --git a/native/utils/src/org/jetbrains/kotlin/konan/target/KonanTarget.kt b/native/utils/src/org/jetbrains/kotlin/konan/target/KonanTarget.kt
-index ad513ff5f..88a02a301 100644
---- a/native/utils/src/org/jetbrains/kotlin/konan/target/KonanTarget.kt
-+++ b/native/utils/src/org/jetbrains/kotlin/konan/target/KonanTarget.kt
-@@ -35,6 +35,8 @@ sealed class KonanTarget(override val name: String, val family: Family, val arch
-     object MACOS_ARM64 : KonanTarget("macos_arm64", Family.OSX, Architecture.ARM64)
-     object LINUX_ARM64 : KonanTarget("linux_arm64", Family.LINUX, Architecture.ARM64)
- 
-+    object OHOS_ARM64 : KonanTarget("ohos_arm64", Family.OHOS, Architecture.ARM64)
-+
-     object LINUX_ARM32_HFP : KonanTarget("linux_arm32_hfp", Family.LINUX, Architecture.ARM32)
- 
-     override fun toString() = name
-@@ -51,7 +53,8 @@ sealed class KonanTarget(override val name: String, val family: Family, val arch
-                 LINUX_X64,
-                 MINGW_X64,
-                 MACOS_X64, MACOS_ARM64,
--                LINUX_ARM64, LINUX_ARM32_HFP
-+                LINUX_ARM64, LINUX_ARM32_HFP,
-+                OHOS_ARM64,
-             ).associateBy { it.name }
-         }
  
 diff --git a/native/utils/src/org/jetbrains/kotlin/konan/target/KonanTargetExtenstions.kt b/native/utils/src/org/jetbrains/kotlin/konan/target/KonanTargetExtenstions.kt
 index da9de8c30..8418edb63 100644
@@ -299,10 +301,10 @@ index da9de8c30..8418edb63 100644
  fun KonanTarget.supportsWinAPIUnwind(): Boolean = this is KonanTarget.MINGW_X64
  
 diff --git a/native/utils/src/org/jetbrains/kotlin/konan/target/Linker.kt b/native/utils/src/org/jetbrains/kotlin/konan/target/Linker.kt
-index 60f59941b..39d0f9a7a 100644
+index 67f866d14..ade553f07 100644
 --- a/native/utils/src/org/jetbrains/kotlin/konan/target/Linker.kt
 +++ b/native/utils/src/org/jetbrains/kotlin/konan/target/Linker.kt
-@@ -227,6 +227,43 @@ class AndroidLinker(targetProperties: AndroidConfigurables)
+@@ -228,6 +228,43 @@ class AndroidLinker(targetProperties: AndroidConfigurables)
      }
  }
  
@@ -346,7 +348,7 @@ index 60f59941b..39d0f9a7a 100644
  class MacOSBasedLinker(targetProperties: AppleConfigurables)
      : LinkerFlags(targetProperties), AppleConfigurables by targetProperties {
  
-@@ -579,6 +616,7 @@ fun linker(configurables: Configurables): LinkerFlags =
+@@ -594,6 +631,7 @@ fun linker(configurables: Configurables): LinkerFlags =
              is GccConfigurables -> GccBasedLinker(configurables)
              is AppleConfigurables -> MacOSBasedLinker(configurables)
              is AndroidConfigurables-> AndroidLinker(configurables)

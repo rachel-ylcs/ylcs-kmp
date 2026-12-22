@@ -46,6 +46,7 @@ object UpstreamSources {
             if (!checkout.resolve(".git").exists()) {
                 check(!checkout.exists()) { "Unrecognized upstream checkout preserved: $checkout" }
                 check(!offline) { "Offline Git sources are missing: $repository@$tag" }
+                println("Cloning upstream sources $repository@$tag")
                 checkout.parentFile.mkdirs()
                 val options = if (paths.isEmpty()) emptyList() else listOf("--sparse")
                 sourceCommand(checkout.parentFile, listOf("git", "clone", "--config", "core.longpaths=true",
@@ -60,6 +61,7 @@ object UpstreamSources {
             val hasTag = sourceGit(checkout, "tag", "--list", tag).trim() == tag
             if (!hasTag) {
                 check(!offline) { "Offline Git tag is missing: $repository@$tag" }
+                println("Fetching upstream sources $repository@$tag")
                 sourceGit(checkout, "fetch", "--depth=1", "--filter=blob:none", "--no-tags", "origin", "$ref:$ref")
             }
             if (sourceGit(checkout, "config", "--type=bool", "--get", "core.sparseCheckout", allowedExitCodes = setOf(0, 1)).trim() == "true") {
@@ -70,7 +72,10 @@ object UpstreamSources {
                 else sourceGit(checkout, "sparse-checkout", "add", "--", *paths.toTypedArray())
             }
             val commit = sourceGit(checkout, "rev-parse", "$ref^{commit}").trim()
-            if (sourceGit(checkout, "rev-parse", "HEAD").trim() != commit) sourceGit(checkout, "checkout", "--detach", commit)
+            if (sourceGit(checkout, "rev-parse", "HEAD").trim() != commit) {
+                println("Checking out upstream sources $repository@$tag")
+                sourceGit(checkout, "checkout", "--detach", commit)
+            }
             checkout
         }
     }

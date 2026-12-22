@@ -99,6 +99,7 @@ internal class UpstreamSourceInputs(
 
     private fun download(uri: URI, version: String, maximum: Long, key: String, expected: String?): Archive {
         check(!offline) { "Offline upstream archive is missing: $uri" }
+        println("Downloading upstream archive ${uri.host}${uri.path}")
         val temporary = staging().resolve("$key.zip")
         val releaseHash = releaseDigest(uri)
         val response = client.send(HttpRequest.newBuilder(uri).timeout(Duration.ofMinutes(5)).GET().build(), HttpResponse.BodyHandlers.ofInputStream())

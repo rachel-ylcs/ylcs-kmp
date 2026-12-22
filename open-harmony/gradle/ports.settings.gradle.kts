@@ -1,6 +1,59 @@
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.logging.Logging
+import org.gradle.api.provider.ListProperty
+import org.gradle.api.provider.Property
+import org.gradle.api.provider.ValueSource
+import org.gradle.api.provider.ValueSourceParameters
+import org.gradle.process.ExecOperations
 import java.nio.channels.FileChannel
 import java.nio.file.Files
 import java.nio.file.StandardOpenOption
+import javax.inject.Inject
+
+abstract class PrepareHarmonyIdeInputs @Inject constructor(private val execOperations: ExecOperations) : ValueSource<Boolean, PrepareHarmonyIdeInputs.Parameters> {
+    interface Parameters : ValueSourceParameters {
+        val repository: DirectoryProperty
+        val command: ListProperty<String>
+        val marker: RegularFileProperty
+        val identity: Property<String>
+        val files: ListProperty<File>
+        val directories: ListProperty<File>
+        val archives: ListProperty<File>
+        val stdlib: RegularFileProperty
+    }
+
+    override fun obtain(): Boolean {
+        val marker = parameters.marker.get().asFile
+        fun ready() = marker.isFile && marker.readText() == parameters.identity.get() &&
+            portsPrepared(parameters.files.get(), parameters.directories.get(), parameters.stdlib.get().asFile) &&
+            parameters.archives.get().all { it.isFile && it.length() > 0L }
+        if (ready()) return true
+
+        val workspace = marker.parentFile
+        val lockFile = workspace.resolveSibling("${workspace.name}.sources.lock").toPath()
+        Files.createDirectories(lockFile.parent)
+        FileChannel.open(lockFile, StandardOpenOption.CREATE, StandardOpenOption.WRITE).use { channel ->
+            channel.lock().use {
+                if (ready()) return true
+                Logging.getLogger(PrepareHarmonyIdeInputs::class.java).lifecycle("Preparing OpenHarmony IDE inputs in $workspace")
+                val result = execOperations.exec {
+                    workingDir(parameters.repository.get().asFile)
+                    commandLine(parameters.command.get())
+                    isIgnoreExitValue = true
+                }
+                check(result.exitValue == 0) { "OpenHarmony prepareIdeInputs failed with exit code ${result.exitValue}. See the Gradle output above." }
+                check(ready()) { "OpenHarmony prepareIdeInputs did not prepare all required inputs in $workspace" }
+            }
+        }
+        return true
+    }
+
+    companion object {
+        fun portsPrepared(files: List<File>, directories: List<File>, stdlib: File) = files.all(File::isFile) &&
+            directories.all(File::isDirectory) && stdlib.isFile && Regex("""(?m)^native_targets=.*\bohos_arm64\b""").containsMatchIn(stdlib.readText())
+    }
+}
 
 val settingsScript = checkNotNull(buildscript.sourceFile)
 apply(from = settingsScript.resolveSibling("toolchain.settings.gradle.kts"))
@@ -28,9 +81,10 @@ val stdlib = workspace.resolve("dist/klib/common/stdlib/default/manifest")
 @Suppress("UNCHECKED_CAST")
 val platformLibraries = extras.get("rachel.harmony.platformLibraries") as List<String>
 val platform = workspace.resolve("dist/klib/platform/ohos_arm64")
-fun hasPlatformLibrary(name: String) = platform.resolve("org.jetbrains.kotlin.native.platform.harmony.$name/default/manifest").isFile
-fun ktorPrepared() = hasPlatformLibrary("tls") && ktorRoot.resolve(".prepared").isFile &&
-    ktorSources.values.all { it.resolve("common/src").isDirectory }
+fun platformManifest(name: String) = platform.resolve("org.jetbrains.kotlin.native.platform.harmony.$name/default/manifest")
+val ktorFiles = listOf(platformManifest("tls"), ktorRoot.resolve(".prepared"))
+val ktorDirectories = ktorSources.values.map { it.resolve("common/src") }
+fun ktorPrepared() = ktorFiles.all(File::isFile) && ktorDirectories.all(File::isDirectory)
 val sources = vendor.resolve("kotlinx-sources")
 val skikoVersion = extras.get("rachel.harmony.skiko") as String
 val skikoSources = vendor.resolve("skiko-sources/$skikoVersion")
@@ -53,60 +107,40 @@ dependencyResolutionManagement.versionCatalogs.create("libs") {
     from(files(directory.parentFile.resolve("libs.versions.toml")))
 }
 
-fun portsPrepared() = workspace.resolve(".toolchain-ready").isFile && nativeUtils.isFile &&
-    platformLibraries.filter { it != "tls" }.all(::hasPlatformLibrary) &&
-    androidxSources.values.all { it.resolve(".prepared").isFile && it.resolve("commonMain").isDirectory } &&
-    skikoSources.resolve(".prepared").isFile && skikoSources.resolve("skiko/skiko-skottie/src/nativeMain").isDirectory &&
-    composeRoot.resolve(".prepared").isFile && composeSources.values.all { it.resolve("src").isDirectory } &&
-    composeResourcesRoot.resolve(".prepared").isFile &&
-    composeMavenSources.values.all { it.resolve(".prepared").isFile } &&
-    modules.values.all { (key, tree) ->
-        val root = sources.resolve("$key-${extras.get("rachel.harmony.$key")}")
-        root.resolve(".prepared").isFile && root.resolve(tree).isDirectory
-    } &&
-    stdlib.isFile && Regex("""(?m)^native_targets=.*\bohos_arm64\b""").containsMatchIn(stdlib.readText())
+val kotlinxSources = modules.values.map { (key, tree) -> sources.resolve("$key-${extras.get("rachel.harmony.$key")}") to tree }
+val portFiles = listOf(workspace.resolve(".toolchain-ready"), nativeUtils) + platformLibraries.filter { it != "tls" }.map(::platformManifest) +
+    (androidxSources.values + skikoSources + composeRoot + composeResourcesRoot + composeMavenSources.values + kotlinxSources.map { it.first })
+        .map { it.resolve(".prepared") }
+val portDirectories = androidxSources.values.map { it.resolve("commonMain") } + skikoSources.resolve("skiko/skiko-skottie/src/nativeMain") +
+    composeSources.values.map { it.resolve("src") } + kotlinxSources.map { (root, tree) -> root.resolve(tree) }
+fun portsPrepared() = PrepareHarmonyIdeInputs.portsPrepared(portFiles, portDirectories, stdlib)
 
 if (harmony && extras.properties["rachel.harmony.prepareOnDemand"] == true) {
-    val marker = workspace.resolve(".ide-inputs-ready")
-    val identity = extras.get("rachel.harmony.sourceIdentity") as String
-    val archives = listOf("librachel_skiko.a", "librachel_skottie.a").map { directory.resolve("build/skia/$skikoVersion/$it") }
-    fun ready() = marker.isFile && marker.readText() == identity && portsPrepared() && ktorPrepared() &&
-        archives.all { it.isFile && it.length() > 0L }
-
-    if (!ready()) {
-        val lockFile = workspace.resolveSibling("${workspace.name}.sources.lock").toPath()
-        Files.createDirectories(lockFile.parent)
-        FileChannel.open(lockFile, StandardOpenOption.CREATE, StandardOpenOption.WRITE).use { channel ->
-            channel.lock().use {
-                if (!ready()) {
-                    val repository = directory.parentFile
-                    val parameters = gradle.startParameter
-                    val windows = System.getProperty("os.name").startsWith("Windows", ignoreCase = true)
-                    val forwarded = setOf("harmony.sdk.dir", "harmony.sdk.archive", "harmony.python", "harmony.jdk17", "harmony.officialNative")
-                    val command = buildList {
-                        if (!windows) add("bash")
-                        add(repository.resolve(if (windows) "gradlew.bat" else "gradlew").absolutePath)
-                        addAll(listOf("-p", directory.absolutePath, "--console=plain", "--gradle-user-home", parameters.gradleUserHomeDir.absolutePath,
-                            "-Prachel.harmony=true", "-Prachel.native.compose=false", "prepareIdeInputs"))
-                        if (parameters.isOffline) add("--offline")
-                        if (parameters.isBuildCacheEnabled) add("--build-cache")
-                        for ((key, value) in parameters.projectProperties) {
-                            if (key in forwarded) add("-P$key=$value")
-                        }
-                    }
-                    val execution = providers.exec {
-                        workingDir(repository)
-                        commandLine(command)
-                        isIgnoreExitValue = true
-                    }
-                    check(execution.result.get().exitValue == 0) {
-                        "OpenHarmony prepareIdeInputs failed:\n${execution.standardOutput.asText.get().takeLast(8000)}\n${execution.standardError.asText.get().takeLast(8000)}"
-                    }
-                    check(ready()) { "OpenHarmony prepareIdeInputs did not prepare all required inputs in $workspace" }
-                }
-            }
+    val repository = directory.parentFile
+    val start = gradle.startParameter
+    val windows = System.getProperty("os.name").startsWith("Windows", ignoreCase = true)
+    val forwarded = setOf("harmony.sdk.dir", "harmony.sdk.archive", "harmony.python", "harmony.jdk17", "harmony.officialNative")
+    val command = buildList {
+        if (!windows) add("bash")
+        add(repository.resolve(if (windows) "gradlew.bat" else "gradlew").absolutePath)
+        addAll(listOf("-p", directory.absolutePath, "--console=plain", "--gradle-user-home", start.gradleUserHomeDir.absolutePath,
+            "-Prachel.harmony=true", "-Prachel.native.compose=false", "prepareIdeInputs"))
+        if (start.isOffline) add("--offline")
+        if (start.isBuildCacheEnabled) add("--build-cache")
+        for ((key, value) in start.projectProperties) {
+            if (key in forwarded) add("-P$key=$value")
         }
     }
+    providers.of(PrepareHarmonyIdeInputs::class.java) {
+        parameters.repository.fileValue(repository)
+        parameters.command.set(command)
+        parameters.marker.fileValue(workspace.resolve(".ide-inputs-ready"))
+        parameters.identity.set(extras.get("rachel.harmony.sourceIdentity") as String)
+        parameters.files.set(portFiles + ktorFiles)
+        parameters.directories.set(portDirectories + ktorDirectories)
+        parameters.archives.set(listOf("librachel_skiko.a", "librachel_skottie.a").map { directory.resolve("build/skia/$skikoVersion/$it") })
+        parameters.stdlib.fileValue(stdlib)
+    }.get()
 }
 
 if (harmony && portsPrepared()) {

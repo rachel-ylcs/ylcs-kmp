@@ -153,6 +153,7 @@ class NativeUpstreamSync(directory: File) {
         val owner = generationOwner()
         val skikoSpec = nativeDirectory.resolve("upstream/skiko.json").sourceJson()
         check(skikoSpec["group"] == "love.yinlin.native.skiko") { "Invalid Native Skiko publication namespace" }
+        println("Resolving Native Compose $cmpVersion sources and resources")
         val icuSpec = nativeDirectory.resolve("upstream/icu.json").sourceJson()
         val maven = linkedMapOf<String, UpstreamSourceInputs.Archive>()
         val modules = composeSpec["modules"].sourceObject().mapValues { (name, value) ->
@@ -168,6 +169,7 @@ class NativeUpstreamSync(directory: File) {
         val core = resolver.gitTree("compose", composeSpec["repository"] as String, cmpVersion, modules.filterValues { it["sourceRepository"] == null }.map { (name, module) -> ComposeSourceSync.sourcePath(name, module) })
         val resources = resolver.gitTree("resources", composeSpec["resourceSource"].sourceObject()["repository"] as String, cmpVersion, listOf("components/resources/library"))
         val compose = composeSpec + core.metadata + mapOf("resourceSource" to resources.metadata, "modules" to modules)
+        println("Resolving Native Compose dependencies: Skiko $skikoVersion, Skia SDK, SDL $sdlVersion and ICU $icuVersion")
         val skikoArchive = resolver.skiko(skikoVersion)
         skikoArchive.file
         val skikoRecord = checkedSourcePath(vendor, generation.resolve("metadata/skiko.json"))
@@ -193,6 +195,7 @@ class NativeUpstreamSync(directory: File) {
         val previous = if (ready.isFile) ready.sourceJson() else emptyMap()
         val refreshSkiko = previous["sha256"] != hash || previous["catalogSha256"] != catalogHash || previous["inputs"] != inputs
         check(!ready.exists() || ready.delete()) { "Cannot invalidate Native source readiness: $ready" }
+        println("Preparing Native Compose sources and SDKs in $generation")
         writeMetadata(generation, "skiko", skiko)
         writeMetadata(generation, "compose", compose)
         writeMetadata(generation, "sdl", sdl)
@@ -212,6 +215,7 @@ class NativeUpstreamSync(directory: File) {
         recordSettingsFiles(host, skiaDirectory, modules)
         writeSource(vendor, generation.resolve("ready.json"), sourceBytes(current))
         writeSource(vendor, vendor.resolve("current.json"), sourceBytes(current))
+        println("Native Compose sources are ready in $generation")
         return generation
     }
 

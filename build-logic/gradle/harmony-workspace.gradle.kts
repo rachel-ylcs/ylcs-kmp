@@ -39,15 +39,16 @@ buildscript {
         gradlePluginPortal()
     }
     dependencies {
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin") {
-            exclude(group = "org.jetbrains.kotlin", module = "kotlin-native-utils")
-        }
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin")
         classpath("org.jetbrains.kotlin:kotlin-serialization:$kotlin")
         classpath("org.jetbrains.kotlin:compose-compiler-gradle-plugin:$kotlin")
         classpath("org.jetbrains.compose:compose-gradle-plugin:$compose")
         classpath(files(workspace.resolve("kotlin-native-utils.jar")))
     }
-    configurations.classpath { exclude(group = "org.jetbrains.kotlin", module = "kotlin-native-utils") }
+    configurations.classpath {
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-native-utils")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-konan-targets")
+    }
 }
 
 plugins {

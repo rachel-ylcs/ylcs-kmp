@@ -567,7 +567,7 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
                             if (buildDefaults.ios.linkUIKit) linkerOpts("-framework", "UIKit")
                             @OptIn(KotlinNativeCacheApi::class)
                             disableNativeCache(
-                                version = DisableCacheInKotlinVersion.`2_5_0`,
+                                version = DisableCacheInKotlinVersion.`2_5_20`,
                                 reason = "cache bug",
                                 issueUrl = java.net.URI("https://youtrack.jetbrains.com/issue/KT-80715")
                             )

@@ -12,7 +12,7 @@ rachelMinimumCode = "370"
 
 # ----- [Plugin] ----- #
 
-kotlin = "2.5.0"
+kotlin = "2.5.20-Beta1"
 agp = "9.4.1"
 cmp = "1.14.0-alpha01"
 mavenPublish = "0.37.0"
@@ -33,7 +33,7 @@ coroutines = "1.12.0-rc01"
 atomicfu = "0.33.0"
 io = "0.9.3"
 json = "1.13.0"
-datetime = "0.9.0"
+datetime = "0.9.1"
 annotation = "1.11.0"
 collection = "1.7.0"
 graphics-shapes = "1.1.0"
@@ -47,7 +47,7 @@ mbedtls = "4.1.2"
 # ----- [Android] ----- #
 
 androidx-activity = "1.14.0-alpha03"
-media3 = "1.12.0-rc01"
+media3 = "1.12.0-rc02"
 
 # ----- [Native Desktop] ----- #
 

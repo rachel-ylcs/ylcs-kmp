@@ -10,14 +10,18 @@ buildscript {
         gradlePluginPortal()
     }
     dependencies {
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion") {
-            if (harmony) exclude(group = "org.jetbrains.kotlin", module = "kotlin-native-utils")
-        }
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
         if (harmony) {
             val workspace = kar.get("rachel.harmony.workspace") as File
             classpath(files(workspace.resolve("kotlin-native-utils.jar")))
         }
         classpath("org.jetbrains.dokka:dokka-gradle-plugin:${kar.get("kar.dokka")}")
+    }
+    if (harmony) {
+        configurations.classpath {
+            exclude(group = "org.jetbrains.kotlin", module = "kotlin-native-utils")
+            exclude(group = "org.jetbrains.kotlin", module = "kotlin-konan-targets")
+        }
     }
 }
 

@@ -74,6 +74,7 @@ private class ConfigureOpenHarmonyCompiler(private val distribution: File, priva
         val script = target.buildscript
         script.configurations.named("classpath").configure {
             exclude(mapOf("group" to "org.jetbrains.kotlin", "module" to "kotlin-native-utils"))
+            exclude(mapOf("group" to "org.jetbrains.kotlin", "module" to "kotlin-konan-targets"))
         }
         script.dependencies.add("classpath", target.files(nativeUtils))
     }
