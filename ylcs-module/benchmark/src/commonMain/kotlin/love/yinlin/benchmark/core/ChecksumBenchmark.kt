@@ -1,8 +1,8 @@
 package love.yinlin.benchmark.core
 
 import kotlinx.benchmark.*
-import love.yinlin.io.Adler32
-import love.yinlin.io.CRC32
+import love.yinlin.foundation.checksum.Adler32
+import love.yinlin.foundation.checksum.CRC32
 
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.AverageTime)

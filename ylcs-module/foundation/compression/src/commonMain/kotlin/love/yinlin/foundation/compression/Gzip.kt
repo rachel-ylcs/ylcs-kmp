@@ -2,9 +2,9 @@ package love.yinlin.foundation.compression
 
 import kotlinx.io.Sink
 import love.yinlin.bit.anyFlag
-import love.yinlin.io.CRC32
+import love.yinlin.foundation.checksum.CRC32
+import love.yinlin.foundation.checksum.calculate
 import love.yinlin.io.IncrementalSession
-import love.yinlin.io.calculate
 
 /** RFC 1952 Gzip：支持可选头字段、头部 CRC16、CRC32/ISIZE 和串联成员。 */
 class Gzip(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_LIMIT) : IncrementalCompressionCodec {

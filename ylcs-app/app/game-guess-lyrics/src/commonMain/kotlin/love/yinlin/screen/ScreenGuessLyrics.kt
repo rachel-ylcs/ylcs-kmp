@@ -48,7 +48,7 @@ import love.yinlin.data.rachel.game.Game
 import love.yinlin.lang.cast
 import love.yinlin.exception.catchingNull
 import love.yinlin.serialization.parseJsonValue
-import love.yinlin.text.facade.MediaDuration
+import love.yinlin.foundation.text.facade.MediaDuration
 import love.yinlin.serialization.toJsonString
 import love.yinlin.foundation.WebSocketClient
 import love.yinlin.time.Clock

@@ -57,7 +57,7 @@ import love.yinlin.data.rachel.profile.UserConstraint
 import love.yinlin.data.rachel.profile.UserProfile
 import love.yinlin.enums.enum
 import love.yinlin.enums.enumSize
-import love.yinlin.text.facade.FileSize
+import love.yinlin.foundation.text.facade.FileSize
 import love.yinlin.lang.then
 import love.yinlin.fs.File
 

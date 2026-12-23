@@ -18,7 +18,7 @@ import love.yinlin.compose.ui.container.Surface
 import love.yinlin.compose.ui.container.itemKey
 import love.yinlin.compose.ui.layout.Space
 import love.yinlin.compose.ui.text.Text
-import love.yinlin.text.facade.FileSize
+import love.yinlin.foundation.text.facade.FileSize
 import love.yinlin.mod.ModFactory.Preview.PreviewResult
 
 @Composable

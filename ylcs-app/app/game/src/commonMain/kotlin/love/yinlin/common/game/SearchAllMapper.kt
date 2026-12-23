@@ -44,7 +44,7 @@ import love.yinlin.serialization.Int
 import love.yinlin.exception.catchingNull
 import love.yinlin.serialization.json
 import love.yinlin.lang.then
-import love.yinlin.text.facade.MediaDuration
+import love.yinlin.foundation.text.facade.MediaDuration
 import love.yinlin.serialization.to
 import love.yinlin.serialization.toJson
 import kotlin.time.Duration.Companion.seconds

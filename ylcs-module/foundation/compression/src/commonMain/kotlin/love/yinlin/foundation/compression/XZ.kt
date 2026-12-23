@@ -1,7 +1,7 @@
 package love.yinlin.foundation.compression
 
-import love.yinlin.io.CRC32
-import love.yinlin.io.CRC64
+import love.yinlin.foundation.checksum.CRC32
+import love.yinlin.foundation.checksum.CRC64
 
 /**
  * XZ 容器 + LZMA2 单滤器编解码。

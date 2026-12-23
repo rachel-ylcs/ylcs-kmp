@@ -42,6 +42,7 @@ rachel {
             commonMain {
                 lib(
                     libs.compose.resources,
+                    projects.ylcsModule.foundation.text.facade,
                     ExportLib,
                     projects.ylcsModule.foundation.filesystem,
                     projects.ylcsModule.compose.ui,

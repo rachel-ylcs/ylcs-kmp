@@ -8,7 +8,7 @@ import love.yinlin.foundation.StartupID
 import love.yinlin.foundation.StartupPool
 import love.yinlin.foundation.SyncStartup
 import love.yinlin.foundation.SyncStartupFactory
-import love.yinlin.foundation.cryptography.Murmur3Base26Digest
+import love.yinlin.foundation.digest.Murmur3Base26Digest
 import love.yinlin.fs.File
 
 @Stable

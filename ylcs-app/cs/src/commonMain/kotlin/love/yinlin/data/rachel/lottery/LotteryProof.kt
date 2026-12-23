@@ -1,7 +1,7 @@
 package love.yinlin.data.rachel.lottery
 
 import love.yinlin.exception.catchingNull
-import love.yinlin.foundation.cryptography.SHA2
+import love.yinlin.foundation.digest.SHA2
 import love.yinlin.io.ByteArrayIO
 
 object LotteryProof {

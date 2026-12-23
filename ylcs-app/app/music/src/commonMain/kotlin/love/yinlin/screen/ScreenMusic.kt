@@ -69,7 +69,7 @@ import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
 import love.yinlin.exception.cleaning
 import love.yinlin.lang.then
-import love.yinlin.text.facade.MediaDuration
+import love.yinlin.foundation.text.facade.MediaDuration
 import love.yinlin.startup.StartupMusicPlayer
 
 @Stable

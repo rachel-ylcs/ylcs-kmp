@@ -6,7 +6,7 @@ import love.yinlin.bit.lowNibble
 import love.yinlin.encoding.convert
 import love.yinlin.serialization.jsonObject
 import love.yinlin.serialization.toJsonString
-import love.yinlin.foundation.cryptography.MD5
+import love.yinlin.foundation.digest.MD5
 import love.yinlin.time.Clock
 
 @Stable

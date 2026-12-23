@@ -55,7 +55,7 @@ import love.yinlin.exception.catchingDefault
 import love.yinlin.exception.catchingNull
 import love.yinlin.exception.cleaning
 import love.yinlin.serialization.parseJsonValue
-import love.yinlin.text.facade.MediaDuration
+import love.yinlin.foundation.text.facade.MediaDuration
 import love.yinlin.serialization.toJsonString
 import love.yinlin.fs.File
 import love.yinlin.media.buildAudioPlayer

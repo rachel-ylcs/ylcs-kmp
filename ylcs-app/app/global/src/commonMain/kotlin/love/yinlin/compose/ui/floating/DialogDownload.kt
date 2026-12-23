@@ -2,7 +2,7 @@ package love.yinlin.compose.ui.floating
 
 import kotlinx.io.Sink
 import love.yinlin.app
-import love.yinlin.text.facade.FileSize
+import love.yinlin.foundation.text.facade.FileSize
 import love.yinlin.lang.then
 import love.yinlin.foundation.NetClient
 import love.yinlin.time.Clock

@@ -25,6 +25,7 @@ rachel {
                     projects.ylcsModule.platform.native.resources,
 
                     projects.ylcsModule.foundation.cryptography,
+                    projects.ylcsModule.foundation.digest,
 
                     projects.ylcsModule.cs.serverEngine,
                     projects.ylcsModule.cs.serverServiceMysql,

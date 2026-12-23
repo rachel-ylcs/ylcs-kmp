@@ -2,11 +2,11 @@ package love.yinlin.benchmark.cryptography
 
 import kotlinx.benchmark.*
 import love.yinlin.encoding.convert
-import love.yinlin.foundation.cryptography.MD5
-import love.yinlin.foundation.cryptography.SHA2
-import love.yinlin.foundation.cryptography.SHA3
-import love.yinlin.foundation.cryptography.SM3
-import love.yinlin.foundation.cryptography.Murmur3Base26Digest
+import love.yinlin.foundation.digest.MD5
+import love.yinlin.foundation.digest.SHA2
+import love.yinlin.foundation.digest.SHA3
+import love.yinlin.foundation.digest.SM3
+import love.yinlin.foundation.digest.Murmur3Base26Digest
 
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.AverageTime)

@@ -20,6 +20,7 @@ rachel {
             commonMain {
                 lib(
                     projects.ylcsModule.foundation.cryptography,
+                    projects.ylcsModule.foundation.digest,
                     projects.ylcsModule.foundation.parser.lrc,
                     projects.ylcsModule.foundation.network,
 

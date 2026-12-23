@@ -15,7 +15,7 @@ import love.yinlin.compose.ui.image.Icon
 import love.yinlin.compose.ui.input.Slider
 import love.yinlin.compose.ui.text.SimpleEllipsisText
 import love.yinlin.compose.window.OrientationController
-import love.yinlin.text.facade.MediaDuration
+import love.yinlin.foundation.text.facade.MediaDuration
 import love.yinlin.foundation.PlatformContextProvider
 
 @Stable

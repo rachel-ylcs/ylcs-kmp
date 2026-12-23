@@ -2,9 +2,9 @@ package love.yinlin.foundation.compression
 
 import kotlinx.io.Sink
 import love.yinlin.bit.anyFlag
-import love.yinlin.io.Adler32
+import love.yinlin.foundation.checksum.Adler32
+import love.yinlin.foundation.checksum.calculate
 import love.yinlin.io.IncrementalSession
-import love.yinlin.io.calculate
 
 /** RFC 1950 Zlib：Deflate + Adler-32。支持标准窗口大小，不支持预置字典。 */
 class Zlib(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_LIMIT) : IncrementalCompressionCodec {
@@ -45,7 +45,7 @@ class Zlib(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION
         if (input.readOrEnd() >= 0) throw CompressionInvalidDataException("Trailing data after Zlib stream", offset = end)
     }
 
-    override fun newCompressor(output: Sink): IncrementalSession<ByteArray, Unit> {
+    override fun newCompressor(output: Sink): IncrementalSession<ByteArray, Unit>{
         val adler32 = Adler32()
         return DeflateEncodeSession(
             CompressionSinkOutput(output),

@@ -6,7 +6,7 @@ import love.yinlin.foundation.archive.ArchiveException
 import love.yinlin.foundation.archive.ArchiveReadCursor
 import love.yinlin.foundation.compression.CompressionException
 import love.yinlin.foundation.compression.Deflate
-import love.yinlin.io.CRC32
+import love.yinlin.foundation.checksum.CRC32
 
 internal class ZipEntrySource(
     private val cursor: ArchiveReadCursor,

@@ -1,11 +1,11 @@
 package love.yinlin.foundation.compression
 
+import kotlinx.coroutines.suspendCancellableCoroutine
+import love.yinlin.io.IncrementalSession
 import kotlin.coroutines.Continuation
 import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.coroutines.resume
 import kotlin.coroutines.startCoroutine
-import kotlin.coroutines.suspendCoroutine
-import love.yinlin.io.IncrementalSession
 
 /**
  * 解析器只会在输入用尽时暂停。update 在调用线程恢复它，返回前解除对输入数组的引用。
@@ -39,7 +39,7 @@ internal class CompressionDecodeSession(
     private suspend fun awaitInput(): Boolean {
         if (cursor < end) return true
         if (atEnd) return false
-        suspendCoroutine<Unit> { waiting = it }
+        suspendCancellableCoroutine { waiting = it }
         return cursor < end
     }
 

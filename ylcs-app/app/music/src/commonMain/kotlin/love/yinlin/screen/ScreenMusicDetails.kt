@@ -79,7 +79,7 @@ import love.yinlin.lang.then
 import love.yinlin.mod.ModFactory
 import love.yinlin.serialization.toJsonString
 import love.yinlin.startup.StartupMusicPlayer
-import love.yinlin.text.facade.FileSize
+import love.yinlin.foundation.text.facade.FileSize
 import love.yinlin.time.Clock
 import love.yinlin.time.CurrentString
 

@@ -27,8 +27,9 @@ rachel {
                     projects.ylcsApp.mod,
                     projects.ylcsApp.thirdParty,
 
-                    projects.ylcsModule.foundation.cryptography,
+                    projects.ylcsModule.foundation.digest,
                     projects.ylcsModule.foundation.picker,
+                    projects.ylcsModule.foundation.text.facade,
 
                     projects.ylcsModule.cs.clientEngine,
 

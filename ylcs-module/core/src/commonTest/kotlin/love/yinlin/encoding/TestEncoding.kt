@@ -1,7 +1,5 @@
 package love.yinlin.encoding
 
-import love.yinlin.io.CRC32
-import love.yinlin.io.calculate
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
@@ -198,7 +196,7 @@ class TestEncoding {
 
     @Test
     fun testGBKEveryDoubleByteSlot() {
-        val checksum = CRC32()
+        val checksum = TestCRC32()
         var assigned = 0
         val corpus = StringBuilder()
         val corpusBytes = ByteArray(21791 * 2)
@@ -231,7 +229,7 @@ class TestEncoding {
 
     @Test
     fun testGBKEveryBmpCodeUnit() {
-        val checksum = CRC32()
+        val checksum = TestCRC32()
         for (code in 0 .. 0xFFFF) {
             val bytes = convertStringToGBK(code.toChar().toString())
             checksum.update(bytes.size.toByte()).update(bytes, 0, bytes.size)
@@ -276,7 +274,7 @@ class TestEncoding {
         for ([encoding, checksum] in cases) {
             val bytes = text.convert(encoding)
             assertEquals(126976, bytes.size, encoding.name)
-            assertEquals(checksum, CRC32().calculate(bytes), encoding.name)
+            assertEquals(checksum, TestCRC32().calculate(bytes), encoding.name)
             assertEquals(text, bytes.convert(encoding), encoding.name)
         }
     }
@@ -290,7 +288,7 @@ class TestEncoding {
         for ([encoding, checksum] in cases) {
             val bytes = text.convert(encoding)
             assertEquals(253952, bytes.size, encoding.name)
-            assertEquals(checksum, CRC32().calculate(bytes), encoding.name)
+            assertEquals(checksum, TestCRC32().calculate(bytes), encoding.name)
             assertEquals(text, bytes.convert(encoding), encoding.name)
         }
     }
@@ -406,7 +404,7 @@ class TestEncoding {
         for ([encoding, checksum] in cases) {
             val bytes = text.convert(encoding)
             assertEquals(4208, bytes.size, encoding.name)
-            assertEquals(checksum, CRC32().calculate(bytes), encoding.name)
+            assertEquals(checksum, TestCRC32().calculate(bytes), encoding.name)
             assertEquals(text, bytes.convert(encoding), encoding.name)
         }
     }
@@ -552,6 +550,39 @@ class TestEncoding {
             val expected = text.encodeToByteArray()
             assertContentEquals(expected, convertStringToUTF8(text))
             assertEquals(text, convertUTF8ToString(convertStringToUTF8(text)))
+        }
+    }
+}
+
+private class TestCRC32 {
+    private var crc = -1
+
+    val value: Int get() = crc.inv()
+
+    fun update(v: Byte): TestCRC32 {
+        crc = TABLE[(crc xor v.toInt()) and 0xFF] xor (crc ushr 8)
+        return this
+    }
+
+    fun update(vararg arr: Byte): TestCRC32 {
+        for (v in arr) update(v)
+        return this
+    }
+
+    fun update(data: ByteArray, start: Int, end: Int): TestCRC32 {
+        for (index in start ..< end) update(data[index])
+        return this
+    }
+
+    fun calculate(data: ByteArray): Int = update(data, 0, data.size).value
+
+    companion {
+        private val TABLE: IntArray = IntArray(256) { index ->
+            var value = index
+            repeat(8) {
+                value = if (value and 1 != 0) (value ushr 1) xor 0xedb88320.toInt() else value ushr 1
+            }
+            value
         }
     }
 }

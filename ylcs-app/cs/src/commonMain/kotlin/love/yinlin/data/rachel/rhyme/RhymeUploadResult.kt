@@ -2,7 +2,7 @@ package love.yinlin.data.rachel.rhyme
 
 import androidx.compose.runtime.Stable
 import kotlinx.serialization.Serializable
-import love.yinlin.foundation.cryptography.Murmur3Base26Digest
+import love.yinlin.foundation.digest.Murmur3Base26Digest
 import love.yinlin.time.Clock
 
 @Serializable

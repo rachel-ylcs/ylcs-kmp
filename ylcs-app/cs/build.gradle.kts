@@ -18,7 +18,7 @@ rachel {
         sources {
             commonMain {
                 lib(
-                    projects.ylcsModule.foundation.cryptography,
+                    projects.ylcsModule.foundation.digest,
                     ExportLib,
                     projects.ylcsModule.cs.core,
                     libs.compose.runtime,

@@ -20,6 +20,7 @@ rachel {
             commonMain {
                 lib(
                     projects.ylcsModule.foundation.compression,
+                    projects.ylcsModule.foundation.checksum,
                     ExportLib,
                     projects.ylcsModule.core,
                     projects.ylcsModule.foundation.filesystem,

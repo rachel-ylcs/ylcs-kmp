@@ -9,7 +9,7 @@ import love.yinlin.cs.service.values
 import love.yinlin.cs.user.Token
 import love.yinlin.data.rachel.mail.Mail
 import love.yinlin.data.rachel.profile.UserPrivilege
-import love.yinlin.foundation.cryptography.MD5
+import love.yinlin.foundation.digest.MD5
 import love.yinlin.serialization.Int
 import love.yinlin.serialization.IntNull
 import love.yinlin.serialization.Object

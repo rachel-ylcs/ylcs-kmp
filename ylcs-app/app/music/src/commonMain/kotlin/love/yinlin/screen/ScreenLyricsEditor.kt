@@ -40,7 +40,7 @@ import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
 import love.yinlin.exception.catchingError
 import love.yinlin.lang.then
-import love.yinlin.text.facade.MediaDuration
+import love.yinlin.foundation.text.facade.MediaDuration
 import love.yinlin.foundation.parser.lrc.Lrc
 import love.yinlin.foundation.parser.lrc.LrcLine
 import love.yinlin.foundation.parser.lrc.LrcMetadata

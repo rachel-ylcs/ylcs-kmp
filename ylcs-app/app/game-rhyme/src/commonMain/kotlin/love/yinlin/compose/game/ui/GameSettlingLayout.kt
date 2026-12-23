@@ -56,7 +56,7 @@ import love.yinlin.data.rachel.rhyme.CharacterInfo
 import love.yinlin.data.rachel.rhyme.RhymeDifficulty
 import love.yinlin.data.rachel.rhyme.RhymePlayResult
 import love.yinlin.enums.enum
-import love.yinlin.text.facade.MediaDuration
+import love.yinlin.foundation.text.facade.MediaDuration
 import love.yinlin.time.Clock
 import love.yinlin.time.CurrentString
 import kotlin.math.sqrt

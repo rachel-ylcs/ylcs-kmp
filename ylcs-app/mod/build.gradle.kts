@@ -19,6 +19,7 @@ rachel {
         sources {
             commonMain {
                 lib(
+                    projects.ylcsModule.foundation.text.facade,
                     ExportLib,
                     projects.ylcsModule.foundation.filesystem,
                     projects.ylcsModule.compose.ui,

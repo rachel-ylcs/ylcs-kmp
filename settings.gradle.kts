@@ -112,9 +112,9 @@ repository {
                 module("context", "libloader")
                 module("filesystem", "network", "startup", "os")
                 module("picker", "kv", "exception")
-                module("compression", "cryptography", "archive")
+                module("checksum", "digest", "compression", "cryptography", "archive")
                 module("text") {
-                    module("fts", "diff", "semver")
+                    module("facade", "fts", "diff", "semver")
                 }
                 module("structure") {
                     module("priority-queue", "union-find")

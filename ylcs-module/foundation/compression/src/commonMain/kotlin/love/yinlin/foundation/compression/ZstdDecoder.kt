@@ -1,6 +1,6 @@
 package love.yinlin.foundation.compression
 
-import love.yinlin.foundation.cryptography.XXHash64
+import love.yinlin.foundation.digest.XXHash64
 
 /**
  * Zstandard RFC 8878 解码器实现（不支持预置字典）。
