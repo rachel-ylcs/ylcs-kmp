@@ -32,8 +32,8 @@ flowchart TB
 
     subgraph FOUND["foundation"]
         F1["context · filesystem · network · startup"]
-        F2["compression · cryptography · fts"]
-        F3["parser/* · kv · picker · exception"]
+        F2["compression · cryptography · text/*"]
+        F3["structure/* · parser/* · kv · picker · exception"]
     end
 
     subgraph BASE["core / platform"]

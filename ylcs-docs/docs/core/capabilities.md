@@ -1,5 +1,5 @@
 ---
-description: foundation 模块提供的上下文、文件、网络、启动、压缩、加密、检索与解析能力。
+description: foundation 模块提供的上下文、文件、网络、启动、文本、数据结构、压缩、加密、检索与解析能力。
 ---
 
 # 基础能力模块
@@ -16,7 +16,13 @@ description: foundation 模块提供的上下文、文件、网络、启动、�
 | `startup` | 服务工厂、依赖图、初始化与销毁 | `love.yinlin.foundation` |
 | `compression` | 通用压缩与有界解压 | `love.yinlin.foundation.compression` |
 | `cryptography` | 摘要、对称加密与编码 | `love.yinlin.foundation.cryptography` |
-| `fts` | 内存中的多字段检索 | `love.yinlin.foundation.fts` |
+| `text/fts` | 内存中的多字段检索 | `love.yinlin.foundation.text.fts` |
+| `text/diff` | 行级差异区块与块内字符差异 | `love.yinlin.foundation.text.diff` |
+| `text/semver` | SemVer 2.0 与版本范围 | `love.yinlin.foundation.text.semver` |
+| `structure/priority-queue` | 普通优先队列 | `love.yinlin.foundation.structure.priorityqueue` |
+| `structure/union-find` | 并查集 | `love.yinlin.foundation.structure.unionfind` |
+| `parser/xml` | 拉式 XML 读取、属性与命名空间 | `love.yinlin.foundation.parser.xml` |
+| `parser/svg` | SVG 解析与共享矢量模型 | `love.yinlin.foundation.parser.svg` |
 | `parser/arguments` | 命令行参数 | `love.yinlin.foundation.parser.arguments` |
 | `parser/lrc` | 歌词与时间戳 | `love.yinlin.foundation.parser.lrc` |
 | `parser/markdown`、`toml`、`yaml`、`csv`、`ini`、`properties` | 文档模型、解析、写入与 DSL | `love.yinlin.foundation.parser.<格式>` |
@@ -133,6 +139,36 @@ assertEquals([1], index.search("Button").ids())
 | 空字符串 | 返回全部文档 |
 | 修改文档 | 不会自动更新索引 |
 
+## 文本差异与语义版本
+
+`Diff` 以稳定的 Myers 最短编辑脚本输出行级 `blocks` 与完整 `lines`，相邻删除与插入合并为 `Replace` 区块；`DiffResult.characterDiff(block)` 与 `Diff.characterDiff` 提供字符级片段。
+
+```kotlin title="文本差异"
+val result = Diff.compare("a\nb\nc", "a\nB\nc")
+val block = result.blocks.single()
+val character = result.characterDiff(block)
+assertTrue(character.complete)
+```
+
+`DiffConfiguration.maxWork` 限制行级工作量，超出抛出 `DiffLimitExceededException`；`maxCharWork` 限制字符级工作量，超出退化为整段删除与插入，并标记 `complete = false`。行文本不包含换行符，末尾换行差异由 `trailingNewlineChanged` 表示。
+
+`SemVer` 解析 SemVer 2.0，比较优先级时忽略构建元数据；`VersionRange` 支持 `^`、`~`、比较符、通配符、`-` 区间与 `||` 并集：
+
+```kotlin title="版本范围"
+val range = SemVer.parseRange("^1.2.0 || >=2.0.0 <3.0.0")
+assertTrue("1.5.0" in range)
+assertFalse("1.2.4-beta.1" in range)
+assertTrue(range.test(SemVer.parse("1.2.4-beta.1"), includePrerelease = true))
+```
+
+默认不匹配预发布版本，除非同一比较器组内存在相同 `major.minor.patch` 的预发布比较器；`includePrerelease = true` 可关闭该限制。`VersionRange.toString()` 输出可重新解析的规范比较器序列。
+
+## 数据结构
+
+`PriorityQueue` 是普通二叉堆优先队列，按比较器较小者先出队，相同优先级保持入队顺序；`priorityQueueOf` 默认最小堆，`maxPriorityQueueOf` 使用逆序比较器。
+
+`UnionFind` 使用 `0 ..< size` 的元素索引，`find` 执行路径压缩，`union` 按分量大小合并，提供 `connected`、`componentSize` 与 `componentCount`。
+
 ## 解析器
 
 ### 命令行参数
@@ -203,6 +239,12 @@ val doc = markdown {
 ```
 
 语法树可解析、可写入，不代表 HTML 已经过净化。转换为 HTML 时仍需定义链接与内容处理策略。
+
+### XML 与 SVG
+
+`XmlReader` 是拉式 XML 解析器，通过 `next()` 逐个返回 `StartElement`、`EndElement`、`Text` 与 `CData` 事件，解析命名空间绑定、实体引用与换行规范化，并提供 `XmlPosition`、`maxDepth` 与 `maxAttributes` 限制。注释、处理指令与 DOCTYPE 被跳过，不产生事件。
+
+`Svg` 基于 XML 读取器解析 `svg`、`g`、`path`、`rect`、`circle`、`ellipse`、`line`、`polyline` 与 `polygon`，输出 `SvgDocument` 共享矢量模型，包含 `viewBox`、尺寸单位、变换矩阵与路径指令；未知元素与外来命名空间的子树会被跳过。`Svg.encodeToString` 生成规范化的 SVG 文本，`SvgConfiguration` 可限制元素总数、单条路径的指令数与底层 XML 限制。
 
 ## 存储、选择器与异常
 

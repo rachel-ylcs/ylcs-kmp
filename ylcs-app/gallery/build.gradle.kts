@@ -22,7 +22,7 @@ rachel {
                 lib(
                     libs.jetbrains.annotation,
                     libs.compose.resources,
-                    projects.ylcsModule.foundation.fts,
+                    projects.ylcsModule.foundation.text.fts,
                     projects.ylcsModule.compose.app,
                     projects.ylcsModule.compose.platformView,
                     projects.ylcsModule.compose.shader,

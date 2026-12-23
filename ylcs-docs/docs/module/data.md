@@ -1,5 +1,5 @@
 ---
-description: 深入理解 Rachel 的字节读写、校验、压缩、加密、全文检索与解析器约束。
+description: 深入理解 Rachel 的字节读写、校验、压缩、加密、文本、数据结构、全文检索与解析器约束。
 ---
 
 # 数据处理
@@ -140,6 +140,58 @@ assertEquals([], index.search("missing").ids())
 
 普通字符串不会解释正则元字符。子串要求命中同一字段中的连续内容，不跨字段拼接。分词由 `SearchTokenizer` 控制；自定义别名对 WholeWord、Prefix、Fuzzy 的影响与对 Contains / Exact 的影响不同。
 
+## 文本差异
+
+```kotlin title="行级与字符级差异"
+val result = Diff.compare("line1\nline2\nline3", "line1\nchanged\nline3")
+val block = result.blocks.single()
+assertEquals(DiffBlockType.Replace, block.type)
+val characters = result.characterDiff(block)
+assertEquals(block.oldText, characters.restoreOld())
+assertEquals(block.newText, characters.restoreNew())
+```
+
+| 行为 | 说明 |
+| --- | --- |
+| 区块 | 连续删除与插入合并为 `Replace`，配合 `oldStart`/`newStart` 可生成补丁 |
+| 行文本 | 不包含换行符；末尾换行差异由 `oldEndsWithNewline`、`newEndsWithNewline` 表示 |
+| 稳定性 | 相同输入产生相同区块与行脚本 |
+| 行级上限 | `maxWork` 超出时抛出 `DiffLimitExceededException` |
+| 字符级上限 | `maxCharWork` 超出时退化为整段删除与插入，`complete = false` |
+
+`Diff.compare` 先裁剪公共前后缀，再对中间部分执行 Myers 算法；`Diff.compare(List<String>, List<String>)` 用于已拆分的行。
+
+## 语义版本
+
+`SemVer.parse` 严格解析 SemVer 2.0，`Version` 的 `equals`/`hashCode` 与比较一致地忽略构建元数据。`SemVer.parseRange` 接受 `^`、`~`、`~>`、比较符、通配符（`x`/`X`/`*` 与省略组件）、`a - b` 区间和 `||` 并集。
+
+```kotlin title="版本范围"
+val range = SemVer.parseRange("^1.2.3 || >=2.0.0 <3.0.0")
+assertTrue("1.3.0" in range)
+assertFalse("1.2.4-beta.1" in range)
+assertTrue(range.test(SemVer.parse("1.2.4-beta.1"), includePrerelease = true))
+```
+
+| 规则 | 说明 |
+| --- | --- |
+| 预发布 | 默认排除；仅当同一比较器组包含相同 `major.minor.patch` 的预发布比较器时允许 |
+| `includePrerelease` | 关闭上述限制 |
+| 上界通配 | 使用 `-0` 预发布上界，如 `1.2.x` 为 `>=1.2.0 <1.3.0-0` |
+| 组合 | 空白分隔为“与”，`\|\|` 分隔为“或”，空范围视为 `*` |
+
+写入范围可使用 `VersionRange.toString()`，输出规范化比较器序列。
+
+## 数据结构
+
+`PriorityQueue<T>` 由比较器决定优先级，相同优先级按入队顺序出队：
+
+```kotlin
+val queue = PriorityQueue.priorityQueueOf(5, 1, 3)
+assertEquals(1, queue.dequeue())
+```
+
+`UnionFind` 以整数索引管理不相交集合，`find` 路径压缩、`union` 按大小合并；越界索引抛出 `IndexOutOfBoundsException`。
+
 ## 命令行参数
 
 `Arguments` 保留键名前缀与大小写，支持引号、转义、空标志与重复值：
@@ -222,6 +274,43 @@ val propertiesDocument = properties {
 | Properties | Java Properties 的分隔符、注释、续行、转义与 Unicode 转义；字节输入可选 ISO-8859-1 或 UTF-8 |
 
 两者都不保证保留注释和原始空白。读取大文件时，CSV 可使用逐记录的 `CsvReader`；其余模块通过 `parse` 解析完整文本，写入时通过 `encodeToString` 生成规范化的字符串。
+
+## XML 与 SVG
+
+`XmlReader` 提供拉式事件读取；`XmlConfiguration` 限制深度与单元素属性数量：
+
+```kotlin title="XML"
+val reader = Xml.Default.reader("<root xmlns=\"urn:demo\"><item id=\"1\">text</item></root>")
+val events = buildList {
+    while (true) {
+        val event = reader.next() ?: break
+        add(event)
+    }
+}
+```
+
+- 事件类型为 `StartElement`、`EndElement`、`Text` 与 `CData`；自闭合元素只产生 `StartElement(empty = true)`。
+- `XmlName` 携带已解析的 `prefix` 与 `namespaceUri`；未带前缀的属性不继承默认命名空间。
+- 注释、处理指令与 DOCTYPE 被跳过；实体引用与换行在读取时规范化。
+- 错误通过带行列与偏移的 `XmlParseException` 报告。
+
+`Svg` 借助 XML 读取器输出共享矢量模型：
+
+```kotlin title="SVG"
+val document = Svg.parse(source)
+val roundTrip = Svg.parse(Svg.encodeToString(document))
+assertEquals(document, roundTrip)
+```
+
+| 部分 | 模型 |
+| --- | --- |
+| 文档 | `SvgDocument` 保存 `viewBox`、`width`、`height`、`preserveAspectRatio` 与根 `SvgGroup` |
+| 元素 | `SvgGroup`、`SvgPath`、`SvgRect`、`SvgCircle`、`SvgEllipse`、`SvgLine`、`SvgPolyline`、`SvgPolygon` |
+| 路径 | `SvgPathCommand` 覆盖 `M/L/H/V/C/S/Q/T/A/Z` 及相对命令，保留原始指令含义 |
+| 变换 | `SvgTransform` 保存操作列表，`matrix` 给出组合后的 2D 仿射矩阵 |
+| 外观 | `SvgStyle` 记录常见填充、描边与透明度属性，`style` 声明覆盖同名属性 |
+
+未知元素与外来命名空间的子树会被跳过。`SvgConfiguration` 的 `maxElements`、`maxPathCommands` 与底层 `XmlConfiguration` 共同限制输入规模；XML 语法错误由 `XmlParseException` 报告，SVG 语义错误由 `SvgParseException` 报告。
 
 ## Markdown
 

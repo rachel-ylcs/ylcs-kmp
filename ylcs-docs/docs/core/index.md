@@ -38,8 +38,10 @@ cs/*                       →  core、foundation
 | 文件与目录 | `foundation:filesystem` |
 | HTTP 与下载 | `foundation:network` |
 | 应用级服务编排 | `foundation:startup` |
-| 压缩、摘要、检索 | `foundation:compression`、`cryptography`、`fts` |
-| TOML、YAML、Markdown、LRC | `foundation:parser/*` |
+| 压缩、摘要、检索 | `foundation:compression`、`cryptography`、`text/fts` |
+| 文本差异与语义版本 | `foundation:text/diff`、`semver` |
+| 优先队列与并查集 | `foundation:structure/priority-queue`、`union-find` |
+| TOML、YAML、Markdown、LRC、XML、SVG | `foundation:parser/*` |
 | Compose 状态委托 | `compose/core` |
 | 窗口焦点与生命周期 | `compose/core` 的 window API |
 

@@ -1,6 +1,6 @@
 package love.yinlin
 
-import love.yinlin.foundation.fts.FullTextSearch
+import love.yinlin.foundation.text.fts.FullTextSearch
 import love.yinlin.page.*
 
 internal enum class PageGroup(val title: String, val description: String) {

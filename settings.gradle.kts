@@ -113,9 +113,14 @@ repository {
                 module("filesystem", "network", "startup", "os")
                 module("picker", "kv", "exception")
                 module("compression", "cryptography", "archive")
-                module("fts")
+                module("text") {
+                    module("fts", "diff", "semver")
+                }
+                module("structure") {
+                    module("priority-queue", "union-find")
+                }
                 module("parser") {
-                    module("arguments", "lrc", "markdown", "toml", "yaml", "csv", "ini", "properties")
+                    module("arguments", "lrc", "markdown", "toml", "yaml", "csv", "ini", "properties", "xml", "svg")
                 }
             }
 
