@@ -2,7 +2,7 @@ package love.yinlin.compose.image.input
 
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import java.io.ByteArrayOutputStream
 import java.io.FileInputStream
 

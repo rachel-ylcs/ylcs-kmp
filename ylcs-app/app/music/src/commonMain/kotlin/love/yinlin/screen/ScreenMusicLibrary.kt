@@ -47,7 +47,7 @@ import love.yinlin.data.music.MusicInfo
 import love.yinlin.data.music.Playlist
 import love.yinlin.exception.catchingError
 import love.yinlin.lang.then
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import love.yinlin.mod.ModFactory
 import love.yinlin.startup.StartupMusicPlayer
 import love.yinlin.time.Clock

@@ -1,6 +1,6 @@
 package love.yinlin.cs
 
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 val EmptyAPIFile = object : APIFile {
     override val files: List<String> = []

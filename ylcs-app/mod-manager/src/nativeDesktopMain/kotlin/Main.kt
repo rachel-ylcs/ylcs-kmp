@@ -6,8 +6,8 @@ import love.yinlin.compose.ToolingTheme
 import love.yinlin.compose.image.ImageManager
 import love.yinlin.compose.screen.ScreenManager
 import love.yinlin.lazy.LazyReference
-import love.yinlin.fs.File
-import love.yinlin.fs.PlatformFileSystem
+import love.yinlin.foundation.fs.File
+import love.yinlin.foundation.fs.PlatformFileSystem
 import love.yinlin.mod.ModFactory
 import love.yinlin.screen.ScreenMain
 import love.yinlin.screen.ScreenRhyme

@@ -56,7 +56,7 @@ import love.yinlin.enums.enumForEach
 import love.yinlin.exception.catchingDefault
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
-import love.yinlin.fs.*
+import love.yinlin.foundation.fs.File
 import love.yinlin.lang.then
 import love.yinlin.mod.ModFactory
 import love.yinlin.serialization.parseJsonValue

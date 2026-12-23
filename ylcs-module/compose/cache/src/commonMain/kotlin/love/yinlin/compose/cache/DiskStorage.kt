@@ -2,7 +2,7 @@ package love.yinlin.compose.cache
 
 import kotlinx.io.Sink
 import kotlinx.io.Source
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 /**
  * 单一所有者的磁盘存储。read 的流只在 block 内有效；写入成功才原子替换旧值。

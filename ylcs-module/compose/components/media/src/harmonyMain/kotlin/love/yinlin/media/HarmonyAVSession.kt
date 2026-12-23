@@ -20,7 +20,7 @@ import love.yinlin.exception.catchingError
 import love.yinlin.exception.catchingNull
 import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.foundation.parser.lrc.Lrc
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import love.yinlin.platform.harmony.arkts.ArkModuleSource
 import love.yinlin.platform.harmony.arkts.loadArkExports
 import love.yinlin.platform.harmony.core.HarmonyLog

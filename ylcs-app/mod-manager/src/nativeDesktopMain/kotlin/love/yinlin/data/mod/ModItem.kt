@@ -1,7 +1,7 @@
 package love.yinlin.data.mod
 
 import androidx.compose.runtime.Stable
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 @Stable
 data class ModItem(

@@ -4,7 +4,7 @@ package love.yinlin.compose.image.input
 import kotlinx.cinterop.*
 import kotlinx.io.IOException
 import love.yinlin.exception.cleaning
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import platform.posix.*
 
 internal class NativeImageFile private constructor(private val stream: CPointer<FILE>, val size: Int) : AutoCloseable {

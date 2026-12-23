@@ -1,7 +1,7 @@
 package love.yinlin.foundation.archive
 
 import kotlinx.io.Source
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 /**
  * 通过 filesystem 的同步文件源读取归档。向前定位时跳过字节，向后定位时重新打开文件源。

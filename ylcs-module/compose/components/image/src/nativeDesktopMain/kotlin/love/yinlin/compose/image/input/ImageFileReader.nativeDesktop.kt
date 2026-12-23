@@ -4,7 +4,7 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.io.Buffer
 import kotlinx.io.readByteArray
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 internal actual suspend fun readPlatformImageFile(file: File, maxBytes: Int): ByteArray? {
     val context = currentCoroutineContext()

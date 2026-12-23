@@ -11,7 +11,7 @@ import love.yinlin.data.music.PlatformMusicInfo
 import love.yinlin.data.music.Playlist
 import love.yinlin.exception.catchingNull
 import love.yinlin.serialization.parseJsonValue
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import love.yinlin.startup.StartupMusicPlayer
 import love.yinlin.tpl.music.PlatformMusicManager
 

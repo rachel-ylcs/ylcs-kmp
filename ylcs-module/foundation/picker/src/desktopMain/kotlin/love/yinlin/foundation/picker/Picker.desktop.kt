@@ -9,7 +9,7 @@ import kotlinx.io.Source
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.foundation.NativeLibApi
 import love.yinlin.foundation.PlatformContextProvider
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import love.yinlin.io.Sources
 import love.yinlin.uri.ImplicitUri
 import love.yinlin.uri.RegularUri

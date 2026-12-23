@@ -3,9 +3,9 @@ package love.yinlin.foundation.picker
 import kotlinx.coroutines.await
 import kotlinx.io.Sink
 import kotlinx.io.Source
-import love.yinlin.fs.FileSystemFileHandle
-import love.yinlin.fs.openSource
-import love.yinlin.fs.write
+import love.yinlin.foundation.fs.FileSystemFileHandle
+import love.yinlin.foundation.fs.openSource
+import love.yinlin.foundation.fs.write
 import love.yinlin.uri.ImplicitUri
 
 @OptIn(ExperimentalWasmJsInterop::class)

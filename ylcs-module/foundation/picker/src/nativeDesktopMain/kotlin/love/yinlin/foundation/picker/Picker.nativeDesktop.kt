@@ -19,7 +19,7 @@ import love.yinlin.exception.catchingError
 import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.foundation.picker.interop.rachel_picker_error
 import love.yinlin.foundation.picker.interop.rachel_picker_show_dialog
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import love.yinlin.io.Sources
 import love.yinlin.uri.ImplicitUri
 import love.yinlin.uri.RegularUri

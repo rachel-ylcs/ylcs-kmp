@@ -4,7 +4,7 @@ import kotlinx.io.files.SystemTemporaryDirectory
 import kotlinx.io.readByteArray
 import love.yinlin.foundation.archive.tar.Tar
 import love.yinlin.foundation.archive.zip.Zip
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import love.yinlin.platform.Platform
 import love.yinlin.platform.platform
 import kotlin.random.Random

@@ -20,8 +20,8 @@ import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
 import love.yinlin.lang.then
 import love.yinlin.foundation.PlatformContextProvider
-import love.yinlin.fs.File
-import love.yinlin.fs.PlatformFileSystem
+import love.yinlin.foundation.fs.File
+import love.yinlin.foundation.fs.PlatformFileSystem
 import love.yinlin.platform.harmony.arkts.fileUriFromPath
 import kotlin.uuid.Uuid
 

@@ -3,7 +3,7 @@ package love.yinlin.compose.cache
 import kotlinx.io.Sink
 import kotlinx.io.Source
 import love.yinlin.exception.catchingNull
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 class DiskCache<S : Any>(
     cachePath: File,

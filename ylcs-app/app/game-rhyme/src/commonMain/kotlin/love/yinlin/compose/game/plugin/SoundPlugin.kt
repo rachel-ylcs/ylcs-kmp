@@ -2,7 +2,7 @@ package love.yinlin.compose.game.plugin
 
 import androidx.compose.runtime.Stable
 import love.yinlin.compose.game.Engine
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import love.yinlin.media.SoundPlayer
 import kotlin.reflect.KClass
 

@@ -9,7 +9,7 @@ import love.yinlin.foundation.StartupPool
 import love.yinlin.foundation.SyncStartup
 import love.yinlin.foundation.SyncStartupFactory
 import love.yinlin.foundation.digest.Murmur3Base26Digest
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 @Stable
 class StartupCache(pool: StartupPool, cachePath: File) : SyncStartup(pool) {

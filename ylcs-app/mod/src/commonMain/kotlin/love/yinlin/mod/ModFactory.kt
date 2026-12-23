@@ -14,7 +14,7 @@ import love.yinlin.data.music.MusicInfo
 import love.yinlin.encoding.convert
 import love.yinlin.enums.enumNull
 import love.yinlin.exception.catchingNull
-import love.yinlin.fs.*
+import love.yinlin.foundation.fs.File
 import love.yinlin.serialization.parseJsonValue
 import love.yinlin.serialization.toJsonString
 import kotlin.random.Random

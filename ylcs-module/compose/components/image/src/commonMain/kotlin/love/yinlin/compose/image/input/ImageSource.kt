@@ -3,7 +3,7 @@ package love.yinlin.compose.image.input
 import androidx.compose.runtime.Stable
 import io.ktor.http.decodeURLPart
 import love.yinlin.compose.image.cache.ImageDiskCache
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import love.yinlin.platform.Platform
 import love.yinlin.platform.platform
 

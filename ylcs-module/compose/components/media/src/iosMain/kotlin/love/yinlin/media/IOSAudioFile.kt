@@ -7,7 +7,7 @@ import love.yinlin.coroutines.Coroutines
 import love.yinlin.exception.catching
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import platform.Foundation.*
 import kotlin.coroutines.resumeWithException
 

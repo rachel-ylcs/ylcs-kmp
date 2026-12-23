@@ -4,8 +4,8 @@ package love.yinlin.media
 import kotlinx.coroutines.await
 import kotlinx.io.readByteArray
 import love.yinlin.exception.catchingNull
-import love.yinlin.fs.File
-import love.yinlin.fs.browserSnapshot
+import love.yinlin.foundation.fs.File
+import love.yinlin.foundation.fs.browserSnapshot
 import org.khronos.webgl.ArrayBuffer
 import org.khronos.webgl.toInt8Array
 import org.w3c.dom.HTMLMediaElement

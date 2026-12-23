@@ -5,7 +5,7 @@ import love.yinlin.cs.plugin.WebSocketPlugin
 import love.yinlin.cs.sockets.LyricsSocketsManager
 import love.yinlin.serialization.IntNull
 import love.yinlin.serialization.ObjectNull
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import love.yinlin.platform.native.resources.NativeResources
 import kotlin.Long
 import kotlin.time.Duration.Companion.seconds

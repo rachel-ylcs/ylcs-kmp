@@ -1,6 +1,6 @@
 package love.yinlin.foundation.os.system
 
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 internal object LinuxSystemReader {
     suspend fun getSystemVersion(): String? {

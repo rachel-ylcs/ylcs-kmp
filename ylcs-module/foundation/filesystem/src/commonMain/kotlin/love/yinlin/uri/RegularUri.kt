@@ -2,7 +2,7 @@ package love.yinlin.uri
 
 import kotlinx.io.Sink
 import kotlinx.io.Source
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 open class RegularUri(override val path: String) : ImplicitUri {
     override suspend fun <R> read(block: suspend (Source) -> R): R = File(path).read(block)

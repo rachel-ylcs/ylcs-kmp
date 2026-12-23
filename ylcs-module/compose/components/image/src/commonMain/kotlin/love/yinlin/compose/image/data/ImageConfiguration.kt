@@ -3,7 +3,7 @@ package love.yinlin.compose.image.data
 import androidx.compose.runtime.Stable
 import love.yinlin.compose.image.decoder.ImageFormat
 import love.yinlin.compose.image.input.ImageInput
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 @Stable
 data class ImageConfiguration(

@@ -9,7 +9,7 @@ import kotlinx.coroutines.yield
 import love.yinlin.concurrent.atomic
 import love.yinlin.coroutines.mainContext
 import love.yinlin.foundation.PlatformContext
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 @Stable
 internal class PCAudioPlayer(context: PlatformContext, onEndListener: () -> Unit) : AudioPlayer(context, onEndListener) {

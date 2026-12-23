@@ -5,8 +5,8 @@ import kotlinx.coroutines.await
 import kotlinx.io.IOException
 import kotlinx.io.Sink
 import kotlinx.io.Source
-import love.yinlin.fs.FileSystemFileHandle
-import love.yinlin.fs.openSource
+import love.yinlin.foundation.fs.FileSystemFileHandle
+import love.yinlin.foundation.fs.openSource
 import org.w3c.files.File
 import kotlin.uuid.Uuid
 

@@ -10,7 +10,7 @@ import love.yinlin.coroutines.Coroutines
 import love.yinlin.exception.cleaning
 import love.yinlin.exception.catchingNull
 import love.yinlin.exception.throwing
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import org.jetbrains.skia.Data
 import java.io.FileInputStream
 import java.lang.foreign.MemorySegment

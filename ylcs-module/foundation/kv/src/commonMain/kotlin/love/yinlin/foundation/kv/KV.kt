@@ -1,7 +1,7 @@
 package love.yinlin.foundation.kv
 
 import love.yinlin.foundation.PlatformContext
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 expect class KV(context: PlatformContext, initPath: File) : AutoCloseable {
     override fun close()

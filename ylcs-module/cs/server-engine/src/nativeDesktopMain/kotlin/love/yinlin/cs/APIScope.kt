@@ -35,8 +35,8 @@ import love.yinlin.exception.throwAggregationSuppressedClear
 import love.yinlin.serialization.to
 import love.yinlin.serialization.toJson
 import love.yinlin.foundation.PlatformContext
-import love.yinlin.fs.File
-import love.yinlin.fs.PlatformFileSystem
+import love.yinlin.foundation.fs.File
+import love.yinlin.foundation.fs.PlatformFileSystem
 import love.yinlin.time.Clock
 import kotlin.random.Random
 

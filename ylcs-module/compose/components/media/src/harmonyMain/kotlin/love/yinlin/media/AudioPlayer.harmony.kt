@@ -7,7 +7,7 @@ import love.yinlin.concurrent.atomic
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.mainImmediateContext
 import love.yinlin.foundation.PlatformContext
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import love.yinlin.platform.harmony.core.HarmonyAVPlayer.AudioUsage
 
 internal class HarmonyAudioPlayer(context: PlatformContext, onEndListener: () -> Unit) : AudioPlayer(context, onEndListener) {

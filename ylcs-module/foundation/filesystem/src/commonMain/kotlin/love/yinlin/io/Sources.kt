@@ -8,7 +8,7 @@ import love.yinlin.coroutines.IOCoroutine
 import love.yinlin.exception.catchingNull
 import love.yinlin.exception.throwAggregationSuppressed
 import love.yinlin.exception.throwSuppressed
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 class Sources<S : RawSource>(private val sources: MutableList<S> = []) : AutoCloseable, MutableList<S> by sources {
     companion {

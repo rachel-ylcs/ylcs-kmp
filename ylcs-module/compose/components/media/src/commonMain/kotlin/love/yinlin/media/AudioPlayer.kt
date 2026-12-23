@@ -2,7 +2,7 @@ package love.yinlin.media
 
 import androidx.compose.runtime.Stable
 import love.yinlin.foundation.PlatformContext
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 @Stable
 abstract class AudioPlayer(val context: PlatformContext, val onEndListener: () -> Unit) {

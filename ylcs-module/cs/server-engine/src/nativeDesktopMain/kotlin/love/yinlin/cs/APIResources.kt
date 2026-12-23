@@ -2,7 +2,7 @@ package love.yinlin.cs
 
 import io.ktor.utils.io.core.writeFully
 import kotlinx.cinterop.ExperimentalForeignApi
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import love.yinlin.platform.native.resources.NativeResources
 
 @OptIn(ExperimentalForeignApi::class)

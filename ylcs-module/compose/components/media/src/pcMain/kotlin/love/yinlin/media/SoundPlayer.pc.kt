@@ -1,6 +1,6 @@
 package love.yinlin.media
 
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 actual class SoundPlayer {
     private val bank = MiniaudioSoundBank()

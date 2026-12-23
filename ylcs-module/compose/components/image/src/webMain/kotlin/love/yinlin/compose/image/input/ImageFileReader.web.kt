@@ -5,8 +5,8 @@ import kotlinx.coroutines.await
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import love.yinlin.lang.asByteArray
-import love.yinlin.fs.File
-import love.yinlin.fs.browserSnapshot
+import love.yinlin.foundation.fs.File
+import love.yinlin.foundation.fs.browserSnapshot
 import org.khronos.webgl.ArrayBuffer
 import org.w3c.files.Blob
 import kotlin.js.Promise

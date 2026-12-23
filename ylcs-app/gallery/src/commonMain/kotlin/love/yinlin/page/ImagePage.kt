@@ -40,8 +40,8 @@ import love.yinlin.compose.ui.text.Input
 import love.yinlin.compose.ui.text.Text
 import love.yinlin.compose.ui.text.rememberInputState
 import love.yinlin.exception.catchingError
-import love.yinlin.fs.File
-import love.yinlin.fs.PlatformFileSystem
+import love.yinlin.foundation.fs.File
+import love.yinlin.foundation.fs.PlatformFileSystem
 import love.yinlin.gallery.resources.Res
 
 @Stable

@@ -19,7 +19,7 @@ import love.yinlin.compose.ui.text.SimpleEllipsisText
 import love.yinlin.data.music.RhymeLyricsConfig
 import love.yinlin.exception.catchingDefault
 import love.yinlin.serialization.parseJsonValue
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 @Stable
 internal data class DynamicLineItem(val ch: String, val end: Long)

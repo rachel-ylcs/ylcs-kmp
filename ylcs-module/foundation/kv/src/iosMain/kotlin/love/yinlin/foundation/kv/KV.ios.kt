@@ -4,7 +4,7 @@ import com.tencent.mmkv.kmp.MMKV
 import com.tencent.mmkv.kmp.MMKVLogLevel
 import com.tencent.mmkv.kmp.initialize
 import love.yinlin.foundation.PlatformContext
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 actual class KV actual constructor(context: PlatformContext, initPath: File) : AutoCloseable {
     actual override fun close() = kv.close()

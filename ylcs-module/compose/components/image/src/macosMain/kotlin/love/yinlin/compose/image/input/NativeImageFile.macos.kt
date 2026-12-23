@@ -4,7 +4,7 @@ package love.yinlin.compose.image.input
 import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.io.IOException
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import platform.posix.FILE
 import platform.posix.fopen
 

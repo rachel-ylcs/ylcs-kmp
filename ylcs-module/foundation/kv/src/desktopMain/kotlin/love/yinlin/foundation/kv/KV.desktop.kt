@@ -2,7 +2,7 @@ package love.yinlin.foundation.kv
 
 import love.yinlin.foundation.NativeLibApi
 import love.yinlin.foundation.PlatformContext
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 @NativeLibApi
 actual class KV actual constructor(context: PlatformContext, initPath: File) : AutoCloseable {

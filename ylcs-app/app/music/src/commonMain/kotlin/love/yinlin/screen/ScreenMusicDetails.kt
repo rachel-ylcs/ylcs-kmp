@@ -73,8 +73,8 @@ import love.yinlin.enums.enumAssociateWith
 import love.yinlin.exception.catching
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.catchingNull
+import love.yinlin.foundation.fs.File
 import love.yinlin.foundation.parser.lrc.Lrc
-import love.yinlin.fs.*
 import love.yinlin.lang.then
 import love.yinlin.mod.ModFactory
 import love.yinlin.serialization.toJsonString

@@ -15,7 +15,7 @@ import love.yinlin.serialization.toJsonString
 import love.yinlin.foundation.NetClient
 import love.yinlin.foundation.http.NetHeader
 import love.yinlin.foundation.parser.lrc.Lrc
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import love.yinlin.uri.Scheme
 import love.yinlin.uri.Uri
 import kotlin.uuid.Uuid

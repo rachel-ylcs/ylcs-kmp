@@ -9,8 +9,8 @@ import io.ktor.utils.io.charsets.Charsets
 import io.ktor.utils.io.writeBuffer
 import io.ktor.utils.io.writeFully
 import kotlinx.cinterop.ExperimentalForeignApi
-import love.yinlin.fs.File
-import love.yinlin.fs.PlatformFileSystem
+import love.yinlin.foundation.fs.File
+import love.yinlin.foundation.fs.PlatformFileSystem
 import love.yinlin.platform.native.resources.NativeResources
 import kotlin.collections.firstOrNull
 

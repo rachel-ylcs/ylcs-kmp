@@ -59,7 +59,7 @@ import love.yinlin.enums.enum
 import love.yinlin.enums.enumSize
 import love.yinlin.foundation.text.facade.FileSize
 import love.yinlin.lang.then
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 @Stable
 class ScreenSettings : Screen() {

@@ -57,7 +57,7 @@ import love.yinlin.exception.cleaning
 import love.yinlin.serialization.parseJsonValue
 import love.yinlin.foundation.text.facade.MediaDuration
 import love.yinlin.serialization.toJsonString
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import love.yinlin.media.buildAudioPlayer
 import love.yinlin.time.StandardFormatter
 import love.yinlin.tpl.radio.RadioAPI

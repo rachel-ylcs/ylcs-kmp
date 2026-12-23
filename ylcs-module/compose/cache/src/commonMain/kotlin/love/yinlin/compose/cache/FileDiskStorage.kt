@@ -6,7 +6,7 @@ import kotlinx.io.writeString
 import love.yinlin.concurrent.Mutex
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.exception.cleaning
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 /**
  * 同目录临时文件、提交后 rename、读取与提交互斥。每个目录只允许一个实例拥有。

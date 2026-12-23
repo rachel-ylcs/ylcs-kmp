@@ -15,8 +15,8 @@ import love.yinlin.cs.ClientEngine
 import love.yinlin.exception.catchingNull
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.foundation.StartupID
-import love.yinlin.fs.File
-import love.yinlin.fs.PlatformFileSystem
+import love.yinlin.foundation.fs.File
+import love.yinlin.foundation.fs.PlatformFileSystem
 import love.yinlin.platform.Platform
 import love.yinlin.startup.*
 import love.yinlin.time.Clock

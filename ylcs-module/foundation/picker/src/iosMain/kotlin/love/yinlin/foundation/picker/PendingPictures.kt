@@ -2,7 +2,7 @@ package love.yinlin.foundation.picker
 
 import love.yinlin.concurrent.Lock
 import love.yinlin.exception.catching
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 internal class PendingPictures {
     private val lock = Lock()

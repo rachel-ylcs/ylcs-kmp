@@ -38,11 +38,11 @@ import love.yinlin.data.MimeType
 import love.yinlin.data.mod.ModResourceType
 import love.yinlin.data.music.MusicInfo
 import love.yinlin.exception.catchingError
+import love.yinlin.foundation.fs.File
 import love.yinlin.lang.then
 import love.yinlin.foundation.text.facade.MediaDuration
 import love.yinlin.serialization.toJsonString
 import love.yinlin.foundation.parser.lrc.Lrc
-import love.yinlin.fs.*
 import love.yinlin.startup.StartupMusicPlayer
 import love.yinlin.time.Clock
 import love.yinlin.uri.ImplicitUri

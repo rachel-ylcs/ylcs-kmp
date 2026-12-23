@@ -1,6 +1,6 @@
 package love.yinlin.media
 
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 expect class SoundPlayer() {
     suspend fun loadFromByteArray(data: List<ByteArray>)

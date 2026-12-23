@@ -9,7 +9,7 @@ import love.yinlin.concurrent.atomic
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.ioContext
 import love.yinlin.exception.cleaning
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 internal class MiniaudioSoundBank {
     private val lock = Lock()

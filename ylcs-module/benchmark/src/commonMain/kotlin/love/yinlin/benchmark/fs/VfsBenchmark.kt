@@ -3,12 +3,12 @@ package love.yinlin.benchmark.fs
 import kotlinx.benchmark.*
 import kotlinx.io.buffered
 import kotlinx.io.writeString
-import love.yinlin.fs.File
-import love.yinlin.fs.vfs.MemoryStorage
-import love.yinlin.fs.vfs.OverlayStorage
-import love.yinlin.fs.vfs.ReadOnlyStorage
-import love.yinlin.fs.vfs.VfsPath
-import love.yinlin.fs.vfs.VirtualFileSystem
+import love.yinlin.foundation.fs.File
+import love.yinlin.foundation.vfs.MemoryStorage
+import love.yinlin.foundation.vfs.OverlayStorage
+import love.yinlin.foundation.vfs.ReadOnlyStorage
+import love.yinlin.foundation.vfs.VfsPath
+import love.yinlin.foundation.vfs.VirtualFileSystem
 
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.AverageTime)

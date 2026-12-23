@@ -4,7 +4,7 @@ package love.yinlin.foundation.kv
 import kotlinx.cinterop.*
 import love.yinlin.exception.cleaning
 import love.yinlin.foundation.PlatformContext
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import mmkv.interop.*
 
 actual class KV actual constructor(context: PlatformContext, initPath: File) : AutoCloseable {

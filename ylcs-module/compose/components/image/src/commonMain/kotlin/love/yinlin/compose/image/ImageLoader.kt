@@ -28,7 +28,7 @@ import love.yinlin.exception.catchingNull
 import love.yinlin.exception.cleaning
 import love.yinlin.exception.throwing
 import love.yinlin.foundation.PlatformContext
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeSource
 

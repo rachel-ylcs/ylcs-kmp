@@ -62,7 +62,7 @@ import love.yinlin.lang.then
 import love.yinlin.serialization.to
 import love.yinlin.serialization.toJson
 import love.yinlin.serialization.toJsonString
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import love.yinlin.startup.StartupMusicPlayer
 
 @Stable

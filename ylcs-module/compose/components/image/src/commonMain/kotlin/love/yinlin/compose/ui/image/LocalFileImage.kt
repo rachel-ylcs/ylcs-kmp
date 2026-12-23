@@ -7,7 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import love.yinlin.compose.image.data.ImageOptions
 import love.yinlin.compose.image.input.ImageSource
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 @Composable
 fun LocalFileImage(

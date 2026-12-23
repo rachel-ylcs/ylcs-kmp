@@ -75,7 +75,7 @@ rachel {
             pcMain(audioMain)
 
             desktopMain(pcMain) {
-                lib(projects.ylcsModule.foundation.libloader)
+                lib(projects.ylcsModule.platform.libloader)
             }
 
             nativeDesktopMain(pcMain, nativeAudioMain)

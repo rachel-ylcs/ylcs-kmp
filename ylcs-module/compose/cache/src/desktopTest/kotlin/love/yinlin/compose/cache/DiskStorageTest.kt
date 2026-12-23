@@ -10,7 +10,7 @@ import kotlinx.coroutines.withTimeout
 import kotlinx.io.readByteArray
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.exception.cleaning
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import java.nio.file.Files
 import kotlin.test.Test
 import kotlin.test.assertContentEquals

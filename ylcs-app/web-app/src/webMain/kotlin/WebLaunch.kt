@@ -2,7 +2,7 @@
 
 import kotlinx.browser.window
 import love.yinlin.compose.screen.DeepLink
-import love.yinlin.fs.FileSystemFileHandle
+import love.yinlin.foundation.fs.FileSystemFileHandle
 import love.yinlin.uri.Scheme
 import love.yinlin.uri.Uri
 import love.yinlin.uri.WebFileUri

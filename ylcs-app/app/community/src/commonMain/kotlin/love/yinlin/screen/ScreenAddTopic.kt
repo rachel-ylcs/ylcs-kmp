@@ -41,7 +41,7 @@ import love.yinlin.data.rachel.topic.Comment
 import love.yinlin.data.rachel.topic.EditedTopic
 import love.yinlin.data.rachel.topic.Topic
 import love.yinlin.lang.then
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 @Stable
 class ScreenAddTopic : Screen() {

@@ -6,7 +6,7 @@ import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.datetime.LocalDate
 import love.yinlin.concurrent.Lock
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import love.yinlin.time.Clock
 import love.yinlin.time.Current
 import love.yinlin.time.StandardFormatter

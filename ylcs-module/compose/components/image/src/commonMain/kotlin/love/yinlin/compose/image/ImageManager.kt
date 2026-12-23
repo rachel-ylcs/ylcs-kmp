@@ -9,7 +9,7 @@ import love.yinlin.exception.catchingError
 import love.yinlin.foundation.NetClient
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.foundation.buildFileClient
-import love.yinlin.fs.PlatformFileSystem
+import love.yinlin.foundation.fs.PlatformFileSystem
 import love.yinlin.platform.Platform
 import love.yinlin.platform.platform
 

@@ -11,8 +11,8 @@ import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
 import love.yinlin.w3c.createElement
 import love.yinlin.foundation.PlatformContextProvider
-import love.yinlin.fs.FileSystemFileHandle
-import love.yinlin.fs.openSource
+import love.yinlin.foundation.fs.FileSystemFileHandle
+import love.yinlin.foundation.fs.openSource
 import love.yinlin.io.Sources
 import love.yinlin.uri.ImplicitUri
 import love.yinlin.uri.WebFileUri

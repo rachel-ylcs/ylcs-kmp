@@ -5,7 +5,7 @@ import kotlinx.io.Buffer
 import kotlinx.io.RawSink
 import kotlinx.io.readByteArray
 import love.yinlin.exception.catchingError
-import love.yinlin.fs.FileSystemWritableFileStream
+import love.yinlin.foundation.fs.FileSystemWritableFileStream
 import org.khronos.webgl.toInt8Array
 import kotlin.js.ExperimentalWasmJsInterop
 import kotlin.js.Promise

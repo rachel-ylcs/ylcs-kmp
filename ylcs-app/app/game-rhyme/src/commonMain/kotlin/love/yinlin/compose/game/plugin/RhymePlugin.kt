@@ -30,7 +30,7 @@ import love.yinlin.compose.ui.text.SimpleClipText
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.data.rachel.rhyme.RhymePlayResult
 import love.yinlin.foundation.PlatformContext
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import love.yinlin.media.buildAudioPlayer
 import kotlin.reflect.KClass
 

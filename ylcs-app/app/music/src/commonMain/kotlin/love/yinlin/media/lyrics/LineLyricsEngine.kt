@@ -16,7 +16,7 @@ import love.yinlin.compose.ui.text.FastCenterText
 import love.yinlin.compose.ui.text.SimpleEllipsisText
 import love.yinlin.exception.catchingDefault
 import love.yinlin.foundation.parser.lrc.Lrc
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 @Stable
 internal data class StaticLine(override val position: Long, override val text: String) : TextLine

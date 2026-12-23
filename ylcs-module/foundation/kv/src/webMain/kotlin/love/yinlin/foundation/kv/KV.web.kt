@@ -3,7 +3,7 @@ package love.yinlin.foundation.kv
 import kotlinx.browser.localStorage
 import love.yinlin.exception.catchingNull
 import love.yinlin.foundation.PlatformContext
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import love.yinlin.serialization.Array
 import love.yinlin.serialization.ByteArraySerializer
 import love.yinlin.serialization.Int

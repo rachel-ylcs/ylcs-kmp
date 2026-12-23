@@ -10,7 +10,7 @@ import love.yinlin.coroutines.SyncFuture
 import love.yinlin.exception.catching
 import love.yinlin.exception.cleaning
 import love.yinlin.foundation.PlatformContextProvider
-import love.yinlin.fs.*
+import love.yinlin.foundation.fs.File
 import love.yinlin.io.SandboxSource
 import love.yinlin.io.Sources
 import love.yinlin.uri.ImplicitUri

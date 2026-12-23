@@ -5,7 +5,7 @@ import kotlinx.serialization.Transient
 import kotlinx.serialization.Serializable
 import love.yinlin.compose.data.media.MediaInfo
 import love.yinlin.data.mod.ModResourceType
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 @Stable
 @Serializable

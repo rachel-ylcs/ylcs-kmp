@@ -3,7 +3,7 @@ package love.yinlin.media
 
 import kotlinx.coroutines.await
 import love.yinlin.exception.catching
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import org.khronos.webgl.ArrayBuffer
 import org.khronos.webgl.toInt8Array
 import kotlin.js.Promise

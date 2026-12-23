@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 
 @Stable
 interface LyricsEngine {

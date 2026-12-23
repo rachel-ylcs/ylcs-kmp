@@ -6,7 +6,7 @@ import love.yinlin.cs.FailureException
 import love.yinlin.exception.catching
 import love.yinlin.exception.cleaning
 import love.yinlin.serialization.toJsonString
-import love.yinlin.fs.File
+import love.yinlin.foundation.fs.File
 import love.yinlin.time.Clock
 
 // 九宫格图片上传
