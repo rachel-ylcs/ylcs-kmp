@@ -219,6 +219,70 @@ class TestXml {
     }
 
     @Test
+    fun validatesXmlDeclarationAndProcessingInstructions() {
+        val valid = "<?xml version='1.0' encoding=\"UTF-8\" standalone='yes'?>\n<?pi?>\n<?xml-stylesheet type=\"text/xsl\" href=\"a.xsl\"?>\n<a/>"
+        assertEquals(1, readAll(valid).size)
+
+        val invalid = [
+            " <?xml version=\"1.0\"?><a/>",
+            "<?xml?><a/>",
+            "<?xml encoding=\"UTF-8\"?><a/>",
+            "<?xml version=\"1.1\"?><a/>",
+            "<?xml version=\"1.0\" version=\"1.0\"?><a/>",
+            "<?xml version=\"1.0\" encoding=\"1bad\"?><a/>",
+            "<?xml version=\"1.0\" standalone=\"maybe\"?><a/>",
+            "<?xml version=\"1.0\"?><a/><?xml version=\"1.0\"?>",
+            "<?XML version=\"1.0\"?><a/>",
+            "<?pi?x?><a/>",
+            "<?1pi?><a/>",
+        ]
+        for (source in invalid) assertFailsWith<XmlParseException>("Expected failure for '$source'") { readAll(source) }
+
+        val misplaced = assertFailsWith<XmlParseException> { readAll(" <?xml version=\"1.0\"?><a/>") }
+        assertEquals(1, misplaced.line)
+        assertEquals(2, misplaced.column)
+        assertEquals(1, misplaced.offset)
+    }
+
+    @Test
+    fun validatesLiteralCharactersAndCharacterData() {
+        val invalid = [
+            "<a>\u0000</a>",
+            "<a x=\"\u0001\"/>",
+            "<a><![CDATA[\u0002]]></a>",
+            "<a><!-- \u0003 --></a>",
+            "<a>\uD83D</a>",
+            "<a>\uDE00</a>",
+            "<a>]]></a>",
+            "<a>&1x;</a>",
+        ]
+        for (source in invalid) assertFailsWith<XmlParseException>("Expected failure for '$source'") { readAll(source) }
+
+        assertEquals("\uD83D\uDE00", (readAll("<a>\uD83D\uDE00</a>")[1] as XmlEvent.Text).text)
+        assertEquals("]]>", (readAll("<a>]]&gt;</a>")[1] as XmlEvent.Text).text)
+    }
+
+    @Test
+    fun validatesDoctypeAndReservedNamespaceBindings() {
+        val valid = "<?xml version=\"1.0\"?><!DOCTYPE root PUBLIC \"x\" \"y\" [<!ENTITY note \"a>b\">]><root/>"
+        assertEquals(1, readAll(valid).size)
+
+        val invalid = [
+            "<!DOCTYPEfoo><a/>",
+            "<!DOCTYPE><a/>",
+            "<!DOCTYPE ><a/>",
+            "<!DOCTYPE a><!DOCTYPE a><a/>",
+            "<a/><!DOCTYPE a>",
+            "<!DOCTYPE a",
+            "<a xmlns=\"http://www.w3.org/XML/1998/namespace\"/>",
+            "<a xmlns=\"http://www.w3.org/2000/xmlns/\"/>",
+            "<a xmlns:p=\"http://www.w3.org/XML/1998/namespace\"/>",
+            "<a xmlns:p=\"http://www.w3.org/2000/xmlns/\"/>",
+        ]
+        for (source in invalid) assertFailsWith<XmlParseException>("Expected failure for '$source'") { readAll(source) }
+    }
+
+    @Test
     fun readerExposesDepthAndConfiguration() {
         val reader = Xml.Default.reader("<a><b/></a>")
         assertEquals(0, reader.depth)

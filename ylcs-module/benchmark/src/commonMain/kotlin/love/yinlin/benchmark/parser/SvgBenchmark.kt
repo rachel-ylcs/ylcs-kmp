@@ -24,6 +24,8 @@ open class SvgBenchmark {
                 append("<rect x=\"1\" y=\"2\" width=\"30\" height=\"40\" rx=\"2\" fill=\"red\"/>")
                 append("<circle cx=\"10\" cy=\"10\" r=\"5\" opacity=\"0.5\"/>")
                 append("<polyline points=\"0,0 10,10 20,0\"/>")
+                append("<text x=\"0\" y=\"10\" font-size=\"12\">label $index<tspan fill=\"red\">!</tspan></text>")
+                append("<image href=\"asset.png\" width=\"10\" height=\"10\"/>")
                 append("</g>")
             }
             append("</svg>")

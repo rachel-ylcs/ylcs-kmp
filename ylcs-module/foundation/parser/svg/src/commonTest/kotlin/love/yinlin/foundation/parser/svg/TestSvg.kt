@@ -40,7 +40,7 @@ class TestSvg {
         assertEquals(SvgLength(50.0), document.height)
         assertEquals("xMidYMid meet", document.preserveAspectRatio)
         assertEquals("root", document.root.id)
-        assertEquals(1, document.children.size)
+        assertEquals(2, document.children.size)
         assertEquals(2, document.root.transform.operations.size)
         assertEquals(SvgTransformOperation.Translate(10.0, 20.0), document.root.transform.operations[0])
         assertEquals(SvgTransformOperation.Scale(2.0, 2.0), document.root.transform.operations[1])
@@ -48,7 +48,7 @@ class TestSvg {
         assertClose(12.0, rootPoint.x)
         assertClose(22.0, rootPoint.y)
 
-        val group = document.children.single() as SvgGroup
+        val group = document.children[0] as SvgGroup
         assertEquals("layer", group.id)
         assertEquals(SvgStyle(fill = "red", stroke = "#000", strokeWidth = SvgLength(2.0), opacity = 0.5), group.style)
         assertEquals(SvgTransformOperation.Rotate(45.0, 50.0, 50.0), group.transform.operations.single())
@@ -91,6 +91,268 @@ class TestSvg {
             ],
             path.commands,
         )
+
+        val defs = document.children[1] as SvgDefs
+        assertEquals(1, defs.children.size)
+        assertTrue(defs.children.single() is SvgPath)
+    }
+
+    @Test
+    fun parsesTextSpansTextPathsAndTypography() {
+        val source = "<svg><text x=\"10 20\" y=\"30\" dx=\"1 2\" dy=\"3\" rotate=\"0 45\" textLength=\"100\" lengthAdjust=\"spacingAndGlyphs\" id=\"label\" fill=\"black\" font-family=\"sans-serif\" font-size=\"large\" font-style=\"italic\" font-weight=\"700\" text-anchor=\"middle\" dominant-baseline=\"middle\" text-decoration=\"underline\" letter-spacing=\"1\" word-spacing=\"normal\" transform=\"translate(1 2)\">A &lt; B <tspan x=\"5\" y=\"6\" dx=\"7\" dy=\"8\" rotate=\"15\" textLength=\"20\" lengthAdjust=\"spacing\" id=\"span\" font-weight=\"bold\" fill=\"red\">world</tspan>&amp; tail</text></svg>"
+        val text = Svg.parse(source).children.single() as SvgText
+        assertEquals([SvgLength(10.0), SvgLength(20.0)], text.x)
+        assertEquals([SvgLength(30.0)], text.y)
+        assertEquals([SvgLength(1.0), SvgLength(2.0)], text.dx)
+        assertEquals([SvgLength(3.0)], text.dy)
+        assertEquals([0.0, 45.0], text.rotate)
+        assertEquals(SvgLength(100.0), text.textLength)
+        assertEquals("spacingAndGlyphs", text.lengthAdjust)
+        assertEquals("label", text.id)
+        assertEquals(SvgTransformOperation.Translate(1.0, 2.0), text.transform.operations.single())
+        assertEquals(
+            SvgStyle(
+                fill = "black",
+                fontFamily = "sans-serif",
+                fontSize = "large",
+                fontStyle = "italic",
+                fontWeight = "700",
+                textAnchor = "middle",
+                dominantBaseline = "middle",
+                textDecoration = "underline",
+                letterSpacing = "1",
+                wordSpacing = "normal",
+            ),
+            text.style,
+        )
+
+        assertEquals(3, text.content.size)
+        assertEquals(SvgTextLiteral("A < B "), text.content[0])
+        val span = text.content[1] as SvgTextSpan
+        assertEquals([SvgLength(5.0)], span.x)
+        assertEquals([SvgLength(6.0)], span.y)
+        assertEquals([SvgLength(7.0)], span.dx)
+        assertEquals([SvgLength(8.0)], span.dy)
+        assertEquals([15.0], span.rotate)
+        assertEquals(SvgLength(20.0), span.textLength)
+        assertEquals("spacing", span.lengthAdjust)
+        assertEquals("span", span.id)
+        assertEquals(SvgStyle(fill = "red", fontWeight = "bold"), span.style)
+        assertEquals([SvgTextLiteral("world")], span.content)
+        assertEquals(SvgTextLiteral("& tail"), text.content[2])
+
+        assertEquals(Svg.parse(source), Svg.parse(Svg.encodeToString(Svg.parse(source))))
+
+        val withPathSource = "<svg><text>prefix<textPath href=\"#curve\" startOffset=\"50%\" method=\"align\" spacing=\"auto\" side=\"left\" id=\"tp\" font-size=\"12\">curve</textPath></text></svg>"
+        val pathDocument = Svg.parse(withPathSource)
+        val withPath = pathDocument.children.single() as SvgText
+        val textPath = withPath.content[1] as SvgTextPath
+        assertEquals("#curve", textPath.href)
+        assertEquals(SvgLength(50.0, SvgLengthUnit.Percent), textPath.startOffset)
+        assertEquals("align", textPath.method)
+        assertEquals("auto", textPath.spacing)
+        assertEquals("left", textPath.side)
+        assertEquals("tp", textPath.id)
+        assertEquals("12", textPath.style.fontSize)
+        assertEquals([SvgTextLiteral("curve")], textPath.content)
+
+        val pathEncoded = Svg.encodeToString(pathDocument)
+        assertTrue(pathEncoded.contains("<textPath href=\"#curve\""))
+        assertEquals(pathDocument, Svg.parse(pathEncoded))
+    }
+
+    @Test
+    fun parsesImageUseDefsGradientsFiltersAndRawElements() {
+        val source = """
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="root">
+              <defs id="defs">
+                <symbol id="icon" viewBox="0 0 10 10" width="20" height="20" refX="5" refY="5">
+                  <circle cx="5" cy="5" r="4"/>
+                </symbol>
+                <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="0%" gradientUnits="userSpaceOnUse" gradientTransform="translate(1 2)" spreadMethod="pad" href="#base">
+                  <stop offset="0" stop-color="white" stop-opacity="1"/>
+                  <stop offset="50%" style="stop-color: black; stop-opacity: 0.5"/>
+                </linearGradient>
+                <radialGradient id="g2" cx="50%" cy="50%" r="50%" fx="20%" fy="30%" fr="10%" gradientTransform="rotate(30)">
+                  <stop offset="1" stop-color="blue"/>
+                </radialGradient>
+                <clipPath id="clip" clipPathUnits="objectBoundingBox">
+                  <rect width="1" height="1"/>
+                </clipPath>
+                <mask id="mask" x="-10%" y="-10%" width="120%" height="120%" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+                  <rect width="10" height="10"/>
+                </mask>
+                <pattern id="pattern" width="4" height="4" patternUnits="userSpaceOnUse" patternContentUnits="objectBoundingBox" patternTransform="scale(2)" viewBox="0 0 4 4" preserveAspectRatio="xMidYMid slice">
+                  <circle r="1"/>
+                </pattern>
+                <marker id="marker" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto" markerUnits="strokeWidth" viewBox="0 0 6 6" preserveAspectRatio="none">
+                  <path d="M0 0 L6 3 L0 6 Z"/>
+                </marker>
+                <filter id="filter" x="-10%" y="-10%" width="120%" height="120%" filterUnits="objectBoundingBox" primitiveUnits="userSpaceOnUse">
+                  <feGaussianBlur stdDeviation="2"/>
+                </filter>
+              </defs>
+              <image href="pic.png" x="1" y="2" width="30" height="40" preserveAspectRatio="none" crossorigin="anonymous" opacity="0.5"/>
+              <image xlink:href="other.png"/>
+              <use href="#icon" x="5" y="6" width="10" height="10" fill="green"/>
+              <a href="https://example.com" target="_blank" download="file.svg">
+                <text>link</text>
+              </a>
+              <switch>
+                <text>fallback</text>
+              </switch>
+              <svg x="1" y="2" width="10" height="20" viewBox="0 0 10 20" preserveAspectRatio="none" id="nested">
+                <circle r="1"/>
+              </svg>
+              <title>Title &amp; more</title>
+              <desc>Description</desc>
+              <metadata>meta</metadata>
+              <custom data-x="1"><feOffset dx="2" dy="3"/></custom>
+            </svg>
+        """.trimIndent()
+        val document = Svg.parse(source)
+        assertEquals("root", document.root.id)
+        assertEquals(11, document.children.size)
+
+        val defs = document.children[0] as SvgDefs
+        assertEquals("defs", defs.id)
+        assertEquals(8, defs.children.size)
+
+        val symbol = defs.children[0] as SvgSymbol
+        assertEquals("icon", symbol.id)
+        assertEquals(SvgViewBox(0.0, 0.0, 10.0, 10.0), symbol.viewBox)
+        assertEquals(SvgLength(20.0), symbol.width)
+        assertEquals(5.0, symbol.refX)
+        assertEquals(5.0, symbol.refY)
+        assertTrue(symbol.children.single() is SvgCircle)
+
+        val linear = defs.children[1] as SvgLinearGradient
+        assertEquals("g1", linear.id)
+        assertEquals(SvgLength(0.0, SvgLengthUnit.Percent), linear.x1)
+        assertEquals(SvgLength(100.0, SvgLengthUnit.Percent), linear.x2)
+        assertEquals("userSpaceOnUse", linear.gradientUnits)
+        assertEquals("pad", linear.spreadMethod)
+        assertEquals("#base", linear.href)
+        assertEquals(SvgTransformOperation.Translate(1.0, 2.0), linear.gradientTransform.operations.single())
+        assertEquals(2, linear.children.size)
+        assertEquals(SvgGradientStop(0.0, style = SvgStyle(stopColor = "white", stopOpacity = 1.0)), linear.children[0])
+        assertEquals(SvgGradientStop(0.5, style = SvgStyle(stopColor = "black", stopOpacity = 0.5)), linear.children[1])
+
+        val radial = defs.children[2] as SvgRadialGradient
+        assertEquals(SvgLength(50.0, SvgLengthUnit.Percent), radial.cx)
+        assertEquals(SvgLength(50.0, SvgLengthUnit.Percent), radial.r)
+        assertEquals(SvgLength(10.0, SvgLengthUnit.Percent), radial.fr)
+        assertEquals(SvgTransformOperation.Rotate(30.0, 0.0, 0.0), radial.gradientTransform.operations.single())
+        assertEquals(1, radial.children.size)
+
+        val clip = defs.children[3] as SvgClipPath
+        assertEquals("objectBoundingBox", clip.clipPathUnits)
+        assertEquals(1, clip.children.size)
+
+        val mask = defs.children[4] as SvgMask
+        assertEquals(SvgLength(-10.0, SvgLengthUnit.Percent), mask.x)
+        assertEquals(SvgLength(120.0, SvgLengthUnit.Percent), mask.width)
+        assertEquals("userSpaceOnUse", mask.maskUnits)
+        assertEquals("userSpaceOnUse", mask.maskContentUnits)
+        assertEquals(1, mask.children.size)
+
+        val pattern = defs.children[5] as SvgPattern
+        assertEquals(SvgLength(4.0), pattern.width)
+        assertEquals("userSpaceOnUse", pattern.patternUnits)
+        assertEquals("objectBoundingBox", pattern.patternContentUnits)
+        assertEquals(SvgTransformOperation.Scale(2.0, 2.0), pattern.patternTransform.operations.single())
+        assertEquals(SvgViewBox(0.0, 0.0, 4.0, 4.0), pattern.viewBox)
+        assertEquals("xMidYMid slice", pattern.preserveAspectRatio)
+        assertEquals(1, pattern.children.size)
+
+        val marker = defs.children[6] as SvgMarker
+        assertEquals(SvgLength(6.0), marker.markerWidth)
+        assertEquals(3.0, marker.refX)
+        assertEquals("auto", marker.orient)
+        assertEquals("strokeWidth", marker.markerUnits)
+        assertEquals(SvgViewBox(0.0, 0.0, 6.0, 6.0), marker.viewBox)
+        assertTrue(marker.children.single() is SvgPath)
+
+        val filter = defs.children[7] as SvgFilter
+        assertEquals("objectBoundingBox", filter.filterUnits)
+        assertEquals("userSpaceOnUse", filter.primitiveUnits)
+        val blur = filter.children.single() as SvgRawElement
+        assertEquals(SvgRawElement("feGaussianBlur", mapOf("stdDeviation" to "2")), blur)
+
+        val image = document.children[1] as SvgImage
+        assertEquals("pic.png", image.href)
+        assertEquals(SvgLength(1.0), image.x)
+        assertEquals(SvgLength(2.0), image.y)
+        assertEquals(SvgLength(30.0), image.width)
+        assertEquals(SvgLength(40.0), image.height)
+        assertEquals("none", image.preserveAspectRatio)
+        assertEquals("anonymous", image.crossOrigin)
+        assertEquals(0.5, image.style.opacity)
+
+        val prefixedImage = document.children[2] as SvgImage
+        assertEquals("other.png", prefixedImage.href)
+
+        val use = document.children[3] as SvgUse
+        assertEquals("#icon", use.href)
+        assertEquals(SvgLength(5.0), use.x)
+        assertEquals(SvgLength(6.0), use.y)
+        assertEquals(SvgLength(10.0), use.width)
+        assertEquals("green", use.style.fill)
+
+        val anchor = document.children[4] as SvgAnchor
+        assertEquals("https://example.com", anchor.href)
+        assertEquals("_blank", anchor.target)
+        assertEquals("file.svg", anchor.download)
+        assertTrue(anchor.children.single() is SvgText)
+
+        val switch = document.children[5] as SvgSwitch
+        assertTrue(switch.children.single() is SvgText)
+
+        val nested = document.children[6] as SvgNestedSvg
+        assertEquals("nested", nested.id)
+        assertEquals(SvgLength(1.0), nested.x)
+        assertEquals(SvgLength(2.0), nested.y)
+        assertEquals(SvgLength(10.0), nested.width)
+        assertEquals(SvgLength(20.0), nested.height)
+        assertEquals(SvgViewBox(0.0, 0.0, 10.0, 20.0), nested.viewBox)
+        assertEquals("none", nested.preserveAspectRatio)
+        assertTrue(nested.children.single() is SvgCircle)
+
+        assertEquals(SvgTitle("Title & more"), document.children[7])
+        assertEquals(SvgDesc("Description"), document.children[8])
+        assertEquals(SvgMetadata("meta"), document.children[9])
+
+        val custom = document.children[10] as SvgRawElement
+        assertEquals("custom", custom.name)
+        assertEquals(mapOf("data-x" to "1"), custom.attributes)
+        val offset = custom.children.single() as SvgRawElement
+        assertEquals(SvgRawElement("feOffset", mapOf("dx" to "2", "dy" to "3")), offset)
+
+        val encoded = Svg.encodeToString(document)
+        assertEquals(document, Svg.parse(encoded))
+        assertEquals(document, SvgDocument.Serializer.decode(SvgDocument.Serializer.encode(document)))
+        assertTrue(encoded.contains("<image href=\"pic.png\""))
+        assertTrue(encoded.contains("<title>Title &amp; more</title>"))
+        assertTrue(encoded.contains("<feGaussianBlur stdDeviation=\"2\"/>"))
+    }
+
+    @Test
+    fun rejectsInvalidNewElements() {
+        val invalid = [
+            "<svg><image/></svg>",
+            "<svg><use/></svg>",
+            "<svg><text><textPath>x</textPath></text></svg>",
+            "<svg><image href=\"a\" width=\"-1\"/></svg>",
+            "<svg><use href=\"#a\" height=\"-2\"/></svg>",
+            "<svg><defs><linearGradient><stop offset=\"1.5\"/></linearGradient></defs></svg>",
+            "<svg><defs><linearGradient><stop offset=\"-0.1\"/></linearGradient></defs></svg>",
+            "<svg><defs><radialGradient r=\"-1\"/></defs></svg>",
+            "<svg><text x=\"10 foo\">a</text></svg>",
+            "<svg><text textLength=\"-1\">a</text></svg>",
+            "<svg><symbol refX=\"nope\"/></svg>",
+            "<svg><marker markerWidth=\"-1\"/></svg>",
+        ]
+        for (element in invalid) assertFailsWith<SvgParseException>("Expected failure for $element") { Svg.parse(element) }
     }
 
     @Test

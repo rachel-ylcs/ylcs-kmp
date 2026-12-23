@@ -242,9 +242,9 @@ val doc = markdown {
 
 ### XML 与 SVG
 
-`XmlReader` 是拉式 XML 解析器，通过 `next()` 逐个返回 `StartElement`、`EndElement`、`Text` 与 `CData` 事件，解析命名空间绑定、实体引用与换行规范化，并提供 `XmlPosition`、`maxDepth` 与 `maxAttributes` 限制。注释、处理指令与 DOCTYPE 被跳过，不产生事件。
+`XmlReader` 是拉式 XML 解析器，通过 `next()` 逐个返回 `StartElement`、`EndElement`、`Text` 与 `CData` 事件，解析命名空间绑定、实体引用与换行规范化，并提供 `XmlPosition`、`maxDepth` 与 `maxAttributes` 限制。注释、处理指令与 DOCTYPE 被跳过，不产生事件；解析器校验 XML 声明位置与伪属性、字面字符合法性、`]]>`、DOCTYPE 边界及保留命名空间绑定。当前支持 XML 1.0，不展开 DTD 内部自定义实体或外部实体，字节输入按 UTF-8 解码。
 
-`Svg` 基于 XML 读取器解析 `svg`、`g`、`path`、`rect`、`circle`、`ellipse`、`line`、`polyline` 与 `polygon`，输出 `SvgDocument` 共享矢量模型，包含 `viewBox`、尺寸单位、变换矩阵与路径指令；未知元素与外来命名空间的子树会被跳过。`Svg.encodeToString` 生成规范化的 SVG 文本，`SvgConfiguration` 可限制元素总数、单条路径的指令数与底层 XML 限制。
+`Svg` 基于 XML 读取器解析 SVG 文档结构，输出 `SvgDocument` 建模对象：图形元素（`path`、`rect`、`circle`、`ellipse`、`line`、`polyline`、`polygon`）、文本（`text`、`tspan`、`textPath`）、图像与引用（`image`、`use`、`symbol`、`a`、`switch`、嵌套 `svg`）、资源定义（`defs`、渐变与 `stop`、`clipPath`、`mask`、`pattern`、`marker`、`filter`）以及 `title`/`desc`/`metadata`；未专门建模的 SVG 元素由 `SvgRawElement` 保留元素名、属性、子元素与文本。`href` 同时接受 `href` 与 `xlink:href`。`Svg.encodeToString` 生成规范化的 SVG 文本，`SvgConfiguration` 可限制元素总数、单条路径的指令数与底层 XML 限制。
 
 ## 存储、选择器与异常
 

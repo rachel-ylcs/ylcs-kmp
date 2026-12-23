@@ -14,6 +14,8 @@ class XmlReader(source: String, val configuration: XmlConfiguration = XmlConfigu
     private var column = 1
     private var previousWasCarriageReturn = false
     private var finished = false
+    private var validated = false
+    private var sawDoctype = false
     private var rootState = RootState.None
 
     private val elementStack = ArrayList<OpenElement>()
@@ -23,6 +25,10 @@ class XmlReader(source: String, val configuration: XmlConfiguration = XmlConfigu
 
     fun next(): XmlEvent? {
         if (finished) return null
+        if (!validated) {
+            validateCharacters()
+            validated = true
+        }
         while (true) {
             if (index >= source.length) {
                 if (elementStack.isNotEmpty()) fail("Unclosed element '<${elementStack.last().qualifiedName}>'")
@@ -55,6 +61,7 @@ class XmlReader(source: String, val configuration: XmlConfiguration = XmlConfigu
             }
             if (startsWith("<!DOCTYPE")) {
                 if (rootState != RootState.None || elementStack.isNotEmpty()) fail("DOCTYPE must appear before the root element", startPosition)
+                if (sawDoctype) fail("Multiple DOCTYPE declarations", startPosition)
                 skipDoctype(startPosition)
                 continue
             }
@@ -98,8 +105,10 @@ class XmlReader(source: String, val configuration: XmlConfiguration = XmlConfigu
 
     private fun startsWith(prefix: String): Boolean = source.startsWith(prefix, index)
 
-    private fun skipWhitespace() {
+    private fun skipWhitespace(): Boolean {
+        val start = index
         while (index < source.length && source[index].isXmlWhitespace()) consume()
+        return index > start
     }
 
     private fun readName(role: String): String {
@@ -113,6 +122,7 @@ class XmlReader(source: String, val configuration: XmlConfiguration = XmlConfigu
     private fun readText(): String {
         val builder = StringBuilder()
         while (index < source.length && source[index] != '<') {
+            if (startsWith("]]>")) fail("']]>' is not allowed in character data")
             val c = source[index]
             when {
                 c == '&' -> builder.append(readEntityReference())
@@ -167,6 +177,9 @@ class XmlReader(source: String, val configuration: XmlConfiguration = XmlConfigu
         if (index >= source.length) fail("Unterminated entity reference", start)
         val name = source.substring(nameStart, index)
         if (name.isEmpty()) fail("Empty entity reference", start)
+        if (name[0] != '#') {
+            if (!isXmlNameStartChar(name[0]) || name.any { !isXmlNameChar(it) }) fail("Invalid entity reference '&$name;'", start)
+        }
         consume()
         return decodeEntity(name, start)
     }
@@ -253,13 +266,20 @@ class XmlReader(source: String, val configuration: XmlConfiguration = XmlConfigu
         val newScope = HashMap<String, String>(elementStack.lastOrNull()?.scope ?: emptyMap())
         for (raw in rawAttributes) {
             if (raw.name == "xmlns") {
+                if (raw.value == XML_NAMESPACE) fail("The XML namespace cannot be declared as the default namespace", raw.position)
+                if (raw.value == XMLNS_NAMESPACE) fail("The XMLNS namespace cannot be declared as the default namespace", raw.position)
                 newScope[""] = raw.value
             } else if (raw.name.startsWith("xmlns:")) {
                 val prefix = raw.name.substring(6)
                 if (prefix.isEmpty() || prefix.contains(':') || !prefix.all(::isXmlNameChar)) fail("Invalid namespace prefix in '${raw.name}'", raw.position)
                 if (prefix == "xmlns") fail("The 'xmlns' prefix cannot be declared", raw.position)
-                if (prefix == "xml" && raw.value != XML_NAMESPACE) fail("The 'xml' prefix must be bound to '$XML_NAMESPACE'", raw.position)
                 if (raw.value.isEmpty()) fail("Namespace prefix '$prefix' cannot be bound to an empty URI", raw.position)
+                if (prefix == "xml") {
+                    if (raw.value != XML_NAMESPACE) fail("The 'xml' prefix must be bound to '$XML_NAMESPACE'", raw.position)
+                } else {
+                    if (raw.value == XML_NAMESPACE) fail("Prefix '$prefix' cannot be bound to the XML namespace", raw.position)
+                    if (raw.value == XMLNS_NAMESPACE) fail("Prefix '$prefix' cannot be bound to the XMLNS namespace", raw.position)
+                }
                 newScope[prefix] = raw.value
             }
         }
@@ -350,6 +370,17 @@ class XmlReader(source: String, val configuration: XmlConfiguration = XmlConfigu
 
     private fun skipProcessingInstruction(startPosition: XmlPosition) {
         advance(2)
+        val targetPosition = position()
+        if (index >= source.length || !isXmlNameStartChar(source[index])) fail("Expected processing instruction target", targetPosition)
+        val target = readName("processing instruction target")
+        if (target.equals("xml", ignoreCase = true)) {
+            if (target != "xml" || startPosition.offset != 0) fail("XML declaration is only allowed at the start of the document", startPosition)
+            readXmlDeclaration(startPosition)
+            return
+        }
+        if (!startsWith("?>")) {
+            if (index >= source.length || !source[index].isXmlWhitespace()) fail("Expected whitespace after processing instruction target '$target'", position())
+        }
         while (index < source.length) {
             if (startsWith("?>")) {
                 advance(2)
@@ -360,8 +391,56 @@ class XmlReader(source: String, val configuration: XmlConfiguration = XmlConfigu
         fail("Unterminated processing instruction", startPosition)
     }
 
+    private fun readXmlDeclaration(startPosition: XmlPosition) {
+        var seenVersion = false
+        var seenEncoding = false
+        var seenStandalone = false
+        var hadWhitespace = skipWhitespace()
+        while (true) {
+            if (startsWith("?>")) {
+                advance(2)
+                break
+            }
+            if (!hadWhitespace) fail("Expected whitespace in XML declaration", position())
+            val namePosition = position()
+            val name = readName("XML declaration attribute")
+            skipWhitespace()
+            if (index >= source.length || source[index] != '=') fail("Expected '=' after '$name' in XML declaration", position())
+            consume()
+            skipWhitespace()
+            if (index >= source.length || (source[index] != '"' && source[index] != '\'')) fail("Expected a quoted value for '$name' in XML declaration", position())
+            val quote = consume()
+            val valueStart = position()
+            val value = readAttributeValue(quote, valueStart)
+            when (name) {
+                "version" -> {
+                    if (seenVersion || seenEncoding || seenStandalone) fail("Unexpected 'version' in XML declaration", namePosition)
+                    if (value != "1.0") fail("Unsupported XML version '$value'", namePosition)
+                    seenVersion = true
+                }
+                "encoding" -> {
+                    if (!seenVersion || seenEncoding || seenStandalone) fail("Unexpected 'encoding' in XML declaration", namePosition)
+                    if (value.isEmpty() || !value[0].isAsciiLetter() || value.any { !(it.isAsciiLetter() || it.isAsciiDigit() || it == '.' || it == '_' || it == '-') }) fail("Invalid encoding name '$value'", namePosition)
+                    seenEncoding = true
+                }
+                "standalone" -> {
+                    if (!seenVersion || seenStandalone) fail("Unexpected 'standalone' in XML declaration", namePosition)
+                    if (value != "yes" && value != "no") fail("Invalid standalone value '$value'", namePosition)
+                    seenStandalone = true
+                }
+                else -> fail("Unknown XML declaration attribute '$name'", namePosition)
+            }
+            hadWhitespace = skipWhitespace()
+        }
+        if (!seenVersion) fail("XML declaration requires a 'version' attribute", startPosition)
+    }
+
     private fun skipDoctype(startPosition: XmlPosition) {
         advance(9)
+        if (index >= source.length || !source[index].isXmlWhitespace()) fail("Expected whitespace after '<!DOCTYPE'", position())
+        skipWhitespace()
+        readName("DOCTYPE root element")
+        sawDoctype = true
         var bracketDepth = 0
         var quote: Char? = null
         while (index < source.length) {
@@ -395,6 +474,44 @@ class XmlReader(source: String, val configuration: XmlConfiguration = XmlConfigu
         fail("Unterminated DOCTYPE declaration", startPosition)
     }
 
+    private fun validateCharacters() {
+        var position = 0
+        var currentLine = 1
+        var currentColumn = 1
+        var previousCarriageReturn = false
+        while (position < source.length) {
+            val c = source[position]
+            if (c.isHighSurrogate()) {
+                if (position + 1 >= source.length || !source[position + 1].isLowSurrogate()) throw XmlParseException("Unpaired surrogate in XML document", currentLine, currentColumn, position)
+                position += 2
+                currentColumn += 2
+                previousCarriageReturn = false
+                continue
+            }
+            if (c.isLowSurrogate()) throw XmlParseException("Unpaired surrogate in XML document", currentLine, currentColumn, position)
+            if (!isXmlChar(c.code)) throw XmlParseException("Invalid XML character U+${c.code.toString(16).uppercase().padStart(4, '0')}", currentLine, currentColumn, position)
+            position++
+            when (c) {
+                '\r' -> {
+                    currentLine++
+                    currentColumn = 1
+                    previousCarriageReturn = true
+                }
+                '\n' -> {
+                    if (!previousCarriageReturn) {
+                        currentLine++
+                        currentColumn = 1
+                    }
+                    previousCarriageReturn = false
+                }
+                else -> {
+                    currentColumn++
+                    previousCarriageReturn = false
+                }
+            }
+        }
+    }
+
     private fun splitQName(raw: String, role: String, at: XmlPosition): QNameParts {
         val first = raw.indexOf(':')
         if (first < 0) return QNameParts(null, raw)
@@ -420,7 +537,9 @@ private fun Char.isXmlWhitespace(): Boolean = this == ' ' || this == '\t' || thi
 
 private fun Char.isAsciiDigit(): Boolean = this in '0' .. '9'
 
-private fun isXmlNameStartChar(c: Char): Boolean = c == ':' || c == '_' || c.isLetter() ||
+private fun Char.isAsciiLetter(): Boolean = this in 'A' .. 'Z' || this in 'a' .. 'z'
+
+private fun isXmlNameStartChar(c: Char): Boolean = c == ':' || c == '_' || c in 'A' .. 'Z' || c in 'a' .. 'z' ||
     c in '\u00C0' .. '\u00D6' || c in '\u00D8' .. '\u00F6' || c in '\u00F8' .. '\u02FF' ||
     c in '\u0370' .. '\u037D' || c in '\u037F' .. '\u1FFF' || c in '\u200C' .. '\u200D' ||
     c in '\u2070' .. '\u218F' || c in '\u2C00' .. '\u2FEF' || c in '\u3001' .. '\uD7FF' ||

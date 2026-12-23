@@ -292,6 +292,8 @@ val events = buildList {
 - 事件类型为 `StartElement`、`EndElement`、`Text` 与 `CData`；自闭合元素只产生 `StartElement(empty = true)`。
 - `XmlName` 携带已解析的 `prefix` 与 `namespaceUri`；未带前缀的属性不继承默认命名空间。
 - 注释、处理指令与 DOCTYPE 被跳过；实体引用与换行在读取时规范化。
+- 校验 XML 声明只能位于文档开头且 `version="1.0"`，可选 `encoding` 与 `standalone`；校验字面控制字符、孤立代理项、字符数据中的 `]]>`、DOCTYPE 边界与唯一性，以及保留命名空间绑定。
+- 仅预定义实体与数字字符引用会被展开；DOCTYPE 内部声明的自定义实体与外部实体不解析，字节输入按 UTF-8 解码。
 - 错误通过带行列与偏移的 `XmlParseException` 报告。
 
 `Svg` 借助 XML 读取器输出共享矢量模型：
@@ -305,12 +307,17 @@ assertEquals(document, roundTrip)
 | 部分 | 模型 |
 | --- | --- |
 | 文档 | `SvgDocument` 保存 `viewBox`、`width`、`height`、`preserveAspectRatio` 与根 `SvgGroup` |
-| 元素 | `SvgGroup`、`SvgPath`、`SvgRect`、`SvgCircle`、`SvgEllipse`、`SvgLine`、`SvgPolyline`、`SvgPolygon` |
+| 图形元素 | `SvgPath`、`SvgRect`、`SvgCircle`、`SvgEllipse`、`SvgLine`、`SvgPolyline`、`SvgPolygon` |
+| 文本元素 | `SvgText`、`SvgTextSpan`、`SvgTextPath`，文本、`tspan` 与 `textPath` 按原始顺序保留 |
+| 嵌入与引用 | `SvgImage`、`SvgUse`、`SvgSymbol`、`SvgAnchor`、`SvgNestedSvg`、`SvgSwitch` |
+| 资源定义 | `SvgDefs`、`SvgLinearGradient`、`SvgRadialGradient`、`SvgGradientStop`、`SvgClipPath`、`SvgMask`、`SvgPattern`、`SvgMarker`、`SvgFilter` |
+| 描述信息 | `SvgTitle`、`SvgDesc`、`SvgMetadata` |
+| 未知元素 | `SvgRawElement` 保留元素名、附加属性、子元素与文本 |
 | 路径 | `SvgPathCommand` 覆盖 `M/L/H/V/C/S/Q/T/A/Z` 及相对命令，保留原始指令含义 |
 | 变换 | `SvgTransform` 保存操作列表，`matrix` 给出组合后的 2D 仿射矩阵 |
-| 外观 | `SvgStyle` 记录常见填充、描边与透明度属性，`style` 声明覆盖同名属性 |
+| 外观 | `SvgStyle` 记录填充、描边、透明度、字体、文本锚点与引用类表现属性，`style` 声明覆盖同名属性 |
 
-未知元素与外来命名空间的子树会被跳过。`SvgConfiguration` 的 `maxElements`、`maxPathCommands` 与底层 `XmlConfiguration` 共同限制输入规模；XML 语法错误由 `XmlParseException` 报告，SVG 语义错误由 `SvgParseException` 报告。
+`href` 同时接受 `href` 与 `xlink:href`。外来命名空间的子树会被跳过；未知的 SVG 元素由 `SvgRawElement` 保留，不会丢失文档结构。`SvgConfiguration` 的 `maxElements`、`maxPathCommands` 与底层 `XmlConfiguration` 共同限制输入规模；XML 语法错误由 `XmlParseException` 报告，SVG 语义错误由 `SvgParseException` 报告。
 
 ## Markdown
 

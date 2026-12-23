@@ -43,6 +43,24 @@ internal object SvgValueParser {
         return values
     }
 
+    fun parseNumberList(text: String, position: XmlPosition): List<Double> {
+        val reader = SvgNumberReader(text, position)
+        val values = ArrayList<Double>()
+        while (true) {
+            reader.skipSeparators()
+            if (reader.atEnd()) break
+            values += reader.readNumber()
+        }
+        if (values.isEmpty()) reader.fail("Expected at least one number")
+        return values
+    }
+
+    fun parseOffset(text: String, position: XmlPosition): Double {
+        val value = parseOpacity(text, position)
+        if (value < 0.0 || value > 1.0) svgFail("Gradient stop offset must be between 0 and 1", position)
+        return value
+    }
+
     fun parsePoints(text: String, position: XmlPosition): List<SvgPoint> {
         val reader = SvgNumberReader(text, position)
         val points = ArrayList<SvgPoint>()
