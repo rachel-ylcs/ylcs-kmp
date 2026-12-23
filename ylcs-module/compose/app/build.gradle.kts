@@ -21,7 +21,7 @@ rachel {
         sources {
             commonMain {
                 lib(
-                    projects.ylcsModule.foundation.libloader,
+                    projects.ylcsModule.platform.libloader,
                     libs.compose.resources,
                     ExportLib,
                     projects.ylcsModule.foundation.startup,

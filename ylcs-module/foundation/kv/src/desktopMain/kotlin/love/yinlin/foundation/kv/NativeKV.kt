@@ -1,7 +1,7 @@
 package love.yinlin.foundation.kv
 
-import love.yinlin.foundation.LibLoader
-import love.yinlin.foundation.NativeLibApi
+import love.yinlin.platform.LibLoader
+import love.yinlin.platform.NativeLibApi
 
 @NativeLibApi
 class NativeKV(path: String) : AutoCloseable {

@@ -1,8 +1,8 @@
-package love.yinlin.foundation
+package love.yinlin.platform
 
 import kotlinx.cinterop.ExperimentalForeignApi
-import platform.harmony.dlfcn.RTLD_NOW
-import platform.harmony.dlfcn.dlopen
+import platform.posix.RTLD_NOW
+import platform.posix.dlopen
 
 @OptIn(ExperimentalForeignApi::class)
 actual object LibLoader {
@@ -11,6 +11,6 @@ actual object LibLoader {
     }
 
     actual fun resource(name: String) {
-        env(name)
+        dlopen(name, RTLD_NOW)
     }
 }

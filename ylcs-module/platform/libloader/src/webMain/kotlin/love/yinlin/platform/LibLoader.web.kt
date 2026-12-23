@@ -1,4 +1,4 @@
-package love.yinlin.foundation
+package love.yinlin.platform
 
 actual object LibLoader {
     actual fun env(name: String) { }

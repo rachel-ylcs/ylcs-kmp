@@ -48,7 +48,7 @@ rachel {
             }
 
             desktopMain(commonMain) {
-                lib(projects.ylcsModule.foundation.libloader)
+                lib(projects.ylcsModule.platform.libloader)
             }
 
             webMain(commonMain)

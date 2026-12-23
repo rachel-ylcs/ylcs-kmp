@@ -1,4 +1,4 @@
-package love.yinlin.foundation
+package love.yinlin.platform
 
 import java.io.File
 

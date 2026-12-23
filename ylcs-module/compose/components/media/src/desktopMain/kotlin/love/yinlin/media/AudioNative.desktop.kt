@@ -1,7 +1,7 @@
 package love.yinlin.media
 
-import love.yinlin.foundation.LibLoader
-import love.yinlin.foundation.NativeLibApi
+import love.yinlin.platform.LibLoader
+import love.yinlin.platform.NativeLibApi
 import java.util.function.BiConsumer
 
 @NativeLibApi

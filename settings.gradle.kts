@@ -109,7 +109,7 @@ repository {
             module("runtime", "core")
 
             module("foundation") {
-                module("context", "libloader")
+                module("context")
                 module("filesystem", "network", "startup", "os")
                 module("picker", "kv", "exception")
                 module("checksum", "digest", "compression", "cryptography", "archive")
@@ -163,6 +163,8 @@ repository {
             }
 
             module("platform") {
+                module("libloader")
+
                 module("ffi") {
                     module("core")
                     module("posix", "win32", "macos")

@@ -7,7 +7,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.io.Sink
 import kotlinx.io.Source
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.foundation.NativeLibApi
+import love.yinlin.platform.NativeLibApi
 import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.foundation.fs.File
 import love.yinlin.io.Sources
