@@ -28,7 +28,7 @@ set(SDL_DIALOG ON CACHE BOOL "" FORCE)
 add_subdirectory("${SDL_SOURCE_ROOT}" "${CMAKE_CURRENT_BINARY_DIR}/sdl")
 
 add_library(picker SHARED main.cpp)
-target_include_directories(picker PRIVATE ${RACHEL_JNI_INCLUDE_DIRS} ${RACHEL_CPP_INCLUDE_DIR})
+target_include_directories(picker PRIVATE ${RACHEL_JNI_INCLUDE_DIRS})
 target_link_libraries(picker PRIVATE SDL3::SDL3-static)
 if(MINGW AND CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
     # Neither target uses C++ modules, and Kotlin/Native's LLVM bundle lacks clang-scan-deps.

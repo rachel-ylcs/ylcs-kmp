@@ -27,7 +27,6 @@ add_library(player SHARED
 target_include_directories(player PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${RACHEL_JNI_INCLUDE_DIRS}
-    ${RACHEL_CPP_INCLUDE_DIR}
 )
 
 target_link_libraries(player PRIVATE

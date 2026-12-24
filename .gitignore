@@ -30,9 +30,6 @@ xcuserdata/
 # native
 /vendor/
 **/.cxx/
-artifacts/**/*.dll
-artifacts/**/*.so
-artifacts/**/*.dylib
 
 # 编译目录
 **/build/

@@ -134,7 +134,6 @@ internal class ConfigureRepository(
         defaults.versionCode = configuration.versionCode
         defaults.desktop.packageVersion = configuration.versionName
         defaults.desktop.licenseFile = root.resolve("LICENSE").absolutePath
-        defaults.native.jniHeadersDirectory = root.resolve(defaults.native.jniHeadersDirectory ?: "artifacts/include").absolutePath
         defaults.publishing.apply {
             version = configuration.versionName
             homepage = configuration.homepage

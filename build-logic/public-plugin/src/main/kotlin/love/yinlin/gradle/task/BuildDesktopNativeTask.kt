@@ -59,13 +59,6 @@ abstract class BuildDesktopNativeTask : DefaultTask() {
     @get:LocalState
     abstract val nativeBuildDir: DirectoryProperty
 
-    @get:Internal
-    abstract val nativeJniDir: DirectoryProperty
-
-    @get:InputFiles
-    @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val nativeJniHeaders: ConfigurableFileCollection
-
     @get:Input
     abstract val cmakeOptions: ListProperty<Pair<String, String>>
 
@@ -111,9 +104,6 @@ abstract class BuildDesktopNativeTask : DefaultTask() {
         nativePlatform.convention(defaults.platform)
         nativeArchitecture.convention(defaults.architecture)
         nativeBuildDir.convention(project.desktopNativeBuildDir)
-        nativeJniDir.convention(defaults.native.jniHeadersDirectory?.let { project.layout.projectDirectory.dir(it) }
-            ?: project.layout.buildDirectory.dir("native-include").get())
-        nativeJniHeaders.from(project.fileTree(nativeJniDir))
         jdkHeaders.fileValue(File(System.getProperty("java.home"), "include"))
         cmakeOptions.convention(emptyList())
         preCommands.convention(emptyList())
@@ -141,11 +131,9 @@ abstract class BuildDesktopNativeTask : DefaultTask() {
             BuildPlatform.Mac -> "darwin"
         }
         check(jdk.resolve("jni.h").isFile && jdk.resolve("$jniPlatform/jni_md.h").isFile) { "Missing JNI headers in $jdk" }
-        val include = nativeJniDir.get().asFile.invariantSeparatorsPath
         val options = mutableListOf(
             "-DCMAKE_BUILD_TYPE=$type", "-DRACHEL_DESKTOP_JNI=ON",
             "-DRACHEL_JNI_INCLUDE_DIRS=${jdk.invariantSeparatorsPath};${jdk.resolve(jniPlatform).invariantSeparatorsPath}",
-            "-DNATIVE_JNI_DIR=$include", "-DRACHEL_CPP_INCLUDE_DIR=$include",
             "-DNATIVE_OUTPUT_NAME=${nativeModuleName.get()}",
             "-DRACHEL_CPP_SOURCE_DIRS=${additionalSourcePaths.joinToString(";")}",
         )

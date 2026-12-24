@@ -24,7 +24,6 @@ add_library(kv SHARED
 target_include_directories(kv PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${RACHEL_JNI_INCLUDE_DIRS}
-    ${RACHEL_CPP_INCLUDE_DIR}
     ${KV_SHARED_CPP_DIR}
 )
 

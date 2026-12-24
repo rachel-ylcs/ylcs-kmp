@@ -79,7 +79,6 @@ repository {
             val toolPaths = gradle.extensions.extraProperties
             if (toolPaths.has("rachel.native.cmakeExecutable")) cmakeExecutable = toolPaths.get("rachel.native.cmakeExecutable") as String
             if (toolPaths.has("rachel.native.ninjaExecutable")) ninjaExecutable = toolPaths.get("rachel.native.ninjaExecutable") as String
-            jniHeadersDirectory = "artifacts/include"
             buildType = "Release"
             parallelism = 8
         }

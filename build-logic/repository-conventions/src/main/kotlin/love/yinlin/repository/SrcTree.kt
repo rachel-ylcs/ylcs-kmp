@@ -28,11 +28,6 @@ class DocsNode(root: RootProjectNode) : Directory by root.dir("ylcs-docs") {
 
 class OutputsNode(root: RootProjectNode) : Directory by root.dir("outputs")
 
-class ArtifactsNode(root: RootProjectNode) : Directory by root.dir("artifacts") {
-    val include: Directory = dir("include")
-    val desktopNative: Directory = dir("desktopNative")
-}
-
 class WorkNode(root: RootProjectNode) : Directory by root.dir("work") {
     val desktop: Directory = dir("desktop")
     val server: Directory = dir("server")
@@ -45,7 +40,6 @@ class RootProjectNode(root: Directory, c: Constants) : Directory by root {
     val localProperties: RegularFile = file("local.properties")
     val readme: RegularFile = file("README.md")
     val docs by lazy { DocsNode(this) }
-    val artifacts by lazy { ArtifactsNode(this) }
     val work by lazy { WorkNode(this) }
     val outputs by lazy { OutputsNode(this) }
     val app by lazy { AppNode(this, c) }
