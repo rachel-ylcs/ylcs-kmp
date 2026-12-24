@@ -105,10 +105,9 @@ abstract class BuildDesktopNativeTask : DefaultTask() {
 
     init {
         val defaults = project.buildDefaults
-        val outputDirectory = defaults.native.outputDirectory?.let { project.layout.projectDirectory.dir(it) }
-            ?: project.layout.buildDirectory.dir("native-libraries").get()
+        val outputDirectory = project.layout.buildDirectory.dir("native-libraries")
         nativeModuleName.convention(defaultNativeModuleName(project.path).ifEmpty { project.name })
-        outputFile.convention(nativeModuleName.map { outputDirectory.file(System.mapLibraryName(it)) })
+        outputFile.convention(outputDirectory.zip(nativeModuleName) { directory, name -> directory.file(System.mapLibraryName(name)) })
         nativePlatform.convention(defaults.platform)
         nativeArchitecture.convention(defaults.architecture)
         nativeBuildDir.convention(project.desktopNativeBuildDir)

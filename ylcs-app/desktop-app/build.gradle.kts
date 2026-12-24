@@ -56,7 +56,6 @@ rachel {
                 release("desktopRunRelease", "运行Release桌面端")
                 workingDirectory = C.root.work.desktop.asFile
                 jvmArgs = listOf("-Dnative.library.resource.disabled=true")
-                libraryDirectories = listOf(C.root.artifacts.desktopNative.asFile)
                 buildDesktopNativeLibraries = true
             }
         }

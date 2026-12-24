@@ -1,3 +1,4 @@
+import love.yinlin.gradle.useDesktopNativeRuntimeForJvmExec
 import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsExec
 import org.jetbrains.kotlin.konan.target.HostManager
 
@@ -46,11 +47,8 @@ kotlin.sourceSets.named("desktopMain") {
     resources.srcDir(project(":ylcs-module:compose:components:image").layout.projectDirectory.dir("src/desktopTest/resources"))
 }
 
-val desktopNativeResources = rootProject.layout.projectDirectory.dir("artifacts/desktopNative").asFile.absolutePath
-tasks.withType<JavaExec>().configureEach {
-    if (name.startsWith("desktop") && name.endsWith("Benchmark")) {
-        systemProperty("compose.application.resources.dir", desktopNativeResources)
-    }
+useDesktopNativeRuntimeForJvmExec { task ->
+    task.startsWith("desktop") && task.endsWith("Benchmark")
 }
 
 val wasmSkikoPreload = layout.projectDirectory.file("gradle/skiko-node-preload.mjs")

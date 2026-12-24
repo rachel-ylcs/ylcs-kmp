@@ -41,7 +41,6 @@ runs {
         release("desktopRunRelease", "运行 Release 桌面端")
         workingDirectory = C.root.work.desktop.asFile
         jvmArgs = listOf("-Dnative.library.resource.disabled=true")
-        libraryDirectories = listOf(C.root.artifacts.desktopNative.asFile)
         buildDesktopNativeLibraries = true
     }
 }
@@ -51,11 +50,14 @@ runs {
 | --- | --- |
 | `workingDirectory` | 进程当前目录，不影响应用数据目录 |
 | `jvmArgs` | JVM 参数，仅 JVM 运行生效 |
-| `libraryDirectories` | 动态库搜索路径 |
+| `buildDesktopNativeLibraries` | 构建 JVM 运行依赖中的项目动态库，并自动加入搜索路径 |
+| `libraryDirectories` | 额外动态库搜索路径 |
 | `debug` / `release` | 选择构建模式并注册运行别名 |
 | `browser` | 注册 JS 或 Wasm 运行入口 |
 
 Native 运行任务使用 `nativeDesktop` 或 `nativeExecutable` 配置。动态库目录会被加入宿主平台的进程搜索路径。
+
+JVM 桌面动态库由生产模块写到 `build/native-libraries`。运行、测试、基准测试和打包通过 Gradle 依赖变体解析这些产物。测试按各自的运行时依赖准备动态库，因此仅测试使用的项目动态库也能自动加载。
 
 ## 两种桌面分发
 

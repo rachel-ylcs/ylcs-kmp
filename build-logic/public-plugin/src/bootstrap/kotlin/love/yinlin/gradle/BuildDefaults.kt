@@ -116,7 +116,6 @@ class BuildDefaults : Serializable {
         var composeEnabled: Boolean = true
         var cmakeExecutable: String = "cmake"
         var ninjaExecutable: String? = null
-        var outputDirectory: String? = null
         var jniHeadersDirectory: String? = null
         var buildType: String = "Release"
         var parallelism: Int = 4

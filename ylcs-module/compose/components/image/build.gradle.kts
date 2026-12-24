@@ -13,11 +13,6 @@ plugins {
     )
 }
 
-val desktopNativeResources = rootProject.layout.projectDirectory.dir("artifacts/desktopNative").asFile.absolutePath
-tasks.withType<Test>().configureEach {
-    if (name == "desktopTest") systemProperty("compose.application.resources.dir", desktopNativeResources)
-}
-
 rachel {
     multiplatform {
         nativeDesktopTarget = true

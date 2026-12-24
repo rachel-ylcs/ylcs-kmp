@@ -3,13 +3,17 @@ package love.yinlin.gradle
 import love.yinlin.gradle.task.BuildDesktopNativeTask
 import love.yinlin.gradle.task.CopyDesktopNativeTask
 import org.gradle.api.Project
+import org.gradle.api.artifacts.Configuration
 import org.gradle.api.artifacts.component.ProjectComponentIdentifier
 import org.gradle.api.attributes.Usage
 import org.gradle.api.file.Directory
 import org.gradle.api.file.FileCollection
 import org.gradle.api.provider.Provider
+import org.gradle.api.tasks.JavaExec
+import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.Sync
 import org.gradle.api.tasks.TaskProvider
+import org.gradle.api.tasks.testing.Test
 import org.gradle.kotlin.dsl.named
 import org.gradle.kotlin.dsl.register
 import org.gradle.kotlin.dsl.withType
@@ -17,6 +21,7 @@ import org.jetbrains.kotlin.gradle.plugin.KotlinBasePlugin
 import org.jetbrains.kotlin.gradle.targets.native.internal.KotlinNativeDownloadTask
 
 private const val NativeUsage = "rachel-desktop-native"
+private const val NativeResourcesProperty = "compose.application.resources.dir"
 
 internal fun Project.registerDesktopNative(source: Directory, jarTaskName: String, additionalSources: List<String> = emptyList()) {
     if (isDokkaBuild) return
@@ -44,6 +49,45 @@ internal fun Project.registerDesktopNative(source: Directory, jarTaskName: Strin
     tasks.withType<CopyDesktopNativeTask>().configureEach {
         nativeLibraries.from(this@registerDesktopNative.desktopNativeLibraries())
     }
+    if (jarTaskName == "desktopJar") {
+        configureDesktopNativeTest("desktopTest", "desktopTestRuntimeClasspath")
+        configureDesktopNativeTest("desktopHarmonyHostTest", "desktopHarmonyHostTestRuntimeClasspath")
+    }
+    else configureDesktopNativeTest("test", "testRuntimeClasspath")
+}
+
+private fun Project.configureDesktopNativeTest(taskName: String, configurationName: String) {
+    val runtime = configurations.findByName(configurationName) ?: return
+    val resources = stageDesktopNativeRuntime(taskName, runtime)
+    tasks.withType<Test>().configureEach {
+        if (name == taskName) {
+            inputs.files(resources).withPropertyName("desktopNativeResources").withPathSensitivity(PathSensitivity.RELATIVE)
+            if (NativeResourcesProperty !in systemProperties) systemProperty(NativeResourcesProperty, resources.get().asFile.absolutePath)
+        }
+    }
+}
+
+/** Registers the same native resources layout for additional desktop JVM processes. */
+fun Project.useDesktopNativeRuntimeForJvmExec(select: (String) -> Boolean) {
+    if (isDokkaBuild) return
+    val runtime = configurations.getByName("desktopRuntimeClasspath")
+    val resources = stageDesktopNativeRuntime("desktopJvmExec", runtime)
+    tasks.withType<JavaExec>().configureEach {
+        if (select(name)) {
+            inputs.files(resources).withPropertyName("desktopNativeResources").withPathSensitivity(PathSensitivity.RELATIVE)
+            if (NativeResourcesProperty !in systemProperties) systemProperty(NativeResourcesProperty, resources.get().asFile.absolutePath)
+        }
+    }
+}
+
+internal fun Project.stageDesktopNativeRuntime(process: String, runtime: Configuration? = null): Provider<Directory> {
+    val destination = layout.buildDirectory.dir("desktopNativeRuntime/$process")
+    val libraries = providers.provider { if (runtime == null) desktopNativeLibraries() else desktopNativeLibraries(runtime) }
+    val stage = tasks.register<Sync>("stage${process.replaceFirstChar { it.uppercaseChar() }}NativeLibraries") {
+        from(libraries)
+        into(destination)
+    }
+    return layout.dir(stage.map { it.destinationDir })
 }
 
 private fun Project.windowsDesktopNativeHome(): Pair<Provider<Directory>, TaskProvider<*>?> {
@@ -74,9 +118,13 @@ private fun Project.windowsDesktopNativeHome(): Pair<Provider<Directory>, TaskPr
     return home to prepare
 }
 
-@Suppress("UnstableApiUsage")
 fun Project.desktopNativeLibraries(): FileCollection {
     val runtime = configurations.findByName("desktopRuntimeClasspath") ?: configurations.getByName("runtimeClasspath")
+    return desktopNativeLibraries(runtime)
+}
+
+@Suppress("UnstableApiUsage")
+private fun Project.desktopNativeLibraries(runtime: Configuration): FileCollection {
     val dependencies = runtime.incoming.artifactView {
         isLenient = true
         componentFilter { it is ProjectComponentIdentifier }

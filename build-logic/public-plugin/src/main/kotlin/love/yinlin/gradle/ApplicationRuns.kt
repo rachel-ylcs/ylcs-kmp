@@ -5,6 +5,7 @@ import org.gradle.api.Project
 import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.AbstractExecTask
 import org.gradle.api.tasks.JavaExec
+import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.kotlin.dsl.getByType
 import org.gradle.kotlin.dsl.named
@@ -46,17 +47,23 @@ class JvmRun internal constructor() : ProcessRun() {
 
 /** Configures existing run tasks and optionally gives them project-specific aliases. */
 class ApplicationRuns internal constructor(private val project: Project) {
+    private val desktopNativeResources by lazy { project.stageDesktopNativeRuntime("desktopRun") }
+
     fun jvm(block: JvmRun.() -> Unit) {
         val run = JvmRun().apply(block)
-        val nativeLibraries = if (run.buildDesktopNativeLibraries) project.providers.provider { project.desktopNativeLibraries() } else null
+        val nativeResources = if (run.buildDesktopNativeLibraries && !project.isDokkaBuild) desktopNativeResources else null
         for ([mode, alias] in run.modes.ifEmpty { mapOf(RunMode.Debug to null) }) {
             val producer = project.tasks.named<JavaExec>(if (mode == RunMode.Debug) "run" else "runRelease")
             producer.configure {
-                if (nativeLibraries != null) dependsOn(nativeLibraries)
                 args(run.arguments)
                 jvmArgs(run.jvmArgs)
                 environment(run.environment)
-                if (run.libraryDirectories.isNotEmpty()) systemProperty("java.library.path", libraryPath(run))
+                if (nativeResources != null) {
+                    inputs.files(nativeResources).withPropertyName("desktopNativeResources").withPathSensitivity(PathSensitivity.RELATIVE)
+                    val paths = listOf(nativeResources.get().asFile) + run.libraryDirectories
+                    systemProperty("java.library.path", paths.joinToString(File.pathSeparator) { it.absolutePath })
+                }
+                else if (run.libraryDirectories.isNotEmpty()) systemProperty("java.library.path", libraryPath(run))
                 run.workingDirectory?.let { workspace ->
                     workingDir(workspace)
                     doFirst { ensureRunDirectory(workspace) }
