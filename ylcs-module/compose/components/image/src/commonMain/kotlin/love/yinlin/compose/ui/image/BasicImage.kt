@@ -413,7 +413,7 @@ private fun rememberAnimatedImageFrame(result: ImageResult, state: ImageState): 
         val error = catchingError {
             cleaning({
                 Coroutines.cpu {
-                    decoder = openImageDecoder(animation.bytes, animation.request)
+                    decoder = animation.openDecoder()
                 }
 
                 var deadline = withFrameNanos { it } + animation.durations[cursor.index] * 1000000L

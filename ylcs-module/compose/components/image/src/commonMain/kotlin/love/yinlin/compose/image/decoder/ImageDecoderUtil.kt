@@ -3,12 +3,17 @@ package love.yinlin.compose.image.decoder
 import androidx.compose.ui.unit.IntSize
 import love.yinlin.compose.image.ImageManager
 import love.yinlin.compose.image.data.ImageDecodeOptions
-import love.yinlin.compose.image.data.ImageRequest
+import love.yinlin.compose.image.data.ImageAnimationData
 import love.yinlin.compose.image.data.PlatformImageAnimation
 import kotlin.math.min
 import kotlin.math.sqrt
 
-internal fun openImageDecoder(bytes: ByteArray, request: ImageRequest): ImageDecoder = ImageManager.loader.components.open(bytes, request.decodeOptions())
+internal suspend fun ImageAnimationData.openDecoder(): ImageDecoder {
+    val components = ImageManager.loader.components
+    val options = request.decodeOptions()
+    val video = livePhotoVideo
+    return if (video == null) components.open(bytes, options) else components.openLivePhoto(bytes, video, options)
+}
 
 internal expect fun openPlatformImageDecoder(bytes: ByteArray, request: ImageDecodeOptions): ImageDecoder
 

@@ -16,6 +16,7 @@ import love.yinlin.compose.image.cache.ImageMemoryCache
 import love.yinlin.compose.image.data.*
 import love.yinlin.compose.image.decoder.ImageDecodeException
 import love.yinlin.compose.image.decoder.decodePlatformImageFile
+import love.yinlin.compose.image.decoder.isHeifCover
 import love.yinlin.compose.image.decoder.platformAnimation
 import love.yinlin.compose.image.input.*
 import love.yinlin.concurrent.Lock
@@ -64,10 +65,14 @@ internal class ImageLoader(
         if (input === ByteArrayImageInput && request.source is ImageSource.Bytes) {
             require(request.source.data.size in 1 .. configuration.maxSourceBytes) { "Image input exceeds the byte budget" }
         }
+        if (input === LivePhotoImageInput && request.source is ImageSource.LivePhoto) {
+            LivePhotoImageInput.checkBudget(request.source, configuration.maxSourceBytes)
+        }
 
         val sourceKey = if (input === LocalFileImageInput || input === ResourceFileImageInput ||
             (input === WebImageInput && request.source is ImageSource.Network && (request.source.headers.isEmpty() || request.source.hasContentKey)) ||
-            (input === ByteArrayImageInput && request.source is ImageSource.Bytes && request.source.hasContentKey)) {
+            (input === ByteArrayImageInput && request.source is ImageSource.Bytes && request.source.hasContentKey) ||
+            (input === LivePhotoImageInput && request.source is ImageSource.LivePhoto && request.source.hasContentKey)) {
             request.sourceKey(input.cacheKey(request.source))
         }
         else {
@@ -87,7 +92,7 @@ internal class ImageLoader(
 
         lock.synchronized { memory.get(resultKey, cacheGroup, request) }?.let { return it }
 
-        val reportsProgress = input !== LocalFileImageInput && input !== ResourceFileImageInput && input !== ByteArrayImageInput
+        val reportsProgress = input !== LocalFileImageInput && input !== ResourceFileImageInput && input !== ByteArrayImageInput && input !== LivePhotoImageInput
         val flightKey = "$resultKey:${request.diskCache}:$epoch"
 
         val flight = lock.synchronized {
@@ -123,16 +128,21 @@ internal class ImageLoader(
             }
         }
 
-        val data = if (request.source is ImageSource.Bytes && components.input(request.source) === ByteArrayImageInput) {
-            ImageInputData(request.source.data, ImageOrigin.Local)
-        } else acquireData(sourceKey, request, epoch, onProgress)
+        val source = request.source
+        val data = when {
+            source is ImageSource.Bytes && components.input(source) === ByteArrayImageInput -> ImageInputData(source.data)
+            source is ImageSource.LivePhoto && components.input(source) === LivePhotoImageInput -> ImageInputData(source.photo, source.video)
+            else -> acquireData(sourceKey, request, epoch, onProgress)
+        }
 
         currentCoroutineContext().ensureActive()
 
         return throwing(::ImageDecodeException) {
             decodes.withPermit {
                 Coroutines.cpu {
-                    val decoder = components.open(data.bytes, request.decodeOptions())
+                    val options = request.decodeOptions()
+                    val video = data.livePhotoVideo
+                    val decoder = if (video == null) components.open(data.bytes, options) else components.openLivePhoto(data.bytes, video, options)
 
                     val decoded = cleaning({
                         require(decoder.size.width > 0 && decoder.size.height > 0 && decoder.size.width.toLong() * decoder.size.height <= configuration.maxDecodePixels) { "Decoder exceeded the pixel budget" }
@@ -148,6 +158,7 @@ internal class ImageLoader(
                             repeatCount = decoder.repeatCount,
                             request = request,
                             platform = decoder.platformAnimation(),
+                            livePhotoVideo = video,
                         ) else null
 
                         ImageResult(frame, decoder.originalSize, data.origin, animation)
@@ -164,7 +175,8 @@ internal class ImageLoader(
     }
 
     private suspend fun acquireData(key: String, request: ImageRequest, epoch: Long, onProgress: ((ImageProgress) -> Unit)?): ImageInputData {
-        val flightKey = "$key:${request.diskCache}:$epoch"
+        val mode = if (request.source is ImageSource.LivePhoto.Network) ":${request.animated}" else ""
+        val flightKey = "$key:${request.diskCache}:$epoch$mode"
 
         val flight = lock.synchronized {
             check(!closed && generation == epoch) { "Image cache was cleared" }
@@ -218,18 +230,50 @@ internal class ImageLoader(
                 maxBytes = configuration.maxSourceBytes,
                 onProgress = { progress.value = it },
                 network = { source ->
-                    fetchNetwork(key, source, request.diskCache, progress)
+                    fetchNetwork(key, source, request.diskCache) { progress.value = it }
+                },
+                livePhotoNetwork = { source ->
+                    fetchLivePhotoNetwork(request, source, progress)
                 }
             )
         )
 
-        require(data.bytes.size in 1 .. configuration.maxSourceBytes) { "Image input exceeds the byte budget" }
+        val video = data.livePhotoVideo
+        val total = data.bytes.size.toLong() + (video?.size ?: 0)
+        require(data.bytes.isNotEmpty() && video?.isEmpty() != true && total <= configuration.maxSourceBytes) { "Image input exceeds the byte budget" }
         return data
     }
 
-    private suspend fun fetchNetwork(key: String, source: ImageSource.Network, useDisk: Boolean, progress: MutableStateFlow<ImageProgress>): ImageInputData {
+    private suspend fun fetchLivePhotoNetwork(request: ImageRequest, source: ImageSource.LivePhoto.Network, progress: MutableStateFlow<ImageProgress>): ImageInputData {
+        val photoKey = request.sourceKey(WebImageInput.cacheKey(source.photo))
+        val photo = fetchNetwork(photoKey, source.photo, request.diskCache) {
+            progress.value = if (request.animated) ImageProgress(it.received) else it
+        }
+        if (!request.animated && !isHeifCover(photo.bytes)) return photo
+        val remaining = configuration.maxSourceBytes - photo.bytes.size
+        require(remaining > 0) { "Live Photo exceeds the image input byte budget" }
+        val videoKey = request.sourceKey(WebImageInput.cacheKey(source.video))
+        val video = fetchNetwork(videoKey, source.video, request.diskCache, remaining) {
+            progress.value = ImageProgress(photo.bytes.size + it.received, it.total?.plus(photo.bytes.size))
+        }
+        val total = photo.bytes.size.toLong() + video.bytes.size
+        progress.value = ImageProgress(total, total)
+        val origin = if (photo.origin == ImageOrigin.Disk && video.origin == ImageOrigin.Disk) ImageOrigin.Disk else ImageOrigin.Network
+        return ImageInputData(photo.bytes, video.bytes, origin)
+    }
+
+    private suspend fun fetchNetwork(
+        key: String,
+        source: ImageSource.Network,
+        useDisk: Boolean,
+        maxBytes: Int = configuration.maxSourceBytes,
+        onProgress: (ImageProgress) -> Unit,
+    ): ImageInputData {
         val cached = if (useDisk) catchingNull { disk?.read(key) } else null
-        if (cached != null) return cached
+        if (cached != null) {
+            require(cached.bytes.size <= maxBytes) { "Image response exceeds the byte budget" }
+            return cached
+        }
 
         val result = client.prepareGet(source.url) {
             for ([key, value] in source.headers) {
@@ -239,7 +283,7 @@ internal class ImageLoader(
             check(response.status.value in 200 .. 299) { "Image HTTP ${response.status.value}" }
 
             val total = response.contentLength()?.takeIf { it >= 0L }
-            require(total == null || total <= configuration.maxSourceBytes) { "Image response exceeds the byte budget" }
+            require(total == null || total <= maxBytes) { "Image response exceeds the byte budget" }
 
             val channel = response.bodyAsChannel()
 
@@ -250,7 +294,7 @@ internal class ImageLoader(
             var extra: Buffer? = null
             val chunk = ByteArray(8192)
 
-            progress.value = ImageProgress(0, total)
+            onProgress(ImageProgress(0, total))
             var lastProgress = TimeSource.Monotonic.markNow()
 
             while (true) {
@@ -263,14 +307,14 @@ internal class ImageLoader(
 
                 if (direct) offset += count
                 else {
-                    require(offset.toLong() + (extra?.size ?: 0L) + count <= configuration.maxSourceBytes) { "Image response exceeds the byte budget" }
+                    require(offset.toLong() + (extra?.size ?: 0L) + count <= maxBytes) { "Image response exceeds the byte budget" }
 
                     val buffer = extra ?: Buffer().also { extra = it }
                     buffer.write(chunk, 0, count)
                 }
 
                 if (lastProgress.elapsedNow() >= 100.milliseconds) {
-                    progress.value = ImageProgress(offset.toLong() + (extra?.size ?: 0L), total)
+                    onProgress(ImageProgress(offset.toLong() + (extra?.size ?: 0L), total))
                     lastProgress = TimeSource.Monotonic.markNow()
                 }
             }
@@ -279,7 +323,7 @@ internal class ImageLoader(
             val received = offset.toLong() + (tail?.size ?: 0L)
             require(received > 0L) { "Empty image response" }
 
-            progress.value = ImageProgress(received, total)
+            onProgress(ImageProgress(received, total))
 
             val result = when {
                 bytes == null -> requireNotNull(tail).readByteArray()

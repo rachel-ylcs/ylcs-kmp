@@ -139,6 +139,11 @@ internal class AudioBackend(
         }
     }
 
+    fun stopNow() {
+        val request = nextRequest()
+        withHandle(Unit) { AudioNative.stop(it, request) }
+    }
+
     fun release() {
         val previous = lock.synchronized {
             if (closed) return

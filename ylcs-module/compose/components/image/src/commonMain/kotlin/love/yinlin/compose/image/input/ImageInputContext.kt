@@ -11,4 +11,5 @@ class ImageInputContext internal constructor(
     val maxBytes: Int,
     val onProgress: (ImageProgress) -> Unit,
     internal val network: suspend (ImageSource.Network) -> ImageInputData,
+    internal val livePhotoNetwork: suspend (ImageSource.LivePhoto.Network) -> ImageInputData,
 )

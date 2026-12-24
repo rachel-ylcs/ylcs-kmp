@@ -26,6 +26,7 @@ public:
     virtual void play() = 0;
     virtual void pause() = 0;
     virtual void seek(int64_t position) = 0;
+    virtual bool muteVideo() { return false; }
     virtual bool videoInfo(RachelVideoFrameInfo &) { return false; }
     virtual bool copyVideoFrame(void *, int64_t, int, int) { return false; }
     virtual std::unique_ptr<RachelVideoFrame> gpuVideoFrame(void *) { return nullptr; }

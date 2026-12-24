@@ -17,6 +17,7 @@ internal actual object VideoNative {
 
     actual val requiresRenderingContext: Boolean = platform == Platform.WindowsNative
     actual fun create(callback: (Long, Int, Long, String?) -> Unit): Long = AudioNative.createVideo(callback)
+    actual fun mute(handle: Long, revision: Long): Boolean = rachel_video_mute(handle.toCPointer<CPointed>(), revision)
 
     actual fun info(handle: Long, revision: Long): VideoFrameInfo? = memScoped {
         val value = alloc<RachelVideoFrameInfo>()
@@ -28,6 +29,10 @@ internal actual object VideoNative {
     actual fun snapshot(handle: Long, revision: Long, context: DirectContext?, info: VideoFrameInfo): Image? {
         val rendering = renderingContext(context)
         if (rendering != null) catchingNull { gpuSnapshot(handle, revision, rendering) }?.let { return it }
+        return rasterSnapshot(handle, revision, info)
+    }
+
+    actual fun rasterSnapshot(handle: Long, revision: Long, info: VideoFrameInfo): Image? {
         val size = info.width.toLong() * info.height * 4L
         if (size !in 1L .. Int.MAX_VALUE.toLong()) return null
         return Data.makeUninitialized(size.toInt()).use { pixels ->

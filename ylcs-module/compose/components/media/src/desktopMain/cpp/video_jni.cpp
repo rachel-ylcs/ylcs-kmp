@@ -21,6 +21,10 @@ extern "C" {
         return reinterpret_cast<jlong>(rachel_video_create(JvmAudioCallbacks::notify, JvmAudioCallbacks::destroy, listener));
     }
 
+    JNIEXPORT jboolean JNICALL Java_love_yinlin_media_VideoNative_mute(JNIEnv *, jobject, jlong handle, jlong revision) {
+        return rachel_video_mute(reinterpret_cast<void *>(handle), revision);
+    }
+
     JNIEXPORT jboolean JNICALL Java_love_yinlin_media_VideoNative_readInfo(JNIEnv *env, jobject, jlong handle, jlong revision, jlongArray output) {
         if (!output || env->GetArrayLength(output) < 3) return JNI_FALSE;
         RachelVideoFrameInfo info {};

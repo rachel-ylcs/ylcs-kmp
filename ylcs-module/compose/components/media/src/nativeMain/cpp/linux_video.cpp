@@ -281,6 +281,12 @@ namespace {
             if (state->ready.load()) applySeek();
         }
 
+        bool muteVideo() override {
+            std::lock_guard<std::mutex> guard(operations);
+            api.g_object_set(player, "mute", TRUE, nullptr);
+            return true;
+        }
+
         bool videoInfo(RachelVideoFrameInfo &info) override {
             std::lock_guard<std::mutex> guard(state->frames);
             state->pendingFrame.store(false);

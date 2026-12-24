@@ -275,6 +275,12 @@ namespace {
             frameAvailable.revoke();
         }
 
+        bool muteVideo() override {
+            WindowsApartment apartment;
+            player.IsMuted(true);
+            return true;
+        }
+
         bool videoInfo(RachelVideoFrameInfo &info) override {
             WindowsApartment apartment;
             std::lock_guard<std::mutex> guard(frameMutex);

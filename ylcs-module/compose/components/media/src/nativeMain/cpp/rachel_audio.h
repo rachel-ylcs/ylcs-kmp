@@ -44,6 +44,7 @@ void rachel_audio_stop(void *handle, int64_t revision);
 void rachel_audio_query(void *handle, int64_t revision, RachelAudioSnapshot *snapshot);
 void rachel_audio_reset_device(void);
 void *rachel_video_create(RachelAudioCallback callback, RachelAudioCallbackRelease release, void *context);
+bool rachel_video_mute(void *handle, int64_t revision);
 bool rachel_video_info(void *handle, int64_t revision, RachelVideoFrameInfo *info);
 bool rachel_video_copy_frame(void *handle, int64_t revision, void *pixels, int64_t capacity, int width, int height);
 void *rachel_video_gpu_frame(void *handle, int64_t revision, void *context, RachelVideoFrameInfo *info);

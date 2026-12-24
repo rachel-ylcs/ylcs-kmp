@@ -15,6 +15,7 @@ internal actual object VideoNative {
     actual val requiresRenderingContext: Boolean = false
     private val metadata = ThreadLocal.withInitial { LongArray(3) }
     private external fun createPlayer(callback: BiConsumer<LongArray, ByteArray?>): Long
+    actual external fun mute(handle: Long, revision: Long): Boolean
     private external fun readInfo(handle: Long, revision: Long, result: LongArray): Boolean
     private external fun copyFrame(handle: Long, revision: Long, pixels: Long, capacity: Long, width: Int, height: Int): Boolean
 
@@ -29,7 +30,10 @@ internal actual object VideoNative {
 
     actual fun renderingContext(context: DirectContext?): DirectContext? = context
 
-    actual fun snapshot(handle: Long, revision: Long, context: DirectContext?, info: VideoFrameInfo): Image? {
+    actual fun snapshot(handle: Long, revision: Long, context: DirectContext?, info: VideoFrameInfo): Image? =
+        rasterSnapshot(handle, revision, info)
+
+    actual fun rasterSnapshot(handle: Long, revision: Long, info: VideoFrameInfo): Image? {
         val size = info.width.toLong() * info.height * 4L
         if (size !in 1L .. Int.MAX_VALUE.toLong()) return null
         return Data.makeUninitialized(size.toInt()).use { pixels ->

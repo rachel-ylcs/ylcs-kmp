@@ -42,6 +42,23 @@ interface ImageSource {
         internal val hasContentKey: Boolean get() = key.isInitialized()
     }
 
+    /**
+     * 实况照片的静态照片（如 JPEG 或 HEIF）及其配对的 MOV 或 MP4。
+     * 两份资源由调用方配对。图片组件静音播放，平台无法打开视频时显示封面。
+     */
+    @Stable
+    class LivePhoto(photo: ByteArray, video: ByteArray) : ImageSource {
+        internal val photo = photo.copyOf()
+        internal val video = video.copyOf()
+        private val key = lazy { "${ImageDiskCache.imageCacheHash(this.photo)}:${ImageDiskCache.imageCacheHash(this.video)}" }
+        internal val contentKey: String get() = key.value
+        internal val hasContentKey: Boolean get() = key.isInitialized()
+
+        /** 使用发布方提供的两条媒体地址，可分别指定封面和视频的请求头。 */
+        @Stable
+        data class Network(val photo: ImageSource.Network, val video: ImageSource.Network) : ImageSource
+    }
+
     companion {
         private fun imageFileUriPath(uri: String, windows: Boolean): String {
             val path = uri.substringAfter(':').removePrefix("//")

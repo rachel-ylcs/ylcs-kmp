@@ -225,6 +225,14 @@ public:
         });
     }
 
+    bool muteVideo() override {
+        const auto current = state;
+        macosVideoMain(^{
+            if (!current->closed.load()) current->player.muted = YES;
+        });
+        return true;
+    }
+
     bool videoInfo(RachelVideoFrameInfo &info) override {
         std::lock_guard<std::mutex> guard(state->frames);
         state->pendingFrame.store(false);

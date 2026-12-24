@@ -210,6 +210,15 @@ extern "C" {
         }
     }
 
+    bool rachel_video_mute(void *handle, int64_t revision) {
+        auto *owner = static_cast<AudioHandle *>(handle);
+        try {
+            ReadLease read(owner);
+            return beginRead(owner, revision, read) && read.backend->muteVideo();
+        }
+        catch (...) { return false; }
+    }
+
     bool rachel_video_info(void *handle, int64_t revision, RachelVideoFrameInfo *info) {
         if (!info) return false;
         *info = {};

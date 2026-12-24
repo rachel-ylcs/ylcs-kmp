@@ -13,6 +13,11 @@ plugins {
     )
 }
 
+val desktopNativeResources = rootProject.layout.projectDirectory.dir("artifacts/desktopNative").asFile.absolutePath
+tasks.withType<Test>().configureEach {
+    if (name == "desktopTest") systemProperty("compose.application.resources.dir", desktopNativeResources)
+}
+
 rachel {
     multiplatform {
         nativeDesktopTarget = true
@@ -20,7 +25,7 @@ rachel {
 
         sources {
             commonTest {
-                lib(libs.test)
+                lib(libs.test, libs.kotlinx.coroutines.test)
             }
 
             commonMain {
@@ -28,6 +33,7 @@ rachel {
                     projects.ylcsModule.compose.cache,
                     ExportLib,
                     libs.compose.resources,
+                    projects.ylcsModule.foundation.archive,
                     projects.ylcsModule.foundation.network,
                     projects.ylcsModule.compose.ui,
                 )
@@ -41,11 +47,12 @@ rachel {
 
             iosMain(skikoMain)
 
-            harmonyMain(skikoMain)
+            harmonyMain(skikoMain) { lib(projects.ylcsModule.compose.components.media) }
 
-            desktopMain(skikoMain, jvmMain)
+            val pcMain by create(skikoMain) { lib(projects.ylcsModule.compose.components.media) }
+            desktopMain(pcMain, jvmMain)
 
-            nativeDesktopMain(skikoMain)
+            nativeDesktopMain(pcMain)
 
             webMain(skikoMain)
 

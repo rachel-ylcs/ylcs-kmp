@@ -7,6 +7,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.ReceiveChannel
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.io.IOException
+import androidx.compose.ui.unit.IntSize
 import love.yinlin.concurrent.Lock
 import love.yinlin.concurrent.atomic
 import love.yinlin.exception.cleaning
@@ -147,6 +148,8 @@ internal class HarmonyAVPlayer(
 
     fun play() = checkMedia(player.play(), "播放媒体")
     fun pause() = checkMedia(player.pause(), "暂停媒体")
+    fun mute() = checkMedia(player.setVolume(0f, 0f), "关闭视频声音")
+    fun videoSize(): IntSize = IntSize(player.getVideoWidth() ?: 0, player.getVideoHeight() ?: 0)
 
     fun seek(position: Long) {
         val maximum = duration().takeIf { it > 0L } ?: Int.MAX_VALUE.toLong()

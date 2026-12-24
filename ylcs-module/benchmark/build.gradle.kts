@@ -42,6 +42,17 @@ rachel {
     }
 }
 
+kotlin.sourceSets.named("desktopMain") {
+    resources.srcDir(project(":ylcs-module:compose:components:image").layout.projectDirectory.dir("src/desktopTest/resources"))
+}
+
+val desktopNativeResources = rootProject.layout.projectDirectory.dir("artifacts/desktopNative").asFile.absolutePath
+tasks.withType<JavaExec>().configureEach {
+    if (name.startsWith("desktop") && name.endsWith("Benchmark")) {
+        systemProperty("compose.application.resources.dir", desktopNativeResources)
+    }
+}
+
 val wasmSkikoPreload = layout.projectDirectory.file("gradle/skiko-node-preload.mjs")
 tasks.withType<NodeJsExec>().configureEach {
     if (name.startsWith("wasmJs") && name.endsWith("Benchmark")) {
@@ -76,6 +87,12 @@ benchmarks {
         projects.ylcsModule.compose.core,
         projects.ylcsModule.compose.components.dataTable,
         projects.ylcsModule.compose.components.logOutput,
+    )
+    module(
+        projects.ylcsModule.compose.components.image,
+        projects.ylcsModule.compose.components.media,
+        web = false,
+        native = false,
     )
 
     profile {
