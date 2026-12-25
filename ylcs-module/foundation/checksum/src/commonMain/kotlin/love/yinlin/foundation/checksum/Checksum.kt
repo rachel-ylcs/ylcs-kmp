@@ -1,7 +1,15 @@
 package love.yinlin.foundation.checksum
 
-fun CRC32.calculate(data: ByteArray, start: Int = 0, end: Int = data.size): Int = update(data, start, end).value
+abstract class Checksum<T : Any> {
+    abstract val value: T
 
-fun CRC64.calculate(data: ByteArray, start: Int = 0, end: Int = data.size): Long = update(data, start, end).value
+    abstract fun update(data: ByteArray, start: Int, end: Int): Checksum<T>
 
-fun Adler32.calculate(data: ByteArray, start: Int = 0, end: Int = data.size): Int = update(data, start, end).value
+    abstract fun reset(): T
+
+    fun calculate(data: ByteArray, start: Int = 0, end: Int = data.size): T {
+        reset()
+        update(data, start, end)
+        return value
+    }
+}

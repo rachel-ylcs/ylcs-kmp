@@ -9,6 +9,3 @@ interface IncrementalSession<in Input, out Result> : AutoCloseable {
     fun update(data: Input, start: Int, end: Int)
     fun finish(): Result
 }
-
-fun IncrementalSession<ByteArray, *>.update(data: ByteArray) = update(data, 0, data.size)
-fun IncrementalSession<String, *>.update(data: String) = update(data, 0, data.length)

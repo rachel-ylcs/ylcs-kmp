@@ -3,7 +3,6 @@ package love.yinlin.foundation.compression
 import kotlinx.io.Buffer
 import kotlinx.io.readByteArray
 import love.yinlin.io.IncrementalSession
-import love.yinlin.io.update
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
@@ -77,7 +76,7 @@ class TestIncrementalCompression {
             it.update(compressed, 0, compressed.size - 1)
             assertEquals(input.size.toLong(), output.size)
             assertFailsWith<CompressionTruncatedInputException> { it.finish() }
-            assertFailsWith<IllegalStateException> { it.update(compressed) }
+            assertFailsWith<IllegalStateException> { it.update(compressed, 0, compressed.size) }
         }
         val corrupt = compressed.copyOf()
         corrupt[corrupt.size - 8] = (corrupt[corrupt.size - 8].toInt() xor 1).toByte()
@@ -85,7 +84,7 @@ class TestIncrementalCompression {
             transform(gzip.newDecompressor(Buffer()), corrupt, 1)
         }
         val abandoned = gzip.newCompressor(Buffer())
-        abandoned.update(input)
+        abandoned.update(input, 0, input.size)
         abandoned.close()
         abandoned.close()
         assertFailsWith<IllegalStateException> { abandoned.finish() }
@@ -99,12 +98,14 @@ class TestIncrementalCompression {
             val decoded = Buffer()
             codec.newCompressor(compressed).use { encoder ->
                 codec.newDecompressor(decoded).use { decoder ->
-                    encoder.update(input)
+                    encoder.update(input, 0, input.size)
                     assertTrue(compressed.size > 0)
-                    decoder.update(compressed.readByteArray())
+                    val v1 = compressed.readByteArray()
+                    decoder.update(v1, 0, v1.size)
                     assertTrue(decoded.size > 0)
                     encoder.finish()
-                    decoder.update(compressed.readByteArray())
+                    val v2 = compressed.readByteArray()
+                    decoder.update(v2, 0, v2.size)
                     decoder.finish()
                 }
             }

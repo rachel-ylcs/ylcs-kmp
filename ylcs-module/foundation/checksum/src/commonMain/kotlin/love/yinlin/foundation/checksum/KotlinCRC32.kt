@@ -3,10 +3,10 @@ package love.yinlin.foundation.checksum
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 
-class KotlinCRC32 {
+class KotlinCRC32 : Checksum<Int>() {
     private var crc: Int = -1
 
-    val value: Int get() = crc.inv()
+    override val value: Int get() = crc.inv()
 
     fun update(v: Byte): KotlinCRC32 {
         crc = TABLE[(crc xor v.toInt()) and 0xFF] xor (crc ushr 8)
@@ -33,10 +33,8 @@ class KotlinCRC32 {
         return this
     }
 
-    fun update(data: ByteArray, start: Int, end: Int): KotlinCRC32 {
-        if (start !in 0 .. end || end > data.size) {
-            throw IndexOutOfBoundsException("Invalid range [$start, $end) for array of size ${data.size}")
-        }
+    override fun update(data: ByteArray, start: Int, end: Int): KotlinCRC32 {
+        if (start !in 0 .. end || end > data.size) throw IndexOutOfBoundsException("Invalid range [$start, $end) for array of size ${data.size}")
 
         var result = crc
         var position = start
@@ -68,7 +66,7 @@ class KotlinCRC32 {
         return this
     }
 
-    fun reset(): Int {
+    override fun reset(): Int {
         val result = crc.inv()
         crc = -1
         return result

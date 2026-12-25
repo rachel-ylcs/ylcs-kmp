@@ -3,7 +3,6 @@ package love.yinlin.foundation.cryptography
 import kotlinx.io.Buffer
 import kotlinx.io.readByteArray
 import love.yinlin.io.IncrementalSession
-import love.yinlin.io.update
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
@@ -49,11 +48,11 @@ class TestIncrementalCipher {
             it.update(ciphertext, 0, ciphertext.size - 1)
             assertEquals(16L, output.size)
             assertFailsWith<IllegalArgumentException> { it.finish() }
-            assertFailsWith<IllegalStateException> { it.update(ciphertext) }
+            assertFailsWith<IllegalStateException> { it.update(ciphertext, 0, ciphertext.size) }
         }
         val malformed = AES(ByteArray(16), padding = AES.Padding.NONE).encode(ByteArray(16))
         cipher.newDecryptor(Buffer()).use {
-            it.update(malformed)
+            it.update(malformed, 0, malformed.size)
             assertFailsWith<IllegalArgumentException> { it.finish() }
         }
     }
@@ -68,7 +67,7 @@ class TestIncrementalCipher {
         cipher.newEncryptor(first).use { a ->
             cipher.newEncryptor(second).use { b ->
                 a.update(data, 0, 63)
-                b.update(other)
+                b.update(other, 0, other.size)
                 a.update(data, 63, data.size)
                 b.finish()
                 a.finish()
@@ -80,7 +79,7 @@ class TestIncrementalCipher {
         transform(cipher.newDecryptor(decoded), cipher.encode(data), 7)
         assertContentEquals(data, decoded.readByteArray())
         cipher.newDecryptor(Buffer()).use {
-            it.update(ByteArray(23))
+            it.update(ByteArray(23), 0, 23)
             assertFailsWith<IllegalArgumentException> { it.finish() }
         }
         val empty = Buffer()

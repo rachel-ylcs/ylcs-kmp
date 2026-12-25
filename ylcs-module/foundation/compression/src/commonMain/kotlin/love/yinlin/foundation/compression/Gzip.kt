@@ -3,8 +3,8 @@ package love.yinlin.foundation.compression
 import kotlinx.io.Sink
 import love.yinlin.bit.anyFlag
 import love.yinlin.foundation.checksum.CRC32
-import love.yinlin.foundation.checksum.calculate
 import love.yinlin.io.IncrementalSession
+import love.yinlin.lang.loop
 
 /** RFC 1952 Gzip：支持可选头字段、头部 CRC16、CRC32/ISIZE 和串联成员。 */
 class Gzip(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_LIMIT) : IncrementalCompressionCodec {
@@ -29,9 +29,9 @@ class Gzip(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION
         output.writeShortLE(0x8B1F)
         output.writeByte(8)
         output.writeByte(0)
-        output.writeIntLE(0) // MTIME 固定为 0，输出可复现。
+        output.writeIntLE(0) // MTIME 固定为 0
         output.writeByte(0)
-        output.writeByte(255) // 未指定 OS。
+        output.writeByte(255) // 未指定 OS
     }
 
     private suspend fun readHeaderByte(input: CompressionStreamInput, checksum: CRC32?): Int {
@@ -59,8 +59,12 @@ class Gzip(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION
                 val size = low or (readHeaderByte(input, headerChecksum) shl 8)
                 repeat(size) { readHeaderByte(input, headerChecksum) }
             }
-            if (flags.anyFlag(8)) while (readHeaderByte(input, headerChecksum) != 0) { }
-            if (flags.anyFlag(16)) while (readHeaderByte(input, headerChecksum) != 0) { }
+            if (flags.anyFlag(8)) {
+                loop { readHeaderByte(input, headerChecksum) != 0 }
+            }
+            if (flags.anyFlag(16)) {
+                loop { readHeaderByte(input, headerChecksum) != 0 }
+            }
             if (headerChecksum != null) {
                 val crc = headerChecksum.reset() and 0xFFFF
                 val offset = input.position

@@ -133,5 +133,8 @@ class SHA3(private val type: BitType = BitType.B256) : ByteDigest(), Incremental
 
     override fun newDigest(): IncrementalSession<ByteArray, ByteArray> = Sha3Stream(type)
 
-    override fun encode(data: ByteArray): ByteArray = digestOnce(data, data.size)
+    override fun encode(data: ByteArray): ByteArray = newDigest().use {
+        it.update(data, 0, data.size)
+        it.finish()
+    }
 }

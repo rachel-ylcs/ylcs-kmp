@@ -16,7 +16,7 @@ class TestXXHash64 {
             "a".repeat(100).encodeToByteArray() to 0x375041e8b1decfb3UL,
             ByteArray(256) { it.toByte() } to 0x1facbe8406cd904bUL,
         ]
-        for ((data, expected) in vectors) assertEquals(expected.toLong(), XXHash64.hash(data))
+        for ([data, expected] in vectors) assertEquals(expected.toLong(), XXHash64.hash(data))
     }
 
     @Test

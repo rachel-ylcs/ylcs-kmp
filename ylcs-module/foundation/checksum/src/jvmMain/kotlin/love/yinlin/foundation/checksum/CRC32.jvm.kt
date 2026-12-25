@@ -1,9 +1,9 @@
 package love.yinlin.foundation.checksum
 
-actual class CRC32 {
+actual class CRC32 : Checksum<Int>() {
     private val engine = java.util.zip.CRC32()
 
-    actual val value: Int get() = engine.value.toInt()
+    actual override val value: Int get() = engine.value.toInt()
 
     actual fun update(v: Byte): CRC32 {
         engine.update(v.toInt())
@@ -28,12 +28,12 @@ actual class CRC32 {
         return this
     }
 
-    actual fun update(data: ByteArray, start: Int, end: Int): CRC32 {
+    actual override fun update(data: ByteArray, start: Int, end: Int): CRC32 {
         engine.update(data, start, end - start)
         return this
     }
 
-    actual fun reset(): Int {
+    actual override fun reset(): Int {
         val result = engine.value.toInt()
         engine.reset()
         return result

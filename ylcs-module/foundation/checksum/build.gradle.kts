@@ -31,13 +31,15 @@ rachel {
                 )
             }
 
-            appleMain(commonMain)
+            nativeMain(commonMain)
 
             jvmMain(commonMain)
 
             androidMain(jvmMain)
 
-            iosMain(appleMain)
+            iosMain(nativeMain)
+
+            harmonyMain(commonMain)
 
             desktopMain(jvmMain)
 
@@ -47,7 +49,11 @@ rachel {
 
             wasmJsMain(webMain)
 
-            macosMain(appleMain)
+            windowsMain(nativeMain)
+
+            linuxMain(nativeMain)
+
+            macosMain(nativeMain)
         }
     }
 }

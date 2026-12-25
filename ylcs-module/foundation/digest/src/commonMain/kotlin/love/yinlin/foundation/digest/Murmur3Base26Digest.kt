@@ -58,5 +58,8 @@ object Murmur3Base26Digest : StringDigest(), IncrementalDigest<String, String> {
 
     override fun newDigest(): IncrementalSession<String, String> = Session()
 
-    override fun encode(data: String): String = digestOnce(data, data.length)
+    override fun encode(data: String): String = newDigest().use {
+        it.update(data, 0, data.length)
+        it.finish()
+    }
 }

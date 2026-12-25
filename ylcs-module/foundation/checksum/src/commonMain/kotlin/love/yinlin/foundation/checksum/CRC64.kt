@@ -1,12 +1,24 @@
 package love.yinlin.foundation.checksum
 
 /**
- * CRC-64（ECMA-182，反射实现，init/xorout = ~0），用于 XZ 等格式的完整性校验。
+ * CRC-64（ECMA-182，反射实现，init/xorout = ~0）
  */
-class CRC64 {
-    private var crc = -1L
+class CRC64 : Checksum<Long>() {
+    companion {
+        private const val POLY = -3932672073523589310L
 
-    val value: Long get() = crc.inv()
+        private val TABLE: LongArray = LongArray(256) { index ->
+            var value = index.toLong()
+            repeat(8) {
+                value = if (value and 1L != 0L) (value ushr 1) xor POLY else value ushr 1
+            }
+            value
+        }
+    }
+
+    private var crc: Long = -1L
+
+    override val value: Long get() = crc.inv()
 
     fun update(v: Byte): CRC64 {
         crc = TABLE[((crc xor v.toLong()) and 0xFFL).toInt()] xor (crc ushr 8)
@@ -18,7 +30,7 @@ class CRC64 {
         return this
     }
 
-    fun update(data: ByteArray, start: Int, end: Int): CRC64 {
+    override fun update(data: ByteArray, start: Int, end: Int): CRC64 {
         if (start !in 0 .. end || end > data.size) {
             throw IndexOutOfBoundsException("Invalid range [$start, $end) for array of size ${data.size}")
         }
@@ -30,21 +42,9 @@ class CRC64 {
         return this
     }
 
-    fun reset(): Long {
+    override fun reset(): Long {
         val result = crc.inv()
         crc = -1L
         return result
-    }
-
-    companion {
-        private const val POLY = -3932672073523589310L
-
-        private val TABLE: LongArray = LongArray(256) { index ->
-            var value = index.toLong()
-            repeat(8) {
-                value = if (value and 1L != 0L) (value ushr 1) xor POLY else value ushr 1
-            }
-            value
-        }
     }
 }

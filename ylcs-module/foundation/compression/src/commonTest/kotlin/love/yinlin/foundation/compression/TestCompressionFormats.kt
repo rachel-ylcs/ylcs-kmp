@@ -2,7 +2,6 @@ package love.yinlin.foundation.compression
 
 import love.yinlin.encoding.convert
 import love.yinlin.foundation.checksum.CRC32
-import love.yinlin.foundation.checksum.calculate
 import kotlin.test.*
 
 class TestCompressionFormats {

@@ -3,7 +3,6 @@ package love.yinlin.foundation.compression
 import kotlinx.io.Sink
 import love.yinlin.bit.anyFlag
 import love.yinlin.foundation.checksum.Adler32
-import love.yinlin.foundation.checksum.calculate
 import love.yinlin.io.IncrementalSession
 
 /** RFC 1950 Zlib：Deflate + Adler-32。支持标准窗口大小，不支持预置字典。 */

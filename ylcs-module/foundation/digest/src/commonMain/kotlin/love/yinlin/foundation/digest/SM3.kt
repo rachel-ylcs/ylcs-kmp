@@ -125,5 +125,8 @@ class SM3 : ByteDigest(), IncrementalDigest<ByteArray, ByteArray> {
 
     override fun newDigest(): IncrementalSession<ByteArray, ByteArray> = Session()
 
-    override fun encode(data: ByteArray): ByteArray = digestOnce(data, data.size)
+    override fun encode(data: ByteArray): ByteArray = newDigest().use {
+        it.update(data, 0, data.size)
+        it.finish()
+    }
 }

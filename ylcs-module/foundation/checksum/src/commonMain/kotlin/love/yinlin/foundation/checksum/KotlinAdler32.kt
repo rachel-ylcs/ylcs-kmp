@@ -1,10 +1,15 @@
 package love.yinlin.foundation.checksum
 
-class KotlinAdler32 {
+class KotlinAdler32 : Checksum<Int>() {
+    companion {
+        private const val MODULUS: Int = 65521
+        private const val BLOCK_SIZE: Int = 5552
+    }
+
     private var a: Int = 1
     private var b: Int = 0
 
-    val value: Int get() = (b shl 16) or a
+    override val value: Int get() = (b shl 16) or a
 
     fun update(v: Byte): KotlinAdler32 {
         a += v.toUByte().toInt()
@@ -52,10 +57,8 @@ class KotlinAdler32 {
         return this
     }
 
-    fun update(data: ByteArray, start: Int, end: Int): KotlinAdler32 {
-        if (start !in 0 .. end || end > data.size) {
-            throw IndexOutOfBoundsException("Invalid range [$start, $end) for array of size ${data.size}")
-        }
+    override fun update(data: ByteArray, start: Int, end: Int): KotlinAdler32 {
+        if (start !in 0 .. end || end > data.size) throw IndexOutOfBoundsException("Invalid range [$start, $end) for array of size ${data.size}")
 
         var sumA = a
         var sumB = b
@@ -79,15 +82,10 @@ class KotlinAdler32 {
         return this
     }
 
-    fun reset(): Int {
+    override fun reset(): Int {
         val result = (b shl 16) or a
         a = 1
         b = 0
         return result
-    }
-
-    companion {
-        private const val MODULUS: Int = 65521
-        private const val BLOCK_SIZE: Int = 5552
     }
 }

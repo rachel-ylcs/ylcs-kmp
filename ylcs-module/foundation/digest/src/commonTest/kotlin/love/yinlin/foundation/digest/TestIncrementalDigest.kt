@@ -1,14 +1,12 @@
 package love.yinlin.foundation.digest
 
-import love.yinlin.io.update
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 
 class TestIncrementalDigest {
-    private fun <D> digestCase(digest: D): Pair<ByteDigest, IncrementalDigest<ByteArray, ByteArray>>
-        where D : ByteDigest, D : IncrementalDigest<ByteArray, ByteArray> = digest to digest
+    private fun <D> digestCase(digest: D): Pair<ByteDigest, IncrementalDigest<ByteArray, ByteArray>> where D : ByteDigest, D : IncrementalDigest<ByteArray, ByteArray> = digest to digest
 
     @Test
     fun digestSessionsAreIndependentAndAcceptSlicedInput() {
@@ -37,12 +35,12 @@ class TestIncrementalDigest {
                     second.update(other, 128, other.size)
                     assertContentEquals(digest.encode(data), first.finish())
                     assertContentEquals(digest.encode(other), second.finish())
-                    assertFailsWith<IllegalStateException> { first.update(data) }
+                    assertFailsWith<IllegalStateException> { first.update(data, 0, data.size) }
                     assertFailsWith<IllegalStateException> { second.finish() }
                 }
             }
             val abandoned = factory.newDigest()
-            abandoned.update(data)
+            abandoned.update(data, 0, data.size)
             abandoned.close()
             abandoned.close()
             assertFailsWith<IllegalStateException> { abandoned.finish() }

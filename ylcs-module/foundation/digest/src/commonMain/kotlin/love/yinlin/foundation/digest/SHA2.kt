@@ -380,5 +380,8 @@ class SHA2(private val type: BitType = BitType.B256) : ByteDigest(), Incremental
         BitType.B384, BitType.B512 -> Sha512Stream(type)
     }
 
-    override fun encode(data: ByteArray): ByteArray = digestOnce(data, data.size)
+    override fun encode(data: ByteArray): ByteArray = newDigest().use {
+        it.update(data, 0, data.size)
+        it.finish()
+    }
 }

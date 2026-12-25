@@ -39,6 +39,8 @@ rachel {
 
             iosMain(appleMain)
 
+            harmonyMain(commonMain)
+
             desktopMain(jvmMain)
 
             webMain(commonMain)
@@ -46,6 +48,10 @@ rachel {
             jsMain(webMain)
 
             wasmJsMain(webMain)
+
+            windowsMain(commonMain)
+
+            linuxMain(commonMain)
 
             macosMain(appleMain)
         }
