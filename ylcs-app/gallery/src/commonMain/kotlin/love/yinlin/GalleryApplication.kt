@@ -7,6 +7,9 @@ import love.yinlin.compose.PlatformApplication
 import love.yinlin.compose.ThemeMode
 import love.yinlin.compose.ToolingTheme
 import love.yinlin.compose.image.ImageManager
+import love.yinlin.compose.image.data.ImageConfiguration
+import love.yinlin.compose.image.animated.AnimatedWebp
+import love.yinlin.compose.image.animated.Gif
 import love.yinlin.lazy.BaseLazyReference
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.gallery.resources.Res
@@ -20,7 +23,7 @@ abstract class GalleryApplication<out A : GalleryApplication<A>>(self: BaseLazyR
     override val toolingTheme = ToolingTheme(enableBallonTip = true)
 
     init {
-        sync { ImageManager.initialize(rawContext, "RachelGallery") }
+        sync { ImageManager.initialize(rawContext, "RachelGallery", ImageConfiguration(formats = [Gif, AnimatedWebp])) }
     }
 
     @Composable

@@ -26,7 +26,8 @@ import love.yinlin.compose.state.rememberValueState
 import love.yinlin.compose.image.ImageManager
 import love.yinlin.compose.image.data.ImageLoadStatus
 import love.yinlin.compose.image.data.ImageOptions
-import love.yinlin.compose.image.input.ImageSource
+import love.yinlin.compose.image.core.ImageSource
+import love.yinlin.compose.image.input.ImageSources
 import love.yinlin.compose.ui.icon.Icons
 import love.yinlin.compose.ui.image.*
 import love.yinlin.compose.ui.input.CheckBox
@@ -43,6 +44,7 @@ import love.yinlin.exception.catchingError
 import love.yinlin.foundation.fs.File
 import love.yinlin.foundation.fs.PlatformFileSystem
 import love.yinlin.gallery.resources.Res
+import love.yinlin.compose.image.standard.BytesImageInput
 
 @Stable
 object ImagePage : Page(
@@ -157,21 +159,11 @@ object ImagePage : Page(
                 TextButton("清空") { source = "" }
                 CheckBox(headers, { headers = it }, "附带 Accept: image/* 请求头")
             }
-            if (headers) {
-                val network = remember(source) {
-                    source.takeIf { it.isNotEmpty() }?.let { ImageSource.Network(it, mapOf("Accept" to "image/*")) }
-                }
-                BasicImage(
-                    network, contentDescription = "带请求头的网络图片", state = state, version = version.toString(),
-                    modifier = Modifier.fillMaxWidth().height(Theme.size.image1),
-                )
-            }
-            else {
-                WebImage(
-                    source, contentDescription = "网络图片", state = state, version = version.toString(),
-                    modifier = Modifier.fillMaxWidth().height(Theme.size.image1),
-                )
-            }
+            WebImage(
+                source, contentDescription = "网络图片", state = state, key = version.toString(),
+                headers = if (headers) mapOf("Accept" to "image/*") else emptyMap(),
+                modifier = Modifier.fillMaxWidth().height(Theme.size.image1),
+            )
             ImageStateDetails(state)
             GalleryCaption("版本 $version · 相同地址和版本复用缓存；更新版本保持 URL 原样。")
             GalleryParagraph("可加载公开样例或输入自己的图片网址。浏览器需要图片服务允许跨域访问。")
@@ -188,10 +180,10 @@ object ImagePage : Page(
             val path = rememberInputState()
             var file by rememberState<File?> { null }
             var version by rememberValueState(0)
-            var bytes by rememberState<ImageSource.Bytes?> { null }
+            var bytes by rememberState<BytesImageInput?> { null }
             var message by rememberState<String?> { null }
             LaunchedEffect(Unit) {
-                val error = catchingError { bytes = ImageSource.Bytes(Res.readBytes("drawable/img1.webp")) }
+                val error = catchingError { bytes = BytesImageInput(Res.readBytes("drawable/img1.webp")) }
                 message = error?.message
             }
 
@@ -229,9 +221,9 @@ object ImagePage : Page(
                     )
                     ImageStateDetails(state)
                 }
-                Example("BasicImage + ImageSource.Bytes", Modifier.weight(1f)) {
+                Example("BasicImage + BytesImageInput", Modifier.weight(1f)) {
                     val state = rememberImageState()
-                    BasicImage(bytes, contentDescription = "内置图片的字节输入", state = state, modifier = Modifier.size(Theme.size.image2))
+                    BasicImage(bytes?.let { ImageSource(it) }, contentDescription = "内置图片的字节输入", state = state, modifier = Modifier.size(Theme.size.image2))
                     ImageStateDetails(state)
                 }
             }
@@ -244,14 +236,14 @@ object ImagePage : Page(
         Component(demoPlaceholder) {
             var mode by rememberValueState(4)
             var version by rememberValueState(0)
-            val source = remember(mode) {
+            val source = remember(mode, version) {
                 when (mode) {
                     0 -> null
-                    1 -> ImageSource.Network("https://${networkHosts[0]}/image/png")
-                    2 -> ImageSource.resource(Res.getUri("files/image-demo.png") + ".missing")
-                    3 -> ImageSource.Bytes("invalid image".encodeToByteArray())
-                    else -> ImageSource.resource(Res.getUri("drawable/img0.webp"))
-                }
+                    1 -> ImageSources.input("https://${networkHosts[0]}/image/png")
+                    2 -> ImageSources.resource(Res.getUri("files/image-demo.png") + ".missing")
+                    3 -> BytesImageInput("invalid image".encodeToByteArray())
+                    else -> ImageSources.resource(Res.getUri("drawable/img0.webp"))
+                }?.let { ImageSource(it, ImageOptions(key = version.toString())) }
             }
             GalleryActions {
                 for (index in 0 .. 4) {
@@ -263,7 +255,7 @@ object ImagePage : Page(
             }
             Example("默认占位 · 空内容 / 进度 / 错误重试", Modifier.fillMaxWidth()) {
                 val state = rememberImageState()
-                BasicImage(source, contentDescription = "默认占位预览", state = state, version = version.toString(), modifier = Modifier.fillMaxWidth().height(Theme.size.image2))
+                BasicImage(source, contentDescription = "默认占位预览", state = state, modifier = Modifier.fillMaxWidth().height(Theme.size.image2))
                 ImageStateDetails(state)
             }
             ExampleRow(maxItemsInEachRow = 3) {
@@ -272,7 +264,7 @@ object ImagePage : Page(
                         val state = rememberImageState()
                         Row(horizontalArrangement = Arrangement.spacedBy(Theme.padding.h), verticalAlignment = Alignment.CenterVertically) {
                             Text("左侧")
-                            BasicImage(source, contentDescription = "小尺寸默认占位预览", state = state, version = version.toString(), modifier = Modifier.size(size))
+                            BasicImage(source, contentDescription = "小尺寸默认占位预览", state = state, modifier = Modifier.size(size))
                             Text("右侧")
                         }
                     }
@@ -476,7 +468,7 @@ object ImagePage : Page(
                             val state = states[index - 1]
                             ResourceFileImage(source, contentDescription = "共享请求的图片 $index", state = state,
                                 version = if (useVersion) "cache$version" else null, modifier = Modifier.size(Theme.size.image2))
-                            GalleryCaption("${state.status} · ${state.origin ?: "—"}")
+                            GalleryCaption("${state.status}${if (state.isMemoryCacheHit) " · 内存命中" else ""}")
                         }
                     }
                 }
@@ -518,7 +510,7 @@ object ImagePage : Page(
     @Composable
     private fun ImageStateDetails(state: ImageState) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Theme.padding.h)) {
-            GalleryCaption("${state.status} · 来源 ${state.origin ?: "—"} · ${if (state.isAnimated) "动画" else "静态 / 未加载"}")
+            GalleryCaption("${state.status}${if (state.isMemoryCacheHit) " · 内存命中" else ""} · ${if (state.isAnimated) "动画" else "静态 / 未加载"}")
             GalleryCaption("原图 ${imageSizeText(state.originalSize)} · 解码 ${imageSizeText(state.imageSize)} · 容器 ${imageSizeText(state.size)}")
             if (state.status == ImageLoadStatus.Loading) {
                 val progress = state.progress

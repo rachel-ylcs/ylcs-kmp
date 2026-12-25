@@ -60,7 +60,8 @@ flowchart TB
 | 基础 | `core` | 平台、协程、序列化、URI、字节、依赖分析 |
 | 基础能力 | `foundation/*` | 上下文、文件、网络、启动、压缩、加密、检索、解析 |
 | Compose | `compose/core`、`theme`、`ui`、`screen`、`app` | 状态、视觉、组件、页面与应用入口 |
-| 可选 UI | `compose/components/*` | 图片、媒体、日历、表格、WebView 等 |
+| 图片 | `compose/image/*` | 图片来源、格式解析、加载与 Compose 展示 |
+| 可选 UI | `compose/components/*` | 媒体、日历、表格、WebView 等 |
 | 通信 | `cs/*` | 契约、客户端引擎、原生服务端、MySQL/Redis |
 | 平台 | `platform/ffi/*`、`platform/native/*` | FFI、动态库、POSIX、Win32 |
 | 工具 | `build-tool`、`dokka`、`lint` | 测试聚合、API 文档、代码规范 |
@@ -75,7 +76,7 @@ flowchart TB
 | `ylcs-module/runtime` | `love.yinlin` | `runtime` |
 | `ylcs-module/foundation/network` | `love.yinlin.foundation` | `network` |
 | `ylcs-module/compose/theme` | `love.yinlin.compose` | `theme` |
-| `ylcs-module/compose/components/image` | `love.yinlin.compose.components` | `image` |
+| `ylcs-module/compose/image/view` | `love.yinlin.compose.image` | `view` |
 | `ylcs-module/cs/client-engine` | `love.yinlin.cs` | `client-engine` |
 
 坐标规则由 `namespace`、模块路径与 `stripFirstPathSegment` 共同决定。仓库内部开发优先使用 `projects.*`，不要依赖某个远端版本已经存在。

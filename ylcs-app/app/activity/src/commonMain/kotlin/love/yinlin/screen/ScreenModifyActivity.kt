@@ -24,7 +24,7 @@ import love.yinlin.compose.graphics.crop
 import love.yinlin.compose.graphics.decode
 import love.yinlin.compose.graphics.encode
 import love.yinlin.compose.graphics.thumbnail
-import love.yinlin.compose.image.input.ImageSource
+import love.yinlin.compose.image.core.ImageSource
 import love.yinlin.compose.screen.Screen
 import love.yinlin.compose.ui.collection.TagView
 import love.yinlin.compose.ui.container.AdderBox
@@ -58,6 +58,7 @@ import love.yinlin.serialization.toJson
 import love.yinlin.time.Clock
 import love.yinlin.time.StandardFormatter
 import love.yinlin.time.TodayString
+import love.yinlin.compose.image.standard.FileImageInput
 
 @Stable
 class ScreenModifyActivity(private val aid: Int) : Screen() {
@@ -211,7 +212,7 @@ class ScreenModifyActivity(private val aid: Int) : Screen() {
             app.createTempFile { sink -> source.transferTo(sink) > 0L }
         }
         if (file != null) {
-            cropDialog.open(source = ImageSource.LocalFile(file), aspectRatio = 2f)?.then { region ->
+            cropDialog.open(source = ImageSource(FileImageInput(file)), aspectRatio = 2f)?.then { region ->
                 app.createTempFile { sink ->
                     val image = PlatformImage.decode(file.readByteArray()!!)!!
                     image.crop(region)

@@ -7,6 +7,10 @@ import love.yinlin.foundation.StartupID
 import love.yinlin.foundation.StartupPool
 import love.yinlin.foundation.SyncStartup
 import love.yinlin.foundation.SyncStartupFactory
+import love.yinlin.compose.image.livephoto.LivePhoto
+import love.yinlin.compose.image.animated.AnimatedWebp
+import love.yinlin.compose.image.animated.Gif
+import love.yinlin.compose.image.ico.Ico
 
 @Stable
 class StartupImage(pool: StartupPool, appName: String, configuration: ImageConfiguration) : SyncStartup(pool) {
@@ -19,7 +23,8 @@ class StartupImage(pool: StartupPool, appName: String, configuration: ImageConfi
     }
 
     init {
-        ImageManager.initialize(pool.rawContext, appName, configuration)
+        val formats = listOf(LivePhoto, Ico, Gif, AnimatedWebp) + configuration.formats
+        ImageManager.initialize(pool.rawContext, appName, configuration.copy(formats = formats))
     }
 
     suspend fun clearCache() = ImageManager.clearCache()

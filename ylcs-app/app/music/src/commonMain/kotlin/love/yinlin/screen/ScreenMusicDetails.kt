@@ -33,7 +33,7 @@ import love.yinlin.compose.graphics.crop
 import love.yinlin.compose.graphics.decode
 import love.yinlin.compose.graphics.encode
 import love.yinlin.compose.image.data.ImageOptions
-import love.yinlin.compose.image.input.ImageSource
+import love.yinlin.compose.image.core.ImageSource
 import love.yinlin.compose.screen.Screen
 import love.yinlin.compose.ui.common.UserBar
 import love.yinlin.compose.ui.floating.Dialog
@@ -82,6 +82,7 @@ import love.yinlin.startup.StartupMusicPlayer
 import love.yinlin.foundation.text.facade.FileSize
 import love.yinlin.time.Clock
 import love.yinlin.time.CurrentString
+import love.yinlin.compose.image.standard.FileImageInput
 
 @Stable
 class ScreenMusicDetails(private val sid: String) : Screen() {
@@ -290,7 +291,7 @@ class ScreenMusicDetails(private val sid: String) : Screen() {
                 app.picker.pickPicture()?.use { source ->
                     app.createTempFile { sink -> source.transferTo(sink) > 0L }
                 }?.then { src ->
-                    cropDialog.open(source = ImageSource.LocalFile(src), aspectRatio = aspectRatio)?.then { region ->
+                    cropDialog.open(source = ImageSource(FileImageInput(src)), aspectRatio = aspectRatio)?.then { region ->
                         catchingError {
                             Coroutines.io {
                                 val image = PlatformImage.decode(src.readByteArray()!!)!!

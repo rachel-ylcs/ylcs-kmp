@@ -128,12 +128,14 @@ repository {
                 module("theme", "icons", "ui")
                 module("cache", "config")
                 module("screen", "app")
+                module("image") {
+                    module("core", "loader", "network", "standard", "ico", "animated-raster", "live-photo", "view")
+                }
                 module("game") {
                     module("core")
                 }
                 module("components") {
                     module(
-                        "image",
                         "blur",
                         "calendar",
                         "data-table",

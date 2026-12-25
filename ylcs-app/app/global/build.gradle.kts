@@ -41,7 +41,10 @@ rachel {
                     projects.ylcsModule.compose.icons,
                     projects.ylcsModule.compose.screen,
 
-                    projects.ylcsModule.compose.components.image,
+                    projects.ylcsModule.compose.image.view,
+                    projects.ylcsModule.compose.image.livePhoto,
+                    projects.ylcsModule.compose.image.animatedRaster,
+                    projects.ylcsModule.compose.image.ico,
                     projects.ylcsModule.compose.components.lottie,
                     projects.ylcsModule.compose.components.picker,
                     projects.ylcsModule.compose.components.richText,

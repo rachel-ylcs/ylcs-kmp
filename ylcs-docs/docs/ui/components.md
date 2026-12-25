@@ -86,7 +86,9 @@ StatefulBox(
 
 ## 图片模块
 
-`compose/components/image` 提供 `BasicImage`、`WebImage`、`LocalFileImage` 与 `ResourceFileImage`。使用前需要初始化图片管理器：
+`compose:image:view` 提供 `BasicImage`、`WebImage`、`LocalFileImage` 与 `ResourceFileImage`，并引入默认的图片来源、缓存和格式实现。仓库外的 Gradle 消费方使用 `love.yinlin.compose.image:view`，Kotlin 调用继续使用 `love.yinlin.compose.image` 和 `love.yinlin.compose.ui.image` 下的现有入口。
+
+使用前需初始化图片管理器。
 
 ```kotlin title="初始化"
 ImageManager.initialize(context, appName, ImageConfiguration())
@@ -101,7 +103,11 @@ ImageManager.shutdown()
 | `WebImage` | 可空网络地址；空白地址显示空占位 |
 | `LocalFileImage` | 框架 `File` |
 | `ResourceFileImage` | Compose 资源 URI，例如 `Res.getUri(...)` |
-| `BasicImage` | `ImageSource`：网络、文件、资源、字节数组或自定义源 |
+| `BasicImage` | 包含 `ImageInput` 列表及 `ImageOptions` 的 `ImageSource` |
+
+特化组件根据地址、文件或资源路径构造 `ImageSource`。使用 `key` 可主动刷新同一来源的缓存，`options` 和 `quality` 用于设置展示及解码。直接使用 `BasicImage` 时，把这些设置放进 `ImageSource` 的配置。
+
+自定义数据来源直接实现 `ImageInput.fetch`，并通过 `ImageInputResult` 提供其支持的读法。自定义格式通过 `ImageConfiguration.formats` 注册，并提供探测、解码、缓存和渲染。探测收到按优先级排列的已注册格式，可返回其中一个匹配项。动画 WebP 优先交给已注册的动画格式，未注册时由标准 WebP 格式展示首帧。`ImageOptions.animated` 决定已识别的动画是否播放。ICO、动画和实况照片按需引入对应的格式模块，并通过 `formats` 注册。桌面和 OpenHarmony 的媒体取帧依赖由可选的 `compose:image:live-photo` 模块提供。
 
 ```kotlin title="资源图片"
 val state = rememberImageState()

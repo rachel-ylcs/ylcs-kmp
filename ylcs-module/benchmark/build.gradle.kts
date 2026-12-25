@@ -44,7 +44,7 @@ rachel {
 }
 
 kotlin.sourceSets.named("desktopMain") {
-    resources.srcDir(project(":ylcs-module:compose:components:image").layout.projectDirectory.dir("src/desktopTest/resources"))
+    resources.srcDir(project(":ylcs-module:compose:image:view").layout.projectDirectory.dir("src/desktopTest/resources"))
 }
 
 useDesktopNativeRuntimeForJvmExec { task ->
@@ -87,7 +87,8 @@ benchmarks {
         projects.ylcsModule.compose.components.logOutput,
     )
     module(
-        projects.ylcsModule.compose.components.image,
+        projects.ylcsModule.compose.image.view,
+        projects.ylcsModule.compose.image.ico,
         projects.ylcsModule.compose.components.media,
         web = false,
         native = false,

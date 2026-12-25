@@ -15,7 +15,7 @@ description: Rachel UI 框架由主题、组件、页面、平台视图与应用
 | `compose:screen` | 页面模型、导航策略、宿主作用域与页面资源 |
 | `compose:app` | 应用入口、平台宿主、独立窗口与系统悬浮窗 |
 | `compose:platform-view` | Android View、Swing、UIKit 与 DOM 宿主适配 |
-| `compose:components:image` | 异步图片加载、缓存、缩放与动图 |
+| `compose:image:view` | 异步图片加载、缓存、缩放与动图 |
 | `compose:components:*` | 日历、表格、媒体、二维码、富文本、WebView 等可选组件 |
 
 ## 设计原则

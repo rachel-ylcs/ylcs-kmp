@@ -19,7 +19,8 @@ import love.yinlin.compose.data.getByData
 import love.yinlin.compose.data.keyList
 import love.yinlin.compose.state.movableComposable
 import love.yinlin.compose.image.data.ImageOptions
-import love.yinlin.compose.image.input.ImageSource
+import love.yinlin.compose.image.input.ImageSources
+import love.yinlin.compose.image.core.ImageSource
 import love.yinlin.compose.rememberDeviceType
 import love.yinlin.compose.screen.Screen
 import love.yinlin.compose.ui.floating.DialogDownload
@@ -61,9 +62,8 @@ class ScreenImagePreview(rawImages: List<ThumbImage>, initIndex: Int) : Screen()
         val uri = images.getByData(index).image
 
         BasicImage(
-            source = remember(uri) { ImageSource.from(uri) },
-            modifier = modifier,
-            options = ImageOptions(zoom = true, quality = ImageQuality.High)
+            source = remember(uri) { ImageSource(ImageSources.input(uri), ImageOptions(zoom = true, quality = ImageQuality.High)) },
+            modifier = modifier
         )
     }
 
@@ -93,7 +93,7 @@ class ScreenImagePreview(rawImages: List<ThumbImage>, initIndex: Int) : Screen()
                     key = { _, item -> item.key },
                 ) { index, [item] ->
                     BasicImage(
-                        source = remember(item.image) { ImageSource.from(item.image) },
+                        source = remember(item.image) { ImageSources.from(item.image) },
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxWidth().aspectRatio(1f).condition(index == pagerState.settledPage) {
                             border(Theme.border.v5, Theme.color.primary)

@@ -24,7 +24,7 @@ import love.yinlin.compose.graphics.decode
 import love.yinlin.compose.graphics.encode
 import love.yinlin.compose.graphics.thumbnail
 import love.yinlin.compose.image.data.ImageOptions
-import love.yinlin.compose.image.input.ImageSource
+import love.yinlin.compose.image.core.ImageSource
 import love.yinlin.compose.screen.ClearPolicy
 import love.yinlin.compose.screen.CreatePolicy
 import love.yinlin.compose.screen.Screen
@@ -60,6 +60,7 @@ import love.yinlin.enums.enumSize
 import love.yinlin.foundation.text.facade.FileSize
 import love.yinlin.lang.then
 import love.yinlin.foundation.fs.File
+import love.yinlin.compose.image.standard.FileImageInput
 
 @Stable
 class ScreenSettings : Screen() {
@@ -67,7 +68,7 @@ class ScreenSettings : Screen() {
         return app.picker.pickPicture()?.use { source ->
             app.createTempFile { sink -> source.transferTo(sink) > 0L }
         }?.let { file ->
-            cropDialog.open(source = ImageSource.LocalFile(file), aspectRatio = aspectRatio)?.let { region ->
+            cropDialog.open(source = ImageSource(FileImageInput(file)), aspectRatio = aspectRatio)?.let { region ->
                 app.createTempFile { sink ->
                     val image = PlatformImage.decode(file.readByteArray()!!)!!
                     image.crop(region)

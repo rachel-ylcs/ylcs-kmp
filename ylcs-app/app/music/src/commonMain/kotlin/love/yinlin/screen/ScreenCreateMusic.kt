@@ -21,7 +21,7 @@ import love.yinlin.compose.graphics.PlatformImage
 import love.yinlin.compose.graphics.crop
 import love.yinlin.compose.graphics.decode
 import love.yinlin.compose.graphics.encode
-import love.yinlin.compose.image.input.ImageSource
+import love.yinlin.compose.image.core.ImageSource
 import love.yinlin.compose.screen.Screen
 import love.yinlin.compose.ui.container.ReplaceableBox
 import love.yinlin.compose.ui.floating.DialogCrop
@@ -46,6 +46,7 @@ import love.yinlin.foundation.parser.lrc.Lrc
 import love.yinlin.startup.StartupMusicPlayer
 import love.yinlin.time.Clock
 import love.yinlin.uri.ImplicitUri
+import love.yinlin.compose.image.standard.FileImageInput
 
 @Stable
 class ScreenCreateMusic : Screen() {
@@ -78,7 +79,7 @@ class ScreenCreateMusic : Screen() {
             app.createTempFile { sink -> source.transferTo(sink) > 0L }
         }
         if (file != null) {
-            cropDialog.open(source = ImageSource.LocalFile(file), aspectRatio = aspectRatio)?.then { rect ->
+            cropDialog.open(source = ImageSource(FileImageInput(file)), aspectRatio = aspectRatio)?.then { rect ->
                 app.createTempFile { sink ->
                     val image = PlatformImage.decode(file.readByteArray()!!)!!
                     image.crop(rect)

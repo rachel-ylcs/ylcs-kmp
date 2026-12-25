@@ -155,7 +155,7 @@ commonMain {
 | --- | --- |
 | 页面与导航 | `compose:screen` |
 | 主题与基础组件 | `compose:theme`、`compose:ui` |
-| 图片加载与缓存 | `compose:components:image` |
+| 图片加载与缓存 | `compose:image:view` |
 | 客户端请求 | `cs:client-engine` |
 | 原生服务端 | `cs:server-engine` |
 | 平台原生视图 | `compose:platform-view` |

@@ -30,7 +30,7 @@ rachel {
                     projects.ylcsModule.compose.app,
                     projects.ylcsModule.compose.screen,
                     projects.ylcsModule.compose.components.dragDrop,
-                    projects.ylcsModule.compose.components.image,
+                    projects.ylcsModule.compose.image.view,
                 )
             }
         }
