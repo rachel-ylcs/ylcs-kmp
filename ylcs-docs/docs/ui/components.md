@@ -107,7 +107,13 @@ ImageManager.shutdown()
 
 特化组件根据地址、文件或资源路径构造 `ImageSource`。使用 `key` 可主动刷新同一来源的缓存，`options` 和 `quality` 用于设置展示及解码。直接使用 `BasicImage` 时，把这些设置放进 `ImageSource` 的配置。
 
-自定义数据来源直接实现 `ImageInput.fetch`，并通过 `ImageInputResult` 提供其支持的读法。自定义格式通过 `ImageConfiguration.formats` 注册，并提供探测、解码、缓存和渲染。探测收到按优先级排列的已注册格式，可返回其中一个匹配项。动画 WebP 优先交给已注册的动画格式，未注册时由标准 WebP 格式展示首帧。`ImageOptions.animated` 决定已识别的动画是否播放。ICO、动画和实况照片按需引入对应的格式模块，并通过 `formats` 注册。桌面和 OpenHarmony 的媒体取帧依赖由可选的 `compose:image:live-photo` 模块提供。
+自定义数据来源直接实现 `ImageInput.fetch`，并通过 `ImageInputResult` 提供其支持的读法。自定义格式通过 `ImageConfiguration.formats` 注册，并提供探测、解码、缓存和渲染。`ImageFormat.detect` 返回布尔值，加载器选择第一个匹配的格式。
+
+基础格式可以实现 `ImageFormatGroup`。它的 `detect` 同时判断输入能否进入该组。扩展格式通过 `detectionGroups` 加入一个或多个已注册的组，通过 `detectBefore` 声明在共享组内要优先于哪些格式。组按标准格式、扩展注册顺序探测，首个匹配组负责选择格式。优先关系只影响组内顺序，循环关系以及分属不同组的优先关系会在初始化时报错。
+
+例如，带 WebP 签名的输入先进入 `Webp` 组。注册 `AnimatedWebp` 后，组内会优先探测动画格式，其他 WebP 扩展也可以加入同组。没有扩展匹配时，标准 `Webp` 展示首帧。`ImageOptions.animated` 决定已识别的动画是否播放。没有组匹配时，加载器尝试未分组格式和显式启用 `detectOutsideGroups` 的格式，实况照片因此仍可接收双输入、ZIP 和 HEIF。
+
+ICO、动画和实况照片按需引入对应的格式模块，并通过 `formats` 注册。桌面和 OpenHarmony 的媒体取帧依赖由可选的 `compose:image:live-photo` 模块提供。
 
 ```kotlin title="资源图片"
 val state = rememberImageState()

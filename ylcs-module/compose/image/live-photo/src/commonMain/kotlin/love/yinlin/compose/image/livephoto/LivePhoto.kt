@@ -8,20 +8,25 @@ import love.yinlin.compose.image.core.ImageDecoder
 import love.yinlin.compose.image.core.ImageSize
 import love.yinlin.compose.image.core.RasterFrames
 import love.yinlin.compose.image.core.ImageFormat
+import love.yinlin.compose.image.core.ImageFormatGroup
 import love.yinlin.compose.image.core.ImageProbe
 import love.yinlin.compose.image.core.matchesImageSignature
 import love.yinlin.compose.image.standard.Jpeg
 
 object LivePhoto : ImageFormat {
-    override suspend fun detect(probe: ImageProbe, registeredFormats: List<ImageFormat>): ImageFormat? {
-        if (probe.source.inputs.size == 2) return this
-        if (probe.source.inputs.size != 1) return null
+    override val detectionGroups: List<ImageFormatGroup> = [Jpeg]
+    override val detectOutsideGroups = true
+    override val detectBefore: List<ImageFormat> = [Jpeg]
+
+    override suspend fun detect(probe: ImageProbe): Boolean {
+        if (probe.source.inputs.size == 2) return true
+        if (probe.source.inputs.size != 1) return false
         val resource = probe.input(0)
-        val header = resource.readPrefix(128) ?: return null
-        if (header.matchesImageSignature(0, "PK\u0003\u0004") || isHeifCover(header)) return this
-        if (!Jpeg.matches(header) && !header.matchesImageSignature(4, "ftyp")) return null
-        val bytes = resource.readByteArray() ?: return null
-        return takeIf { isHeifCover(bytes) || findEmbeddedMotionPhoto(bytes) != null }
+        val header = resource.readPrefix(128) ?: return false
+        if (header.matchesImageSignature(0, "PK\u0003\u0004") || isHeifCover(header)) return true
+        if (!Jpeg.matches(header) && !header.matchesImageSignature(4, "ftyp")) return false
+        val bytes = resource.readByteArray() ?: return false
+        return isHeifCover(bytes) || findEmbeddedMotionPhoto(bytes) != null
     }
 
     override fun create(): ImageDecoder = ImageDecoder { context ->

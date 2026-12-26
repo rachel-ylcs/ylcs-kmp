@@ -1,10 +1,11 @@
 package love.yinlin.compose.image.animated
 
 import love.yinlin.compose.image.core.ImageDecoder
+import love.yinlin.compose.image.core.ImageFormatGroup
 import love.yinlin.compose.image.core.RasterImageFormat
 import love.yinlin.compose.image.core.matchesImageSignature
 
-object Gif : RasterImageFormat {
+object Gif : RasterImageFormat, ImageFormatGroup {
     override fun matches(bytes: ByteArray): Boolean = bytes.matchesImageSignature(0, "GIF87a") || bytes.matchesImageSignature(0, "GIF89a")
 
     override fun create(): ImageDecoder = ImageDecoder { request ->

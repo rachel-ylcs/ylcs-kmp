@@ -4,12 +4,13 @@ import love.yinlin.exception.catchingError
 import love.yinlin.compose.image.core.ImageCache
 import love.yinlin.compose.image.core.ImageSize
 import love.yinlin.compose.image.core.ImageDecoder
+import love.yinlin.compose.image.core.ImageFormatGroup
 import love.yinlin.compose.image.core.RasterImageFormat
 import love.yinlin.compose.image.core.matchesImageSignature
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 
-object Ico : RasterImageFormat {
+object Ico : RasterImageFormat, ImageFormatGroup {
     override val cache = ImageCache.Exact
 
     override fun matches(bytes: ByteArray): Boolean =

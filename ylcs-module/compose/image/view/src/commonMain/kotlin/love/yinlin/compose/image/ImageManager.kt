@@ -53,7 +53,7 @@ object ImageManager {
 
             catchingError {
                 val directory = if (platform in Platform.Web) null else boundConfiguration.cacheDirectory ?: PlatformFileSystem.cachePath(context, appName)
-                val service = ImageLoader(HttpImageReader(network.delegate)::read, boundConfiguration.formats.asReversed(), boundConfiguration, directory) { request, fetch, progress ->
+                val service = ImageLoader(HttpImageReader(network.delegate)::read, boundConfiguration.formats, boundConfiguration, directory) { request, fetch, progress ->
                     ImageLoadSession(request, boundConfiguration.maxSourceBytes, boundConfiguration.maxDecodePixels, directory, fetch, progress)
                 }
                 platformContext = context

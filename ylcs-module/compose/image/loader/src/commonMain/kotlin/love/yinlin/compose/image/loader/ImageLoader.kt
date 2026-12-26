@@ -28,14 +28,11 @@ class ImageLoader(
     cacheDirectory: File?,
     private val openSession: (ImageRequest, suspend (Int, Int, Boolean, (ImageProgress) -> Unit) -> ImageInputResult, (ImageProgress) -> Unit) -> ImageDecodeSession,
 ) : AutoCloseable {
+    private val formatRegistry = ImageFormatRegistry(StandardImageFormats.formats + formats)
     private val scope = CoroutineScope(SupervisorJob() + ioContext)
     private val lock = Lock()
     private val maintenance = Mutex()
     private val memory = ImageMemoryCache(configuration.maxMemoryCacheBytes, configuration.maxDecodePixels)
-    private val formats = buildList {
-        addAll(formats)
-        addAll(StandardImageFormats.formats)
-    }
     private val disk = cacheDirectory?.takeIf { configuration.maxDiskCacheBytes > 0L }?.let {
         ImageDiskCache(it, configuration.maxDiskCacheBytes, configuration.maxSourceBytes)
     }
@@ -105,8 +102,7 @@ class ImageLoader(
                 fetchInput(request.source.inputs[index], request, maxBytes, cacheEncoded, epoch, progress)
             }, onProgress)
             val result = cleaning({
-                val format = checkNotNull(formats.firstNotNullOfOrNull { it.detect(session, formats) }) { "Image format is not configured" }
-                check(formats.any { it === format }) { "Image format redirected to an unregistered format" }
+                val format = checkNotNull(formatRegistry.detect(session)) { "Image format is not configured" }
                 val data = decodes.withPermit { format.create().decode(session) }
                 require(data.size.pixels <= configuration.maxDecodePixels && data.byteCount >= 0L) { "Invalid decoded image size" }
                 ImageResult(data, format.cache, format.renderer)

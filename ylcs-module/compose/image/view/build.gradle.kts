@@ -47,7 +47,13 @@ rachel {
 
             val pcMain by create(skikoMain)
             desktopMain(pcMain, jvmMain)
-            desktopTest { lib(projects.ylcsModule.compose.image.livePhoto, projects.ylcsModule.compose.image.ico) }
+            desktopTest {
+                lib(
+                    projects.ylcsModule.compose.image.livePhoto,
+                    projects.ylcsModule.compose.image.ico,
+                    projects.ylcsModule.compose.image.animatedRaster,
+                )
+            }
 
             nativeDesktopMain(pcMain)
 

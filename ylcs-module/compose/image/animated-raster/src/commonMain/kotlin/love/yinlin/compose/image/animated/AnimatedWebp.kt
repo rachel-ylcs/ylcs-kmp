@@ -1,22 +1,19 @@
 package love.yinlin.compose.image.animated
 
+import love.yinlin.bit.anyFlag
 import love.yinlin.compose.image.core.ImageDecoder
-import love.yinlin.compose.image.core.RasterImageFormat
 import love.yinlin.compose.image.core.ImageFormat
-import love.yinlin.compose.image.core.ImageProbe
+import love.yinlin.compose.image.core.ImageFormatGroup
+import love.yinlin.compose.image.core.RasterImageFormat
+import love.yinlin.compose.image.core.matchesImageSignature
 import love.yinlin.compose.image.standard.Webp
 
 object AnimatedWebp : RasterImageFormat {
-    override val id = Webp.AnimatedId
+    override val detectionGroups: List<ImageFormatGroup> = [Webp]
+    override val detectBefore: List<ImageFormat> = [Webp]
 
-    override fun matches(bytes: ByteArray): Boolean = Webp.matches(bytes) && Webp.hasAnimationFlag(bytes)
-
-    override suspend fun detect(probe: ImageProbe, registeredFormats: List<ImageFormat>): ImageFormat? {
-        if (probe.source.inputs.size != 1) return null
-        val bytes = probe.input(0).readPrefix(30) ?: return null
-        if (!Webp.matches(bytes)) return null
-        return if (Webp.hasAnimationFlag(bytes)) this else registeredFormats.firstOrNull { it.id == Webp.Id }
-    }
+    override fun matches(bytes: ByteArray): Boolean =
+        bytes.size >= 30 && Webp.matches(bytes) && bytes.matchesImageSignature(12, "VP8X") && bytes[20].toInt().anyFlag(2)
 
     override fun create(): ImageDecoder = ImageDecoder { request ->
         val raster = request.raster

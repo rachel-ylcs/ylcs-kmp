@@ -11,7 +11,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
 import love.yinlin.compose.image.ImageManager
+import love.yinlin.compose.image.ImageLoadSession
+import love.yinlin.compose.image.animated.AnimatedWebp
 import love.yinlin.compose.image.data.ImageConfiguration
+import love.yinlin.compose.image.loader.ImageLoader
 import love.yinlin.compose.image.loader.ImageRequest
 import love.yinlin.compose.image.loader.ImageResult
 import love.yinlin.compose.image.core.ImageSource
@@ -58,6 +61,19 @@ class DesktopImageFormatsTest {
         assertEquals(IntSize(128, 96), result.size)
         assertEquals(IntSize(128, 96), IntSize(result.image.width, result.image.height))
         assertNull(result.animation)
+    }
+
+    @Test
+    fun usesTheRegisteredAnimatedWebpFormatBeforeStandardWebp() = runTest {
+        val bytes = checkNotNull(javaClass.getResourceAsStream("/animated-webp.webp")).use { it.readBytes() }
+        val configuration = ImageConfiguration(maxDiskCacheBytes = 0, formats = [AnimatedWebp])
+        val request = ImageRequest(ImageSource(BytesImageInput(bytes)), animated = true)
+        ImageLoader({ _, _, _, _ -> error("Unexpected network request") }, configuration.formats, configuration, null) { current, fetch, progress ->
+            ImageLoadSession(current, configuration.maxSourceBytes, configuration.maxDecodePixels, null, fetch, progress)
+        }.use { loader ->
+            assertNotNull(loader.load(request).animation)
+            assertNull(loader.load(request.copy(animated = false)).animation)
+        }
     }
 
     @Test
@@ -259,8 +275,8 @@ private object TextFormat : ImageFormat {
         override fun store(data: ImageData): ImageData? = null
     }
 
-    override suspend fun detect(probe: ImageProbe, registeredFormats: List<ImageFormat>): ImageFormat? =
-        takeIf { probe.source.inputs.size == 1 && probe.input(0).readString() == "<test-image/>" }
+    override suspend fun detect(probe: ImageProbe): Boolean =
+        probe.source.inputs.size == 1 && probe.input(0).readString() == "<test-image/>"
 
     override fun create(): ImageDecoder = ImageDecoder { context ->
         check(context.input(0).readString() == "<test-image/>")

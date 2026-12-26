@@ -4,38 +4,27 @@ import kotlinx.coroutines.test.runTest
 import love.yinlin.compose.image.core.ByteArrayImageResult
 import love.yinlin.compose.image.core.ImageOptions
 import love.yinlin.compose.image.core.ImageFetchContext
-import love.yinlin.compose.image.core.ImageFormat
 import love.yinlin.compose.image.core.ImageInput
 import love.yinlin.compose.image.core.ImageProbe
 import love.yinlin.compose.image.core.ImageSource
 import love.yinlin.compose.image.standard.Webp
 import kotlin.test.Test
-import kotlin.test.assertNull
-import kotlin.test.assertSame
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class WebpTest {
     @Test
     fun detectsTheAnimatedFormatEvenWhenAnimationIsDisabled() = runTest {
         val input = probe(header(animated = true), ImageOptions.DisableAnimate)
-        val formats: List<ImageFormat> = [AnimatedWebp, Webp]
-        assertSame(AnimatedWebp, Webp.detect(input, formats))
-        assertSame(AnimatedWebp, AnimatedWebp.detect(input, formats))
-        assertSame(Webp, Webp.detect(input, [Webp]))
+        assertTrue(AnimatedWebp.detect(input))
+        assertTrue(Webp.detect(input))
     }
 
     @Test
-    fun choosesTheFirstRegisteredAnimatedWebpImplementation() = runTest {
-        val custom = object : ImageFormat by AnimatedWebp {}
-        val input = probe(header(animated = true), ImageOptions.Default)
-        assertSame(custom, Webp.detect(input, [custom, AnimatedWebp, Webp]))
-    }
-
-    @Test
-    fun redirectsStaticWebpOnlyToARegisteredFormat() = runTest {
+    fun onlyStandardWebpMatchesAStaticImage() = runTest {
         val input = probe(header(animated = false), ImageOptions.Default)
-        assertSame(Webp, Webp.detect(input, [Webp]))
-        assertSame(Webp, AnimatedWebp.detect(input, [AnimatedWebp, Webp]))
-        assertNull(AnimatedWebp.detect(input, [AnimatedWebp]))
+        assertTrue(Webp.detect(input))
+        assertFalse(AnimatedWebp.detect(input))
     }
 
     private fun header(animated: Boolean): ByteArray = ByteArray(30).apply {

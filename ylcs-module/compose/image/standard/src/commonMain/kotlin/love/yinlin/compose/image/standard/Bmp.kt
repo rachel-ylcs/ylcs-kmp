@@ -2,12 +2,13 @@ package love.yinlin.compose.image.standard
 
 import love.yinlin.compose.image.core.ImageSize
 import love.yinlin.compose.image.core.ImageDecoder
+import love.yinlin.compose.image.core.ImageFormatGroup
 import love.yinlin.compose.image.core.RasterImageFormat
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 import kotlin.math.abs
 
-object Bmp : RasterImageFormat {
+object Bmp : RasterImageFormat, ImageFormatGroup {
     override fun matches(bytes: ByteArray): Boolean = bytes.size >= 2 && bytes[0] == 66.toByte() && bytes[1] == 77.toByte()
 
     override fun create(): ImageDecoder = ImageDecoder { request ->

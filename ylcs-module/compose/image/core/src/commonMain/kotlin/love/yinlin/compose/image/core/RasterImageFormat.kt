@@ -6,10 +6,10 @@ interface RasterImageFormat : ImageFormat {
 
     fun matches(bytes: ByteArray): Boolean
 
-    override suspend fun detect(probe: ImageProbe, registeredFormats: List<ImageFormat>): ImageFormat? {
-        if (probe.source.inputs.size != 1) return null
-        val header = probe.input(0).readPrefix(32) ?: return null
-        return takeIf { matches(header) }
+    override suspend fun detect(probe: ImageProbe): Boolean {
+        if (probe.source.inputs.size != 1) return false
+        val header = probe.input(0).readPrefix(32) ?: return false
+        return matches(header)
     }
 
     override fun create(): ImageDecoder = ImageDecoder { it.raster.decodeInput() }
