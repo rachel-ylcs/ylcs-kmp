@@ -61,6 +61,11 @@ private class NativeMysqlConnection(
     private val handle: COpaquePointer,
     private val options: MysqlClientOptions,
 ) : MysqlDriverConnection {
+    private class PreparedStatement(val handle: COpaquePointer, val parameterCount: ULong)
+
+    private val statements = LinkedHashMap<String, PreparedStatement>()
+    private var pendingStatement: COpaquePointer? = null
+
     override fun command(sql: String): MysqlExecutionResult = driver.onThread {
         require(sql.isNotBlank() && '\u0000' !in sql)
         val bytes = sql.encodeToByteArray()
@@ -74,18 +79,22 @@ private class NativeMysqlConnection(
     override fun run(sql: String, parameters: List<MysqlParameter>): MysqlResponse =
         driver.onThread { runStatement(sql, parameters) }
 
-    override fun close() = driver.onThread { cm_close(driver, handle) }
+    override fun close() = driver.onThread {
+        cm_close(driver, handle)
+        for (statement in statements.values) cm_stmt_close(driver, statement.handle)
+        pendingStatement?.let { cm_stmt_close(driver, it) }
+        statements.clear()
+        pendingStatement = null
+    }
 
     fun runStatement(sql: String, parameters: List<MysqlParameter>): MysqlResponse = memScoped {
         require(sql.isNotBlank() && '\u0000' !in sql)
-        val statement = cm_statement(driver, handle) ?: throw MysqlConnectionException("Could not allocate a MySQL statement")
+        val prepared = statements.remove(sql) ?: prepare(sql)
+        val statement = prepared.handle
         val bindings = if (parameters.isEmpty()) null else cm_binds(parameters.size.toUInt())
+        var reusable = false
         try {
-            val bytes = sql.encodeToByteArray()
-            bytes.usePinned {
-                statement.check(cm_prepare(driver, statement, it.addressOf(0), bytes.size.convert()))
-            }
-            require(cm_parameter_count(driver, statement).toULong() == parameters.size.toULong()) { "MySQL parameter count mismatch" }
+            require(prepared.parameterCount == parameters.size.toULong()) { "MySQL parameter count mismatch" }
             if (parameters.isNotEmpty()) {
                 val bound = bindings ?: throw MysqlDriverException("Could not allocate MySQL parameter buffers")
                 parameters.forEachIndexed { index, parameter -> bind(bound, index.toUInt(), parameter) }
@@ -97,11 +106,35 @@ private class NativeMysqlConnection(
                 MysqlResponse(null, execution(cm_affected(driver, statement), cm_insert_id(driver, statement)))
             }
             else MysqlResponse(fetch(statement, columns), MysqlExecutionResult(0, null))
-            if (cm_more_results(driver, statement) != 0) throw MysqlException("Multiple MySQL result sets are unsupported")
+            if (cm_more_results(driver, statement) != 0) {
+                pendingStatement = statement
+                throw MysqlException("Multiple MySQL result sets are unsupported")
+            }
+            reusable = sql.length <= 16_384
             response
         } finally {
-            cm_stmt_close(driver, statement)
+            if (reusable) {
+                if (statements.size == 32) {
+                    val eldest = statements.entries.iterator()
+                    cm_stmt_close(driver, eldest.next().value.handle)
+                    eldest.remove()
+                }
+                statements[sql] = prepared
+            }
+            else if (pendingStatement != statement) cm_stmt_close(driver, statement)
             cm_free(bindings)
+        }
+    }
+
+    private fun prepare(sql: String): PreparedStatement {
+        val statement = cm_statement(driver, handle) ?: throw MysqlConnectionException("Could not allocate a MySQL statement")
+        try {
+            val bytes = sql.encodeToByteArray()
+            bytes.usePinned { statement.check(cm_prepare(driver, statement, it.addressOf(0), bytes.size.convert())) }
+            return PreparedStatement(statement, cm_parameter_count(driver, statement).toULong())
+        } catch (error: Throwable) {
+            cm_stmt_close(driver, statement)
+            throw error
         }
     }
 
