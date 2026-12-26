@@ -183,6 +183,7 @@ kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 
 # ktor
 ktor-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktor" }
+ktor-network = { module = "io.ktor:ktor-network", version.ref = "ktor" }
 ktor-client = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
 ktor-client-negotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
 ktor-client-encoding = { module = "io.ktor:ktor-client-encoding", version.ref = "ktor" }
@@ -259,3 +260,4 @@ ktor-server-cio = { module = "io.ktor:ktor-server-cio", version.ref = "ktor" }
 # service
 rethis = { module = "eu.vendeli:rethis", version = "0.5.0" }
 sqlx4k = { module = "io.github.smyrgeorge:sqlx4k-mysql", version = "1.19.0" }
+mariadb-jdbc = { module = "org.mariadb.jdbc:mariadb-java-client", version = "3.5.7" }
