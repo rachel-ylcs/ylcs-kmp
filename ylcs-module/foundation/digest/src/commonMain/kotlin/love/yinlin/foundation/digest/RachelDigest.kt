@@ -2,7 +2,7 @@ package love.yinlin.foundation.digest
 
 import love.yinlin.io.IncrementalSession
 
-object Murmur3Base26Digest : StringDigest(), IncrementalDigest<String, String> {
+object RachelDigest : StringDigest(), IncrementalDigest<ByteArray, String> {
     private const val ALPHABET = "abcdefghijklmnopqrstuvwxyz"
 
     private val SEEDS: LongArray = [
@@ -19,16 +19,16 @@ object Murmur3Base26Digest : StringDigest(), IncrementalDigest<String, String> {
 
     private val LENGTHS: IntArray = [11, 11, 10] // 11 + 11 + 10 = 32
 
-    private class Session : DigestSession<String, String>() {
+    private class Session : DigestSession<ByteArray, String>() {
         private val states = SEEDS.copyOf()
 
-        override fun sizeOf(data: String): Int = data.length
+        override fun sizeOf(data: ByteArray): Int = data.size
 
-        override fun absorb(data: String, start: Int, end: Int) {
+        override fun absorb(data: ByteArray, start: Int, end: Int) {
             for (index in states.indices) {
                 var h = states[index]
                 for (position in start ..< end) {
-                    h = h xor (data[position].code.toLong() * MASKS[index])
+                    h = h xor (data[position].toUByte().toLong() * MASKS[index])
                     h = h.rotateLeft(31)
                     h *= 0xbf58476d1ce4e5b9uL.toLong()
                 }
@@ -56,10 +56,10 @@ object Murmur3Base26Digest : StringDigest(), IncrementalDigest<String, String> {
         override fun clear() = states.fill(0)
     }
 
-    override fun newDigest(): IncrementalSession<String, String> = Session()
+    override fun newDigest(): IncrementalSession<ByteArray, String> = Session()
 
-    override fun encode(data: String): String = newDigest().use {
-        it.update(data, 0, data.length)
+    override fun encode(data: ByteArray): String = newDigest().use {
+        it.update(data, 0, data.size)
         it.finish()
     }
 }

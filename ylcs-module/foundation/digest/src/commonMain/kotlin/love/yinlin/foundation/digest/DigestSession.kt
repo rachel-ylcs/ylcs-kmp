@@ -1,6 +1,7 @@
 package love.yinlin.foundation.digest
 
 import love.yinlin.exception.cleaning
+import love.yinlin.exception.throwClean
 import love.yinlin.io.IncrementalSession
 
 internal abstract class DigestSession<Input, Result> : IncrementalSession<Input, Result> {
@@ -15,13 +16,9 @@ internal abstract class DigestSession<Input, Result> : IncrementalSession<Input,
         check(!closed) { "Digest session is closed" }
         require(start in 0 .. end && end <= sizeOf(data))
 
-        try {
+        throwClean({
             absorb(data, start, end)
-        }
-        catch (e: Throwable) {
-            close()
-            throw e
-        }
+        }, ::close)
     }
 
     final override fun finish(): Result {

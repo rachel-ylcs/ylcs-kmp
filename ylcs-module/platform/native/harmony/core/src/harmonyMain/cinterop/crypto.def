@@ -1,0 +1,6 @@
+headers = CryptoArchitectureKit/crypto_digest.h CryptoArchitectureKit/crypto_common.h
+headerFilter = CryptoArchitectureKit/crypto_digest.h CryptoArchitectureKit/crypto_common.h
+package = platform.harmony.crypto
+linkerOpts = -lohcrypto
+---
+typedef OH_CryptoDigest *HarmonyCryptoDigestHandle;

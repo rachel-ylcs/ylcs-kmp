@@ -24,7 +24,7 @@ class SM3 : ByteDigest(), IncrementalDigest<ByteArray, ByteArray> {
         private var h7 = 0xB0FB0E4E.toInt()
 
         private fun expandAndCompress() {
-            val w = this.w
+            val w = w
             var j = 16
             while (j < 68) {
                 val x = w[j - 16] xor w[j - 9] xor w[j - 3].rotateLeft(15)
@@ -94,7 +94,9 @@ class SM3 : ByteDigest(), IncrementalDigest<ByteArray, ByteArray> {
 
         override fun compress(data: ByteArray, offset: Int) {
             val inputIO = ByteArrayIO(data)
-            for (i in 0 ..< 16) w[i] = inputIO.readInt(offset + i * 4, Endian.BIG)
+            for (i in 0 ..< 16) {
+                w[i] = inputIO.readInt(offset + i * 4, Endian.BIG)
+            }
             expandAndCompress()
         }
 

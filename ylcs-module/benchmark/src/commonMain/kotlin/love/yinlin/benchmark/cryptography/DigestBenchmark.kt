@@ -6,13 +6,13 @@ import love.yinlin.foundation.digest.MD5
 import love.yinlin.foundation.digest.SHA2
 import love.yinlin.foundation.digest.SHA3
 import love.yinlin.foundation.digest.SM3
-import love.yinlin.foundation.digest.Murmur3Base26Digest
+import love.yinlin.foundation.digest.RachelDigest
 
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class DigestBenchmark {
-    @Param("MD5", "SHA2", "SHA3", "SM3", "Murmur3Base26Digest")
+    @Param("MD5", "SHA2", "SHA3", "SM3", "RachelDigest")
     var digestName: String = "MD5"
 
     @Param("1024", "65536")
@@ -41,7 +41,7 @@ open class DigestBenchmark {
         "SHA2" -> sha2.encode(bytes).size
         "SHA3" -> sha3.encode(bytes).size
         "SM3" -> sm3.encode(bytes).size
-        "Murmur3Base26Digest" -> Murmur3Base26Digest.encode(text).length
+        "RachelDigest" -> RachelDigest.encode(text).length
         else -> md5.encode(bytes).size
     }
 }

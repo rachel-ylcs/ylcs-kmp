@@ -2,7 +2,7 @@ package love.yinlin.data.rachel.rhyme
 
 import androidx.compose.runtime.Stable
 import kotlinx.serialization.Serializable
-import love.yinlin.foundation.digest.Murmur3Base26Digest
+import love.yinlin.foundation.digest.RachelDigest
 import love.yinlin.time.Clock
 
 @Serializable
@@ -28,7 +28,7 @@ data class RhymeUploadResult(
             duration: Long,
             score: Int,
             statistics: List<Int>
-        ): String = Murmur3Base26Digest.encode(buildString {
+        ): String = RachelDigest.encode(buildString {
             append(uid)
             append(sid)
             append(ts)

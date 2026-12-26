@@ -733,7 +733,10 @@ internal object ZstdDecoder {
         if (frameContentSize >= 0 && frameSize.toLong() != frameContentSize) throw CompressionInvalidDataException("Zstandard frame content size mismatch", position)
         if (hasChecksum) {
             val expected = readLE(4).toInt()
-            val actual = XXHash64.hash(output.bytes, frameStart, output.position).toInt()
+            val actual = XXHash64.newDigest().use {
+                it.update(output.bytes, frameStart, output.position)
+                it.finish()
+            }.toInt()
             if (expected != actual) throw CompressionChecksumMismatchException("Zstandard content checksum mismatch", position - 4)
         }
         return position

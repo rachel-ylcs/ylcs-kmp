@@ -7,20 +7,20 @@ import kotlin.test.assertEquals
 class TestDigest {
     @Test
     fun testMD5() {
-        assertEquals("b10a8db164e0754105b7a99be72e3fe5", MD5.Default.encodeToHex("Hello World"))
-        assertEquals("B10A8DB164E0754105B7A99BE72E3FE5", MD5.Default.encodeToHex("Hello World", HexFormat.UpperCase))
+        assertEquals("b10a8db164e0754105b7a99be72e3fe5", MD5().encodeToHex("Hello World"))
+        assertEquals("B10A8DB164E0754105B7A99BE72E3FE5", MD5().encodeToHex("Hello World", HexFormat.UpperCase))
         assertEquals("7201c66022293f97", MD5(half = true).encodeToHex("Kotlin你好"))
     }
 
     @Test
-    fun testMurmur3Base26Digest() {
+    fun testRachelDigest() {
         [
             "hello world",
             "hello world!",
             "love.yinlin",
-            "Murmur3Base26Digest".repeat(7),
+            "RachelDigest".repeat(7),
         ].forEach {
-            println("$it -> ${Murmur3Base26Digest.encode(it)}")
+            println("$it -> ${RachelDigest.encode(it)}")
         }
     }
 

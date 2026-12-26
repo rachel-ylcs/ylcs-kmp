@@ -50,7 +50,7 @@ object BilibiliEncoder {
             val filtered = value.filter { it !in "!'()*" }
             "${percentEncode(key)}=${percentEncode(filtered)}"
         }
-        return "$query&w_rid=${MD5.Default.encodeToHex(query + mixinKey)}"
+        return "$query&w_rid=${MD5().encodeToHex(query + mixinKey)}"
     }
 
     internal fun sign(params: Map<String, String>): String = params.entries.sortedBy { it.key }.joinToString("&") { (key, value) ->

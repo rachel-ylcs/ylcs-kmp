@@ -39,7 +39,9 @@ rachel {
 
             iosMain(appleMain)
 
-            harmonyMain(commonMain)
+            harmonyMain(commonMain) {
+                lib(projects.ylcsModule.platform.native.harmony.core)
+            }
 
             desktopMain(jvmMain)
 

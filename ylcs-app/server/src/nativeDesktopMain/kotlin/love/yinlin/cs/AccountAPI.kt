@@ -30,7 +30,7 @@ fun ServerScope.accountAPI() {
         }
 
         val user = mysql.querySQLSingle("SELECT uid, pwd FROM user WHERE name = ?", name) ?: failure("ID未注册")
-        if (user["pwd"].String != MD5.Default.encodeToHex(pwd)) failure("密码错误")
+        if (user["pwd"].String != MD5().encodeToHex(pwd)) failure("密码错误")
         val uid = user["uid"].Int
         // 根据 uid, platform, timestamp 生成 token
         result(AN.throwGenerateToken(Token(uid, platform)))
@@ -73,7 +73,7 @@ fun ServerScope.accountAPI() {
             INSERT INTO mail(uid, type, title, content, filter, param1, param2) ${values(7)}
         """, inviter["uid"].Int, Mail.Type.DECISION, "用户注册审核",
             "小银子\"${name}\"填写你作为邀请人注册，是否同意？",
-            Mail.Filter.Register.toString(), name, MD5.Default.encodeToHex(pwd))
+            Mail.Filter.Register.toString(), name, MD5().encodeToHex(pwd))
     }
 
     callMap[Mail.Filter.Register] = { transaction, (val inviterID = uid, val registerName = param1, val registerPwd = param2) ->
@@ -110,7 +110,7 @@ fun ServerScope.accountAPI() {
         val inviterUid = applicant["inviter"].IntNull ?: failure("原始ID请联系管理员修改密码")
         val inviterFirst = inviterUid < uid
         val inviterQuery = "SELECT name, privilege FROM user WHERE uid = ? FOR SHARE"
-        val passwordHash = MD5.Default.encodeToHex(pwd)
+        val passwordHash = MD5().encodeToHex(pwd)
         mysql.throwTransaction { transaction ->
             val earlierInviter = if (inviterFirst) transaction.throwQuerySQL(inviterQuery, inviterUid).firstOrNull()?.Object else null
             val user = transaction.throwQuerySQL(
@@ -154,8 +154,8 @@ fun ServerScope.accountAPI() {
         }
 
         val uid = AN.throwExpireToken(token)
-        val oldPwdMd5 = MD5.Default.encodeToHex(oldPwd)
-        val newPwdMd5 = MD5.Default.encodeToHex(newPwd)
+        val oldPwdMd5 = MD5().encodeToHex(oldPwd)
+        val newPwdMd5 = MD5().encodeToHex(newPwd)
         mysql.throwTransaction { transaction ->
             val user = transaction.throwQuerySQLSingle("SELECT pwd FROM user WHERE uid = ? FOR UPDATE", uid)
             if (user["pwd"].String != oldPwdMd5) failure("原密码错误")
