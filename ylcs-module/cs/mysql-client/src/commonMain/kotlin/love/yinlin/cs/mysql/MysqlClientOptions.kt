@@ -12,8 +12,6 @@ class MysqlClientOptions(
     val port: Int = 3306,
     val tls: MysqlTlsMode = MysqlTlsMode.VERIFY_IDENTITY,
     val caFile: String? = null,
-    val nativeLibraryPath: String? = null,
-    val nativePluginDirectory: String? = null,
     val sessionTimeZone: String? = null,
     val maxConnections: Int = 10,
     val acquireTimeout: Duration = 10.seconds,
@@ -26,7 +24,7 @@ class MysqlClientOptions(
 ) {
     init {
         require(database.isNotBlank() && username.isNotBlank() && host.isNotBlank())
-        require(listOfNotNull(host, database, username, password, caFile, nativeLibraryPath, nativePluginDirectory, sessionTimeZone).none { '\u0000' in it })
+        require(listOfNotNull(host, database, username, password, caFile, sessionTimeZone).none { '\u0000' in it })
         require(port in 1 .. 65535)
         require(maxConnections > 0 && maxRows > 0 && maxResultBytes > 0)
         require(listOf(acquireTimeout, connectTimeout, commandTimeout, idleTimeout, maxLifetime).all { it.isFinite() && it.isPositive() })

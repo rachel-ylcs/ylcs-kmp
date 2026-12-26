@@ -14,17 +14,31 @@ rachel {
         harmonyTarget = true
         webNodeJs = true
 
+        interop {
+            ios {
+                sources("src/nativeMain/cpp")
+            }
+            harmony {
+                sources("src/nativeMain/cpp")
+            }
+        }
+
         sources {
             commonMain {
                 lib(libs.kotlinx.coroutines)
             }
+
             commonTest {
-                lib(libs.test, libs.kotlinx.coroutines.test)
+                lib(
+                    libs.test,
+                    libs.kotlinx.coroutines.test
+                )
             }
 
             jvmMain(commonMain) {
                 lib(libs.mariadb.jdbc)
             }
+
             androidMain(jvmMain)
             desktopMain(jvmMain)
 

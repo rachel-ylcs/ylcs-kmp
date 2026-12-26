@@ -16,10 +16,17 @@ rachel {
 
         sources {
             commonMain {
-                lib(libs.ktor.network, libs.kotlinx.coroutines)
+                lib(
+                    libs.ktor.network,
+                    libs.kotlinx.coroutines
+                )
             }
+
             commonTest {
-                lib(libs.test, libs.kotlinx.coroutines.test)
+                lib(
+                    libs.test,
+                    libs.kotlinx.coroutines.test
+                )
             }
 
             val nonWindowsMain by create(commonMain)

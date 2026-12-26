@@ -19,8 +19,6 @@ class MysqlWindowsTest {
             username = checkNotNull(getenv("RACHEL_MYSQL_TEST_USER")?.toKString()),
             password = getenv("RACHEL_MYSQL_TEST_PASSWORD")?.toKString().orEmpty(),
             tls = MysqlTlsMode.REQUIRED,
-            nativeLibraryPath = getenv("RACHEL_MYSQL_TEST_LIBRARY")?.toKString(),
-            nativePluginDirectory = getenv("RACHEL_MYSQL_TEST_PLUGINS")?.toKString(),
         ), localWrites = getenv("RACHEL_MYSQL_TEST_LOCAL_WRITES")?.toKString() == "1")
         println("MySQL fixture verified")
     }
@@ -36,8 +34,6 @@ class MysqlWindowsTest {
             username = "mysql_fixture",
             password = checkNotNull(getenv("RACHEL_MYSQL_PROBE_PASSWORD")?.toKString()),
             tls = MysqlTlsMode.DISABLED,
-            nativeLibraryPath = getenv("RACHEL_MYSQL_PROBE_LIBRARY")?.toKString(),
-            nativePluginDirectory = getenv("RACHEL_MYSQL_PROBE_PLUGINS")?.toKString(),
             maxConnections = 1,
         ))
         try {

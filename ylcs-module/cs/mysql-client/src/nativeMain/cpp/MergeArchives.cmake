@@ -1,0 +1,1 @@
+execute_process(COMMAND "${AR}" -M INPUT_FILE "${MRI}" COMMAND_ERROR_IS_FATAL ANY)
