@@ -181,7 +181,7 @@ when (val result = loadProfile()) {
 
 | 源码 | 能力 |
 | --- | --- |
-| `runtime` 的 `DependencyAnalyzer` | 拓扑排序、传递依赖、未知依赖与依赖环检查 |
+| `foundation:structure:dependency-graph` 的 `DependencyAnalyzer` 和 `DependencyGraph` | 拓扑排序、正反向与传递依赖查询、未知依赖与依赖环检查 |
 | `extension/EnumEx.kt` | 枚举查找、默认值与集合操作 |
 | `extension/DateEx.kt` | 时间与格式辅助 |
 | `extension/Lazy.kt`、`Reference.kt` | 延迟引用与属性委托 |

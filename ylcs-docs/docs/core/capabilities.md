@@ -21,6 +21,12 @@ description: foundation 模块提供的上下文、文件、网络、启动、�
 | `text/semver` | SemVer 2.0 与版本范围 | `love.yinlin.foundation.text.semver` |
 | `structure/priority-queue` | 普通优先队列 | `love.yinlin.foundation.structure.priorityqueue` |
 | `structure/union-find` | 并查集 | `love.yinlin.foundation.structure.unionfind` |
+| `structure/ring-buffer` | 定长环形缓冲区，保留最新元素 | `love.yinlin.foundation.structure.ringbuffer` |
+| `structure/lru-map` | 按访问顺序维护的映射，支持主动淘汰 | `love.yinlin.foundation.structure.lrumap` |
+| `structure/multi-map` | 每个键对应一组唯一值的映射 | `love.yinlin.foundation.structure.multimap` |
+| `structure/bit-set` | 非负整数的位集合 | `love.yinlin.foundation.structure.bitset` |
+| `structure/bloom-filter` | 64 位键的概率成员查询 | `love.yinlin.foundation.structure.bloomfilter` |
+| `structure/dependency-graph` | 拓扑排序、正反向依赖和传递查询 | `love.yinlin.foundation.structure.dependencygraph` |
 | `parser/xml` | 拉式 XML 读取、属性与命名空间 | `love.yinlin.foundation.parser.xml` |
 | `parser/svg` | SVG 解析与共享矢量模型 | `love.yinlin.foundation.parser.svg` |
 | `parser/arguments` | 命令行参数 | `love.yinlin.foundation.parser.arguments` |

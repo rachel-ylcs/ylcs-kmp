@@ -115,7 +115,7 @@ repository {
                     module("facade", "fts", "diff", "semver")
                 }
                 module("structure") {
-                    module("priority-queue", "union-find")
+                    module("priority-queue", "union-find", "ring-buffer", "lru-map", "multi-map", "bit-set", "bloom-filter", "dependency-graph")
                 }
                 module("parser") {
                     module("arguments", "lrc", "markdown", "toml", "yaml", "csv", "ini", "properties", "xml", "svg")

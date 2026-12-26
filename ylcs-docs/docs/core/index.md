@@ -40,7 +40,7 @@ cs/*                       →  core、foundation
 | 应用级服务编排 | `foundation:startup` |
 | 压缩、摘要、检索 | `foundation:compression`、`cryptography`、`text/fts` |
 | 文本差异与语义版本 | `foundation:text/diff`、`semver` |
-| 优先队列与并查集 | `foundation:structure/priority-queue`、`union-find` |
+| 容器、位集合、概率成员查询与依赖图 | `foundation:structure` 下的各子模块 |
 | TOML、YAML、Markdown、LRC、XML、SVG | `foundation:parser/*` |
 | Compose 状态委托 | `compose/core` |
 | 窗口焦点与生命周期 | `compose/core` 的 window API |
