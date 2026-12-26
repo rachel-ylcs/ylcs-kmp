@@ -4,6 +4,8 @@ plugins {
     install(
         libs.plugins.rachel,
         libs.plugins.kotlinMultiplatform,
+        libs.plugins.composeMultiplatform,
+        libs.plugins.composeCompiler,
         libs.plugins.androidLibrary,
         libs.plugins.mavenPublish,
         libs.plugins.dokka,
