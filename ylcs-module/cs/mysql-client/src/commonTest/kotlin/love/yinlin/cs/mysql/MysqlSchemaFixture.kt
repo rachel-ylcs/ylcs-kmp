@@ -162,4 +162,13 @@ private suspend fun MysqlExecutor.verifyTypedQueries() {
         query<TypedFixtureRow>("SELECT mysql_fixture_missing_column FROM test")
     }
     check(queryOne<TypedFixtureRow>(single, [19]) == TypedFixtureRow(19, null))
+
+    check(queryJson(multiple).toList() == query<JsonObject>(multiple))
+    check(queryJson(empty).isEmpty())
+    check(queryOneJson(single, [7]) == JsonObject(mapOf("n" to JsonPrimitive(7), "label" to JsonNull)))
+    assertFailsWith<MysqlException.EmptyResult> { queryOneJson(empty) }
+    assertFailsWith<MysqlException.RowCount> { queryOneJson(multiple) }
+    check(queryJsonNull("SELECT mysql_fixture_missing_column FROM test").isEmpty())
+    check(queryOneJsonNull(empty) == null)
+    check(queryOneJsonNull(multiple) == null)
 }

@@ -5,6 +5,8 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import love.yinlin.platform.Platform
+import love.yinlin.platform.platform
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -25,7 +27,7 @@ class MysqlParametersTest {
         val args: MysqlParameters = [1, 2.0, "abc", null, bytes, ULong.MAX_VALUE, true, '茶', 1.25f]
         val expected: List<MysqlParameter> = [
             MysqlParameter.Signed(1),
-            MysqlParameter.Floating(2.0),
+            if (platform == Platform.WebJs) MysqlParameter.Signed(2) else MysqlParameter.Floating(2.0),
             MysqlParameter.Text("abc".encodeToByteArray()),
             MysqlParameter.Null,
             MysqlParameter.Binary(bytes),
@@ -33,6 +35,19 @@ class MysqlParametersTest {
             MysqlParameter.Signed(1),
             MysqlParameter.Text("茶".encodeToByteArray()),
             MysqlParameter.Floating(1.25),
+        ]
+        assertEquals(expected, args.parameters)
+    }
+
+    @Test
+    fun preservesNumericRangeAndPrecision() {
+        val args: MysqlParameters = [Int.MAX_VALUE, 2147483648.0, Long.MAX_VALUE, -0.0, Double.POSITIVE_INFINITY]
+        val expected: List<MysqlParameter> = [
+            MysqlParameter.Signed(Int.MAX_VALUE.toLong()),
+            MysqlParameter.Floating(2147483648.0),
+            MysqlParameter.Signed(Long.MAX_VALUE),
+            MysqlParameter.Floating(-0.0),
+            MysqlParameter.Floating(Double.POSITIVE_INFINITY),
         ]
         assertEquals(expected, args.parameters)
     }

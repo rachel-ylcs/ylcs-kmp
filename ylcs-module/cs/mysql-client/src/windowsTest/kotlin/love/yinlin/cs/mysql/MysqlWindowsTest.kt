@@ -34,7 +34,7 @@ class MysqlWindowsTest {
 
     @Test
     fun readsServiceConfig() {
-        val config = """{"name":"rachel_test","timezone":"+0830","maxPoolSize":4,"idleTimeout":1234,"maxLifetime":5678}"""
+        val config = """{"name":"rachel_test","timezone":"+0830","maxPoolSize":4,"idleTimeout":"PT1.234S","maxLifetime":"PT5.678S"}"""
             .parseJsonValue<MysqlConfig>()
         assertEquals("rachel_test", config.name)
         assertEquals("+08:30", config.timezone?.id)
@@ -47,8 +47,8 @@ class MysqlWindowsTest {
         assertEquals(JsonPrimitive("rachel_copy"), encoded["name"])
         assertEquals(JsonPrimitive("+08:30"), encoded["timezone"])
         assertEquals(JsonPrimitive(8), encoded["maxPoolSize"])
-        assertEquals(JsonPrimitive(1234), encoded["idleTimeout"])
-        assertEquals(JsonPrimitive(5678), encoded["maxLifetime"])
+        assertEquals(JsonPrimitive("PT1.234S"), encoded["idleTimeout"])
+        assertEquals(JsonPrimitive("PT5.678S"), encoded["maxLifetime"])
         assertEquals(copy, encoded.to<MysqlConfig>())
         assertEquals(MysqlConfig(), "{}".parseJsonValue<MysqlConfig>())
         assertEquals(TimeZone.UTC, """{"timezone":"UTC"}""".parseJsonValue<MysqlConfig>().timezone)
