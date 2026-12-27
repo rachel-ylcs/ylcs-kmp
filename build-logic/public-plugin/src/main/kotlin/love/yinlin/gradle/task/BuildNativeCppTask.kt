@@ -14,7 +14,10 @@ import org.gradle.api.tasks.*
 import org.gradle.process.ExecOperations
 import org.gradle.work.DisableCachingByDefault
 import org.jetbrains.kotlin.konan.target.HostManager
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.security.MessageDigest
+import java.util.HexFormat
 import java.util.Properties
 import javax.inject.Inject
 
@@ -56,6 +59,9 @@ abstract class BuildNativeCppTask : DefaultTask() {
     @get:LocalState
     abstract val cmakeBuildDirectory: DirectoryProperty
 
+    @get:LocalState
+    abstract val shortCmakeBuildDirectory: DirectoryProperty
+
     @get:Input
     abstract val cmakeOptions: ListProperty<Pair<String, String>>
 
@@ -79,6 +85,9 @@ abstract class BuildNativeCppTask : DefaultTask() {
         group = "native build"
         cmakeOptions.convention(emptyList())
         compilerHost.convention(HostManager.host.name)
+        val taskDigest = MessageDigest.getInstance("SHA-256").digest(path.encodeToByteArray())
+        val taskDirectory = HexFormat.of().formatHex(taskDigest, 0, 8)
+        shortCmakeBuildDirectory.convention(project.rootProject.layout.buildDirectory.dir("cmake/$taskDirectory"))
         val defaults = project.buildDefaults.native
         parallelism.convention(defaults.parallelism.coerceAtMost(Runtime.getRuntime().availableProcessors().coerceAtLeast(1)))
         cmakeExecutable.convention(defaults.cmakeExecutable)
@@ -113,14 +122,47 @@ abstract class BuildNativeCppTask : DefaultTask() {
             ?: error("Prepare the OpenHarmony Native SDK first")
     )
 
+    private fun configureCmake(executable: String, build: File, initialCache: File, options: List<String>, environment: Map<String, String>, retryOnLongObjectPath: Boolean): Boolean {
+        // A subproject can enable C++ even when the top-level CMake project only enables C.
+        // Preload optional defaults while keeping explicit module arguments on the command line.
+        val [defaults, configureOptions] = options.partition {
+            it.startsWith("-DCMAKE_CXX_COMPILER") || it.startsWith("-DRACHEL_NATIVE_TARGET=")
+        }
+        initialCache.writeText(defaults.joinToString("\n", postfix = "\n") { option ->
+            val key = option.removePrefix("-D").substringBefore('=')
+            val value = option.substringAfter('=').replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$")
+            val type = if (key == "CMAKE_CXX_COMPILER") "FILEPATH" else "STRING"
+            "set($key \"$value\" CACHE $type \"\" FORCE)"
+        })
+        val source = inputDir.get().asFile
+        val moduleOptions = cmakeOptions.get().map { [key, value] -> "-D$key=$value" }
+        val configure = mutableListOf(executable, "-C", initialCache.path, "-S", source.path, "-B", build.path)
+        configure += configureOptions + moduleOptions
+        if (cmakeCacheNeedsReset(build, source, executable, options + moduleOptions)) configure += "--fresh"
+
+        val stderr = ByteArrayOutputStream()
+        val result = execOperations.exec {
+            commandLine(configure)
+            environment(environment)
+            errorOutput = stderr
+            isIgnoreExitValue = true
+        }
+        val diagnostics = stderr.toString(Charsets.UTF_8)
+        val retry = retryOnLongObjectPath && result.exitValue == 0 && objectPathWarning.containsMatchIn(diagnostics)
+        val remaining = if (retry) objectPathWarning.replace(diagnostics, "") else diagnostics
+        if (remaining.isNotBlank()) logger.warn(remaining.trimEnd())
+        result.assertNormalExitValue()
+        return !retry
+    }
+
     @TaskAction
     fun buildNative() {
         val target = nativeTarget.get()
         val work = cmakeBuildDirectory.get().asFile.apply { mkdirs() }
         val output = libraryDirectory.get().asFile.apply { mkdirs() }
         val properties = readCompilerProperties()
-        val cmake = work.resolve("cmake-${properties.getProperty("compilerVersion")}")
-        val options = mutableListOf("-S", inputDir.get().asFile.path, "-B", cmake.path, "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release",
+        val cmakeDirectoryName = "cmake-${properties.getProperty("compilerVersion")}"
+        val options = mutableListOf("-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release",
             "-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=${output.invariantSeparatorsPath}", "-DCMAKE_POSITION_INDEPENDENT_CODE=ON", "-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY", "-DRACHEL_NATIVE_TARGET=$target")
         ninjaExecutable.orNull?.let { options += "-DCMAKE_MAKE_PROGRAM=${File(it).invariantSeparatorsPath}" }
         val environment = mutableMapOf<String, String>()
@@ -169,27 +211,22 @@ abstract class BuildNativeCppTask : DefaultTask() {
             options += listOf("-DCMAKE_SYSTEM_NAME=iOS", "-DCMAKE_OSX_SYSROOT=$sdk", "-DCMAKE_OSX_ARCHITECTURES=arm64")
         }
         else throw GradleException("Unsupported Native C++ target: $target")
-        // A subproject can enable C++ even when the top-level CMake project only enables C.
-        // Preload optional defaults while keeping explicit module arguments on the command line.
-        val [defaults, configureOptions] = options.partition {
-            it.startsWith("-DCMAKE_CXX_COMPILER") || it.startsWith("-DRACHEL_NATIVE_TARGET=")
-        }
-        val moduleOptions = cmakeOptions.get().map { [key, value] -> "-D$key=$value" }
+        val regularBuild = work.resolve(cmakeDirectoryName)
+        val shortBuild = shortCmakeBuildDirectory.get().asFile.resolve(cmakeDirectoryName)
+        val hasShorterPath = shortBuild.absolutePath.length < regularBuild.absolutePath.length
+        // An existing fallback cache means CMake already diagnosed this task's regular path.
+        var build = if (hasShorterPath && shortBuild.resolve("CMakeCache.txt").isFile) shortBuild else regularBuild
         val initialCache = work.resolve("native-defaults.cmake")
-        initialCache.writeText(defaults.joinToString("\n", postfix = "\n") { option ->
-            val key = option.removePrefix("-D").substringBefore('=')
-            val value = option.substringAfter('=').replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$")
-            val type = if (key == "CMAKE_CXX_COMPILER") "FILEPATH" else "STRING"
-            "set($key \"$value\" CACHE $type \"\" FORCE)"
-        })
-        val reset = cmakeCacheNeedsReset(cmake, inputDir.get().asFile, executable, options + moduleOptions)
-        val configure = buildList {
-            addAll([executable, "-C", initialCache.path])
-            addAll(configureOptions)
-            addAll(moduleOptions)
+        if (!configureCmake(executable, build, initialCache, options, environment, retryOnLongObjectPath = hasShorterPath && build == regularBuild)) {
+            logger.lifecycle("CMake object paths exceed the limit. Retrying in ${shortBuild.path}")
+            build = shortBuild
+            configureCmake(executable, build, initialCache, options, environment, retryOnLongObjectPath = false)
         }
-        execute(if (reset) configure + "--fresh" else configure, environment)
-        execute([executable, "--build", cmake.path, "--config", "Release", "--parallel", parallelism.get().toString()], environment)
+        execute([executable, "--build", build.path, "--config", "Release", "--parallel", parallelism.get().toString()], environment)
         check(output.walkTopDown().any { it.isFile && (it.extension == "a" || it.extension == "lib") }) { "CMake did not produce a static archive in $output" }
+    }
+
+    private companion object {
+        val objectPathWarning = Regex("""(?ms)^CMake Warning[^\r\n]*:\R[ \t]+The object file directory\b.*?(?=^\S|\z)""")
     }
 }
