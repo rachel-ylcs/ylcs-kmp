@@ -78,7 +78,8 @@ class MysqlWindowsTest {
     @Test
     fun reusesPreparedStatementsAndEvictsTheLeastRecentlyUsed() = runBlocking {
         if (getenv("RACHEL_MYSQL_CACHE_TEST")?.toKString() != "1") return@runBlocking
-        val client = MysqlClient.connect(MysqlConfig(
+        val client = MysqlClient()
+        client.open(MysqlConfig(
             name = "rachel",
             host = "127.0.0.1",
             port = 13316,
@@ -91,17 +92,17 @@ class MysqlWindowsTest {
             client.transaction(readOnly = true) {
                 val status = "SHOW SESSION STATUS LIKE 'Com_stmt_prepare'"
                 val sql = "SELECT CAST(? AS SIGNED) AS cache_target FROM rachel.test LIMIT 1"
-                val before = throwQuerySQLSingle(status)["Value"].String.toLong()
-                repeat(8) { assertEquals(it.toString(), throwQuerySQLSingle(sql, it)["cache_target"].String) }
-                val after = throwQuerySQLSingle(status)["Value"].String.toLong()
+                val before = queryOne<JsonObject>(status)["Value"].String.toLong()
+                repeat(8) { assertEquals(it.toString(), queryOne<JsonObject>(sql, [it])["cache_target"].String) }
+                val after = queryOne<JsonObject>(status)["Value"].String.toLong()
                 assertEquals(1L, after - before)
 
                 repeat(32) { index ->
-                    throwQuerySQLSingle("SELECT CAST(? AS SIGNED) AS cache_entry_$index FROM rachel.test LIMIT 1", index)
+                    queryOne<JsonObject>("SELECT CAST(? AS SIGNED) AS cache_entry_$index FROM rachel.test LIMIT 1", [index])
                 }
-                val beforeReprepare = throwQuerySQLSingle(status)["Value"].String.toLong()
-                assertEquals("42", throwQuerySQLSingle(sql, 42)["cache_target"].String)
-                val afterReprepare = throwQuerySQLSingle(status)["Value"].String.toLong()
+                val beforeReprepare = queryOne<JsonObject>(status)["Value"].String.toLong()
+                assertEquals("42", queryOne<JsonObject>(sql, [42])["cache_target"].String)
+                val afterReprepare = queryOne<JsonObject>(status)["Value"].String.toLong()
                 assertEquals(1L, afterReprepare - beforeReprepare)
             }
         } finally {
@@ -112,29 +113,30 @@ class MysqlWindowsTest {
 }
 
 private suspend fun verifyResultBufferReuse(options: MysqlConfig) {
-    val client = MysqlClient.connect(options)
+    val client = MysqlClient()
+    client.open(options)
     try {
         val table = "mysql_client_buffer_fixture"
         val query = "SELECT * FROM $table"
         val label = "茶".repeat(600) + '\u0000'
         val shortBytes = ByteArray(2048) { it.toByte() }
         val longBytes = ByteArray(5000) { (it * 3).toByte() }
-        client.updateSQL("CREATE TEMPORARY TABLE $table (label TEXT, payload BLOB)")
-        client.throwExecuteSQL("INSERT INTO $table VALUES (?, ?)", label, shortBytes)
-        val first = client.throwQuerySQLSingle(query)
+        client.execute("CREATE TEMPORARY TABLE $table (label TEXT, payload BLOB)")
+        client.executeAffect("INSERT INTO $table VALUES (?, ?)", [label, shortBytes])
+        val first = client.queryOne<JsonObject>(query)
         check(first["label"] == JsonPrimitive(label) && first.getValue("payload").to(ByteArraySerializer).contentEquals(shortBytes))
 
         val widths: List<Int> = [40, 70]
         for (width in widths) {
             val columns = (0 ..< width).joinToString { "$it AS c$it" }
-            val row = client.throwQuerySQLSingle("SELECT $columns")
+            val row = client.queryOne<JsonObject>("SELECT $columns")
             check(row.size == width && row["c${width - 1}"] == JsonPrimitive(width - 1))
         }
-        check(client.throwQuerySQLSingle("SELECT NULL AS missing")["missing"] == JsonNull)
+        check(client.queryOne<JsonObject>("SELECT NULL AS missing")["missing"] == JsonNull)
 
-        client.throwExecuteSQL("UPDATE $table SET label = ?, payload = ?", "17", longBytes)
-        client.updateSQL("ALTER TABLE $table MODIFY COLUMN label INT NOT NULL")
-        val second = client.throwQuerySQLSingle(query)
+        client.executeAffect("UPDATE $table SET label = ?, payload = ?", ["17", longBytes])
+        client.execute("ALTER TABLE $table MODIFY COLUMN label INT NOT NULL")
+        val second = client.queryOne<JsonObject>(query)
         check(second.size == 2 && second["label"] == JsonPrimitive(17))
         check(second.getValue("payload").to(ByteArraySerializer).contentEquals(longBytes))
         check(first["label"] == JsonPrimitive(label) && first.getValue("payload").to(ByteArraySerializer).contentEquals(shortBytes))
@@ -142,7 +144,7 @@ private suspend fun verifyResultBufferReuse(options: MysqlConfig) {
         val sizes: List<Int> = [0, 1, 256, 257, 4096, 4097]
         for (size in sizes) {
             val expected = ByteArray(size) { (it * 3 - 1).toByte() }
-            val payload = client.throwQuerySQLSingle("SELECT CAST(? AS BINARY) AS payload", expected).getValue("payload")
+            val payload = client.queryOne<JsonObject>("SELECT CAST(? AS BINARY) AS payload", [expected]).getValue("payload")
             check(payload.String == ByteArraySerializer.encode(expected))
         }
     } finally {

@@ -1,9 +1,8 @@
 package love.yinlin.cs.mysql
 
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
+import org.intellij.lang.annotations.Language
 import java.sql.Connection
 import java.sql.PreparedStatement
 import java.sql.ResultSet
@@ -12,66 +11,69 @@ import java.sql.Statement
 import java.sql.Types
 import java.util.Properties
 
-internal actual val mysqlIoDispatcher get() = Dispatchers.IO
+internal actual class MysqlDriver private constructor(private val handle: Connection, private val options: MysqlConfig) {
+    actual constructor(options: MysqlConfig) : this(connect(options), options) {
+        try {
+            options.sessionTimeZoneOffset?.let { run("SET time_zone = ?", [MysqlParameter.Text(it.encodeToByteArray())], MysqlResultMode.EXECUTION) }
+        }
+        catch (error: Throwable) {
+            handle.close()
+            throw error
+        }
+    }
 
-internal actual suspend fun openMysqlConnection(options: MysqlConfig): MysqlDriverConnection = withContext(mysqlIoDispatcher) {
-    val host = options.host.removeSurrounding("[", "]")
-    require(host.matches(Regex("[A-Za-z0-9_.:%-]+"))) { "Invalid MySQL host" }
-    val authority = if (':' in host) "[$host]" else host
-    val database = buildString {
-        val hex = "0123456789ABCDEF"
-        for (item in options.name.encodeToByteArray()) {
-            val value = item.toInt() and 255
-            val char = value.toChar()
-            if (value < 128 && (char.isLetterOrDigit() || char in "-._~")) append(char)
-            else {
-                append('%')
-                append(hex[value ushr 4])
-                append(hex[value and 15])
+    private companion object {
+        fun connect(options: MysqlConfig): Connection {
+            val host = options.host.removeSurrounding("[", "]")
+            require(host.matches(Regex("[A-Za-z0-9_.:%-]+"))) { "Invalid MySQL host" }
+            val authority = if (':' in host) "[$host]" else host
+            val database = buildString {
+                val hex = "0123456789ABCDEF"
+                for (item in options.name.encodeToByteArray()) {
+                    val value = item.toInt() and 255
+                    val char = value.toChar()
+                    if (value < 128 && (char.isLetterOrDigit() || char in "-._~")) append(char)
+                    else {
+                        append('%')
+                        append(hex[value ushr 4])
+                        append(hex[value and 15])
+                    }
+                }
+            }
+            val properties = Properties().apply {
+                setProperty("user", options.username)
+                setProperty("password", options.password)
+                setProperty("useServerPrepStmts", "true")
+                setProperty("allowLocalInfile", "false")
+                setProperty("connectTimeout", options.connectTimeout.inWholeMilliseconds.coerceIn(1, Int.MAX_VALUE.toLong()).toString())
+                setProperty("socketTimeout", options.commandTimeout.inWholeMilliseconds.coerceIn(1, Int.MAX_VALUE.toLong()).toString())
+                setProperty("sslMode", when (options.tls) {
+                    MysqlTLSMode.VERIFY_IDENTITY -> "verify-full"
+                    MysqlTLSMode.REQUIRED -> "trust"
+                    MysqlTLSMode.DISABLED -> "disable"
+                })
+                options.caFile?.let { setProperty("serverSslCert", it) }
+            }
+            return try {
+                org.mariadb.jdbc.Driver().connect("jdbc:mariadb://$authority:${options.port}/$database", properties)
+                    ?: throw MysqlException.Connection("MariaDB JDBC rejected the MySQL connection URL")
+            }
+            catch (error: SQLException) {
+                throw MysqlException.Connection("MySQL connection setup failed (code ${error.errorCode}, SQLSTATE ${error.sqlState})", error, error.errorCode, error.sqlState)
             }
         }
     }
-    val properties = Properties().apply {
-        setProperty("user", options.username)
-        setProperty("password", options.password)
-        setProperty("useServerPrepStmts", "true")
-        setProperty("allowLocalInfile", "false")
-        setProperty("connectTimeout", options.connectTimeout.inWholeMilliseconds.coerceIn(1, Int.MAX_VALUE.toLong()).toString())
-        setProperty("socketTimeout", options.commandTimeout.inWholeMilliseconds.coerceIn(1, Int.MAX_VALUE.toLong()).toString())
-        setProperty("sslMode", when (options.tls) {
-            MysqlTLSMode.VERIFY_IDENTITY -> "verify-full"
-            MysqlTLSMode.REQUIRED -> "trust"
-            MysqlTLSMode.DISABLED -> "disable"
-        })
-        options.caFile?.let { setProperty("serverSslCert", it) }
-    }
-    val handle = try {
-        org.mariadb.jdbc.Driver().connect("jdbc:mariadb://$authority:${options.port}/$database", properties)
-            ?: throw MysqlConnectionException("MariaDB JDBC rejected the MySQL connection URL")
-    } catch (error: SQLException) {
-        throw MysqlConnectionException("MySQL connection setup failed (code ${error.errorCode}, SQLSTATE ${error.sqlState})", error, error.errorCode, error.sqlState)
-    }
-    try {
-        val connection = JdbcMysqlConnection(handle, options)
-        options.sessionTimeZoneOffset?.let { connection.run("SET time_zone = ?", [MysqlParameter.Text(it.encodeToByteArray())], MysqlResultMode.EXECUTION) }
-        connection
-    } catch (error: Throwable) {
-        handle.close()
-        throw error
-    }
-}
 
-private class JdbcMysqlConnection(private val handle: Connection, private val options: MysqlConfig) : MysqlDriverConnection {
-    override fun command(sql: String): MysqlExecutionResult = jdbc {
+    actual fun command(@Language("SQL") sql: String): MysqlExecutionResult = jdbc {
         require(sql.isNotBlank() && '\u0000' !in sql)
         handle.createStatement().use { statement ->
             statement.queryTimeout = options.commandTimeout.mysqlSeconds()
-            if (statement.execute(sql, Statement.RETURN_GENERATED_KEYS)) throw MysqlException("MySQL statement produced a result set")
+            if (statement.execute(sql, Statement.RETURN_GENERATED_KEYS)) throw MysqlException.Driver("MySQL statement produced a result set")
             statement.execution().also { statement.checkSingleResult() }
         }
     }
 
-    override fun run(sql: String, parameters: List<MysqlParameter>, mode: MysqlResultMode): MysqlResponse {
+    actual fun run(@Language("SQL") sql: String, parameters: List<MysqlParameter>, mode: MysqlResultMode): MysqlResponse {
         require(sql.isNotBlank() && '\u0000' !in sql)
         return jdbc {
             handle.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS).use { statement ->
@@ -93,7 +95,7 @@ private class JdbcMysqlConnection(private val handle: Connection, private val op
     }
 
     private fun Statement.checkSingleResult() {
-        if (moreResults || updateCount != -1) throw MysqlException("Multiple MySQL result sets are unsupported")
+        if (moreResults || updateCount != -1) throw MysqlException.Driver("Multiple MySQL result sets are unsupported")
     }
 
     private inline fun <T> jdbc(block: () -> T): T {
@@ -102,13 +104,17 @@ private class JdbcMysqlConnection(private val handle: Connection, private val op
         } catch (error: SQLException) {
             val state = error.sqlState
             if (state?.startsWith("08") == true || error.errorCode in 2000 .. 2999 || error.errorCode == 0) {
-                throw MysqlConnectionException("MySQL JDBC statement failed (code ${error.errorCode}, SQLSTATE $state)", error, error.errorCode, state)
+                throw MysqlException.Connection("MySQL JDBC statement failed (code ${error.errorCode}, SQLSTATE $state)", error, error.errorCode, state)
             }
-            throw MysqlServerException(error.errorCode, state, error.message ?: "MySQL statement failed", error)
+            throw MysqlException.Server(error.errorCode, state, error.message ?: "MySQL statement failed", error)
         }
     }
 
-    override fun close() = handle.close()
+    actual fun executeStatement(@Language("SQL") sql: String, parameters: List<MysqlParameter>, mode: MysqlResultMode): MysqlResponse =
+        if (mode == MysqlResultMode.EXECUTION && parameters.isEmpty()) MysqlResponse.Execution(command(sql))
+        else run(sql, parameters, mode)
+
+    actual fun close() = handle.close()
 
     private fun PreparedStatement.bind(index: Int, parameter: MysqlParameter) {
         when (parameter) {
@@ -143,19 +149,19 @@ private class JdbcMysqlConnection(private val handle: Connection, private val op
                 MysqlColumnKind.BIT, MysqlColumnKind.BYTES -> {
                     val bytes = result.getBytes(i) ?: return@readMysqlRows JsonNull
                     remaining -= bytes.size
-                    if (remaining < 0) throw MysqlResultLimitException()
+                    if (remaining < 0) throw MysqlException.ResultLimit()
                     return@readMysqlRows if (kind == MysqlColumnKind.BIT) mysqlJsonBoolean(bytes.any { it != 0.toByte() })
                     else mysqlJsonBytes(bytes)
                 }
                 MysqlColumnKind.TEXT -> {
                     val text = result.getString(i) ?: return@readMysqlRows JsonNull
                     remaining -= text.mysqlUtf8Size()
-                    if (remaining < 0) throw MysqlResultLimitException()
+                    if (remaining < 0) throw MysqlException.ResultLimit()
                     return@readMysqlRows column.textToJson(text)
                 }
             }
             if (scalar !== JsonNull) remaining -= if (kind == MysqlColumnKind.BOOLEAN) 1 else scalar.content.length
-            if (remaining < 0) throw MysqlResultLimitException()
+            if (remaining < 0) throw MysqlException.ResultLimit()
             scalar
         }
     }

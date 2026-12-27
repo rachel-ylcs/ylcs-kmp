@@ -1,51 +1,20 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
-
+@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.cs.mysql
 
 import kotlinx.cinterop.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
-import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
 import love.yinlin.cs.mysql.connector.*
+import love.yinlin.exception.throwSuppressed
+import org.intellij.lang.annotations.Language
 import platform.posix.memcpy
 
-internal actual val mysqlIoDispatcher get() = Dispatchers.IO
-
 private val mysqlInitialized by lazy<Unit> {
-    if (cm_initialize() != 0) throw MysqlDriverException("Could not initialize the bundled MariaDB Connector/C")
-}
-
-internal actual suspend fun openMysqlConnection(options: MysqlConfig): MysqlDriverConnection = withContext(mysqlIoDispatcher) {
-    mysqlInitialized
-    onMysqlThread {
-        val handle = cm_init() ?: throw MysqlConnectionException("Could not allocate a MySQL connection")
-        try {
-            val tls = when (options.tls) {
-                MysqlTLSMode.DISABLED -> 0
-                MysqlTLSMode.REQUIRED -> 1
-                MysqlTLSMode.VERIFY_IDENTITY -> 2
-            }
-            if (cm_configure(handle, options.connectTimeout.mysqlSeconds().toUInt(), options.commandTimeout.mysqlSeconds().toUInt(), tls, options.caFile) != 0 ||
-                cm_connect(handle, options.host, options.port.toUInt(), options.username, options.password, options.name) != 0) {
-                val state = cm_state(handle)?.toKString()
-                val code = cm_errno(handle).toInt()
-                throw MysqlConnectionException("MySQL connection setup failed (code $code, SQLSTATE $state)", nativeCode = code, sqlState = state)
-            }
-            if (tls != 0 && cm_tls_active(handle) == 0) throw MysqlConnectionException("MySQL server did not negotiate TLS")
-            val connection = NativeMysqlConnection(handle, options)
-            options.sessionTimeZoneOffset?.let { connection.runStatement("SET time_zone = ?", [MysqlParameter.Text(it.encodeToByteArray())], MysqlResultMode.EXECUTION) }
-            connection
-        } catch (error: Throwable) {
-            cm_close(handle)
-            throw error
-        }
-    }
+    if (cm_initialize() != 0) throw MysqlException.Driver("Could not initialize the bundled MariaDB Connector/C")
 }
 
 private inline fun <T> onMysqlThread(block: () -> T): T {
-    if (cm_thread_begin() != 0) throw MysqlConnectionException("Could not initialize a MariaDB driver thread")
+    if (cm_thread_begin() != 0) throw MysqlException.Connection("Could not initialize a MariaDB driver thread")
     try {
         return block()
     } finally {
@@ -59,17 +28,52 @@ private const val HEX_DIGITS = "0123456789ABCDEF"
 private val hexByByte = IntArray(256) { (HEX_DIGITS[it shr 4].code shl 16) or HEX_DIGITS[it and 15].code }
 private val smallIntegers = Array(256) { JsonPrimitive(it) }
 
-private class NativeMysqlConnection(
+@OptIn(UnsafeNumber::class)
+internal actual class MysqlDriver private constructor(
     private val handle: COpaquePointer,
     private val options: MysqlConfig,
-) : MysqlDriverConnection {
+) {
+    actual constructor(options: MysqlConfig) : this(connect(options), options) {
+        throwSuppressed({
+            options.sessionTimeZoneOffset?.let { run("SET time_zone = ?", [MysqlParameter.Text(it.encodeToByteArray())], MysqlResultMode.EXECUTION) }
+        }) { close() }
+    }
+
+    private companion object {
+        fun connect(options: MysqlConfig): COpaquePointer {
+            mysqlInitialized
+            return onMysqlThread {
+                val handle = cm_init() ?: throw MysqlException.Connection("Could not allocate a MySQL connection")
+                try {
+                    val tls = when (options.tls) {
+                        MysqlTLSMode.DISABLED -> 0
+                        MysqlTLSMode.REQUIRED -> 1
+                        MysqlTLSMode.VERIFY_IDENTITY -> 2
+                    }
+                    if (cm_configure(handle, options.connectTimeout.mysqlSeconds().toUInt(), options.commandTimeout.mysqlSeconds().toUInt(), tls, options.caFile) != 0 ||
+                        cm_connect(handle, options.host, options.port.toUInt(), options.username, options.password, options.name) != 0) {
+                        val state = cm_state(handle)?.toKString()
+                        val code = cm_errno(handle).toInt()
+                        throw MysqlException.Connection("MySQL connection setup failed (code $code, SQLSTATE $state)", nativeCode = code, sqlState = state)
+                    }
+                    if (tls != 0 && cm_tls_active(handle) == 0) throw MysqlException.Connection("MySQL server did not negotiate TLS")
+                    handle
+                }
+                catch (error: Throwable) {
+                    cm_close(handle)
+                    throw error
+                }
+            }
+        }
+    }
+
     private class PreparedStatement(val handle: COpaquePointer, val parameterCount: ULong)
 
     private class ResultBuffers(val capacity: Int) {
-        val bind = cm_binds(capacity.toUInt()) ?: throw MysqlDriverException("Could not allocate MySQL result bindings")
-        val cells = cm_cells(capacity.toUInt()) ?: run {
+        val bind: cm_bind_handle = cm_binds(capacity.toUInt()) ?: throw MysqlException.Driver("Could not allocate MySQL result bindings")
+        val cells: cm_cell_handle = cm_cells(capacity.toUInt()) ?: run {
             cm_free(bind)
-            throw MysqlDriverException("Could not allocate MySQL result buffers")
+            throw MysqlException.Driver("Could not allocate MySQL result buffers")
         }
 
         fun close() {
@@ -84,20 +88,24 @@ private class NativeMysqlConnection(
     private var resultBytes: ByteArray? = null
     private var hexResultChars: CharArray? = null
 
-    override fun command(sql: String): MysqlExecutionResult = onMysqlThread {
+    actual fun command(@Language("SQL") sql: String): MysqlExecutionResult = onMysqlThread {
         require(sql.isNotBlank() && '\u0000' !in sql)
         val bytes = sql.encodeToByteArray()
         val status = bytes.usePinned { cm_command(handle, it.addressOf(0), bytes.size.convert()) }
         if (status != 0) fail(cm_errno(handle).toInt(), cm_state(handle)?.toKString(), cm_error(handle)?.toKString())
-        if (cm_command_columns(handle) != 0u) throw MysqlException("MySQL statement produced a result set")
-        if (cm_command_more(handle) != 0) throw MysqlException("Multiple MySQL result sets are unsupported")
+        if (cm_command_columns(handle) != 0u) throw MysqlException.Driver("MySQL statement produced a result set")
+        if (cm_command_more(handle) != 0) throw MysqlException.Driver("Multiple MySQL result sets are unsupported")
         execution(cm_command_affected(handle), cm_command_id(handle))
     }
 
-    override fun run(sql: String, parameters: List<MysqlParameter>, mode: MysqlResultMode): MysqlResponse =
+    actual fun run(@Language("SQL") sql: String, parameters: List<MysqlParameter>, mode: MysqlResultMode): MysqlResponse =
         onMysqlThread { runStatement(sql, parameters, mode) }
 
-    override fun close() = onMysqlThread {
+    actual fun executeStatement(@Language("SQL") sql: String, parameters: List<MysqlParameter>, mode: MysqlResultMode): MysqlResponse =
+        if (mode == MysqlResultMode.EXECUTION && parameters.isEmpty()) MysqlResponse.Execution(command(sql))
+        else run(sql, parameters, mode)
+
+    actual fun close() = onMysqlThread {
         cm_close(handle)
         for (statement in statements.values) cm_stmt_close(statement.handle)
         pendingStatement?.let { cm_stmt_close(it) }
@@ -109,7 +117,7 @@ private class NativeMysqlConnection(
         hexResultChars = null
     }
 
-    fun runStatement(sql: String, parameters: List<MysqlParameter>, mode: MysqlResultMode): MysqlResponse = memScoped {
+    private fun runStatement(@Language("SQL") sql: String, parameters: List<MysqlParameter>, mode: MysqlResultMode): MysqlResponse = memScoped {
         require(sql.isNotBlank() && '\u0000' !in sql)
         val prepared = statements.remove(sql) ?: prepare(sql)
         val statement = prepared.handle
@@ -118,7 +126,7 @@ private class NativeMysqlConnection(
         try {
             require(prepared.parameterCount == parameters.size.toULong()) { "MySQL parameter count mismatch" }
             if (parameters.isNotEmpty()) {
-                val bound = bindings ?: throw MysqlDriverException("Could not allocate MySQL parameter buffers")
+                val bound = bindings ?: throw MysqlException.Driver("Could not allocate MySQL parameter buffers")
                 parameters.forEachIndexed { index, parameter -> bind(bound, index.toUInt(), parameter) }
                 statement.check(cm_bind_parameters(statement, bound))
             }
@@ -130,7 +138,7 @@ private class NativeMysqlConnection(
             else fetch(statement, columns, mode)
             if (cm_more_results(statement) != 0) {
                 pendingStatement = statement
-                throw MysqlException("Multiple MySQL result sets are unsupported")
+                throw MysqlException.Driver("Multiple MySQL result sets are unsupported")
             }
             reusable = sql.length <= 16_384
             response
@@ -148,8 +156,8 @@ private class NativeMysqlConnection(
         }
     }
 
-    private fun prepare(sql: String): PreparedStatement {
-        val statement = cm_statement(handle) ?: throw MysqlConnectionException("Could not allocate a MySQL statement")
+    private fun prepare(@Language("SQL") sql: String): PreparedStatement {
+        val statement = cm_statement(handle) ?: throw MysqlException.Connection("Could not allocate a MySQL statement")
         try {
             val bytes = sql.encodeToByteArray()
             bytes.usePinned { statement.check(cm_prepare(statement, it.addressOf(0), bytes.size.convert())) }
@@ -160,7 +168,7 @@ private class NativeMysqlConnection(
         }
     }
 
-    private fun MemScope.bind(bindings: CPointer<cm_bind>, index: UInt, parameter: MysqlParameter) {
+    private fun MemScope.bind(bindings: cm_bind_handle, index: UInt, parameter: MysqlParameter) {
         when (parameter) {
             MysqlParameter.Null -> cm_bind_parameter(bindings, index, 6, null, 0.convert(), 0)
             is MysqlParameter.Text -> bindBytes(bindings, index, 254, parameter.bytes)
@@ -180,7 +188,7 @@ private class NativeMysqlConnection(
         }
     }
 
-    private fun MemScope.bindBytes(bindings: CPointer<cm_bind>, index: UInt, type: Int, bytes: ByteArray) {
+    private fun MemScope.bindBytes(bindings: cm_bind_handle, index: UInt, type: Int, bytes: ByteArray) {
         val value = allocArray<ByteVar>(maxOf(1, bytes.size))
         if (bytes.isNotEmpty()) bytes.usePinned { memcpy(value, it.addressOf(0), bytes.size.convert()) }
         cm_bind_parameter(bindings, index, type, value, bytes.size.convert(), 0)
@@ -203,12 +211,12 @@ private class NativeMysqlConnection(
         val cells = buffers.cells
         var pinnedBytes: Pinned<ByteArray>? = null
         try {
-            val metadata = cm_result_fields(statement) ?: throw MysqlException("MySQL result metadata is missing")
+            val metadata = cm_result_fields(statement) ?: throw MysqlException.Driver("MySQL result metadata is missing")
             var usesBytes = false
             var usesBinary = false
             val columns = List(count) { index ->
                 val i = index.toUInt()
-                val field = cm_column(metadata, i) ?: throw MysqlException("MySQL column metadata is missing")
+                val field = cm_column(metadata, i) ?: throw MysqlException.Driver("MySQL column metadata is missing")
                 val flags = cm_column_flags(field)
                 val type = nativeMysqlType(cm_column_type(field), cm_column_charset(field) == 63u, flags)
                 val column = MysqlColumn(
@@ -248,7 +256,7 @@ private class NativeMysqlConnection(
                 if (cm_null(cells, i) != 0) return@readMysqlRows JsonNull
                 val kind = column.kind
                 if (truncated && kind != MysqlColumnKind.TEXT && kind != MysqlColumnKind.BYTES && cm_cell_error(cells, i) != 0) {
-                    throw MysqlException("MySQL result column ${column.name} could not be read without truncation")
+                    throw MysqlException.Driver("MySQL result column ${column.name} could not be read without truncation")
                 }
                 val scalar = when (kind) {
                     MysqlColumnKind.BOOLEAN -> mysqlJsonBoolean(cm_integer(cells, i) != 0UL)
@@ -264,7 +272,7 @@ private class NativeMysqlConnection(
                     MysqlColumnKind.DOUBLE -> JsonPrimitive(cm_double(cells, i))
                     MysqlColumnKind.BIT, MysqlColumnKind.BYTES, MysqlColumnKind.TEXT -> {
                         val length = cm_size(cells, i).toULong()
-                        if (length > remaining.toULong() || length > Int.MAX_VALUE.toULong()) throw MysqlResultLimitException()
+                        if (length > remaining.toULong() || length > Int.MAX_VALUE.toULong()) throw MysqlException.ResultLimit()
                         val size = length.toInt()
                         remaining -= size
                         if (kind == MysqlColumnKind.BIT) return@readMysqlRows mysqlJsonBoolean(cm_bit(cells, i) != 0)
@@ -282,7 +290,7 @@ private class NativeMysqlConnection(
                     }
                 }
                 remaining -= if (kind == MysqlColumnKind.BOOLEAN) 1 else scalar.content.length
-                if (remaining < 0) throw MysqlResultLimitException()
+                if (remaining < 0) throw MysqlException.ResultLimit()
                 scalar
             }
         } finally {
@@ -298,15 +306,15 @@ private class NativeMysqlConnection(
     }
 
     private fun execution(affected: ULong, id: ULong): MysqlExecutionResult {
-        if (affected > Long.MAX_VALUE.toULong()) throw MysqlException("MySQL affected-row count is out of range")
+        if (affected > Long.MAX_VALUE.toULong()) throw MysqlException.Driver("MySQL affected-row count is out of range")
         return MysqlExecutionResult(affected.toLong(), id.takeUnless { it == 0UL })
     }
 
     private fun fail(code: Int, state: String?, message: String?): Nothing {
         if (code in 2000 .. 2999 || state?.startsWith("08") == true || code == 0) {
-            throw MysqlConnectionException("MySQL statement failed at the driver (code $code, SQLSTATE $state)", nativeCode = code, sqlState = state)
+            throw MysqlException.Connection("MySQL statement failed at the driver (code $code, SQLSTATE $state)", nativeCode = code, sqlState = state)
         }
-        throw MysqlServerException(code, state, message ?: "MySQL statement failed")
+        throw MysqlException.Server(code, state, message ?: "MySQL statement failed")
     }
 }
 

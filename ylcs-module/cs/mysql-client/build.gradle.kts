@@ -29,6 +29,7 @@ rachel {
         sources {
             commonMain {
                 lib(
+                    libs.jetbrains.annotation,
                     ExportLib,
                     projects.ylcsModule.core,
                 )

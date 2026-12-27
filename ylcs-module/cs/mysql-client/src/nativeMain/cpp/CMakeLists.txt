@@ -48,6 +48,8 @@ function(add_bundled_tls source_dir)
     set(DISABLE_PERL ON)
     set(DISABLE_GO ON)
     set(ENABLE_SOURCE_MODIFICATION OFF)
+    # AWS-LC caches this legacy shared-library option and warns on the next configure.
+    unset(ENABLE_PRE_SONAME_BUILD CACHE)
     add_subdirectory("${source_dir}" "${CMAKE_CURRENT_BINARY_DIR}/aws-lc" EXCLUDE_FROM_ALL)
 endfunction()
 
