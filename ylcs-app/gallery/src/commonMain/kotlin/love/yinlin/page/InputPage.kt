@@ -132,7 +132,7 @@ object InputPage : Page(
 
                     Example("6 位 · 掩码") {
                         val state = remember { NumberInputState("4829") }
-                        NumberInput(state = state, mask = '●')
+                        NumberInput(state = state, mask = '*')
                         GalleryCaption("真实 value: ${state.value}")
                     }
                 }
