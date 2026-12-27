@@ -28,25 +28,22 @@ class MysqlParameters private constructor(internal val parameters: List<MysqlPar
             is Char -> Text(arg.toString().encodeToByteArray())
             is ByteArray -> Binary(arg)
             is Boolean -> Signed(if (arg) 1L else 0L)
-            is Double -> if (platform == Platform.WebJs) convertJsNumber(arg) else Floating(arg)
+            is Float -> Floating(arg.toDouble())
+            is Double -> if (platform == Platform.WebJs) {
+                // Kotlin/JS shares the Number representation for Int, Float and Double passed through Any?.
+                // Preserve Int-sized whole numbers as integers and keep every other Number as a double.
+                val integer = arg.toInt()
+                if ((arg == integer.toDouble()) && ((integer != 0) || (arg.toRawBits() != Long.MIN_VALUE))) Signed(integer.toLong()) else Floating(arg)
+            } else Floating(arg)
             is Byte, is Short, is Int, is Long -> Signed(arg.toLong())
             is UByte -> Unsigned(arg.toULong())
             is UShort -> Unsigned(arg.toULong())
             is UInt -> Unsigned(arg.toULong())
             is ULong -> Unsigned(arg)
-            is Float -> Floating(arg.toDouble())
             is LocalDate -> Text(requireNotNull(StandardFormatter.Date.format(arg)).encodeToByteArray())
             is LocalDateTime -> Text(requireNotNull(StandardFormatter.DateTime.format(arg)).encodeToByteArray())
             is JsonElement -> Text(arg.toJsonString().encodeToByteArray())
             else -> throw IllegalArgumentException("Unsupported MySQL parameter type")
-        }
-
-        // Kotlin/JS shares the Number representation for Int, Float and Double passed through Any?.
-        // Preserve Int-sized whole numbers as integers and keep every other Number as a double.
-        private fun convertJsNumber(value: Double): MysqlParameter {
-            val integer = value.toInt()
-            return if (value == integer.toDouble() && (integer != 0 || value.toRawBits() != Long.MIN_VALUE)) Signed(integer.toLong())
-            else Floating(value)
         }
     }
 }

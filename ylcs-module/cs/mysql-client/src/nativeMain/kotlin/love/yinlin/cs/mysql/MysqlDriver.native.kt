@@ -4,6 +4,7 @@ package love.yinlin.cs.mysql
 import kotlinx.cinterop.*
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
+import love.yinlin.cs.mysql.MysqlRowDecoder.Kind
 import love.yinlin.cs.mysql.connector.*
 import love.yinlin.exception.throwSuppressed
 import org.intellij.lang.annotations.Language
@@ -67,7 +68,31 @@ internal actual class MysqlDriver private constructor(
         }
     }
 
-    private class PreparedStatement(val handle: COpaquePointer, val parameterCount: ULong)
+    private class PreparedStatement(val handle: COpaquePointer, val parameterCount: ULong) {
+        var result: ResultColumns? = null
+
+        fun close() {
+            cm_free(result?.snapshot)
+            cm_stmt_close(handle)
+        }
+    }
+
+    private class ResultColumns(val snapshot: cm_metadata_handle?, val raw: List<MysqlRowDecoder.Column>) {
+        val usesBinary = raw.any { it.kind == Kind.BYTES }
+        val usesBytes = usesBinary || raw.any { it.kind == Kind.TEXT }
+        var boundBuffers: ResultBuffers? = null
+        private var decoder = MysqlRowDecoder.Raw
+        private var columns = raw
+
+        fun forDecoder(decoder: MysqlRowDecoder): List<MysqlRowDecoder.Column> {
+            if (decoder === MysqlRowDecoder.Raw) return raw
+            if (this.decoder !== decoder) {
+                columns = raw.map { decoder.column(it.name, it.type, it.unsigned) }
+                this.decoder = decoder
+            }
+            return columns
+        }
+    }
 
     private class ResultBuffers(val capacity: Int) {
         val bind: cm_bind_handle = cm_binds(capacity.toUInt()) ?: throw MysqlException.Driver("Could not allocate MySQL result bindings")
@@ -83,7 +108,7 @@ internal actual class MysqlDriver private constructor(
     }
 
     private val statements = LinkedHashMap<String, PreparedStatement>()
-    private var pendingStatement: COpaquePointer? = null
+    private var pendingStatement: PreparedStatement? = null
     private var cachedResultBuffers: ResultBuffers? = null
     private var resultBytes: ByteArray? = null
     private var hexResultChars: CharArray? = null
@@ -107,8 +132,8 @@ internal actual class MysqlDriver private constructor(
 
     actual fun close() = onMysqlThread {
         cm_close(handle)
-        for (statement in statements.values) cm_stmt_close(statement.handle)
-        pendingStatement?.let { cm_stmt_close(it) }
+        for (statement in statements.values) statement.close()
+        pendingStatement?.close()
         statements.clear()
         pendingStatement = null
         cachedResultBuffers?.close()
@@ -135,9 +160,9 @@ internal actual class MysqlDriver private constructor(
             val response = if (columns == 0) {
                 MysqlResponse.Execution(execution(cm_affected(statement), cm_insert_id(statement)))
             }
-            else fetch(statement, columns, mode)
+            else fetch(prepared, columns, mode)
             if (cm_more_results(statement) != 0) {
-                pendingStatement = statement
+                pendingStatement = prepared
                 throw MysqlException.Driver("Multiple MySQL result sets are unsupported")
             }
             reusable = sql.length <= 16_384
@@ -146,12 +171,12 @@ internal actual class MysqlDriver private constructor(
             if (reusable) {
                 if (statements.size == 32) {
                     val eldest = statements.entries.iterator()
-                    cm_stmt_close(eldest.next().value.handle)
+                    eldest.next().value.close()
                     eldest.remove()
                 }
                 statements[sql] = prepared
             }
-            else if (pendingStatement != statement) cm_stmt_close(statement)
+            else if (pendingStatement !== prepared) prepared.close()
             cm_free(bindings)
         }
     }
@@ -205,93 +230,107 @@ internal actual class MysqlDriver private constructor(
         return buffers
     }
 
-    private fun fetch(statement: COpaquePointer, count: Int, mode: MysqlResultMode): MysqlResponse {
+    private fun resultColumns(prepared: PreparedStatement, count: Int): ResultColumns {
+        val metadata = cm_result_fields(prepared.handle) ?: throw MysqlException.Driver("MySQL result metadata is missing")
+        val cached = prepared.result
+        if (cached?.snapshot != null && cached.raw.size == count &&
+            cm_same_metadata(cached.snapshot, metadata, count.toUInt()) != 0) return cached
+
+        val columns = List(count) { index ->
+            val field = cm_column(metadata, index.toUInt()) ?: throw MysqlException.Driver("MySQL column metadata is missing")
+            val flags = cm_column_flags(field)
+            val type = nativeMysqlType(cm_column_type(field), cm_column_charset(field) == 63u, flags)
+            MysqlRowDecoder.Raw.column(
+                cm_column_name(field)?.toKString() ?: "",
+                if (type == MysqlType.TINYINT && cm_column_length(field).toULong() == 1UL) MysqlType.BOOLEAN else type,
+                flags and 32u != 0u,
+            )
+        }
+        val snapshot = if (count <= MAX_CACHED_RESULT_COLUMNS) cm_capture_metadata(metadata, count.toUInt()) else null
+        val result = ResultColumns(snapshot, columns)
+        cm_free(cached?.snapshot)
+        prepared.result = result
+        return result
+    }
+
+    private fun fetch(prepared: PreparedStatement, count: Int, mode: MysqlResultMode): MysqlResponse {
+        val statement = prepared.handle
         val buffers = resultBuffers(count)
-        val bind = buffers.bind
         val cells = buffers.cells
         var pinnedBytes: Pinned<ByteArray>? = null
         try {
-            val metadata = cm_result_fields(statement) ?: throw MysqlException.Driver("MySQL result metadata is missing")
-            var usesBytes = false
-            var usesBinary = false
-            val columns = List(count) { index ->
-                val i = index.toUInt()
-                val field = cm_column(metadata, i) ?: throw MysqlException.Driver("MySQL column metadata is missing")
-                val flags = cm_column_flags(field)
-                val type = nativeMysqlType(cm_column_type(field), cm_column_charset(field) == 63u, flags)
-                val column = MysqlColumn(
-                    cm_column_name(field)?.toKString() ?: "",
-                    if (type == MysqlType.TINYINT && cm_column_length(field).toULong() == 1UL) MysqlType.BOOLEAN else type,
-                    flags and 32u != 0u,
-                )
-                if (column.kind == MysqlColumnKind.BYTES) {
-                    usesBytes = true
-                    usesBinary = true
+            val result = resultColumns(prepared, count)
+            val columns = result.forDecoder(mode.decoder)
+            if (result.boundBuffers !== buffers || cm_has_bound_columns(statement, cells) == 0) {
+                for (index in columns.indices) {
+                    val column = columns[index]
+                    val bufferType = when (column.kind) {
+                        Kind.BOOLEAN, Kind.INTEGER, Kind.UNSIGNED_BIGINT -> 8 // MYSQL_TYPE_LONGLONG
+                        Kind.FLOAT -> 4 // MYSQL_TYPE_FLOAT
+                        Kind.DOUBLE -> 5 // MYSQL_TYPE_DOUBLE
+                        Kind.BIT, Kind.BYTES -> 252 // MYSQL_TYPE_BLOB
+                        Kind.TEXT -> 254 // MYSQL_TYPE_STRING
+                    }
+                    cm_bind_cell(buffers.bind, cells, index.toUInt(), bufferType, if (column.unsigned) 1 else 0)
                 }
-                else if (column.kind == MysqlColumnKind.TEXT) usesBytes = true
-                val bufferType = when (column.kind) {
-                    MysqlColumnKind.BOOLEAN, MysqlColumnKind.INTEGER, MysqlColumnKind.UNSIGNED_BIGINT -> 8 // MYSQL_TYPE_LONGLONG
-                    MysqlColumnKind.FLOAT -> 4 // MYSQL_TYPE_FLOAT
-                    MysqlColumnKind.DOUBLE -> 5 // MYSQL_TYPE_DOUBLE
-                    MysqlColumnKind.BIT, MysqlColumnKind.BYTES -> 252 // MYSQL_TYPE_BLOB
-                    MysqlColumnKind.TEXT -> 254 // MYSQL_TYPE_STRING
-                }
-                cm_bind_cell(bind, cells, i, bufferType, if (column.unsigned) 1 else 0)
-                column
+                statement.check(cm_bind_columns(statement, buffers.bind))
+                result.boundBuffers = buffers
             }
-            statement.check(cm_bind_columns(statement, bind))
-            val scratch = if (usesBytes) resultBytes ?: ByteArray(RESULT_BYTES_CAPACITY).also { resultBytes = it } else null
-            val hex = if (usesBinary) hexResultChars ?: CharArray(RESULT_BYTES_CAPACITY * 2).also { hexResultChars = it } else null
+            val scratch = if (result.usesBytes) resultBytes ?: ByteArray(RESULT_BYTES_CAPACITY).also { resultBytes = it } else null
+            val hex = if (result.usesBinary) hexResultChars ?: CharArray(RESULT_BYTES_CAPACITY * 2).also { hexResultChars = it } else null
             pinnedBytes = scratch?.pin()
             val scratchAddress = pinnedBytes?.addressOf(0)?.reinterpret<UByteVar>()
             var remaining = options.maxResultBytes
             var truncated = false
-            return readMysqlRows(mode, options.maxRows, columns, next = {
+            return MysqlRowDecoder.read(mode, options.maxRows, columns, next = {
                 val status = cm_fetch(statement)
                 truncated = status == 101
                 if (status != 100 && !truncated) statement.check(status)
                 status != 100
-            }) { index, column ->
+            }) cell@{ index, column ->
                 val i = index.toUInt()
-                if (cm_null(cells, i) != 0) return@readMysqlRows JsonNull
+                if (cm_null(cells, i) != 0) return@cell JsonNull
                 val kind = column.kind
-                if (truncated && kind != MysqlColumnKind.TEXT && kind != MysqlColumnKind.BYTES && cm_cell_error(cells, i) != 0) {
+                if (truncated && kind != Kind.TEXT && kind != Kind.BYTES && cm_cell_error(cells, i) != 0) {
                     throw MysqlException.Driver("MySQL result column ${column.name} could not be read without truncation")
                 }
                 val scalar = when (kind) {
-                    MysqlColumnKind.BOOLEAN -> mysqlJsonBoolean(cm_integer(cells, i) != 0UL)
-                    MysqlColumnKind.INTEGER -> {
+                    Kind.BOOLEAN -> {
+                        if (--remaining < 0) throw MysqlException.ResultLimit()
+                        return@cell column.boolean(cm_integer(cells, i) != 0UL)
+                    }
+                    Kind.INTEGER -> {
                         val value = cm_integer(cells, i).toLong()
                         if (value >= 0 && value < smallIntegers.size) smallIntegers[value.toInt()] else JsonPrimitive(value)
                     }
-                    MysqlColumnKind.UNSIGNED_BIGINT -> {
+                    Kind.UNSIGNED_BIGINT -> {
                         val value = cm_integer(cells, i)
-                        if (value < smallIntegers.size.toULong()) smallIntegers[value.toInt()] else mysqlJsonUnsigned(value)
+                        if (value < smallIntegers.size.toULong()) smallIntegers[value.toInt()] else MysqlRowDecoder.unsigned(value)
                     }
-                    MysqlColumnKind.FLOAT -> JsonPrimitive(cm_float(cells, i))
-                    MysqlColumnKind.DOUBLE -> JsonPrimitive(cm_double(cells, i))
-                    MysqlColumnKind.BIT, MysqlColumnKind.BYTES, MysqlColumnKind.TEXT -> {
+                    Kind.FLOAT -> JsonPrimitive(cm_float(cells, i))
+                    Kind.DOUBLE -> JsonPrimitive(cm_double(cells, i))
+                    Kind.BIT, Kind.BYTES, Kind.TEXT -> {
                         val length = cm_size(cells, i).toULong()
                         if (length > remaining.toULong() || length > Int.MAX_VALUE.toULong()) throw MysqlException.ResultLimit()
                         val size = length.toInt()
                         remaining -= size
-                        if (kind == MysqlColumnKind.BIT) return@readMysqlRows mysqlJsonBoolean(cm_bit(cells, i) != 0)
+                        if (kind == Kind.BIT) return@cell column.boolean(cm_bit(cells, i) != 0)
                         val bytes = if (scratch != null && size <= scratch.size) scratch else ByteArray(size)
                         if (size != 0) {
-                            val copied = if (bytes === scratch) cm_copy(statement, bind, cells, i, checkNotNull(scratchAddress), length.convert())
+                            val copied = if (bytes === scratch) cm_copy(statement, cells, i, checkNotNull(scratchAddress), length.convert())
                             else bytes.usePinned {
-                                cm_copy(statement, bind, cells, i, it.addressOf(0).reinterpret(), length.convert())
+                                cm_copy(statement, cells, i, it.addressOf(0).reinterpret(), length.convert())
                             }
                             statement.check(copied)
                         }
-                        return@readMysqlRows if (kind == MysqlColumnKind.TEXT) column.textToJson(bytes.decodeToString(endIndex = size))
+                        return@cell if (kind == Kind.TEXT) column.text(bytes.decodeToString(endIndex = size))
                         else if (bytes === scratch && hex != null) mysqlJsonHex(bytes, size, hex)
-                        else mysqlJsonBytes(bytes)
+                        else MysqlRowDecoder.bytes(bytes, size)
                     }
                 }
-                remaining -= if (kind == MysqlColumnKind.BOOLEAN) 1 else scalar.content.length
+                remaining -= scalar.content.length
                 if (remaining < 0) throw MysqlException.ResultLimit()
-                scalar
+                column.number(scalar)
             }
         } finally {
             pinnedBytes?.unpin()

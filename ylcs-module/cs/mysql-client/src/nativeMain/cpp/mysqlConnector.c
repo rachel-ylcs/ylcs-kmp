@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include <stdint.h>
 #include <string.h>
 #include <mysql.h>
 #include "mysqlConnector.h"
@@ -12,6 +13,13 @@ struct cm_cell {
         float single;
         double real;
     } value;
+};
+
+struct cm_field_metadata {
+    const char *name;
+    unsigned int name_length, flags, charset;
+    unsigned long length;
+    enum enum_field_types type;
 };
 
 int cm_initialize(void) { return mysql_library_init(0, NULL, NULL); }
@@ -70,6 +78,46 @@ int cm_column_type(cm_field_handle field) { return ((const MYSQL_FIELD *)field)-
 unsigned long cm_column_length(cm_field_handle field) { return ((const MYSQL_FIELD *)field)->length; }
 unsigned int cm_column_flags(cm_field_handle field) { return ((const MYSQL_FIELD *)field)->flags; }
 unsigned int cm_column_charset(cm_field_handle field) { return ((const MYSQL_FIELD *)field)->charsetnr; }
+
+cm_metadata_handle cm_capture_metadata(cm_field_handle fields, unsigned int count) {
+    const MYSQL_FIELD *current = fields;
+    if (!count || count > SIZE_MAX / sizeof(struct cm_field_metadata)) return NULL;
+    size_t size = count * sizeof(struct cm_field_metadata);
+    for (unsigned int i = 0; i < count; ++i) {
+        if (current[i].name_length > SIZE_MAX - size) return NULL;
+        size += current[i].name_length;
+    }
+
+    struct cm_field_metadata *snapshot = malloc(size);
+    if (!snapshot) return NULL;
+
+    char *name = (char *)(snapshot + count);
+    for (unsigned int i = 0; i < count; ++i) {
+        const MYSQL_FIELD *field = &current[i];
+        unsigned int length = field->name ? field->name_length : 0;
+        if (length) memcpy(name, field->name, length);
+        snapshot[i] = (struct cm_field_metadata){
+            name, length, field->flags, field->charsetnr, field->length, field->type
+        };
+        name += length;
+    }
+    return snapshot;
+}
+
+int cm_same_metadata(cm_metadata_handle snapshot, cm_field_handle fields, unsigned int count) {
+    const struct cm_field_metadata *cached = snapshot;
+    const MYSQL_FIELD *current = fields;
+    for (unsigned int i = 0; i < count; ++i) {
+        const MYSQL_FIELD *field = &current[i];
+        const struct cm_field_metadata *entry = &cached[i];
+        unsigned int length = field->name ? field->name_length : 0;
+        if (entry->type != field->type || entry->length != field->length || entry->flags != field->flags ||
+            entry->charset != field->charsetnr || entry->name_length != length ||
+            (length && memcmp(entry->name, field->name, length))) return 0;
+    }
+    return 1;
+}
+
 void cm_bind_cell(cm_bind_handle bind, cm_cell_handle cells, unsigned int index, int type, int is_unsigned) {
     MYSQL_BIND *column = &((MYSQL_BIND *)bind)[index];
     struct cm_cell *cell = &((struct cm_cell *)cells)[index];
@@ -85,6 +133,12 @@ void cm_bind_cell(cm_bind_handle bind, cm_cell_handle cells, unsigned int index,
     column->error = &cell->error;
 }
 int cm_bind_columns(void *stmt, cm_bind_handle bind) { return mysql_stmt_bind_result(stmt, bind); }
+int cm_has_bound_columns(void *stmt, cm_const_cell_handle cells) {
+    const MYSQL_STMT *statement = stmt;
+    const struct cm_cell *first = cells;
+    return statement->bind_result_done && statement->bind &&
+        statement->bind[0].buffer == &first->value && statement->bind[0].length == &first->length;
+}
 int cm_fetch(void *stmt) { return mysql_stmt_fetch(stmt); }
 void cm_free_rows(void *stmt) { mysql_stmt_free_result(stmt); }
 int cm_null(cm_const_cell_handle cells, unsigned int index) { return ((const struct cm_cell *)cells)[index].is_null; }
@@ -100,7 +154,7 @@ int cm_bit(cm_const_cell_handle cells, unsigned int index) {
     }
     return 0;
 }
-int cm_copy(void *stmt, cm_const_bind_handle bind, cm_const_cell_handle cells, unsigned int index,
+int cm_copy(void *stmt, cm_const_cell_handle cells, unsigned int index,
                           unsigned char *target, unsigned long size) {
     const struct cm_cell *cell = &((const struct cm_cell *)cells)[index];
     if (size <= sizeof(cell->value.bytes) && !cell->error) {
@@ -108,7 +162,7 @@ int cm_copy(void *stmt, cm_const_bind_handle bind, cm_const_cell_handle cells, u
         return 0;
     }
     MYSQL_BIND column = {0};
-    column.buffer_type = ((const MYSQL_BIND *)bind)[index].buffer_type;
+    column.buffer_type = ((const MYSQL_STMT *)stmt)->bind[index].buffer_type;
     column.buffer = target;
     column.buffer_length = size;
     return mysql_stmt_fetch_column(stmt, &column, index, 0);

@@ -1,5 +1,6 @@
 package love.yinlin.cs.mysql
 
+import kotlinx.datetime.LocalDateTime
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
@@ -16,6 +17,9 @@ private data class TypedFixtureRow(@SerialName("n") val number: Int, val label: 
 
 @Serializable
 private data class RequiredFixtureLabel(val label: String)
+
+@Serializable
+private data class CompatibleFixtureRow(val count: Int, val flag: Boolean, val created: LocalDateTime, val display: String)
 
 internal suspend fun verifyMysqlSchemaFixture(options: MysqlConfig, localWrites: Boolean = false) {
     check(options.name == "rachel_test" || options.name == "rachel") { "Unexpected MySQL fixture database" }
@@ -82,6 +86,8 @@ internal suspend fun verifyMysqlSchemaFixture(options: MysqlConfig, localWrites:
                 check(!decimal.isString && decimal.content == "123.4500") { "MySQL decimal precision was lost" }
                 phase = "check typed queries in a read-only transaction"
                 verifyTypedQueries()
+                phase = "check compatible result types"
+                verifyCompatibleQueries()
                 phase = "commit read-only transaction"
             }
             phase = "check typed query outside a transaction"
@@ -137,6 +143,19 @@ internal suspend fun verifyMysqlSchemaFixture(options: MysqlConfig, localWrites:
         }
         throw IllegalStateException("MySQL read-only fixture failed during $phase: $kind$code")
     }
+}
+
+private suspend fun MysqlExecutor.verifyCompatibleQueries() {
+    val sql = "SELECT CAST(42 AS SIGNED) AS count, CAST(1 AS SIGNED) AS flag, CAST(? AS DATETIME) AS created, CAST(? AS DATETIME) AS display"
+    val dateTime = "2026-09-05 13:02:51"
+    val args: MysqlParameters = [dateTime, dateTime]
+    val expected = CompatibleFixtureRow(42, true, LocalDateTime(2026, 9, 5, 13, 2, 51), dateTime)
+
+    check(queryOne<CompatibleFixtureRow>(sql, args) == expected)
+    val rows = query<CompatibleFixtureRow>("$sql UNION ALL $sql", [dateTime, dateTime, dateTime, dateTime])
+    check(rows.size == 2 && rows.all { it == expected })
+    val json = queryOneJson(sql, args)
+    check(json["flag"] == JsonPrimitive(1L) && json["created"] == JsonPrimitive(dateTime))
 }
 
 private suspend fun MysqlExecutor.verifyTypedQueries() {

@@ -144,8 +144,11 @@ private suspend fun verifyResultBufferReuse(options: MysqlConfig) {
         val sizes: List<Int> = [0, 1, 256, 257, 4096, 4097]
         for (size in sizes) {
             val expected = ByteArray(size) { (it * 3 - 1).toByte() }
-            val payload = client.queryOne<JsonObject>("SELECT CAST(? AS BINARY) AS payload", [expected]).getValue("payload")
-            check(payload.String == ByteArraySerializer.encode(expected))
+            repeat(2) {
+                val payload = client.queryOne<JsonObject>("SELECT CAST(? AS BINARY) AS payload", [expected]).getValue("payload")
+                check(payload.String == ByteArraySerializer.encode(expected))
+                check(client.queryOne<JsonObject>("SELECT REPEAT('x', 300) AS payload")["payload"] == JsonPrimitive("x".repeat(300)))
+            }
         }
     } finally {
         client.close()

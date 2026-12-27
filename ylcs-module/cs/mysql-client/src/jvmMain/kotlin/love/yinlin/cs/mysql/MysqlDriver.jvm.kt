@@ -2,6 +2,7 @@ package love.yinlin.cs.mysql
 
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
+import love.yinlin.cs.mysql.MysqlRowDecoder.Kind
 import org.intellij.lang.annotations.Language
 import java.sql.Connection
 import java.sql.PreparedStatement
@@ -129,40 +130,46 @@ internal actual class MysqlDriver private constructor(private val handle: Connec
 
     private fun read(result: ResultSet, mode: MysqlResultMode): MysqlResponse {
         val meta = result.metaData
+        val decoder = mode.decoder
         val columns = List(meta.columnCount) { index ->
             val i = index + 1
             val name = meta.getColumnTypeName(i).uppercase()
             val type = jdbcMysqlType(name.removeSuffix(" UNSIGNED"))
-            MysqlColumn(meta.getColumnLabel(i), type, name.endsWith(" UNSIGNED") ||
+            decoder.column(meta.getColumnLabel(i), type, name.endsWith(" UNSIGNED") ||
                 (type in unsignedTypes && !meta.isSigned(i)))
         }
         var remaining = options.maxResultBytes
-        return readMysqlRows(mode, options.maxRows, columns, result::next) { index, column ->
+        return MysqlRowDecoder.read(mode, options.maxRows, columns, result::next) cell@{ index, column ->
             val i = index + 1
             val kind = column.kind
             val scalar = when (kind) {
-                MysqlColumnKind.BOOLEAN -> result.getBoolean(i).let { if (result.wasNull()) JsonNull else mysqlJsonBoolean(it) }
-                MysqlColumnKind.INTEGER -> result.getLong(i).let { if (result.wasNull()) JsonNull else JsonPrimitive(it) }
-                MysqlColumnKind.UNSIGNED_BIGINT -> JsonPrimitive(result.getObject(i) as Number?)
-                MysqlColumnKind.FLOAT -> result.getFloat(i).let { if (result.wasNull()) JsonNull else JsonPrimitive(it) }
-                MysqlColumnKind.DOUBLE -> result.getDouble(i).let { if (result.wasNull()) JsonNull else JsonPrimitive(it) }
-                MysqlColumnKind.BIT, MysqlColumnKind.BYTES -> {
-                    val bytes = result.getBytes(i) ?: return@readMysqlRows JsonNull
+                Kind.BOOLEAN -> {
+                    val value = result.getBoolean(i)
+                    if (result.wasNull()) return@cell JsonNull
+                    if (--remaining < 0) throw MysqlException.ResultLimit()
+                    return@cell column.boolean(value)
+                }
+                Kind.INTEGER -> result.getLong(i).let { if (result.wasNull()) JsonNull else JsonPrimitive(it) }
+                Kind.UNSIGNED_BIGINT -> JsonPrimitive(result.getObject(i) as Number?)
+                Kind.FLOAT -> result.getFloat(i).let { if (result.wasNull()) JsonNull else JsonPrimitive(it) }
+                Kind.DOUBLE -> result.getDouble(i).let { if (result.wasNull()) JsonNull else JsonPrimitive(it) }
+                Kind.BIT, Kind.BYTES -> {
+                    val bytes = result.getBytes(i) ?: return@cell JsonNull
                     remaining -= bytes.size
                     if (remaining < 0) throw MysqlException.ResultLimit()
-                    return@readMysqlRows if (kind == MysqlColumnKind.BIT) mysqlJsonBoolean(bytes.any { it != 0.toByte() })
-                    else mysqlJsonBytes(bytes)
+                    return@cell if (kind == Kind.BIT) column.boolean(bytes.any { it != 0.toByte() })
+                    else MysqlRowDecoder.bytes(bytes)
                 }
-                MysqlColumnKind.TEXT -> {
-                    val text = result.getString(i) ?: return@readMysqlRows JsonNull
+                Kind.TEXT -> {
+                    val text = result.getString(i) ?: return@cell JsonNull
                     remaining -= text.mysqlUtf8Size()
                     if (remaining < 0) throw MysqlException.ResultLimit()
-                    return@readMysqlRows column.textToJson(text)
+                    return@cell column.text(text)
                 }
             }
-            if (scalar !== JsonNull) remaining -= if (kind == MysqlColumnKind.BOOLEAN) 1 else scalar.content.length
+            if (scalar !== JsonNull) remaining -= scalar.content.length
             if (remaining < 0) throw MysqlException.ResultLimit()
-            scalar
+            column.number(scalar)
         }
     }
 }

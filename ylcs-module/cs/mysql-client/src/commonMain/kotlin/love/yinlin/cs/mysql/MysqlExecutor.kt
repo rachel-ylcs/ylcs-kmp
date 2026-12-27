@@ -1,12 +1,12 @@
 package love.yinlin.cs.mysql
 
 import kotlinx.serialization.DeserializationStrategy
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.serializer
 import love.yinlin.exception.catchingDefault
 import love.yinlin.exception.catchingNull
-import love.yinlin.exception.throwing
-import love.yinlin.serialization.to
+import love.yinlin.serialization.jsonArray
 import org.intellij.lang.annotations.Language
 
 abstract class MysqlExecutor internal constructor() {
@@ -16,8 +16,27 @@ abstract class MysqlExecutor internal constructor() {
         mode: MysqlResultMode
     ): MysqlResponse
 
-    private fun <T> JsonObject.decode(deserializer: DeserializationStrategy<T>, rowNumber: Int): T = throwing({ MysqlException.ResultDecoding(rowNumber, it) }) {
-        to(deserializer)
+    private suspend fun readRow(
+        @Language("SQL") sql: String,
+        args: MysqlParameters,
+        decoder: MysqlRowDecoder,
+    ): JsonObject {
+        val mode = if (decoder === MysqlRowDecoder.Raw) MysqlResultMode.Single.Raw else MysqlResultMode.Single(decoder)
+        return when (val response = run(sql, args.parameters, mode)) {
+            is MysqlResponse.Row -> response.value ?: throw MysqlException.EmptyResult()
+            MysqlResponse.MultipleRows -> throw MysqlException.RowCount(2)
+            else -> throw MysqlException.Driver("MySQL statement did not return rows")
+        }
+    }
+
+    private suspend inline fun readRows(
+        @Language("SQL") sql: String,
+        args: MysqlParameters,
+        mode: () -> MysqlResultMode.EachRow,
+    ) {
+        if (run(sql, args.parameters, mode()) != MysqlResponse.RowsConsumed) {
+            throw MysqlException.Driver("MySQL statement did not return rows")
+        }
     }
 
     @PublishedApi
@@ -25,10 +44,9 @@ abstract class MysqlExecutor internal constructor() {
         deserializer: DeserializationStrategy<T>,
         @Language("SQL") sql: String,
         args: MysqlParameters
-    ): T = when (val response = run(sql, args.parameters, MysqlResultMode.SINGLE)) {
-        is MysqlResponse.Row -> (response.value ?: throw MysqlException.EmptyResult()).decode(deserializer, 1)
-        MysqlResponse.MultipleRows -> throw MysqlException.RowCount(2)
-        else -> throw MysqlException.Driver("MySQL statement did not return rows")
+    ): T {
+        val row = readRow(sql, args, MysqlRowDecoder.forResult(deserializer))
+        return MysqlRowDecoder.decode(row, deserializer, 1)
     }
 
     @PublishedApi
@@ -37,25 +55,9 @@ abstract class MysqlExecutor internal constructor() {
         @Language("SQL") sql: String,
         args: MysqlParameters
     ): List<T> {
-        val result: MutableList<T> = []
-        var failure: MysqlException.ResultDecoding? = null
-
-        val mode = MysqlResultMode.EachRow { row ->
-            if (failure == null) {
-                try {
-                    result.add(row.decode(deserializer, result.size + 1))
-                }
-                catch (error: MysqlException.ResultDecoding) {
-                    failure = error
-                }
-            }
-        }
-
-        if (run(sql, args.parameters, mode) != MysqlResponse.RowsConsumed) throw MysqlException.Driver("MySQL statement did not return rows")
-
-        failure?.let { throw it }
-
-        return result
+        val rows = MysqlRowDecoder.TypedRows(deserializer)
+        readRows(sql, args) { MysqlResultMode.EachRow(MysqlRowDecoder.forResult(deserializer), rows, rows::add) }
+        return rows.result()
     }
 
     private suspend fun executeStatement(@Language("SQL") sql: String, args: MysqlParameters): MysqlExecutionResult {
@@ -73,20 +75,42 @@ abstract class MysqlExecutor internal constructor() {
         args: MysqlParameters = MysqlParameters.Empty
     ): List<T> = queryRows(serializer<T>(), sql, args)
 
+    suspend fun queryJson(
+        @Language("SQL") sql: String,
+        args: MysqlParameters = MysqlParameters.Empty
+    ): JsonArray = jsonArray {
+        readRows(sql, args) { MysqlResultMode.EachRow(MysqlRowDecoder.Raw) { add(it) } }
+    }
+
     suspend inline fun <reified T> queryOne(
         @Language("SQL") sql: String,
         args: MysqlParameters = MysqlParameters.Empty
     ): T = queryRow(serializer<T>(), sql, args)
+
+    suspend fun queryOneJson(
+        @Language("SQL") sql: String,
+        args: MysqlParameters = MysqlParameters.Empty
+    ): JsonObject = readRow(sql, args, MysqlRowDecoder.Raw)
 
     suspend inline fun <reified T> queryNull(
         @Language("SQL") sql: String,
         args: MysqlParameters = MysqlParameters.Empty
     ): List<T> = catchingNull { queryRows(serializer<T>(), sql, args) } ?: []
 
+    suspend fun queryJsonNull(
+        @Language("SQL") sql: String,
+        args: MysqlParameters = MysqlParameters.Empty
+    ): JsonArray = catchingNull { queryJson(sql, args) } ?: jsonArray { }
+
     suspend inline fun <reified T> queryOneNull(
         @Language("SQL") sql: String,
         args: MysqlParameters = MysqlParameters.Empty
     ): T? = catchingNull { queryRow(serializer<T>(), sql, args) }
+
+    suspend fun queryOneJsonNull(
+        @Language("SQL") sql: String,
+        args: MysqlParameters = MysqlParameters.Empty
+    ): JsonObject? = catchingNull { queryOneJson(sql, args) }
 
     suspend fun executeAffect(
         @Language("SQL") sql: String,
