@@ -27,7 +27,7 @@ import love.yinlin.time.Clock
 
 private suspend fun <T> ServerScope.lotteryAdmin(token: String, block: suspend QueryExecutor.(Int) -> T): T {
     val uid = AN.throwExpireToken(token)
-    return mysql.throwTransaction { transaction ->
+    return mysqlService.throwTransaction { transaction ->
         val user = transaction.throwQuerySQLSingle("SELECT privilege FROM user WHERE uid = ? FOR SHARE", uid)
         if (!UserPrivilege.vipAccount(user["privilege"].Int)) throw FailureException("没有抽奖管理权限")
         transaction.block(uid)
@@ -88,12 +88,12 @@ private suspend fun ServerScope.finalizeLottery(token: String, id: Long, target:
 
 fun ServerScope.lotteryAPI() {
     ApiLotteryList.response {
-        val rows = mysql.throwQuerySQL("SELECT id, title, deadline, state FROM lottery ORDER BY deadline DESC, id DESC LIMIT 20")
+        val rows = mysqlService.throwQuerySQL("SELECT id, title, deadline, state FROM lottery ORDER BY deadline DESC, id DESC LIMIT 20")
         result(rows.to())
     }
 
     ApiLotteryDetail.response { id ->
-        val detail = mysql.throwTransaction { transaction ->
+        val detail = mysqlService.throwTransaction { transaction ->
             val row = transaction.lotteryRow(id)
             val participants = transaction.lotteryParticipants(id)
             val state = row.lotteryState()
@@ -141,7 +141,7 @@ fun ServerScope.lotteryAPI() {
 
     ApiLotteryJoin.response { token, id ->
         val uid = AN.throwExpireToken(token)
-        mysql.throwTransaction { transaction ->
+        mysqlService.throwTransaction { transaction ->
             val row = transaction.lotteryRow(id)
             val now = Clock.CurrentLong
             if (row.lotteryState() != LotteryState.OPEN) throw FailureException("抽奖活动已结束")

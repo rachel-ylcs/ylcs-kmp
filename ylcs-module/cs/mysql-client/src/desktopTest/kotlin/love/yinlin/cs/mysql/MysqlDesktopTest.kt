@@ -8,13 +8,13 @@ class MysqlDesktopTest {
     fun readOnlySchemaFixture() = runBlocking {
         val host = System.getenv("RACHEL_MYSQL_TEST_HOST") ?: return@runBlocking
         System.setProperty("mariadb.logging.disable", "true")
-        verifyMysqlSchemaFixture(MysqlClientOptions(
-            database = "rachel_test",
+        verifyMysqlSchemaFixture(MysqlConfig(
+            name = "rachel_test",
             host = host,
             port = System.getenv("RACHEL_MYSQL_TEST_PORT")?.toInt() ?: 3306,
             username = checkNotNull(System.getenv("RACHEL_MYSQL_TEST_USER")),
             password = System.getenv("RACHEL_MYSQL_TEST_PASSWORD").orEmpty(),
-            tls = MysqlTlsMode.REQUIRED,
+            tls = MysqlTLSMode.REQUIRED,
         ), localWrites = System.getenv("RACHEL_MYSQL_TEST_LOCAL_WRITES") == "1")
         println("MySQL fixture verified")
     }

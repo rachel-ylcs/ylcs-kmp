@@ -1,10 +1,11 @@
 package love.yinlin.media
 
 import androidx.compose.ui.unit.IntSize
-import kotlinx.coroutines.withTimeoutOrNull
+import love.yinlin.coroutines.Coroutines
 import love.yinlin.exception.throwClean
 import love.yinlin.platform.harmony.core.HarmonyAVPlayer.AudioUsage
 import org.jetbrains.skia.Image
+import kotlin.time.Duration.Companion.milliseconds
 
 /** 在一个协程内按递增时间读取本地静音视频。调用方拥有返回的 Skia Image。 */
 class HarmonyVideoFrameReader private constructor(
@@ -20,7 +21,7 @@ class HarmonyVideoFrameReader private constructor(
             player.play()
             started = true
         }
-        val frame = withTimeoutOrNull(1500L) {
+        val frame = Coroutines.timeoutOrNull(1500.milliseconds) {
             var result: Image? = null
             while (result == null && player.videoFrames.receiveCatching().isSuccess) {
                 player.state()

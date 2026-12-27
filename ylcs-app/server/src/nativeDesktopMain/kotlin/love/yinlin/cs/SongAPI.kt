@@ -10,12 +10,12 @@ import love.yinlin.serialization.to
 
 fun ServerScope.songAPI() {
     ApiSongGetSongLibrary.response {
-        val songs = mysql.throwQuerySQL("SELECT sid, version, name, time, singer, lyricist, composer, album, animation, video, rhyme, accompaniment FROM song")
+        val songs = mysqlService.throwQuerySQL("SELECT sid, version, name, time, singer, lyricist, composer, album, animation, video, rhyme, accompaniment FROM song")
         result(songs.to())
     }
 
     ApiSongGetSong.response { sid ->
-        val song = mysql.querySQLSingle("""
+        val song = mysqlService.querySQLSingle("""
             SELECT sid, version, name, time, singer, lyricist, composer, album, animation, video, rhyme, accompaniment
 			FROM song
             WHERE sid = ?
@@ -24,7 +24,7 @@ fun ServerScope.songAPI() {
     }
 
     ApiSongGetSongComments.response { sid, cid, num ->
-        val songComment = mysql.throwQuerySQL("""
+        val songComment = mysqlService.throwQuerySQL("""
             SELECT cid, user.uid, ts, content, name, label, exp
             FROM song_comment
             LEFT JOIN user
@@ -43,7 +43,7 @@ fun ServerScope.songAPI() {
         }
 
         val uid = AN.throwExpireToken(token)
-        val cid = mysql.throwInsertSQLGeneratedKey("""
+        val cid = mysqlService.throwInsertSQLGeneratedKey("""
             INSERT INTO song_comment(sid, uid, content) ${values(3)}
         """, sid, uid, content)
         result(cid)
@@ -55,7 +55,7 @@ fun ServerScope.songAPI() {
         }
 
         val uid = AN.throwExpireToken(token)
-        mysql.throwTransaction { transaction ->
+        mysqlService.throwTransaction { transaction ->
             val isModerator = transaction.throwQuerySQL("""
                 SELECT 1 FROM user WHERE uid = ? AND (privilege & ${UserPrivilege.VIP_TOPIC}) != 0 FOR SHARE
             """, uid).isNotEmpty()

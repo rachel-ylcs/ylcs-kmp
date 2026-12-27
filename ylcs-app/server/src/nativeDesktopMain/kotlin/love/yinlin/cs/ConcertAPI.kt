@@ -23,7 +23,7 @@ private suspend fun QueryExecutor.concertSongs(): List<ConcertSong> = throwQuery
 
 private suspend fun <R> ServerScope.concertEditorTransaction(token: String, block: suspend QueryExecutor.() -> R): R {
     val uid = AN.throwExpireToken(token)
-    return mysql.throwTransaction { transaction ->
+    return mysqlService.throwTransaction { transaction ->
         val user = transaction.throwQuerySQL("SELECT privilege FROM user WHERE uid = ? FOR SHARE", uid).firstOrNull()
         if (user == null || !UserPrivilege.vipAccount(user.Object["privilege"].Int)) throw FailureException("无权限")
         transaction.block()
@@ -59,7 +59,7 @@ fun ServerScope.concertAPI() {
     ApiConcertGetConcerts.response { token ->
         val uid = AN.throwExpireToken(token)
 
-        mysql.throwTransaction { transaction ->
+        mysqlService.throwTransaction { transaction ->
             val concerts = transaction.concerts()
             val referencedSongs = concerts.flatMap { it.songs }.toSet()
             val songs = transaction.concertSongs().filter { it.sid in referencedSongs }
@@ -138,7 +138,7 @@ fun ServerScope.concertAPI() {
 
         val uid = AN.throwExpireToken(token)
 
-        mysql.throwTransaction { transaction ->
+        mysqlService.throwTransaction { transaction ->
             if (transaction.throwQuerySQL("SELECT cid FROM concert WHERE cid = ? FOR SHARE", cid).isEmpty()) failure("该演出不存在")
 
             val attendedConcerts = transaction.throwQuerySQLSingle("SELECT concerts FROM user_data WHERE uid = ? FOR UPDATE", uid)["concerts"]!!.to<List<Int>>()

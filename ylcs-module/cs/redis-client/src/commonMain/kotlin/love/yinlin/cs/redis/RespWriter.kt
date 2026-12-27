@@ -6,27 +6,6 @@ internal class RespWriter(private val limit: Int) {
     var size = 0
         private set
 
-    fun clear() {
-        size = 0
-        if (bytes.size > 64 * 1024) bytes = ByteArray(256)
-    }
-
-    fun append(command: RedisCommand, arguments: List<ByteArray>) {
-        val count = arguments.size + 1
-        val name = command.bytes
-        var required = size.toLong() + decimalSize(count) + 3 + bulkSize(name.size)
-        for (argument in arguments) required += bulkSize(argument.size)
-        require(required <= limit) { "Redis request exceeds the configured byte limit" }
-        if (required > bytes.size) {
-            val capacity = maxOf(required, bytes.size.toLong() * 2).coerceAtMost(limit.toLong())
-            bytes = bytes.copyOf(capacity.toInt())
-        }
-
-        writeHeader('*', count)
-        writeBulk(name)
-        for (argument in arguments) writeBulk(argument)
-    }
-
     private fun decimalSize(value: Int): Int {
         var digits = 1
         var remaining = value
@@ -62,5 +41,26 @@ internal class RespWriter(private val limit: Int) {
     private fun writeCrlf() {
         bytes[size++] = 13
         bytes[size++] = 10
+    }
+
+    fun append(command: RedisCommand, arguments: List<ByteArray>) {
+        val count = arguments.size + 1
+        val name = command.bytes
+        var required = size.toLong() + decimalSize(count) + 3 + bulkSize(name.size)
+        for (argument in arguments) required += bulkSize(argument.size)
+        require(required <= limit) { "Redis request exceeds the configured byte limit" }
+        if (required > bytes.size) {
+            val capacity = maxOf(required, bytes.size.toLong() * 2).coerceAtMost(limit.toLong())
+            bytes = bytes.copyOf(capacity.toInt())
+        }
+
+        writeHeader('*', count)
+        writeBulk(name)
+        for (argument in arguments) writeBulk(argument)
+    }
+
+    fun clear() {
+        size = 0
+        if (bytes.size > 64 * 1024) bytes = ByteArray(256)
     }
 }

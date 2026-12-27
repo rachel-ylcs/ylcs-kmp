@@ -19,7 +19,7 @@ import love.yinlin.time.CurrentString
 
 fun ServerScope.accountAPI() {
     ApiAccountGetInviters.response {
-        val inviters = mysql.throwQuerySQL("SELECT name FROM user WHERE (privilege & ${UserPrivilege.VIP_ACCOUNT}) != 0")
+        val inviters = mysqlService.throwQuerySQL("SELECT name FROM user WHERE (privilege & ${UserPrivilege.VIP_ACCOUNT}) != 0")
         result(inviters.map { it.Object["name"].String })
     }
 
@@ -29,7 +29,7 @@ fun ServerScope.accountAPI() {
             Password check pwd
         }
 
-        val user = mysql.querySQLSingle("SELECT uid, pwd FROM user WHERE name = ?", name) ?: failure("ID未注册")
+        val user = mysqlService.querySQLSingle("SELECT uid, pwd FROM user WHERE name = ?", name) ?: failure("ID未注册")
         if (user["pwd"].String != MD5().encodeToHex(pwd)) failure("密码错误")
         val uid = user["uid"].Int
         // 根据 uid, platform, timestamp 生成 token
@@ -55,21 +55,21 @@ fun ServerScope.accountAPI() {
         }
 
         // 查询ID是否注册过或是否正在审批
-        if (mysql.querySQLSingle("""
+        if (mysqlService.querySQLSingle("""
             SELECT name FROM user WHERE name = ?
             UNION
             SELECT param1 FROM mail WHERE param1 = ? AND filter = '${Mail.Filter.Register}'
         """, name, name) != null) failure("\"${name}\"已注册或正在注册审批中")
 
         // 检查邀请人是否有审核资格
-        val inviter = mysql.querySQLSingle("""
+        val inviter = mysqlService.querySQLSingle("""
                 SELECT uid, privilege FROM user WHERE (privilege & ${UserPrivilege.VIP_ACCOUNT}) != 0 AND name = ?
             """, inviterName)
         if (inviter == null) failure("邀请人\"${inviterName}\"不存在")
         if (!UserPrivilege.vipAccount(inviter["privilege"].Int)) failure("邀请人\"${inviterName}\"无审核资格")
 
         // 提交申请
-        mysql.throwExecuteSQL("""
+        mysqlService.throwExecuteSQL("""
             INSERT INTO mail(uid, type, title, content, filter, param1, param2) ${values(7)}
         """, inviter["uid"].Int, Mail.Type.DECISION, "用户注册审核",
             "小银子\"${name}\"填写你作为邀请人注册，是否同意？",
@@ -104,14 +104,14 @@ fun ServerScope.accountAPI() {
         }
 
         // 先确定加锁顺序，事务内再核对账号和邀请关系。
-        val applicant = mysql.throwQuerySQL("SELECT uid, inviter FROM user WHERE name = ?", name)
+        val applicant = mysqlService.throwQuerySQL("SELECT uid, inviter FROM user WHERE name = ?", name)
             .firstOrNull()?.Object ?: failure("ID\"${name}\"未注册")
         val uid = applicant["uid"].Int
         val inviterUid = applicant["inviter"].IntNull ?: failure("原始ID请联系管理员修改密码")
         val inviterFirst = inviterUid < uid
         val inviterQuery = "SELECT name, privilege FROM user WHERE uid = ? FOR SHARE"
         val passwordHash = MD5().encodeToHex(pwd)
-        mysql.throwTransaction { transaction ->
+        mysqlService.throwTransaction { transaction ->
             val earlierInviter = if (inviterFirst) transaction.throwQuerySQL(inviterQuery, inviterUid).firstOrNull()?.Object else null
             val user = transaction.throwQuerySQL(
                 "SELECT inviter, CAST(name = ? AS SIGNED) AS nameMatches FROM user WHERE uid = ? FOR UPDATE", name, uid
@@ -156,7 +156,7 @@ fun ServerScope.accountAPI() {
         val uid = AN.throwExpireToken(token)
         val oldPwdMd5 = MD5().encodeToHex(oldPwd)
         val newPwdMd5 = MD5().encodeToHex(newPwd)
-        mysql.throwTransaction { transaction ->
+        mysqlService.throwTransaction { transaction ->
             val user = transaction.throwQuerySQLSingle("SELECT pwd FROM user WHERE uid = ? FOR UPDATE", uid)
             if (user["pwd"].String != oldPwdMd5) failure("原密码错误")
             if (oldPwdMd5 == newPwdMd5) failure("原密码与新密码相同")

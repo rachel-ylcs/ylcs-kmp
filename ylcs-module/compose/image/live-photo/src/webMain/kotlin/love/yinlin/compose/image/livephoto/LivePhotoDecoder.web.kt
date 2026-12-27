@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asComposeImageBitmap
 import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.withTimeoutOrNull
+import love.yinlin.coroutines.Coroutines
 import love.yinlin.exception.throwClean
 import love.yinlin.lang.asByteArray
 import love.yinlin.w3c.createElement
@@ -25,6 +25,7 @@ import org.w3c.dom.HTMLCanvasElement
 import org.w3c.dom.HTMLVideoElement
 import org.w3c.dom.url.URL
 import org.w3c.files.Blob
+import kotlin.time.Duration.Companion.seconds
 
 private fun browserVideoAvailable(): Boolean = js("typeof document !== 'undefined'")
 private fun livePhotoBlob(bytes: Int8Array): Blob = js("new Blob([bytes], {type: 'video/mp4'})")
@@ -51,7 +52,7 @@ internal actual val livePhotoPlatform: LivePhotoPlatform = object : LivePhotoPla
 }
 
 private suspend fun HTMLVideoElement.awaitFrame() {
-    val ready = withTimeoutOrNull(3000L) {
+    val ready = Coroutines.timeoutOrNull(3.seconds) {
         while (readyState < 2 || seeking) {
             check(error == null) { "Browser cannot decode the Live Photo clip" }
             delay(8L)

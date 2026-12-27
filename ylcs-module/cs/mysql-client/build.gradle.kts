@@ -1,7 +1,10 @@
+import love.yinlin.gradle.ExportLib
+
 plugins {
     install(
         libs.plugins.rachel,
         libs.plugins.kotlinMultiplatform,
+        libs.plugins.kotlinSerialization,
         libs.plugins.androidLibrary,
         libs.plugins.mavenPublish,
         libs.plugins.dokka,
@@ -25,7 +28,10 @@ rachel {
 
         sources {
             commonMain {
-                lib(libs.kotlinx.coroutines)
+                lib(
+                    ExportLib,
+                    projects.ylcsModule.core,
+                )
             }
 
             commonTest {
@@ -40,16 +46,26 @@ rachel {
             }
 
             androidMain(jvmMain)
+
             desktopMain(jvmMain)
 
             nativeMain(commonMain)
+
             iosMain(nativeMain)
-            nativeDesktopMain(nativeMain)
+
             harmonyMain(nativeMain)
 
             webMain(commonMain)
+
             jsMain(webMain)
+
             wasmJsMain(webMain)
+
+            windowsMain(nativeMain)
+
+            linuxMain(nativeMain)
+
+            macosMain(nativeMain)
         }
     }
 }

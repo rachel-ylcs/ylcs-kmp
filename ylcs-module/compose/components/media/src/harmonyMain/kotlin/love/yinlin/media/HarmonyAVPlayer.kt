@@ -5,11 +5,11 @@ import kotlinx.cinterop.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.ReceiveChannel
-import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.io.IOException
 import androidx.compose.ui.unit.IntSize
 import love.yinlin.concurrent.Lock
 import love.yinlin.concurrent.atomic
+import love.yinlin.coroutines.Coroutines
 import love.yinlin.exception.cleaning
 import love.yinlin.exception.throwClean
 import love.yinlin.platform.harmony.core.HarmonyAVPlayer as NativeAVPlayer
@@ -196,9 +196,9 @@ internal class HarmonyAVPlayer(
     }
 
     private suspend fun awaitState(target: State, timeoutMessage: String) {
-        val reached = withTimeoutOrNull(30.seconds) {
+        val reached = Coroutines.timeoutOrNull(30.seconds) {
             while (state() != target) {
-                withTimeoutOrNull(20.milliseconds) { stateChanges.receiveCatching() }
+                Coroutines.timeoutOrNull(20.milliseconds) { stateChanges.receiveCatching() }
             }
             true
         } ?: false

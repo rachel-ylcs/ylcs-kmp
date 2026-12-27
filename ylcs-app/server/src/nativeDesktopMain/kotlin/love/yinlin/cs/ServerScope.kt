@@ -1,6 +1,7 @@
 package love.yinlin.cs
 
 import io.github.smyrgeorge.sqlx4k.QueryExecutor
+import love.yinlin.cs.redis.RedisClient
 import love.yinlin.cs.service.MysqlService
 import love.yinlin.cs.service.RedisService
 import love.yinlin.cs.user.Authorization
@@ -9,10 +10,12 @@ import love.yinlin.data.rachel.mail.MailEntry
 
 class ServerScope(engine: ServerEngine) : APIScope(engine) {
     val callMap = buildCallBackMap<Mail.Filter, MailEntry, String, QueryExecutor>()
-    val mysql: MysqlService = MysqlService(this)
-    val redis: RedisService = RedisService(this)
+    val mysqlService: MysqlService = MysqlService(this)
+    val redisService: RedisService = RedisService(this)
 
-    override val services: List<ServerService> = [mysql, redis]
+    val redis: RedisClient get() = redisService.client
+
+    override val services: List<ServerService> = [mysqlService, redisService]
 
     val checker = ServerChecker()
 
@@ -34,5 +37,5 @@ class ServerScope(engine: ServerEngine) : APIScope(engine) {
     }
 
     @Suppress("PropertyName")
-    val AN = Authorization(logger, redis)
+    val AN = Authorization(redis)
 }

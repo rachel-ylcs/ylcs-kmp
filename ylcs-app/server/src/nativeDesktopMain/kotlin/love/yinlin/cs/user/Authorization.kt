@@ -1,16 +1,12 @@
 package love.yinlin.cs.user
 
-import love.yinlin.cs.ServerLogger
 import love.yinlin.cs.UnauthorizedException
-import love.yinlin.cs.service.RedisService
+import love.yinlin.cs.redis.RedisClient
 import love.yinlin.foundation.cryptography.AES
 import kotlin.io.encoding.Base64
 import kotlin.time.Duration.Companion.days
 
-class Authorization(
-    private val logger: ServerLogger,
-    private val redis: RedisService
-) {
+class Authorization(private val redis: RedisClient) {
     companion {
         const val TOKEN_SECRET_KEY = "TokenSecretKey"
     }
@@ -37,7 +33,7 @@ class Authorization(
     suspend fun throwGenerateToken(token: Token): String {
         val encryptedBytes = cipher.encode(token.bytes)
         val tokenString = Base64.encode(encryptedBytes)
-        redis.setex(token.key, tokenString, 30.days)
+        redis.set(token.key, tokenString, 30.days)
         return tokenString
     }
 
@@ -69,14 +65,12 @@ class Authorization(
     suspend fun removeToken(tokenString: String) {
         val token = parseToken(tokenString)
         val saveTokenString = redis[token.key]
-        if (saveTokenString == tokenString) redis.remove(token.key)
+        if (saveTokenString == tokenString) redis.del(token.key)
         else if (saveTokenString.isNullOrEmpty() && tokenString.isEmpty()) error("")
         else throw UnauthorizedException("token ${token.uid} unauthorized")
     }
 
     suspend fun removeAllTokens(uid: Int) {
-        if (uid > 0) {
-            for (tokenString in Token.keys(uid)) redis.remove(tokenString)
-        }
+        if (uid > 0) redis.del(Token.keys(uid))
     }
 }

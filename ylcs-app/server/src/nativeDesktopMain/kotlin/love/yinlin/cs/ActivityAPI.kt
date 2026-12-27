@@ -24,7 +24,7 @@ private val activityPhotoUploadMutex = Mutex()
 
 private suspend fun <R> ServerScope.activityTransaction(token: String, block: suspend QueryExecutor.() -> R): R {
     val uid = AN.throwExpireToken(token)
-    return mysql.throwTransaction { transaction ->
+    return mysqlService.throwTransaction { transaction ->
         val user = transaction.throwQuerySQLSingle("SELECT privilege FROM user WHERE uid = ? FOR SHARE", uid)
         if (!UserPrivilege.vipCalendar(user["privilege"].Int)) throw FailureException("无权限")
         transaction.block()
@@ -50,10 +50,10 @@ fun ServerScope.activityAPI() {
             SELECT aid, ts, tsInfo, location, shortTitle, title, content, price, saleTime, lineup, photo, link, playlist, hide
             FROM activity
         """.trimIndent()
-        val activities = if (token == null) mysql.throwQuerySQL("$query WHERE hide = 0 ORDER BY aid DESC")
+        val activities = if (token == null) mysqlService.throwQuerySQL("$query WHERE hide = 0 ORDER BY aid DESC")
         else {
             val uid = AN.throwExpireToken(token)
-            mysql.throwTransaction { transaction ->
+            mysqlService.throwTransaction { transaction ->
                 val user = transaction.throwQuerySQLSingle("SELECT privilege FROM user WHERE uid = ?", uid)
                 val where = if (UserPrivilege.vipCalendar(user["privilege"].Int)) "" else "WHERE hide = 0"
                 transaction.throwQuerySQL("$query $where ORDER BY aid DESC")

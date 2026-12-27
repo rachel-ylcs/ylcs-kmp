@@ -44,7 +44,7 @@ fun ServerScope.gameAPI() {
         catchingError { type.manager().check(info, question, answer) }?.then { failure("数据配置非法") }
         val actualCoin = (reward * GameConfig.rewardCostRatio).toInt()
         // 新增游戏行
-        mysql.throwTransaction {
+        mysqlService.throwTransaction {
             if (it.updateSQL("UPDATE user SET coin = coin - ? WHERE uid = ? AND coin >= ?", actualCoin, uid, actualCoin)) {
                 val gid = it.throwInsertSQLGeneratedKey("""
                     INSERT INTO game(uid, title, type, reward, num, cost, winner, info, question, answer) ${values(10)}
@@ -62,7 +62,7 @@ fun ServerScope.gameAPI() {
         }
 
         val uid = AN.throwExpireToken(token)
-        mysql.throwTransaction { transaction ->
+        mysqlService.throwTransaction { transaction ->
             val game = transaction.throwQuerySQLSingle("SELECT uid, reward, num, winner FROM game WHERE gid = ? AND isDeleted = 0 FOR UPDATE", gid)
             val userUid = game["uid"].Int
             if (userUid != uid) {
@@ -82,7 +82,7 @@ fun ServerScope.gameAPI() {
     }
 
     ApiGameGetGames.response { type, gid, num ->
-        val games = mysql.throwQuerySQL("""
+        val games = mysqlService.throwQuerySQL("""
             SELECT game.gid, user.name, game.ts, game.title, game.type, game.reward, game.num, game.cost, game.info,
                 IFNULL((
                     SELECT JSON_ARRAYAGG(COALESCE(u.name, 'Unknown'))
@@ -100,7 +100,7 @@ fun ServerScope.gameAPI() {
 
     ApiGameGetUserGames.response { token, gid, isCompleted, num ->
         val uid = AN.throwExpireToken(token)
-        val games = mysql.throwQuerySQL("""
+        val games = mysqlService.throwQuerySQL("""
             SELECT gid, ts, title, type, reward, num, cost, info, question, answer, isCompleted,
                 IFNULL((
                     SELECT JSON_ARRAYAGG(COALESCE(u.name, 'Unknown'))
@@ -120,7 +120,7 @@ fun ServerScope.gameAPI() {
 
     ApiGameGetUserGameRecords.response { token, rid, num ->
         val uid = AN.throwExpireToken(token)
-        val records = mysql.throwQuerySQL("""
+        val records = mysqlService.throwQuerySQL("""
             SELECT record.rid, record.gid, record.ts, user.name, game.title, game.type, record.answer, record.result
             FROM game_record AS record
             LEFT JOIN game ON record.gid = game.gid
@@ -133,7 +133,7 @@ fun ServerScope.gameAPI() {
     }
 
     ApiGameGetGameRank.response { game ->
-        val ranks = mysql.throwQuerySQL("""
+        val ranks = mysqlService.throwQuerySQL("""
             SELECT uid, name, cnt
             FROM game_rank
             WHERE type = ?
@@ -149,7 +149,7 @@ fun ServerScope.gameAPI() {
         }
 
         val uid = AN.throwExpireToken(token)
-        val preflight = mysql.throwTransaction { transaction ->
+        val preflight = mysqlService.throwTransaction { transaction ->
             val details = transaction.lockGameDetails(gid)
             details.checkPlayable(uid)
             details.type.manager().preflight(transaction, uid, details).copy(info = details.info, question = details.question)
@@ -164,7 +164,7 @@ fun ServerScope.gameAPI() {
 
         val uid = AN.throwExpireToken(token)
         val submittedAt = Clock.CurrentLong
-        val verification = mysql.throwTransaction { transaction ->
+        val verification = mysqlService.throwTransaction { transaction ->
             val details = transaction.lockGameDetails(gid)
             val record = transaction.throwQuerySQLSingle("""
                 SELECT rid, gid, uid, ts, answer, result
@@ -178,5 +178,5 @@ fun ServerScope.gameAPI() {
         result(verification)
     }
 
-    LyricsSockets.connect { LyricsSocketsManager(mysql, AN, logger, it) }
+    LyricsSockets.connect { LyricsSocketsManager(mysqlService, AN, logger, it) }
 }

@@ -11,7 +11,7 @@ abstract class StringSerializer<T>(name: String) : KSerializer<T> {
     abstract fun encode(value: T): String
     abstract fun decode(value: String): T
 
-    final override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("json.convert.$name", PrimitiveKind.STRING)
+    final override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("standard.$name", PrimitiveKind.STRING)
     final override fun serialize(encoder: Encoder, value: T) = encoder.encodeString(encode(value))
     final override fun deserialize(decoder: Decoder): T = decode(decoder.decodeString())
 }

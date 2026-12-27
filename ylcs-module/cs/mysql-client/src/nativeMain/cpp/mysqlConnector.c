@@ -6,7 +6,12 @@
 struct cm_cell {
     unsigned long length;
     my_bool is_null, error;
-    unsigned char bytes[256];
+    union {
+        unsigned char bytes[256];
+        unsigned long long integer;
+        float single;
+        double real;
+    } value;
 };
 
 int cm_initialize(void) { return mysql_library_init(0, NULL, NULL); }
@@ -57,18 +62,22 @@ void cm_bind_parameter(cm_bind *bind, unsigned int index, int type, void *value,
 int cm_bind_parameters(void *stmt, cm_bind *bind) { return mysql_stmt_bind_param(stmt, bind); }
 int cm_execute(void *stmt) { return mysql_stmt_execute(stmt); }
 unsigned int cm_columns(void *stmt) { return mysql_stmt_field_count(stmt); }
-void *cm_metadata(void *stmt) { return mysql_stmt_result_metadata(stmt); }
-void cm_free_metadata(void *meta) { mysql_free_result(meta); }
-cm_field *cm_column(void *meta, unsigned int index) { return mysql_fetch_field_direct(meta, index); }
+const cm_field *cm_result_fields(void *stmt) { return mariadb_stmt_fetch_fields(stmt); }
+const cm_field *cm_column(const cm_field *fields, unsigned int index) { return &fields[index]; }
 const char *cm_column_name(const cm_field *field) { return field->name; }
 int cm_column_type(const cm_field *field) { return field->type; }
+unsigned long cm_column_length(const cm_field *field) { return field->length; }
 unsigned int cm_column_flags(const cm_field *field) { return field->flags; }
 unsigned int cm_column_charset(const cm_field *field) { return field->charsetnr; }
-void cm_bind_cell(cm_bind *bind, cm_cell *cells, unsigned int index, int type) {
+void cm_bind_cell(cm_bind *bind, cm_cell *cells, unsigned int index, int type, int is_unsigned) {
     cm_cell *cell = &cells[index];
+    cell->length = 0;
+    cell->is_null = 0;
+    cell->error = 0;
     bind[index].buffer_type = type;
-    bind[index].buffer = cell->bytes;
-    bind[index].buffer_length = sizeof(cell->bytes);
+    bind[index].buffer = &cell->value;
+    bind[index].buffer_length = sizeof(cell->value.bytes);
+    bind[index].is_unsigned = is_unsigned;
     bind[index].length = &cell->length;
     bind[index].is_null = &cell->is_null;
     bind[index].error = &cell->error;
@@ -77,11 +86,22 @@ int cm_bind_columns(void *stmt, cm_bind *bind) { return mysql_stmt_bind_result(s
 int cm_fetch(void *stmt) { return mysql_stmt_fetch(stmt); }
 void cm_free_rows(void *stmt) { mysql_stmt_free_result(stmt); }
 int cm_null(const cm_cell *cells, unsigned int index) { return cells[index].is_null; }
+int cm_cell_error(const cm_cell *cells, unsigned int index) { return cells[index].error; }
 unsigned long cm_size(const cm_cell *cells, unsigned int index) { return cells[index].length; }
+unsigned long long cm_integer(const cm_cell *cells, unsigned int index) { return cells[index].value.integer; }
+float cm_float(const cm_cell *cells, unsigned int index) { return cells[index].value.single; }
+double cm_double(const cm_cell *cells, unsigned int index) { return cells[index].value.real; }
+int cm_bit(const cm_cell *cells, unsigned int index) {
+    const cm_cell *cell = &cells[index];
+    for (unsigned long i = 0; i < cell->length && i < sizeof(cell->value.bytes); ++i) {
+        if (cell->value.bytes[i] != 0) return 1;
+    }
+    return 0;
+}
 int cm_copy(void *stmt, const cm_bind *bind, const cm_cell *cells, unsigned int index,
                           unsigned char *target, unsigned long size) {
-    if (size <= sizeof(cells[index].bytes) && !cells[index].error) {
-        memcpy(target, cells[index].bytes, size);
+    if (size <= sizeof(cells[index].value.bytes) && !cells[index].error) {
+        memcpy(target, cells[index].value.bytes, size);
         return 0;
     }
     cm_bind column = {0};

@@ -4,5 +4,5 @@ import kotlinx.coroutines.Dispatchers
 
 internal actual val mysqlIoDispatcher get() = Dispatchers.Default
 
-internal actual suspend fun openMysqlConnection(options: MysqlClientOptions): MysqlDriverConnection =
+internal actual suspend fun openMysqlConnection(options: MysqlConfig): MysqlDriverConnection =
     throw MysqlUnsupportedPlatformException()

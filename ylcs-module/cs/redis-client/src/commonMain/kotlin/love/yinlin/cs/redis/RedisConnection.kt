@@ -1,15 +1,24 @@
 package love.yinlin.cs.redis
 
 import io.ktor.network.selector.SelectorManager
+import io.ktor.network.sockets.Socket
 import io.ktor.network.sockets.aSocket
+import io.ktor.network.sockets.openReadChannel
+import io.ktor.network.sockets.openWriteChannel
+import io.ktor.utils.io.writeFully
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.job
-import kotlinx.coroutines.withTimeoutOrNull
+import love.yinlin.concurrent.atomic
+import love.yinlin.coroutines.Coroutines
+import love.yinlin.exception.cleaning
+import love.yinlin.exception.throwClean
 
-internal class RedisConnection(private val transport: RedisTransport, private val options: RedisClientOptions) {
-    private val input = RespReader(transport::read, options.maxResponseBytes)
+internal class RedisConnection(private val socket: Socket, private val options: RedisClientOptions) {
+    private val readChannel = socket.openReadChannel()
+    private val writeChannel = socket.openWriteChannel(autoFlush = false)
+    private val closed = atomic(false)
+    private val input = RespReader(readChannel, options.maxResponseBytes)
     private val writer = RespWriter(options.maxRequestBytes)
 
     suspend fun authenticate() {
@@ -17,11 +26,15 @@ internal class RedisConnection(private val transport: RedisTransport, private va
         if (password != null) {
             val username = options.username
             val bytes = password.encodeToByteArray()
-            try {
-                val arguments = if (username == null) listOf(bytes) else listOf(username.encodeToByteArray(), bytes)
+
+            cleaning({
+                val arguments = buildList {
+                    if (username != null) add(username.encodeToByteArray())
+                    add(bytes)
+                }
                 val reply = request(RedisCommand.AUTH, arguments)
-                if (reply !is RedisReply.Text || reply.value != "OK") throw RedisAuthenticationException()
-            } finally {
+                if (reply !is RedisReply.Text || reply.value != "OK") throw RedisException.Authentication()
+            }) {
                 bytes.fill(0)
                 writer.bytes.fill(0)
                 writer.clear()
@@ -36,63 +49,55 @@ internal class RedisConnection(private val transport: RedisTransport, private va
     }
 
     suspend fun pipeline(pipeline: RedisPipeline): List<RedisReply> = exchange(pipeline.writer) {
-        val replies = ArrayList<RedisReply>(pipeline.size)
-        repeat(pipeline.size) {
+        List(pipeline.size) {
             currentCoroutineContext().ensureActive()
-            replies.add(input.read())
+            input.read()
         }
-        replies
     }
 
-    private suspend fun <T : Any> exchange(request: RespWriter, read: suspend () -> T): T {
-        try {
-            return withTimeoutOrNull(options.commandTimeout) {
-                val job = coroutineContext.job
-                transport.begin(job)
-                try {
-                    input.beginExchange()
-                    transport.write(request.bytes, request.size)
-                    read()
-                } finally {
-                    transport.end(job)
-                }
-            } ?: throw RedisCommandTimeoutException()
-        } catch (_: RedisTransportClosed) {
-            currentCoroutineContext().ensureActive()
-            throw RedisClosedException()
-        } catch (error: CancellationException) {
-            throw error
-        } catch (error: RedisException) {
-            throw error
-        } catch (error: Exception) {
-            throw RedisTransportException(error)
-        }
+    private suspend fun <T : Any> exchange(request: RespWriter, read: suspend () -> T): T = try {
+        Coroutines.timeoutOrNull(options.commandTimeout) {
+            if (closed.value) throw RedisException.Closed()
+            input.beginExchange()
+            writeChannel.writeFully(request.bytes, 0, request.size)
+            writeChannel.flush()
+            read()
+        } ?: throw RedisException.Exchange.CommandTimeout()
+    } catch (error: Exception) {
+        currentCoroutineContext().ensureActive()
+        if (closed.value) throw RedisException.Closed()
+        if (error is CancellationException || error is RedisException) throw error
+        throw RedisException.Exchange.Transport(error)
     }
 
     fun close() {
-        transport.close()
+        if (!closed.compareAndSet(expect = false, update = true)) return
+        val cause = RedisException.Closed()
+        cleaning({
+            readChannel.cancel(cause)
+            writeChannel.cancel(cause)
+        }, socket::close)
     }
 
-    companion object {
+    companion {
         suspend fun open(selector: SelectorManager, options: RedisClientOptions): RedisConnection {
             val socket = try {
                 aSocket(selector).tcp().connect(options.host, options.port) {
                     noDelay = true
                     keepAlive = true
                 }
-            } catch (error: UnsupportedOperationException) {
-                throw RedisUnsupportedPlatformException(error)
-            } catch (error: CancellationException) {
-                throw error
-            } catch (error: Exception) {
-                throw RedisConnectException("Could not connect to Redis", error)
             }
-            try {
-                return RedisConnection(openRedisTransport(socket, selector), options)
-            } catch (error: Throwable) {
-                socket.close()
+            catch (error: UnsupportedOperationException) {
                 throw error
             }
+            catch (error: CancellationException) {
+                throw error
+            }
+            catch (error: Exception) {
+                throw RedisException.Connect("Could not connect to Redis", error)
+            }
+
+            return throwClean({ RedisConnection(socket, options) }, socket::close)
         }
     }
 }

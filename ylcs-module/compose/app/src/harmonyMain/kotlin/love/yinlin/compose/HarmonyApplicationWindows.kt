@@ -7,7 +7,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
+import love.yinlin.coroutines.Coroutines
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
 import love.yinlin.lang.then
@@ -78,7 +78,7 @@ internal class HarmonyApplicationWindows(
 
         entry.opening = scope.launch {
             catchingError {
-                val displayed = withTimeoutOrNull(10.seconds) {
+                val displayed = Coroutines.timeoutOrNull(10.seconds) {
                     val windowId = host.open(id, options)
                     surface.setWindowViewport(windowId, IntOffset.Zero)
                     firstFrame.await()

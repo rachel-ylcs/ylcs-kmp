@@ -15,13 +15,13 @@ import love.yinlin.serialization.toJsonString
 fun ServerScope.rhymeAPI() {
     ApiRhymeGetUserRepository.response { token ->
         val uid = AN.throwExpireToken(token)
-        val userData = mysql.throwQuerySQLSingle("SELECT rhyme FROM user_data WHERE uid = ?", uid)
+        val userData = mysqlService.throwQuerySQLSingle("SELECT rhyme FROM user_data WHERE uid = ?", uid)
         result(userData.obj("rhyme").to<RhymeRepository>())
     }
 
     ApiRhymeUnlockCharacter.response { token, id ->
         val uid = AN.throwExpireToken(token)
-        mysql.throwTransaction { transaction ->
+        mysqlService.throwTransaction { transaction ->
             val coin = transaction.throwQuerySQLSingle("SELECT coin FROM user WHERE uid = ? FOR UPDATE", uid)["coin"].Int
             val cost = CharacterInfo.Pool[id]?.cost ?: failure("未知立绘")
             if (coin < cost) failure("你的银币不够哦")
@@ -42,7 +42,7 @@ fun ServerScope.rhymeAPI() {
     ApiRhymeUploadRecord.response { token, sid, result ->
         val uid = AN.throwExpireToken(token)
         if (result.uid != uid || result.sid != sid || !result.valid) failure("数据一致性校验失败")
-        mysql.throwInsertSQLGeneratedKey("""
+        mysqlService.throwInsertSQLGeneratedKey("""
             INSERT INTO rhyme_record(sid, uid, difficulty, score, result) ${values(5)}
         """, sid, uid, result.difficulty, result.score, result.toJsonString())
     }
@@ -53,7 +53,7 @@ fun ServerScope.rhymeAPI() {
             "(SELECT rid, uid, result FROM rhyme_record WHERE sid = ? AND difficulty = ${it.ordinal} ORDER BY score DESC, rid ASC LIMIT 10)"
         }
         val args = Array<Any?>(enumSize<RhymeDifficulty>()) { sid }
-        val rankList = mysql.throwQuerySQL("""
+        val rankList = mysqlService.throwQuerySQL("""
             SELECT t.rid, t.uid, t.result, u.name 
             FROM (
                 $sql

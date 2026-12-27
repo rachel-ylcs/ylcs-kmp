@@ -3,6 +3,15 @@ package love.yinlin.cs.mysql
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.toKString
 import kotlinx.coroutines.runBlocking
+import kotlinx.datetime.TimeZone
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonPrimitive
+import love.yinlin.serialization.custom.ByteArraySerializer
+import love.yinlin.serialization.String
+import love.yinlin.serialization.parseJsonValue
+import love.yinlin.serialization.to
+import love.yinlin.serialization.toJson
 import platform.posix.getenv
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -12,50 +21,131 @@ class MysqlWindowsTest {
     @Test
     fun readOnlySchemaFixture() = runBlocking {
         val host = getenv("RACHEL_MYSQL_TEST_HOST")?.toKString() ?: return@runBlocking
-        verifyMysqlSchemaFixture(MysqlClientOptions(
-            database = "rachel_test",
+        verifyMysqlSchemaFixture(MysqlConfig(
+            name = getenv("RACHEL_MYSQL_TEST_DATABASE")?.toKString() ?: "rachel_test",
             host = host,
             port = getenv("RACHEL_MYSQL_TEST_PORT")?.toKString()?.toInt() ?: 3306,
             username = checkNotNull(getenv("RACHEL_MYSQL_TEST_USER")?.toKString()),
             password = getenv("RACHEL_MYSQL_TEST_PASSWORD")?.toKString().orEmpty(),
-            tls = MysqlTlsMode.REQUIRED,
+            tls = MysqlTLSMode.REQUIRED,
         ), localWrites = getenv("RACHEL_MYSQL_TEST_LOCAL_WRITES")?.toKString() == "1")
         println("MySQL fixture verified")
+    }
+
+    @Test
+    fun readsServiceConfig() {
+        val config = """{"name":"rachel_test","timezone":"+0830","maxPoolSize":4,"idleTimeout":1234,"maxLifetime":5678}"""
+            .parseJsonValue<MysqlConfig>()
+        assertEquals("rachel_test", config.name)
+        assertEquals("+08:30", config.timezone?.id)
+        assertEquals("+08:30", config.sessionTimeZoneOffset)
+        assertEquals(4, config.maxPoolSize)
+        assertEquals(1234L, config.idleTimeout.inWholeMilliseconds)
+        assertEquals(5678L, config.maxLifetime.inWholeMilliseconds)
+        val copy = config.copy(name = "rachel_copy", maxPoolSize = 8)
+        val encoded = copy.toJson() as JsonObject
+        assertEquals(JsonPrimitive("rachel_copy"), encoded["name"])
+        assertEquals(JsonPrimitive("+08:30"), encoded["timezone"])
+        assertEquals(JsonPrimitive(8), encoded["maxPoolSize"])
+        assertEquals(JsonPrimitive(1234), encoded["idleTimeout"])
+        assertEquals(JsonPrimitive(5678), encoded["maxLifetime"])
+        assertEquals(copy, encoded.to<MysqlConfig>())
+        assertEquals(MysqlConfig(), "{}".parseJsonValue<MysqlConfig>())
+        assertEquals(TimeZone.UTC, """{"timezone":"UTC"}""".parseJsonValue<MysqlConfig>().timezone)
+        assertEquals(null, """{"timezone":null}""".parseJsonValue<MysqlConfig>().timezone)
+    }
+
+    @OptIn(ExperimentalForeignApi::class)
+    @Test
+    fun jsonCommandsWithLocalWrites() = runBlocking {
+        val password = getenv("RACHEL_MYSQL_LOCAL_FIXTURE_PASSWORD")?.toKString() ?: return@runBlocking
+        val options = MysqlConfig(
+            name = "rachel_test",
+            host = "127.0.0.1",
+            port = 13316,
+            username = "mysql_fixture",
+            password = password,
+            tls = MysqlTLSMode.REQUIRED,
+            maxPoolSize = 1,
+        )
+        verifyMysqlSchemaFixture(options, localWrites = true)
+        println("MySQL JSON write fixture verified")
+        verifyResultBufferReuse(options)
+        println("MySQL result buffer reuse verified")
     }
 
     @OptIn(ExperimentalForeignApi::class)
     @Test
     fun reusesPreparedStatementsAndEvictsTheLeastRecentlyUsed() = runBlocking {
         if (getenv("RACHEL_MYSQL_CACHE_TEST")?.toKString() != "1") return@runBlocking
-        val client = MysqlClient.connect(MysqlClientOptions(
-            database = "rachel",
+        val client = MysqlClient.connect(MysqlConfig(
+            name = "rachel",
             host = "127.0.0.1",
             port = 13316,
             username = "mysql_fixture",
             password = checkNotNull(getenv("RACHEL_MYSQL_PROBE_PASSWORD")?.toKString()),
-            tls = MysqlTlsMode.DISABLED,
-            maxConnections = 1,
+            tls = MysqlTLSMode.DISABLED,
+            maxPoolSize = 1,
         ))
         try {
             client.transaction(readOnly = true) {
                 val status = "SHOW SESSION STATUS LIKE 'Com_stmt_prepare'"
                 val sql = "SELECT CAST(? AS SIGNED) AS cache_target FROM rachel.test LIMIT 1"
-                val before = query(status).rows.single().text(1)!!.toLong()
-                repeat(8) { assertEquals(it.toString(), query(sql, it).rows.single().text(0)) }
-                val after = query(status).rows.single().text(1)!!.toLong()
+                val before = throwQuerySQLSingle(status)["Value"].String.toLong()
+                repeat(8) { assertEquals(it.toString(), throwQuerySQLSingle(sql, it)["cache_target"].String) }
+                val after = throwQuerySQLSingle(status)["Value"].String.toLong()
                 assertEquals(1L, after - before)
 
                 repeat(32) { index ->
-                    query("SELECT CAST(? AS SIGNED) AS cache_entry_$index FROM rachel.test LIMIT 1", index)
+                    throwQuerySQLSingle("SELECT CAST(? AS SIGNED) AS cache_entry_$index FROM rachel.test LIMIT 1", index)
                 }
-                val beforeReprepare = query(status).rows.single().text(1)!!.toLong()
-                assertEquals("42", query(sql, 42).rows.single().text(0))
-                val afterReprepare = query(status).rows.single().text(1)!!.toLong()
+                val beforeReprepare = throwQuerySQLSingle(status)["Value"].String.toLong()
+                assertEquals("42", throwQuerySQLSingle(sql, 42)["cache_target"].String)
+                val afterReprepare = throwQuerySQLSingle(status)["Value"].String.toLong()
                 assertEquals(1L, afterReprepare - beforeReprepare)
             }
         } finally {
             client.close()
         }
         println("MySQL native prepared statement cache verified")
+    }
+}
+
+private suspend fun verifyResultBufferReuse(options: MysqlConfig) {
+    val client = MysqlClient.connect(options)
+    try {
+        val table = "mysql_client_buffer_fixture"
+        val query = "SELECT * FROM $table"
+        val label = "茶".repeat(600) + '\u0000'
+        val shortBytes = ByteArray(2048) { it.toByte() }
+        val longBytes = ByteArray(5000) { (it * 3).toByte() }
+        client.updateSQL("CREATE TEMPORARY TABLE $table (label TEXT, payload BLOB)")
+        client.throwExecuteSQL("INSERT INTO $table VALUES (?, ?)", label, shortBytes)
+        val first = client.throwQuerySQLSingle(query)
+        check(first["label"] == JsonPrimitive(label) && first.getValue("payload").to(ByteArraySerializer).contentEquals(shortBytes))
+
+        val widths: List<Int> = [40, 70]
+        for (width in widths) {
+            val columns = (0 ..< width).joinToString { "$it AS c$it" }
+            val row = client.throwQuerySQLSingle("SELECT $columns")
+            check(row.size == width && row["c${width - 1}"] == JsonPrimitive(width - 1))
+        }
+        check(client.throwQuerySQLSingle("SELECT NULL AS missing")["missing"] == JsonNull)
+
+        client.throwExecuteSQL("UPDATE $table SET label = ?, payload = ?", "17", longBytes)
+        client.updateSQL("ALTER TABLE $table MODIFY COLUMN label INT NOT NULL")
+        val second = client.throwQuerySQLSingle(query)
+        check(second.size == 2 && second["label"] == JsonPrimitive(17))
+        check(second.getValue("payload").to(ByteArraySerializer).contentEquals(longBytes))
+        check(first["label"] == JsonPrimitive(label) && first.getValue("payload").to(ByteArraySerializer).contentEquals(shortBytes))
+
+        val sizes: List<Int> = [0, 1, 256, 257, 4096, 4097]
+        for (size in sizes) {
+            val expected = ByteArray(size) { (it * 3 - 1).toByte() }
+            val payload = client.throwQuerySQLSingle("SELECT CAST(? AS BINARY) AS payload", expected).getValue("payload")
+            check(payload.String == ByteArraySerializer.encode(expected))
+        }
+    } finally {
+        client.close()
     }
 }

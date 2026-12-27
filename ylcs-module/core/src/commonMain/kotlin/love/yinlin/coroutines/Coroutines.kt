@@ -6,10 +6,12 @@ import kotlinx.coroutines.nonCancellable
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 import kotlin.coroutines.CoroutineContext
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalContracts::class)
@@ -64,12 +66,14 @@ object Coroutines {
         return nonCancellable(block)
     }
 
-    suspend inline fun <T> timeout(limit: Int, noinline block: suspend CoroutineScope.() -> T): T {
+    suspend fun <T> timeout(limit: Duration, block: suspend CoroutineScope.() -> T): T {
         contract {
             callsInPlace(block, InvocationKind.EXACTLY_ONCE)
         }
-        return withTimeout(limit.milliseconds, block)
+        return withTimeout(limit, block)
     }
+
+    suspend fun <T> timeoutOrNull(limit: Duration, block: suspend CoroutineScope.() -> T): T? = withTimeoutOrNull(limit, block)
 
     inline fun dispatchUI(crossinline action: () -> Unit) {
         val dispatcher = Dispatchers.Main.immediate

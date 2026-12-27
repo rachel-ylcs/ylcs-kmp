@@ -20,6 +20,8 @@ class MysqlService(scope: APIScope) : ServerService(scope) {
     @PublishedApi
     internal var client: MySQL? = null
 
+    override val isActive: Boolean get() = client != null
+
     override suspend fun onStart() {
         (
             val host,

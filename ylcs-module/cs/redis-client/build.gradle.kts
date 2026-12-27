@@ -1,3 +1,5 @@
+import love.yinlin.gradle.ExportLib
+
 plugins {
     install(
         libs.plugins.rachel,
@@ -18,28 +20,10 @@ rachel {
             commonMain {
                 lib(
                     libs.ktor.network,
-                    libs.kotlinx.coroutines
+                    ExportLib,
+                    projects.ylcsModule.core,
                 )
             }
-
-            commonTest {
-                lib(
-                    libs.test,
-                    libs.kotlinx.coroutines.test
-                )
-            }
-
-            val nonWindowsMain by create(commonMain)
-            androidMain(nonWindowsMain)
-            desktopMain(nonWindowsMain)
-            appleMain(nonWindowsMain)
-            iosMain(appleMain)
-            macosMain(appleMain)
-            linuxMain(nonWindowsMain)
-            harmonyMain(nonWindowsMain)
-            webMain(nonWindowsMain)
-            jsMain(webMain)
-            wasmJsMain(webMain)
         }
     }
 }

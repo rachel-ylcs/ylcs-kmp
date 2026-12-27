@@ -160,7 +160,7 @@ repository {
                 module("client-engine")
                 module("server-engine")
                 module("redis-client", "mysql-client")
-                module("server-service-mysql", "server-service-redis")
+                module("server-service-mysql")
             }
 
             module("platform") {

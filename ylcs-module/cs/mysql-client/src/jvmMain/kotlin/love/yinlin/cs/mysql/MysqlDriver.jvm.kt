@@ -2,6 +2,8 @@ package love.yinlin.cs.mysql
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonPrimitive
 import java.sql.Connection
 import java.sql.PreparedStatement
 import java.sql.ResultSet
@@ -12,13 +14,13 @@ import java.util.Properties
 
 internal actual val mysqlIoDispatcher get() = Dispatchers.IO
 
-internal actual suspend fun openMysqlConnection(options: MysqlClientOptions): MysqlDriverConnection = withContext(mysqlIoDispatcher) {
+internal actual suspend fun openMysqlConnection(options: MysqlConfig): MysqlDriverConnection = withContext(mysqlIoDispatcher) {
     val host = options.host.removeSurrounding("[", "]")
     require(host.matches(Regex("[A-Za-z0-9_.:%-]+"))) { "Invalid MySQL host" }
     val authority = if (':' in host) "[$host]" else host
     val database = buildString {
         val hex = "0123456789ABCDEF"
-        for (item in options.database.encodeToByteArray()) {
+        for (item in options.name.encodeToByteArray()) {
             val value = item.toInt() and 255
             val char = value.toChar()
             if (value < 128 && (char.isLetterOrDigit() || char in "-._~")) append(char)
@@ -37,9 +39,9 @@ internal actual suspend fun openMysqlConnection(options: MysqlClientOptions): My
         setProperty("connectTimeout", options.connectTimeout.inWholeMilliseconds.coerceIn(1, Int.MAX_VALUE.toLong()).toString())
         setProperty("socketTimeout", options.commandTimeout.inWholeMilliseconds.coerceIn(1, Int.MAX_VALUE.toLong()).toString())
         setProperty("sslMode", when (options.tls) {
-            MysqlTlsMode.VERIFY_IDENTITY -> "verify-full"
-            MysqlTlsMode.REQUIRED -> "trust"
-            MysqlTlsMode.DISABLED -> "disable"
+            MysqlTLSMode.VERIFY_IDENTITY -> "verify-full"
+            MysqlTLSMode.REQUIRED -> "trust"
+            MysqlTLSMode.DISABLED -> "disable"
         })
         options.caFile?.let { setProperty("serverSslCert", it) }
     }
@@ -51,7 +53,7 @@ internal actual suspend fun openMysqlConnection(options: MysqlClientOptions): My
     }
     try {
         val connection = JdbcMysqlConnection(handle, options)
-        options.sessionTimeZone?.let { connection.run("SET time_zone = ?", [MysqlParameter.Text(it.encodeToByteArray())]) }
+        options.sessionTimeZoneOffset?.let { connection.run("SET time_zone = ?", [MysqlParameter.Text(it.encodeToByteArray())], MysqlResultMode.EXECUTION) }
         connection
     } catch (error: Throwable) {
         handle.close()
@@ -59,7 +61,7 @@ internal actual suspend fun openMysqlConnection(options: MysqlClientOptions): My
     }
 }
 
-private class JdbcMysqlConnection(private val handle: Connection, private val options: MysqlClientOptions) : MysqlDriverConnection {
+private class JdbcMysqlConnection(private val handle: Connection, private val options: MysqlConfig) : MysqlDriverConnection {
     override fun command(sql: String): MysqlExecutionResult = jdbc {
         require(sql.isNotBlank() && '\u0000' !in sql)
         handle.createStatement().use { statement ->
@@ -69,17 +71,14 @@ private class JdbcMysqlConnection(private val handle: Connection, private val op
         }
     }
 
-    override fun run(sql: String, parameters: List<MysqlParameter>): MysqlResponse {
+    override fun run(sql: String, parameters: List<MysqlParameter>, mode: MysqlResultMode): MysqlResponse {
         require(sql.isNotBlank() && '\u0000' !in sql)
         return jdbc {
             handle.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS).use { statement ->
                 statement.queryTimeout = options.commandTimeout.mysqlSeconds()
                 parameters.forEachIndexed { index, value -> statement.bind(index + 1, value) }
-                val response = if (statement.execute()) {
-                    val result = statement.resultSet.use { read(it) }
-                    MysqlResponse(result, MysqlExecutionResult(0, null))
-                }
-                else MysqlResponse(null, statement.execution())
+                val response = if (statement.execute()) statement.resultSet.use { read(it, mode) }
+                else MysqlResponse.Execution(statement.execution())
                 statement.checkSingleResult()
                 response
             }
@@ -122,7 +121,7 @@ private class JdbcMysqlConnection(private val handle: Connection, private val op
         }
     }
 
-    private fun read(result: ResultSet): MysqlResultSet {
+    private fun read(result: ResultSet, mode: MysqlResultMode): MysqlResponse {
         val meta = result.metaData
         val columns = List(meta.columnCount) { index ->
             val i = index + 1
@@ -132,30 +131,52 @@ private class JdbcMysqlConnection(private val handle: Connection, private val op
                 (type in unsignedTypes && !meta.isSigned(i)))
         }
         var remaining = options.maxResultBytes
-        val rows = mutableListOf<MysqlRow>()
-        while (result.next()) {
-            if (rows.size == options.maxRows) throw MysqlResultLimitException()
-            val values = columns.mapIndexed { index, column ->
-                val i = index + 1
-                if (column.binary) {
-                    result.getBytes(i)?.let {
-                        remaining -= it.size
-                        if (remaining < 0) throw MysqlResultLimitException()
-                        MysqlValue.Binary(it)
-                    }
+        return readMysqlRows(mode, options.maxRows, columns, result::next) { index, column ->
+            val i = index + 1
+            val kind = column.kind
+            val scalar = when (kind) {
+                MysqlColumnKind.BOOLEAN -> result.getBoolean(i).let { if (result.wasNull()) JsonNull else mysqlJsonBoolean(it) }
+                MysqlColumnKind.INTEGER -> result.getLong(i).let { if (result.wasNull()) JsonNull else JsonPrimitive(it) }
+                MysqlColumnKind.UNSIGNED_BIGINT -> JsonPrimitive(result.getObject(i) as Number?)
+                MysqlColumnKind.FLOAT -> result.getFloat(i).let { if (result.wasNull()) JsonNull else JsonPrimitive(it) }
+                MysqlColumnKind.DOUBLE -> result.getDouble(i).let { if (result.wasNull()) JsonNull else JsonPrimitive(it) }
+                MysqlColumnKind.BIT, MysqlColumnKind.BYTES -> {
+                    val bytes = result.getBytes(i) ?: return@readMysqlRows JsonNull
+                    remaining -= bytes.size
+                    if (remaining < 0) throw MysqlResultLimitException()
+                    return@readMysqlRows if (kind == MysqlColumnKind.BIT) mysqlJsonBoolean(bytes.any { it != 0.toByte() })
+                    else mysqlJsonBytes(bytes)
                 }
-                else {
-                    result.getString(i)?.let {
-                        remaining -= it.encodeToByteArray().size
-                        if (remaining < 0) throw MysqlResultLimitException()
-                        MysqlValue.Text(it)
-                    }
+                MysqlColumnKind.TEXT -> {
+                    val text = result.getString(i) ?: return@readMysqlRows JsonNull
+                    remaining -= text.mysqlUtf8Size()
+                    if (remaining < 0) throw MysqlResultLimitException()
+                    return@readMysqlRows column.textToJson(text)
                 }
             }
-            rows.add(MysqlRow(columns, values))
+            if (scalar !== JsonNull) remaining -= if (kind == MysqlColumnKind.BOOLEAN) 1 else scalar.content.length
+            if (remaining < 0) throw MysqlResultLimitException()
+            scalar
         }
-        return MysqlResultSet(columns, rows)
     }
+}
+
+private fun String.mysqlUtf8Size(): Long {
+    var size = length.toLong()
+    var i = 0
+    while (i < length) {
+        val char = this[i++]
+        when {
+            char.code < 0x80 -> Unit
+            char.code < 0x800 -> size++
+            char.isHighSurrogate() && i < length && this[i].isLowSurrogate() -> {
+                size += 2
+                i++
+            }
+            !char.isSurrogate() -> size += 2
+        }
+    }
+    return size
 }
 
 private val unsignedTypes: Set<MysqlType> = [

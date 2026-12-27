@@ -147,15 +147,16 @@ mysql.throwTransaction { transaction ->
 redis["session:example"] = "42"
 val value = redis["session:example"]
 
-redis.setex("verification:example", "placeholder", 5.minutes)
-redis.remove("session:example")
+redis.set("verification:example", "placeholder", 5.minutes)
+redis.del(["session:example", "session:other"])
 
-redis.pipeline {
-    // 组合相关操作。
+val replies = redis.pipeline {
+    set("session:example", "42")
+    get("session:example")
 }
 ```
 
-服务使用连接池。部分方法在 client 为 `null` 时直接不执行或返回 `null`，因此调用方需遵守服务已启动的生命周期前提。
+`RedisService` 随服务端启动连接池，通过 `RedisService.client` 提供 `RedisClient`。`RedisClient` 和 `RedisPipeline` 共享 `RedisExecutor` 的命令。在客户端读取不存在的键时返回 `null`，服务未启动时执行命令会报错。Pipeline 块内的命令只入队，`get` 暂时返回 `null`，`del` 暂时返回 `0`。块结束后统一发送，通过 `pipeline` 的返回值按入队顺序取得实际回复。
 
 ## 配置
 

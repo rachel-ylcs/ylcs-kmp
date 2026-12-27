@@ -2,10 +2,11 @@ package love.yinlin.media
 
 import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.withTimeoutOrNull
+import love.yinlin.coroutines.Coroutines
 import love.yinlin.exception.cleaning
 import love.yinlin.exception.throwClean
 import org.jetbrains.skia.Image
+import kotlin.time.Duration.Companion.milliseconds
 
 /** 在一个协程内依次读取本地视频的静音帧。调用方拥有返回的 Skia Image。 */
 class DesktopVideoFrameReader private constructor(
@@ -54,14 +55,14 @@ class DesktopVideoFrameReader private constructor(
 
         private suspend fun awaitFrame(backend: AudioBackend, timeMillis: Long = 0L, previous: Long? = null): VideoFrameInfo {
             val revision = backend.revision
-            val changedFrame = withTimeoutOrNull(if (previous == null) 3500L else 350L) {
+            val changedFrame = Coroutines.timeoutOrNull(if (previous == null) 3500.milliseconds else 350.milliseconds) {
                 var frame: VideoFrameInfo? = null
                 while (frame == null) {
-                    val snapshot = backend.query()
-                    check(snapshot.error == 0L) { "Desktop video backend error ${snapshot.error}" }
+                    (val position, val duration, val error) = backend.query()
+                    check(error == 0L) { "Desktop video backend error $error" }
                     val info = backend.withHandle(null) { VideoNative.info(it, revision) }
-                    if (info != null && info.serial != previous && snapshot.duration > 0L && snapshot.position + 33L >= timeMillis) frame = info
-                    else delay(8L)
+                    if (info != null && info.serial != previous && duration > 0L && position + 33L >= timeMillis) frame = info
+                    else delay(8.milliseconds)
                 }
                 frame
             }

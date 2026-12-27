@@ -1,6 +1,5 @@
 package love.yinlin.cs.redis
 
-/** Replies returned in command order by a pipeline. */
 sealed interface RedisReply {
     data class Text(val value: String) : RedisReply
     class Bytes(val value: ByteArray) : RedisReply

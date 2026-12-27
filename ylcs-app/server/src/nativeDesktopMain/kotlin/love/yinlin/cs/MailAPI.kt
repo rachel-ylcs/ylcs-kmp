@@ -11,7 +11,7 @@ import love.yinlin.serialization.to
 fun ServerScope.mailAPI() {
     ApiMailGetMails.response { token, isProcessed, mid, num ->
         val uid = AN.throwExpireToken(token)
-        val mails = mysql.throwQuerySQL("""
+        val mails = mysqlService.throwQuerySQL("""
 			SELECT mid, uid, ts, type, processed, title, content
 			FROM mail
 			WHERE uid = ? AND ${
@@ -30,7 +30,7 @@ fun ServerScope.mailAPI() {
         }
 
         val uid = AN.throwExpireToken(token)
-        val ret = mysql.throwTransaction { transaction ->
+        val ret = mysqlService.throwTransaction { transaction ->
             val mailEntry = transaction.throwQuerySQLSingle("""
                 SELECT uid, processed, filter, param1, param2, param3, info
                 FROM mail
@@ -63,6 +63,6 @@ fun ServerScope.mailAPI() {
         }
 
         val uid = AN.throwExpireToken(token)
-        mysql.throwExecuteSQL("DELETE FROM mail WHERE mid = ? AND uid = ?", mid, uid)
+        mysqlService.throwExecuteSQL("DELETE FROM mail WHERE mid = ? AND uid = ?", mid, uid)
     }
 }

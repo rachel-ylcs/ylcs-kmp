@@ -3,8 +3,7 @@ package love.yinlin.cs.redis
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
-/** Connection, pool and protocol limits for one standalone Redis endpoint. */
-class RedisClientOptions(
+data class RedisClientOptions(
     val host: String = "localhost",
     val port: Int = 6379,
     val username: String? = null,
@@ -35,4 +34,6 @@ class RedisClientOptions(
         require(maxRequestBytes >= 64)
         require(maxResponseBytes >= 64)
     }
+
+    override fun toString(): String = "RedisClientOptions"
 }

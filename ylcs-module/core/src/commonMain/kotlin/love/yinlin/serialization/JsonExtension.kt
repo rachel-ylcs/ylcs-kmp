@@ -4,6 +4,7 @@ package love.yinlin.serialization
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.SerializationStrategy
 import kotlinx.serialization.json.*
+import love.yinlin.serialization.custom.ByteArraySerializer
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract

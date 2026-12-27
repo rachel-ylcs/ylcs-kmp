@@ -23,7 +23,7 @@ import love.yinlin.time.CurrentString
 fun ServerScope.profileAPI() {
     ApiProfileGetProfile.response { token ->
         val uid = AN.throwExpireToken(token)
-        val profile = mysql.throwTransaction { transaction ->
+        val profile = mysqlService.throwTransaction { transaction ->
             val user = transaction.throwQuerySQLSingle("""
                 SELECT u1.uid, u1.name, u1.privilege, u1.signature, u1.label, u1.exp, u1.coin, u1.follows, u1.followers, u2.name AS inviterName, d.signin
                 FROM user AS u1
@@ -48,7 +48,7 @@ fun ServerScope.profileAPI() {
         }
 
         val uid1 = token?.let { AN.throwExpireToken(it) }
-        val user = mysql.throwQuerySQLSingle("""
+        val user = mysqlService.throwQuerySQLSingle("""
             SELECT u.uid, u.name, u.signature, u.label, u.exp, u.follows, u.followers,
                 CAST(f1.isBlocked AS SIGNED) AS relationship1, CAST(f2.isBlocked AS SIGNED) AS relationship2
             FROM user AS u
@@ -83,7 +83,7 @@ fun ServerScope.profileAPI() {
         val uid = AN.throwExpireToken(token)
         val cost = UserConstraint.RENAME_COIN_COST
         val nameTaken = "ID\"${name}\"已被注册"
-        mysql.throwTransaction { transaction ->
+        mysqlService.throwTransaction { transaction ->
             val user = transaction.throwQuerySQL("SELECT coin FROM user WHERE uid = ? FOR UPDATE", uid).firstOrNull()?.Object
             if (transaction.throwQuerySQL("SELECT 1 FROM user WHERE name = ?", name).isNotEmpty()) failure(nameTaken)
             if (user == null || user["coin"].Int < cost) failure("你的银币不够哦")
@@ -106,7 +106,7 @@ fun ServerScope.profileAPI() {
         }
 
         val uid = AN.throwExpireToken(token)
-        mysql.throwExecuteSQL("UPDATE user SET signature = ? WHERE uid = ?", signature, uid)
+        mysqlService.throwExecuteSQL("UPDATE user SET signature = ? WHERE uid = ?", signature, uid)
     }
 
     ApiProfileUpdateAvatar.response { token, avatar ->
@@ -128,7 +128,7 @@ fun ServerScope.profileAPI() {
 
     ApiProfileSignin.response { token ->
         val uid = AN.throwExpireToken(token)
-        mysql.throwTransaction { transaction ->
+        mysqlService.throwTransaction { transaction ->
             transaction.throwQuerySQLSingle("SELECT uid FROM user WHERE uid = ? FOR UPDATE", uid)
             val userData = transaction.throwQuerySQLSingle("SELECT signin FROM user_data WHERE uid = ? FOR UPDATE", uid)
             // 查询是否签到 ... 签到记录46字节(368位)

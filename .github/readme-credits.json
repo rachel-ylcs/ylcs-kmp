@@ -23,10 +23,6 @@
         "repository": "mackron/miniaudio"
     },
     {
-        "name": "sqlx4k",
-        "repository": "smyrgeorge/sqlx4k"
-    },
-    {
         "name": "MMKV",
         "repository": "Tencent/MMKV"
     },
@@ -34,10 +30,5 @@
         "name": "libpag",
         "repository": "Tencent/libpag",
         "icon": "https://media.githubusercontent.com/media/Tencent/libpag/main/playground/pagx-playground/static/favicon.png"
-    },
-    {
-        "name": "re.this",
-        "repository": "vendelieu/re.this",
-        "icon": "https://raw.githubusercontent.com/vendelieu/re.this/master/assets/logo-icon.svg"
     }
 ]

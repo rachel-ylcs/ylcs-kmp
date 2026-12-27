@@ -32,7 +32,7 @@ fun ServerScope.followsAPI() {
     ApiFollowsFollowUser.response { token, uid2 ->
         val uid1 = AN.throwExpireToken(token)
         if (uid1 == uid2) failure("不能关注自己哦")
-        mysql.relationshipTransaction(uid1, uid2) { relationship1, relationship2 ->
+        mysqlService.relationshipTransaction(uid1, uid2) { relationship1, relationship2 ->
             when (relationship1) {
                 null if relationship2 != true -> {
                     throwInsertSQLGeneratedKey("INSERT INTO follows(uid1, uid2) ${values(2)}", uid1, uid2)
@@ -53,7 +53,7 @@ fun ServerScope.followsAPI() {
     ApiFollowsUnfollowUser.response { token, uid2 ->
         val uid1 = AN.throwExpireToken(token)
         if (uid1 == uid2) failure("不能关注自己哦")
-        mysql.relationshipTransaction(uid1, uid2) { relationship1, relationship2 ->
+        mysqlService.relationshipTransaction(uid1, uid2) { relationship1, relationship2 ->
             if (relationship1 != false || relationship2 == true) failure("未关注对方")
             throwExecuteSQL("DELETE FROM follows WHERE uid1 = ? AND uid2 = ? AND isBlocked = 0", uid1, uid2)
             throwExecuteSQL("""
@@ -68,7 +68,7 @@ fun ServerScope.followsAPI() {
 
     ApiFollowsGetFollows.response { token, score, fid, num ->
         val uid1 = AN.throwExpireToken(token)
-        val follows = mysql.throwQuerySQL("""
+        val follows = mysqlService.throwQuerySQL("""
             SELECT fid, uid2 AS uid, name, ts, score
             FROM follows
             LEFT JOIN user
@@ -82,7 +82,7 @@ fun ServerScope.followsAPI() {
 
     ApiFollowsGetFollowers.response { token, score, fid, num ->
         val uid1 = AN.throwExpireToken(token)
-        val followers = mysql.throwQuerySQL("""
+        val followers = mysqlService.throwQuerySQL("""
             SELECT fid, uid1 AS uid, name, score
             FROM follows
             LEFT JOIN user
@@ -97,7 +97,7 @@ fun ServerScope.followsAPI() {
     ApiFollowsBlockUser.response { token, uid2 ->
         val uid1 = AN.throwExpireToken(token)
         if (uid1 == uid2) failure("不能拉黑自己哦")
-        mysql.relationshipTransaction(uid1, uid2) { _, relationship2 ->
+        mysqlService.relationshipTransaction(uid1, uid2) { _, relationship2 ->
             if (relationship2 == null) throwInsertSQLGeneratedKey("INSERT INTO follows(uid1, uid2, isBlocked) ${values(3)}", uid2, uid1, true)
             else if (!relationship2) {
                 throwExecuteSQL("UPDATE follows SET isBlocked = 1 WHERE uid1 = ? AND uid2 = ? AND isBlocked = 0", uid2, uid1)
@@ -119,14 +119,14 @@ fun ServerScope.followsAPI() {
             NotEquals check (uid1 to uid2)
         }
 
-        mysql.relationshipTransaction(uid1, uid2) { _, relationship2 ->
+        mysqlService.relationshipTransaction(uid1, uid2) { _, relationship2 ->
             if (relationship2 == true) throwExecuteSQL("DELETE FROM follows WHERE uid1 = ? AND uid2 = ? AND isBlocked = 1", uid2, uid1)
         }
     }
 
     ApiFollowsGetBlockedUsers.response { token, fid, num ->
         val uid1 = AN.throwExpireToken(token)
-        val follows = mysql.throwQuerySQL("""
+        val follows = mysqlService.throwQuerySQL("""
             SELECT fid, uid1 AS uid, name
             FROM follows
             LEFT JOIN user

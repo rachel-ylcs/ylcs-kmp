@@ -29,7 +29,7 @@ rachel {
 
                     projects.ylcsModule.cs.serverEngine,
                     projects.ylcsModule.cs.serverServiceMysql,
-                    projects.ylcsModule.cs.serverServiceRedis,
+                    projects.ylcsModule.cs.redisClient,
                 )
             }
         }

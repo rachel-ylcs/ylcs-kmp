@@ -26,7 +26,7 @@ fun ServerScope.topicAPI() {
             ID check uid
         }
 
-        val topics = mysql.throwQuerySQL("""
+        val topics = mysqlService.throwQuerySQL("""
 			SELECT tid, user.uid, title, pics->>'$[0]' AS pic, isTop, coinNum, commentNum, rawSection, name
             FROM topic
             LEFT JOIN user
@@ -42,7 +42,7 @@ fun ServerScope.topicAPI() {
     }
 
     ApiTopicGetLatestTopics.response { tid, num ->
-        val topics = mysql.throwQuerySQL("""
+        val topics = mysqlService.throwQuerySQL("""
             SELECT tid, user.uid, title, pics->>'$[0]' AS pic, isTop, coinNum, commentNum, rawSection, name
             FROM topic
             LEFT JOIN user
@@ -55,7 +55,7 @@ fun ServerScope.topicAPI() {
     }
 
     ApiTopicGetLatestTopicsByComment.response { tid, num ->
-        val topics = mysql.throwQuerySQL(
+        val topics = mysqlService.throwQuerySQL(
             """
         WITH
         -- 1. 先把 base_ts 算出来
@@ -114,7 +114,7 @@ fun ServerScope.topicAPI() {
     }
 
     ApiTopicGetHotTopics.response { score, tid, num ->
-        val topics = mysql.throwQuerySQL("""
+        val topics = mysqlService.throwQuerySQL("""
 			SELECT tid, user.uid, title, pics->>'$[0]' AS pic, isTop, coinNum, commentNum, rawSection, name, score
 			FROM topic
 			LEFT JOIN user
@@ -127,7 +127,7 @@ fun ServerScope.topicAPI() {
     }
 
     ApiTopicGetSectionTopics.response { section, tid, num ->
-        val topics = mysql.throwQuerySQL("""
+        val topics = mysqlService.throwQuerySQL("""
 			SELECT tid, user.uid, title, pics->>'$[0]' AS pic, isTop, coinNum, commentNum, rawSection, name
 			FROM topic
 			LEFT JOIN user
@@ -144,7 +144,7 @@ fun ServerScope.topicAPI() {
             ID check tid
         }
 
-        val topics = mysql.throwQuerySQLSingle("""
+        val topics = mysqlService.throwQuerySQLSingle("""
 			SELECT tid, user.uid, ts, title, content, pics, isTop, coinNum, commentNum, section, rawSection, name, label, exp
 			FROM topic
 			LEFT JOIN user
@@ -161,7 +161,7 @@ fun ServerScope.topicAPI() {
         }
 
         val tableName = Comment.Section.commentTable(rawSection)
-        val comments = mysql.throwQuerySQL("""
+        val comments = mysqlService.throwQuerySQL("""
 			SELECT cid, user.uid, ts, content, isTop, subCommentNum, name, label, exp
             FROM $tableName
             LEFT JOIN user
@@ -183,7 +183,7 @@ fun ServerScope.topicAPI() {
         }
 
         val tableName = Comment.Section.commentTable(rawSection)
-        val subComments = mysql.throwQuerySQL("""
+        val subComments = mysqlService.throwQuerySQL("""
 			SELECT cid, user.uid, ts, content, name, label, exp
 			FROM $tableName
 			LEFT JOIN user
@@ -206,7 +206,7 @@ fun ServerScope.topicAPI() {
         val ngp = NineGridProcessor(pics)
         val uid = AN.throwExpireToken(token)
         val userPics = ServerRes.Users.User(uid).Pics()
-        val tid = mysql.throwTransaction { transaction ->
+        val tid = mysqlService.throwTransaction { transaction ->
             // 有图片时按用户串行化写入，避免同名文件被覆盖。
             val lock = if (ngp.actualPics.isEmpty()) "FOR SHARE" else "FOR UPDATE"
             val privilege = transaction.throwQuerySQLSingle("SELECT privilege FROM user WHERE uid = ? $lock", uid)["privilege"].Int
@@ -227,7 +227,7 @@ fun ServerScope.topicAPI() {
 
         val uid = AN.throwExpireToken(token)
         // 权限：主题本人
-        if (!mysql.updateSQL("""
+        if (!mysqlService.updateSQL("""
 			UPDATE topic SET isTop = ? WHERE uid = ? AND tid = ? AND isDeleted = 0
 		""", isTop, uid, tid)) failure("无权限")
     }
@@ -238,7 +238,7 @@ fun ServerScope.topicAPI() {
         }
 
         val uid = AN.throwExpireToken(token)
-        mysql.throwTransaction { transaction ->
+        mysqlService.throwTransaction { transaction ->
             val isModerator = transaction.throwQuerySQL("""
                 SELECT 1 FROM user WHERE uid = ? AND (privilege & ${UserPrivilege.VIP_TOPIC}) != 0 FOR SHARE
             """, uid).isNotEmpty()
@@ -256,7 +256,7 @@ fun ServerScope.topicAPI() {
         }
 
         val uid = AN.throwExpireToken(token)
-        mysql.throwTransaction { transaction ->
+        mysqlService.throwTransaction { transaction ->
             val privilege = transaction.throwQuerySQLSingle("SELECT privilege FROM user WHERE uid = ? FOR SHARE", uid)["privilege"].Int
             if (!UserPrivilege.vipTopic(privilege)) failure("无权限")
             transaction.throwExecuteSQL("UPDATE topic SET section = ? WHERE tid = ? AND isDeleted = 0", section, tid)
@@ -272,7 +272,7 @@ fun ServerScope.topicAPI() {
         val srcUid = AN.throwExpireToken(token)
         if (srcUid == uid) failure("不能给自己投币哦")
         val rewardRecipient = value == UserConstraint.MIN_COIN_REWARD
-        mysql.throwTransaction { transaction ->
+        mysqlService.throwTransaction { transaction ->
             // 两个账户都需要更新时，按 UID 顺序取锁。
             if (rewardRecipient && uid < srcUid) transaction.throwQuerySQL("SELECT uid FROM user WHERE uid = ? FOR UPDATE", uid)
             val user = transaction.throwQuerySQLSingle("SELECT coin, privilege FROM user WHERE uid = ? FOR UPDATE", srcUid)
@@ -306,7 +306,7 @@ fun ServerScope.topicAPI() {
 
         val tableName = Comment.Section.commentTable(rawSection)
         val uid = AN.throwExpireToken(token)
-        val cid = mysql.throwTransaction { transaction ->
+        val cid = mysqlService.throwTransaction { transaction ->
             val privilege = transaction.throwQuerySQLSingle("SELECT privilege FROM user WHERE uid = ? FOR SHARE", uid)["privilege"].Int
             if (!UserPrivilege.topic(privilege)) failure("无权限")
             transaction.throwExecuteSQL("""
@@ -329,7 +329,7 @@ fun ServerScope.topicAPI() {
 
         val tableName = Comment.Section.commentTable(rawSection)
         val uid = AN.throwExpireToken(token)
-        val cid = mysql.throwTransaction { transaction ->
+        val cid = mysqlService.throwTransaction { transaction ->
             val privilege = transaction.throwQuerySQLSingle("SELECT privilege FROM user WHERE uid = ? FOR SHARE", uid)["privilege"].Int
             if (!UserPrivilege.topic(privilege)) failure("无权限")
             transaction.throwQuerySQLSingle("""
@@ -355,7 +355,7 @@ fun ServerScope.topicAPI() {
         val tableName = Comment.Section.commentTable(rawSection)
         val uid = AN.throwExpireToken(token)
         // 权限：主题本人，超管
-        mysql.throwTransaction { transaction ->
+        mysqlService.throwTransaction { transaction ->
             transaction.lockCommentModeration(uid, tid, rawSection)
             if (transaction.throwQuerySQL("""
                 SELECT c.cid
@@ -387,7 +387,7 @@ fun ServerScope.topicAPI() {
         val tableName = Comment.Section.commentTable(rawSection)
         val uid = AN.throwExpireToken(token)
         // 权限：评论本人，主题本人，超管
-        mysql.throwTransaction { transaction ->
+        mysqlService.throwTransaction { transaction ->
             transaction.lockCommentModeration(uid, tid, rawSection)
             if (transaction.throwQuerySQL("""
                 SELECT c.cid
@@ -425,7 +425,7 @@ fun ServerScope.topicAPI() {
         val tableName = Comment.Section.commentTable(rawSection)
         val uid = AN.throwExpireToken(token)
         // 权限：评论本人，主题本人，超管
-        mysql.throwTransaction { transaction ->
+        mysqlService.throwTransaction { transaction ->
             transaction.lockCommentModeration(uid, tid, rawSection)
             if (transaction.throwQuerySQL("""
                 SELECT c.cid
