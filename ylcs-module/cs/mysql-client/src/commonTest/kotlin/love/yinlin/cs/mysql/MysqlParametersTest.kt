@@ -50,6 +50,7 @@ class MysqlParametersTest {
             MysqlParameter.Floating(Double.POSITIVE_INFINITY),
         ]
         assertEquals(expected, args.parameters)
+        assertEquals(Long.MIN_VALUE, (args.parameters[3] as MysqlParameter.Floating).value.toRawBits())
     }
 
     @Test

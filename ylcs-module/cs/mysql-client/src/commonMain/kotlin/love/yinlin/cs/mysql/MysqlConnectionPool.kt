@@ -3,19 +3,20 @@ package love.yinlin.cs.mysql
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import love.yinlin.concurrent.Mutex
+import love.yinlin.concurrent.Lock
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.exception.cleaning
+import kotlin.time.Duration
 import kotlin.time.TimeSource
 
 internal class MysqlConnectionPool(private val options: MysqlConfig) {
-    private class Entry(val driver: MysqlDriver) {
-        val created = TimeSource.Monotonic.markNow()
-        var returned = created
+    private class Entry(val driver: MysqlDriver, lifetime: Duration) {
+        val expiresAt = TimeSource.Monotonic.markNow() + lifetime
+        var idleUntil = expiresAt
     }
 
     private val permits = Channel<Unit>(options.maxPoolSize, onUndeliveredElement = { returnPermit() })
-    private val lock = Mutex()
+    private val lock = Lock()
     private val idle = ArrayDeque<Entry>()
     private var closed = false
 
@@ -54,7 +55,9 @@ internal class MysqlConnectionPool(private val options: MysqlConfig) {
         finally {
             cleaning({
                 entry?.let { connection ->
-                    Coroutines.wait { release(connection, healthy) }
+                    if (!recycle(connection, healthy)) {
+                        Coroutines.wait { dispose(connection) }
+                    }
                 }
             }) {
                 if (hasPermit) returnPermit()
@@ -62,42 +65,37 @@ internal class MysqlConnectionPool(private val options: MysqlConfig) {
         }
     }
 
-    private suspend fun checkout(): Entry = Coroutines.wait {
+    private suspend fun checkout(): Entry {
         while (true) {
-            val cached = lock.with {
+            val cached = lock.synchronized {
                 if (closed) throw MysqlException.ClientClosed()
                 idle.removeLastOrNull()
             }
             if (cached == null) break
-            if (!expired(cached)) return@wait cached
-            dispose(cached)
+            if (TimeSource.Monotonic.markNow() < cached.idleUntil) return cached
+            Coroutines.wait { dispose(cached) }
         }
-        val entry = Entry(Coroutines.io { MysqlDriver(options) })
-        if (lock.with { closed }) {
+
+        return Coroutines.wait {
+            val entry = Entry(Coroutines.io { MysqlDriver(options) }, options.maxLifetime)
+            if (!lock.synchronized { closed }) return@wait entry
             dispose(entry)
             throw MysqlException.ClientClosed()
         }
-        entry
     }
 
-    private fun expired(entry: Entry): Boolean = entry.created.elapsedNow() >= options.maxLifetime || entry.returned.elapsedNow() >= options.idleTimeout
-
-    private suspend fun release(entry: Entry, healthy: Boolean) {
-        val retained = lock.with {
-            if (!healthy || closed || entry.created.elapsedNow() >= options.maxLifetime) false
-            else {
-                entry.returned = TimeSource.Monotonic.markNow()
-                idle.addLast(entry)
-                true
-            }
-        }
-        if (!retained) dispose(entry)
+    private fun recycle(entry: Entry, healthy: Boolean): Boolean = lock.synchronized {
+        val now = TimeSource.Monotonic.markNow()
+        if (!healthy || closed || now >= entry.expiresAt) return@synchronized false
+        entry.idleUntil = minOf(now + options.idleTimeout, entry.expiresAt)
+        idle.addLast(entry)
+        true
     }
 
     private suspend fun dispose(entry: Entry) = Coroutines.io { entry.driver.close() }
 
     suspend fun close() = Coroutines.wait {
-        val entries = lock.with {
+        val entries = lock.synchronized {
             if (closed) return@wait
             closed = true
             permits.close()

@@ -2,11 +2,18 @@ package love.yinlin.cs.mysql
 
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.toKString
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.async
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.datetime.TimeZone
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
+import love.yinlin.coroutines.ioContext
 import love.yinlin.serialization.custom.ByteArraySerializer
 import love.yinlin.serialization.String
 import love.yinlin.serialization.parseJsonValue
@@ -15,6 +22,8 @@ import love.yinlin.serialization.toJson
 import platform.posix.getenv
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.time.Duration.Companion.milliseconds
 
 class MysqlWindowsTest {
     @OptIn(ExperimentalForeignApi::class)
@@ -72,14 +81,17 @@ class MysqlWindowsTest {
         println("MySQL JSON write fixture verified")
         verifyResultBufferReuse(options)
         println("MySQL result buffer reuse verified")
+        verifyPoolWaiters(options)
+        println("MySQL pool timeout and cancellation verified")
+        verifyPreparedStatementCache(options)
+        println("MySQL native prepared statement cache verified")
     }
 
     @OptIn(ExperimentalForeignApi::class)
     @Test
     fun reusesPreparedStatementsAndEvictsTheLeastRecentlyUsed() = runBlocking {
         if (getenv("RACHEL_MYSQL_CACHE_TEST")?.toKString() != "1") return@runBlocking
-        val client = MysqlClient()
-        client.open(MysqlConfig(
+        verifyPreparedStatementCache(MysqlConfig(
             name = "rachel",
             host = "127.0.0.1",
             port = 13316,
@@ -88,27 +100,74 @@ class MysqlWindowsTest {
             tls = MysqlTLSMode.DISABLED,
             maxPoolSize = 1,
         ))
-        try {
-            client.transaction(readOnly = true) {
-                val status = "SHOW SESSION STATUS LIKE 'Com_stmt_prepare'"
-                val sql = "SELECT CAST(? AS SIGNED) AS cache_target FROM rachel.test LIMIT 1"
-                val before = queryOne<JsonObject>(status)["Value"].String.toLong()
-                repeat(8) { assertEquals(it.toString(), queryOne<JsonObject>(sql, [it])["cache_target"].String) }
-                val after = queryOne<JsonObject>(status)["Value"].String.toLong()
-                assertEquals(1L, after - before)
-
-                repeat(32) { index ->
-                    queryOne<JsonObject>("SELECT CAST(? AS SIGNED) AS cache_entry_$index FROM rachel.test LIMIT 1", [index])
-                }
-                val beforeReprepare = queryOne<JsonObject>(status)["Value"].String.toLong()
-                assertEquals("42", queryOne<JsonObject>(sql, [42])["cache_target"].String)
-                val afterReprepare = queryOne<JsonObject>(status)["Value"].String.toLong()
-                assertEquals(1L, afterReprepare - beforeReprepare)
-            }
-        } finally {
-            client.close()
-        }
         println("MySQL native prepared statement cache verified")
+    }
+}
+
+private suspend fun verifyPreparedStatementCache(options: MysqlConfig) {
+    val client = MysqlClient()
+    client.open(options)
+    try {
+        client.transaction(readOnly = true) {
+            val status = "SHOW SESSION STATUS LIKE 'Com_stmt_prepare'"
+            val sql = "SELECT CAST(? AS SIGNED) AS cache_target FROM test LIMIT 1"
+            val before = queryOne<JsonObject>(status)["Value"].String.toLong()
+            repeat(8) { assertEquals(it.toString(), queryOne<JsonObject>(sql, [it])["cache_target"].String) }
+            val after = queryOne<JsonObject>(status)["Value"].String.toLong()
+            assertEquals(1L, after - before)
+
+            val other = "SELECT CAST(? AS SIGNED) AS cache_other FROM test LIMIT 1"
+            check(queryOneJson(other, [7])["cache_other"] == JsonPrimitive(7))
+            val beforeAlternating = queryOne<JsonObject>(status)["Value"].String.toLong()
+            repeat(8) {
+                check(queryOneJson(sql, [it])["cache_target"] == JsonPrimitive(it))
+                check(queryOneJson(other, [it])["cache_other"] == JsonPrimitive(it))
+            }
+            val afterAlternating = queryOne<JsonObject>(status)["Value"].String.toLong()
+            assertEquals(beforeAlternating, afterAlternating)
+
+            repeat(32) { index ->
+                queryOne<JsonObject>("SELECT CAST(? AS SIGNED) AS cache_entry_$index FROM test LIMIT 1", [index])
+            }
+            val beforeReprepare = queryOne<JsonObject>(status)["Value"].String.toLong()
+            assertEquals("42", queryOne<JsonObject>(sql, [42])["cache_target"].String)
+            val afterReprepare = queryOne<JsonObject>(status)["Value"].String.toLong()
+            assertEquals(1L, afterReprepare - beforeReprepare)
+        }
+    } finally {
+        client.close()
+    }
+}
+
+private suspend fun verifyPoolWaiters(options: MysqlConfig) = coroutineScope {
+    val client = MysqlClient()
+    client.open(options.copy(maxPoolSize = 1, acquireTimeout = 100.milliseconds))
+    try {
+        val held = CompletableDeferred<Unit>()
+        val release = CompletableDeferred<Unit>()
+        val sql = "SELECT CONNECTION_ID() AS connection_id"
+        val borrower = async {
+            client.transaction(readOnly = true) {
+                val id = queryOneJson(sql)
+                held.complete(Unit)
+                release.await()
+                id
+            }
+        }
+
+        try {
+            held.await()
+            assertFailsWith<MysqlException.AcquireTimeout> { client.queryOneJson(sql) }
+            val waiter = launch(ioContext, start = CoroutineStart.UNDISPATCHED) { client.queryOneJson(sql) }
+            waiter.cancelAndJoin()
+        } finally {
+            release.complete(Unit)
+        }
+
+        val id = borrower.await()
+        check(client.queryOneJson(sql) == id)
+    } finally {
+        client.close()
     }
 }
 
@@ -128,8 +187,9 @@ private suspend fun verifyResultBufferReuse(options: MysqlConfig) {
 
         val widths: List<Int> = [40, 70]
         for (width in widths) {
-            val columns = (0 ..< width).joinToString { "$it AS c$it" }
-            val row = client.queryOne<JsonObject>("SELECT $columns")
+            val columns = (0 ..< width).joinToString { "CAST(? AS SIGNED) AS c$it" }
+            val args = Array<Any?>(width) { it }
+            val row = client.queryOne<JsonObject>("SELECT $columns", MysqlParameters.of(*args))
             check(row.size == width && row["c${width - 1}"] == JsonPrimitive(width - 1))
         }
         check(client.queryOne<JsonObject>("SELECT NULL AS missing")["missing"] == JsonNull)

@@ -36,7 +36,8 @@ class MysqlClient : MysqlExecutor() {
         @Language("SQL") sql: String,
         parameters: List<MysqlParameter>,
         mode: MysqlResultMode
-    ): MysqlResponse = lifecycle.pool.withConnection { driver ->
-        Coroutines.io { driver.executeStatement(sql, parameters, mode) }
+    ): MysqlResponse {
+        val pool = lifecycle.pool
+        return Coroutines.io { pool.withConnection { driver -> driver.executeStatement(sql, parameters, mode) } }
     }
 }

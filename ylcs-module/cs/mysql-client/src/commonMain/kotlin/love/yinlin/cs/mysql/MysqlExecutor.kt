@@ -20,10 +20,11 @@ abstract class MysqlExecutor internal constructor() {
         @Language("SQL") sql: String,
         args: MysqlParameters,
         decoder: MysqlRowDecoder,
-    ): JsonObject {
+    ): MysqlResponse.SingleRow {
         val mode = if (decoder === MysqlRowDecoder.Raw) MysqlResultMode.Single.Raw else MysqlResultMode.Single(decoder)
         return when (val response = run(sql, args.parameters, mode)) {
-            is MysqlResponse.Row -> response.value ?: throw MysqlException.EmptyResult()
+            is MysqlResponse.SingleRow -> response
+            MysqlResponse.NoRows -> throw MysqlException.EmptyResult()
             MysqlResponse.MultipleRows -> throw MysqlException.RowCount(2)
             else -> throw MysqlException.Driver("MySQL statement did not return rows")
         }
@@ -45,8 +46,10 @@ abstract class MysqlExecutor internal constructor() {
         @Language("SQL") sql: String,
         args: MysqlParameters
     ): T {
-        val row = readRow(sql, args, MysqlRowDecoder.forResult(deserializer))
-        return MysqlRowDecoder.decode(row, deserializer, 1)
+        return when (val row = readRow(sql, args, MysqlRowDecoder.forResult(deserializer))) {
+            is MysqlResponse.Row -> MysqlRowDecoder.decode(row.value, deserializer, 1)
+            is MysqlResponse.ScalarRow -> MysqlRowDecoder.decode(row.value, deserializer, 1)
+        }
     }
 
     @PublishedApi
@@ -90,7 +93,7 @@ abstract class MysqlExecutor internal constructor() {
     suspend fun queryOneJson(
         @Language("SQL") sql: String,
         args: MysqlParameters = MysqlParameters.Empty
-    ): JsonObject = readRow(sql, args, MysqlRowDecoder.Raw)
+    ): JsonObject = (readRow(sql, args, MysqlRowDecoder.Raw) as MysqlResponse.Row).value
 
     suspend inline fun <reified T> queryNull(
         @Language("SQL") sql: String,

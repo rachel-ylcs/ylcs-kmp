@@ -1,6 +1,8 @@
 package love.yinlin.cs.mysql
 
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.LocalTime
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -13,6 +15,7 @@ import kotlinx.serialization.json.put
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertSame
@@ -35,6 +38,25 @@ class MysqlRowDecoderTest {
 
     @Serializable
     private data class Scalar(@SerialName("n") val count: Int, val label: String?, val visible: Boolean = true)
+
+    @Serializable
+    private data class Measurement(
+        val created: LocalDateTime?,
+        val date: LocalDate,
+        val time: LocalTime,
+        val ratio: Float,
+        val total: Double?,
+    )
+
+    @Test
+    fun bindsSourceSpecificConversionBeforeUsingTheTargetDefault() {
+        val target = MysqlResultConversions.Target(
+            conversion = MysqlResultConversions.Conversion.STRING,
+            bySource = mapOf(MysqlType.INT to MysqlResultConversions.Conversion.BOOLEAN),
+        )
+        assertEquals(JsonPrimitive(true), MysqlResultConversions.number(JsonPrimitive(1), target.bind(MysqlType.INT)))
+        assertEquals(JsonPrimitive("1"), MysqlResultConversions.number(JsonPrimitive(1), target.bind(MysqlType.BIGINT)))
+    }
 
     @Test
     fun bindsConversionsToColumnLabels() {
@@ -88,16 +110,52 @@ class MysqlRowDecoderTest {
 
     @Test
     fun singleRowStopsAtTheSecondCursorAdvance() {
-        val column = MysqlRowDecoder.Raw.column("value", MysqlType.INT)
+        val decoder = MysqlRowDecoder.forResult(Count.serializer())
+        val column = decoder.column("count", MysqlType.INT)
         var visited = 0
         var valuesRead = 0
-        val response = MysqlRowDecoder.read(MysqlResultMode.Single.Raw, 1, [column], next = { ++visited <= 3 }) { _, _ ->
+        val response = MysqlRowDecoder.read(MysqlResultMode.Single(decoder), 1, [column], next = { ++visited <= 3 }) { _, _ ->
             valuesRead++
             JsonPrimitive(1)
         }
         assertEquals(MysqlResponse.MultipleRows, response)
         assertEquals(2, visited)
         assertEquals(1, valuesRead)
+    }
+
+    @Test
+    fun decodesDatesTimesAndFloatingPointFromSingleAndMultipleRows() {
+        val serializer = Measurement.serializer()
+        val decoder = MysqlRowDecoder.forResult(serializer)
+        val columns: List<MysqlRowDecoder.Column> = [
+            decoder.column("created", MysqlType.DATETIME), decoder.column("date", MysqlType.DATE),
+            decoder.column("time", MysqlType.TIME), decoder.column("ratio", MysqlType.FLOAT),
+            decoder.column("total", MysqlType.DOUBLE),
+        ]
+        val expected = Measurement(LocalDateTime(2026, 9, 5, 13, 2, 51), LocalDate(2026, 9, 5), LocalTime(13, 2, 51), 1.25f, null)
+        val values: List<JsonPrimitive> = [
+            JsonPrimitive("2026-09-05 13:02:51"), JsonPrimitive("2026-09-05"),
+            JsonPrimitive("13:02:51"), JsonPrimitive(1.25f), JsonNull,
+        ]
+
+        var visited = 0
+        val single = MysqlRowDecoder.read(MysqlResultMode.Single(decoder), 1, columns, next = { ++visited == 1 }) { index, column ->
+            if (index < 3) column.text(values[index].content) else values[index]
+        }
+        assertEquals(expected, MysqlRowDecoder.decode(assertIs<MysqlResponse.ScalarRow>(single).value, serializer, 1))
+
+        val rows = MysqlRowDecoder.TypedRows(serializer)
+        val mode = MysqlResultMode.EachRow(decoder, rows) { error("Expected scalar decoding") }
+        visited = 0
+        MysqlRowDecoder.read(mode, 2, columns, next = { ++visited <= 2 }) { index, column ->
+            when {
+                index == 0 && visited == 2 -> JsonNull
+                index == 4 && visited == 2 -> JsonPrimitive(2.5)
+                index < 3 -> column.text(values[index].content)
+                else -> values[index]
+            }
+        }
+        assertEquals<List<Measurement>>([expected, expected.copy(created = null, total = 2.5)], rows.result())
     }
 
     @Test

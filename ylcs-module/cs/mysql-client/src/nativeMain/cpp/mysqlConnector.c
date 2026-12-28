@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <stdint.h>
+#include <limits.h>
 #include <string.h>
 #include <mysql.h>
 #include "mysqlConnector.h"
@@ -15,6 +16,11 @@ struct cm_cell {
     } value;
 };
 
+union cm_argument {
+    unsigned long long integer;
+    double floating;
+};
+
 struct cm_field_metadata {
     const char *name;
     unsigned int name_length, flags, charset;
@@ -23,18 +29,19 @@ struct cm_field_metadata {
 };
 
 int cm_initialize(void) { return mysql_library_init(0, NULL, NULL); }
-int cm_thread_begin(void) { return mysql_thread_init(); }
-void cm_thread_finish(void) { mysql_thread_end(); }
 void *cm_init(void) { return mysql_init(NULL); }
 void cm_close(void *conn) { mysql_close(conn); }
 unsigned int cm_errno(void *conn) { return mysql_errno(conn); }
 const char *cm_error(void *conn) { return mysql_error(conn); }
 const char *cm_state(void *conn) { return mysql_sqlstate(conn); }
-int cm_command(void *conn, const char *sql, unsigned long bytes) { return mysql_real_query(conn, sql, bytes); }
-unsigned int cm_command_columns(void *conn) { return mysql_field_count(conn); }
+int cm_command(void *conn, const char *sql, unsigned long bytes) {
+    if (mysql_real_query(conn, sql, bytes)) return CM_COMMAND_ERROR;
+    if (mysql_field_count(conn)) return CM_COMMAND_ROWS;
+    if (mysql_more_results(conn)) return CM_COMMAND_MULTIPLE;
+    return CM_COMMAND_OK;
+}
 unsigned long long cm_command_affected(void *conn) { return mysql_affected_rows(conn); }
 unsigned long long cm_command_id(void *conn) { return mysql_insert_id(conn); }
-int cm_command_more(void *conn) { return mysql_more_results(conn); }
 
 int cm_configure(void *conn, unsigned int connect_timeout,
                                unsigned int command_timeout, int tls, const char *ca) {
@@ -58,19 +65,33 @@ void *cm_statement(void *conn) { return mysql_stmt_init(conn); }
 int cm_prepare(void *stmt, const char *sql, unsigned long bytes) { return mysql_stmt_prepare(stmt, sql, bytes); }
 unsigned long cm_parameter_count(void *stmt) { return mysql_stmt_param_count(stmt); }
 cm_bind_handle cm_binds(unsigned int count) { return calloc(count, sizeof(MYSQL_BIND)); }
+cm_argument_handle cm_arguments(unsigned int count) { return calloc(count, sizeof(union cm_argument)); }
 cm_cell_handle cm_cells(unsigned int count) { return calloc(count, sizeof(struct cm_cell)); }
 void cm_free(void *p) { free(p); }
 void cm_bind_parameter(cm_bind_handle bind, unsigned int index, int type, void *value,
                                      unsigned long size, char is_unsigned) {
+    static unsigned char empty;
     MYSQL_BIND *parameter = &((MYSQL_BIND *)bind)[index];
     parameter->buffer_type = type;
-    parameter->buffer = value;
+    parameter->buffer = value ? value : &empty;
     parameter->buffer_length = size;
     parameter->is_unsigned = is_unsigned;
 }
-int cm_bind_parameters(void *stmt, cm_bind_handle bind) { return mysql_stmt_bind_param(stmt, bind); }
-int cm_execute(void *stmt) { return mysql_stmt_execute(stmt); }
-unsigned int cm_columns(void *stmt) { return mysql_stmt_field_count(stmt); }
+void cm_bind_integer(cm_bind_handle bind, cm_argument_handle arguments, unsigned int index,
+                                     unsigned long long value, char is_unsigned) {
+    union cm_argument *argument = &((union cm_argument *)arguments)[index];
+    argument->integer = value;
+    cm_bind_parameter(bind, index, MYSQL_TYPE_LONGLONG, &argument->integer, sizeof(argument->integer), is_unsigned);
+}
+void cm_bind_double(cm_bind_handle bind, cm_argument_handle arguments, unsigned int index, double value) {
+    union cm_argument *argument = &((union cm_argument *)arguments)[index];
+    argument->floating = value;
+    cm_bind_parameter(bind, index, MYSQL_TYPE_DOUBLE, &argument->floating, sizeof(argument->floating), 0);
+}
+int cm_execute(void *stmt, cm_bind_handle bind) {
+    if ((bind && mysql_stmt_bind_param(stmt, bind)) || mysql_stmt_execute(stmt)) return -1;
+    return (int)mysql_stmt_field_count(stmt);
+}
 cm_field_handle cm_result_fields(void *stmt) { return mariadb_stmt_fetch_fields(stmt); }
 cm_field_handle cm_column(cm_field_handle fields, unsigned int index) { return &((const MYSQL_FIELD *)fields)[index]; }
 const char *cm_column_name(cm_field_handle field) { return ((const MYSQL_FIELD *)field)->name; }
@@ -141,9 +162,12 @@ int cm_has_bound_columns(void *stmt, cm_const_cell_handle cells) {
 }
 int cm_fetch(void *stmt) { return mysql_stmt_fetch(stmt); }
 void cm_free_rows(void *stmt) { mysql_stmt_free_result(stmt); }
-int cm_null(cm_const_cell_handle cells, unsigned int index) { return ((const struct cm_cell *)cells)[index].is_null; }
-int cm_cell_error(cm_const_cell_handle cells, unsigned int index) { return ((const struct cm_cell *)cells)[index].error; }
-unsigned long cm_size(cm_const_cell_handle cells, unsigned int index) { return ((const struct cm_cell *)cells)[index].length; }
+long long cm_cell_info(cm_const_cell_handle cells, unsigned int index) {
+    const struct cm_cell *cell = &((const struct cm_cell *)cells)[index];
+    if (cell->is_null) return -1;
+    if (cell->length > INT_MAX) return -2;
+    return ((long long)cell->length << 1) | (cell->error != 0);
+}
 unsigned long long cm_integer(cm_const_cell_handle cells, unsigned int index) { return ((const struct cm_cell *)cells)[index].value.integer; }
 float cm_float(cm_const_cell_handle cells, unsigned int index) { return ((const struct cm_cell *)cells)[index].value.single; }
 double cm_double(cm_const_cell_handle cells, unsigned int index) { return ((const struct cm_cell *)cells)[index].value.real; }
@@ -154,6 +178,7 @@ int cm_bit(cm_const_cell_handle cells, unsigned int index) {
     }
     return 0;
 }
+
 int cm_copy(void *stmt, cm_const_cell_handle cells, unsigned int index,
                           unsigned char *target, unsigned long size) {
     const struct cm_cell *cell = &((const struct cm_cell *)cells)[index];
