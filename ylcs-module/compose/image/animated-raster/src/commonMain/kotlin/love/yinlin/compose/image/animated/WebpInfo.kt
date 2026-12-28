@@ -9,6 +9,15 @@ import love.yinlin.io.Endian
 
 class WebpInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
     companion object {
+        private const val RIFF = 0x52494646
+        private const val WEBP = 0x57454250
+        private const val VP8X = 0x56503858
+        private const val VP8 = 0x56503820
+        private const val VP8L = 0x5650384c
+        private const val ALPH = 0x414c5048
+        private const val ANIM = 0x414e494d
+        private const val ANMF = 0x414e4d46
+
         private fun ByteArrayIO.readUInt24(offset: Int): Int = readUByte(offset + 2).toUShort() pack readUShort(offset, Endian.LITTLE)
 
         private fun validateWebpFrame(input: ByteArrayIO, start: Int, end: Int) {
@@ -18,13 +27,13 @@ class WebpInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
             while (offset < end) {
                 require(end - offset >= 8)
 
-                val tag = input.readString(offset, 4)
+                val tag = input.readInt(offset)
                 val length = input.readUInt(offset + 4, Endian.LITTLE).toLong()
                 require(length > 0 && length <= end.toLong() - offset - 8)
 
                 when (tag) {
-                    "ALPH" -> require(!pixels)
-                    "VP8 ", "VP8L" -> {
+                    ALPH -> require(!pixels)
+                    VP8, VP8L -> {
                         require(!pixels)
                         pixels = true
                     }
@@ -46,7 +55,7 @@ class WebpInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
 
     init {
         val input = ByteArrayIO(bytes)
-        require(input.readString(0, 4) == "RIFF" && input.readString(8, 4) == "WEBP")
+        require(input.readInt(0) == RIFF && input.readInt(8) == WEBP)
         require(input.readUInt(4, Endian.LITTLE).toLong() + 8 == bytes.size.toLong()) { "Truncated WebP RIFF" }
 
         var offset = 12
@@ -58,18 +67,18 @@ class WebpInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
         val result: MutableList<WebpFrame> = []
 
         while (offset < bytes.size) {
-            val tag = input.readString(offset, 4)
+            val tag = input.readInt(offset)
             val length = input.readUInt(offset + 4, Endian.LITTLE).toLong()
             require(length <= bytes.size.toLong() - offset - 8) { "Truncated WebP chunk" }
 
             val begin = offset + 8
             when (tag) {
-                "VP8X" -> {
+                VP8X -> {
                     require(length == 10L && canvas == null)
                     animated = input.readUByte(begin).toInt().anyFlag(2)
                     canvas = ImageSize(input.readUInt24(begin + 4) + 1, input.readUInt24(begin + 7) + 1)
                 }
-                "ANIM" -> {
+                ANIM -> {
                     require(length == 6L && animated && !animationHeader)
                     color = input.readInt(begin, Endian.LITTLE)
 
@@ -77,7 +86,7 @@ class WebpInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
                     repeats = if (loops == 0) -1 else loops - 1
                     animationHeader = true
                 }
-                "ANMF" -> {
+                ANMF -> {
                     require(length > 16L && animated && animationHeader)
                     val canvasSize = checkNotNull(canvas)
 

@@ -139,6 +139,12 @@ class ImageState {
         feedbackStatus = if (source == null) ImageLoadStatus.Empty else null
     }
 
+    internal fun success(request: ImageRequest, generation: Long, result: ImageResult) {
+        retainedRequest = request
+        retainedGeneration = generation
+        success(result)
+    }
+
     internal fun success(result: ImageResult) {
         fadeResult = result.takeIf { !displayed && !it.isMemoryCacheHit }
         displayed = true

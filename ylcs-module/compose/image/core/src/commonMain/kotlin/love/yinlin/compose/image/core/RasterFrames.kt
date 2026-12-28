@@ -14,5 +14,7 @@ interface RasterFrames : AutoCloseable {
     val size: IntSize
     val durations: IntArray
     val repeatCount: Int
+    /** Publishes the initial frame when decoding the image for display. */
+    suspend fun firstFrame(): ImageBitmap = frame(0)
     suspend fun frame(index: Int): ImageBitmap
 }

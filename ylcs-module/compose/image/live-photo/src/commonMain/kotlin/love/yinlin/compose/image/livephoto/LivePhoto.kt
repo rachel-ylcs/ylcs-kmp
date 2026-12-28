@@ -21,11 +21,10 @@ object LivePhoto : ImageFormat {
     override suspend fun detect(probe: ImageProbe): Boolean {
         if (probe.source.inputs.size == 2) return true
         if (probe.source.inputs.size != 1) return false
-        val resource = probe.input(0)
-        val header = resource.readPrefix(128) ?: return false
+        val header = probe.readPrefix(0, 128) ?: return false
         if (header.matchesImageSignature(0, "PK\u0003\u0004") || isHeifCover(header)) return true
         if (!Jpeg.matches(header) && !header.matchesImageSignature(4, "ftyp")) return false
-        val bytes = resource.readByteArray() ?: return false
+        val bytes = probe.input(0).readByteArray() ?: return false
         return isHeifCover(bytes) || findEmbeddedMotionPhoto(bytes) != null
     }
 
@@ -38,13 +37,17 @@ object LivePhoto : ImageFormat {
             decode(context, cover, motion)
         }
         else if (cover.matchesImageSignature(0, "PK\u0003\u0004")) {
-            val pair = readLivePhotoArchive(cover, context.maxSourceBytes)
-            decode(context, pair.photo, pair.video)
+            val [photo, video] = readLivePhotoArchive(cover, context.maxSourceBytes, context.source.options.animated)
+            decode(context, photo, video)
         }
         else {
             val motion = findEmbeddedMotionPhoto(cover)
             if (motion == null) decode(context, cover, null)
-            else decode(context, cover.copyOf(motion.photoEnd), cover.copyOfRange(motion.videoStart, motion.videoEnd))
+            else {
+                val photo = cover.copyOf(motion.photoEnd)
+                val video = if (context.source.options.animated || isHeifCover(photo)) cover.copyOfRange(motion.videoStart, motion.videoEnd) else null
+                decode(context, photo, video)
+            }
         }
     }
 

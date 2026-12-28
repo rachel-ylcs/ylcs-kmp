@@ -8,7 +8,7 @@ interface RasterImageFormat : ImageFormat {
 
     override suspend fun detect(probe: ImageProbe): Boolean {
         if (probe.source.inputs.size != 1) return false
-        val header = probe.input(0).readPrefix(32) ?: return false
+        val header = probe.readPrefix(0, 32) ?: return false
         return matches(header)
     }
 

@@ -5,6 +5,7 @@ import kotlinx.io.Source
 import kotlinx.io.writeString
 import love.yinlin.concurrent.Mutex
 import love.yinlin.coroutines.Coroutines
+import love.yinlin.exception.catchingNull
 import love.yinlin.exception.cleaning
 import love.yinlin.foundation.fs.File
 
@@ -24,6 +25,7 @@ class FileDiskStorage(
     private var initialized = false
     private var bytes = 0L
     private var journalLines = 0
+    private var lastJournalKey: String? = null
     private val journal get() = File(directory, ".lru")
 
     private fun checkKey(key: String) {
@@ -37,6 +39,7 @@ class FileDiskStorage(
             entries.clear()
             bytes = 0L
             journalLines = 0
+            lastJournalKey = null
             initialized = false
         }
 
@@ -73,6 +76,7 @@ class FileDiskStorage(
         temporary.move(journal)
         check(!temporary.exists() && journal.fileSize() == text.encodeToByteArray().size.toLong()) { "Cache index rename failed" }
         journalLines = entries.size
+        lastJournalKey = entries.keys.lastOrNull()
     }
 
     private suspend fun touch(key: String, size: Long) {
@@ -80,8 +84,9 @@ class FileDiskStorage(
         entries[key] = size
         bytes += size
 
-        if (policy is DiskPolicy.Lru) {
+        if (policy is DiskPolicy.Lru && lastJournalKey != key) {
             journal.write(append = true) { it.writeString("$key\n") }
+            lastJournalKey = key
             journalLines++
             if (journalLines > entries.size * 2 + 64) compactJournal()
         }
@@ -106,16 +111,22 @@ class FileDiskStorage(
     override suspend fun <T : Any> read(key: String, block: (Source) -> T): T? = mutex.with {
         Coroutines.io {
             checkKey(key)
-            initialize()
-
             val file = File(directory, key)
-            if (file.fileSize() <= 0L) {
+            // 重复命中已持久化的最近条目无需改动淘汰顺序。目录被外部清理时回到常规恢复路径。
+            if (initialized && key == lastJournalKey && key in entries) {
+                val source = catchingNull { file.bufferedSource() }
+                source?.use { if (!it.exhausted()) return@io block(it) }
+            }
+
+            initialize()
+            val size = file.fileSize()
+            if (size <= 0L) {
                 removeEntry(key)
                 return@io null
             }
 
             val value = file.read { block(it) }
-            touch(key, file.fileSize())
+            touch(key, size)
             value
         }
     }

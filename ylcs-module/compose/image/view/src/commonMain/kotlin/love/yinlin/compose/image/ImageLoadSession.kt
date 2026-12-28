@@ -37,16 +37,27 @@ internal class ImageLoadSession(
 
     private val resources = arrayOfNulls<ImageInputResult>(source.inputs.size)
     private var remaining = maxSourceBytes
+    private var prefixInput = -1
+    private var prefixLimit = 0
+    private var prefix: ByteArray? = null
+
+    override suspend fun readPrefix(index: Int, maxBytes: Int): ByteArray? {
+        currentCoroutineContext().ensureActive()
+        if (prefixInput == index && prefixLimit == maxBytes && index >= 0) return prefix
+        val header = input(index).readPrefix(maxBytes)
+        prefixInput = index
+        prefixLimit = maxBytes
+        prefix = header
+        return header
+    }
 
     override suspend fun input(index: Int, cacheEncoded: Boolean): ImageInputResult {
         currentCoroutineContext().ensureActive()
         resources[index]?.let { return it }
         require(remaining > 0) { "Image request exceeds the byte budget" }
         val offset = (maxSourceBytes - remaining).toLong()
-        val result = fetch(index, remaining, cacheEncoded) { status ->
-            if (source.inputs.size == 1) progress(status)
-            else progress(ImageProgress(offset + status.received))
-        }
+        val onProgress: (ImageProgress) -> Unit = if (resources.size == 1) progress else { status -> progress(ImageProgress(offset + status.received)) }
+        val result = fetch(index, remaining, cacheEncoded, onProgress)
         val bytes = result.byteCount
         if (bytes != null) {
             if (bytes !in 1L .. remaining.toLong()) {
@@ -99,7 +110,7 @@ internal class ImageLoadSession(
         return cleaning({
             require(decoder.size.width > 0 && decoder.size.height > 0 && decoder.size.width.toLong() * decoder.size.height <= maxDecodePixels) { "Decoder exceeded the pixel budget" }
             require(decoder.durations.size in 1 .. 10000 && decoder.repeatCount >= -1) { "Invalid decoder frame metadata" }
-            val frame = decoder.frame(0)
+            val frame = decoder.firstFrame()
             require(frame.width == decoder.size.width && frame.height == decoder.size.height) { "Decoder returned an unexpected frame size" }
 
             val animation = if (request.animated && decoder.durations.size > 1) ImageAnimationData(
@@ -117,6 +128,8 @@ internal class ImageLoadSession(
     }
 
     override fun close() {
+        prefixInput = -1
+        prefix = null
         var failure: Throwable? = null
         for (index in resources.indices.reversed()) {
             val resource = resources[index]

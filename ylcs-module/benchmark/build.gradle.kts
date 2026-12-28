@@ -95,6 +95,11 @@ benchmarks {
     module(
         projects.ylcsModule.compose.image.view,
         projects.ylcsModule.compose.image.ico,
+        projects.ylcsModule.compose.image.animatedRaster,
+        projects.ylcsModule.compose.image.livePhoto,
+        projects.ylcsModule.compose.image.network,
+        projects.ylcsModule.compose.image.loader,
+        projects.ylcsModule.foundation.network,
         projects.ylcsModule.compose.components.media,
         web = false,
         native = false,

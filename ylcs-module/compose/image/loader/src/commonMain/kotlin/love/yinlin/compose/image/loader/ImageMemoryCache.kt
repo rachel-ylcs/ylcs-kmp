@@ -4,6 +4,7 @@ package love.yinlin.compose.image.loader
 internal class ImageMemoryCache(private val maxBytes: Long, private val maxDecodePixels: Long) {
     private val entries = LinkedHashMap<String, ImageMemoryCacheEntry>()
     private val groups = mutableMapOf<String, MutableSet<String>>()
+    private var mostRecent: String? = null
     var size: Long = 0L
         private set
 
@@ -22,14 +23,18 @@ internal class ImageMemoryCache(private val maxBytes: Long, private val maxDecod
         }
 
         val found = entry ?: return null
-        entries.remove(selected)
-        entries[selected] = found
+        if (mostRecent != selected) {
+            entries.remove(selected)
+            entries[selected] = found
+            mostRecent = selected
+        }
 
         return found.result
     }
 
     private fun remove(key: String) {
         val entry = entries.remove(key) ?: return
+        if (mostRecent == key) mostRecent = null
         size -= entry.result.byteCount
 
         groups[entry.group]?.let {
@@ -43,6 +48,7 @@ internal class ImageMemoryCache(private val maxBytes: Long, private val maxDecod
 
         if (result.byteCount > maxBytes) return
         entries[key] = ImageMemoryCacheEntry(group, result)
+        mostRecent = key
         groups.getOrPut(group) { mutableSetOf() }.add(key)
         size += result.byteCount
 
@@ -55,6 +61,7 @@ internal class ImageMemoryCache(private val maxBytes: Long, private val maxDecod
     fun clear() {
         entries.clear()
         groups.clear()
+        mostRecent = null
         size = 0L
     }
 }

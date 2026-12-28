@@ -4,6 +4,14 @@ import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 
 object ImageContentKey {
+    private fun readTail(input: ByteArrayIO, start: Int): Int {
+        val remaining = input.size - start
+        if (remaining >= Int.SIZE_BYTES) return input.readInt(start, Endian.LITTLE)
+        var word = 0
+        for (offset in 0 ..< remaining) word = word or (input.readUByte(start + offset).toInt() shl (offset * 8))
+        return word
+    }
+
     private fun mix(value: Int): Int {
         var result = value
         result = (result xor (result ushr 16)) * 0x85ebca6b.toInt()
@@ -39,17 +47,11 @@ object ImageContentKey {
             h4 = (h4.rotateLeft(13) + h1) * 5 + 0x32ac3b17
         }
 
-        val tail = IntArray(4)
-        for (index in blockEnd ..< value.size) {
-            val offset = index - blockEnd
-            tail[offset / 4] = tail[offset / 4] xor (value[index].toUByte().toInt() shl (offset % 4 * 8))
-        }
-
         val remaining = value.size - blockEnd
-        if (remaining > 12) h4 = h4 xor ((tail[3] * c4).rotateLeft(18) * c1)
-        if (remaining > 8) h3 = h3 xor ((tail[2] * c3).rotateLeft(17) * c4)
-        if (remaining > 4) h2 = h2 xor ((tail[1] * c2).rotateLeft(16) * c3)
-        if (remaining > 0) h1 = h1 xor ((tail[0] * c1).rotateLeft(15) * c2)
+        if (remaining > 12) h4 = h4 xor ((readTail(input, blockEnd + 12) * c4).rotateLeft(18) * c1)
+        if (remaining > 8) h3 = h3 xor ((readTail(input, blockEnd + 8) * c3).rotateLeft(17) * c4)
+        if (remaining > 4) h2 = h2 xor ((readTail(input, blockEnd + 4) * c2).rotateLeft(16) * c3)
+        if (remaining > 0) h1 = h1 xor ((readTail(input, blockEnd) * c1).rotateLeft(15) * c2)
 
         h1 = h1 xor value.size
         h2 = h2 xor value.size

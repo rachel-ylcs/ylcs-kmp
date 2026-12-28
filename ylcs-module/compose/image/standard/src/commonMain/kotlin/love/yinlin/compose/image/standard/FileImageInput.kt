@@ -5,27 +5,19 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.io.Buffer
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.foundation.fs.File
+import love.yinlin.compose.image.core.ByteArrayImageResult
 import love.yinlin.compose.image.core.ImageFetchContext
 import love.yinlin.compose.image.core.ImageInput
 import love.yinlin.compose.image.core.ImageInputResult
 
 data class FileImageInput(val file: File) : ImageInput {
     override val cacheKey: String get() = "file:${file.path}"
+    override val preparedCacheKey: String get() = cacheKey
 
     override suspend fun fetch(context: ImageFetchContext): ImageInputResult = Coroutines.io {
         val size = file.fileSize()
-        require(size in 1L .. context.maxBytes.toLong()) { "Image file is empty or exceeds the byte budget" }
-        FileImageResult(file, size, context.maxBytes)
-    }
-}
-
-private class FileImageResult(private val file: File, override val byteCount: Long, private val maxBytes: Int) : ImageInputResult {
-    private var bytes: ByteArray? = null
-
-    override suspend fun readByteArray(): ByteArray = bytes ?: load().also { bytes = it }
-
-    private suspend fun load(): ByteArray = Coroutines.io {
-        val size = byteCount
+        val maxBytes = context.maxBytes
+        require(size in 1L .. maxBytes.toLong()) { "Image file is empty or exceeds the byte budget" }
 
         val bytes = file.read { input ->
             val bytes = ByteArray(size.toInt())
@@ -33,7 +25,7 @@ private class FileImageResult(private val file: File, override val byteCount: Lo
 
             while (offset < bytes.size) {
                 currentCoroutineContext().ensureActive()
-                val count = input.readAtMostTo(bytes, offset, offset + minOf(bytes.size - offset, 8192))
+                val count = input.readAtMostTo(bytes, offset, bytes.size)
                 if (count < 0) break
                 offset += count
             }
@@ -42,13 +34,11 @@ private class FileImageResult(private val file: File, override val byteCount: Lo
             else if (input.exhausted()) bytes
             else {
                 val extra = Buffer()
-                val chunk = ByteArray(8192)
 
                 while (!input.exhausted()) {
                     currentCoroutineContext().ensureActive()
-                    val count = input.readAtMostTo(chunk)
-                    require(bytes.size + extra.size + count <= maxBytes) { "Image file exceeds the byte budget" }
-                    extra.write(chunk, 0, count)
+                    if (input.readAtMostTo(extra, 8192L) < 0L) break
+                    require(bytes.size + extra.size <= maxBytes) { "Image file exceeds the byte budget" }
                 }
 
                 val result = bytes.copyOf(bytes.size + extra.size.toInt())
@@ -63,6 +53,6 @@ private class FileImageResult(private val file: File, override val byteCount: Lo
         }
 
         require(bytes.isNotEmpty()) { "Empty image file" }
-        bytes
+        ByteArrayImageResult(bytes)
     }
 }

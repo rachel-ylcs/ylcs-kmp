@@ -109,6 +109,10 @@ ImageManager.shutdown()
 
 自定义数据来源直接实现 `ImageInput.fetch`，并通过 `ImageInputResult` 提供其支持的读法。自定义格式通过 `ImageConfiguration.formats` 注册，并提供探测、解码、缓存和渲染。`ImageFormat.detect` 返回布尔值，加载器选择第一个匹配的格式。
 
+自定义输入已经持有可快速读取的稳定缓存键时，可以通过 `preparedCacheKey` 返回与 `cacheKey` 相同的值，让加载器在内存命中时直接返回。格式可以通过 `ImageProbe.readPrefix` 读取文件头，同一次加载的探测器可以复用这段只读字节。
+
+输入只有在获取过程无需外部 I/O 时才应设置 `isInMemory`。普通加载位都在等待时，加载器留有供这类输入使用的额外位置，解码仍受统一并发限制。启用磁盘缓存的下载在后台写入编码数据，待写数据有容量上限，达到上限时加载会等待写入。清理缓存会等待正在提交的写入，然后清除磁盘记录。
+
 基础格式可以实现 `ImageFormatGroup`。它的 `detect` 同时判断输入能否进入该组。扩展格式通过 `detectionGroups` 加入一个或多个已注册的组，通过 `detectBefore` 声明在共享组内要优先于哪些格式。组按标准格式、扩展注册顺序探测，首个匹配组负责选择格式。优先关系只影响组内顺序，循环关系以及分属不同组的优先关系会在初始化时报错。
 
 例如，带 WebP 签名的输入先进入 `Webp` 组。注册 `AnimatedWebp` 后，组内会优先探测动画格式，其他 WebP 扩展也可以加入同组。没有扩展匹配时，标准 `Webp` 展示首帧。`ImageOptions.animated` 决定已识别的动画是否播放。没有组匹配时，加载器尝试未分组格式和显式启用 `detectOutsideGroups` 的格式，实况照片因此仍可接收双输入、ZIP 和 HEIF。

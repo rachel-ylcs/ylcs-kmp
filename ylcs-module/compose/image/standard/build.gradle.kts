@@ -24,6 +24,10 @@ rachel {
                     projects.ylcsModule.foundation.filesystem,
                 )
             }
+
+            commonTest {
+                lib(libs.test, libs.kotlinx.coroutines.test)
+            }
         }
     }
 }

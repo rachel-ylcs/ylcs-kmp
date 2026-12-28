@@ -9,10 +9,13 @@ import kotlinx.io.files.FileMetadata
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.IOCoroutine
 import love.yinlin.exception.catching
+import java.io.IOException
 import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.nio.file.Files
+import java.nio.file.InvalidPathException
 import java.nio.file.StandardCopyOption
+import java.nio.file.attribute.BasicFileAttributes
 
 private class JvmFile(private val delegate: JFile) : File() {
     override val name: String get() = delegate.name
@@ -26,11 +29,12 @@ private class JvmFile(private val delegate: JFile) : File() {
     @IOCoroutine
     override suspend fun metadata(): FileMetadata? = Coroutines.io { metadataSync() }
 
-    override fun metadataSync(): FileMetadata? {
-        if (!delegate.exists()) return null
-        val isFile = delegate.isFile
-        return FileMetadata(isFile, delegate.isDirectory, if (isFile) delegate.length() else -1L)
+    override fun metadataSync(): FileMetadata? = try {
+        val attributes = Files.readAttributes(delegate.toPath(), BasicFileAttributes::class.java)
+        FileMetadata(attributes.isRegularFile, attributes.isDirectory, if (attributes.isRegularFile) attributes.size() else -1L)
     }
+    catch (_: IOException) { null }
+    catch (_: InvalidPathException) { null }
 
     @IOCoroutine
     override suspend fun delete() = Coroutines.io { deleteSync() }

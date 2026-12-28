@@ -3,6 +3,7 @@ package love.yinlin.compose.image.decoder
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.ImageBitmapConfig
 import androidx.compose.ui.unit.IntSize
+import love.yinlin.compose.data.ImageQuality
 import love.yinlin.compose.image.data.ImageDecodeOptions
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
@@ -112,13 +113,15 @@ internal object SkiaRasterPlatform : RasterPlatform {
                 val decodedSize = when (codec.encodedImageFormat) {
                     EncodedImageFormat.WEBP -> target
                     EncodedImageFormat.JPEG -> {
-                        var sample = 1
-                        while (sample < 8) {
-                            val next = sample * 2
-                            if ((raw.width + next - 1) / next < target.width || (raw.height + next - 1) / next < target.height) break
-                            sample = next
+                        val minimum = maxOf(
+                            (target.width - 1L) * 8 / raw.width + 1,
+                            (target.height - 1L) * 8 / raw.height + 1,
+                        ).toInt()
+                        val scale = when (request.quality) {
+                            ImageQuality.Low, ImageQuality.Medium -> minimum
+                            else -> minimum.takeHighestOneBit().let { if (it == minimum) it else it * 2 }
                         }
-                        IntSize((raw.width + sample - 1) / sample, (raw.height + sample - 1) / sample)
+                        IntSize(((raw.width.toLong() * scale + 7) / 8).toInt(), ((raw.height.toLong() * scale + 7) / 8).toInt())
                     }
                     else -> raw
                 }

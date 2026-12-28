@@ -5,6 +5,12 @@ import kotlin.test.assertEquals
 
 class UrlImageInputTest {
     @Test
+    fun preservesTheLegacyDiskCacheKeyWithoutHeaders() {
+        val source = UrlImageInput("https://example.test/a.png")
+        assertEquals("web:26:https://example.test/a.png", source.cacheKey)
+    }
+
+    @Test
     fun preservesTheLegacyDiskCacheKeyForHeaderVariants() {
         val headers = linkedMapOf("X-Version" to "2", "Accept" to "image/png")
         val url = "https://example.test/a.png"

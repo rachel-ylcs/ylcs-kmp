@@ -41,6 +41,24 @@ internal class SkiaImageDecoder(
     private var lastFrame = -1
     private val frameSize = if (codec?.encodedImageFormat == EncodedImageFormat.WEBP) size else originalSize
 
+    override suspend fun firstFrame(): ImageBitmap {
+        if (staticImage != null || frameSize != size) return frame(0)
+
+        val context = currentCoroutineContext()
+        context.ensureActive()
+        val bitmap = Bitmap()
+        var transferred = false
+        return cleaning({
+            check(bitmap.allocPixels(ImageInfo.makeN32Premul(size.width, size.height)))
+            requireNotNull(codec).readPixels(bitmap, 0, -1)
+            context.ensureActive()
+            bitmap.setImmutable()
+            bitmap.asComposeImageBitmap().also { transferred = true }
+        }) {
+            if (!transferred) bitmap.close()
+        }
+    }
+
     override suspend fun frame(index: Int): ImageBitmap {
         require(index in durations.indices)
         val context = currentCoroutineContext()

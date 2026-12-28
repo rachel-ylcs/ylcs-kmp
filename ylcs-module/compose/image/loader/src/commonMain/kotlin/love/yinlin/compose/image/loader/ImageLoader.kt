@@ -32,13 +32,18 @@ class ImageLoader(
     private val scope = CoroutineScope(SupervisorJob() + ioContext)
     private val lock = Lock()
     private val maintenance = Mutex()
+    private val diskWrites = Mutex()
     private val memory = ImageMemoryCache(configuration.maxMemoryCacheBytes, configuration.maxDecodePixels)
     private val disk = cacheDirectory?.takeIf { configuration.maxDiskCacheBytes > 0L }?.let {
         ImageDiskCache(it, configuration.maxDiskCacheBytes, configuration.maxSourceBytes)
     }
     private val flights = mutableMapOf<String, ImageFlight<ByteArrayImageResult>>()
     private val outputs = mutableMapOf<String, ImageFlight<ImageResult>>()
+    private val pendingWrites = mutableMapOf<String, ByteArray>()
+    private var pendingWriteBytes = 0L
+    private val maxPendingWriteBytes = minOf(configuration.maxDiskCacheBytes, configuration.maxSourceBytes.toLong() * 2)
     private val operations = Semaphore(6)
+    private val memoryOperations = Semaphore(2)
     private val downloads = Semaphore(6)
     private val decodes = Semaphore(2)
     private var generation = 0L
@@ -47,32 +52,34 @@ class ImageLoader(
     val cacheGeneration: Long get() = lock.synchronized { generation }
     val memoryCacheSize: Long get() = lock.synchronized { memory.size }
 
+    /** Looks up a decoded result without fetching input or preparing an expensive key. */
+    fun loadFromMemory(request: ImageRequest): ImageResult? {
+        if (configuration.maxMemoryCacheBytes == 0L) return null
+        val inputs = request.source.inputs
+        if (inputs.isEmpty()) return null
+        val key = inputKey(inputs) { it.preparedCacheKey } ?: return null
+        val group = request.cacheGroup(request.sourceKey(key))
+        val resultKey = request.resultKeyForGroup(group)
+        return lock.synchronized { memory.get(resultKey, group, request) }
+    }
+
     suspend fun load(request: ImageRequest, onProgress: ((ImageProgress) -> Unit)? = null): ImageResult {
         currentCoroutineContext().ensureActive()
 
-        val sourceKey = Coroutines.cpu {
-            val inputs = request.source.inputs
-            require(inputs.isNotEmpty())
-            val key = if (inputs.size == 1) inputs[0].cacheKey else buildString {
-                append("bundle:")
-                for (input in inputs) {
-                    val part = input.cacheKey
-                    append(part.length).append(':').append(part)
-                }
-            }
-            request.sourceKey(key)
-        }
-
-        val resultKey = request.resultKey(sourceKey)
+        val sourceKey = sourceKey(request)
         val cacheGroup = request.cacheGroup(sourceKey)
+        val resultKey = request.resultKeyForGroup(cacheGroup)
+
+        lock.synchronized {
+            check(!closed) { "ImageLoader is closed" }
+            memory.get(resultKey, cacheGroup, request)
+        }?.let { return it }
         val epoch = maintenance.with {
             lock.synchronized {
                 check(!closed) { "ImageLoader is closed" }
                 generation
             }
         }
-
-        lock.synchronized { memory.get(resultKey, cacheGroup, request) }?.let { return it }
 
         val flightKey = "$resultKey:${request.diskCache}:$epoch"
 
@@ -83,8 +90,8 @@ class ImageLoader(
                 val progress = MutableStateFlow(ImageProgress())
 
                 ImageFlight(scope.async(cpuContext, start = CoroutineStart.LAZY) {
-                    operations.withPermit {
-                        decode(request, sourceKey, resultKey, epoch) { progress.value = it }
+                    withInputPermit(request) {
+                        decode(request, cacheGroup, resultKey, epoch) { progress.value = it }
                     }
                 }, progress)
             }.also { it.users++ }
@@ -93,8 +100,35 @@ class ImageLoader(
         return consumeFlight(flightKey, flight, outputs, onProgress)
     }
 
-    private suspend fun decode(request: ImageRequest, sourceKey: String, resultKey: String, epoch: Long, onProgress: (ImageProgress) -> Unit): ImageResult {
-        val cacheGroup = request.cacheGroup(sourceKey)
+    private suspend inline fun <T> withInputPermit(request: ImageRequest, action: () -> T): T {
+        // A screen can still display resident bytes while all ordinary slots are waiting for I/O.
+        if (operations.tryAcquire()) return cleaning(action, operations::release)
+        if (request.source.inputs.all { it.isInMemory } && memoryOperations.tryAcquire()) {
+            return cleaning(action, memoryOperations::release)
+        }
+        return operations.withPermit(action)
+    }
+
+    private suspend fun sourceKey(request: ImageRequest): String {
+        val inputs = request.source.inputs
+        require(inputs.isNotEmpty())
+        val key = inputKey(inputs) { it.preparedCacheKey }
+            ?: Coroutines.cpu { checkNotNull(inputKey(inputs) { it.cacheKey }) }
+        return request.sourceKey(key)
+    }
+
+    private inline fun inputKey(inputs: List<ImageInput>, keyFor: (ImageInput) -> String?): String? {
+        if (inputs.size == 1) return keyFor(inputs[0])
+        return buildString {
+            append("bundle:")
+            for (input in inputs) {
+                val key = keyFor(input) ?: return null
+                append(key.length).append(':').append(key)
+            }
+        }
+    }
+
+    private suspend fun decode(request: ImageRequest, cacheGroup: String, resultKey: String, epoch: Long, onProgress: (ImageProgress) -> Unit): ImageResult {
         lock.synchronized { memory.get(resultKey, cacheGroup, request) }?.let { return it }
 
         return throwing(::ImageDecodeException) {
@@ -190,7 +224,10 @@ class ImageLoader(
         epoch: Long,
         onProgress: (ImageProgress) -> Unit,
     ): ByteArrayImageResult {
-        val cached = if (useDisk) catchingNull { disk?.read(key) } else null
+        val storage = disk.takeIf { useDisk }
+        val cached = if (storage != null) {
+            lock.synchronized { pendingWrites[key] } ?: catchingNull { storage.read(key) }
+        } else null
         if (cached != null) {
             require(cached.size <= maxBytes) { "Image response exceeds the byte budget" }
             return ByteArrayImageResult(cached)
@@ -200,13 +237,43 @@ class ImageLoader(
             onProgress(ImageProgress(received, total))
         }
 
-        if (useDisk) {
-            maintenance.with {
-                val current = lock.synchronized { generation == epoch && !closed }
-                if (current) catching { disk?.write(key, bytes) }
+        if (storage != null) persistEncoded(storage, key, bytes, epoch)
+        return ByteArrayImageResult(bytes)
+    }
+
+    private suspend fun persistEncoded(storage: ImageDiskCache, key: String, bytes: ByteArray, epoch: Long) {
+        // Cache writes are best effort. Keep bytes available for other size variants until committed.
+        val deferred = lock.synchronized {
+            if (closed || generation != epoch || key in pendingWrites) return
+            if (pendingWrites.size >= 8 || pendingWriteBytes + bytes.size > maxPendingWriteBytes) false
+            else {
+                pendingWrites[key] = bytes
+                pendingWriteBytes += bytes.size
+                true
             }
         }
-        return ByteArrayImageResult(bytes)
+        if (!deferred) {
+            writeEncoded(storage, key, bytes, epoch)
+            return
+        }
+        scope.launch {
+            try {
+                writeEncoded(storage, key, bytes, epoch)
+            }
+            finally {
+                lock.synchronized {
+                    if (generation == epoch && pendingWrites[key] === bytes) {
+                        pendingWrites.remove(key)
+                        pendingWriteBytes -= bytes.size
+                    }
+                }
+            }
+        }
+    }
+
+    private suspend fun writeEncoded(storage: ImageDiskCache, key: String, bytes: ByteArray, epoch: Long) = diskWrites.with {
+        val current = lock.synchronized { generation == epoch && !closed }
+        if (current) catching { storage.write(key, bytes) }
     }
 
     suspend fun clearCache() = maintenance.with {
@@ -220,11 +287,13 @@ class ImageLoader(
             for (flight in flights.values) flight.result.cancel()
 
             flights.clear()
+            pendingWrites.clear()
+            pendingWriteBytes = 0L
             memory.clear()
         }
 
         Coroutines.wait {
-            disk?.clear()
+            diskWrites.with { disk?.clear() }
         }
     }
 
@@ -235,6 +304,8 @@ class ImageLoader(
             scope.cancel()
             outputs.clear()
             flights.clear()
+            pendingWrites.clear()
+            pendingWriteBytes = 0L
         }
     }
 }

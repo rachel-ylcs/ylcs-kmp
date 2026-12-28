@@ -23,7 +23,8 @@ data class ImageRequest(
 
     fun sourceKey(inputKey: String): String = if (version == null) "s:$inputKey" else "${inputKey.length}:$inputKey:$version"
     fun cacheGroup(sourceKey: String): String = "$sourceKey:$animated:$quality:$hardwareAllowed"
-    fun resultKey(sourceKey: String): String = "${cacheGroup(sourceKey)}:${targetSize?.width}:${targetSize?.height}:$scaleToFill"
+    fun resultKey(sourceKey: String): String = resultKeyForGroup(cacheGroup(sourceKey))
+    internal fun resultKeyForGroup(group: String): String = "$group:${targetSize?.width}:${targetSize?.height}:$scaleToFill"
     fun sameContent(other: ImageRequest): Boolean = source == other.source && version == other.version && animated == other.animated && quality == other.quality && hardwareAllowed == other.hardwareAllowed
     fun canReuse(result: ImageResult, maxDecodePixels: Long): Boolean = result.cache.canReuse(result.data) {
         val target = targetSize?.let { ImageSize(it.width, it.height) }

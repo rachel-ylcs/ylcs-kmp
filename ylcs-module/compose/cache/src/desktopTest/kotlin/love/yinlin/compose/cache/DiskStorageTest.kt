@@ -174,6 +174,10 @@ class DiskStorageTest {
                 store.write("a") { it.write(ByteArray(4) { 1 }) }
                 store.write("b") { it.write(ByteArray(4) { 2 }) }
                 assertContentEquals(ByteArray(4) { 1 }, store.read("a") { it.readByteArray() })
+                val journal = java.io.File(directory, ".lru")
+                val before = journal.readBytes()
+                repeat(3) { assertContentEquals(ByteArray(4) { 1 }, store.read("a") { it.readByteArray() }) }
+                assertContentEquals(before, journal.readBytes())
 
                 java.io.File(directory, ".interrupted.tmp").writeText("uncommitted")
                 val reopened = FileDiskStorage(path, DiskPolicy.Lru(8))
@@ -196,6 +200,7 @@ class DiskStorageTest {
                 val store = FileDiskStorage(File(directory.path), DiskPolicy.Lru(8))
                 store.write("old") { it.write(byteArrayOf(1, 2)) }
                 assertTrue(directory.deleteRecursively())
+                assertNull(store.read("old") { it.readByteArray() })
 
                 store.write("fresh") { it.write(byteArrayOf(3, 4)) }
                 assertNull(store.read("old") { it.readByteArray() })

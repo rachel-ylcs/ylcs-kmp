@@ -11,16 +11,16 @@ import love.yinlin.compose.image.core.ImageInput
 
 class StreamImageInput(key: String, private val open: suspend () -> Source) : ImageInput {
     override val cacheKey = "stream:$key"
+    override val preparedCacheKey: String get() = cacheKey
 
     override suspend fun fetch(context: ImageFetchContext): ByteArrayImageResult = open().use { source ->
         val buffer = Buffer()
-        val chunk = ByteArray(8192)
-        while (!source.exhausted()) {
+        while (true) {
             currentCoroutineContext().ensureActive()
-            val count = source.readAtMostTo(chunk)
-            if (count < 0) break
-            require(buffer.size + count <= context.maxBytes) { "Image stream exceeds the byte budget" }
-            buffer.write(chunk, 0, count)
+            val remaining = context.maxBytes - buffer.size
+            val count = source.readAtMostTo(buffer, minOf(8192L, remaining + 1))
+            if (count < 0L) break
+            require(buffer.size <= context.maxBytes) { "Image stream exceeds the byte budget" }
             context.progress(buffer.size, null)
         }
         require(buffer.size > 0) { "Empty image stream" }

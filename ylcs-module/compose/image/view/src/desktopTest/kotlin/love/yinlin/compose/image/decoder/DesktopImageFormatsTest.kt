@@ -7,19 +7,28 @@ import love.yinlin.compose.image.data.RasterImageData
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.unit.IntSize
 import com.sun.net.httpserver.HttpServer
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
 import love.yinlin.compose.image.ImageManager
 import love.yinlin.compose.image.ImageLoadSession
 import love.yinlin.compose.image.animated.AnimatedWebp
 import love.yinlin.compose.image.data.ImageConfiguration
+import love.yinlin.compose.image.data.ImageDecodeOptions
 import love.yinlin.compose.image.loader.ImageLoader
+import love.yinlin.compose.image.loader.ImageDiskCache
 import love.yinlin.compose.image.loader.ImageRequest
 import love.yinlin.compose.image.loader.ImageResult
 import love.yinlin.compose.image.core.ImageSource
 import love.yinlin.compose.image.core.ImageInput
 import love.yinlin.compose.image.core.ImageInputResult
+import love.yinlin.compose.image.core.ByteArrayImageResult
 import love.yinlin.compose.image.core.ImageFetchContext
 import love.yinlin.compose.image.core.ImageFormat
 import love.yinlin.compose.image.core.ImageProbe
@@ -29,18 +38,24 @@ import love.yinlin.compose.image.core.ImageCache
 import love.yinlin.compose.image.core.ImageSize
 import love.yinlin.compose.image.core.ImageRender
 import love.yinlin.compose.image.core.ImageRenderContext
+import love.yinlin.compose.image.core.ImageContentKey
 import love.yinlin.foundation.PlatformContext
+import love.yinlin.foundation.fs.File
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 import java.awt.Color
 import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream
 import java.net.InetSocketAddress
+import java.nio.file.Files
 import java.util.concurrent.atomic.AtomicInteger
 import javax.imageio.ImageIO
+import org.jetbrains.skia.Image
+import kotlin.test.assertContentEquals
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertSame
@@ -51,6 +66,121 @@ import love.yinlin.compose.image.standard.BytesImageInput
 class DesktopImageFormatsTest {
     private val ImageResult.image get() = (data as RasterImageData).image
     private val ImageResult.animation get() = (data as? RasterImageData)?.animation
+
+    @Test
+    fun jpegUsesIntermediateNativeScalingForAnOddSizedCover() = runTest {
+        val bytes = cover("jpeg", 1025, Color.GREEN)
+        val target = IntSize(320, 320)
+        val options = ImageDecodeOptions(targetSize = target, animated = false, maxDecodePixels = 2_000_000)
+        SkiaRasterPlatform.openEncoded(bytes, options).use { decoder ->
+            assertIs<SkiaBitmapDecoder>(decoder)
+            assertEquals(IntSize(1025, 1025), decoder.originalSize)
+            assertEquals(target, decoder.size)
+            val color = Color(pixel(decoder.firstFrame()))
+            assertTrue(color.green > 245 && color.red < 10 && color.blue < 10)
+        }
+    }
+
+    @Test
+    fun residentImageCanDecodeWhileOrdinarySlotsWaitForInputs() = runTest {
+        val bytes = cover("png", 16, Color.BLUE)
+        val started = List(6) { CompletableDeferred<Unit>() }
+        val release = CompletableDeferred<Unit>()
+        val loader = ImageManager.loader
+        val waiting = started.mapIndexed { index, signal ->
+            async {
+                val input = object : ImageInput {
+                    override val cacheKey = "blocked-image-$index"
+                    override suspend fun fetch(context: ImageFetchContext): ImageInputResult {
+                        signal.complete(Unit)
+                        release.await()
+                        return ByteArrayImageResult(bytes)
+                    }
+                }
+                loader.load(ImageRequest(ImageSource(input)))
+            }
+        }
+        try {
+            withContext(Dispatchers.Default) { withTimeout(5000) { started.awaitAll() } }
+            val loaded = withContext(Dispatchers.Default) {
+                withTimeout(2000) { loader.load(ImageRequest(ImageSource(BytesImageInput(bytes)))) }
+            }
+            assertEquals(Color.BLUE.rgb, pixel(loaded.image))
+            assertTrue(waiting.none { it.isCompleted })
+        }
+        finally { release.complete(Unit) }
+        assertEquals(6, waiting.awaitAll().size)
+    }
+
+    @Test
+    fun sizeVariantsReuseDownloadedBytesAndClearInvalidatesTheirDiskWrite() = runTest {
+        val bytes = cover("png", 32, Color.GREEN)
+        val root = Files.createTempDirectory("rachel-image-deferred-write")
+        val directory = File(root.toString())
+        val configuration = ImageConfiguration(maxMemoryCacheBytes = 0, cacheDirectory = directory)
+        val fetches = AtomicInteger()
+        val source = ImageSource(UrlImageInput("https://image.test/deferred.png"))
+        try {
+            ImageLoader({ _, _, _, _ ->
+                fetches.incrementAndGet()
+                bytes
+            }, configuration.formats, configuration, directory) { request, fetch, progress ->
+                ImageLoadSession(request, configuration.maxSourceBytes, configuration.maxDecodePixels, directory, fetch, progress)
+            }.use { loader ->
+                assertEquals(IntSize(16, 16), loader.load(ImageRequest(source, targetSize = IntSize(16, 16))).size)
+                assertEquals(IntSize(8, 8), loader.load(ImageRequest(source, targetSize = IntSize(8, 8))).size)
+                assertEquals(1, fetches.get())
+                loader.clearCache()
+                assertEquals(Color.GREEN.rgb, pixel(loader.load(ImageRequest(source)).image))
+                assertEquals(2, fetches.get())
+                loader.clearCache()
+            }
+        }
+        finally { root.toFile().deleteRecursively() }
+    }
+
+    @Test
+    fun diskCacheMissesAndDiscardsMalformedRecords() = runTest {
+        val root = Files.createTempDirectory("rachel-image-disk-test")
+        try {
+            val cache = ImageDiskCache(File(root.toString()), maxBytes = 1024, maxSourceBytes = 256)
+            val key = "test:image"
+            assertNull(cache.read(key))
+            cache.write(key, byteArrayOf(1, 2, 3))
+            assertContentEquals(byteArrayOf(1, 2, 3), cache.read(key))
+            val record = root.resolve("rachel-image").resolve(ImageContentKey.hash(key))
+            Files.write(record, byteArrayOf(0, 1))
+            assertNull(cache.read(key))
+            assertFalse(Files.exists(record))
+        }
+        finally {
+            root.toFile().deleteRecursively()
+        }
+    }
+
+    @Test
+    fun scaledTranslucentPngMatchesCanvasSampling() = runTest {
+        val original = IntSize(1024, 1024)
+        val target = IntSize(13, 13)
+        val source = BufferedImage(original.width, original.height, BufferedImage.TYPE_INT_ARGB)
+        for (y in 0 ..< original.height) {
+            for (x in 0 ..< original.width) {
+                val alpha = (x * 7 + 30) and 255
+                val red = (x * 5) and 255
+                val green = (y * 5) and 255
+                source.setRGB(x, y, (alpha shl 24) or (red shl 16) or (green shl 8) or ((x xor y) and 255))
+            }
+        }
+        val png = ByteArrayOutputStream().apply { check(ImageIO.write(source, "png", this)) }.toByteArray()
+        val request = ImageRequest(ImageSource(BytesImageInput(png)), targetSize = target, animated = false)
+        val actual = ImageManager.loader.load(request).image
+        val expected = SkiaImageDecoder(null, null, Image.makeFromEncoded(png), original, target, false).use { it.frame(0) }
+        val actualPixels = IntArray(target.width * target.height)
+        val expectedPixels = IntArray(actualPixels.size)
+        actual.readPixels(actualPixels)
+        expected.readPixels(expectedPixels)
+        assertContentEquals(expectedPixels, actualPixels)
+    }
 
     @Test
     fun loadsTheFirstFrameOfAnimatedWebpWithoutAnAnimationFormat() = runTest {
@@ -71,9 +201,52 @@ class DesktopImageFormatsTest {
         ImageLoader({ _, _, _, _ -> error("Unexpected network request") }, configuration.formats, configuration, null) { current, fetch, progress ->
             ImageLoadSession(current, configuration.maxSourceBytes, configuration.maxDecodePixels, null, fetch, progress)
         }.use { loader ->
-            assertNotNull(loader.load(request).animation)
+            val result = loader.load(request)
+            val animation = assertNotNull(result.animation)
+            animation.openDecoder().use { decoder ->
+                val initial = IntArray(result.size.width * result.size.height)
+                val playback = IntArray(initial.size)
+                result.image.readPixels(initial)
+                decoder.frame(0).readPixels(playback)
+                assertTrue(initial.contentEquals(playback))
+            }
             assertNull(loader.load(request.copy(animated = false)).animation)
         }
+    }
+
+    @Test
+    fun aCancelledConsumerDoesNotDiscardTheSharedLoadAndItsCacheResult() = runTest {
+        val bytes = cover("png", 16, Color.RED)
+        val opened = CompletableDeferred<Unit>()
+        val release = CompletableDeferred<Unit>()
+        val fetches = AtomicInteger()
+        val input = object : ImageInput {
+            override val cacheKey = "test:coalesced-load"
+            override val preparedCacheKey get() = cacheKey
+
+            override suspend fun fetch(context: ImageFetchContext): ImageInputResult {
+                fetches.incrementAndGet()
+                opened.complete(Unit)
+                release.await()
+                return object : ImageInputResult {
+                    override suspend fun readByteArray() = bytes
+                }
+            }
+        }
+        val loader = ImageManager.loader
+        val request = ImageRequest(ImageSource(input))
+        assertNull(loader.loadFromMemory(request))
+        val cancelled = async(start = CoroutineStart.UNDISPATCHED) { loader.load(request) }
+        opened.await()
+        val active = async(start = CoroutineStart.UNDISPATCHED) { loader.load(request) }
+        cancelled.cancelAndJoin()
+        release.complete(Unit)
+
+        val result = active.await()
+        val cached = assertNotNull(loader.loadFromMemory(request))
+        assertEquals(1, fetches.get())
+        assertTrue(cached.isMemoryCacheHit)
+        assertSame(result.image, cached.image)
     }
 
     @Test
@@ -100,6 +273,28 @@ class DesktopImageFormatsTest {
         assertFalse(ImageManager.loader.load(ImageRequest(source)).isMemoryCacheHit)
         assertEquals(2, opened)
         assertEquals(2, closed)
+    }
+
+    @Test
+    fun sharesTheRasterPrefixAcrossDetectorsAndKeepsTheOriginalBytesForDecode() = runTest {
+        val png = cover("png", 16, Color.BLUE)
+        var prefixReads = 0
+        val input = object : ImageInput {
+            override val cacheKey = "test:shared-raster-prefix"
+
+            override suspend fun fetch(context: ImageFetchContext) = object : ImageInputResult {
+                override val byteCount = png.size.toLong()
+                override suspend fun readByteArray() = png
+                override suspend fun readPrefix(maxBytes: Int): ByteArray {
+                    prefixReads++
+                    return png.copyOf(minOf(png.size, maxBytes))
+                }
+            }
+        }
+
+        val result = ImageManager.loader.load(ImageRequest(ImageSource(input)))
+        assertEquals(Color.BLUE.rgb, pixel(result.image))
+        assertEquals(1, prefixReads)
     }
 
     @Test
@@ -224,6 +419,30 @@ class DesktopImageFormatsTest {
             assertEquals(1, videoRequests.get())
             assertTrue(loader.load(request).isMemoryCacheHit)
             assertEquals(1, videoRequests.get())
+        }
+        finally {
+            server.stop(0)
+        }
+    }
+
+    @Test
+    fun loadsChunkedHttpImagesWithoutAContentLength() = runTest {
+        val png = cover("png", 16, Color.BLUE)
+        val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
+        server.createContext("/chunked") { exchange ->
+            exchange.sendResponseHeaders(200, 0)
+            exchange.responseBody.use { stream ->
+                val middle = png.size / 2
+                stream.write(png, 0, middle)
+                stream.flush()
+                stream.write(png, middle, png.size - middle)
+            }
+        }
+        server.start()
+        try {
+            val source = ImageSource(UrlImageInput("http://127.0.0.1:${server.address.port}/chunked"))
+            val result = ImageManager.loader.load(ImageRequest(source, diskCache = false))
+            assertEquals(Color.BLUE.rgb, pixel(result.image))
         }
         finally {
             server.stop(0)

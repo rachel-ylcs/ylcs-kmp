@@ -3,7 +3,7 @@ package love.yinlin.compose.image.loader
 import kotlinx.io.readByteArray
 import love.yinlin.compose.cache.DiskPolicy
 import love.yinlin.compose.cache.FileDiskStorage
-import love.yinlin.exception.catchingNull
+import love.yinlin.exception.catchingDefault
 import love.yinlin.foundation.fs.File
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.compose.image.core.ImageContentKey
@@ -22,7 +22,10 @@ class ImageDiskCache(
 
     suspend fun read(key: String): ByteArray? {
         val fileKey = ImageContentKey.hash(key)
-        val data = catchingNull {
+        return catchingDefault<ByteArray?>(default = { _ ->
+            storage.remove(fileKey)
+            null
+        }) {
             storage.read(fileKey) { source ->
                 val header = ByteArrayIO(source.readByteArray(8))
                 require(header.readInt(0) == MAGIC)
@@ -35,8 +38,6 @@ class ImageDiskCache(
             }
         }
 
-        if (data == null) storage.remove(fileKey)
-        return data
     }
 
     suspend fun write(key: String, bytes: ByteArray) {

@@ -23,7 +23,8 @@ object Ico : RasterImageFormat, ImageFormatGroup {
         val entries = readEntries(input)
         val original = entries.maxBy { it.area }.size
         var failure: Throwable? = null
-        for (entry in entries.sortedWith(entryOrder(context.targetSize, context.scaleToFill))) {
+        val candidates = if (entries.size == 1) entries else entries.sortedWith(entryOrder(context.targetSize, context.scaleToFill))
+        for (entry in candidates) {
             val error = catchingError {
                 return@ImageDecoder if (entry.length >= 24 && bytes[entry.offset] == 0x89.toByte() && bytes.matchesImageSignature(entry.offset + 1, "PNG\r\n\u001a\n")) {
                     require(bytes.matchesImageSignature(entry.offset + 12, "IHDR"))

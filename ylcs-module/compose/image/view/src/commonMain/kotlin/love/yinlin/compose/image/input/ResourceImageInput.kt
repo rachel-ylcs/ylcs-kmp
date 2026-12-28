@@ -12,6 +12,7 @@ data class ResourceImageInput(val path: String) : ImageInput {
     }
 
     override val cacheKey: String get() = "resource:$path"
+    override val preparedCacheKey: String get() = cacheKey
 
     @OptIn(InternalResourceApi::class)
     override suspend fun fetch(context: ImageFetchContext): ByteArrayImageResult {

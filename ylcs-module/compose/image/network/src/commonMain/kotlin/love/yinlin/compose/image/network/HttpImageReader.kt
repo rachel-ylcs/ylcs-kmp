@@ -34,7 +34,7 @@ class HttpImageReader(private val client: HttpClient) {
             val bytes = total?.takeIf { it > 0L }?.let { ByteArray(it.toInt()) }
             var offset = 0
             var extra: Buffer? = null
-            val chunk = ByteArray(8192)
+            var chunk: ByteArray? = null
 
             onProgress(0, total)
             var lastProgress = TimeSource.Monotonic.markNow()
@@ -42,7 +42,12 @@ class HttpImageReader(private val client: HttpClient) {
             while (true) {
                 currentCoroutineContext().ensureActive()
                 val direct = bytes != null && offset < bytes.size
-                val count = if (direct) channel.readAvailable(bytes, offset, minOf(bytes.size - offset, chunk.size)) else channel.readAvailable(chunk, 0, chunk.size)
+                val count = if (direct) channel.readAvailable(bytes, offset, bytes.size - offset)
+                else {
+                    if (chunk == null && !channel.awaitContent(1)) break
+                    val scratch = chunk ?: ByteArray(8192).also { chunk = it }
+                    channel.readAvailable(scratch)
+                }
 
                 if (count < 0) break
                 if (count == 0) continue
@@ -52,7 +57,7 @@ class HttpImageReader(private val client: HttpClient) {
                     require(offset.toLong() + (extra?.size ?: 0L) + count <= maxBytes) { "Image response exceeds the byte budget" }
 
                     val buffer = extra ?: Buffer().also { extra = it }
-                    buffer.write(chunk, 0, count)
+                    buffer.write(requireNotNull(chunk), 0, count)
                 }
 
                 if (lastProgress.elapsedNow() >= 100.milliseconds) {
@@ -61,6 +66,7 @@ class HttpImageReader(private val client: HttpClient) {
                 }
             }
 
+            channel.closedCause?.let { throw it }
             val tail = extra
             val received = offset.toLong() + (tail?.size ?: 0L)
             require(received > 0L) { "Empty image response" }

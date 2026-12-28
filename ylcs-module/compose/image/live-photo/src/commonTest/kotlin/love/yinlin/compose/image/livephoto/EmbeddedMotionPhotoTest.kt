@@ -57,6 +57,10 @@ class EmbeddedMotionPhotoTest {
         assertContentEquals(jpeg, pair.photo)
         assertContentEquals(video, pair.video)
         assertFailsWith<IllegalArgumentException> { readLivePhotoArchive(bytes, jpeg.size + video.size - 1) }
+        val [still, skippedVideo] = readLivePhotoArchive(bytes, jpeg.size + video.size, animated = false)
+        assertContentEquals(jpeg, still)
+        assertNull(skippedVideo)
+        assertFailsWith<IllegalArgumentException> { readLivePhotoArchive(bytes, jpeg.size + video.size - 1, animated = false) }
     }
 
     private fun testJpeg(app: ByteArray = ByteArray(0)): ByteArray =

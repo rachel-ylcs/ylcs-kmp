@@ -8,7 +8,12 @@ import love.yinlin.compose.image.standard.Jpeg
 
 data class LivePhotoArchive(val photo: ByteArray, val video: ByteArray)
 
-fun readLivePhotoArchive(bytes: ByteArray, maxBytes: Int): LivePhotoArchive = Zip().openReader(ByteArrayArchiveInput(bytes)).use { archive ->
+fun readLivePhotoArchive(bytes: ByteArray, maxBytes: Int): LivePhotoArchive {
+    val [photo, video] = readLivePhotoArchive(bytes, maxBytes, animated = true)
+    return LivePhotoArchive(photo, requireNotNull(video))
+}
+
+internal fun readLivePhotoArchive(bytes: ByteArray, maxBytes: Int, animated: Boolean): Pair<ByteArray, ByteArray?> = Zip().openReader(ByteArrayArchiveInput(bytes)).use { archive ->
     var photo = -1
     var video = -1
     for ((index, entry) in archive.entries.withIndex()) {
@@ -31,7 +36,8 @@ fun readLivePhotoArchive(bytes: ByteArray, maxBytes: Int): LivePhotoArchive = Zi
     val videoSize = archive.entries[video].size
     require(photoSize in 1L .. maxBytes.toLong() && videoSize in 1L .. (maxBytes - photoSize)) { "Live Photo archive exceeds the source byte budget" }
     val cover = archive.openEntry(photo).use { it.readByteArray() }
-    val clip = archive.openEntry(video).use { it.readByteArray() }
-    require(Jpeg.matches(cover) || isHeifCover(cover)) { "Invalid Live Photo archive cover" }
-    LivePhotoArchive(cover, clip)
+    val heif = isHeifCover(cover)
+    require(Jpeg.matches(cover) || heif) { "Invalid Live Photo archive cover" }
+    val clip = if (animated || heif) archive.openEntry(video).use { it.readByteArray() } else null
+    cover to clip
 }

@@ -65,29 +65,42 @@ fun readIcoDib(input: ByteArrayIO, entry: IcoEntry): IntArray {
     val pixels = IntArray(width * height)
     val hasAlphaChannel = (depth == 16 || depth == 32) && masks[3] != 0
     var hasAlpha = false
-    for (y in 0 ..< height) {
-        val row = if (dibHeight > 0) height - 1 - y else y
-        val offset = pixelOffset + row * rowBytes
-        for (x in 0 ..< width) {
-            val argb = when (depth) {
-                24 -> readIcoRgb(input, offset + x * 3) or 0xff000000.toInt()
-                16, 32 -> {
-                    val value = if (depth == 16) input.readUShort(offset + x * 2, Endian.LITTLE).toInt() else input.readInt(offset + x * 4, Endian.LITTLE)
-                    if (depth == 32 && compression == 0) value
-                    else {
+    if (depth == 32 && compression == 0) {
+        var components = 0
+        for (y in 0 ..< height) {
+            val row = if (dibHeight > 0) height - 1 - y else y
+            var offset = pixelOffset + row * rowBytes
+            for (index in y * width ..< (y + 1) * width) {
+                val argb = input.readInt(offset, Endian.LITTLE)
+                pixels[index] = argb
+                components = components or argb
+                offset += Int.SIZE_BYTES
+            }
+        }
+        hasAlpha = components ushr 24 != 0
+    }
+    else {
+        for (y in 0 ..< height) {
+            val row = if (dibHeight > 0) height - 1 - y else y
+            val offset = pixelOffset + row * rowBytes
+            for (x in 0 ..< width) {
+                val argb = when (depth) {
+                    24 -> readIcoRgb(input, offset + x * 3) or 0xff000000.toInt()
+                    16, 32 -> {
+                        val value = if (depth == 16) input.readUShort(offset + x * 2, Endian.LITTLE).toInt() else input.readInt(offset + x * 4, Endian.LITTLE)
                         val alpha = if (hasAlphaChannel) icoChannel(value, masks[3]) else 255
                         alpha.toUByte().pack(icoChannel(value, masks[0]).toUByte(), icoChannel(value, masks[1]).toUByte(), icoChannel(value, masks[2]).toUByte())
                     }
+                    else -> {
+                        val bit = x * depth
+                        val index = (input.readUByte(offset + bit / 8).toInt() shr (8 - depth - (bit % 8))) and depth.bitMask
+                        require(index < palette.size) { "ICO DIB palette index out of range" }
+                        palette[index]
+                    }
                 }
-                else -> {
-                    val bit = x * depth
-                    val index = (input.readUByte(offset + bit / 8).toInt() shr (8 - depth - (bit % 8))) and depth.bitMask
-                    require(index < palette.size) { "ICO DIB palette index out of range" }
-                    palette[index]
-                }
+                pixels[y * width + x] = argb
+                if (hasAlphaChannel && argb.ubyte3 != 0u.toUByte()) hasAlpha = true
             }
-            pixels[y * width + x] = argb
-            if (hasAlphaChannel && argb.ubyte3 != 0u.toUByte()) hasAlpha = true
         }
     }
     if (!hasAlpha) {

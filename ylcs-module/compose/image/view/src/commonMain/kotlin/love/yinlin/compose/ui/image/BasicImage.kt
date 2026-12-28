@@ -67,6 +67,7 @@ import love.yinlin.compose.image.core.ImageSource
 import love.yinlin.compose.platform.inspector
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.exception.catchingError
+import love.yinlin.exception.catchingNull
 import love.yinlin.exception.cleaning
 import kotlin.math.abs
 import kotlin.math.exp
@@ -231,10 +232,16 @@ private class ImageNode(
         pending = null
         state.begin(source, version)
 
+        val generation = loader.cacheGeneration
+        val cached = catchingNull { loader.loadFromMemory(request) }
+        if (cached != null) {
+            state.success(request, generation, cached)
+            return
+        }
+
         pending = coroutineScope.launch(start = CoroutineStart.UNDISPATCHED) {
             val error = try {
                 catchingError {
-                    val generation = loader.cacheGeneration
                     val result = coroutineScope {
                         val feedback = launch {
                             delay(loader.configuration.loadingDelayMillis.milliseconds)
@@ -242,9 +249,7 @@ private class ImageNode(
                         }
                         cleaning({ loader.load(request) { state.progress = it } }, feedback::cancel)
                     }
-                    state.retainedRequest = request
-                    state.retainedGeneration = generation
-                    state.success(result)
+                    state.success(request, generation, result)
                 }
             }
             catch (error: CancellationException) {
