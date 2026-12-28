@@ -28,7 +28,7 @@ rachel {
                     projects.ylcsModule.foundation.digest,
 
                     projects.ylcsModule.cs.serverEngine,
-                    projects.ylcsModule.cs.serverServiceMysql,
+                    projects.ylcsModule.cs.mysqlClient,
                     projects.ylcsModule.cs.redisClient,
                 )
             }

@@ -27,7 +27,7 @@ flowchart TB
         C1["core"]
         C2["client-engine"]
         C3["server-engine"]
-        C4["server-service-mysql / redis"]
+        C4["mysql-client / redis-client"]
     end
 
     subgraph FOUND["foundation"]

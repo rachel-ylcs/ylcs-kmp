@@ -6,6 +6,7 @@ plugins {
     install(
         libs.plugins.rachel,
         libs.plugins.kotlinMultiplatform,
+        libs.plugins.kotlinSerialization,
         libs.plugins.kotlinxBenchmark,
         libs.plugins.composeMultiplatform,
         libs.plugins.composeCompiler,
@@ -62,6 +63,8 @@ tasks.withType<NodeJsExec>().configureEach {
 benchmarks {
     module(
         projects.ylcsModule.core,
+        projects.ylcsModule.cs.mysqlClient,
+        projects.ylcsModule.cs.redisClient,
         projects.ylcsModule.foundation.checksum,
         projects.ylcsModule.foundation.digest,
         projects.ylcsModule.foundation.compression,

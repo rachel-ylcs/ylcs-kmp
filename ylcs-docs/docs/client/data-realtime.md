@@ -83,7 +83,7 @@ typealias APICallbackMap<K, I, O, C> = MutableMap<K, APICallback<I, O, C>>
 | `K` | 分发键 |
 | `I` | 业务输入 |
 | `O` | 处理结果 |
-| `C` | 显式上下文，如 `QueryExecutor` |
+| `C` | 显式上下文，如 `MysqlExecutor` |
 
 ```kotlin title="注册处理器"
 callbacks["store"] = { transaction, text ->
@@ -99,9 +99,7 @@ callbacks["store"] = { transaction, text ->
 ```kotlin title="在事务中调用"
 ApiDemoProcess.response { operation, text ->
     val callback = callbacks[operation] ?: failure("不支持的操作")
-    val message = mysql.throwTransaction { transaction ->
-        callback(transaction, text)
-    }
+    val message = mysql.transaction { callback(this, text) } ?: failure("MySQL 不可用")
     result(message)
 }
 ```
@@ -110,36 +108,29 @@ ApiDemoProcess.response { operation, text ->
 
 ## MySQL
 
-`MysqlService` 使用连接池，普通辅助方法在获取连接后通过 `cleaning` 关闭连接。
+服务端的 `MysqlService` 管理连接池的启动与关闭，业务通过 `MysqlService.client` 使用 `MysqlClient`。客户端和事务共享 `MysqlExecutor`。
 
 | 方法 | 语义 |
 | --- | --- |
-| `throwQuerySQL` | 查询并返回 JSON 数组，失败抛出 |
-| `querySQL` | 普通失败返回 `null` |
-| `throwQuerySQLSingle` | 要求恰好一行 |
-| `querySQLSingle` | 非单行或查询失败返回 `null` |
-| `throwExecuteSQL` | 要求执行成功且影响行数大于零 |
-| `updateSQL`、`deleteSQL` | 影响行数大于零返回 `true` |
-| `throwInsertSQLDuplicateKey` | 重复键返回 `false`，其他错误抛出 |
-| `throwInsertSQLGeneratedKey` | 返回生成键 |
-| `throwTransaction` | 将同一事务的 `QueryExecutor` 传入 block |
+| `query<T>`、`queryJson` | 查询多行，返回类型化列表或 JSON 数组 |
+| `queryOne<T>`、`queryOneJson` | 支持驱动的平台要求恰好一行 |
+| `queryNull<T>`、`queryJsonNull` | 查询失败时返回空列表或空数组 |
+| `queryOneNull<T>`、`queryOneJsonNull` | 无法取得单行时返回 `null` |
+| `executeAffect`、`execute` | 分别返回正的影响行数或执行是否影响至少一行 |
+| `insertDuplicate`、`insertGenerated` | 分别处理重复键和取得无符号生成键 |
+| `transaction` | 在从连接池取得的同一条连接上执行，失败时回滚 |
 
 ```kotlin title="查询与事务"
-val user = mysql.throwQuerySQLSingle(
-    "SELECT uid, name FROM user WHERE uid = ?",
-    uid,
-)
+val user = mysql.queryOneJson("SELECT uid, name FROM user WHERE uid = ?", [uid])
 
-mysql.throwTransaction { transaction ->
-    transaction.throwExecuteSQL(
-        "UPDATE user SET name = ? WHERE uid = ?",
-        name,
-        uid,
-    )
+mysql.transaction {
+    executeAffect("UPDATE user SET name = ? WHERE uid = ?", [name, uid])
 }
 ```
 
 值使用占位符绑定。动态表名、列名等结构元素应由受控集合选择，不能拼接用户输入。
+
+在 JS 和 Wasm 上，MySQL 客户端保持未激活。查询返回空集合或 `null`，写入返回 `false` 或零，事务体会跳过。
 
 ## Redis
 
@@ -156,7 +147,7 @@ val replies = redis.pipeline {
 }
 ```
 
-`RedisService` 随服务端启动连接池，通过 `RedisService.client` 提供 `RedisClient`。`RedisClient` 和 `RedisPipeline` 共享 `RedisExecutor` 的命令。在客户端读取不存在的键时返回 `null`，服务未启动时执行命令会报错。Pipeline 块内的命令只入队，`get` 暂时返回 `null`，`del` 暂时返回 `0`。块结束后统一发送，通过 `pipeline` 的返回值按入队顺序取得实际回复。
+`RedisService` 随服务端启动连接池，通过 `RedisService.client` 提供 `RedisClient`。`RedisClient` 和 `RedisPipeline` 共享 `RedisExecutor` 的命令。在客户端读取不存在的键时返回 `null`，服务未启动时执行命令会报错。Pipeline 块内的命令只入队，`get` 暂时返回 `null`，`del` 暂时返回 `0`。块结束后统一发送，通过 `pipeline` 的返回值按入队顺序取得实际回复。JS 和 Wasm 的 Redis 客户端在浏览器与 Node.js 中均保持未激活，命令返回空值，pipeline 返回空列表。
 
 ## 配置
 
@@ -180,7 +171,18 @@ MySQL 与 Redis 分别读取 `config.json` 中的 `mysql` 与 `redis` 节点：
 }
 ```
 
-示例密码为占位值。配置缺失或解码失败时，内置服务会回退到默认配置；部署入口应检查必要字段，避免把默认回退误认为有效配置。
+示例密码为占位值。MySQL 配置节点缺失时使用默认值，格式错误或建立连接失败时记录警告并保持未激活。已有的 `idleTimeout` 和 `maxLifetime` 毫秒数，以及旧时区偏移格式，仍可读取。MySQL 默认验证 TLS 服务端身份，可通过 `tls` 和 `caFile` 配置。
+
+## 客户端算法测试与基准
+
+两个客户端各自的 `commonTest` 使用内存数据覆盖参数转换、结果解码、RESP 编解码和 pipeline 边界。基准的负载为 MySQL 的 1 或 128 行、Redis 的 1 或 128 条命令或响应，结果按整批耗时报告。运行时无需数据库、账号或密码。
+
+```shell
+./gradlew :ylcs-module:cs:mysql-client:desktopTest :ylcs-module:cs:redis-client:desktopTest
+./gradlew :ylcs-module:benchmark:smokeBenchmark
+```
+
+完整基准使用 `benchmark` 任务，报告位于benchmark 模块的 `build/reports/benchmarks`。
 
 ## 代理现状
 
@@ -193,7 +195,7 @@ MySQL 与 Redis 分别读取 `config.json` 中的 `mysql` 与 `redis` 节点：
 
 - [ ] WebSocket 断线、退避、重新鉴权与消息去重已实现；
 - [ ] 房间与在线状态有独立所有者，并明确并发策略；
-- [ ] 事务中的处理器使用传入的 `QueryExecutor`；
+- [ ] 事务中的处理器使用传入的 `MysqlExecutor`；
 - [ ] 上传临时文件在请求作用域内完成持久化；
 - [ ] 数据库配置缺失会显式失败，而不是静默使用默认值；
 - [ ] 日志不包含密码、令牌与完整隐私请求体；

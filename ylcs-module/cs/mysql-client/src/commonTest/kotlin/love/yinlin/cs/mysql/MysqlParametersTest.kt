@@ -3,10 +3,9 @@ package love.yinlin.cs.mysql
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.serialization.json.JsonNull
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
 import love.yinlin.platform.Platform
 import love.yinlin.platform.platform
+import love.yinlin.serialization.jsonObject
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -23,7 +22,7 @@ class MysqlParametersTest {
 
     @Test
     fun convertsMixedArgumentsInOrder() {
-        val bytes = byteArrayOf(0, -1)
+        val bytes: ByteArray = [0, -1]
         val args: MysqlParameters = [1, 2.0, "abc", null, bytes, ULong.MAX_VALUE, true, '茶', 1.25f]
         val expected: List<MysqlParameter> = [
             MysqlParameter.Signed(1),
@@ -58,7 +57,7 @@ class MysqlParametersTest {
         val args: MysqlParameters = [
             LocalDate(2026, 12, 17),
             LocalDateTime.parse("2026-09-05T13:02:51.123456"),
-            buildJsonObject { put("count", 1) },
+            jsonObject { "count" with 1 },
             JsonNull,
             null,
         ]

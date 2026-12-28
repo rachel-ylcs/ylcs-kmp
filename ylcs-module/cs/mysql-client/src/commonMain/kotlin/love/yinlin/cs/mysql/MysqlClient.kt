@@ -6,6 +6,8 @@ import org.intellij.lang.annotations.Language
 class MysqlClient : MysqlExecutor() {
     private val lifecycle = MysqlClientLifecycle()
 
+    val isActive: Boolean get() = lifecycle.isActive
+
     suspend fun open(config: MysqlConfig) = lifecycle.open(config)
 
     suspend fun close() = lifecycle.close()

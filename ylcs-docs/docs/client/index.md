@@ -30,7 +30,7 @@ flowchart LR
 | 契约 | `cs:core` | API 声明、路由、资源、上传标记、Socket 入口 |
 | 客户端 | `cs:client-engine` | 地址拼接、请求编码、状态码映射、上传与连接 |
 | 服务端 | `cs:server-engine` | 路由注册、参数解码、响应协议、静态资源与插件 |
-| 数据服务 | `cs:server-service-*` | MySQL 与 Redis 连接池 |
+| 数据服务 | `cs:mysql-client`、`cs:redis-client` | MySQL 与 Redis 连接池 |
 | 业务契约 | `ylcs-app/cs` | 真实接口、资源树与消息 DTO |
 
 ## 请求处理流程

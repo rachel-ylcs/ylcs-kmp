@@ -8,6 +8,7 @@ import love.yinlin.exception.throwClean
 internal class MysqlClientLifecycle {
     private val lock = Mutex()
     private val active = atomic<MysqlConnectionPool?>(null)
+    val isActive: Boolean get() = active.value != null
     val pool: MysqlConnectionPool get() = active.value ?: throw MysqlException.ClientClosed()
 
     suspend fun open(config: MysqlConfig) = lock.with {

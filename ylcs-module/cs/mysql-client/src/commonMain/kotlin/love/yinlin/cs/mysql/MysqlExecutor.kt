@@ -45,11 +45,9 @@ abstract class MysqlExecutor internal constructor() {
         deserializer: DeserializationStrategy<T>,
         @Language("SQL") sql: String,
         args: MysqlParameters
-    ): T {
-        return when (val row = readRow(sql, args, MysqlRowDecoder.forResult(deserializer))) {
-            is MysqlResponse.Row -> MysqlRowDecoder.decode(row.value, deserializer, 1)
-            is MysqlResponse.ScalarRow -> MysqlRowDecoder.decode(row.value, deserializer, 1)
-        }
+    ): T = when (val row = readRow(sql, args, MysqlRowDecoder.forResult(deserializer))) {
+        is MysqlResponse.Row -> MysqlRowDecoder.decode(row.value, deserializer, 1)
+        is MysqlResponse.ScalarRow -> MysqlRowDecoder.decode(row.value, deserializer, 1)
     }
 
     @PublishedApi

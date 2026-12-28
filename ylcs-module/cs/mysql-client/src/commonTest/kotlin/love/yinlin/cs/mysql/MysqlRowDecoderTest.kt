@@ -10,15 +10,8 @@ import kotlinx.serialization.json.JsonNames
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
-import kotlin.test.assertIs
-import kotlin.test.assertNotNull
-import kotlin.test.assertNull
-import kotlin.test.assertSame
+import love.yinlin.serialization.jsonObject
+import kotlin.test.*
 
 class MysqlRowDecoderTest {
     @OptIn(ExperimentalSerializationApi::class)
@@ -66,11 +59,11 @@ class MysqlRowDecoderTest {
         val text = decoder.column("text", MysqlType.BIGINT)
         val created = decoder.column("created", MysqlType.DATETIME)
 
-        val row = buildJsonObject {
-            put(enabled.name, enabled.number(JsonPrimitive(1L)))
-            put(count.name, count.boolean(false))
-            put(text.name, text.number(JsonPrimitive(42L)))
-            put(created.name, created.text("2026-09-05 13:02:51"))
+        val row = jsonObject {
+            enabled.name with enabled.number(JsonPrimitive(1L))
+            count.name with count.boolean(false)
+            text.name with text.number(JsonPrimitive(42L))
+            created.name with created.text("2026-09-05 13:02:51")
         }
 
         val decoded = MysqlRowDecoder.decode(row, Row.serializer(), 1)
@@ -84,12 +77,12 @@ class MysqlRowDecoderTest {
     @Test
     fun preservesNullAndLetsTheJsonDecoderHandleAliasOrder() {
         val decoder = MysqlRowDecoder.forResult(Row.serializer().descriptor)
-        val row = buildJsonObject {
-            put("enabled_alias", decoder.column("enabled_alias", MysqlType.VARCHAR).text("1"))
-            put("enabled", decoder.column("enabled", MysqlType.INT).number(JsonNull))
-            put("count", 42L)
-            put("text", "unchanged")
-            put("created", JsonNull)
+        val row = jsonObject {
+            "enabled_alias" with decoder.column("enabled_alias", MysqlType.VARCHAR).text("1")
+            "enabled" with decoder.column("enabled", MysqlType.INT).number(JsonNull)
+            "count" with 42L
+            "text" with "unchanged"
+            "created" with JsonNull
         }
         assertEquals(Row(null, 42, "unchanged", null), MysqlRowDecoder.decode(row, Row.serializer(), 1))
     }
@@ -98,8 +91,8 @@ class MysqlRowDecoderTest {
     fun rejectsOutOfRangeIntegersAndNonBinaryFlags() {
         val count = MysqlRowDecoder.forResult(Count.serializer().descriptor).column("count", MysqlType.BIGINT)
         val flag = MysqlRowDecoder.forResult(Flag.serializer().descriptor).column("flag", MysqlType.INT)
-        val badCount = buildJsonObject { put("count", count.number(JsonPrimitive(Int.MAX_VALUE.toLong() + 1))) }
-        val badFlag = buildJsonObject { put("flag", flag.number(JsonPrimitive(2))) }
+        val badCount = jsonObject { "count" with count.number(JsonPrimitive(Int.MAX_VALUE.toLong() + 1)) }
+        val badFlag = jsonObject { "flag" with flag.number(JsonPrimitive(2)) }
         assertEquals(2, assertFailsWith<MysqlException.ResultDecoding> {
             MysqlRowDecoder.decode(badCount, Count.serializer(), 2)
         }.rowNumber)
@@ -155,7 +148,7 @@ class MysqlRowDecoderTest {
                 else -> values[index]
             }
         }
-        assertEquals<List<Measurement>>([expected, expected.copy(created = null, total = 2.5)], rows.result())
+        assertEquals([expected, expected.copy(created = null, total = 2.5)], rows.result())
     }
 
     @Test
@@ -166,7 +159,7 @@ class MysqlRowDecoderTest {
         var visited = 0
         MysqlRowDecoder.read(mode, 2, columns, next = { ++visited <= 2 }) { index, _ -> JsonPrimitive(10 * visited + index) }
         assertEquals(2, rows.size)
-        assertEquals<List<String>>(["0", "1", "2", "3"], rows[0].keys.toList())
+        assertEquals(["0", "1", "2", "3"], rows[0].keys.toList())
         assertEquals(rows[0].keys.toList(), rows[1].keys.toList())
         assertEquals(JsonPrimitive(14), rows[0]["0"])
         assertEquals(JsonPrimitive(24), rows[1]["0"])
@@ -193,7 +186,7 @@ class MysqlRowDecoderTest {
                 else -> JsonPrimitive(visited.toLong())
             }
         }
-        assertEquals<List<Scalar>>([Scalar(1, "x"), Scalar(2, null)], typed.result())
+        assertEquals([Scalar(1, "x"), Scalar(2, null)], typed.result())
 
         assertNull(decoder.scalarRows(columns + columns.last()))
         assertNull(MysqlRowDecoder.forResult(Row.serializer()).scalarRows(columns))
