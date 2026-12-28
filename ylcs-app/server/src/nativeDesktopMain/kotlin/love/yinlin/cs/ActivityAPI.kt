@@ -1,16 +1,12 @@
 package love.yinlin.cs
 
-import io.github.smyrgeorge.sqlx4k.QueryExecutor
+import love.yinlin.cs.mysql.MysqlExecutor
 import kotlinx.serialization.json.JsonElement
 import love.yinlin.concurrent.Mutex
 import love.yinlin.cs.resource.NineGridProcessor
 import love.yinlin.cs.resource.copyNewPictures
-import love.yinlin.cs.service.deleteSQL
-import love.yinlin.cs.service.throwExecuteSQL
-import love.yinlin.cs.service.throwInsertSQLGeneratedKey
-import love.yinlin.cs.service.throwQuerySQL
-import love.yinlin.cs.service.throwQuerySQLSingle
-import love.yinlin.cs.service.values
+import love.yinlin.cs.mysql.values
+import love.yinlin.data.rachel.activity.Activity
 import love.yinlin.data.rachel.profile.UserPrivilege
 import love.yinlin.serialization.Int
 import love.yinlin.serialization.Object
@@ -19,67 +15,70 @@ import love.yinlin.serialization.to
 import love.yinlin.serialization.toJson
 import love.yinlin.serialization.toJsonString
 import love.yinlin.time.Clock
+import org.intellij.lang.annotations.Language
 
 private val activityPhotoUploadMutex = Mutex()
 
-private suspend fun <R> ServerScope.activityTransaction(token: String, block: suspend QueryExecutor.() -> R): R {
+private suspend fun <R : Any> ServerScope.activityTransaction(token: String, block: suspend MysqlExecutor.() -> R): R {
     val uid = AN.throwExpireToken(token)
-    return mysqlService.throwTransaction { transaction ->
-        val user = transaction.throwQuerySQLSingle("SELECT privilege FROM user WHERE uid = ? FOR SHARE", uid)
+    return mysql.transaction { transaction ->
+        val user = transaction.queryOneJson("SELECT privilege FROM user WHERE uid = ? FOR SHARE", [uid])
         if (!UserPrivilege.vipCalendar(user["privilege"].Int)) throw FailureException("无权限")
         transaction.block()
     }
 }
 
-private suspend fun QueryExecutor.lockActivityPhoto(aid: Int): MutableMap<String, JsonElement> =
-    throwQuerySQLSingle("SELECT photo FROM activity WHERE aid = ? FOR UPDATE", aid)["photo"].Object.toMutableMap()
+private suspend fun MysqlExecutor.lockActivityPhoto(aid: Int): MutableMap<String, JsonElement> = queryOneJson("SELECT photo FROM activity WHERE aid = ? FOR UPDATE", [aid])["photo"].Object.toMutableMap()
 
-private suspend fun QueryExecutor.writeActivityPhoto(aid: Int, photo: Map<String, JsonElement>) {
-    throwExecuteSQL("UPDATE activity SET photo = ? WHERE aid = ?", photo.toJsonString(), aid)
+private suspend fun MysqlExecutor.writeActivityPhoto(aid: Int, photo: Map<String, JsonElement>) {
+    executeAffect("UPDATE activity SET photo = ? WHERE aid = ?", [photo.toJsonString(), aid])
 }
 
-private suspend fun QueryExecutor.uploadActivityPhotos(aid: Int, photo: Map<String, JsonElement>, pics: APIFile, names: List<String>) {
+private suspend fun MysqlExecutor.uploadActivityPhotos(aid: Int, photo: Map<String, JsonElement>, pics: APIFile, names: List<String>) {
     activityPhotoUploadMutex.with {
-        pics.copyNewPictures(names.map { ServerRes.Activity.activity(it) }) { writeActivityPhoto(aid, photo) }
+        pics.copyNewPictures(names.map { ServerRes.Activity.activity(it) }) {
+            writeActivityPhoto(aid, photo)
+        }
     }
 }
 
 fun ServerScope.activityAPI() {
     ApiActivityGetActivities.response { token ->
+        @Language("SQL")
         val query = """
             SELECT aid, ts, tsInfo, location, shortTitle, title, content, price, saleTime, lineup, photo, link, playlist, hide
             FROM activity
         """.trimIndent()
-        val activities = if (token == null) mysqlService.throwQuerySQL("$query WHERE hide = 0 ORDER BY aid DESC")
+        val activities = if (token == null) mysql.query<Activity>("$query WHERE hide = 0 ORDER BY aid DESC")
         else {
             val uid = AN.throwExpireToken(token)
-            mysqlService.throwTransaction { transaction ->
-                val user = transaction.throwQuerySQLSingle("SELECT privilege FROM user WHERE uid = ?", uid)
+            mysql.transaction { transaction ->
+                val user = transaction.queryOneJson("SELECT privilege FROM user WHERE uid = ?", [uid])
                 val where = if (UserPrivilege.vipCalendar(user["privilege"].Int)) "" else "WHERE hide = 0"
-                transaction.throwQuerySQL("$query $where ORDER BY aid DESC")
+                transaction.query<Activity>("$query $where ORDER BY aid DESC")
             }
         }
-        result(activities.to())
+        result(activities)
     }
 
     ApiActivityAddActivity.response { token, hide ->
         val aid = activityTransaction(token) {
-            throwInsertSQLGeneratedKey("""
-                INSERT INTO activity(title, hide) ${values(2)}
-            """, Clock.CurrentLong.toString(), hide).toInt()
+            insertGenerated("INSERT INTO activity(title, hide) ${values(2)}", [Clock.CurrentLong.toString(), hide]).toInt()
         }
         result(aid)
     }
 
     ApiActivityUpdateActivityInfo.response { token, activity ->
         activityTransaction(token) {
-            throwExecuteSQL("""
+            executeAffect("""
                 UPDATE activity
                 SET ts = ? , tsInfo = ? , location = ? , shortTitle = ? , title = ? , content = ? , price = ? , saleTime = ? , lineup = ? , link = ? , playlist = ? , hide = ?
                 WHERE aid = ?
-            """, activity.ts, activity.tsInfo, activity.location, activity.shortTitle, activity.title, activity.content,
+            """, [
+                activity.ts, activity.tsInfo, activity.location, activity.shortTitle, activity.title, activity.content,
                 activity.price.toJsonString(), activity.saleTime.toJsonString(), activity.lineup.toJsonString(), activity.link.toJsonString(), activity.playlist.toJsonString(),
-                activity.hide, activity.aid)
+                activity.hide, activity.aid
+            ])
         }
     }
 
@@ -95,6 +94,7 @@ fun ServerScope.activityAPI() {
             uploadActivityPhotos(aid, photo, pic, [name])
             name
         }
+
         result(picName)
     }
 
@@ -180,7 +180,7 @@ fun ServerScope.activityAPI() {
         }
 
         activityTransaction(token) {
-            if (!deleteSQL("DELETE FROM activity WHERE aid = ?", aid)) failure("该活动不存在")
+            if (!execute("DELETE FROM activity WHERE aid = ?", [aid])) failure("该活动不存在")
         }
     }
 }

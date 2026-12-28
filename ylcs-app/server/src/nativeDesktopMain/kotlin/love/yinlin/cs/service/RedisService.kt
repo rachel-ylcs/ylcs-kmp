@@ -28,7 +28,7 @@ class RedisService private constructor(
             return
         }
 
-        scope.logger.info("Service | Redis Started.")
+        if (isActive) scope.logger.info("Service | Redis Started.")
     }
 
     override suspend fun onClose() {

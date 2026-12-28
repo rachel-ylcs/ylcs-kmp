@@ -12,12 +12,12 @@ class MysqlClient : MysqlExecutor() {
 
     suspend fun close() = lifecycle.close()
 
-    suspend fun <T> transaction(readOnly: Boolean = false, block: suspend MysqlExecutor.() -> T): T = lifecycle.pool.withConnection { driver ->
+    suspend fun <T> transaction(readOnly: Boolean = false, block: suspend (MysqlExecutor) -> T): T = lifecycle.pool.withConnection { driver ->
         val scope = MysqlTransaction(driver)
         scope.begin(readOnly)
 
         try {
-            val result = scope.block()
+            val result = block(scope)
             scope.finish(commit = true)
             result
         }

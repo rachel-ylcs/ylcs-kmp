@@ -1,8 +1,6 @@
 package love.yinlin.cs
 
 import love.yinlin.cs.APIConfig.coercePageNum
-import love.yinlin.cs.service.throwExecuteSQL
-import love.yinlin.cs.service.throwQuerySQLSingle
 import love.yinlin.data.rachel.mail.Mail
 import love.yinlin.data.rachel.mail.MailEntry
 import love.yinlin.enums.enum
@@ -11,7 +9,7 @@ import love.yinlin.serialization.to
 fun ServerScope.mailAPI() {
     ApiMailGetMails.response { token, isProcessed, mid, num ->
         val uid = AN.throwExpireToken(token)
-        val mails = mysqlService.throwQuerySQL("""
+        val mails = mysql.query<Mail>("""
 			SELECT mid, uid, ts, type, processed, title, content
 			FROM mail
 			WHERE uid = ? AND ${
@@ -20,8 +18,8 @@ fun ServerScope.mailAPI() {
             }
 			ORDER BY processed, mid DESC
 			LIMIT ?
-		""", uid, mid, num.coercePageNum)
-        result(mails.to())
+		""", [uid, mid, num.coercePageNum])
+        result(mails)
     }
 
     ApiMailProcessMail.response { token, mid, confirm ->
@@ -30,13 +28,13 @@ fun ServerScope.mailAPI() {
         }
 
         val uid = AN.throwExpireToken(token)
-        val ret = mysqlService.throwTransaction { transaction ->
-            val mailEntry = transaction.throwQuerySQLSingle("""
+        val ret = mysql.transaction { transaction ->
+            val mailEntry = transaction.queryOneJson("""
                 SELECT uid, processed, filter, param1, param2, param3, info
                 FROM mail
                 WHERE mid = ? AND uid = ?
                 FOR UPDATE
-            """, mid, uid).to<MailEntry>()
+            """, [mid, uid]).to<MailEntry>()
 
             if (mailEntry.processed) failure("此邮件已被处理")
 
@@ -48,9 +46,9 @@ fun ServerScope.mailAPI() {
             else "已拒绝此邮件"
 
             // 处理成功后将processed置为 1
-            transaction.throwExecuteSQL(
-                "UPDATE mail SET processed = 1 WHERE mid = ? AND uid = ? AND processed = 0",
-                mid, uid
+            transaction.executeAffect(
+                "UPDATE mail SET processed = 1 WHERE mid = ? AND uid = ? AND processed = 0", [
+                mid, uid]
             )
             message
         }
@@ -63,6 +61,6 @@ fun ServerScope.mailAPI() {
         }
 
         val uid = AN.throwExpireToken(token)
-        mysqlService.throwExecuteSQL("DELETE FROM mail WHERE mid = ? AND uid = ?", mid, uid)
+        mysql.executeAffect("DELETE FROM mail WHERE mid = ? AND uid = ?", [mid, uid])
     }
 }

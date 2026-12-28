@@ -8,8 +8,8 @@ import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.cpuContext
 import love.yinlin.cs.ServerLogger
 import love.yinlin.cs.SocketsManager
-import love.yinlin.cs.service.MysqlService
-import love.yinlin.cs.service.values
+import love.yinlin.cs.mysql.MysqlClient
+import love.yinlin.cs.mysql.values
 import love.yinlin.cs.user.Authorization
 import love.yinlin.data.rachel.game.Game
 import love.yinlin.encoding.convert
@@ -23,7 +23,7 @@ import kotlin.random.Random
 import kotlin.time.Duration.Companion.milliseconds
 
 class LyricsSocketsManager(
-    private val mysql: MysqlService,
+    private val mysql: MysqlClient,
     @Suppress("PrivatePropertyName") private val AN: Authorization,
     private val logger: ServerLogger,
     session: Any
@@ -164,9 +164,9 @@ class LyricsSocketsManager(
         val winnerAnswers = (if (isWinner1) answers1 else answers2).toList()
         scope.launch(CoroutineExceptionHandler { _, error -> logger.error("保存猜歌词游戏结果失败", error) }) {
             Coroutines.io {
-                mysql.throwInsertSQLGeneratedKey("INSERT INTO game_alone_record (type, uid, question, answer, result) ${values(5)}",
+                mysql.executeAffect("INSERT INTO game_alone_record (type, uid, question, answer, result) ${values(5)}", [
                     Game.GuessLyrics.ordinal, player.uid, room.questions.toJsonString(), winnerAnswers.toJsonString(),
-                    LyricsSockets.StorageResult(count, duration).toJsonString())
+                    LyricsSockets.StorageResult(count, duration).toJsonString()])
             }
         }
     }
@@ -181,7 +181,7 @@ class LyricsSocketsManager(
             val uid = Coroutines.io { AN.throwExpireToken(data.token) }
             require(uid == data.info.uid)
             val name = Coroutines.io {
-                mysql.throwQuerySQLSingle("SELECT name FROM user WHERE uid = ?", uid)["name"].String
+                mysql.queryOneJson("SELECT name FROM user WHERE uid = ?", [uid])["name"].String
             }
             stateMutex.with {
                 require(currentPlayer == null && uid !in players)

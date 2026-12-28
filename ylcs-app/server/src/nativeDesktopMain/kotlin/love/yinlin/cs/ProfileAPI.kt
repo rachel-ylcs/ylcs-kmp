@@ -1,9 +1,6 @@
 package love.yinlin.cs
 
-import io.github.smyrgeorge.sqlx4k.SQLError
-import love.yinlin.cs.service.throwExecuteSQL
-import love.yinlin.cs.service.throwQuerySQL
-import love.yinlin.cs.service.throwQuerySQLSingle
+import love.yinlin.cs.mysql.MysqlException
 import love.yinlin.data.rachel.account.SigninData
 import love.yinlin.data.rachel.follows.FollowStatus
 import love.yinlin.data.rachel.profile.UserConstraint
@@ -23,20 +20,20 @@ import love.yinlin.time.CurrentString
 fun ServerScope.profileAPI() {
     ApiProfileGetProfile.response { token ->
         val uid = AN.throwExpireToken(token)
-        val profile = mysqlService.throwTransaction { transaction ->
-            val user = transaction.throwQuerySQLSingle("""
+        val profile = mysql.transaction { transaction ->
+            val user = transaction.queryOneJson("""
                 SELECT u1.uid, u1.name, u1.privilege, u1.signature, u1.label, u1.exp, u1.coin, u1.follows, u1.followers, u2.name AS inviterName, d.signin
                 FROM user AS u1
                 JOIN user_data AS d ON d.uid = u1.uid
                 LEFT JOIN user AS u2 ON u2.uid = u1.inviter
                 WHERE u1.uid = ?
-            """, uid)
-            val mail = transaction.throwQuerySQLSingle(" SELECT COUNT(*) AS mailCount FROM mail WHERE processed = 0 AND uid = ?", uid)
+            """, [uid])
+            val mail = transaction.queryOneJson(" SELECT COUNT(*) AS mailCount FROM mail WHERE processed = 0 AND uid = ?", [uid])
             val profile = user.to<UserProfile>().copy(notification = UserNotification(
                 mailCount = mail["mailCount"].Int,
                 signinData = user["signin"]!!.to(SigninData.Serializer)
             ))
-            transaction.throwExecuteSQL("UPDATE user SET lastTime = ? WHERE uid = ?", Clock.CurrentString, uid)
+            transaction.executeAffect("UPDATE user SET lastTime = ? WHERE uid = ?", [Clock.CurrentString, uid])
             profile
         }
         result(profile)
@@ -48,14 +45,14 @@ fun ServerScope.profileAPI() {
         }
 
         val uid1 = token?.let { AN.throwExpireToken(it) }
-        val user = mysqlService.throwQuerySQLSingle("""
+        val user = mysql.queryOneJson("""
             SELECT u.uid, u.name, u.signature, u.label, u.exp, u.follows, u.followers,
                 CAST(f1.isBlocked AS SIGNED) AS relationship1, CAST(f2.isBlocked AS SIGNED) AS relationship2
             FROM user AS u
             LEFT JOIN follows AS f1 ON f1.uid1 = ? AND f1.uid2 = u.uid
             LEFT JOIN follows AS f2 ON f2.uid1 = u.uid AND f2.uid2 = ?
             WHERE u.uid = ?
-        """, uid1, uid1, uid2)
+        """, [uid1, uid1, uid2])
         val status: FollowStatus = if (uid1 == null) FollowStatus.UNAUTHORIZE
         else if (uid1 == uid2) FollowStatus.SELF
         else {
@@ -83,18 +80,18 @@ fun ServerScope.profileAPI() {
         val uid = AN.throwExpireToken(token)
         val cost = UserConstraint.RENAME_COIN_COST
         val nameTaken = "ID\"${name}\"已被注册"
-        mysqlService.throwTransaction { transaction ->
-            val user = transaction.throwQuerySQL("SELECT coin FROM user WHERE uid = ? FOR UPDATE", uid).firstOrNull()?.Object
-            if (transaction.throwQuerySQL("SELECT 1 FROM user WHERE name = ?", name).isNotEmpty()) failure(nameTaken)
+        mysql.transaction { transaction ->
+            val user = transaction.queryJson("SELECT coin FROM user WHERE uid = ? FOR UPDATE", [uid]).firstOrNull()?.Object
+            if (transaction.queryJson("SELECT 1 FROM user WHERE name = ?", [name]).isNotEmpty()) failure(nameTaken)
             if (user == null || user["coin"].Int < cost) failure("你的银币不够哦")
             catchingError {
-                transaction.throwExecuteSQL(
+                transaction.executeAffect(
                     """
                     UPDATE user SET name = ?, coin = coin - ? WHERE uid = ? AND coin >= ?
-                """, name, cost, uid, cost
+                """, [name, cost, uid, cost]
                 )
             }?.then { error ->
-                if (error is SQLError && error.nativeCode == 1062) failure(nameTaken)
+                if (error is MysqlException.Server && error.isDuplicateKey) failure(nameTaken)
                 throw error
             }
         }
@@ -106,7 +103,7 @@ fun ServerScope.profileAPI() {
         }
 
         val uid = AN.throwExpireToken(token)
-        mysqlService.throwExecuteSQL("UPDATE user SET signature = ? WHERE uid = ?", signature, uid)
+        mysql.executeAffect("UPDATE user SET signature = ? WHERE uid = ?", [signature, uid])
     }
 
     ApiProfileUpdateAvatar.response { token, avatar ->
@@ -128,17 +125,17 @@ fun ServerScope.profileAPI() {
 
     ApiProfileSignin.response { token ->
         val uid = AN.throwExpireToken(token)
-        mysqlService.throwTransaction { transaction ->
-            transaction.throwQuerySQLSingle("SELECT uid FROM user WHERE uid = ? FOR UPDATE", uid)
-            val userData = transaction.throwQuerySQLSingle("SELECT signin FROM user_data WHERE uid = ? FOR UPDATE", uid)
+        mysql.transaction { transaction ->
+            transaction.queryOneJson("SELECT uid FROM user WHERE uid = ? FOR UPDATE", [uid])
+            val userData = transaction.queryOneJson("SELECT signin FROM user_data WHERE uid = ? FOR UPDATE", [uid])
             // 查询是否签到 ... 签到记录46字节(368位)
             val signinData = userData["signin"]!!.to(SigninData.Serializer)
             signinData.check { isSignin, byteValue, byteIndex, bitIndex ->
                 if (!isSignin) {
                     // 更新签到值，银币增加
                     signinData[byteIndex] = (byteValue or (1 shl bitIndex)).toByte()
-                    transaction.throwExecuteSQL("UPDATE user SET exp = exp + 1, coin = coin + 1 WHERE uid = ?", uid)
-                    transaction.throwExecuteSQL("UPDATE user_data SET signin = ? WHERE uid = ?", signinData.data, uid)
+                    transaction.executeAffect("UPDATE user SET exp = exp + 1, coin = coin + 1 WHERE uid = ?", [uid])
+                    transaction.executeAffect("UPDATE user_data SET signin = ? WHERE uid = ?", [signinData.data, uid])
                 }
                 result(isSignin, signinData)
             }

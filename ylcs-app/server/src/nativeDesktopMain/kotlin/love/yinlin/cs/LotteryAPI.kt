@@ -1,19 +1,15 @@
 package love.yinlin.cs
 
-import io.github.smyrgeorge.sqlx4k.QueryExecutor
+import love.yinlin.cs.mysql.MysqlExecutor
 import kotlinx.serialization.json.JsonObject
-import love.yinlin.cs.service.throwExecuteSQL
-import love.yinlin.cs.service.throwInsertSQLDuplicateKey
-import love.yinlin.cs.service.throwInsertSQLGeneratedKey
-import love.yinlin.cs.service.throwQuerySQL
-import love.yinlin.cs.service.throwQuerySQLSingle
-import love.yinlin.cs.service.values
+import love.yinlin.cs.mysql.values
 import love.yinlin.data.rachel.lottery.LotteryDetail
 import love.yinlin.data.rachel.lottery.LotteryFinalization
 import love.yinlin.data.rachel.lottery.LotteryPublished
 import love.yinlin.data.rachel.lottery.LotteryRules
 import love.yinlin.data.rachel.lottery.LotteryState
 import love.yinlin.data.rachel.lottery.LotteryProof
+import love.yinlin.data.rachel.lottery.LotterySummary
 import love.yinlin.data.rachel.profile.UserPrivilege
 import love.yinlin.enums.enum
 import love.yinlin.foundation.cryptography.SecureEntropy
@@ -25,23 +21,21 @@ import love.yinlin.serialization.to
 import love.yinlin.serialization.toJsonString
 import love.yinlin.time.Clock
 
-private suspend fun <T> ServerScope.lotteryAdmin(token: String, block: suspend QueryExecutor.(Int) -> T): T {
+private suspend fun <T : Any> ServerScope.lotteryAdmin(token: String, block: suspend MysqlExecutor.(Int) -> T): T {
     val uid = AN.throwExpireToken(token)
-    return mysqlService.throwTransaction { transaction ->
-        val user = transaction.throwQuerySQLSingle("SELECT privilege FROM user WHERE uid = ? FOR SHARE", uid)
+    return mysql.transaction { transaction ->
+        val user = transaction.queryOneJson("SELECT privilege FROM user WHERE uid = ? FOR SHARE", [uid])
         if (!UserPrivilege.vipAccount(user["privilege"].Int)) throw FailureException("没有抽奖管理权限")
         transaction.block(uid)
     }
 }
 
-private suspend fun QueryExecutor.lotteryRow(id: Long, exclusive: Boolean = false): JsonObject {
+private suspend fun MysqlExecutor.lotteryRow(id: Long, exclusive: Boolean = false): JsonObject {
     val lock = if (exclusive) "FOR UPDATE" else "FOR SHARE"
-    return throwQuerySQL("SELECT * FROM lottery WHERE id = ? $lock", id).singleOrNull()?.Object
-        ?: throw FailureException("抽奖活动不存在")
+    return queryJson("SELECT * FROM lottery WHERE id = ? $lock", [id]).singleOrNull()?.Object ?: throw FailureException("抽奖活动不存在")
 }
 
-private suspend fun QueryExecutor.lotteryParticipants(id: Long): List<Int> =
-    throwQuerySQL("SELECT uid FROM lottery_entry WHERE lottery_id = ? ORDER BY uid", id).map { it.Object["uid"].Int }
+private suspend fun MysqlExecutor.lotteryParticipants(id: Long): List<Int> = queryJson("SELECT uid FROM lottery_entry WHERE lottery_id = ? ORDER BY uid", [id]).map { it.Object["uid"].Int }
 
 private fun JsonObject.lotteryRules(): LotteryRules = LotteryRules(
     title = this["title"].String,
@@ -79,21 +73,21 @@ private suspend fun ServerScope.finalizeLottery(token: String, id: Long, target:
     }
     else null
 
-    throwExecuteSQL("""
+    executeAffect("""
         UPDATE lottery SET state = ?, closed_at = ?, closed_by = ?, sealed_count = ?, sealed_hash = ?, winners = ?
         WHERE id = ?
-    """, target.name, closedAt, uid, participants.size, sealedHash, winners?.toJsonString(), id)
+    """, [target.name, closedAt, uid, participants.size, sealedHash, winners?.toJsonString(), id])
     LotteryFinalization(target, closedAt, privateSeed, sealedHash, participants.size, winners)
 }
 
 fun ServerScope.lotteryAPI() {
     ApiLotteryList.response {
-        val rows = mysqlService.throwQuerySQL("SELECT id, title, deadline, state FROM lottery ORDER BY deadline DESC, id DESC LIMIT 20")
-        result(rows.to())
+        val rows = mysql.query<LotterySummary>("SELECT id, title, deadline, state FROM lottery ORDER BY deadline DESC, id DESC LIMIT 20")
+        result(rows)
     }
 
     ApiLotteryDetail.response { id ->
-        val detail = mysqlService.throwTransaction { transaction ->
+        val detail = mysql.transaction { transaction ->
             val row = transaction.lotteryRow(id)
             val participants = transaction.lotteryParticipants(id)
             val state = row.lotteryState()
@@ -122,14 +116,14 @@ fun ServerScope.lotteryAPI() {
             val publicSeed = SecureEntropy.bytes(LotteryProof.SEED_SIZE).toHexString()
             val privateSeed = SecureEntropy.bytes(LotteryProof.SEED_SIZE).toHexString()
             val rulesHash = LotteryProof.rulesHash(rules)
-            val id = throwInsertSQLGeneratedKey("""
+            val id = insertGenerated("""
                 INSERT INTO lottery (title, description, deadline, min_level, min_coin, prizes, created_by, created_at,
                     algorithm, public_seed, private_seed, rules_hash, commitment) ${values(13)}
-            """, rules.title, rules.description, rules.deadline, rules.minLevel, rules.minCoin, rules.prizes.toJsonString(),
-                uid, now, LotteryProof.VERSION, publicSeed, privateSeed, rulesHash, "")
+            """, [rules.title, rules.description, rules.deadline, rules.minLevel, rules.minCoin, rules.prizes.toJsonString(),
+                uid, now, LotteryProof.VERSION, publicSeed, privateSeed, rulesHash, ""]).toLong()
 
             val commitment = LotteryProof.commitment(id, rulesHash, publicSeed, privateSeed)
-            throwExecuteSQL("UPDATE lottery SET commitment = ? WHERE id = ?", commitment, id)
+            executeAffect("UPDATE lottery SET commitment = ? WHERE id = ?", [commitment, id])
             LotteryPublished(id, commitment)
         }
         result(published)
@@ -141,13 +135,13 @@ fun ServerScope.lotteryAPI() {
 
     ApiLotteryJoin.response { token, id ->
         val uid = AN.throwExpireToken(token)
-        mysqlService.throwTransaction { transaction ->
+        mysql.transaction { transaction ->
             val row = transaction.lotteryRow(id)
             val now = Clock.CurrentLong
             if (row.lotteryState() != LotteryState.OPEN) throw FailureException("抽奖活动已结束")
             if (now >= row["deadline"].Long) throw FailureException("抽奖报名已截止")
-            val inserted = transaction.throwInsertSQLDuplicateKey(
-                "INSERT INTO lottery_entry (lottery_id, uid, joined_at) VALUES (?, ?, ?)", id, uid, now,
+            val inserted = transaction.insertDuplicate(
+                "INSERT INTO lottery_entry (lottery_id, uid, joined_at) VALUES (?, ?, ?)", [id, uid, now,]
             )
             if (!inserted) throw FailureException("你已参加本次抽奖")
         }

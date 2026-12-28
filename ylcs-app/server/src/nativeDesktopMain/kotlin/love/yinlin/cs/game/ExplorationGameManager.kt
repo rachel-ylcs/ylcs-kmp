@@ -1,12 +1,9 @@
 package love.yinlin.cs.game
 
-import io.github.smyrgeorge.sqlx4k.QueryExecutor
+import love.yinlin.cs.mysql.MysqlExecutor
 import kotlinx.serialization.json.JsonElement
 import love.yinlin.cs.FailureException
-import love.yinlin.cs.service.throwExecuteSQL
-import love.yinlin.cs.service.throwInsertSQLGeneratedKey
-import love.yinlin.cs.service.throwQuerySQL
-import love.yinlin.cs.service.values
+import love.yinlin.cs.mysql.values
 import love.yinlin.data.rachel.game.ExplorationConfig
 import love.yinlin.data.rachel.game.GameDetails
 import love.yinlin.data.rachel.game.GameRecord
@@ -37,12 +34,12 @@ abstract class ExplorationGameManager : GameManager() {
         checkTryCount(details, record.answer.ArrayEmpty.size)
     }
 
-    override suspend fun preflight(transaction: QueryExecutor, uid: Int, details: GameDetails): PreflightResult {
+    override suspend fun preflight(transaction: MysqlExecutor, uid: Int, details: GameDetails): PreflightResult {
         // 检查重试记录
-        val records = transaction.throwQuerySQL("""
+        val records = transaction.queryJson("""
             SELECT rid, answer, result FROM game_record WHERE uid = ? AND gid = ?
             LIMIT 2
-        """, uid, details.gid)
+        """, [uid, details.gid])
         check(records.size <= 1) { "Duplicate exploration game records" }
         val oldRecord = records.firstOrNull()?.Object
         val oldAnswer = oldRecord?.get("answer").ArrayEmpty
@@ -52,21 +49,21 @@ abstract class ExplorationGameManager : GameManager() {
             // 消费银币
             if (!transaction.consumeCoin(uid, details)) throw FailureException("没有足够的银币参与")
             // 插入游戏记录
-            transaction.throwInsertSQLGeneratedKey("""
+            transaction.insertGenerated("""
                 INSERT INTO game_record(gid, uid, answer, result) ${values(4)}
-            """, details.gid, uid, "[]", "[]")
+            """, [details.gid, uid, "[]", "[]"]).toLong()
         }
         else oldRecord["rid"].Long
         return PreflightResult(rid = rid, answer = oldAnswer, result = oldResult)
     }
 
-    override suspend fun QueryExecutor.updateRecord(record: GameRecord, answer: JsonElement, result: GameResult) {
+    override suspend fun MysqlExecutor.updateRecord(record: GameRecord, answer: JsonElement, result: GameResult) {
         val newAnswer = record.answer.ArrayEmpty.toMutableList().plus(answer)
         val newResult = record.result.ArrayEmpty.toMutableList().plus(result.toJson())
-        throwExecuteSQL("""
+        executeAffect("""
             UPDATE game_record
             SET answer = ?, result = ? , ts = CURRENT_TIMESTAMP
             WHERE rid = ?
-        """, newAnswer.toJsonString(), newResult.toJsonString(), record.rid)
+        """, [newAnswer.toJsonString(), newResult.toJsonString(), record.rid])
     }
 }
