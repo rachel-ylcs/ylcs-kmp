@@ -19,6 +19,7 @@ internal abstract class CompressionEncodeSession(
         }
         catch (failure: Throwable) {
             closed = true
+            release()
             throw failure
         }
         finally {
@@ -29,15 +30,24 @@ internal abstract class CompressionEncodeSession(
     final override fun finish() {
         check(!closed && !active) { "Compression session is unavailable" }
         closed = true
-        complete()
-        output.emit()
+        try {
+            complete()
+            output.emit()
+        }
+        finally {
+            release()
+        }
     }
 
     final override fun close() {
         check(!active) { "Compression session is active" }
-        closed = true
+        if (!closed) {
+            closed = true
+            release()
+        }
     }
 
     protected abstract fun encode(data: ByteArray, start: Int, end: Int)
     protected abstract fun complete()
+    protected open fun release() {}
 }

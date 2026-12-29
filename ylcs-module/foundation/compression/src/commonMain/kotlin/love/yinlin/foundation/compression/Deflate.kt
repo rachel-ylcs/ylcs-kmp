@@ -2,6 +2,8 @@ package love.yinlin.foundation.compression
 
 import kotlinx.io.Sink
 import love.yinlin.bit.bitMask
+import love.yinlin.io.ByteArrayIO
+import love.yinlin.io.Endian
 import love.yinlin.io.IncrementalSession
 
 /**
@@ -169,7 +171,8 @@ class Deflate(private val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DE
         CompressionCodec.checkDecompressionLimit(maxDecompressedSize)
     }
 
-    override fun maxCompressedSize(sourceSize: Int): Int = CompressionCodec.compressedBound(sourceSize, maxOf(1L, (sourceSize.toLong() + 65534) / 65535) * 5)
+    override fun maxCompressedSize(sourceSize: Int): Int =
+        CompressionCodec.compressedBound(sourceSize, (sourceSize shr 12) + (sourceSize shr 14) + (sourceSize shr 25) + 13L)
 
     private fun hash(data: ByteArray, offset: Int): Int {
         val value = data[offset].toUByte().toInt() or (data[offset + 1].toUByte().toInt() shl 8) or (data[offset + 2].toUByte().toInt() shl 16)
@@ -188,13 +191,20 @@ class Deflate(private val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DE
     }
 
     internal fun encode(data: ByteArray, output: CompressionWriter) {
+        val engine = if (hasPlatformDeflate && preferPlatformDeflate(data, 0, data.size)) platformDeflateEncoder() else null
+        if (engine != null) {
+            engine.use {
+                check(it.process(data, 0, data.size, output, DeflateFlush.FINISH) == data.size && it.finished)
+            }
+            return
+        }
         val bits = DeflateBitWriter(output)
-        val table = if (data.size >= 3) IntArray(32768) { -1 } else IntArray(0)
-        val tokens = IntArray(minOf(data.size, 65535))
+        val table = if (data.size >= 3) IntArray(32768) else IntArray(0)
+        val matches = DeflateMatches()
         var position = 0
         do {
             val end = minOf(data.size.toLong(), position.toLong() + 65535).toInt()
-            encodeBlock(data, position, end, data.size, end == data.size, bits, table, tokens)
+            encodeBlock(data, position, end, data.size, end == data.size, bits, table, matches)
             position = end
         } while (position < data.size)
         bits.align()
@@ -208,18 +218,19 @@ class Deflate(private val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DE
         isFinal: Boolean,
         bits: DeflateBitWriter,
         table: IntArray,
-        tokens: IntArray,
+        matches: DeflateMatches,
     ) {
         var position = begin
-        var tokenCount = 0
-        var fixedCost = 3 + FIXED_LENGTHS[256]
+        matches.clear()
+        // A fixed-tree literal needs eight bits, with one extra bit for 144 through 255.
+        var fixedCost = 3 + FIXED_LENGTHS[256] + (end - begin) * 8
         while (position < end) {
             var length = 0
             var distance = 0
             if (position <= end - 3) {
                 val key = hash(data, position)
-                val candidate = table[key]
-                table[key] = position
+                val candidate = table[key] - 1
+                table[key] = position + 1
                 if (candidate >= 0 && position - candidate <= 32768 && data[candidate] == data[position] && data[candidate + 1] == data[position + 1] && data[candidate + 2] == data[position + 2]) {
                     length = 3
                     val limit = minOf(258, end - position)
@@ -230,19 +241,18 @@ class Deflate(private val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DE
             if (length >= 3) {
                 val lengthCode = LENGTH_CODES[length]
                 val distanceCode = distanceCode(distance)
-                tokens[tokenCount++] = (length shl 16) or distance
-                fixedCost += FIXED_LENGTHS[257 + lengthCode] + LENGTH_EXTRA[lengthCode] + 5 + DISTANCE_EXTRA[distanceCode]
+                matches.add(position, length, distance)
+                fixedCost += FIXED_LENGTHS[257 + lengthCode] + LENGTH_EXTRA[lengthCode] + 5 + DISTANCE_EXTRA[distanceCode] - length * 8
                 val next = position + length
                 position++
                 while (position < next) {
-                    if (position <= inputEnd - 3) table[hash(data, position)] = position
+                    if (position <= inputEnd - 3) table[hash(data, position)] = position + 1
                     position++
                 }
             }
             else {
                 val literal = data[position++].toUByte().toInt()
-                tokens[tokenCount++] = literal
-                fixedCost += FIXED_LENGTHS[literal]
+                fixedCost += (literal + 112) ushr 8
             }
         }
 
@@ -250,21 +260,22 @@ class Deflate(private val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DE
         val storedCost = 3 + ((8 - ((bits.bitCount + 3) and 7)) and 7) + 32 + (end - begin) * 8
         if (fixedCost <= storedCost) {
             bits.write(final or 2, 3)
-            var index = 0
-            while (index < tokenCount) {
-                val token = tokens[index++]
-                if (token < 256) writeSymbol(bits, token)
-                else {
-                    val length = token ushr 16
-                    val distance = token and 0xFFFF
-                    val lengthCode = LENGTH_CODES[length]
-                    writeSymbol(bits, 257 + lengthCode)
-                    bits.write(length - LENGTH_BASE[lengthCode], LENGTH_EXTRA[lengthCode])
-                    val distanceCode = distanceCode(distance)
-                    bits.write(reverseBits(distanceCode, 5), 5)
-                    bits.write(distance - DISTANCE_BASE[distanceCode], DISTANCE_EXTRA[distanceCode])
-                }
+            position = begin
+            for (index in 0 ..< matches.size) {
+                val matchPosition = matches.position(index)
+                while (position < matchPosition) writeSymbol(bits, data[position++].toUByte().toInt())
+                val code = matches.code(index)
+                val length = code ushr 16
+                val distance = code and 0xFFFF
+                val lengthCode = LENGTH_CODES[length]
+                writeSymbol(bits, 257 + lengthCode)
+                bits.write(length - LENGTH_BASE[lengthCode], LENGTH_EXTRA[lengthCode])
+                val distanceCode = distanceCode(distance)
+                bits.write(reverseBits(distanceCode, 5), 5)
+                bits.write(distance - DISTANCE_BASE[distanceCode], DISTANCE_EXTRA[distanceCode])
+                position += length
             }
+            while (position < end) writeSymbol(bits, data[position++].toUByte().toInt())
             writeSymbol(bits, 256)
         }
         else {
@@ -344,8 +355,59 @@ class Deflate(private val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DE
         }
     }
 
+    private fun storedCapacity(data: ByteArray, start: Int, end: Int, limit: Int): Int? {
+        val bytes = ByteArrayIO(data)
+        var offset = start
+        var size = 0
+        while (offset < end) {
+            val header = data[offset].toInt()
+            if (header and 6 != 0) {
+                // A short compressed tail can follow a full stored block.
+                return if (size == 0) null else size + minOf(end - offset, limit - size, 8192)
+            }
+            if (end - offset < 5) return null
+            val length = bytes.readUShort(offset + 1, Endian.LITTLE).toInt()
+            if (bytes.readUShort(offset + 3, Endian.LITTLE).toInt() != (length xor 0xFFFF)) return null
+            offset += 5
+            if (length > end - offset || length > limit - size) return null
+            offset += length
+            size += length
+            if (header and 1 != 0) return size
+        }
+        return null
+    }
+
     // 字节对齐后归还输入，供 Zlib/Gzip 读取尾部。
     internal suspend fun decode(input: CompressionStreamInput, output: CompressionDecodeOutput, windowSize: Int = 32768) {
+        var stored = false
+        var inputSize: Int? = null
+        if (output is CompressionOutput) {
+            val available = input.consume { data, start, end ->
+                stored = data[start].toInt() and 6 == 0
+                inputSize = end - start
+                if (stored) output.reserveInitial { limit -> storedCapacity(data, start, end, limit) }
+                0
+            }
+            if (!available) throw CompressionTruncatedInputException("Truncated compressed data", input.position)
+        }
+        val engine = if (windowSize == 32768 && !stored) platformDeflateDecoder(inputSize) else null
+        if (engine != null) {
+            engine.use {
+                while (!it.finished) {
+                    val available = input.consume { data, start, end ->
+                        try {
+                            it.process(data, start, end, output)
+                        }
+                        catch (_: CompressionInvalidDataException) {
+                            throw CompressionInvalidDataException("Invalid Deflate data", input.position)
+                        }
+                    }
+                    if (!available) throw CompressionTruncatedInputException("Truncated compressed data", input.position)
+                }
+            }
+            return
+        }
+        (output as? CompressionSinkOutput)?.keepDeflateHistory()
         val bits = DeflateBitReader(input)
         val historyStart = output.size
         var final: Boolean
@@ -375,11 +437,39 @@ class Deflate(private val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DE
         if (input.readOrEnd() >= 0) throw CompressionInvalidDataException("Trailing data after Deflate stream", offset = end)
     }
 
-    override fun newCompressor(output: Sink): IncrementalSession<ByteArray, Unit> =
-        DeflateEncodeSession(CompressionSinkOutput(output), this)
+    internal fun newWrappedCompressor(
+        output: Sink,
+        header: (CompressionWriter) -> Unit = {},
+        checksum: (ByteArray, Int, Int) -> Unit = { _, _, _ -> },
+        trailer: (CompressionWriter, Int) -> Unit = { _, _ -> },
+    ): IncrementalSession<ByteArray, Unit> {
+        val target = CompressionSinkOutput(output)
+        if (!hasPlatformDeflate) return DeflateEncodeSession(target, this, header, checksum, trailer)
+        return object : CompressionEncodeSession(target) {
+            private var session: IncrementalSession<ByteArray, Unit>? = null
+
+            private fun encoder(data: ByteArray, start: Int, end: Int): IncrementalSession<ByteArray, Unit> {
+                session?.let { return it }
+                val engine = if (preferPlatformDeflate(data, start, end)) platformDeflateEncoder() else null
+                val selected = if (engine == null) DeflateEncodeSession(target, this@Deflate, header, checksum, trailer)
+                else PlatformDeflateEncodeSession(target, engine, header, checksum, trailer)
+                session = selected
+                return selected
+            }
+
+            override fun encode(data: ByteArray, start: Int, end: Int) = encoder(data, start, end).update(data, start, end)
+            override fun complete() = encoder([], 0, 0).finish()
+            override fun release() {
+                session?.close()
+                session = null
+            }
+        }
+    }
+
+    override fun newCompressor(output: Sink): IncrementalSession<ByteArray, Unit> = newWrappedCompressor(output)
 
     override fun newDecompressor(output: Sink): IncrementalSession<ByteArray, Unit> =
-        CompressionDecodeSession(CompressionSinkOutput(output, maxDecompressedSize, keepHistory = true), ::decodeRaw)
+        CompressionDecodeSession(CompressionSinkOutput(output, maxDecompressedSize), ::decodeRaw)
 
     override fun decompress(data: ByteArray): ByteArray = CompressionOutput.decompressBytes(maxDecompressedSize) {
         decodeOnce(data, it, ::decodeRaw)

@@ -3,7 +3,7 @@ package love.yinlin.foundation.compression
 /**
  * Brotli RFC 7932 编解码。
  *
- * 解码支持标准 Brotli 流（含静态字典与上下文建模）；编码使用合法的非压缩元块输出。
+ * 解码支持标准 Brotli 流（含静态字典与上下文建模）。通用编码器写入非压缩元块。
  */
 class Brotli(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_LIMIT) : CompressionCodec {
     private companion object {
@@ -42,13 +42,14 @@ class Brotli(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSI
         return CompressionCodec.compressedBound(sourceSize, 8L + chunks * 3L)
     }
 
-    override fun compress(data: ByteArray): ByteArray {
-        val output = ByteArray(maxCompressedSize(data.size))
-        val size = compressPlaceable(data, output)
-        return if (size == output.size) output else output.copyOf(size)
-    }
+    override fun compress(data: ByteArray): ByteArray =
+        compressPlatformBytes(data, maxCompressedSize(data.size), PlatformCompressionFormat.Brotli) { encode(data, it) }
 
     override fun compressPlaceable(src: ByteArray, dst: ByteArray, dstOffset: Int): Int = CompressionOutput.writeInto(src, dst, dstOffset) { output ->
+        output.compressPlatform(src, PlatformCompressionFormat.Brotli, { maxCompressedSize(src.size) }) { encode(src, it) }
+    }
+
+    private fun encode(src: ByteArray, output: CompressionOutput) {
         val writer = BitWriter(output)
         writer.writeBits(0, 1) // window bits = 16
         var position = 0
@@ -68,11 +69,24 @@ class Brotli(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSI
         writer.align()
     }
 
+    private fun decode(data: ByteArray, output: CompressionOutput) {
+        // Small compressed streams benefit from the common decoder's bulk match copy.
+        // The portable encoder marks its first raw metablock at bit 20.
+        if (data.size >= 512 && (data[0].toInt() and 15 != 0 || data[2].toInt() and 16 == 0)) {
+            val decoded = platformCompression(PlatformCompressionFormat.Brotli)?.decode(data, output.remainingCapacity)
+            if (decoded != null) {
+                output.writeDecodedPlatform(decoded)
+                return
+            }
+        }
+        BrotliDecoder.decode(data, output)
+    }
+
     override fun decompress(data: ByteArray): ByteArray = CompressionOutput.decompressBytes(maxDecompressedSize) {
-        BrotliDecoder.decode(data, it)
+        decode(data, it)
     }
 
     override fun decompressPlaceable(src: ByteArray, dst: ByteArray, dstOffset: Int): Int = CompressionOutput.writeInto(src, dst, dstOffset, maxDecompressedSize) {
-        BrotliDecoder.decode(src, it)
+        decode(src, it)
     }
 }

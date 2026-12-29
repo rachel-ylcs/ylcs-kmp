@@ -21,13 +21,14 @@ class LZ4(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_
         output.writeByte(remaining)
     }
 
-    override fun compress(data: ByteArray): ByteArray {
-        val output = ByteArray(maxCompressedSize(data.size))
-        val size = compressPlaceable(data, output)
-        return if (size == output.size) output else output.copyOf(size)
-    }
+    override fun compress(data: ByteArray): ByteArray =
+        compressPlatformBytes(data, maxCompressedSize(data.size), PlatformCompressionFormat.Lz4) { encode(data, it) }
 
     override fun compressPlaceable(src: ByteArray, dst: ByteArray, dstOffset: Int): Int = CompressionOutput.writeInto(src, dst, dstOffset) { output ->
+        output.compressPlatform(src, PlatformCompressionFormat.Lz4, { maxCompressedSize(src.size) }) { encode(src, it) }
+    }
+
+    private fun encode(src: ByteArray, output: CompressionOutput) {
         val io = ByteArrayIO(src)
         var anchor = 0
         var position = 0
@@ -35,18 +36,19 @@ class LZ4(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_
         val matchLimit = src.size - 5
         val searchLimit = src.size - 12
         if (searchLimit >= 0) {
-            val table = IntArray(65536) { -1 }
+            val shift = lzHashShift(src.size)
+            val table = IntArray(1 shl (32 - shift))
             while (position <= searchLimit) {
-                val hash = (io.readInt(position, Endian.LITTLE) * -1640531535) ushr 16
-                val candidate = table[hash]
-                table[hash] = position
-                if (candidate < 0 || position - candidate > 65535 || io.readInt(candidate, Endian.LITTLE) != io.readInt(position, Endian.LITTLE)) {
+                val word = io.readInt(position, Endian.LITTLE)
+                val hash = (word * -1640531535) ushr shift
+                val candidate = table[hash] - 1
+                table[hash] = position + 1
+                if (candidate < 0 || position - candidate > 65535 || io.readInt(candidate, Endian.LITTLE) != word) {
                     position++
                     continue
                 }
 
-                var length = 4
-                while (length < matchLimit - position && src[candidate + length] == src[position + length]) length++
+                val length = lzMatchLength(io, candidate, position, matchLimit)
                 val literalLength = position - anchor
                 output.writeByte((minOf(literalLength, 15) shl 4) or minOf(length - 4, 15))
                 if (literalLength >= 15) writeLength(output, literalLength - 15)
@@ -57,10 +59,10 @@ class LZ4(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_
                 position += length
                 anchor = position
                 // 更新匹配尾部即可，避免为长匹配逐字节重建哈希表。
-                val p2 = (io.readInt(position - 2, Endian.LITTLE) * -1640531535) ushr 16
-                val p1 = (io.readInt(position - 1, Endian.LITTLE) * -1640531535) ushr 16
-                table[p2] = position - 2
-                table[p1] = position - 1
+                val p2 = (io.readInt(position - 2, Endian.LITTLE) * -1640531535) ushr shift
+                val p1 = (io.readInt(position - 1, Endian.LITTLE) * -1640531535) ushr shift
+                table[p2] = position - 1
+                table[p1] = position
             }
         }
         val literalLength = src.size - anchor
@@ -81,20 +83,49 @@ class LZ4(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_
         return length
     }
 
-    private fun decode(data: ByteArray, output: CompressionOutput) {
+    private inline fun readSequences(
+        data: ByteArray,
+        literals: (Int, Int) -> Unit,
+        match: (Int, Int) -> Unit,
+    ) {
         val input = CompressionInput(data)
         if (input.remaining == 0) throw CompressionTruncatedInputException("Missing LZ4 token", 0)
         forever {
             val token = input.readByte()
             val literalLength = readLength(input, token ushr 4)
-            input.copyTo(output, literalLength)
+            val start = input.position
+            input.skip(literalLength)
+            literals(start, literalLength)
             if (input.remaining == 0) return
             val distance = input.readShortLE()
             val length = readLength(input, token and 15)
             if (length > Int.MAX_VALUE - 4) throw CompressionInvalidDataException("LZ4 match length overflow", offset = input.position)
-            output.copyMatch(distance, length + 4)
+            match(distance, length + 4)
             if (input.remaining == 0) throw CompressionTruncatedInputException("Missing final LZ4 literal sequence", input.position)
         }
+    }
+
+    private fun decode(data: ByteArray, output: CompressionOutput) {
+        val backend = if (data.size >= 512) platformCompression(PlatformCompressionFormat.Lz4) else null
+        if (backend != null) {
+            var size = 0
+            var matches = 0
+            readSequences(data, { _, count ->
+                if (count > Int.MAX_VALUE - size) throw CompressionOutputLimitExceededException("LZ4 output exceeds the supported size")
+                size += count
+                output.checkSize(size)
+            }, { distance, count ->
+                if (distance <= 0 || distance > size) throw CompressionInvalidDataException("Invalid match distance")
+                if (count > Int.MAX_VALUE - size) throw CompressionOutputLimitExceededException("LZ4 output exceeds the supported size")
+                size += count
+                output.checkSize(size)
+                matches++
+            })
+            // A few long overlapping matches are cheaper as bulk copies in Kotlin.
+            if (matches >= 16 && output.decodePlatform(backend, data, 0, data.size, size) != null) return
+            output.reserve(size)
+        }
+        readSequences(data, { start, count -> output.write(data, start, count) }, { distance, count -> output.copyMatch(distance, count) })
     }
 
     override fun decompress(data: ByteArray): ByteArray = CompressionOutput.decompressBytes(maxDecompressedSize) {

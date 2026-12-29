@@ -46,9 +46,8 @@ class Zlib(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION
 
     override fun newCompressor(output: Sink): IncrementalSession<ByteArray, Unit>{
         val adler32 = Adler32()
-        return DeflateEncodeSession(
-            CompressionSinkOutput(output),
-            deflate,
+        return deflate.newWrappedCompressor(
+            output,
             ::writeHeader,
             { bytes, start, end -> adler32.update(bytes, start, end) },
             { writer, _ -> writer.writeIntBE(adler32.value) },
@@ -56,7 +55,7 @@ class Zlib(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION
     }
 
     override fun newDecompressor(output: Sink): IncrementalSession<ByteArray, Unit> =
-        CompressionDecodeSession(CompressionSinkOutput(output, maxDecompressedSize, keepHistory = true), ::decode)
+        CompressionDecodeSession(CompressionSinkOutput(output, maxDecompressedSize), ::decode)
 
     override fun decompress(data: ByteArray): ByteArray = CompressionOutput.decompressBytes(maxDecompressedSize) {
         decodeOnce(data, it, ::decode)

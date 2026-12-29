@@ -20,6 +20,7 @@ internal class CompressionOutput private constructor(
     var position: Int = start
         private set
     override val size: Int get() = position - start
+    val remainingCapacity: Int get() = if (growable) limit - size else minOf(limit - size, bytes.size - position)
 
     fun checkSize(expected: Int) {
         if (expected !in 0 .. limit) throw CompressionOutputLimitExceededException("Decompressed data exceeds the configured limit")
@@ -29,7 +30,13 @@ internal class CompressionOutput private constructor(
     fun reserve(expected: Int) {
         if (!growable || expected <= bytes.size - start) return
         val capacity = minOf(limit.toLong(), expected.toLong()).toInt()
-        if (capacity > bytes.size) io = ByteArrayIO(bytes.copyOf(capacity))
+        if (capacity > bytes.size) io = ByteArrayIO(if (position == 0) ByteArray(capacity) else bytes.copyOf(capacity))
+    }
+
+    inline fun reserveInitial(expected: (Int) -> Int?) {
+        if (!growable || position != 0) return
+        val length = expected(limit) ?: return
+        if (length <= limit) reserve(length)
     }
 
     private fun ensure(count: Int) {
@@ -39,6 +46,39 @@ internal class CompressionOutput private constructor(
             val capacity = maxOf(position.toLong() + count, maxOf(256L, bytes.size.toLong() * 2)).coerceAtMost(limit.toLong()).toInt()
             io = ByteArrayIO(bytes.copyOf(capacity))
         }
+    }
+
+    internal fun availableForDeflate(): Int {
+        val remaining = limit - size
+        if (growable && position == bytes.size && remaining > 0) ensure(minOf(remaining, 8192))
+        return minOf(remaining, bytes.size - position)
+    }
+
+    internal fun commitDeflate(count: Int) {
+        position += count
+    }
+
+    internal fun decodePlatform(
+        backend: PlatformCompression,
+        source: ByteArray,
+        start: Int,
+        end: Int,
+        expected: Int,
+    ): Int? {
+        if (expected <= 0 || expected > remainingCapacity) return null
+        reserve(size + expected)
+        val consumed = backend.decode(source, start, end, bytes, position, expected) ?: return null
+        position += expected
+        return consumed
+    }
+
+    internal fun writeDecodedPlatform(bytes: ByteArray) {
+        if (growable && position == 0) {
+            checkSize(bytes.size)
+            io = ByteArrayIO(bytes)
+            position = bytes.size
+        }
+        else write(bytes, 0, bytes.size)
     }
 
     override fun writeByte(value: Int) {

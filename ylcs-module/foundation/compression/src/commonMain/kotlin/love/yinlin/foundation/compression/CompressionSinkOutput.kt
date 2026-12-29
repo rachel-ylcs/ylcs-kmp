@@ -5,15 +5,18 @@ import kotlinx.io.Sink
 internal class CompressionSinkOutput(
     private val sink: Sink,
     private val limit: Int? = null,
-    keepHistory: Boolean = false,
 ) : CompressionDecodeOutput {
     private val buffer = ByteArray(8192)
-    private val history = ByteArray(if (keepHistory) 32768 else 0)
+    private var history: ByteArray = []
     private var checksum: ((ByteArray, Int, Int) -> Unit)? = null
     private var buffered = 0
 
     private var total = 0L
     override val size: Int get() = total.toInt()
+
+    fun keepDeflateHistory() {
+        if (history.isEmpty()) history = ByteArray(32768)
+    }
 
     private fun checkSpace(count: Int) {
         if (limit != null && count > limit - total) throw CompressionOutputLimitExceededException("Output exceeds the configured limit")
@@ -33,20 +36,28 @@ internal class CompressionSinkOutput(
 
     override fun write(data: ByteArray, offset: Int, count: Int) {
         checkSpace(count)
-        if (history.isNotEmpty()) {
-            for (index in offset ..< offset + count) append(data[index])
+        if (history.isEmpty() && count >= buffer.size) {
+            emit()
+            checksum?.invoke(data, offset, offset + count)
+            sink.write(data, offset, offset + count)
+            total += count
+            return
         }
-        else {
-            var cursor = offset
-            val end = offset + count
-            while (cursor < end) {
-                val copied = minOf(buffer.size - buffered, end - cursor)
-                data.copyInto(buffer, buffered, cursor, cursor + copied)
-                buffered += copied
-                total += copied
-                cursor += copied
-                if (buffered == buffer.size) emit()
+        var cursor = offset
+        val end = offset + count
+        while (cursor < end) {
+            val copied = minOf(buffer.size - buffered, end - cursor)
+            if (history.isNotEmpty()) {
+                val at = size and 32767
+                val first = minOf(copied, history.size - at)
+                data.copyInto(history, at, cursor, cursor + first)
+                if (first < copied) data.copyInto(history, 0, cursor + first, cursor + copied)
             }
+            data.copyInto(buffer, buffered, cursor, cursor + copied)
+            buffered += copied
+            total += copied
+            cursor += copied
+            if (buffered == buffer.size) emit()
         }
     }
 

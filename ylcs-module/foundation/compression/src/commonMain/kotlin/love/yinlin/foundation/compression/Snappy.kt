@@ -43,37 +43,39 @@ class Snappy(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSI
         }
     }
 
-    override fun compress(data: ByteArray): ByteArray {
-        val output = ByteArray(maxCompressedSize(data.size))
-        val size = compressPlaceable(data, output)
-        return if (size == output.size) output else output.copyOf(size)
-    }
+    override fun compress(data: ByteArray): ByteArray =
+        compressPlatformBytes(data, maxCompressedSize(data.size), PlatformCompressionFormat.Snappy) { encode(data, it) }
 
     override fun compressPlaceable(src: ByteArray, dst: ByteArray, dstOffset: Int): Int = CompressionOutput.writeInto(src, dst, dstOffset) { output ->
+        output.compressPlatform(src, PlatformCompressionFormat.Snappy, { maxCompressedSize(src.size) }) { encode(src, it) }
+    }
+
+    private fun encode(src: ByteArray, output: CompressionOutput) {
         val io = ByteArrayIO(src)
         output.writeVarInt(src.size)
         var position = 0
         var anchor = 0
         if (src.size >= 4) {
-            val table = IntArray(65536) { -1 }
+            val shift = lzHashShift(src.size)
+            val table = IntArray(1 shl (32 - shift))
             val searchLimit = src.size - 4
             while (position <= searchLimit) {
-                val hash = (io.readInt(position, Endian.LITTLE) * -1640531535) ushr 16
-                val candidate = table[hash]
-                table[hash] = position
-                if (candidate < 0 || position - candidate > 65535 || io.readInt(candidate, Endian.LITTLE) != io.readInt(position, Endian.LITTLE)) {
+                val word = io.readInt(position, Endian.LITTLE)
+                val hash = (word * -1640531535) ushr shift
+                val candidate = table[hash] - 1
+                table[hash] = position + 1
+                if (candidate < 0 || position - candidate > 65535 || io.readInt(candidate, Endian.LITTLE) != word) {
                     position++
                     continue
                 }
                 writeLiteral(output, src, anchor, position - anchor)
-                var length = 4
-                while (length < src.size - position && src[candidate + length] == src[position + length]) length++
+                val length = lzMatchLength(io, candidate, position, src.size)
                 writeCopy(output, position - candidate, length)
                 position += length
                 anchor = position
                 if (position - 1 <= searchLimit) {
-                    val pe = (io.readInt(position - 1, Endian.LITTLE) * -1640531535) ushr 16
-                    table[pe] = position - 1
+                    val pe = (io.readInt(position - 1, Endian.LITTLE) * -1640531535) ushr shift
+                    table[pe] = position
                 }
             }
         }
@@ -84,6 +86,10 @@ class Snappy(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSI
         val input = CompressionInput(data)
         val expectedSize = input.readVarInt()
         output.checkSize(expectedSize)
+        if (expectedSize >= 256) {
+            val backend = platformCompression(PlatformCompressionFormat.Snappy)
+            if (backend != null && output.decodePlatform(backend, data, 0, data.size, expectedSize) != null) return
+        }
         output.reserve(expectedSize)
         while (input.remaining > 0) {
             val tag = input.readByte()

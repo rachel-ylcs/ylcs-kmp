@@ -51,12 +51,22 @@ class RLE(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_
     private suspend fun decode(input: CompressionStreamInput, output: CompressionDecodeOutput) {
         while (true) {
             val control = input.readOrEnd()
-            when {
-                control < 0 -> return
-                control < 128 -> input.copyTo(output, control + 1)
-                control > 128 -> output.fill(input.readByte(), 257 - control)
-                // 0x80 是 PackBits 的空操作。
-            }
+            if (control < 0) return
+            decodePacket(control, { input.copyTo(output, it) }, { output.fill(input.readByte(), it) })
+        }
+    }
+
+    private fun decode(input: CompressionInput, output: CompressionOutput) {
+        while (input.remaining > 0) {
+            decodePacket(input.readByte(), { input.copyTo(output, it) }, { output.fill(input.readByte(), it) })
+        }
+    }
+
+    private inline fun decodePacket(control: Int, literals: (Int) -> Unit, run: (Int) -> Unit) {
+        when {
+            control < 128 -> literals(control + 1)
+            control > 128 -> run(257 - control)
+            // 0x80 是 PackBits 的空操作。
         }
     }
 
@@ -92,10 +102,10 @@ class RLE(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_
         CompressionDecodeSession(CompressionSinkOutput(output, maxDecompressedSize), ::decode)
 
     override fun decompress(data: ByteArray): ByteArray = CompressionOutput.decompressBytes(maxDecompressedSize) {
-        decodeOnce(data, it, ::decode)
+        decode(CompressionInput(data), it)
     }
 
     override fun decompressPlaceable(src: ByteArray, dst: ByteArray, dstOffset: Int): Int = CompressionOutput.writeInto(src, dst, dstOffset, maxDecompressedSize) {
-        decodeOnce(src, it, ::decode)
+        decode(CompressionInput(src), it)
     }
 }

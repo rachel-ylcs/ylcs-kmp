@@ -112,4 +112,67 @@ class TestIncrementalCompression {
             assertContentEquals(input, decoded.readByteArray())
         }
     }
+
+    @Test
+    fun deflateFamilyAcceptsReusedInputAndPreservesDestinationRanges() {
+        val input = Random(1951).nextBytes(131071)
+        for (codec in [Deflate(), Zlib(), Gzip()]) {
+            val compressed = Buffer()
+            val scratch = ByteArray(4098)
+            codec.newCompressor(compressed).use { session ->
+                for (start in input.indices step 4096) {
+                    val end = minOf(start + 4096, input.size)
+                    input.copyInto(scratch, 1, start, end)
+                    session.update(scratch, 1, end - start + 1)
+                    scratch.fill(0)
+                }
+                session.finish()
+            }
+            val destination = ByteArray(input.size + 4) { 0x2A }
+            assertEquals(input.size, codec.decompressPlaceable(compressed.readByteArray(), destination, 2))
+            assertContentEquals(input, destination.copyOfRange(2, destination.size - 2))
+            assertEquals(0x2A.toByte(), destination[1])
+            assertEquals(0x2A.toByte(), destination[destination.lastIndex])
+
+            val bound = codec.maxCompressedSize(input.size)
+            val encoded = ByteArray(bound + 4) { 0x2A }
+            val size = codec.compressPlaceable(input, encoded, 2)
+            assertTrue(size <= bound)
+            assertEquals(0x2A.toByte(), encoded[1])
+            assertEquals(0x2A.toByte(), encoded[2 + size])
+            assertContentEquals(input, codec.decompress(encoded.copyOfRange(2, 2 + size)))
+        }
+    }
+
+    @Test
+    fun portableDeflateMatchesAcrossStoredBlockBoundary() {
+        val stored = Random(1951).nextBytes(65535)
+        // Repeating the tail gives the second block matches in the preceding stored block.
+        val repeated = stored.copyOfRange(stored.size - 16384, stored.size)
+        val plain = stored + repeated + repeated
+        val deflate = Deflate()
+        val encoded = Buffer()
+        transform(DeflateEncodeSession(CompressionSinkOutput(encoded), deflate), plain, 8191)
+        val compressed = encoded.readByteArray()
+        assertEquals(0, compressed[0].toInt() and 7)
+        assertTrue(compressed.size < stored.size + repeated.size / 2)
+        assertContentEquals(plain, deflate.decompress(compressed))
+        transform(deflate.newDecompressor(encoded), compressed, 8191)
+        assertContentEquals(plain, encoded.readByteArray())
+    }
+
+    @Test
+    fun storedDeflateArrayChecksLastBlockAndOutputLimit() {
+        val plain = Random(1951).nextBytes(65536)
+        val deflate = Deflate(plain.size)
+        val compressed = deflate.compress(plain)
+        assertEquals(0, compressed[0].toInt() and 7)
+        assertContentEquals(plain, deflate.decompress(compressed))
+        assertFailsWith<CompressionOutputLimitExceededException> {
+            Deflate(plain.size - 1).decompress(compressed)
+        }
+        assertFailsWith<CompressionTruncatedInputException> {
+            deflate.decompress(compressed.copyOf(compressed.size - 1))
+        }
+    }
 }

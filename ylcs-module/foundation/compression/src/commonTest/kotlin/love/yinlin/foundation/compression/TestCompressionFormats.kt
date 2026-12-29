@@ -2,9 +2,23 @@ package love.yinlin.foundation.compression
 
 import love.yinlin.encoding.convert
 import love.yinlin.foundation.checksum.CRC32
+import love.yinlin.io.ByteArrayIO
 import kotlin.test.*
 
 class TestCompressionFormats {
+    @Test
+    fun lzMatchStopsAtTheFirstDifferentByteOrAtTheBlockEnd() {
+        for (length in 4 .. 31) {
+            val data = ByteArray(96) { 13 }
+            data[37 + length] = 29
+            val io = ByteArrayIO(data)
+            assertEquals(length, lzMatchLength(io, 0, 37, data.size))
+            assertEquals(length, lzMatchLength(io, 0, 37, 37 + length))
+        }
+        val repeated = ByteArray(41) { (it % 2).toByte() }
+        assertEquals(39, lzMatchLength(ByteArrayIO(repeated), 0, 2, repeated.size))
+    }
+
     @Test
     fun emptyEncodingsAreDeterministicAndConformToTheirFormats() {
         val cases = [

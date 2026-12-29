@@ -49,6 +49,14 @@ internal class CompressionDecodeSession(
         return checkNotNull(bytes)[cursor++].toUByte().toInt()
     }
 
+    override suspend fun consume(block: (ByteArray, Int, Int) -> Int): Boolean {
+        if (!awaitInput()) return false
+        val count = block(checkNotNull(bytes), cursor, end)
+        cursor += count
+        consumed += count
+        return true
+    }
+
     override suspend fun copyTo(output: CompressionWriter, count: Int) {
         var pending = count
         while (pending > 0) {
@@ -82,7 +90,7 @@ internal class CompressionDecodeSession(
         }
         catch (failure: Throwable) {
             closed = true
-            waiting = null
+            abortParser()
             throw failure
         }
         finally {
@@ -104,7 +112,13 @@ internal class CompressionDecodeSession(
     override fun close() {
         check(!active) { "Decompression session is active" }
         closed = true
+        abortParser()
+    }
+
+    private fun abortParser() {
+        val next = waiting ?: return
         waiting = null
+        next.resumeWith(Result.failure(kotlin.coroutines.cancellation.CancellationException("Decompression session closed")))
     }
 }
 
@@ -118,6 +132,11 @@ internal fun decodeOnce(
         override val position: Int get() = source.position
 
         override suspend fun readOrEnd(): Int = if (source.remaining == 0) -1 else source.readByte()
+        override suspend fun consume(block: (ByteArray, Int, Int) -> Int): Boolean {
+            if (source.remaining == 0) return false
+            source.skip(block(data, source.position, source.end))
+            return true
+        }
 
         override suspend fun copyTo(output: CompressionWriter, count: Int) {
             source.requireBytes(count)

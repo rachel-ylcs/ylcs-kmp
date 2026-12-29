@@ -11,8 +11,8 @@ internal class DeflateEncodeSession(
     private val windowSize = 32768
     private val buffer = ByteArray(windowSize + blockSize)
     private val bits = Deflate.DeflateBitWriter(output)
-    private val table = IntArray(windowSize) { -1 }
-    private val tokens = IntArray(blockSize)
+    private val table = IntArray(windowSize)
+    private val matches = DeflateMatches()
     private var started = false
     private var size = 0
     private var buffered = 0
@@ -27,12 +27,12 @@ internal class DeflateEncodeSession(
 
     private fun writeBlock(final: Boolean) {
         val end = history + buffered
-        deflate.encodeBlock(buffer, history, end, end, final, bits, table, tokens)
+        deflate.encodeBlock(buffer, history, end, end, final, bits, table, matches)
         if (!final) {
             history = minOf(end, windowSize)
             val shift = end - history
             buffer.copyInto(buffer, 0, shift, end)
-            for (index in table.indices) table[index] = maxOf(-1, table[index] - shift)
+            for (index in table.indices) table[index] = maxOf(0, table[index] - shift)
         }
         buffered = 0
     }

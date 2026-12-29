@@ -449,9 +449,8 @@ internal object ZstdDecoder {
                 if (start + 5 > end) throw CompressionTruncatedInputException("Truncated Zstandard literals header", start)
                 var value = 0L
                 for (index in 0 ..< 5) value = value or ((data[start + index].toLong() and 0xFF) shl (index * 8))
-                val shifted = (value ushr 4).toInt()
-                regeneratedSize = shifted and 0x3FFFF
-                compressedSize = (shifted ushr 18) and 0x3FFFF
+                regeneratedSize = (value ushr 4).toInt() and 0x3FFFF
+                compressedSize = (value ushr 22).toInt() and 0x3FFFF
                 headerSize = 5
                 singleStream = false
             }
@@ -647,6 +646,17 @@ internal object ZstdDecoder {
         if (blockUncompressed > maximumBlock) throw CompressionInvalidDataException("Zstandard block exceeds maximum size", start)
     }
 
+    private fun decodePlatformFrame(data: ByteArray, start: Int, block: Int, end: Int, size: Long, output: CompressionOutput): Int? {
+        if (size !in 256L .. output.remainingCapacity.toLong() || end - block < 3) return null
+        val blockHeader = (data[block].toInt() and 0xFF) or ((data[block + 1].toInt() and 0xFF) shl 8) or ((data[block + 2].toInt() and 0xFF) shl 16)
+        if ((blockHeader ushr 1) and 3 != 2) return null
+        // Compact single blocks with a few long matches are cheap in the common decoder.
+        if (blockHeader and 1 != 0 && blockHeader ushr 3 < 512) return null
+        val backend = platformCompression(PlatformCompressionFormat.Zstandard) ?: return null
+        val consumed = output.decodePlatform(backend, data, start, end, size.toInt()) ?: return null
+        return start + consumed
+    }
+
     private fun decodeFrame(data: ByteArray, start: Int, end: Int, output: CompressionOutput): Int {
         var position = start
         fun readByte(): Int {
@@ -698,6 +708,9 @@ internal object ZstdDecoder {
             if (singleSegment) windowSize = frameContentSize
         }
         if (windowSize < 0 || windowSize > Int.MAX_VALUE.toLong() || (windowSize == 0L && frameContentSize != 0L)) throw CompressionUnsupportedFormatException("Unsupported Zstandard window size", position)
+
+        val platformEnd = decodePlatformFrame(data, start - 4, position, end, frameContentSize, output)
+        if (platformEnd != null) return platformEnd
 
         val frame = FrameState()
         var lastBlock = false

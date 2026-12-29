@@ -4,7 +4,7 @@ package love.yinlin.foundation.compression
  * Zstandard RFC 8878 帧编解码（无字典）。
  *
  * 解码支持标准帧的 raw/RLE/compressed 块、Huffman 与 FSE、校验和及跳过帧；
- * 编码输出标准帧，使用 raw/RLE 块以保证与标准实现的互操作性。
+ * 编码输出标准帧。通用编码器写入 raw/RLE 块。
  */
 class Zstandard(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_LIMIT) : CompressionCodec {
     private companion object {
@@ -21,11 +21,8 @@ class Zstandard(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRE
         return CompressionCodec.compressedBound(sourceSize, 32L + chunks * 3L)
     }
 
-    override fun compress(data: ByteArray): ByteArray {
-        val output = ByteArray(maxCompressedSize(data.size))
-        val size = compressPlaceable(data, output)
-        return if (size == output.size) output else output.copyOf(size)
-    }
+    override fun compress(data: ByteArray): ByteArray =
+        compressPlatformBytes(data, maxCompressedSize(data.size), PlatformCompressionFormat.Zstandard) { encode(data, it) }
 
     private fun writeHeader(output: CompressionWriter, size: Int) {
         output.writeIntLE(MAGIC)
@@ -63,10 +60,14 @@ class Zstandard(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRE
     }
 
     override fun compressPlaceable(src: ByteArray, dst: ByteArray, dstOffset: Int): Int = CompressionOutput.writeInto(src, dst, dstOffset) { output ->
+        output.compressPlatform(src, PlatformCompressionFormat.Zstandard, { maxCompressedSize(src.size) }) { encode(src, it) }
+    }
+
+    private fun encode(src: ByteArray, output: CompressionOutput) {
         writeHeader(output, src.size)
         if (src.isEmpty()) {
             writeSimpleBlockHeader(output, 0, last = true, rle = false)
-            return@writeInto
+            return
         }
         var position = 0
         while (position < src.size) {

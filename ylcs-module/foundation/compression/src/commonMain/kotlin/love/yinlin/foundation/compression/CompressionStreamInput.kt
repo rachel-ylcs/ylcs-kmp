@@ -3,6 +3,7 @@ package love.yinlin.foundation.compression
 internal abstract class CompressionStreamInput {
     abstract val position: Int
     abstract suspend fun readOrEnd(): Int
+    abstract suspend fun consume(block: (ByteArray, Int, Int) -> Int): Boolean
 
     suspend fun readByte(): Int {
         val value = readOrEnd()

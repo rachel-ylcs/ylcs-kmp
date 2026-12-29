@@ -32,6 +32,24 @@ rachel {
                     libs.kotlinx.coroutines.test,
                 )
             }
+
+            nativeMain(commonMain) {
+                kotlin.srcDir("src/zlibMain/kotlin")
+            }
+            appleMain(nativeMain)
+            jvmMain(commonMain)
+            webMain(commonMain)
+            androidMain(jvmMain)
+            desktopMain(jvmMain)
+            iosMain(appleMain)
+            windowsMain(nativeMain)
+            linuxMain(nativeMain)
+            macosMain(appleMain)
+            jsMain(webMain)
+            wasmJsMain(webMain)
+            harmonyMain(commonMain) {
+                kotlin.srcDir("src/zlibMain/kotlin")
+            }
         }
     }
 }

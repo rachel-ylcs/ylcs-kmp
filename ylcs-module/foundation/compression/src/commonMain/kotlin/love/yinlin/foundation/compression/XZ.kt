@@ -7,7 +7,7 @@ import love.yinlin.foundation.checksum.CRC64
  * XZ 容器 + LZMA2 单滤器编解码。
  *
  * 解码支持标准 XZ 流、CRC32/CRC64/无校验、LZMA2 压缩与非压缩块以及串联的多个流。
- * 编码输出合法的单块 XZ 流，LZMA2 使用非压缩块，保证与标准工具互操作。
+ * 编码输出合法的单块 XZ 流。通用编码器写入 LZMA2 非压缩块。
  */
 class XZ(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_LIMIT) : CompressionCodec {
     private companion object {
@@ -37,11 +37,8 @@ class XZ(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_L
         return CompressionCodec.compressedBound(sourceSize, 128L + chunks * 3L)
     }
 
-    override fun compress(data: ByteArray): ByteArray {
-        val output = ByteArray(maxCompressedSize(data.size))
-        val size = compressPlaceable(data, output)
-        return if (size == output.size) output else output.copyOf(size)
-    }
+    override fun compress(data: ByteArray): ByteArray =
+        compressPlatformBytes(data, maxCompressedSize(data.size), PlatformCompressionFormat.Xz) { encode(data, it) }
 
     private fun writeStreamHeader(output: CompressionOutput) {
         output.write(HEADER_MAGIC, 0, HEADER_MAGIC.size)
@@ -105,10 +102,14 @@ class XZ(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_L
     }
 
     override fun compressPlaceable(src: ByteArray, dst: ByteArray, dstOffset: Int): Int = CompressionOutput.writeInto(src, dst, dstOffset) { output ->
+        output.compressPlatform(src, PlatformCompressionFormat.Xz, { maxCompressedSize(src.size) }) { encode(src, it) }
+    }
+
+    private fun encode(src: ByteArray, output: CompressionOutput) {
         writeStreamHeader(output)
         if (src.isEmpty()) {
             writeIndexAndFooter(output, [], CHECK_CRC32)
-            return@writeInto
+            return
         }
 
         val blockHeader = createBlockHeader()
@@ -339,6 +340,14 @@ class XZ(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_L
     }
 
     private fun decode(input: CompressionInput, output: CompressionOutput) {
+        val data = input.bytes
+        if (data.size >= 32 && output.remainingCapacity > data.size) {
+            val backend = platformCompression(PlatformCompressionFormat.Xz)
+            if (backend != null) {
+                val expected = platformBlockSize(data)
+                if (expected != null && output.decodePlatform(backend, data, 0, data.size, expected) != null) return
+            }
+        }
         var firstStream = true
         while (input.remaining > 0) {
             if (!firstStream) {
@@ -354,6 +363,36 @@ class XZ(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_L
             firstStream = false
         }
         if (firstStream) throw CompressionTruncatedInputException("Missing XZ stream", 0)
+    }
+
+    private fun platformBlockSize(data: ByteArray): Int? {
+        val footer = data.size - 12
+        if (data[footer + 10].toInt() != FOOTER_MAGIC_0 || data[footer + 11].toInt() != FOOTER_MAGIC_1) return null
+        if (data[6].toInt() != 0) return null
+        val check = data[7].toInt()
+        if (check != CHECK_NONE && check != CHECK_CRC32 && check != CHECK_CRC64) return null
+        val backwardSize = CompressionInput(data, footer + 4).readIntLE().toUInt().toLong()
+        val indexOffset = footer - (backwardSize + 1) * 4
+        if (indexOffset < 20 || footer - indexOffset < 8) return null
+        val index = CompressionInput(data, indexOffset.toInt(), footer - 4)
+        val headerEnd = 12 + ((data[12].toUByte().toInt() + 1) * 4)
+        val flags = data[13].toInt()
+        if (headerEnd > indexOffset || flags and 0x3F != 0) return null
+        val header = CompressionInput(data, 14, headerEnd - 4)
+        try {
+            if (index.readByte() != 0 || readVli(index) != 1L) return null
+            val unpadded = readVli(index)
+            if (unpadded !in 1L .. Int.MAX_VALUE.toLong() || 12 + ((unpadded + 3) and -4L) != indexOffset) return null
+            val expected = readVli(index)
+            if (expected !in (data.size.toLong() + 1) .. Int.MAX_VALUE.toLong()) return null
+            if (flags and 0x40 != 0) readVli(header)
+            if (flags and 0x80 != 0) readVli(header)
+            if (readVli(header) != FILTER_LZMA2.toLong() || readVli(header) != 1L) return null
+            return expected.toInt()
+        }
+        catch (_: CompressionException) {
+            return null
+        }
     }
 
     override fun decompress(data: ByteArray): ByteArray = CompressionOutput.decompressBytes(maxDecompressedSize) {
