@@ -12,6 +12,7 @@ import love.yinlin.exception.catching
 import java.io.IOException
 import java.io.FileInputStream
 import java.io.FileOutputStream
+import java.nio.ByteBuffer
 import java.nio.file.Files
 import java.nio.file.InvalidPathException
 import java.nio.file.StandardCopyOption
@@ -71,6 +72,19 @@ internal class JvmFile private constructor(private val delegate: JFile) : File()
     override suspend fun rawSource(): RawSource = Coroutines.io { rawSourceSync() }
 
     override fun rawSourceSync(): RawSource = FileInputStream(delegate).asSource()
+
+    override fun openPositionalReaderSync(): PositionalFileReader {
+        val channel = FileInputStream(delegate).channel
+        return object : PositionalFileReader {
+            override fun readAt(position: Long, destination: ByteArray, start: Int, end: Int): Int {
+                require(position >= 0 && start in 0 .. end && end <= destination.size)
+                if (start == end) return 0
+                return channel.read(ByteBuffer.wrap(destination, start, end - start), position)
+            }
+
+            override fun close() = channel.close()
+        }
+    }
 
     @IOCoroutine
     override suspend fun rawSink(append: Boolean): RawSink = Coroutines.io { rawSinkSync(append) }

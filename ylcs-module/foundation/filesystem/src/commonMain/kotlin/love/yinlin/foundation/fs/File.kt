@@ -79,6 +79,9 @@ abstract class File {
 
     abstract fun rawSourceSync(): RawSource
 
+    /** Opens a position-based reader when this file backend supports synchronous random access. */
+    open fun openPositionalReaderSync(): PositionalFileReader? = null
+
     @IOCoroutine
     abstract suspend fun rawSink(append: Boolean = false): RawSink
 

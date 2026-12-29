@@ -35,7 +35,8 @@ rachel {
 
             nativeMain(commonMain)
 
-            appleMain(nativeMain)
+            posixMain(nativeMain)
+            appleMain(posixMain)
 
             androidMain(jvmMain)
 
@@ -64,7 +65,7 @@ rachel {
 
             windowsMain(nativeMain)
 
-            linuxMain(nativeMain)
+            linuxMain(posixMain)
 
             macosMain(appleMain)
         }
