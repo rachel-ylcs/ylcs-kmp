@@ -21,6 +21,8 @@ open class ArchiveBenchmark {
     private var format: ArchiveFormat = Zip()
     private var archived: ByteArray = []
     private var content: ByteArray = []
+    private lateinit var reader: ArchiveReader
+    private var selectedIndex: Int = 0
 
     @Setup
     open fun prepare() {
@@ -29,6 +31,13 @@ open class ArchiveBenchmark {
         else ByteArray(32768) { (it / 29 % 71).toByte() }
         archived = createArchive()
         check(readSelectedEntry().contentEquals(content))
+        reader = format.openReader(ByteArrayArchiveInput(archived))
+        selectedIndex = reader.entries.indexOfFirst { it.path == "items/63" }
+    }
+
+    @TearDown
+    open fun closeReader() {
+        reader.close()
     }
 
     @Benchmark
@@ -47,6 +56,11 @@ open class ArchiveBenchmark {
     @Benchmark
     open fun listEntries(): Int =
         format.openReader(ByteArrayArchiveInput(archived)).use { it.entries.size }
+
+    @Benchmark
+    open fun openSelectedEntry() {
+        reader.openEntry(selectedIndex).close()
+    }
 
     @Benchmark
     open fun readSelectedEntry(): ByteArray =

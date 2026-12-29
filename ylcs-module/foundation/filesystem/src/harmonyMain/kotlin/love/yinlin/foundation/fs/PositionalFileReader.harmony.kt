@@ -6,13 +6,12 @@ import kotlinx.io.IOException
 import platform.harmony.posix.*
 
 actual class PositionalFileReader actual constructor(file: File) : AutoCloseable {
-    private var fd: Int = open(file.path, O_RDONLY)
+    actual val supported: Boolean = file is NativeFile
+    private var fd: Int = if (supported) open(file.path, O_RDONLY) else -1
 
     init {
-        if (fd < 0) throw IOException("Cannot open file for positional reading: errno=${posixErrno()}")
+        if (supported && fd < 0) throw IOException("Cannot open file for positional reading: errno=${posixErrno()}")
     }
-
-    actual val supported: Boolean = true
 
     actual fun readAt(position: Long, destination: ByteArray, start: Int, end: Int): Int {
         check(fd >= 0) { "File reader is closed" }

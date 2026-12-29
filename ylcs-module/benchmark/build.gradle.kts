@@ -1,3 +1,4 @@
+import kotlinx.benchmark.gradle.BenchmarksExtension
 import love.yinlin.gradle.useDesktopNativeRuntimeForJvmExec
 import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsExec
 import org.jetbrains.kotlin.konan.target.HostManager
@@ -119,6 +120,16 @@ benchmarks {
         warmups = 1
         iterations = 3
         iterationTime = 200
+        iterationTimeUnit = "ms"
+    }
+}
+
+configure<BenchmarksExtension> {
+    configurations.register("foundation") {
+        include("(^|[.])(CompressionBenchmark|CipherBenchmark|ArchiveBenchmark)[.][^.]+$")
+        warmups = 2
+        iterations = 4
+        iterationTime = 250
         iterationTimeUnit = "ms"
     }
 }

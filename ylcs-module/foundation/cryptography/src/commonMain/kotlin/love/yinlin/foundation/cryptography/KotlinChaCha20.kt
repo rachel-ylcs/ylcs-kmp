@@ -79,15 +79,20 @@ internal class KotlinChaCha20(key: ByteArray, nonce: ByteArray) : ChaCha20Transf
             return state
         }
 
-        private fun quarter(state: IntArray, a: Int, b: Int, c: Int, d: Int) {
-            state[a] += state[b]
-            state[d] = (state[d] xor state[a]).rotateLeft(16)
-            state[c] += state[d]
-            state[b] = (state[b] xor state[c]).rotateLeft(12)
-            state[a] += state[b]
-            state[d] = (state[d] xor state[a]).rotateLeft(8)
-            state[c] += state[d]
-            state[b] = (state[b] xor state[c]).rotateLeft(7)
+        @Suppress("NOTHING_TO_INLINE")
+        private inline fun quarter(state: IntArray, a: Int, b: Int, c: Int, d: Int) {
+            val firstA = state[a] + state[b]
+            val firstD = (state[d] xor firstA).rotateLeft(16)
+            val firstC = state[c] + firstD
+            val firstB = (state[b] xor firstC).rotateLeft(12)
+            val nextA = firstA + firstB
+            val nextD = (firstD xor nextA).rotateLeft(8)
+            val nextC = firstC + nextD
+            val nextB = (firstB xor nextC).rotateLeft(7)
+            state[a] = nextA
+            state[b] = nextB
+            state[c] = nextC
+            state[d] = nextD
         }
 
         private fun permute(state: IntArray) {

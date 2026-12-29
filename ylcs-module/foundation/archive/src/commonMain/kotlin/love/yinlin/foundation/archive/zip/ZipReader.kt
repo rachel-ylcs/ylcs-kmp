@@ -88,13 +88,13 @@ internal class ZipReader(private val input: ArchiveInput) : ArchiveReader {
         require(record.entry.kind == ArchiveEntry.Kind.FILE)
         zipCheck(record.flags and 0x2061 == 0, "Encrypted or patched ZIP entries are unsupported")
         zipCheck(record.method == ZIP_STORE || record.method == ZIP_DEFLATE, "Unsupported ZIP compression method")
-        zipCheck(record.localOffset <= directory - 30, "Invalid ZIP local header offset")
-        val header = read(record.localOffset, 30)
+        val headerAndNameLength = 30 + record.name.size
+        zipCheck(record.localOffset <= directory - headerAndNameLength, "Invalid ZIP local header offset")
+        val header = read(record.localOffset, headerAndNameLength)
         zipCheck(header.zipInt(0) == ZIP_LOCAL && header.zipShort(6) == record.flags && header.zipShort(8) == record.method, "ZIP local header differs from central directory")
-        val nameLength = header.zipShort(26)
-        val content = record.localOffset + 30 + nameLength + header.zipShort(28)
+        zipCheck(header.zipShort(26) == record.name.size && record.name.indices.all { header.bytes[30 + it] == record.name[it] }, "ZIP local name differs from central directory")
+        val content = record.localOffset + headerAndNameLength + header.zipShort(28)
         zipCheck(content <= directory && record.compressed <= directory - content, "ZIP entry data exceeds archive bounds")
-        zipCheck(read(record.localOffset + 30, nameLength).bytes.contentEquals(record.name), "ZIP local name differs from central directory")
         if (record.flags and ZIP_HAS_DESCRIPTOR != 0) validateDescriptor(record, content + record.compressed)
         else {
             zipCheck(header.zipInt(14) == record.crc && header.zipLong(18) == record.compressed &&

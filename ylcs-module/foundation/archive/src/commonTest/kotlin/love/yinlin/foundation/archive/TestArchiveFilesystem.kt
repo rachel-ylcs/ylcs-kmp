@@ -23,20 +23,24 @@ class TestArchiveFilesystem {
             writer.writeEntry(ArchiveEntry("payload", ArchiveEntry.Kind.FILE, plain.size.toLong()), Buffer().apply { write(plain) })
             writer.finish()
         }
-        val data = ByteArrayArchiveInput(output.readByteArray())
+        val bytes = output.readByteArray()
+        val data = ByteArrayArchiveInput(bytes)
         var reads = 0
         var bytesRequested = 0
+        var maxRead = Int.MAX_VALUE
         val indexed = object : ArchiveInput {
             override val size: Long get() = data.size
 
             override fun readAt(position: Long, destination: ByteArray, start: Int, end: Int): Int {
                 reads++
                 bytesRequested += end - start
-                return data.readAt(position, destination, start, end)
+                return data.readAt(position, destination, start, start + minOf(maxRead, end - start))
             }
         }
         zip.openReader(indexed).use { reader ->
+            reads = 0
             reader.openEntry(0).use { entry ->
+                assertEquals(2, reads)
                 reads = 0
                 bytesRequested = 0
                 assertContentEquals(plain.copyOf(17), entry.readByteArray(17))
@@ -44,6 +48,16 @@ class TestArchiveFilesystem {
                 assertContentEquals(plain.copyOfRange(17, plain.size), entry.readByteArray())
                 assertTrue(reads in 1 .. 10, "Compressed payload reads: $reads")
             }
+        }
+        maxRead = 11
+        zip.openReader(indexed).use { reader ->
+            reader.openEntry(0).use { entry ->
+                assertContentEquals(plain, entry.readByteArray())
+            }
+        }
+        bytes[30] = 'P'.code.toByte()
+        zip.openReader(indexed).use { reader ->
+            assertFailsWith<ArchiveException> { reader.openEntry(0) }
         }
     }
 

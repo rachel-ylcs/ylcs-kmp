@@ -77,6 +77,15 @@ class TestCipher {
             }
             assertContentEquals(plaintext, output.readByteArray(), "libsodium chunk=$chunkSize")
         }
+        val transformNonce = ByteArray(12)
+        nonce.copyInto(transformNonce, 4, 16)
+        val input = ByteArray(3) + ciphertext
+        val output = ByteArray(plaintext.size + 7) { -1 }
+        KotlinChaCha20(KotlinChaCha20.deriveKey(key, nonce), transformNonce).use { transform ->
+            transform.apply(input, 3, 7, output, 5)
+            transform.apply(input, 10, plaintext.size - 7, output, 12)
+        }
+        assertContentEquals(ByteArray(5) { -1 } + plaintext + ByteArray(2) { -1 }, output, "Kotlin fallback with buffer offsets")
         val packet = nonce + ciphertext.copyOf(8193)
         assertContentEquals(plaintext, cipher.decode(packet).copyOf(plaintext.size))
         assertFailsWith<IllegalArgumentException> { cipher.decode(ByteArray(23)) }

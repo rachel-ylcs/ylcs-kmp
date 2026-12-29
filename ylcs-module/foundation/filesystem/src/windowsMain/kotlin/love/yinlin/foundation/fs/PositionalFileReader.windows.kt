@@ -6,7 +6,8 @@ import kotlinx.io.IOException
 import platform.windows.*
 
 actual class PositionalFileReader actual constructor(file: File) : AutoCloseable {
-    private var handle: HANDLE? = CreateFileW(
+    actual val supported: Boolean = file is NativeFile
+    private var handle: HANDLE? = if (supported) CreateFileW(
         lpFileName = file.path,
         dwDesiredAccess = GENERIC_READ,
         dwShareMode = (FILE_SHARE_READ or FILE_SHARE_WRITE or FILE_SHARE_DELETE).toUInt(),
@@ -14,15 +15,13 @@ actual class PositionalFileReader actual constructor(file: File) : AutoCloseable
         dwCreationDisposition = OPEN_EXISTING.toUInt(),
         dwFlagsAndAttributes = FILE_ATTRIBUTE_NORMAL.toUInt(),
         hTemplateFile = null
-    )
+    ) else null
 
     private var cursor = 0L
 
     init {
-        if (handle == INVALID_HANDLE_VALUE || handle == null) throw IOException("Cannot open file for positional reading: ${GetLastError()}")
+        if (supported && (handle == INVALID_HANDLE_VALUE || handle == null)) throw IOException("Cannot open file for positional reading: ${GetLastError()}")
     }
-
-    actual val supported: Boolean = true
 
     actual fun readAt(position: Long, destination: ByteArray, start: Int, end: Int): Int {
         val file = checkNotNull(handle) { "File reader is closed" }
