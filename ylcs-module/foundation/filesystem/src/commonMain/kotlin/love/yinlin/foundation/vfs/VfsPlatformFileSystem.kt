@@ -2,13 +2,14 @@
 
 package love.yinlin.foundation.vfs
 
+import kotlinx.io.RawSink
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.foundation.fs.File
 
 /**
  * [VfsFile] 配套的虚拟文件系统平台实现。
  *
- * 新目标平台的 `PlatformFileSystem` 可以委托给此对象，例如由 `buildFile` 调用 [file]。
+ * 以 VFS 作为默认文件系统的目标可以声明 `actual typealias PlatformFileSystem = VfsPlatformFileSystem`。
  */
 object VfsPlatformFileSystem {
     val PathSeparator: Char = '/'
@@ -29,6 +30,15 @@ object VfsPlatformFileSystem {
     fun getCurrentDirectory(): File? = fileSystem.currentDirectoryFile()
 
     fun setCurrentDirectory(path: File): Boolean = fileSystem.setCurrentDirectory(path)
+
+    fun buildFile(uri: String): File = file(uri)
+
+    fun buildFile(parent: File, vararg parts: String): File = file(parent, *parts)
+
+    // VFS 的写入流同步关闭，提交无需延迟或额外等待。
+    internal fun manageFileSink(sink: RawSink) { }
+
+    internal suspend fun awaitFileSinkClosed(sink: RawSink, failure: Throwable?) { }
 
     private fun appDirectory(appName: String): String = if (appName.isEmpty()) "/" else "/$appName"
 }
