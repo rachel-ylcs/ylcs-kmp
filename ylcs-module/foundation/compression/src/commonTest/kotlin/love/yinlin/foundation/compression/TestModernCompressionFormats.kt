@@ -24,6 +24,18 @@ class TestModernCompressionFormats {
     }
 
     @Test
+    fun compactXzBlocksPreserveOffsetsAndValidation() {
+        val encoded = compressionHex("fd377a585a0000016922de36020021010c0000008f98419ce0ffff00775d00000052500a84f99bb28021a969d627e03e065a5f048d53d404ba39570509c15524de9db871593160a1a569f948f3d3b73d35bb33148b809f189bd8072982900af2a84cfced6fb4010cc104da1e550cd266b2b02caaf5f6067ad5cf0c7798ed69d1903c4a083d07647bcb29d44d95cb916617fb10e7000000004f4789d400018f0180800400df33d3793e300d8b020000000001595a")
+        val expected = ByteArray(65536) { (it % 43).toByte() }
+        val codec = XZ()
+        assertDecoded(codec, encoded, expected)
+        assertFailsWith<CompressionOutputLimitExceededException> { XZ(expected.size - 1).decompress(encoded) }
+        val checksum = encoded.size - 28
+        encoded[checksum] = (encoded[checksum].toInt() xor 1).toByte()
+        assertFailsWith<CompressionChecksumMismatchException> { codec.decompress(encoded) }
+    }
+
+    @Test
     fun compressionSamplingRecognizesRepeatedBinaryRecordsAndTrailingText() {
         val record = Random(638).nextBytes(1024)
         val repeated = ByteArray(65536) { record[it % record.size] }

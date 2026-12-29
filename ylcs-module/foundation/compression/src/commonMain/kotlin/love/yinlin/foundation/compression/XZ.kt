@@ -339,13 +339,30 @@ class XZ(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_L
         if ((backwardSize + 1) * 4 != indexSize.toLong()) throw CompressionInvalidDataException("XZ stream footer backward size mismatch", input.position - 8)
     }
 
+    private fun decodeCompactBlock(data: ByteArray, output: CompressionOutput, expected: Int): Int? =
+        output.decodeExact(expected) { target, offset ->
+            val blockInput = CompressionInput(data)
+            val blockOutput = CompressionOutput(target, offset, expected)
+            try {
+                decodeBlocksAndIndex(blockInput, blockOutput)
+                if (blockInput.remaining == 0 && blockOutput.size == expected) data.size else null
+            }
+            catch (_: CompressionException) {
+                null
+            }
+        }
+
     private fun decode(input: CompressionInput, output: CompressionOutput) {
         val data = input.bytes
         if (data.size >= 32 && output.remainingCapacity > data.size) {
             val backend = platformCompression(PlatformCompressionFormat.Xz)
             if (backend != null) {
                 val expected = platformBlockSize(data)
-                if (expected != null && output.decodePlatform(backend, data, 0, data.size, expected) != null) return
+                if (expected != null) {
+                    // Long matches in compact XZ blocks are faster with bulk copying.
+                    if (data.size <= 512 && expected >= 48 * 1024 && decodeCompactBlock(data, output, expected) != null) return
+                    if (output.decodePlatform(backend, data, 0, data.size, expected) != null) return
+                }
             }
         }
         var firstStream = true

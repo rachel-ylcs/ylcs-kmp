@@ -64,10 +64,17 @@ internal class CompressionOutput private constructor(
         start: Int,
         end: Int,
         expected: Int,
+    ): Int? = decodeExact(expected) { target, offset ->
+        backend.decode(source, start, end, target, offset, expected)
+    }
+
+    internal inline fun decodeExact(
+        expected: Int,
+        decode: (ByteArray, Int) -> Int?,
     ): Int? {
         if (expected <= 0 || expected > remainingCapacity) return null
         reserve(size + expected)
-        val consumed = backend.decode(source, start, end, bytes, position, expected) ?: return null
+        val consumed = decode(bytes, position) ?: return null
         position += expected
         return consumed
     }

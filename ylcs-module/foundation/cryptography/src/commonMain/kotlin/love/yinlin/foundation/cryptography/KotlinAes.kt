@@ -137,59 +137,61 @@ internal class KotlinAes(
                 fullSize + BLOCK_SIZE
             }
         }
-        val output = ByteArray(outputSize)
+        val input = ByteArrayIO(data)
+        val output = ByteArrayIO(outputSize)
         var offset = 0
         while (offset < fullSize) {
-            encryptBlock(data, offset, output, offset)
+            encryptBlock(input, offset, output, offset)
             offset += BLOCK_SIZE
         }
         if (padding == Padding.PKCS7) {
             val padSize = BLOCK_SIZE - (data.size - fullSize)
             val lastBlock = ByteArray(BLOCK_SIZE) { padSize.toByte() }
             data.copyInto(lastBlock, 0, fullSize, data.size)
-            encryptBlock(lastBlock, 0, output, fullSize)
+            encryptBlock(ByteArrayIO(lastBlock), 0, output, fullSize)
         }
-        return output
+        return output.bytes
     }
 
     private fun decodeEcb(data: ByteArray): ByteArray {
         require(data.size % BLOCK_SIZE == 0) { "AES ciphertext must contain complete blocks" }
+        val input = ByteArrayIO(data)
         if (padding == Padding.NONE) {
-            val output = ByteArray(data.size)
+            val output = ByteArrayIO(data.size)
             var offset = 0
             while (offset < data.size) {
-                decryptBlock(data, offset, output, offset)
+                decryptBlock(input, offset, output, offset)
                 offset += BLOCK_SIZE
             }
-            return output
+            return output.bytes
         }
 
         require(data.isNotEmpty()) { "AES ciphertext with PKCS#7 padding cannot be empty" }
         val lastBlock = ByteArray(BLOCK_SIZE)
         val lastOffset = data.size - BLOCK_SIZE
-        decryptBlock(data, lastOffset, lastBlock, 0)
+        decryptBlock(input, lastOffset, ByteArrayIO(lastBlock), 0)
 
         val padSize = aesPaddingSize(lastBlock)
-        val output = ByteArray(data.size - padSize)
+        val output = ByteArrayIO(data.size - padSize)
         var offset = 0
         while (offset < lastOffset) {
-            decryptBlock(data, offset, output, offset)
+            decryptBlock(input, offset, output, offset)
             offset += BLOCK_SIZE
         }
-        lastBlock.copyInto(output, lastOffset, 0, BLOCK_SIZE - padSize)
-        return output
+        lastBlock.copyInto(output.bytes, lastOffset, 0, BLOCK_SIZE - padSize)
+        return output.bytes
     }
 
     private inner class Session(output: Sink, private val encrypt: Boolean) : CipherSession(output) {
-        private val block = ByteArray(BLOCK_SIZE)
-        private val result = ByteArray(BLOCK_SIZE)
+        private val block = ByteArrayIO(BLOCK_SIZE)
+        private val result = ByteArrayIO(BLOCK_SIZE)
         private val holdLastBlock = !encrypt && padding == Padding.PKCS7
         private var buffered = 0
 
         private fun writeBlock() {
             if (encrypt) encryptBlock(block, 0, result, 0)
             else decryptBlock(block, 0, result, 0)
-            output.write(result)
+            output.write(result.bytes)
             buffered = 0
         }
 
@@ -198,7 +200,7 @@ internal class KotlinAes(
             while (cursor < end) {
                 if (buffered == BLOCK_SIZE) writeBlock()
                 val count = minOf(BLOCK_SIZE - buffered, end - cursor)
-                data.copyInto(block, buffered, cursor, cursor + count)
+                data.copyInto(block.bytes, buffered, cursor, cursor + count)
                 cursor += count
                 buffered += count
                 if (buffered == BLOCK_SIZE && !holdLastBlock) writeBlock()
@@ -209,20 +211,20 @@ internal class KotlinAes(
             when {
                 padding == Padding.NONE -> require(buffered == 0) { "AES without padding requires complete blocks" }
                 encrypt -> {
-                    block.fill((BLOCK_SIZE - buffered).toByte(), buffered)
+                    block.bytes.fill((BLOCK_SIZE - buffered).toByte(), buffered)
                     writeBlock()
                 }
                 else -> {
                     require(buffered == BLOCK_SIZE) { "AES ciphertext must contain a final PKCS#7 block" }
                     decryptBlock(block, 0, result, 0)
-                    output.write(result, 0, BLOCK_SIZE - aesPaddingSize(result))
+                    output.write(result.bytes, 0, BLOCK_SIZE - aesPaddingSize(result.bytes))
                 }
             }
         }
 
         override fun clear() {
-            block.fill(0)
-            result.fill(0)
+            block.bytes.fill(0)
+            result.bytes.fill(0)
         }
     }
 
@@ -230,13 +232,12 @@ internal class KotlinAes(
 
     override fun newDecryptor(output: Sink): IncrementalSession<ByteArray, Unit> = Session(output, encrypt = false)
 
-    private fun encryptBlock(input: ByteArray, inputOffset: Int, output: ByteArray, outputOffset: Int) {
-        val io = ByteArrayIO(input)
+    private fun encryptBlock(input: ByteArrayIO, inputOffset: Int, output: ByteArrayIO, outputOffset: Int) {
         val endian = Endian.BIG
-        var s0 = io.readInt(inputOffset, endian) xor encryptionKeys[0]
-        var s1 = io.readInt(inputOffset + 4, endian) xor encryptionKeys[1]
-        var s2 = io.readInt(inputOffset + 8, endian) xor encryptionKeys[2]
-        var s3 = io.readInt(inputOffset + 12, endian) xor encryptionKeys[3]
+        var s0 = input.readInt(inputOffset, endian) xor encryptionKeys[0]
+        var s1 = input.readInt(inputOffset + 4, endian) xor encryptionKeys[1]
+        var s2 = input.readInt(inputOffset + 8, endian) xor encryptionKeys[2]
+        var s3 = input.readInt(inputOffset + 12, endian) xor encryptionKeys[3]
 
         for (round in 1 until rounds) {
             val keyOffset = round * 4
@@ -251,7 +252,7 @@ internal class KotlinAes(
         }
 
         val keyOffset = rounds * 4
-        ByteArrayIO(output).write {
+        output.write {
             writeInt(outputOffset, finalWord(s0, s1, s2, s3, SBOX) xor encryptionKeys[keyOffset], endian)
             writeInt(outputOffset + 4, finalWord(s1, s2, s3, s0, SBOX) xor encryptionKeys[keyOffset + 1], endian)
             writeInt(outputOffset + 8, finalWord(s2, s3, s0, s1, SBOX) xor encryptionKeys[keyOffset + 2], endian)
@@ -259,13 +260,12 @@ internal class KotlinAes(
         }
     }
 
-    private fun decryptBlock(input: ByteArray, inputOffset: Int, output: ByteArray, outputOffset: Int) {
-        val io = ByteArrayIO(input)
+    private fun decryptBlock(input: ByteArrayIO, inputOffset: Int, output: ByteArrayIO, outputOffset: Int) {
         val endian = Endian.BIG
-        var s0 = io.readInt(inputOffset, endian) xor decryptionKeys[0]
-        var s1 = io.readInt(inputOffset + 4, endian) xor decryptionKeys[1]
-        var s2 = io.readInt(inputOffset + 8, endian) xor decryptionKeys[2]
-        var s3 = io.readInt(inputOffset + 12, endian) xor decryptionKeys[3]
+        var s0 = input.readInt(inputOffset, endian) xor decryptionKeys[0]
+        var s1 = input.readInt(inputOffset + 4, endian) xor decryptionKeys[1]
+        var s2 = input.readInt(inputOffset + 8, endian) xor decryptionKeys[2]
+        var s3 = input.readInt(inputOffset + 12, endian) xor decryptionKeys[3]
 
         for (round in 1 until rounds) {
             val keyOffset = round * 4
@@ -280,7 +280,7 @@ internal class KotlinAes(
         }
 
         val keyOffset = rounds * 4
-        ByteArrayIO(output).write {
+        output.write {
             writeInt(outputOffset, finalWord(s0, s3, s2, s1, INVERSE_SBOX) xor decryptionKeys[keyOffset], endian)
             writeInt(outputOffset + 4, finalWord(s1, s0, s3, s2, INVERSE_SBOX) xor decryptionKeys[keyOffset + 1], endian)
             writeInt(outputOffset + 8, finalWord(s2, s1, s0, s3, INVERSE_SBOX) xor decryptionKeys[keyOffset + 2], endian)
