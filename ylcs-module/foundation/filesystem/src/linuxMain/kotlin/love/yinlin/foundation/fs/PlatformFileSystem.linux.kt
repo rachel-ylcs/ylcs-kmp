@@ -1,6 +1,7 @@
 package love.yinlin.foundation.fs
 
 import kotlinx.cinterop.*
+import kotlinx.io.RawSink
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.foundation.fs.File
 import platform.posix.W_OK
@@ -46,4 +47,10 @@ actual object PlatformFileSystem {
     }
 
     actual fun setCurrentDirectory(path: File): Boolean = chdir(path.path) == 0
+
+    actual fun buildFile(uri: String): File = NativeFile.from(uri)
+    actual fun buildFile(parent: File, vararg parts: String): File = NativeFile.from(parent, *parts)
+
+    internal actual fun manageFileSink(sink: RawSink) { }
+    internal actual suspend fun awaitFileSinkClosed(sink: RawSink, failure: Throwable?) { }
 }

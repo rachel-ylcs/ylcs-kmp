@@ -11,7 +11,7 @@ description: foundation 模块提供的上下文、文件、网络、启动、�
 | 模块 | 用途 | 主要包 |
 | --- | --- | --- |
 | `context` | 平台上下文与宿主能力提供者 | `love.yinlin.foundation` |
-| `filesystem` | 文件、流、目录与隐式 URI | `love.yinlin.fs`、`love.yinlin.io` |
+| `filesystem` | 文件、流、目录与隐式 URI | `love.yinlin.foundation.fs`、`love.yinlin.io` |
 | `network` | Ktor Client、下载、文本 WebSocket | `love.yinlin.foundation` |
 | `startup` | 服务工厂、依赖图、初始化与销毁 | `love.yinlin.foundation` |
 | `compression` | 通用压缩与有界解压 | `love.yinlin.foundation.compression` |

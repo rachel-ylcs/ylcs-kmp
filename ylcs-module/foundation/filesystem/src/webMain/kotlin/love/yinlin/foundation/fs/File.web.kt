@@ -57,7 +57,7 @@ private suspend fun FileSystemWritableFileStream.abortAfter(error: Throwable) = 
     catchingError { abort().await() }?.let { error.addSuppressed(it) }
 }
 
-private class WebFile private constructor(private val uri: String, private val segments: List<String>) : File() {
+internal class WebFile private constructor(private val uri: String, private val segments: List<String>) : File() {
     companion {
         fun from(path: String): WebFile {
             val separators = path.replace('\\', '/')
@@ -258,9 +258,6 @@ private class WebFile private constructor(private val uri: String, private val s
 
     override fun listSync(): List<File> = unsupportedPlatform()
 }
-
-actual fun buildFile(uri: String): File = WebFile.from(uri)
-actual fun buildFile(parent: File, vararg parts: String): File = WebFile.from(([parent.path] + parts).filter { it.isNotEmpty() }.joinToString("/"))
 
 suspend fun File.browserSnapshot(): org.w3c.files.File? = Coroutines.io {
     (this@browserSnapshot as? WebFile)?.snapshot()

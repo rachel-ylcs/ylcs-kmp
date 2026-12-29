@@ -8,7 +8,7 @@ import love.yinlin.foundation.fs.File
 /**
  * [VfsFile] 配套的虚拟文件系统平台实现。
  *
- * 新目标平台可以直接将平台文件系统 actual 到此对象，并让 buildFile 委托给 [file]。
+ * 新目标平台的 `PlatformFileSystem` 可以委托给此对象，例如由 `buildFile` 调用 [file]。
  */
 object VfsPlatformFileSystem {
     val PathSeparator: Char = '/'

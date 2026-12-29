@@ -31,11 +31,9 @@ rachel {
                 )
             }
 
-            clientMain(commonMain)
+            jvmMain(commonMain)
 
-            jvmMain(clientMain)
-
-            nativeMain(clientMain)
+            nativeMain(commonMain)
 
             appleMain(nativeMain)
 

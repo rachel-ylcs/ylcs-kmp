@@ -1,5 +1,6 @@
 package love.yinlin.foundation.fs
 
+import kotlinx.io.RawSink
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.foundation.fs.File
 import love.yinlin.platform.Platform
@@ -36,4 +37,10 @@ actual object PlatformFileSystem {
     actual fun getCurrentDirectory(): File? = System.getProperty("user.dir")?.takeIf { it.isNotEmpty() }?.let(File::invoke)
 
     actual fun setCurrentDirectory(path: File): Boolean = false
+
+    actual fun buildFile(uri: String): File = JvmFile.from(uri)
+    actual fun buildFile(parent: File, vararg parts: String): File = JvmFile.from(parent, *parts)
+
+    internal actual fun manageFileSink(sink: RawSink) { }
+    internal actual suspend fun awaitFileSinkClosed(sink: RawSink, failure: Throwable?) { }
 }

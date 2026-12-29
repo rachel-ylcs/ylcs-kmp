@@ -15,7 +15,12 @@ import love.yinlin.platform.platform
  * 待上游修复，所以采用手动实现
  * 参看 https://github.com/Kotlin/kotlinx-io/issues/522
  */
-private class NativeFile(private val delegate: Path) : File() {
+internal class NativeFile private constructor(private val delegate: Path) : File() {
+    companion {
+        fun from(uri: String): File = NativeFile(Path(uri))
+        fun from(parent: File, vararg parts: String): File = NativeFile(Path(parent.path, *parts))
+    }
+
     override val name: String get() {
         val path = delegate.toString()
         if (path.isEmpty()) return ""
@@ -83,6 +88,3 @@ private class NativeFile(private val delegate: Path) : File() {
 
     override fun listSync(): List<File> = SystemFileSystem.list(delegate).map(::NativeFile)
 }
-
-actual fun buildFile(uri: String): File = NativeFile(Path(uri))
-actual fun buildFile(parent: File, vararg parts: String): File = NativeFile(Path(parent.path, *parts))

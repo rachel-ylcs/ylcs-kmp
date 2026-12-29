@@ -16,9 +16,9 @@ import love.yinlin.reflect.metaClassName
 @Serializable(File.FileSerializer::class)
 abstract class File {
     companion {
-        operator fun invoke(uri: String): File = buildFile(uri)
-        operator fun invoke(uri: String, vararg parts: String): File = buildFile(File(uri), *parts)
-        operator fun invoke(parent: File, vararg parts: String): File = buildFile(parent, *parts)
+        operator fun invoke(uri: String): File = PlatformFileSystem.buildFile(uri)
+        operator fun invoke(uri: String, vararg parts: String): File = PlatformFileSystem.buildFile(File(uri), *parts)
+        operator fun invoke(parent: File, vararg parts: String): File = PlatformFileSystem.buildFile(parent, *parts)
     }
 
     @OptIn(CompatibleRachelApi::class)
@@ -389,7 +389,7 @@ abstract class File {
 
 @PublishedApi
 internal suspend fun writeFileSink(raw: RawSink, block: suspend (Sink) -> Unit) {
-    manageFileSink(raw)
+    PlatformFileSystem.manageFileSink(raw)
 
     var failure: Throwable? = null
 
@@ -405,9 +405,6 @@ internal suspend fun writeFileSink(raw: RawSink, block: suspend (Sink) -> Unit) 
         throw error
     }
     finally {
-        awaitFileSinkClosed(raw, failure)
+        PlatformFileSystem.awaitFileSinkClosed(raw, failure)
     }
 }
-
-expect fun buildFile(uri: String): File
-expect fun buildFile(parent: File, vararg parts: String): File

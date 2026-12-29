@@ -17,7 +17,17 @@ import java.nio.file.InvalidPathException
 import java.nio.file.StandardCopyOption
 import java.nio.file.attribute.BasicFileAttributes
 
-private class JvmFile(private val delegate: JFile) : File() {
+internal class JvmFile private constructor(private val delegate: JFile) : File() {
+    companion {
+        fun from(uri: String): File = JvmFile(JFile(uri))
+
+        fun from(parent: File, vararg parts: String): File {
+            var jFile = JFile(parent.path)
+            for (part in parts) jFile = jFile.resolve(part)
+            return JvmFile(jFile)
+        }
+    }
+
     override val name: String get() = delegate.name
     override val isAbsolute: Boolean get() = delegate.isAbsolute
     override val parent: File? get() = delegate.parentFile?.let(::JvmFile)
@@ -74,11 +84,4 @@ private class JvmFile(private val delegate: JFile) : File() {
         val fileList = if (delegate.isDirectory) delegate.list() else null
         return fileList?.map { File(this, it) } ?: []
     }
-}
-
-actual fun buildFile(uri: String): File = JvmFile(JFile(uri))
-actual fun buildFile(parent: File, vararg parts: String): File {
-    var jFile = JFile(parent.path)
-    for (part in parts) jFile = jFile.resolve(part)
-    return JvmFile(jFile)
 }

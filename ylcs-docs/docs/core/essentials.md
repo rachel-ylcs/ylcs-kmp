@@ -126,7 +126,7 @@ val decoded = Uri.decodeUri(encoded)
 
 ## 文件系统
 
-`File` 与 `PlatformFileSystem` 位于 `love.yinlin.fs`，由 `foundation:filesystem` 提供：
+`File` 与 `PlatformFileSystem` 位于 `love.yinlin.foundation.fs`，由 `foundation:filesystem` 提供。`PlatformFileSystem` 提供平台分隔符、应用目录和文件构建能力。`File(...)` 会调用 `PlatformFileSystem.buildFile(...)`，按当前平台构建文件引用。
 
 ```kotlin title="应用目录"
 val cachePath = PlatformFileSystem.cachePath(rawContext, "hello")
