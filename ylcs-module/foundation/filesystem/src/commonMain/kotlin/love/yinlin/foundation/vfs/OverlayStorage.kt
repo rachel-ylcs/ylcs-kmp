@@ -9,20 +9,23 @@ import kotlinx.io.files.FileNotFoundException
 import kotlinx.io.readByteArray
 
 /**
- * 可写覆盖层。
+ * 可写覆盖层
  *
- * 读取优先命中 [upper]，未命中时回退到 [lower]；写入只落到 [upper]。
- * 删除下层条目时在当前覆盖层记录隐藏标记，使其和整个子树不再出现。
- * 在已删除的下层目录位置重新创建目录时使用不透明目录标记，避免旧的下层子项重新出现在目录列表中。
+ * 读取优先命中 [upper]，未命中时回退到 [lower]；写入只落到 [upper]
+ *
+ * 删除下层条目时在当前覆盖层记录隐藏标记，使其和整个子树不再出现
+ *
+ * 在已删除的下层目录位置重新创建目录时使用不透明目录标记，避免旧的下层子项重新出现在目录列表中
  */
 class OverlayStorage(val lower: VfsStorage, val upper: VfsStorage = MemoryStorage()) : VfsStorage {
-    private val tombstones: MutableSet<VfsPath> = mutableSetOf()
-    private val opaqueDirectories: MutableSet<VfsPath> = mutableSetOf()
+    private val tombstones: MutableSet<VfsPath> = []
+    private val opaqueDirectories: MutableSet<VfsPath> = []
 
     override val isReadOnly: Boolean get() = upper.isReadOnly
 
     private fun hasTombstoneAncestor(path: VfsPath): Boolean {
         var current: VfsPath? = path
+
         while (current != null) {
             if (current in tombstones) return true
             current = current.parent
@@ -32,6 +35,7 @@ class OverlayStorage(val lower: VfsStorage, val upper: VfsStorage = MemoryStorag
 
     private fun hasOpaqueAncestor(path: VfsPath): Boolean {
         var current = path.parent
+
         while (current != null) {
             if (current in opaqueDirectories) return true
             current = current.parent
@@ -41,6 +45,7 @@ class OverlayStorage(val lower: VfsStorage, val upper: VfsStorage = MemoryStorag
 
     private fun hasUpperFileAncestor(path: VfsPath): Boolean {
         var current = path.parent
+
         while (current != null) {
             if (upper.metadata(current)?.isRegularFile == true) return true
             current = current.parent
@@ -52,15 +57,19 @@ class OverlayStorage(val lower: VfsStorage, val upper: VfsStorage = MemoryStorag
 
     override fun metadata(path: VfsPath): FileMetadata? {
         if (hasTombstoneAncestor(path) || hasUpperFileAncestor(path)) return null
+
         val upperMetadata = upper.metadata(path)
+
         if (upperMetadata != null) return upperMetadata
+
         if (hasOpaqueAncestor(path)) return null
+
         return lower.metadata(path)
     }
 
     override fun list(path: VfsPath): List<String> {
         if (metadata(path)?.isDirectory != true) return []
-        val names = mutableSetOf<String>()
+        val names: MutableSet<String> = []
 
         if (upper.metadata(path)?.isDirectory == true) names.addAll(upper.list(path))
 
@@ -72,21 +81,25 @@ class OverlayStorage(val lower: VfsStorage, val upper: VfsStorage = MemoryStorag
 
     override fun source(path: VfsPath): RawSource {
         val metadata = metadata(path) ?: throw FileNotFoundException("No such file or directory: $path")
+
         if (!metadata.isRegularFile) throw IOException("Not a regular file: $path")
 
         val upperMetadata = upper.metadata(path)
-        if (upperMetadata?.isRegularFile == true) return upper.source(path)
-        return lower.source(path)
+        return if (upperMetadata?.isRegularFile == true) upper.source(path) else lower.source(path)
     }
 
     override fun sink(path: VfsPath, append: Boolean): RawSink {
         if (upper.isReadOnly) throw IOException("Read-only virtual file system: $path")
+
         val parent = path.parent ?: throw IOException("Cannot write to the root directory: $path")
+
         val parentMetadata = metadata(parent) ?: throw IOException("Parent directory not found: $path")
+
         if (!parentMetadata.isDirectory) throw IOException("Parent is not a directory: $path")
 
         val upperMetadata = upper.metadata(path)
         val lowerMetadata = if (lowerVisible(path)) lower.metadata(path) else null
+
         if (upperMetadata?.isDirectory == true || (upperMetadata == null && lowerMetadata?.isDirectory == true)) throw IOException("Is a directory: $path")
 
         ensureUpperDirectory(parent)
@@ -99,16 +112,21 @@ class OverlayStorage(val lower: VfsStorage, val upper: VfsStorage = MemoryStorag
 
     override fun mkdir(path: VfsPath) {
         if (upper.isReadOnly) throw IOException("Read-only virtual file system: $path")
+
         if (path.isRoot) return
 
         var current = VfsPath.Root
+
         for (segment in path.segments) {
-            current = current / segment
+            current /= segment
             val currentMetadata = metadata(current)
+
             if (currentMetadata?.isRegularFile == true) throw IOException("Not a directory: $current")
+
             if (currentMetadata?.isDirectory == true) continue
 
             ensureUpperDirectory(current.parent ?: continue)
+
             val lowerIsDirectory = lower.metadata(current)?.isDirectory == true
             val hiddenByOpaqueDirectory = hasOpaqueAncestor(current)
             tombstones.remove(current)
@@ -120,9 +138,11 @@ class OverlayStorage(val lower: VfsStorage, val upper: VfsStorage = MemoryStorag
 
     override fun delete(path: VfsPath) {
         if (upper.isReadOnly) throw IOException("Read-only virtual file system: $path")
+
         if (path.isRoot) throw IOException("Cannot delete the root directory")
 
         val metadata = metadata(path) ?: return
+
         if (metadata.isDirectory && list(path).isNotEmpty()) throw IOException("Directory not empty: $path")
 
         val upperMetadata = upper.metadata(path)
@@ -134,22 +154,27 @@ class OverlayStorage(val lower: VfsStorage, val upper: VfsStorage = MemoryStorag
         val lowerMetadata = lower.metadata(path)
         pruneDescendantMarks(path)
         opaqueDirectories.remove(path)
-        if (lowerMetadata != null) tombstones.add(path)
-        else tombstones.remove(path)
+        if (lowerMetadata != null) tombstones.add(path) else tombstones.remove(path)
     }
 
     override fun move(source: VfsPath, destination: VfsPath) {
         if (upper.isReadOnly) throw IOException("Read-only virtual file system: $source")
+
         if (source == destination) {
             if (metadata(source) != null) return
             throw FileNotFoundException("No such file or directory: $source")
         }
+
         if (source.isRoot || destination.isRoot) throw IOException("Cannot move the root directory")
 
         val sourceMetadata = metadata(source) ?: throw FileNotFoundException("No such file or directory: $source")
+
         val destinationParent = destination.parent ?: throw IOException("Destination parent directory not found: $destination")
+
         val parentMetadata = metadata(destinationParent) ?: throw IOException("Destination parent directory not found: $destination")
+
         if (!parentMetadata.isDirectory) throw IOException("Destination parent is not a directory: $destination")
+
         if (sourceMetadata.isDirectory && source.isAncestorOf(destination)) throw IOException("Cannot move a directory into itself: $source")
 
         val existing = metadata(destination)
@@ -161,9 +186,13 @@ class OverlayStorage(val lower: VfsStorage, val upper: VfsStorage = MemoryStorag
 
     private fun ensureUpperDirectory(directory: VfsPath) {
         if (directory.isRoot) return
+
         val metadata = upper.metadata(directory)
+
         if (metadata?.isDirectory == true) return
+
         if (metadata?.isRegularFile == true) throw IOException("Not a directory: $directory")
+
         ensureUpperDirectory(directory.parent!!)
         upper.mkdir(directory)
         opaqueDirectories.remove(directory)
@@ -176,6 +205,7 @@ class OverlayStorage(val lower: VfsStorage, val upper: VfsStorage = MemoryStorag
 
     private fun copyEntry(source: VfsPath, destination: VfsPath) {
         val metadata = metadata(source) ?: throw FileNotFoundException("No such file or directory: $source")
+
         if (metadata.isDirectory) {
             mkdir(destination)
             for (name in list(source)) copyEntry(source / name, destination / name)

@@ -9,8 +9,7 @@ import love.yinlin.foundation.fs.PositionalFileReader
  * 文件内容在使用期间应保持稳定。请在关闭归档读会话之后关闭本输入。
  */
 class FileArchiveInput(private val file: File) : ArchiveInput, AutoCloseable {
-    override val size: Long = file.metadataSync()?.takeIf { it.isRegularFile }?.size
-        ?: throw ArchiveException("Archive input is not a regular file: ${file.path}")
+    override val size: Long = file.metadataSync()?.takeIf { it.isRegularFile }?.size ?: throw ArchiveException("Archive input is not a regular file: ${file.path}")
 
     private var source: Source? = null
     private var reader: PositionalFileReader? = null
@@ -26,7 +25,7 @@ class FileArchiveInput(private val file: File) : ArchiveInput, AutoCloseable {
         val targetEnd = start + minOf(size - position, (end - start).toLong()).toInt()
 
         if (!triedPositionalRead) {
-            reader = file.openPositionalReaderSync()
+            reader = PositionalFileReader(file).takeIf { it.supported }
             triedPositionalRead = true
         }
         reader?.let { return it.readAt(position, destination, start, targetEnd) }

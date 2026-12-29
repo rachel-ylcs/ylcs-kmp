@@ -9,6 +9,10 @@ actual object PlatformFileSystem {
     actual val PathSeparator: Char = '\\'
     actual val LineSeparator: String = "\r\n"
 
+    internal actual fun buildFile(uri: String): File = NativeFile.from(uri)
+
+    internal actual fun buildFile(parent: File, vararg parts: String): File = NativeFile.from(parent, *parts)
+
     @OptIn(ExperimentalForeignApi::class)
     actual fun appPath(context: PlatformContext, appName: String): File {
         val workingDir = getCurrentDirectory()
@@ -33,8 +37,7 @@ actual object PlatformFileSystem {
 
     actual fun dataPath(context: PlatformContext, appName: String): File = File(appPath(context, appName), "data")
 
-    actual fun cachePath(context: PlatformContext, appName: String): File =
-        File(StandardPath.Temp.path, appName, "temp")
+    actual fun cachePath(context: PlatformContext, appName: String): File = File(StandardPath.Temp.path, appName, "temp")
 
     @OptIn(ExperimentalForeignApi::class)
     actual fun getCurrentDirectory(): File? {
@@ -53,9 +56,7 @@ actual object PlatformFileSystem {
 
     actual fun setCurrentDirectory(path: File): Boolean = SetCurrentDirectoryW(path.path) != 0
 
-    actual fun buildFile(uri: String): File = NativeFile.from(uri)
-    actual fun buildFile(parent: File, vararg parts: String): File = NativeFile.from(parent, *parts)
-
     internal actual fun manageFileSink(sink: RawSink) { }
+
     internal actual suspend fun awaitFileSinkClosed(sink: RawSink, failure: Throwable?) { }
 }

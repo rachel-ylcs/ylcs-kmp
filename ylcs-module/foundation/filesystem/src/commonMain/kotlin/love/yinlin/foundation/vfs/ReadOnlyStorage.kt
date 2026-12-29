@@ -6,7 +6,7 @@ import kotlinx.io.RawSource
 import kotlinx.io.files.FileMetadata
 
 /**
- * 只读存储包装，所有修改操作都会被拒绝。
+ * 只读存储包装，所有修改操作都会被拒绝
  */
 class ReadOnlyStorage(val delegate: VfsStorage) : VfsStorage {
     override val isReadOnly: Boolean get() = true

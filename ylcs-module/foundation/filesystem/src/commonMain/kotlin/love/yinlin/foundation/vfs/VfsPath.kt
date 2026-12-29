@@ -1,16 +1,16 @@
 package love.yinlin.foundation.vfs
 
 /**
- * 规范化后的虚拟文件系统路径，始终为以 `/` 开头的绝对路径。
+ * 规范化后的虚拟文件系统路径，始终为以 `/` 开头的绝对路径
  *
- * 相邻分隔符会被合并，`.` 被忽略，`..` 向上一级移动并在根目录处截断。
+ * 相邻分隔符会被合并，`.` 被忽略，`..` 向上一级移动并在根目录处截断
  */
 inline value class VfsPath private constructor(val value: String) {
     companion {
         val Root = VfsPath("/")
 
         /**
-         * 解析路径。相对路径基于 [workingDirectory] 解析。
+         * 解析路径。相对路径基于 [workingDirectory] 解析
          */
         fun parse(path: String, workingDirectory: VfsPath = Root): VfsPath {
             require('\u0000' !in path) { "Path contains NUL: $path" }
@@ -41,12 +41,11 @@ inline value class VfsPath private constructor(val value: String) {
 
     val name: String get() = if (isRoot) "" else value.substringAfterLast('/')
 
-    val parent: VfsPath?
-        get() = when {
-            isRoot -> null
-            value.lastIndexOf('/') == 0 -> Root
-            else -> VfsPath(value.substring(0, value.lastIndexOf('/')))
-        }
+    val parent: VfsPath? get() = when {
+        isRoot -> null
+        value.lastIndexOf('/') == 0 -> Root
+        else -> VfsPath(value.substring(0, value.lastIndexOf('/')))
+    }
 
     val segments: List<String> get() = if (isRoot) [] else value.substring(1).split('/')
 
@@ -64,8 +63,11 @@ inline value class VfsPath private constructor(val value: String) {
      */
     fun relativeTo(base: VfsPath): VfsPath {
         if (this == base) return Root
+
         require(base.isAncestorOf(this)) { "$value is not inside ${base.value}" }
+
         if (base.isRoot) return this
+
         return VfsPath(value.substring(base.value.length))
     }
 

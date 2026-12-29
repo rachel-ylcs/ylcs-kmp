@@ -36,6 +36,7 @@ rachel {
             nativeMain(commonMain)
 
             posixMain(nativeMain)
+
             appleMain(posixMain)
 
             androidMain(jvmMain)

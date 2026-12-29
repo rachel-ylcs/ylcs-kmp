@@ -78,8 +78,6 @@ internal class NativeFile private constructor(private val delegate: Path) : File
 
     override fun rawSourceSync(): RawSource = SystemFileSystem.source(delegate)
 
-    override fun openPositionalReaderSync(): PositionalFileReader = openNativePositionalReader(path)
-
     @IOCoroutine
     override suspend fun rawSink(append: Boolean): RawSink = Coroutines.io { SystemFileSystem.sink(delegate, append) }
 

@@ -1,5 +1,4 @@
 @file:OptIn(ExperimentalWasmJsInterop::class)
-
 package love.yinlin.foundation.fs
 
 import kotlinx.coroutines.await
@@ -264,5 +263,5 @@ suspend fun File.browserSnapshot(): org.w3c.files.File? = Coroutines.io {
 }
 
 suspend fun FileSystemFileHandle.write(block: suspend (Sink) -> Unit) = Coroutines.io {
-    writeFileSink(WebFileSink(openWritable()), block)
+    File.writeFileSink(WebFileSink(openWritable()), block)
 }

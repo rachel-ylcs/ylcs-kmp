@@ -1,11 +1,7 @@
 package love.yinlin.foundation.vfs
 
-import love.yinlin.foundation.vfs.VfsPlatformFileSystem
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertNotNull
-import kotlin.test.assertTrue
+import love.yinlin.exception.cleaning
+import kotlin.test.*
 
 class VfsPlatformFileSystemTest {
     @Test
@@ -18,7 +14,7 @@ class VfsPlatformFileSystemTest {
         if (base.existsSync()) base.deleteRecursivelySync()
         base.mkdirSync()
 
-        try {
+        cleaning({
             val directory = VfsPlatformFileSystem.buildFile(base, "sub")
             directory.mkdirSync()
             assertTrue(VfsPlatformFileSystem.setCurrentDirectory(directory))
@@ -33,11 +29,10 @@ class VfsPlatformFileSystemTest {
             assertEquals("ok", relative.readTextSync())
             assertEquals("/vfs-platform-test/sub/other.txt", VfsPlatformFileSystem.buildFile(relative, "..", "other.txt").path)
 
-            assertFalse(VfsPlatformFileSystem.setCurrentDirectory(VfsPlatformFileSystem.file("/vfs-platform-test/missing")))
+            assertFalse(VfsPlatformFileSystem.setCurrentDirectory(VfsPlatformFileSystem.buildFile("/vfs-platform-test/missing")))
             assertFalse(VfsPlatformFileSystem.setCurrentDirectory(relative))
             assertEquals(directory, VfsPlatformFileSystem.getCurrentDirectory())
-        }
-        finally {
+        }) {
             assertTrue(VfsPlatformFileSystem.setCurrentDirectory(original))
             assertTrue(base.deleteRecursivelySync())
         }

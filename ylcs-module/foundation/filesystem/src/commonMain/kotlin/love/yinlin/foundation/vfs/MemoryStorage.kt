@@ -9,9 +9,9 @@ import kotlinx.io.files.FileNotFoundException
 import kotlinx.io.readByteArray
 
 /**
- * 内存文件树存储。
+ * 内存文件树存储
  *
- * 文件内容直接保存在内存中，目录层级与真实文件系统保持一致。
+ * 文件内容直接保存在内存中，目录层级与真实文件系统保持一致
  */
 class MemoryStorage : VfsStorage {
     private sealed interface Node
@@ -26,9 +26,13 @@ class MemoryStorage : VfsStorage {
 
         override fun readAtMostTo(sink: Buffer, byteCount: Long): Long {
             check(!closed) { "Source is closed" }
+
             require(byteCount >= 0) { "byteCount must be non-negative" }
+
             if (byteCount == 0L) return 0
+
             if (position >= data.size) return -1
+
             val count = minOf(byteCount, (data.size - position).toLong()).toInt()
             sink.write(data, position, position + count)
             position += count
@@ -53,8 +57,11 @@ class MemoryStorage : VfsStorage {
 
         override fun write(source: Buffer, byteCount: Long) {
             check(!closed) { "Sink is closed" }
+
             require(byteCount in 0L .. source.size) { "Source does not contain $byteCount bytes" }
+
             var remaining = byteCount
+
             while (remaining > 0) {
                 val count = minOf(remaining, 64L * 1024).toInt()
                 val chunk = source.readByteArray(count)
@@ -70,6 +77,7 @@ class MemoryStorage : VfsStorage {
 
         override fun close() {
             if (closed) return
+
             closed = true
             commit()
         }
@@ -81,7 +89,9 @@ class MemoryStorage : VfsStorage {
                 else -> {
                     var total = 0L
                     for (chunk in chunks) total += chunk.size
+
                     if (total > Int.MAX_VALUE) throw IOException("File exceeds the maximum in-memory size")
+
                     val data = ByteArray(total.toInt())
                     var offset = 0
                     for (chunk in chunks) {
@@ -91,6 +101,7 @@ class MemoryStorage : VfsStorage {
                     node.data = data
                 }
             }
+
             chunks.clear()
             if (node.data.isNotEmpty()) chunks.add(node.data)
         }
@@ -126,16 +137,19 @@ class MemoryStorage : VfsStorage {
 
     override fun source(path: VfsPath): RawSource {
         val node = nodeAt(path) ?: throw FileNotFoundException("No such file or directory: $path")
+
         if (node !is FileNode) throw IOException("Not a regular file: $path")
+
         return ByteArraySource(node.data)
     }
 
     override fun sink(path: VfsPath, append: Boolean): RawSink {
         if (path.isRoot) throw IOException("Cannot write to the root directory: $path")
+
         val parent = parentDirectory(path) ?: throw IOException("Parent directory not found: $path")
+
         val name = path.name
-        val existing = parent.children[name]
-        val node = when (existing) {
+        val node = when (val existing = parent.children[name]) {
             null -> FileNode().also { parent.children[name] = it }
             is DirectoryNode -> throw IOException("Is a directory: $path")
             is FileNode -> existing
@@ -145,10 +159,11 @@ class MemoryStorage : VfsStorage {
 
     override fun mkdir(path: VfsPath) {
         if (path.isRoot) return
+
         var directory = root
         var current = VfsPath.Root
         for (segment in path.segments) {
-            current = current / segment
+            current /= segment
             val existing = directory.children[segment]
             directory = when (existing) {
                 null -> DirectoryNode().also { directory.children[segment] = it }
@@ -160,9 +175,13 @@ class MemoryStorage : VfsStorage {
 
     override fun delete(path: VfsPath) {
         if (path.isRoot) throw IOException("Cannot delete the root directory")
+
         val parent = parentDirectory(path) ?: return
+
         val node = parent.children[path.name] ?: return
+
         if (node is DirectoryNode && node.children.isNotEmpty()) throw IOException("Directory not empty: $path")
+
         parent.children.remove(path.name)
     }
 
@@ -171,15 +190,20 @@ class MemoryStorage : VfsStorage {
             if (nodeAt(source) != null) return
             throw FileNotFoundException("No such file or directory: $source")
         }
+
         if (source.isRoot || destination.isRoot) throw IOException("Cannot move the root directory")
 
         val node = nodeAt(source) ?: throw FileNotFoundException("No such file or directory: $source")
+
         if (node is DirectoryNode && source.isAncestorOf(destination)) throw IOException("Cannot move a directory into itself: $source")
 
         val sourceParent = parentDirectory(source) ?: throw FileNotFoundException("No such file or directory: $source")
+
         val destinationParent = parentDirectory(destination) ?: throw IOException("Destination parent directory not found: $destination")
+
         val destinationName = destination.name
         val existing = destinationParent.children[destinationName]
+
         if (existing != null && (node is DirectoryNode || existing is DirectoryNode)) throw IOException("Cannot replace directory: $destination")
 
         sourceParent.children.remove(source.name)

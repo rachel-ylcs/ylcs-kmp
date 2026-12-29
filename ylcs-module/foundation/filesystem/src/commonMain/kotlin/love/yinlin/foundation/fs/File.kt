@@ -19,6 +19,28 @@ abstract class File {
         operator fun invoke(uri: String): File = PlatformFileSystem.buildFile(uri)
         operator fun invoke(uri: String, vararg parts: String): File = PlatformFileSystem.buildFile(File(uri), *parts)
         operator fun invoke(parent: File, vararg parts: String): File = PlatformFileSystem.buildFile(parent, *parts)
+
+        @PublishedApi
+        internal suspend fun writeFileSink(raw: RawSink, block: suspend (Sink) -> Unit) {
+            PlatformFileSystem.manageFileSink(raw)
+
+            var failure: Throwable? = null
+
+            try {
+                raw.buffered().use {
+                    currentCoroutineContext().ensureActive()
+                    block(it)
+                    currentCoroutineContext().ensureActive()
+                }
+            }
+            catch (error: Throwable) {
+                failure = error
+                throw error
+            }
+            finally {
+                PlatformFileSystem.awaitFileSinkClosed(raw, failure)
+            }
+        }
     }
 
     @OptIn(CompatibleRachelApi::class)
@@ -78,9 +100,6 @@ abstract class File {
     abstract suspend fun rawSource(): RawSource
 
     abstract fun rawSourceSync(): RawSource
-
-    /** Opens a position-based reader when this file backend supports synchronous random access. */
-    open fun openPositionalReaderSync(): PositionalFileReader? = null
 
     @IOCoroutine
     abstract suspend fun rawSink(append: Boolean = false): RawSink
@@ -387,27 +406,5 @@ abstract class File {
             }
         }
         true
-    }
-}
-
-@PublishedApi
-internal suspend fun writeFileSink(raw: RawSink, block: suspend (Sink) -> Unit) {
-    PlatformFileSystem.manageFileSink(raw)
-
-    var failure: Throwable? = null
-
-    try {
-        raw.buffered().use {
-            currentCoroutineContext().ensureActive()
-            block(it)
-            currentCoroutineContext().ensureActive()
-        }
-    }
-    catch (error: Throwable) {
-        failure = error
-        throw error
-    }
-    finally {
-        PlatformFileSystem.awaitFileSinkClosed(raw, failure)
     }
 }

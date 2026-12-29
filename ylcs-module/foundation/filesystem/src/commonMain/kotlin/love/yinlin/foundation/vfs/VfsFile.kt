@@ -7,7 +7,7 @@ import kotlinx.io.files.FileMetadata
 import love.yinlin.foundation.fs.File
 
 /**
- * 虚拟文件系统中的文件，实现现有 [File] 抽象类。
+ * 虚拟文件系统中的文件，实现现有 [File] 抽象类
  */
 class VfsFile internal constructor(
     val fileSystem: VirtualFileSystem,

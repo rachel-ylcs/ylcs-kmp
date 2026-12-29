@@ -1,5 +1,4 @@
 @file:OptIn(ExperimentalForeignApi::class)
-
 package love.yinlin.foundation.fs
 
 import kotlinx.cinterop.*

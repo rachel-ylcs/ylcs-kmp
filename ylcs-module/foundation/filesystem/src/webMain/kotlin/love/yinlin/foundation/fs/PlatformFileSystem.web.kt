@@ -1,5 +1,4 @@
 @file:OptIn(ExperimentalWasmJsInterop::class)
-
 package love.yinlin.foundation.fs
 
 import kotlinx.io.RawSink
@@ -16,16 +15,13 @@ actual object PlatformFileSystem {
     private val isWin32 by lazy { webPlatformName().startsWith("win", true) }
     actual val PathSeparator: Char = '/'
     actual val LineSeparator: String = if (isWin32) "\r\n" else "\n"
+    internal actual fun buildFile(uri: String): File = WebFile.from(uri)
+    internal actual fun buildFile(parent: File, vararg parts: String): File = WebFile.from(([parent.path] + parts).filter { it.isNotEmpty() }.joinToString("/"))
     actual fun appPath(context: PlatformContext, appName: String): File = File("$PathSeparator$appName")
-    actual fun dataPath(context: PlatformContext, appName: String): File =
-        File("$PathSeparator$appName${PathSeparator}data")
-    actual fun cachePath(context: PlatformContext, appName: String): File =
-        File("$PathSeparator$appName${PathSeparator}cache${PathSeparator}temp")
+    actual fun dataPath(context: PlatformContext, appName: String): File = File("$PathSeparator$appName${PathSeparator}data")
+    actual fun cachePath(context: PlatformContext, appName: String): File = File("$PathSeparator$appName${PathSeparator}cache${PathSeparator}temp")
     actual fun getCurrentDirectory(): File? = null
     actual fun setCurrentDirectory(path: File): Boolean = false
-
-    actual fun buildFile(uri: String): File = WebFile.from(uri)
-    actual fun buildFile(parent: File, vararg parts: String): File = WebFile.from(([parent.path] + parts).filter { it.isNotEmpty() }.joinToString("/"))
 
     internal actual fun manageFileSink(sink: RawSink) {
         (sink as? WebFileSink)?.deferCommit()
@@ -36,8 +32,7 @@ actual object PlatformFileSystem {
 
         catchingError {
             Coroutines.wait {
-                if (failure == null) sink.commit()
-                else sink.abort()
+                if (failure == null) sink.commit() else sink.abort()
                 sink.awaitClosed()
             }
         }?.then { e ->
