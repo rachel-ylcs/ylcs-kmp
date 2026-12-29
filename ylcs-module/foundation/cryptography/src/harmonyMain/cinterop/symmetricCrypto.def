@@ -1,0 +1,4 @@
+headers = CryptoArchitectureKit/crypto_sym_cipher.h CryptoArchitectureKit/crypto_sym_key.h CryptoArchitectureKit/crypto_common.h
+headerFilter = CryptoArchitectureKit/crypto_sym_cipher.h CryptoArchitectureKit/crypto_sym_key.h CryptoArchitectureKit/crypto_common.h
+package = platform.harmony.symmetriccrypto
+linkerOpts = -lohcrypto

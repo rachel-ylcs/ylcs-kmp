@@ -58,6 +58,27 @@ class TestIncrementalCipher {
     }
 
     @Test
+    fun aesMatchesExistingCiphertextWithIndependentBatchedSessions() {
+        for (keySize in [16, 24, 32]) {
+            val key = ByteArray(keySize) { (it * 3).toByte() }
+            val reference = KotlinAes(key, AES.Padding.PKCS7)
+            val cipher = AES(key)
+            key.fill(0)
+            for (size in [0, 1, 15, 16, 17, 8191, 8192, 8193, 16399]) {
+                val plaintext = ByteArray(size) { (it * 19 + it / 31).toByte() }
+                val ciphertext = reference.encode(plaintext)
+                assertContentEquals(ciphertext, cipher.encode(plaintext))
+                assertContentEquals(plaintext, cipher.decode(ciphertext))
+                val output = Buffer()
+                transform(cipher.newEncryptor(output), plaintext, 8201)
+                assertContentEquals(ciphertext, output.readByteArray())
+                transform(cipher.newDecryptor(output), ciphertext, 8191)
+                assertContentEquals(plaintext, output.readByteArray())
+            }
+        }
+    }
+
+    @Test
     fun xChaCha20PreservesNoncePrefixAndIndependentOffsets() {
         val cipher = XChaCha20(ByteArray(32) { it.toByte() })
         val data = ByteArray(20000) { (it * 17).toByte() }

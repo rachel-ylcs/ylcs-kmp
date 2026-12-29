@@ -1,5 +1,7 @@
 package love.yinlin.foundation.cryptography
 
+import kotlinx.io.Buffer
+import kotlinx.io.readByteArray
 import love.yinlin.enums.enumForEach
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
@@ -64,6 +66,19 @@ class TestCipher {
             assertContentEquals(input, cipher.decode(nonce + ciphertext.copyOf(size)), "libsodium size=$size")
             assertContentEquals(input, cipher.decode(cipher.encode(input)), "round trip size=$size")
         }
+        val framedCiphertext = nonce + ciphertext
+        for (chunkSize in [1, 7, 63, 64, 65]) {
+            val output = Buffer()
+            cipher.newDecryptor(output).use { session ->
+                for (start in framedCiphertext.indices step chunkSize) {
+                    session.update(framedCiphertext, start, minOf(start + chunkSize, framedCiphertext.size))
+                }
+                session.finish()
+            }
+            assertContentEquals(plaintext, output.readByteArray(), "libsodium chunk=$chunkSize")
+        }
+        val packet = nonce + ciphertext.copyOf(8193)
+        assertContentEquals(plaintext, cipher.decode(packet).copyOf(plaintext.size))
         assertFailsWith<IllegalArgumentException> { cipher.decode(ByteArray(23)) }
     }
 }
