@@ -26,9 +26,11 @@ internal class ZipReader(private val input: ArchiveInput) : ArchiveReader {
     init {
         zipCheck(input.size >= 22, "Missing ZIP end record")
         val size = minOf(input.size, 65557L).toInt()
-        val tail = read(input.size - size, size)
-        val end = (size - 22 downTo 0).firstOrNull {
-            tail.zipInt(it) == ZIP_END && tail.zipShort(it + 20) == size - it - 22
+        val tail = if (input is ByteArrayArchiveInput) ByteArrayIO(input.bytes)
+        else read(input.size - size, size)
+        val tailOffset = input.size - tail.size
+        val end = (tail.size - 22 downTo tail.size - size).firstOrNull {
+            tail.zipInt(it) == ZIP_END && tail.zipShort(it + 20) == tail.size - it - 22
         } ?: throw ArchiveException("Missing ZIP end record")
         val count = tail.zipShort(end + 10)
         val directorySize = tail.zipLong(end + 12)
@@ -36,18 +38,24 @@ internal class ZipReader(private val input: ArchiveInput) : ArchiveReader {
         zipCheck(tail.zipShort(end + 4) == 0 && tail.zipShort(end + 6) == 0 &&
             tail.zipShort(end + 8) == count, "Multi-volume ZIP is unsupported")
         zipCheck(count != 65535 && directorySize != ZIP_UINT_MAX && directory != ZIP_UINT_MAX, "ZIP64 is unsupported")
-        zipCheck(directory + directorySize == input.size - size + end, "Invalid ZIP central directory bounds")
-        val cursor = ArchiveReadCursor(input, directory)
-        records = List(count) { readRecord(cursor, directory + directorySize) }
-        zipCheck(cursor.position == directory + directorySize, "Invalid ZIP central directory size")
+        zipCheck(directory + directorySize == tailOffset + end, "Invalid ZIP central directory bounds")
+        val cursor = when {
+            input is ByteArrayArchiveInput -> ArchiveReadCursor(input, directory)
+            directory < tailOffset -> ArchiveReadCursor(ZipDirectoryInput(input, directory, directory + directorySize, tailOffset, tail.bytes), directory)
+            else -> ArchiveReadCursor(ByteArrayArchiveInput(tail.bytes), directory - tailOffset)
+        }
+        val centralEnd = cursor.position + directorySize
+        val header = ByteArrayIO(46)
+        records = List(count) { readRecord(cursor, centralEnd, header) }
+        zipCheck(cursor.position == centralEnd, "Invalid ZIP central directory size")
         entries = records.map { it.entry }
     }
 
     private fun read(offset: Long, size: Int): ByteArrayIO = ByteArrayIO(ArchiveReadCursor(input, offset).readExact(size))
 
-    private fun readRecord(cursor: ArchiveReadCursor, end: Long): Record {
+    private fun readRecord(cursor: ArchiveReadCursor, end: Long, header: ByteArrayIO): Record {
         zipCheck(end - cursor.position >= 46, "Truncated ZIP central directory entry")
-        val header = ByteArrayIO(cursor.readExact(46))
+        cursor.readExact(header.bytes)
         zipCheck(header.zipInt(0) == ZIP_CENTRAL && header.zipShort(34) == 0, "Invalid ZIP central directory entry")
         val flags = header.zipShort(8)
         val method = header.zipShort(10)

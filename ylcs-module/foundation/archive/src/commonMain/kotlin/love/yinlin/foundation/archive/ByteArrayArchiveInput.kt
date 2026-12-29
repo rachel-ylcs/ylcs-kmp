@@ -1,7 +1,7 @@
 package love.yinlin.foundation.archive
 
 /** 借用 [bytes]，读取期间调用方需要保持内容稳定。 */
-class ByteArrayArchiveInput(private val bytes: ByteArray) : ArchiveInput {
+class ByteArrayArchiveInput(internal val bytes: ByteArray) : ArchiveInput {
     override val size: Long get() = bytes.size.toLong()
 
     override fun readAt(position: Long, destination: ByteArray, start: Int, end: Int): Int {

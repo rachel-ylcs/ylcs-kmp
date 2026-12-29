@@ -61,4 +61,20 @@ class TestZipInterop {
             assertNull(it.nextEntry)
         }
     }
+
+    @Test
+    fun readsDirectoryBeforeMaximumLengthArchiveComment() {
+        val output = ByteArrayOutputStream()
+        val content = ByteArray(80_000) { (it % 31).toByte() }
+        ZipOutputStream(output).use {
+            it.setComment("x".repeat(65_535))
+            it.putNextEntry(ZipEntry("data"))
+            it.write(content)
+            it.closeEntry()
+        }
+        Zip().openReader(ByteArrayArchiveInput(output.toByteArray())).use { reader ->
+            assertEquals("data", reader.entries.single().path)
+            assertContentEquals(content, reader.openEntry(0).use { it.readByteArray() })
+        }
+    }
 }

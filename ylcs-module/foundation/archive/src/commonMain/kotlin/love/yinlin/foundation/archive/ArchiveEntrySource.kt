@@ -8,7 +8,6 @@ internal class ArchiveEntrySource(
     size: Long,
     private val consumed: (Int) -> Unit = {},
 ) : RawSource {
-    private val bytes = ByteArray(8192)
     private var remaining = size
     private var closed = false
 
@@ -17,11 +16,10 @@ internal class ArchiveEntrySource(
         require(byteCount >= 0)
         if (byteCount == 0L) return 0
         if (remaining == 0L) return -1
-        val count = cursor.read(bytes, 0, minOf(remaining, byteCount, bytes.size.toLong()).toInt())
+        val count = cursor.read(sink, minOf(remaining, byteCount))
         if (count <= 0) throw ArchiveException("Truncated archive entry at byte ${cursor.position}")
         remaining -= count
         consumed(count)
-        sink.write(bytes, 0, count)
         return count.toLong()
     }
 

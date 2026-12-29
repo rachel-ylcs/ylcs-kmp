@@ -1,14 +1,31 @@
 package love.yinlin.foundation.archive
 
 import kotlinx.io.Buffer
+import kotlinx.io.buffered
 import kotlinx.io.readByteArray
 import love.yinlin.foundation.archive.tar.Tar
 import love.yinlin.foundation.archive.zip.Zip
+import love.yinlin.foundation.archive.zip.ZIP_DEFLATE
+import love.yinlin.foundation.archive.zip.ZipEntrySource
+import love.yinlin.foundation.checksum.CRC32
+import love.yinlin.foundation.compression.Deflate
 import kotlin.test.*
 import kotlin.time.Instant
 
 class TestArchive {
     private val formats: List<ArchiveFormat> = [Zip(), Tar()]
+
+    @Test
+    fun deflateEntryValidatesCrcAfterDrainingItsSegments() {
+        val data = ByteArray(70_000) { (it % 19).toByte() }
+        val compressed = Deflate().compress(data)
+        val cursor = ArchiveReadCursor(ByteArrayArchiveInput(compressed))
+        val incorrectCrc = CRC32().update(data, 0, data.size).value xor 1
+        ZipEntrySource(cursor, compressed.size.toLong(), data.size.toLong(), incorrectCrc, ZIP_DEFLATE).buffered().use {
+            assertContentEquals(data, it.readByteArray(data.size))
+            assertFailsWith<ArchiveException> { it.exhausted() }
+        }
+    }
 
     @Test
     fun catalogAndSelectedReadingKeepDuplicateEntries() {
@@ -47,6 +64,19 @@ class TestArchive {
             format.openWriter(output).use { it.finish() }
             val archive = output.readByteArray()
             assertFailsWith<ArchiveException> { format.openReader(ByteArrayArchiveInput(archive.copyOf(archive.size - 1))) }
+        }
+    }
+
+    @Test
+    fun tarWriterRejectsSurplusBytesWithoutConsumingThem() {
+        val bytes: ByteArray = [1, 2, 3]
+        val content = Buffer().apply { write(bytes) }
+        Tar().openWriter(Buffer()).use { writer ->
+            assertFailsWith<ArchiveException> {
+                writer.writeEntry(ArchiveEntry("extra", ArchiveEntry.Kind.FILE, 2), content)
+            }
+            assertContentEquals([3], content.readByteArray())
+            assertFailsWith<IllegalStateException> { writer.finish() }
         }
     }
 

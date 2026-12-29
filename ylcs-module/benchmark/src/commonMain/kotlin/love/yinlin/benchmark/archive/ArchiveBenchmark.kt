@@ -3,6 +3,7 @@ package love.yinlin.benchmark.archive
 import kotlinx.benchmark.*
 import kotlinx.io.Buffer
 import kotlinx.io.readByteArray
+import kotlin.random.Random
 import love.yinlin.foundation.archive.*
 import love.yinlin.foundation.archive.tar.Tar
 import love.yinlin.foundation.archive.zip.Zip
@@ -14,14 +15,20 @@ open class ArchiveBenchmark {
     @Param("Zip", "Tar")
     var formatName: String = "Zip"
 
+    @Param("Text", "Random")
+    var payload: String = "Text"
+
     private var format: ArchiveFormat = Zip()
     private var archived: ByteArray = []
-    private val content = ByteArray(32768) { (it / 29 % 71).toByte() }
+    private var content: ByteArray = []
 
     @Setup
     open fun prepare() {
         format = if (formatName == "Tar") Tar() else Zip()
+        content = if (payload == "Random") Random(1952).nextBytes(32768)
+        else ByteArray(32768) { (it / 29 % 71).toByte() }
         archived = createArchive()
+        check(readSelectedEntry().contentEquals(content))
     }
 
     @Benchmark
