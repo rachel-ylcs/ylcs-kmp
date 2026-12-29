@@ -3,7 +3,7 @@ package love.yinlin.foundation.text.semver
 import love.yinlin.exception.catchingNull
 
 /**
- * SemVer 2.0 解析、比较与版本范围求值入口。
+ * SemVer 2.0 解析、比较与版本范围求值入口
  */
 object SemVer {
     fun parse(source: String): Version = SemVerParser.parseVersion(source)

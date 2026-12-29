@@ -1,8 +1,10 @@
 package love.yinlin.foundation.text.fts
 
-/** 稀疏多路并集只推进当前最小文档，不先计算完整结果。 */
+/** 稀疏多路并集只推进当前最小文档，不先计算完整结果 */
 internal class UnionCursor(postings: List<PostingList>) : DocumentCursor {
-    private val heap = postings.map { it.cursor().also { cursor -> cursor.next() } }.toTypedArray()
+    private val heap = postings.map {
+        it.cursor().also { cursor -> cursor.next() }
+    }.toTypedArray()
     private var count = heap.size
     override val estimate: Int = minOf(postings.sumOf { it.size.toLong() }, postings.maxOf { it.last }.toLong() + 1).toInt()
     override var current: Int = -1

@@ -1,6 +1,5 @@
 package love.yinlin.foundation.text.fts
 
-/** 当前文档单调递增；advanceTo 返回不小于 target 的第一个文档。 */
 internal interface DocumentCursor {
     val estimate: Int
     val current: Int
@@ -33,7 +32,7 @@ internal interface DocumentCursor {
             if (last < 0) return EmptyCursor
             val words = (last ushr 5) + 1
             val frequency = postings.sumOf { it.size.toLong() }
-            // 稠密、宽并集逐 word OR，比给每个文档做一次堆调整更便宜。
+
             if (limit > 32 && postings.size >= 4 && frequency >= words.toLong() * 2) {
                 val bits = IntArray(words)
                 for (posting in postings) {

@@ -14,19 +14,23 @@ internal object SemVerParser {
     fun parseVersion(source: String): Version {
         val scanner = SemVerScanner(source)
         if (scanner.eof()) scanner.fail("Version must not be empty")
+
         val major = scanner.readVersionNumber()
         scanner.expect('.')
         val minor = scanner.readVersionNumber()
         scanner.expect('.')
         val patch = scanner.readVersionNumber()
+
         val prerelease = if (!scanner.eof() && scanner.current() == '-') {
             scanner.advance()
             readIdentifierList(scanner, true)
         } else []
+
         val build = if (!scanner.eof() && scanner.current() == '+') {
             scanner.advance()
             readIdentifierList(scanner, false)
         } else []
+
         if (!scanner.eof()) scanner.fail("Unexpected character '${scanner.current()}'")
         return Version(major, minor, patch, prerelease, build)
     }
@@ -40,7 +44,7 @@ internal object SemVerParser {
     }
 
     private fun readIdentifierList(scanner: SemVerScanner, prerelease: Boolean): List<String> {
-        val identifiers = ArrayList<String>()
+        val identifiers: MutableList<String> = []
         while (true) {
             identifiers += scanner.readIdentifier(prerelease)
             if (!scanner.eof() && scanner.current() == '.') {
@@ -64,20 +68,24 @@ internal object SemVerParser {
         if (!scanner.eof() && scanner.current() == '.') {
             scanner.advance()
             if (scanner.eof()) scanner.fail("Expected a version component")
+
             val minorComponent = if (wildcardSeen) {
                 scanner.readWildcardOnlyComponent()
                 null
             } else scanner.readPartialComponent()
+
             minor = minorComponent
             if (minorComponent == null) wildcardSeen = true
 
             if (!scanner.eof() && scanner.current() == '.') {
                 scanner.advance()
                 if (scanner.eof()) scanner.fail("Expected a version component")
+
                 val patchComponent = if (wildcardSeen) {
                     scanner.readWildcardOnlyComponent()
                     null
                 } else scanner.readPartialComponent()
+
                 patch = patchComponent
                 if (patchComponent == null) wildcardSeen = true
                 if (!scanner.eof() && scanner.current() == '.') scanner.fail("Version must not have more than three components")
@@ -85,24 +93,28 @@ internal object SemVerParser {
         }
 
         val coreComplete = major != null && minor != null && patch != null
+
         val prerelease = if (!scanner.eof() && scanner.current() == '-') {
             if (!coreComplete) scanner.fail("Prerelease requires major, minor and patch components")
             scanner.advance()
             readIdentifierList(scanner, true)
         } else []
+
         if (!scanner.eof() && scanner.current() == '+') {
             if (!coreComplete) scanner.fail("Build metadata requires major, minor and patch components")
             scanner.advance()
             readIdentifierList(scanner, false)
         }
+
         if (!scanner.eof()) scanner.fail("Unexpected character '${scanner.current()}'")
         return PartialVersion(major, minor, patch, prerelease)
     }
 
     private fun splitAlternatives(source: String): List<RangeClause> {
-        val clauses = ArrayList<RangeClause>()
+        val clauses: MutableList<RangeClause> = []
         var start = 0
         var index = 0
+
         while (index < source.length) {
             if (source[index] == '|') {
                 if (index + 1 >= source.length || source[index + 1] != '|') throw SemVerParseException("Single '|' is not a range separator", index)
@@ -111,6 +123,7 @@ internal object SemVerParser {
                 start = index
             } else index++
         }
+
         clauses += trimClause(source, start, source.length, source.length)
         return clauses
     }
@@ -125,9 +138,10 @@ internal object SemVerParser {
     }
 
     private fun tokenizeClause(clause: RangeClause): List<RangeToken> {
-        val tokens = ArrayList<RangeToken>()
+        val tokens: MutableList<RangeToken> = []
         val text = clause.text
         var index = 0
+
         while (index < text.length) {
             while (index < text.length && text[index].isWhitespace()) index++
             if (index >= text.length) break
@@ -135,6 +149,7 @@ internal object SemVerParser {
             while (index < text.length && !text[index].isWhitespace()) index++
             tokens += RangeToken(text.substring(start, index), clause.offset + start)
         }
+
         return tokens
     }
 
@@ -150,7 +165,7 @@ internal object SemVerParser {
             return hyphenRange(lower, upper, raw[2].offset)
         }
 
-        val comparators = ArrayList<VersionComparator>()
+        val comparators: MutableList<VersionComparator> = []
         for (token in mergeOperators(raw)) comparators += parseComparatorToken(token)
         return comparators
     }
@@ -175,6 +190,7 @@ internal object SemVerParser {
         val text = token.text
         val operator: RangeOperator
         val prefixLength: Int
+
         when {
             text.startsWith(">=") -> {
                 operator = RangeOperator.GreaterOrEqual
@@ -213,6 +229,7 @@ internal object SemVerParser {
                 prefixLength = 0
             }
         }
+
         val rest = text.substring(prefixLength)
         if (rest.isEmpty()) throw SemVerParseException("Expected a version after range operator", token.offset + prefixLength)
         val offset = token.offset + prefixLength

@@ -1,6 +1,6 @@
 package love.yinlin.foundation.text.fts
 
-/** 两个 Int 编码 gram，避免 HashMap<Long, ...> 的装箱和 JS 的 Long 运算。high 的低两位保存长度。 */
+/** 两个 Int 编码 gram */
 internal class GramTable(val high: IntArray, val low: IntArray, val values: Array<PostingList?>) {
     companion {
         internal fun hash(high: Int, low: Int): Int {

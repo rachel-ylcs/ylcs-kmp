@@ -1,9 +1,9 @@
 package love.yinlin.foundation.text.diff
 
 /**
- * 文本差异计算入口。
+ * 文本差异计算入口
  *
- * 行级差异使用稳定的 Myers 最短编辑脚本；变更区块内可继续计算字符级差异。
+ * 行级差异使用稳定的 Myers 最短编辑脚本；变更区块内可继续计算字符级差异
  */
 class Diff(val configuration: DiffConfiguration = DiffConfiguration()) {
     fun compare(old: String, new: String): DiffResult = DiffEngine.compare(
@@ -14,8 +14,13 @@ class Diff(val configuration: DiffConfiguration = DiffConfiguration()) {
         configuration,
     )
 
-    fun compare(oldLines: List<String>, newLines: List<String>): DiffResult =
-        DiffEngine.compare(oldLines, newLines, false, false, configuration)
+    fun compare(oldLines: List<String>, newLines: List<String>): DiffResult = DiffEngine.compare(
+        oldLines = oldLines,
+        newLines = newLines,
+        oldEndsWithNewline = false,
+        newEndsWithNewline = false,
+        configuration = configuration
+    )
 
     fun characterDiff(old: String, new: String): CharacterDiff = DiffEngine.diffCharacters(old, new, configuration.maxCharWork)
 
@@ -32,9 +37,10 @@ private fun String.endsWithLineBreak(): Boolean = endsWith('\n') || endsWith('\r
 
 private fun splitLines(text: String): List<String> {
     if (text.isEmpty()) return []
-    val lines = ArrayList<String>()
+    val lines: MutableList<String> = []
     var start = 0
     var index = 0
+
     while (index < text.length) {
         val c = text[index]
         if (c == '\r' || c == '\n') {
@@ -44,6 +50,7 @@ private fun splitLines(text: String): List<String> {
         }
         index++
     }
+
     if (start < text.length) lines += text.substring(start)
     return lines
 }

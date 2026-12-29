@@ -19,6 +19,7 @@ internal class PostingBuilder {
         if (size == 0) return PostingList([], 0, false, -1)
         val last = values[size - 1]
         val words = (last ushr 5) + 1
+
         if (size > 8 && size.toLong() >= words.toLong() * 2) {
             val bits = IntArray(words)
             for (index in 0 ..< size) {
@@ -27,6 +28,7 @@ internal class PostingBuilder {
             }
             return PostingList(bits, size, true, last)
         }
+
         return PostingList(values.copyOf(size), size, false, last)
     }
 }

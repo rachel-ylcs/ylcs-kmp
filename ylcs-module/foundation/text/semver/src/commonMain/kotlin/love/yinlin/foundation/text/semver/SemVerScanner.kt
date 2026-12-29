@@ -1,13 +1,7 @@
 package love.yinlin.foundation.text.semver
 
-internal fun Char.isAsciiDigit(): Boolean = this in '0' .. '9'
-
-internal fun Char.isAsciiLetter(): Boolean = this in 'A' .. 'Z' || this in 'a' .. 'z'
-
-internal fun Char.isAsciiLetterOrDigit(): Boolean = isAsciiDigit() || isAsciiLetter()
-
 /**
- * SemVer 版本与范围扫描器，错误位置会加上 [baseOffset] 映射回原始输入偏移。
+ * SemVer 版本与范围扫描器，错误位置会加上 [baseOffset] 映射回原始输入偏移
  */
 internal class SemVerScanner(private val source: String, private val baseOffset: Int = 0) {
     var index: Int = 0
@@ -30,9 +24,9 @@ internal class SemVerScanner(private val source: String, private val baseOffset:
 
     fun readVersionNumber(): Int {
         val start = index
-        if (eof() || !source[index].isAsciiDigit()) fail("Expected a numeric component")
+        if (eof() || !source[index].isDigit()) fail("Expected a numeric component")
         var value = 0
-        while (!eof() && source[index].isAsciiDigit()) {
+        while (!eof() && source[index].isDigit()) {
             val digit = source[index] - '0'
             if (value > (Int.MAX_VALUE - digit) / 10) fail("Numeric component is too large", start)
             value = value * 10 + digit
@@ -63,12 +57,12 @@ internal class SemVerScanner(private val source: String, private val baseOffset:
         val start = index
         while (!eof()) {
             val c = source[index]
-            if (c.isAsciiLetterOrDigit() || c == '-') index++
+            if (c.isLetterOrDigit() || c == '-') index++
             else break
         }
         if (index == start) fail(if (prerelease) "Expected a prerelease identifier" else "Expected a build identifier")
         val identifier = source.substring(start, index)
-        if (prerelease && identifier.length > 1 && identifier[0] == '0' && identifier.all { it.isAsciiDigit() }) fail("Numeric prerelease identifiers must not have leading zeros", start)
+        if (prerelease && identifier.length > 1 && identifier[0] == '0' && identifier.all(Char::isDigit)) fail("Numeric prerelease identifiers must not have leading zeros", start)
         return identifier
     }
 }

@@ -1,6 +1,6 @@
 package love.yinlin.foundation.text.fts
 
-/** 单一词形直接复用总倒排表；只有出现第二种原始大小写时才建立变体字典。 */
+/** 单一词形直接复用总倒排表；只有出现第二种原始大小写时才建立变体字典 */
 internal class IndexedTerm(
     val text: String,
     val original: String,

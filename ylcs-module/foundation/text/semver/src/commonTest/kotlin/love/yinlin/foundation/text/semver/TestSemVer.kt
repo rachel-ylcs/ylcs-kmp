@@ -264,7 +264,7 @@ class TestSemVer {
         val errors = ["1.2.3 | 2.0.0", ">= 1.2.3 ||", "|| ^1.0.0", "1.2.3 -", "1.2.3 - 2.0.0 extra", "1.2.3 - 2.0.0 - 3.0.0", ">=1.2.3 <", "^", "~", "1..2", "x.1.0", "1.x.2", "1.2.3 - 2.3.4 || -", ">=1.2.3-alpha..1"]
         for (source in errors) assertFailsWith<SemVerParseException>("Expected failure for '$source'") { SemVer.parseRange(source) }
         assertNull(SemVer.tryParseRange("not a range"))
-        assertTrue(SemVer.parseRange("   ").equals(VersionRange.All))
+        assertEquals(SemVer.parseRange("   "), VersionRange.All)
 
         val offset = assertFailsWith<SemVerParseException> { SemVer.parseRange("^1.2.3 || >=1.02.0") }
         assertEquals(14, offset.offset)
@@ -278,7 +278,7 @@ class TestSemVer {
         assertFalse(range.test(SemVer.parse("0.9.9")))
         assertEquals(">=1.0.0", range.toString())
         assertEquals(">=1.0.0", comparator.toString())
-        assertTrue(comparator.hasPrerelease == false)
+        assertTrue(!comparator.hasPrerelease)
         assertFailsWith<IllegalArgumentException> { VersionRange([]) }
         assertEquals(VersionRange.parse(">=1.0.0"), range)
         assertNull(VersionRange.tryParse("bad"))

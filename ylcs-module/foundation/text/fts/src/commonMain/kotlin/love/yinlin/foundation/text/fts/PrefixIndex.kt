@@ -1,8 +1,9 @@
 package love.yinlin.foundation.text.fts
 
 /**
- * 每 32 个词项聚合一块，再构建区间树。宽前缀只合并 O(log(词典大小)) 个块和至多 62 个边界词项，
- * 不再为一次查询展开成千上万个词项。按需构建一次，读取期间没有可变缓存。
+ * 每 32 个词项聚合一块，再构建区间树。宽前缀只合并 O(log(词典大小)) 个块和至多 62 个边界词项
+ *
+ * 不再为一次查询展开成千上万个词项。按需构建一次，读取期间没有可变缓存
  */
 internal class PrefixIndex(private val terms: Array<IndexedTerm>) {
     private val blockSize = 32
@@ -16,10 +17,12 @@ internal class PrefixIndex(private val terms: Array<IndexedTerm>) {
         base = power
         nodes = arrayOfNulls(base * 2)
         val work = arrayOfNulls<PostingList>(blockSize)
+
         for (block in 0 ..< blocks) {
             var count = minOf(blockSize, terms.size - block * blockSize)
             for (index in 0 ..< count) work[index] = terms[block * blockSize + index].postings
-            // 平衡合并，避免一个块反复复制逐渐增大的中间集合。
+
+            // 平衡合并，避免一个块反复复制逐渐增大的中间集合
             while (count > 1) {
                 var output = 0
                 var input = 0
@@ -31,6 +34,7 @@ internal class PrefixIndex(private val terms: Array<IndexedTerm>) {
             }
             nodes[base + block] = work[0]
         }
+
         for (node in base - 1 downTo 1) {
             val left = nodes[node * 2]
             val right = nodes[node * 2 + 1]
@@ -62,6 +66,7 @@ internal class PrefixIndex(private val terms: Array<IndexedTerm>) {
             }
             for (index in lastBlock * blockSize ..< end) lists.addPosting(terms[index].postings)
         }
+
         return DocumentCursor.union(lists, limit)
     }
 }

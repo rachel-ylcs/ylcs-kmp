@@ -2,7 +2,7 @@ package love.yinlin.foundation.text.fts
 
 import kotlin.math.abs
 
-/** 带状 Levenshtein 动态规划：每行最多 2 * distance + 1 个单元，供 Trie 和大小写核验共用。 */
+/** 带状 Levenshtein 动态规划：每行最多 2 * distance + 1 个单元，供 Trie 和大小写核验共用 */
 internal class EditDistance(
     private val query: String,
     private val distance: Int

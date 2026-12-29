@@ -1,10 +1,11 @@
 package love.yinlin.foundation.text.diff
 
 /**
- * 连续的行级变更区块。
+ * 连续的行级变更区块
  *
- * [oldStart] 与 [newStart] 为对应文本中的 0 起始行索引；对 [DiffBlockType.Insert]，
- * [oldStart] 表示插入点。删除与插入相邻时合并为 [DiffBlockType.Replace]。
+ * [oldStart] 与 [newStart] 为对应文本中的 0 起始行索引；对 [DiffBlockType.Insert]
+ *
+ * [oldStart] 表示插入点。删除与插入相邻时合并为 [DiffBlockType.Replace]
  */
 data class DiffBlock(
     val type: DiffBlockType,

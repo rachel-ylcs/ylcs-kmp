@@ -8,6 +8,7 @@ internal class NGramIndex(fields: IndexedFields<*>, interner: PostingInterner) {
 
     init {
         val builder = GramTableBuilder()
+
         for (document in 0 ..< fields.starts.size - 1) {
             for (field in fields.starts[document] ..< fields.starts[document + 1]) {
                 var first = -1
@@ -22,6 +23,7 @@ internal class NGramIndex(fields: IndexedFields<*>, interner: PostingInterner) {
                 }
             }
         }
+
         table = builder.freeze(interner)
     }
 
@@ -30,10 +32,11 @@ internal class NGramIndex(fields: IndexedFields<*>, interner: PostingInterner) {
         if (text.length == 2) return table.get(2, text[0] pack text[1])?.cursor() ?: EmptyCursor
         if (text.length == 3) return table.get((text[0].code shl 2) or 3, text[1] pack text[2])?.cursor() ?: EmptyCursor
 
-        // 原字段还会核验，因此只需保留最多六个最有区分力的 gram，不为长查询构建 HashSet 或长排序表。
+        // 原字段还会核验，因此只需保留最多六个最有区分力的 gram，不为长查询构建 HashSet 或长排序表
         val selected = ArrayList<PostingList>(6)
         var first = text[0].code
         var second = text[1].code
+
         for (index in 2 ..< text.length) {
             val current = text[index].code
             val posting = table.get((first shl 2) or 3, (second shl 16) or current) ?: return EmptyCursor
@@ -51,6 +54,7 @@ internal class NGramIndex(fields: IndexedFields<*>, interner: PostingInterner) {
             first = second
             second = current
         }
+
         return DocumentCursor.intersect(selected)
     }
 }

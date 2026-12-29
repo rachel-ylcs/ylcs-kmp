@@ -61,8 +61,10 @@ class FullTextSearch<T>(
     private fun search(text: String, mode: SearchMode, ignoreCase: Boolean, distance: Int, limit: Int): List<T> {
         require(limit >= 0) { "limit must be non-negative" }
         require(distance >= 0) { "maxEditDistance must be non-negative" }
+
         if (limit == 0 || items.isEmpty()) return []
         if (text.isEmpty()) return items.take(limit)
+
         return when (mode) {
             SearchMode.Exact -> {
                 if (text.length < fields.minNonEmptyLength || text.length > fields.maxLength) []
@@ -72,7 +74,7 @@ class FullTextSearch<T>(
                 if (text.length > fields.maxLength) return []
                 val folded = SearchTokenizer.foldCase(text)
                 val candidates = grams.candidates(folded)
-                // 单个 gram 已证明存在于同一字段，忽略大小写的短查询无需再扫描字段。
+                // 单个 gram 已证明存在于同一字段，忽略大小写的短查询无需再扫描字段
                 if (ignoreCase && text.length <= 3) collect(candidates, limit)
                 else {
                     collectMatching(candidates, limit) { document ->
@@ -87,6 +89,7 @@ class FullTextSearch<T>(
     // 每个字段单独执行 containsMatchIn；Regex 的编译及大小写选项由调用者控制
     fun search(regex: Regex, limit: Int = Int.MAX_VALUE): List<T> {
         require(limit >= 0) { "limit must be non-negative" }
+
         if (limit == 0) return []
         val result: MutableList<T> = []
         for (document in items.indices) {
@@ -107,7 +110,8 @@ class FullTextSearch<T>(
     private inline fun collectMatching(documents: DocumentCursor, limit: Int, matches: (Int) -> Boolean): List<T> {
         if (documents.estimate == 0) return []
         val result = ArrayList<T>(minOf(documents.estimate, limit))
-        // 单表是最常见路径：直接枚举局部数组/位图，不对每个命中维护游标对象状态。
+
+        // 单表是最常见路径：直接枚举局部数组/位图，不对每个命中维护游标对象状态
         if (documents is PostingCursor && documents.current < 0) {
             val posting = documents.posting
             if (posting.bitmap) {
@@ -134,6 +138,7 @@ class FullTextSearch<T>(
             return result
         }
         var document = documents.next()
+
         while (document != DocumentCursor.END_DOCUMENT) {
             if (matches(document)) {
                 result.add(items[document])
