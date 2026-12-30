@@ -12,11 +12,11 @@ class TestCompressionFormats {
             val data = ByteArray(96) { 13 }
             data[37 + length] = 29
             val io = ByteArrayIO(data)
-            assertEquals(length, lzMatchLength(io, 0, 37, data.size))
-            assertEquals(length, lzMatchLength(io, 0, 37, 37 + length))
+            assertEquals(length, LZ4.matchLength(io, 0, 37, data.size))
+            assertEquals(length, LZ4.matchLength(io, 0, 37, 37 + length))
         }
         val repeated = ByteArray(41) { (it % 2).toByte() }
-        assertEquals(39, lzMatchLength(ByteArrayIO(repeated), 0, 2, repeated.size))
+        assertEquals(39, LZ4.matchLength(ByteArrayIO(repeated), 0, 2, repeated.size))
     }
 
     @Test
@@ -104,21 +104,21 @@ class TestCompressionFormats {
         val members = encoded + Gzip().compress([]) + Gzip().compress(source)
         assertDecoded(Gzip(), members, source + source)
         val badHeader = encoded.copyOf().apply { this[prefix.size] = (this[prefix.size].toInt() xor 1).toByte() }
-        val error = assertFailsWith<CompressionChecksumMismatchException> { Gzip().decompress(badHeader) }
+        val error = assertFailsWith<CompressionException.ChecksumMismatch> { Gzip().decompress(badHeader) }
         assertEquals(prefix.size, error.offset)
-        assertFailsWith<CompressionChecksumMismatchException> { Gzip().decompressPlaceable(badHeader, ByteArray(source.size)) }
+        assertFailsWith<CompressionException.ChecksumMismatch> { Gzip().decompressPlaceable(badHeader, ByteArray(source.size)) }
     }
 
     @Test
     fun gzipLimitsCoverAllMembersAndHistoryCannotCrossMembers() {
         val source = ByteArray(20) { 1 }
         val members = Gzip().compress(source) + Gzip().compress(source)
-        assertFailsWith<CompressionOutputLimitExceededException> { Gzip(32).decompress(members) }
-        assertFailsWith<CompressionOutputLimitExceededException> { Gzip(32).decompressPlaceable(members, ByteArray(64)) }
+        assertFailsWith<CompressionException.OutputLimitExceeded> { Gzip(32).decompress(members) }
+        assertFailsWith<CompressionException.OutputLimitExceeded> { Gzip(32).decompressPlaceable(members, ByteArray(64)) }
         val first = Gzip().compress([0x61])
         // 030200 是没有前置字面量却引用距离 1 的 fixed Deflate 块。
         val invalidSecond = first.copyOfRange(0, 10) + compressionHex("030200") + ByteArray(8)
-        assertFailsWith<CompressionInvalidDataException> { Gzip().decompress(first + invalidSecond) }
-        assertFailsWith<CompressionInvalidDataException> { Gzip().decompressPlaceable(first + invalidSecond, ByteArray(16), 3) }
+        assertFailsWith<CompressionException.InvalidData> { Gzip().decompress(first + invalidSecond) }
+        assertFailsWith<CompressionException.InvalidData> { Gzip().decompressPlaceable(first + invalidSecond, ByteArray(16), 3) }
     }
 }

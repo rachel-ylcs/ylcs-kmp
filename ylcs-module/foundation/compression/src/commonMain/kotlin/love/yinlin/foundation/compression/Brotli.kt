@@ -1,9 +1,9 @@
 package love.yinlin.foundation.compression
 
 /**
- * Brotli RFC 7932 编解码。
+ * Brotli RFC 7932 编解码
  *
- * 解码支持标准 Brotli 流（含静态字典与上下文建模）。通用编码器写入非压缩元块。
+ * 解码支持标准 Brotli 流（含静态字典与上下文建模）。通用编码器写入非压缩元块
  */
 class Brotli(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_LIMIT) : CompressionCodec {
     private companion object {
@@ -42,17 +42,22 @@ class Brotli(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSI
         return CompressionCodec.compressedBound(sourceSize, 8L + chunks * 3L)
     }
 
-    override fun compress(data: ByteArray): ByteArray =
-        compressPlatformBytes(data, maxCompressedSize(data.size), PlatformCompressionFormat.Brotli) { encode(data, it) }
+    override fun compress(data: ByteArray): ByteArray = compressPlatformBytes(data, maxCompressedSize(data.size), PlatformCompressionFormat.Brotli) { encode(data, it) }
 
     override fun compressPlaceable(src: ByteArray, dst: ByteArray, dstOffset: Int): Int = CompressionOutput.writeInto(src, dst, dstOffset) { output ->
-        output.compressPlatform(src, PlatformCompressionFormat.Brotli, { maxCompressedSize(src.size) }) { encode(src, it) }
+        output.compressPlatform(
+            source = src,
+            format = PlatformCompressionFormat.Brotli,
+            bound = { maxCompressedSize(src.size) },
+            fallback = { encode(src, it) }
+        )
     }
 
     private fun encode(src: ByteArray, output: CompressionOutput) {
         val writer = BitWriter(output)
         writer.writeBits(0, 1) // window bits = 16
         var position = 0
+
         while (position < src.size) {
             val length = minOf(META_BLOCK_MAX, src.size - position)
             writer.writeBits(0, 1) // ISLAST = 0
@@ -64,14 +69,13 @@ class Brotli(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSI
             output.write(src, position, length)
             position += length
         }
+
         writer.writeBits(1, 1) // ISLAST = 1
         writer.writeBits(1, 1) // ISLASTEMPTY = 1
         writer.align()
     }
 
     private fun decode(data: ByteArray, output: CompressionOutput) {
-        // Small compressed streams benefit from the common decoder's bulk match copy.
-        // The portable encoder marks its first raw metablock at bit 20.
         if (data.size >= 512 && (data[0].toInt() and 15 != 0 || data[2].toInt() and 16 == 0)) {
             val decoded = platformCompression(PlatformCompressionFormat.Brotli)?.decode(data, output.remainingCapacity)
             if (decoded != null) {

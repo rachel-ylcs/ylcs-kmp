@@ -89,11 +89,11 @@ class TestCompressionCodec {
         for (codec in compressionCodecs()) {
             val encoded = codec.compress(source)
             val compressed = ByteArray(encoded.size + 2) { 0x5A }
-            assertFailsWith<CompressionOutputTooSmallException> { codec.compressPlaceable(source, compressed, 3) }
+            assertFailsWith<CompressionException.OutputTooSmall> { codec.compressPlaceable(source, compressed, 3) }
             assertTrue(compressed.take(3).all { it == 0x5A.toByte() })
 
             val decompressed = ByteArray(source.size + 2) { 0x5A }
-            assertFailsWith<CompressionOutputTooSmallException> { codec.decompressPlaceable(encoded, decompressed, 3) }
+            assertFailsWith<CompressionException.OutputTooSmall> { codec.decompressPlaceable(encoded, decompressed, 3) }
             assertTrue(decompressed.take(3).all { it == 0x5A.toByte() })
         }
     }
@@ -104,11 +104,11 @@ class TestCompressionCodec {
         for (codec in compressionCodecs()) {
             val dst = ByteArray(32)
             for (offset in [-1, 33, Int.MAX_VALUE]) {
-                assertFailsWith<CompressionInvalidArgumentException> { codec.compressPlaceable(source, dst, offset) }
-                assertFailsWith<CompressionInvalidArgumentException> { codec.decompressPlaceable(source, dst, offset) }
+                assertFailsWith<CompressionException.InvalidArgument> { codec.compressPlaceable(source, dst, offset) }
+                assertFailsWith<CompressionException.InvalidArgument> { codec.decompressPlaceable(source, dst, offset) }
             }
-            assertFailsWith<CompressionInvalidArgumentException> { codec.compressPlaceable(source, source) }
-            assertFailsWith<CompressionInvalidArgumentException> { codec.decompressPlaceable(source, source) }
+            assertFailsWith<CompressionException.InvalidArgument> { codec.compressPlaceable(source, source) }
+            assertFailsWith<CompressionException.InvalidArgument> { codec.decompressPlaceable(source, source) }
             assertContentEquals([1, 2, 3], source)
         }
     }
@@ -116,10 +116,10 @@ class TestCompressionCodec {
     @Test
     fun invalidLimitsAndSizeBoundsAreRejectedWithoutAllocating() {
         val factories: List<(Int) -> CompressionCodec> = [::RLE, ::LZ4, ::Snappy, ::Deflate, ::Zlib, ::Gzip, ::XZ, ::Brotli, ::Zstandard]
-        for (factory in factories) assertFailsWith<CompressionInvalidArgumentException> { factory(-1) }
+        for (factory in factories) assertFailsWith<CompressionException.InvalidArgument> { factory(-1) }
         for (codec in compressionCodecs()) {
-            assertFailsWith<CompressionInvalidArgumentException> { codec.maxCompressedSize(-1) }
-            assertFailsWith<CompressionInvalidArgumentException> { codec.maxCompressedSize(Int.MAX_VALUE) }
+            assertFailsWith<CompressionException.InvalidArgument> { codec.maxCompressedSize(-1) }
+            assertFailsWith<CompressionException.InvalidArgument> { codec.maxCompressedSize(Int.MAX_VALUE) }
             assertTrue(codec.maxCompressedSize(0) >= 0)
         }
     }
@@ -130,15 +130,15 @@ class TestCompressionCodec {
             val atLimit = ByteArray(32) { 1 }
             val overLimit = ByteArray(33) { 1 }
             val encoded = codec.compress(overLimit)
-            assertFailsWith<CompressionOutputLimitExceededException> { codec.decompress(encoded) }
-            assertFailsWith<CompressionOutputLimitExceededException> { codec.decompressPlaceable(encoded, ByteArray(64)) }
+            assertFailsWith<CompressionException.OutputLimitExceeded> { codec.decompress(encoded) }
+            assertFailsWith<CompressionException.OutputLimitExceeded> { codec.decompressPlaceable(encoded, ByteArray(64)) }
             assertContentEquals(atLimit, codec.decompress(codec.compress(atLimit)))
             assertEquals(32, codec.decompressPlaceable(codec.compress(atLimit), ByteArray(32)))
         }
         for (codec in compressionCodecs(0)) {
             assertContentEquals([], codec.decompress(codec.compress([])))
             assertEquals(0, codec.decompressPlaceable(codec.compress([]), ByteArray(0)))
-            assertFailsWith<CompressionOutputLimitExceededException> { codec.decompress(codec.compress([1])) }
+            assertFailsWith<CompressionException.OutputLimitExceeded> { codec.decompress(codec.compress([1])) }
         }
     }
 }

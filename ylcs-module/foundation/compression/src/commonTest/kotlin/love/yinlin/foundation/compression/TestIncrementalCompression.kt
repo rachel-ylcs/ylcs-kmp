@@ -63,7 +63,7 @@ class TestIncrementalCompression {
         val members = gzip.compress(first) + gzip.compress(second)
         transform(gzip.newDecompressor(decoded), members, 1)
         assertContentEquals(first + second, decoded.readByteArray())
-        assertFailsWith<CompressionOutputLimitExceededException> {
+        assertFailsWith<CompressionException.OutputLimitExceeded> {
             transform(Gzip(maxDecompressedSize = first.size).newDecompressor(decoded), members, 3)
         }
     }
@@ -74,15 +74,16 @@ class TestIncrementalCompression {
         val input = ByteArray(8193) { it.toByte() }
         val compressed = gzip.compress(input)
         val output = Buffer()
+        val truncatedSize = compressed.size - 1
         gzip.newDecompressor(output).use {
-            it.update(compressed, 0, compressed.size - 1)
+            it.update(compressed, 0, truncatedSize)
             assertEquals(input.size.toLong(), output.size)
-            assertFailsWith<CompressionTruncatedInputException> { it.finish() }
+            assertEquals(truncatedSize, assertFailsWith<CompressionException.TruncatedInput> { it.finish() }.offset)
             assertFailsWith<IllegalStateException> { it.update(compressed, 0, compressed.size) }
         }
         val corrupt = compressed.copyOf()
         corrupt[corrupt.size - 8] = (corrupt[corrupt.size - 8].toInt() xor 1).toByte()
-        assertFailsWith<CompressionChecksumMismatchException> {
+        assertFailsWith<CompressionException.ChecksumMismatch> {
             transform(gzip.newDecompressor(Buffer()), corrupt, 1)
         }
         val abandoned = gzip.newCompressor(Buffer())
@@ -189,10 +190,10 @@ class TestIncrementalCompression {
         val compressed = deflate.compress(plain)
         assertEquals(0, compressed[0].toInt() and 7)
         assertContentEquals(plain, deflate.decompress(compressed))
-        assertFailsWith<CompressionOutputLimitExceededException> {
+        assertFailsWith<CompressionException.OutputLimitExceeded> {
             Deflate(plain.size - 1).decompress(compressed)
         }
-        assertFailsWith<CompressionTruncatedInputException> {
+        assertFailsWith<CompressionException.TruncatedInput> {
             deflate.decompress(compressed.copyOf(compressed.size - 1))
         }
     }

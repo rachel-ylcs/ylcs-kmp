@@ -1,5 +1,4 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
-
+@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.foundation.compression
 
 import kotlinx.cinterop.*
@@ -48,6 +47,7 @@ internal object LinuxBrotli : PlatformCompression {
         fun decode(source: ByteArray, limit: Int): ByteArray? {
             if (source.isEmpty() || limit <= 0) return null
             val instance = create(null, null, null) ?: return null
+
             try {
                 memScoped {
                     val availableInput = alloc<ULongVar>()
@@ -60,6 +60,7 @@ internal object LinuxBrotli : PlatformCompression {
                         val initialSize = (source.size.toLong() * 4).coerceIn(256, 65536).toInt()
                         var result = ByteArray(minOf(limit, initialSize))
                         var written = 0
+
                         while (true) {
                             val capacity = result.size - written
                             availableOutput.value = capacity.toULong()
@@ -68,6 +69,7 @@ internal object LinuxBrotli : PlatformCompression {
                                 decompress(instance, availableInput.ptr, nextInput.ptr, availableOutput.ptr, nextOutput.ptr, null)
                             }
                             written += capacity - availableOutput.value.toInt()
+
                             when (status) {
                                 SUCCESS -> {
                                     if (availableInput.value != 0uL) return null
@@ -82,9 +84,11 @@ internal object LinuxBrotli : PlatformCompression {
                         }
                     }
                 }
-            } finally {
+            }
+            finally {
                 destroy(instance)
             }
+
             return null
         }
     }

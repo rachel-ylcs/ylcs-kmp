@@ -19,10 +19,10 @@ rachel {
         sources {
             commonMain {
                 lib(
-                    ExportLib,
-                    projects.ylcsModule.core,
                     projects.ylcsModule.foundation.checksum,
                     projects.ylcsModule.foundation.digest,
+                    ExportLib,
+                    projects.ylcsModule.core
                 )
             }
 
@@ -33,23 +33,31 @@ rachel {
                 )
             }
 
-            nativeMain(commonMain) {
-                kotlin.srcDir("src/zlibMain/kotlin")
-            }
+            nativeMain(commonMain)
+
             appleMain(nativeMain)
+
             jvmMain(commonMain)
-            webMain(commonMain)
+
             androidMain(jvmMain)
-            desktopMain(jvmMain)
+
             iosMain(appleMain)
-            windowsMain(nativeMain)
-            linuxMain(nativeMain)
-            macosMain(appleMain)
+
+            harmonyMain(commonMain)
+
+            desktopMain(jvmMain)
+
+            webMain(commonMain)
+
             jsMain(webMain)
+
             wasmJsMain(webMain)
-            harmonyMain(commonMain) {
-                kotlin.srcDir("src/zlibMain/kotlin")
-            }
+
+            windowsMain(nativeMain)
+
+            linuxMain(nativeMain)
+
+            macosMain(appleMain)
         }
     }
 }

@@ -31,12 +31,12 @@ class TestCompressionBuffer {
     @Test
     fun integerReadsRespectLogicalEndAndDoNotPartiallyConsume() {
         val input = CompressionInput(ByteArray(8), 2, 3)
-        assertEquals(2, assertFailsWith<CompressionTruncatedInputException> { input.readShortLE() }.offset)
+        assertEquals(2, assertFailsWith<CompressionException.TruncatedInput> { input.readShortLE() }.offset)
         assertEquals(2, input.position)
-        assertEquals(2, assertFailsWith<CompressionTruncatedInputException> { input.readIntLE() }.offset)
-        assertEquals(2, assertFailsWith<CompressionTruncatedInputException> { input.readIntBE() }.offset)
+        assertEquals(2, assertFailsWith<CompressionException.TruncatedInput> { input.readIntLE() }.offset)
+        assertEquals(2, assertFailsWith<CompressionException.TruncatedInput> { input.readIntBE() }.offset)
         assertEquals(0, input.readByte())
-        assertEquals(3, assertFailsWith<CompressionTruncatedInputException> { input.readByte() }.offset)
+        assertEquals(3, assertFailsWith<CompressionException.TruncatedInput> { input.readByte() }.offset)
     }
 
     @Test
@@ -76,11 +76,11 @@ class TestCompressionBuffer {
     @Test
     fun matchDistancesCannotUseUnwrittenDataOrPreviousMembers() {
         val output = CompressionOutput(ByteArray(32), 4, 28)
-        assertFailsWith<CompressionInvalidDataException> { output.copyMatch(1, 1) }
+        assertFailsWith<CompressionException.InvalidData> { output.copyMatch(1, 1) }
         output.fill(1, 4)
         output.writeByte(2)
-        for (distance in [0, -1, 6]) assertFailsWith<CompressionInvalidDataException> { output.copyMatch(distance, 1) }
-        assertFailsWith<CompressionInvalidDataException> { output.copyMatch(2, 1, historyStart = 4) }
+        for (distance in [0, -1, 6]) assertFailsWith<CompressionException.InvalidData> { output.copyMatch(distance, 1) }
+        assertFailsWith<CompressionException.InvalidData> { output.copyMatch(2, 1, historyStart = 4) }
         output.copyMatch(1, 3, historyStart = 4)
         assertContentEquals([1, 1, 1, 1, 2, 2, 2, 2], output.toByteArray())
     }
@@ -94,23 +94,23 @@ class TestCompressionBuffer {
             assertEquals(value, input.readVarInt())
             assertEquals(0, input.remaining)
         }
-        assertFailsWith<CompressionTruncatedInputException> { CompressionInput([0x80.toByte()]).readVarInt() }
+        assertFailsWith<CompressionException.TruncatedInput> { CompressionInput([0x80.toByte()]).readVarInt() }
         val overflow: ByteArray = [-1, -1, -1, -1, 8]
-        assertEquals(4, assertFailsWith<CompressionInvalidDataException> { CompressionInput(overflow).readVarInt() }.offset)
-        assertFailsWith<CompressionInvalidDataException> { CompressionInput(ByteArray(6) { 0x80.toByte() }).readVarInt() }
+        assertEquals(4, assertFailsWith<CompressionException.InvalidData> { CompressionInput(overflow).readVarInt() }.offset)
+        assertFailsWith<CompressionException.InvalidData> { CompressionInput(ByteArray(6) { 0x80.toByte() }).readVarInt() }
     }
 
     @Test
     fun capacityAndConfiguredLimitRemainDistinct() {
         val fixed = CompressionOutput(ByteArray(8), 2, 10)
-        assertFailsWith<CompressionOutputTooSmallException> { fixed.checkSize(7) }
+        assertFailsWith<CompressionException.OutputTooSmall> { fixed.checkSize(7) }
         fixed.fill(0, 6)
-        assertFailsWith<CompressionOutputTooSmallException> { fixed.writeByte(0) }
+        assertFailsWith<CompressionException.OutputTooSmall> { fixed.writeByte(0) }
         val limited = CompressionOutput(ByteArray(16), 2, 3)
-        assertFailsWith<CompressionOutputLimitExceededException> { limited.checkSize(4) }
+        assertFailsWith<CompressionException.OutputLimitExceeded> { limited.checkSize(4) }
         limited.fill(0, 3)
-        assertFailsWith<CompressionOutputLimitExceededException> { limited.writeByte(0) }
+        assertFailsWith<CompressionException.OutputLimitExceeded> { limited.writeByte(0) }
         assertEquals(Int.MAX_VALUE, CompressionCodec.compressedBound(Int.MAX_VALUE - 5, 5))
-        assertFailsWith<CompressionInvalidArgumentException> { CompressionCodec.compressedBound(Int.MAX_VALUE - 4, 5) }
+        assertFailsWith<CompressionException.InvalidArgument> { CompressionCodec.compressedBound(Int.MAX_VALUE - 4, 5) }
     }
 }

@@ -1,19 +1,19 @@
 package love.yinlin.foundation.compression
 
 import kotlinx.io.Sink
+import love.yinlin.exception.cleaning
 import love.yinlin.io.IncrementalSession
 
-internal abstract class CompressionEncodeSession(
-    protected val output: Sink,
-) : IncrementalSession<ByteArray, Unit> {
+internal abstract class CompressionEncodeSession(protected val output: Sink) : IncrementalSession<ByteArray, Unit> {
     private var closed = false
     private var active = false
 
     final override fun update(data: ByteArray, start: Int, end: Int) {
         check(!closed && !active) { "Compression session is unavailable" }
-        if (start !in 0 .. end || end > data.size) throw CompressionInvalidArgumentException("Invalid source range")
+        if (start !in 0 .. end || end > data.size) throw CompressionException.InvalidArgument("Invalid source range")
         if (start == end) return
         active = true
+
         try {
             encode(data, start, end)
         }
@@ -30,12 +30,7 @@ internal abstract class CompressionEncodeSession(
     final override fun finish() {
         check(!closed && !active) { "Compression session is unavailable" }
         closed = true
-        try {
-            complete()
-        }
-        finally {
-            release()
-        }
+        cleaning(::complete, ::release)
     }
 
     final override fun close() {

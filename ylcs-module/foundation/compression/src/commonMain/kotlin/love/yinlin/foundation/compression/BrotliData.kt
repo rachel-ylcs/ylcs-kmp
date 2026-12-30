@@ -1,6 +1,6 @@
 package love.yinlin.foundation.compression
 
-/** Brotli RFC 7932 静态字典、变换表和上下文查找表。 */
+/** Brotli RFC 7932 静态字典、变换表和上下文查找表 */
 internal object BrotliData {
     class Transform(val prefix: IntArray, val type: Int, val suffix: IntArray)
 
@@ -283,6 +283,7 @@ internal object BrotliData {
         var accumulator = 0
         var bits = 0
         var position = 0
+
         for (chunk in chunks) {
             for (character in chunk) {
                 if (character == '=') continue
@@ -294,6 +295,7 @@ internal object BrotliData {
                 }
             }
         }
+
         return if (position == output.size) output else output.copyOf(position)
     }
 }

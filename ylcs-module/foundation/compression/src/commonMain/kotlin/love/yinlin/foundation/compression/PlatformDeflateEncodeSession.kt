@@ -25,19 +25,20 @@ internal class PlatformDeflateEncodeSession(
         updateChecksum(data, start, end)
         size += end - start
         var position = start
+
         while (position < end) {
             val count = minOf(end - position, 65535 - buffered)
             buffered += count
-            val flush = if (buffered == 65535) DeflateFlush.SYNC else DeflateFlush.NONE
+            val flush = if (buffered == 65535) Deflate.Flush.SYNC else Deflate.Flush.NONE
             check(engine.process(data, position, position + count, output, flush) == count)
-            if (flush == DeflateFlush.SYNC) buffered = 0
+            if (flush == Deflate.Flush.SYNC) buffered = 0
             position += count
         }
     }
 
     override fun complete() {
         start()
-        engine.process([], 0, 0, output, DeflateFlush.FINISH)
+        engine.process([], 0, 0, output, Deflate.Flush.FINISH)
         check(engine.finished)
         writeTrailer(output, size)
     }

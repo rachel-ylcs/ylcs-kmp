@@ -37,7 +37,9 @@ class RLE(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_
         val value = src[position]
         var end = position + 1
         val runEnd = minOf(inputEnd.toLong(), position.toLong() + 128).toInt()
+
         while (end < runEnd && src[end] == value) end++
+
         if (end - position >= 3) {
             writeByte(257 - (end - position))
             writeByte(value.toInt())
@@ -47,14 +49,17 @@ class RLE(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_
             position = end
 
             val scanEnd = minOf(runEnd, inputEnd - 2)
+
             while (position < scanEnd) {
                 if (src[position] == src[position + 1] && src[position] == src[position + 2]) break
                 position++
             }
+
             if (position >= scanEnd) position = runEnd
             writeByte(position - begin - 1)
             write(src, begin, position)
         }
+
         return position
     }
 
@@ -76,20 +81,20 @@ class RLE(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_
         when {
             control < 128 -> literals(control + 1)
             control > 128 -> run(257 - control)
-            // 0x80 是 PackBits 的空操作。
+            // 0x80 是 PackBits 的空操作
         }
     }
 
     private inner class EncodeSession(output: Sink) : CompressionEncodeSession(output) {
-        // 128 字节的包及随后两个字节，用于判断字面量末尾是否开始新游程。
+        // 128 字节的包及随后两个字节，用于判断字面量末尾是否开始新游程
         private val buffer = ByteArray(4096)
         private var buffered = 0
 
-        private fun writePacket(start: Int): Int =
-            encodePacket(buffer, start, buffered, { output.writeByte(it.toByte()) }, output::write)
+        private fun writePacket(start: Int): Int = encodePacket(buffer, start, buffered, { output.writeByte(it.toByte()) }, output::write)
 
         override fun encode(data: ByteArray, start: Int, end: Int) {
             var cursor = start
+
             while (cursor < end) {
                 val count = minOf(end - cursor, buffer.size - buffered)
                 data.copyInto(buffer, buffered, cursor, cursor + count)
@@ -111,8 +116,7 @@ class RLE(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_
 
     override fun newCompressor(output: Sink): IncrementalSession<ByteArray, Unit> = EncodeSession(output)
 
-    override fun newDecompressor(output: Sink): IncrementalSession<ByteArray, Unit> =
-        CompressionDecodeSession(CompressionSinkOutput(output, maxDecompressedSize), ::decode)
+    override fun newDecompressor(output: Sink): IncrementalSession<ByteArray, Unit> = CompressionDecodeSession(CompressionSinkOutput(output, maxDecompressedSize), ::decode)
 
     override fun decompress(data: ByteArray): ByteArray = CompressionOutput.decompressBytes(maxDecompressedSize) {
         decode(CompressionInput(data), it)

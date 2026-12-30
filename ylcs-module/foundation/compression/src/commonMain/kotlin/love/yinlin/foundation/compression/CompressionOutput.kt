@@ -20,14 +20,20 @@ internal class CompressionOutput private constructor(
     val remainingCapacity: Int get() = if (growable) limit - size else minOf(limit - size, bytes.size - position)
 
     fun checkSize(expected: Int) {
-        if (expected !in 0 .. limit) throw CompressionOutputLimitExceededException("Decompressed data exceeds the configured limit")
-        if (!growable && expected > bytes.size - start) throw CompressionOutputTooSmallException("Destination buffer is too small")
+        if (expected !in 0 .. limit) {
+            throw CompressionException.OutputLimitExceeded("Decompressed data exceeds the configured limit")
+        }
+        if (!growable && expected > bytes.size - start) {
+            throw CompressionException.OutputTooSmall("Destination buffer is too small")
+        }
     }
 
     fun reserve(expected: Int) {
         if (!growable || expected <= bytes.size - start) return
         val capacity = minOf(limit.toLong(), expected.toLong()).toInt()
-        if (capacity > bytes.size) io = ByteArrayIO(if (position == 0) ByteArray(capacity) else bytes.copyOf(capacity))
+        if (capacity > bytes.size) {
+            io = ByteArrayIO(if (position == 0) ByteArray(capacity) else bytes.copyOf(capacity))
+        }
     }
 
     inline fun reserveInitial(expected: (Int) -> Int?) {
@@ -37,9 +43,11 @@ internal class CompressionOutput private constructor(
     }
 
     private fun ensure(count: Int) {
-        if (count < 0 || count > limit - size) throw CompressionOutputLimitExceededException("Output exceeds the configured limit")
+        if (count < 0 || count > limit - size) {
+            throw CompressionException.OutputLimitExceeded("Output exceeds the configured limit")
+        }
         if (count > bytes.size - position) {
-            if (!growable) throw CompressionOutputTooSmallException("Destination buffer is too small")
+            if (!growable) throw CompressionException.OutputTooSmall("Destination buffer is too small")
             val capacity = maxOf(position.toLong() + count, maxOf(256L, bytes.size.toLong() * 2)).coerceAtMost(limit.toLong()).toInt()
             io = ByteArrayIO(bytes.copyOf(capacity))
         }
@@ -121,7 +129,7 @@ internal class CompressionOutput private constructor(
     }
 
     override fun copyMatch(distance: Int, count: Int, historyStart: Int) {
-        if (distance <= 0 || distance > size - historyStart) throw CompressionInvalidDataException("Invalid match distance")
+        if (distance <= 0 || distance > size - historyStart) throw CompressionException.InvalidData("Invalid match distance")
         ensure(count)
         if (distance == 1) bytes.fill(bytes[position - 1], position, position + count)
         else {
@@ -168,8 +176,8 @@ internal class CompressionOutput private constructor(
         }
 
         internal inline fun writeInto(src: ByteArray, dst: ByteArray, offset: Int, limit: Int = Int.MAX_VALUE, block: (CompressionOutput) -> Unit): Int {
-            if (src === dst) throw CompressionInvalidArgumentException("Source and destination must be different arrays")
-            if (offset < 0 || offset > dst.size) throw CompressionInvalidArgumentException("Invalid destination offset")
+            if (src === dst) throw CompressionException.InvalidArgument("Source and destination must be different arrays")
+            if (offset < 0 || offset > dst.size) throw CompressionException.InvalidArgument("Invalid destination offset")
             val output = CompressionOutput(dst, offset, limit)
             block(output)
             return output.size

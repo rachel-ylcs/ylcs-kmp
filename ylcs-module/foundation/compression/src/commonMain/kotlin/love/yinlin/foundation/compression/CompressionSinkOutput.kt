@@ -19,7 +19,7 @@ internal class CompressionSinkOutput(
     }
 
     private fun checkSpace(count: Int) {
-        if (count > limit - total) throw CompressionOutputLimitExceededException("Output exceeds the configured limit")
+        if (count > limit - total) throw CompressionException.OutputLimitExceeded("Output exceeds the configured limit")
     }
 
     private fun append(value: Byte) {
@@ -68,7 +68,7 @@ internal class CompressionSinkOutput(
 
     override fun copyMatch(distance: Int, count: Int, historyStart: Int) {
         if (distance <= 0 || distance > minOf(size - historyStart, history.size)) {
-            throw CompressionInvalidDataException("Invalid match distance")
+            throw CompressionException.InvalidData("Invalid match distance")
         }
         checkSpace(count)
         repeat(count) { append(history[(size - distance) and 32767]) }

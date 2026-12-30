@@ -8,7 +8,9 @@ internal class CompressionInput(val bytes: ByteArray, var position: Int = 0, val
     val remaining: Int get() = end - position
 
     fun requireBytes(count: Int) {
-        if (count !in 0 .. remaining) throw CompressionTruncatedInputException("Truncated compressed data", position)
+        if (count !in 0 .. remaining) {
+            throw CompressionException.TruncatedInput("Truncated compressed data", position)
+        }
     }
 
     fun readByte(): Int {
@@ -51,13 +53,15 @@ internal class CompressionInput(val bytes: ByteArray, var position: Int = 0, val
     fun readVarInt(): Int {
         var value = 0
         var shift = 0
+
         while (shift <= 28) {
             val byte = readByte()
-            if (shift == 28 && byte and 0xF8 != 0) throw CompressionInvalidDataException("Length exceeds Int range", position - 1)
+            if (shift == 28 && byte and 0xF8 != 0) throw CompressionException.InvalidData("Length exceeds Int range", position - 1)
             value = value or ((byte and 0x7F) shl shift)
             if (byte and 0x80 == 0) return value
             shift += 7
         }
-        throw CompressionInvalidDataException("Invalid variable length integer", position)
+
+        throw CompressionException.InvalidData("Invalid variable length integer", position)
     }
 }

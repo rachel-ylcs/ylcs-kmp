@@ -1,5 +1,4 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
-
+@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.foundation.compression
 
 import kotlinx.cinterop.*

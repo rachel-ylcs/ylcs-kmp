@@ -41,11 +41,12 @@ internal object BrotliDecoder {
 
         fun readBits(count: Int): Int {
             if (count == 0) return 0
-            if (bitPosition + count > totalBits) throw CompressionTruncatedInputException("Truncated Brotli stream", data.size)
+            if (bitPosition + count > totalBits) throw CompressionException.TruncatedInput("Truncated Brotli stream", data.size)
             var result = 0
             var shift = 0
             var remaining = count
             var position = bitPosition
+
             while (remaining > 0) {
                 val byteIndex = position ushr 3
                 val offset = position and 7
@@ -56,6 +57,7 @@ internal object BrotliDecoder {
                 shift += take
                 remaining -= take
             }
+
             bitPosition = position
             return result
         }
@@ -65,6 +67,7 @@ internal object BrotliDecoder {
             var shift = 0
             var remaining = count
             var position = bitPosition
+
             while (remaining > 0) {
                 val byteIndex = position ushr 3
                 val offset = position and 7
@@ -78,29 +81,30 @@ internal object BrotliDecoder {
                 shift += take
                 remaining -= take
             }
+
             return result
         }
 
         fun skipBits(count: Int) {
-            if (bitPosition + count > totalBits) throw CompressionTruncatedInputException("Truncated Brotli stream", data.size)
+            if (bitPosition + count > totalBits) throw CompressionException.TruncatedInput("Truncated Brotli stream", data.size)
             bitPosition += count
         }
 
         fun jumpToByteBoundary() {
             val padding = (8 - (bitPosition and 7)) and 7
-            if (padding != 0 && readBits(padding) != 0) throw CompressionInvalidDataException("Corrupted Brotli padding bits", bitPosition / 8)
+            if (padding != 0 && readBits(padding) != 0) throw CompressionException.InvalidData("Corrupted Brotli padding bits", bitPosition / 8)
         }
 
         fun copyRaw(output: CompressionOutput, count: Int) {
-            if ((bitPosition and 7) != 0) throw CompressionInvalidDataException("Unaligned Brotli raw data")
+            if ((bitPosition and 7) != 0) throw CompressionException.InvalidData("Unaligned Brotli raw data")
             val start = bitPosition ushr 3
-            if (start + count > data.size) throw CompressionTruncatedInputException("Truncated Brotli raw block", data.size)
+            if (start + count > data.size) throw CompressionException.TruncatedInput("Truncated Brotli raw block", data.size)
             output.write(data, start, count)
             bitPosition += count * 8
         }
 
         fun checkEnd() {
-            if (bitPosition != totalBits) throw CompressionInvalidDataException("Trailing data after Brotli stream", bitPosition / 8)
+            if (bitPosition != totalBits) throw CompressionException.InvalidData("Trailing data after Brotli stream", bitPosition / 8)
         }
     }
 
@@ -117,6 +121,7 @@ internal object BrotliDecoder {
 
         fun decode(br: BitReader) {
             var next = 0
+
             for (index in trees.indices) {
                 trees[index] = next
                 readHuffmanCode(alphabetSize, codes, next, br)
@@ -142,12 +147,14 @@ internal object BrotliDecoder {
     private fun nextTableBitSize(count: IntArray, length: Int, rootBits: Int): Int {
         var left = 1 shl (length - rootBits)
         var current = length
+
         while (current < MAX_HUFFMAN_LENGTH) {
             left -= count[current]
             if (left <= 0) break
             current++
             left = left shl 1
         }
+
         return current - rootBits
     }
 
@@ -155,9 +162,17 @@ internal object BrotliDecoder {
         val sorted = IntArray(codeLengthsSize)
         val count = IntArray(MAX_HUFFMAN_LENGTH + 1)
         val offset = IntArray(MAX_HUFFMAN_LENGTH + 1)
-        for (symbol in 0 ..< codeLengthsSize) count[codeLengths[symbol]]++
+
+        for (symbol in 0 ..< codeLengthsSize) {
+            count[codeLengths[symbol]]++
+        }
+
         offset[1] = 0
-        for (length in 1 ..< MAX_HUFFMAN_LENGTH) offset[length + 1] = offset[length] + count[length]
+
+        for (length in 1 ..< MAX_HUFFMAN_LENGTH) {
+            offset[length + 1] = offset[length] + count[length]
+        }
+
         for (symbol in 0 ..< codeLengthsSize) {
             val length = codeLengths[symbol]
             if (length != 0) sorted[offset[length]++] = symbol
@@ -166,6 +181,7 @@ internal object BrotliDecoder {
         var tableBits = rootBits
         var tableSize = 1 shl tableBits
         var totalSize = tableSize
+
         if (offset[MAX_HUFFMAN_LENGTH] == 1) {
             for (key in 0 ..< totalSize) rootTable[tableOffset + key] = sorted[0]
             return
@@ -175,6 +191,7 @@ internal object BrotliDecoder {
         var symbol = 0
         var length = 1
         var step = 2
+
         while (length <= rootBits) {
             while (count[length] > 0) {
                 replicateValue(rootTable, tableOffset + key, step, tableSize, (length shl 16) or sorted[symbol++])
@@ -190,6 +207,7 @@ internal object BrotliDecoder {
         var currentOffset = tableOffset
         length = rootBits + 1
         step = 2
+
         while (length <= MAX_HUFFMAN_LENGTH) {
             while (count[length] > 0) {
                 if (key and mask != low) {
@@ -215,10 +233,12 @@ internal object BrotliDecoder {
         val first = table[index]
         val bits = first ushr 16
         val symbol = first and 0xFFFF
+
         if (bits <= HUFFMAN_TABLE_BITS) {
             br.skipBits(bits)
             return symbol
         }
+
         index += symbol
         val mask = (1 shl bits) - 1
         index += (value and mask) ushr HUFFMAN_TABLE_BITS
@@ -249,6 +269,7 @@ internal object BrotliDecoder {
             val entry = table[p]
             br.skipBits(entry ushr 16)
             val codeLen = entry and 0xFFFF
+
             if (codeLen < CODE_LENGTH_REPEAT_CODE) {
                 repeatCount = 0
                 codeLengths[symbol++] = codeLen
@@ -261,44 +282,56 @@ internal object BrotliDecoder {
                 val extraBits = codeLen - 14
                 var newLen = 0
                 if (codeLen == CODE_LENGTH_REPEAT_CODE) newLen = prevCodeLen
+
                 if (repeatCodeLen != newLen) {
                     repeatCount = 0
                     repeatCodeLen = newLen
                 }
+
                 val oldRepeat = repeatCount
+
                 if (repeatCount > 0) {
                     repeatCount -= 2
                     repeatCount = repeatCount shl extraBits
                 }
+
                 repeatCount += br.readBits(extraBits) + 3
                 val repeatDelta = repeatCount - oldRepeat
-                if (symbol + repeatDelta > numSymbols) throw CompressionInvalidDataException("Brotli symbol repeat exceeds alphabet")
+                if (symbol + repeatDelta > numSymbols) throw CompressionException.InvalidData("Brotli symbol repeat exceeds alphabet")
                 repeat(repeatDelta) { codeLengths[symbol++] = repeatCodeLen }
                 if (repeatCodeLen != 0) space -= repeatDelta shl (15 - repeatCodeLen)
             }
         }
-        if (space != 0) throw CompressionInvalidDataException("Brotli Huffman code lengths do not fill space")
-        for (index in symbol ..< numSymbols) codeLengths[index] = 0
+
+        if (space != 0) throw CompressionException.InvalidData("Brotli Huffman code lengths do not fill space")
+        for (index in symbol ..< numSymbols) {
+            codeLengths[index] = 0
+        }
     }
 
     private fun readHuffmanCode(alphabetSize: Int, table: IntArray, offset: Int, br: BitReader) {
         var ok = true
         val codeLengths = IntArray(alphabetSize)
         val simpleCodeOrSkip = br.readBits(2)
+
         if (simpleCodeOrSkip == 1) {
             var maxBitsCounter = alphabetSize - 1
             var maxBits = 0
             val symbols = IntArray(4)
             val numSymbols = br.readBits(2) + 1
+
             while (maxBitsCounter != 0) {
                 maxBitsCounter = maxBitsCounter ushr 1
                 maxBits++
             }
+
             for (index in 0 ..< numSymbols) {
                 symbols[index] = br.readBits(maxBits) % alphabetSize
                 codeLengths[symbols[index]] = 2
             }
+
             codeLengths[symbols[0]] = 1
+
             when (numSymbols) {
                 1 -> {}
                 2 -> {
@@ -322,6 +355,7 @@ internal object BrotliDecoder {
             var space = 32
             var numCodes = 0
             var index = simpleCodeOrSkip
+
             while (index < CODE_LENGTH_CODES && space > 0) {
                 val codeLenIdx = CODE_LENGTH_CODE_ORDER[index]
                 val p = br.peekBits(4)
@@ -335,11 +369,13 @@ internal object BrotliDecoder {
                 }
                 index++
             }
+
             ok = numCodes == 1 || space == 0
-            if (!ok) throw CompressionInvalidDataException("Invalid Brotli code length code")
+            if (!ok) throw CompressionException.InvalidData("Invalid Brotli code length code")
             readHuffmanCodeLengths(codeLengthCodeLengths, alphabetSize, codeLengths, br)
         }
-        if (!ok) throw CompressionInvalidDataException("Invalid Brotli Huffman code")
+
+        if (!ok) throw CompressionException.InvalidData("Invalid Brotli Huffman code")
         buildHuffmanTable(table, offset, HUFFMAN_TABLE_BITS, codeLengths, alphabetSize)
     }
 
@@ -355,6 +391,7 @@ internal object BrotliDecoder {
 
     private fun inverseMoveToFrontTransform(bytes: ByteArray, length: Int) {
         val transform = IntArray(256) { it }
+
         for (index in 0 ..< length) {
             val mtfIndex = bytes[index].toInt() and 0xFF
             bytes[index] = transform[mtfIndex].toByte()
@@ -364,16 +401,19 @@ internal object BrotliDecoder {
 
     private fun decodeContextMap(contextMapSize: Int, contextMap: ByteArray, br: BitReader): Int {
         val numTrees = decodeVarLenUnsignedByte(br) + 1
+
         if (numTrees == 1) {
             contextMap.fill(0, 0, contextMapSize)
             return numTrees
         }
+
         val useRleForZeros = br.readBits(1) == 1
         var maxRunLengthPrefix = 0
         if (useRleForZeros) maxRunLengthPrefix = br.readBits(4) + 1
         val table = IntArray(HUFFMAN_MAX_TABLE_SIZE)
         readHuffmanCode(numTrees + maxRunLengthPrefix, table, 0, br)
         var index = 0
+
         while (index < contextMapSize) {
             val code = readSymbol(table, 0, br)
             if (code == 0) {
@@ -382,7 +422,7 @@ internal object BrotliDecoder {
             else if (code <= maxRunLengthPrefix) {
                 var repetitions = (1 shl code) + br.readBits(code)
                 while (repetitions != 0) {
-                    if (index >= contextMapSize) throw CompressionInvalidDataException("Corrupted Brotli context map")
+                    if (index >= contextMapSize) throw CompressionException.InvalidData("Corrupted Brotli context map")
                     contextMap[index++] = 0
                     repetitions--
                 }
@@ -391,6 +431,7 @@ internal object BrotliDecoder {
                 contextMap[index++] = (code - maxRunLengthPrefix).toByte()
             }
         }
+
         if (br.readBits(1) == 1) inverseMoveToFrontTransform(contextMap, contextMapSize)
         return numTrees
     }
@@ -419,20 +460,28 @@ internal object BrotliDecoder {
         return 17
     }
 
-    // 用独立方法完成字典词变换，避免在循环中传递大数组引用造成干扰。
     private fun writeDictionaryWord(output: CompressionOutput, wordOffset: Int, length: Int, transform: BrotliData.Transform): Int {
         val buffer = ByteArray(5 + 24 + 8)
         var offset = 0
-        for (byte in transform.prefix) buffer[offset++] = byte.toByte()
+
+        for (byte in transform.prefix) {
+            buffer[offset++] = byte.toByte()
+        }
+
         val omitFirst = minOf(if (transform.type >= 12) transform.type - 12 + 1 else 0, length)
         var wordStart = wordOffset + omitFirst
         var remainingLength = length - omitFirst
         remainingLength -= if (transform.type in 1 .. 9) transform.type else 0
-        for (index in 0 ..< remainingLength) buffer[offset++] = BrotliData.DICTIONARY[wordStart++]
+
+        for (_ in 0 ..< remainingLength) {
+            buffer[offset++] = BrotliData.DICTIONARY[wordStart++]
+        }
+
         val type = transform.type
         if (type == 10 || type == 11) {
             var uppercaseOffset = offset - remainingLength
             var uppercaseLength = if (type == 10) 1 else remainingLength
+
             while (uppercaseLength > 0) {
                 val value = buffer[uppercaseOffset].toInt() and 0xFF
                 if (value < 0xC0) {
@@ -452,12 +501,16 @@ internal object BrotliDecoder {
                 }
             }
         }
-        for (byte in transform.suffix) buffer[offset++] = byte.toByte()
+
+        for (byte in transform.suffix) {
+            buffer[offset++] = byte.toByte()
+        }
+
         output.write(buffer, 0, offset)
         return offset
     }
 
-    private data class BlockState(
+    private class BlockState(
         val numBlockTypes: IntArray,
         val blockLength: IntArray,
         val blockTypeTrees: IntArray,
@@ -469,11 +522,13 @@ internal object BrotliDecoder {
         val offset = treeType * 2
         var blockType = readSymbol(state.blockTypeTrees, treeType * HUFFMAN_MAX_TABLE_SIZE, br)
         state.blockLength[treeType] = readBlockLength(state.blockLenTrees, treeType * HUFFMAN_MAX_TABLE_SIZE, br)
+
         blockType = when (blockType) {
             1 -> state.blockTypeRb[offset + 1] + 1
             0 -> state.blockTypeRb[offset]
             else -> blockType - 2
         }
+
         if (blockType >= state.numBlockTypes[treeType]) blockType -= state.numBlockTypes[treeType]
         state.blockTypeRb[offset] = state.blockTypeRb[offset + 1]
         state.blockTypeRb[offset + 1] = blockType
@@ -482,7 +537,7 @@ internal object BrotliDecoder {
     fun decode(data: ByteArray, output: CompressionOutput) {
         val br = BitReader(data)
         val windowBits = decodeWindowBits(br)
-        if (windowBits == 9 || windowBits < 10 || windowBits > 24) throw CompressionInvalidDataException("Invalid Brotli window bits")
+        if (windowBits == 9 || windowBits < 10 || windowBits > 24) throw CompressionException.InvalidData("Invalid Brotli window bits")
         val maxBackwardDistance = (1 shl windowBits) - 16
         val group0 = HuffmanTreeGroup()
         val group1 = HuffmanTreeGroup()
@@ -491,8 +546,8 @@ internal object BrotliDecoder {
         val blockLength = IntArray(3)
         val blockTypeTrees = IntArray(3 * HUFFMAN_MAX_TABLE_SIZE)
         val blockLenTrees = IntArray(3 * HUFFMAN_MAX_TABLE_SIZE)
-        val blockTypeRb = intArrayOf(1, 0, 1, 0, 1, 0)
-        val distRb = intArrayOf(16, 15, 11, 4)
+        val blockTypeRb: IntArray = [1, 0, 1, 0, 1, 0]
+        val distRb: IntArray = [16, 15, 11, 4]
         var distRbIdx = 0
 
         while (true) {
@@ -503,9 +558,10 @@ internal object BrotliDecoder {
             var metaBlockLength = 0
             var isMetadata = false
             var emptyMetadata = false
+
             if (sizeNibbles == 7) {
                 isMetadata = true
-                if (br.readBits(1) != 0) throw CompressionInvalidDataException("Corrupted Brotli metadata header")
+                if (br.readBits(1) != 0) throw CompressionException.InvalidData("Corrupted Brotli metadata header")
                 val sizeBytes = br.readBits(2)
                 if (sizeBytes == 0) {
                     emptyMetadata = true
@@ -513,20 +569,23 @@ internal object BrotliDecoder {
                 else {
                     for (index in 0 ..< sizeBytes) {
                         val bits = br.readBits(8)
-                        if (bits == 0 && index + 1 == sizeBytes && sizeBytes > 1) throw CompressionInvalidDataException("Invalid Brotli metadata length")
+                        if (bits == 0 && index + 1 == sizeBytes && sizeBytes > 1) throw CompressionException.InvalidData("Invalid Brotli metadata length")
                         metaBlockLength = metaBlockLength or (bits shl (index * 8))
                     }
+
                     metaBlockLength += 1
                 }
             }
             else {
                 for (index in 0 ..< sizeNibbles) {
                     val bits = br.readBits(4)
-                    if (bits == 0 && index + 1 == sizeNibbles && sizeNibbles > 4) throw CompressionInvalidDataException("Invalid Brotli meta-block length")
+                    if (bits == 0 && index + 1 == sizeNibbles && sizeNibbles > 4) throw CompressionException.InvalidData("Invalid Brotli meta-block length")
                     metaBlockLength = metaBlockLength or (bits shl (index * 4))
                 }
+
                 metaBlockLength += 1
             }
+
             val isUncompressed = !last && !emptyMetadata && br.readBits(1) == 1
 
             if (isMetadata) {
@@ -552,6 +611,7 @@ internal object BrotliDecoder {
                     blockLength[type] = readBlockLength(blockLenTrees, type * HUFFMAN_MAX_TABLE_SIZE, br)
                 }
             }
+
             val distancePostfixBits = br.readBits(2)
             val numDirectDistanceCodes = NUM_DISTANCE_SHORT_CODES + (br.readBits(4) shl distancePostfixBits)
             val distancePostfixMask = (1 shl distancePostfixBits) - 1
@@ -561,12 +621,14 @@ internal object BrotliDecoder {
             val contextMap = ByteArray(numBlockTypes[0] shl LITERAL_CONTEXT_BITS)
             val numLiteralTrees = decodeContextMap(contextMap.size, contextMap, br)
             var trivialLiteralContext = true
+
             for (index in contextMap.indices) {
                 if ((contextMap[index].toInt() and 0xFF) != (index shr LITERAL_CONTEXT_BITS)) {
                     trivialLiteralContext = false
                     break
                 }
             }
+
             val distContextMap = ByteArray(numBlockTypes[2] shl DISTANCE_CONTEXT_BITS)
             val numDistTrees = decodeContextMap(distContextMap.size, distContextMap, br)
             group0.init(NUM_LITERAL_CODES, numLiteralTrees)
@@ -579,13 +641,15 @@ internal object BrotliDecoder {
             val state = BlockState(numBlockTypes, blockLength, blockTypeTrees, blockLenTrees, blockTypeRb)
             var contextMapSlice = 0
             var distContextMapSlice = 0
-            var contextMode = contextModes[0].toInt() and 0xFF
+            val contextMode = contextModes[0].toInt() and 0xFF
             var contextLookupOffset1 = BrotliData.CONTEXT_LOOKUP_OFFSETS[contextMode]
             var contextLookupOffset2 = BrotliData.CONTEXT_LOOKUP_OFFSETS[contextMode + 1]
             var literalTree = group0.trees[0]
             var treeCommandOffset = group1.trees[0]
-            // 当前块内已经独立初始化块类型历史。
-            for (index in blockTypeRb.indices) blockTypeRb[index] = if (index % 2 == 0) 1 else 0
+
+            for (index in blockTypeRb.indices) {
+                blockTypeRb[index] = if (index % 2 == 0) 1 else 0
+            }
 
             fun switchLiteralBlock() {
                 decodeBlockTypeAndLength(state, 0, br)
@@ -613,15 +677,17 @@ internal object BrotliDecoder {
                 val command = readSymbol(group1.codes, treeCommandOffset, br)
                 var rangeIndex = command ushr 6
                 var distanceCode = 0
+
                 if (rangeIndex >= 2) {
                     rangeIndex -= 2
                     distanceCode = -1
                 }
+
                 val insertCode = BrotliData.INSERT_RANGE_LUT[rangeIndex] + ((command ushr 3) and 7)
                 val copyCode = BrotliData.COPY_RANGE_LUT[rangeIndex] + (command and 7)
                 val insertLength = BrotliData.INSERT_LENGTH_OFFSET[insertCode] + br.readBits(BrotliData.INSERT_LENGTH_N_BITS[insertCode])
                 val copyLength = BrotliData.COPY_LENGTH_OFFSET[copyCode] + br.readBits(BrotliData.COPY_LENGTH_N_BITS[copyCode])
-                if (insertLength > metaBlockLength) throw CompressionInvalidDataException("Brotli insert exceeds meta-block")
+                if (insertLength > metaBlockLength) throw CompressionException.InvalidData("Brotli insert exceeds meta-block")
 
                 if (trivialLiteralContext) {
                     repeat(insertLength) {
@@ -634,6 +700,7 @@ internal object BrotliDecoder {
                 else {
                     var prev1 = if (output.size > 0) output.bytes[output.position - 1].toInt() and 0xFF else 0
                     var prev2 = if (output.size > 1) output.bytes[output.position - 2].toInt() and 0xFF else 0
+
                     repeat(insertLength) {
                         if (blockLength[0] == 0) switchLiteralBlock()
                         val treeIndex = contextMap[contextMapSlice +
@@ -644,9 +711,10 @@ internal object BrotliDecoder {
                         output.writeByte(prev1)
                     }
                 }
+
                 metaBlockLength -= insertLength
                 if (metaBlockLength == 0) break
-                if (metaBlockLength < 0) throw CompressionInvalidDataException("Invalid Brotli meta-block length")
+                if (metaBlockLength < 0) throw CompressionException.InvalidData("Invalid Brotli meta-block length")
 
                 if (distanceCode < 0) {
                     if (blockLength[2] == 0) switchDistanceBlock()
@@ -654,6 +722,7 @@ internal object BrotliDecoder {
                     val context = if (copyLength > 4) 3 else copyLength - 2
                     val treeIndex = distContextMap[distContextMapSlice + context].toInt() and 0xFF
                     distanceCode = readSymbol(group2.codes, group2.trees[treeIndex], br)
+
                     if (distanceCode >= numDirectDistanceCodes) {
                         distanceCode -= numDirectDistanceCodes
                         val postfix = distanceCode and distancePostfixMask
@@ -665,21 +734,24 @@ internal object BrotliDecoder {
                 }
 
                 val distance = translateShortCodes(distanceCode, distRb, distRbIdx)
-                if (distance < 0) throw CompressionInvalidDataException("Negative Brotli distance")
+                if (distance < 0) throw CompressionException.InvalidData("Negative Brotli distance")
                 val maxDistance = minOf(output.size, maxBackwardDistance)
+
                 if (distance > maxDistance) {
-                    if (copyLength !in 4 .. 24) throw CompressionInvalidDataException("Invalid Brotli dictionary reference")
+                    if (copyLength !in 4 .. 24) throw CompressionException.InvalidData("Invalid Brotli dictionary reference")
                     val offset = DICTIONARY_OFFSETS_BY_LENGTH[copyLength]
                     val wordId = distance - maxDistance - 1
                     val shift = DICTIONARY_SIZE_BITS_BY_LENGTH[copyLength]
                     val mask = (1 shl shift) - 1
                     val wordIndex = wordId and mask
                     val transformIndex = wordId ushr shift
-                    if (transformIndex >= BrotliData.TRANSFORMS.size) throw CompressionInvalidDataException("Invalid Brotli dictionary transform")
+
+                    if (transformIndex >= BrotliData.TRANSFORMS.size) throw CompressionException.InvalidData("Invalid Brotli dictionary transform")
                     val wordOffset = offset + wordIndex * copyLength
-                    if (wordOffset < 0 || wordOffset + copyLength > BrotliData.DICTIONARY.size) throw CompressionInvalidDataException("Invalid Brotli dictionary word")
+                    if (wordOffset < 0 || wordOffset + copyLength > BrotliData.DICTIONARY.size) throw CompressionException.InvalidData("Invalid Brotli dictionary word")
                     val length = writeDictionaryWord(output, wordOffset, copyLength, BrotliData.TRANSFORMS[transformIndex])
-                    if (length > metaBlockLength) throw CompressionInvalidDataException("Brotli dictionary word exceeds meta-block")
+                    if (length > metaBlockLength) throw CompressionException.InvalidData("Brotli dictionary word exceeds meta-block")
+
                     metaBlockLength -= length
                 }
                 else {
@@ -687,7 +759,8 @@ internal object BrotliDecoder {
                         distRb[distRbIdx and 3] = distance
                         distRbIdx++
                     }
-                    if (copyLength > metaBlockLength) throw CompressionInvalidDataException("Brotli copy exceeds meta-block")
+
+                    if (copyLength > metaBlockLength) throw CompressionException.InvalidData("Brotli copy exceeds meta-block")
                     output.copyMatch(distance, copyLength)
                     metaBlockLength -= copyLength
                 }
@@ -695,14 +768,15 @@ internal object BrotliDecoder {
 
             if (last) break
         }
+
         br.jumpToByteBoundary()
         br.checkEnd()
     }
 
     private fun skipBytes(br: BitReader, count: Int) {
-        if ((br.bitPosition and 7) != 0) throw CompressionInvalidDataException("Unaligned Brotli metadata")
+        if ((br.bitPosition and 7) != 0) throw CompressionException.InvalidData("Unaligned Brotli metadata")
         val start = br.bitPosition ushr 3
-        if (start + count > br.data.size) throw CompressionTruncatedInputException("Truncated Brotli metadata", br.data.size)
+        if (start + count > br.data.size) throw CompressionException.TruncatedInput("Truncated Brotli metadata", br.data.size)
         br.bitPosition += count * 8
     }
 }

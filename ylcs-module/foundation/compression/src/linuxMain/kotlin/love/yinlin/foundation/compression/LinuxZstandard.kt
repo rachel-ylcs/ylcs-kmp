@@ -1,5 +1,4 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
-
+@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.foundation.compression
 
 import kotlinx.cinterop.*
@@ -32,7 +31,9 @@ internal class LinuxZstandard private constructor(
         val address = input.addressOf(start)
         val available = (end - start).toULong()
         val frameSize = findFrameSize(address, available)
+
         if (frameSize !in 1uL .. available) return null
+
         target.usePinned { output ->
             val count = decompress(output.addressOf(offset), size.toULong(), address, frameSize)
             if (count == size.toULong()) frameSize.toInt() else null

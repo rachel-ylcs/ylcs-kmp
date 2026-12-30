@@ -3,7 +3,7 @@ package love.yinlin.util
 import androidx.compose.runtime.Stable
 import love.yinlin.exception.catchingDefault
 import love.yinlin.exception.catchingNull
-import love.yinlin.foundation.compression.CompressionInvalidDataException
+import love.yinlin.foundation.compression.CompressionException
 import love.yinlin.foundation.compression.Zlib
 
 @Stable
@@ -442,7 +442,7 @@ object QrcDecrypter {
         val step3 = desDecrypt(step2, KEY3)
         // DES 可在完整 zlib 流后留下填充；保留 Inflater 忽略尾部的行为，仍由 Zlib 校验完整流和输出大小。
         val decompressed = catchingDefault({ failure ->
-            if (failure !is CompressionInvalidDataException || failure.offset !in 1 ..< step3.size) throw failure
+            if (failure !is CompressionException.InvalidData || failure.offset !in 1 ..< step3.size) throw failure
             zlib.decompress(step3.copyOf(failure.offset))
         }) { zlib.decompress(step3) }
         return decompressed.decodeToString()

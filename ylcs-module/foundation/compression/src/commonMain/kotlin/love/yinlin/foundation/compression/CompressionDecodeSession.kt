@@ -1,23 +1,59 @@
 package love.yinlin.foundation.compression
 
-import kotlinx.coroutines.suspendCancellableCoroutine
+import love.yinlin.coroutines.Coroutines
+import love.yinlin.coroutines.SyncFuture
+import love.yinlin.coroutines.emptyContext
 import love.yinlin.io.IncrementalSession
 import kotlin.coroutines.Continuation
-import kotlin.coroutines.EmptyCoroutineContext
-import kotlin.coroutines.resume
 import kotlin.coroutines.startCoroutine
 
-/**
- * 解析器只会在输入用尽时暂停。update 在调用线程恢复它，返回前解除对输入数组的引用。
- */
 internal class CompressionDecodeSession(
     private val output: CompressionSinkOutput,
     decode: suspend (CompressionStreamInput, CompressionDecodeOutput) -> Unit,
 ) : CompressionStreamInput(), IncrementalSession<ByteArray, Unit> {
+    private class BytesInput(private val data: ByteArray) : CompressionStreamInput() {
+        private val source = CompressionInput(data)
+        override val position: Int get() = source.position
+
+        override suspend fun readOrEnd(): Int = if (source.remaining == 0) -1 else source.readByte()
+        override suspend fun consume(block: (ByteArray, Int, Int) -> Int): Boolean {
+            if (source.remaining == 0) return false
+            source.skip(block(data, source.position, source.end))
+            return true
+        }
+
+        override suspend fun copyTo(output: CompressionDecodeOutput, count: Int) {
+            source.requireBytes(count)
+            output.write(data, source.position, count)
+            source.skip(count)
+        }
+    }
+
+    companion {
+        internal fun decodeOnce(
+            data: ByteArray,
+            output: CompressionOutput,
+            decode: suspend (CompressionStreamInput, CompressionDecodeOutput) -> Unit,
+        ) {
+            val input = BytesInput(data)
+
+            val parse: suspend () -> Unit = { decode(input, output) }
+            var completed: Result<Unit>? = null
+            parse.startCoroutine(object : Continuation<Unit> {
+                override val context = emptyContext
+                override fun resumeWith(result: Result<Unit>) {
+                    completed = result
+                }
+            })
+
+            checkNotNull(completed).getOrThrow()
+        }
+    }
+
     private var bytes: ByteArray? = null
     private var cursor = 0
     private var end = 0
-    private var waiting: Continuation<Unit>? = null
+    private var waiting: SyncFuture<Unit>? = null
     private var completed: Result<Unit>? = null
     private var atEnd = false
     private var closed = false
@@ -29,7 +65,7 @@ internal class CompressionDecodeSession(
     init {
         val parse: suspend () -> Unit = { decode(this, output) }
         parse.startCoroutine(object : Continuation<Unit> {
-            override val context = EmptyCoroutineContext
+            override val context = emptyContext
             override fun resumeWith(result: Result<Unit>) {
                 completed = result
             }
@@ -39,7 +75,7 @@ internal class CompressionDecodeSession(
     private suspend fun awaitInput(): Boolean {
         if (cursor < end) return true
         if (atEnd) return false
-        suspendCancellableCoroutine { waiting = it }
+        Coroutines.sync { waiting = it }
         return cursor < end
     }
 
@@ -60,7 +96,7 @@ internal class CompressionDecodeSession(
     override suspend fun copyTo(output: CompressionDecodeOutput, count: Int) {
         var pending = count
         while (pending > 0) {
-            if (!awaitInput()) throw CompressionTruncatedInputException("Truncated compressed data", position)
+            if (!awaitInput()) throw CompressionException.TruncatedInput("Truncated compressed data", position)
             val size = minOf(pending, end - cursor)
             output.write(checkNotNull(bytes), cursor, size)
             cursor += size
@@ -72,19 +108,20 @@ internal class CompressionDecodeSession(
     private fun resumeParser() {
         val next = waiting
         waiting = null
-        next?.resume(Unit)
+        next?.send()
         completed?.getOrThrow()
         output.emit()
     }
 
     override fun update(data: ByteArray, start: Int, end: Int) {
         check(!closed && !active) { "Decompression session is unavailable" }
-        if (start !in 0 .. end || end > data.size) throw CompressionInvalidArgumentException("Invalid source range")
+        if (start !in 0 .. end || end > data.size) throw CompressionException.InvalidArgument("Invalid source range")
         if (start == end) return
         active = true
         bytes = data
         cursor = start
         this.end = end
+
         try {
             resumeParser()
         }
@@ -118,39 +155,6 @@ internal class CompressionDecodeSession(
     private fun abortParser() {
         val next = waiting ?: return
         waiting = null
-        next.resumeWith(Result.failure(kotlin.coroutines.cancellation.CancellationException("Decompression session closed")))
+        next.cancel()
     }
-}
-
-internal fun decodeOnce(
-    data: ByteArray,
-    output: CompressionOutput,
-    decode: suspend (CompressionStreamInput, CompressionDecodeOutput) -> Unit,
-) {
-    val input = object : CompressionStreamInput() {
-        private val source = CompressionInput(data)
-        override val position: Int get() = source.position
-
-        override suspend fun readOrEnd(): Int = if (source.remaining == 0) -1 else source.readByte()
-        override suspend fun consume(block: (ByteArray, Int, Int) -> Int): Boolean {
-            if (source.remaining == 0) return false
-            source.skip(block(data, source.position, source.end))
-            return true
-        }
-
-        override suspend fun copyTo(output: CompressionDecodeOutput, count: Int) {
-            source.requireBytes(count)
-            output.write(data, source.position, count)
-            source.skip(count)
-        }
-    }
-    val parse: suspend () -> Unit = { decode(input, output) }
-    var completed: Result<Unit>? = null
-    parse.startCoroutine(object : Continuation<Unit> {
-        override val context = EmptyCoroutineContext
-        override fun resumeWith(result: Result<Unit>) {
-            completed = result
-        }
-    })
-    checkNotNull(completed).getOrThrow()
 }

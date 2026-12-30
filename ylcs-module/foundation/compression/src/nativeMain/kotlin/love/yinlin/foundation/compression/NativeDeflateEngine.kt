@@ -1,18 +1,13 @@
-@file:OptIn(ExperimentalForeignApi::class, UnsafeNumber::class)
-
+@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.foundation.compression
 
 import kotlinx.cinterop.*
+import love.yinlin.exception.cleaning
+import platform.zlib.*
 
-internal actual fun platformDeflateEncoder(): RawDeflateEngine? = NativeDeflateEngine(encode = true)
-
-internal actual fun platformDeflateDecoder(inputSize: Int?): RawDeflateEngine? = NativeDeflateEngine(encode = false)
-
-internal actual val hasPlatformDeflate: Boolean = true
-
-private class NativeDeflateEngine(private val encode: Boolean) : RawDeflateEngine {
+internal class NativeDeflateEngine(private val encode: Boolean) : RawDeflateEngine() {
     private val buffer = ByteArray(8192)
-    private val stream = nativeHeap.alloc<ZlibStream>().apply {
+    private val stream = nativeHeap.alloc<z_stream>().apply {
         zalloc = null
         zfree = null
         opaque = null
@@ -23,55 +18,62 @@ private class NativeDeflateEngine(private val encode: Boolean) : RawDeflateEngin
         private set
 
     init {
-        val status = initializeZlib(stream.ptr, encode)
+        val size = sizeOf<z_stream>().toInt()
+        val version = zlibVersion()
+        val status = if (encode) deflateInit2_(stream.ptr, Z_BEST_SPEED, Z_DEFLATED, -15, 8, Z_DEFAULT_STRATEGY, version, size)
+        else inflateInit2_(stream.ptr, -15, version, size)
+
         if (status != Z_OK) {
             nativeHeap.free(stream.rawPtr)
             error("Could not initialize zlib: $status")
         }
     }
 
-    override fun process(data: ByteArray, start: Int, end: Int, destination: CompressionOutput?, write: (ByteArray, Int) -> Unit, flush: DeflateFlush): Int {
+    override fun process(data: ByteArray, start: Int, end: Int, destination: CompressionOutput?, write: (ByteArray, Int) -> Unit, flush: Deflate.Flush): Int {
         val mode = when (flush) {
-            DeflateFlush.NONE -> Z_NO_FLUSH
-            DeflateFlush.SYNC -> Z_SYNC_FLUSH
-            DeflateFlush.FINISH -> Z_FINISH
+            Deflate.Flush.NONE -> Z_NO_FLUSH
+            Deflate.Flush.SYNC -> Z_SYNC_FLUSH
+            Deflate.Flush.FINISH -> Z_FINISH
         }
+
         return data.usePinned { input ->
             stream.next_in = if (start < end) input.addressOf(start).reinterpret() else null
             stream.avail_in = (end - start).convert()
-            try {
+            cleaning({
                 do {
                     var status = Z_OK
                     val full = writeDeflateOutput(buffer, destination, write) { bytes, offset, space ->
                         bytes.usePinned { target ->
                             stream.next_out = target.addressOf(offset).reinterpret()
                             stream.avail_out = space.convert()
-                            try {
-                                status = processZlib(stream.ptr, mode, encode)
-                            }
-                            finally {
+                            cleaning({
+                                status = if (encode) deflate(stream.ptr, mode) else inflate(stream.ptr, mode)
+                            }) {
                                 stream.next_out = null
                             }
                         }
+
                         finished = status == Z_STREAM_END
+
                         when (status) {
                             Z_OK, Z_STREAM_END, Z_BUF_ERROR -> Unit
-                            Z_DATA_ERROR, Z_NEED_DICT -> throw CompressionInvalidDataException("Invalid Deflate data")
+                            Z_DATA_ERROR, Z_NEED_DICT -> throw CompressionException.InvalidData("Invalid Deflate data")
                             else -> error("zlib operation failed: $status")
                         }
+
                         space - stream.avail_out.toInt()
                     }
                 } while (!finished && status != Z_BUF_ERROR && (stream.avail_in != 0u || full))
+
                 end - start - stream.avail_in.toInt()
-            }
-            finally {
+            }) {
                 stream.next_in = null
             }
         }
     }
 
     override fun close() {
-        closeZlib(stream.ptr, encode)
+        if (encode) deflateEnd(stream.ptr) else inflateEnd(stream.ptr)
         nativeHeap.free(stream.rawPtr)
     }
 }

@@ -1,11 +1,9 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
-
+@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.foundation.compression
 
 import kotlinx.cinterop.*
+import love.yinlin.exception.cleaning
 import kotlin.native.concurrent.ThreadLocal
-
-private const val MAX_CACHED_ENCODE_BUFFER = 64 * 1024 + 256
 
 @ThreadLocal
 private var xzEncodeBuffer: ByteArray? = null
@@ -16,6 +14,7 @@ internal class LinuxXz private constructor(
     private val filterEncoder: FilterEncoder?,
 ) : PlatformCompression {
     companion {
+        private const val MAX_CACHED_ENCODE_BUFFER = 64 * 1024 + 256
         private const val DECODER_MEMORY_LIMIT = 64uL * 1024uL * 1024uL
         private const val CHECK_CRC32 = 1u
 
@@ -28,51 +27,19 @@ internal class LinuxXz private constructor(
                 )
             }
         }
-    }
 
-    override fun encode(source: ByteArray, target: ByteArray): Int? {
-        val configuration = when {
-            source.size <= 4096 -> "lzma2:preset=0,dict=4KiB"
-            source.size <= 16384 -> "lzma2:preset=0,dict=16KiB"
-            source.size <= 65536 -> "lzma2:preset=0,dict=64KiB"
-            else -> null
-        }
-        if (configuration != null) {
-            val size = filterEncoder?.encode(configuration, source, target)
-            if (size != null) return size
-        }
-        return encodeBuffer(source, target) { input, output, written ->
-            compress(0u, CHECK_CRC32, null, input, source.size.toULong(), output, written, target.size.toULong())
-        }
-    }
-
-    override fun encodeTo(source: ByteArray, bound: Int, output: CompressionOutput): Boolean {
-        if (bound > MAX_CACHED_ENCODE_BUFFER) return super.encodeTo(source, bound, output)
-        val scratch = xzEncodeBuffer?.takeIf { it.size == bound } ?: ByteArray(bound)
-        xzEncodeBuffer = null
-        try {
-            val count = encode(source, scratch) ?: return false
-            output.write(scratch, 0, count)
-            return true
-        }
-        finally {
-            scratch.fill(0)
-            xzEncodeBuffer = scratch
-        }
-    }
-
-    override fun decode(source: ByteArray, start: Int, end: Int, target: ByteArray, offset: Int, size: Int): Int? = memScoped {
-        val memoryLimit = alloc<ULongVar>()
-        val consumed = alloc<ULongVar>()
-        val written = alloc<ULongVar>()
-        memoryLimit.value = DECODER_MEMORY_LIMIT
-        consumed.value = 0uL
-        written.value = 0uL
-        val available = (end - start).toULong()
-        source.usePinned { input ->
-            target.usePinned { output ->
-                val status = decompress(memoryLimit.ptr, 0u, null, input.addressOf(start), consumed.ptr, available, output.addressOf(offset), written.ptr, size.toULong())
-                if (status == 0 && consumed.value == available && written.value == size.toULong()) end - start else null
+        private inline fun encodeBuffer(
+            source: ByteArray,
+            target: ByteArray,
+            compress: (CPointer<ByteVar>, CPointer<ByteVar>, CPointer<ULongVar>) -> Int,
+        ): Int? = memScoped {
+            val written = alloc<ULongVar>()
+            written.value = 0uL
+            source.usePinned { input ->
+                target.usePinned { output ->
+                    val status = compress(input.addressOf(0), output.addressOf(0), written.ptr)
+                    if (status == 0 && written.value in 1uL .. target.size.toULong()) written.value.toInt() else null
+                }
             }
         }
     }
@@ -97,29 +64,63 @@ internal class LinuxXz private constructor(
             // contains a uint64_t id and an options pointer on Linux x64.
             val filters = allocArray<ULongVar>(10)
             if (parseFilters(configuration.cstr.getPointer(this), null, filters, 0u, null) != null) return@memScoped null
-            try {
+
+            cleaning({
                 encodeBuffer(source, target) { input, output, written ->
                     compress(filters, CHECK_CRC32, null, input, source.size.toULong(), output, written, target.size.toULong())
                 }
-            }
-            finally {
+            }) {
                 freeFilters(filters, null)
             }
         }
     }
-}
 
-private inline fun encodeBuffer(
-    source: ByteArray,
-    target: ByteArray,
-    compress: (CPointer<ByteVar>, CPointer<ByteVar>, CPointer<ULongVar>) -> Int,
-): Int? = memScoped {
-    val written = alloc<ULongVar>()
-    written.value = 0uL
-    source.usePinned { input ->
-        target.usePinned { output ->
-            val status = compress(input.addressOf(0), output.addressOf(0), written.ptr)
-            if (status == 0 && written.value in 1uL .. target.size.toULong()) written.value.toInt() else null
+    override fun encode(source: ByteArray, target: ByteArray): Int? {
+        val configuration = when {
+            source.size <= 4096 -> "lzma2:preset=0,dict=4KiB"
+            source.size <= 16384 -> "lzma2:preset=0,dict=16KiB"
+            source.size <= 65536 -> "lzma2:preset=0,dict=64KiB"
+            else -> null
+        }
+
+        if (configuration != null) {
+            val size = filterEncoder?.encode(configuration, source, target)
+            if (size != null) return size
+        }
+
+        return encodeBuffer(source, target) { input, output, written ->
+            compress(0u, CHECK_CRC32, null, input, source.size.toULong(), output, written, target.size.toULong())
+        }
+    }
+
+    override fun encodeTo(source: ByteArray, bound: Int, output: CompressionOutput): Boolean {
+        if (bound > MAX_CACHED_ENCODE_BUFFER) return super.encodeTo(source, bound, output)
+        val scratch = xzEncodeBuffer?.takeIf { it.size == bound } ?: ByteArray(bound)
+        xzEncodeBuffer = null
+
+        return cleaning({
+            val count = encode(source, scratch) ?: return false
+            output.write(scratch, 0, count)
+            true
+        }) {
+            scratch.fill(0)
+            xzEncodeBuffer = scratch
+        }
+    }
+
+    override fun decode(source: ByteArray, start: Int, end: Int, target: ByteArray, offset: Int, size: Int): Int? = memScoped {
+        val memoryLimit = alloc<ULongVar>()
+        val consumed = alloc<ULongVar>()
+        val written = alloc<ULongVar>()
+        memoryLimit.value = DECODER_MEMORY_LIMIT
+        consumed.value = 0uL
+        written.value = 0uL
+        val available = (end - start).toULong()
+        source.usePinned { input ->
+            target.usePinned { output ->
+                val status = decompress(memoryLimit.ptr, 0u, null, input.addressOf(start), consumed.ptr, available, output.addressOf(offset), written.ptr, size.toULong())
+                if (status == 0 && consumed.value == available && written.value == size.toULong()) end - start else null
+            }
         }
     }
 }

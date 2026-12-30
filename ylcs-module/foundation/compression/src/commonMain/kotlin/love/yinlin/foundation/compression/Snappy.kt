@@ -3,7 +3,7 @@ package love.yinlin.foundation.compression
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 
-/** Snappy 原始块格式。 */
+/** Snappy 原始块格式 */
 class Snappy(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_LIMIT) : CompressionCodec {
     init {
         CompressionCodec.checkDecompressionLimit(maxDecompressedSize)
@@ -43,8 +43,7 @@ class Snappy(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSI
         }
     }
 
-    override fun compress(data: ByteArray): ByteArray =
-        compressPlatformBytes(data, maxCompressedSize(data.size), PlatformCompressionFormat.Snappy) { encode(data, it) }
+    override fun compress(data: ByteArray): ByteArray = compressPlatformBytes(data, maxCompressedSize(data.size), PlatformCompressionFormat.Snappy) { encode(data, it) }
 
     override fun compressPlaceable(src: ByteArray, dst: ByteArray, dstOffset: Int): Int = CompressionOutput.writeInto(src, dst, dstOffset) { output ->
         output.compressPlatform(src, PlatformCompressionFormat.Snappy, { maxCompressedSize(src.size) }) { encode(src, it) }
@@ -56,9 +55,10 @@ class Snappy(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSI
         var position = 0
         var anchor = 0
         if (src.size >= 4) {
-            val shift = lzHashShift(src.size)
+            val shift = LZ4.hashShift(src.size)
             val table = IntArray(1 shl (32 - shift))
             val searchLimit = src.size - 4
+
             while (position <= searchLimit) {
                 val word = io.readInt(position, Endian.LITTLE)
                 val hash = (word * -1640531535) ushr shift
@@ -69,7 +69,7 @@ class Snappy(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSI
                     continue
                 }
                 writeLiteral(output, src, anchor, position - anchor)
-                val length = lzMatchLength(io, candidate, position, src.size)
+                val length = LZ4.matchLength(io, candidate, position, src.size)
                 writeCopy(output, position - candidate, length)
                 position += length
                 anchor = position
@@ -79,6 +79,7 @@ class Snappy(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSI
                 }
             }
         }
+
         writeLiteral(output, src, anchor, src.size - anchor)
     }
 
@@ -86,11 +87,14 @@ class Snappy(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSI
         val input = CompressionInput(data)
         val expectedSize = input.readVarInt()
         output.checkSize(expectedSize)
+
         if (expectedSize >= 256) {
             val backend = platformCompression(PlatformCompressionFormat.Snappy)
             if (backend != null && output.decodePlatform(backend, data, 0, data.size, expectedSize) != null) return
         }
+
         output.reserve(expectedSize)
+
         while (input.remaining > 0) {
             val tag = input.readByte()
             when (tag and 3) {
@@ -100,10 +104,10 @@ class Snappy(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSI
                         val byteCount = value - 59
                         value = 0
                         repeat(byteCount) { index -> value = value or (input.readByte() shl (index * 8)) }
-                        if (value < 0 || value == Int.MAX_VALUE) throw CompressionInvalidDataException("Snappy literal length overflow", offset = input.position)
+                        if (value < 0 || value == Int.MAX_VALUE) throw CompressionException.InvalidData("Snappy literal length overflow", offset = input.position)
                     }
                     val length = value + 1
-                    if (length > expectedSize - output.size) throw CompressionInvalidDataException("Snappy literal exceeds declared size", offset = input.position)
+                    if (length > expectedSize - output.size) throw CompressionException.InvalidData("Snappy literal exceeds declared size", offset = input.position)
                     input.copyTo(output, length)
                 }
                 else -> {
@@ -123,12 +127,13 @@ class Snappy(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSI
                             distance = input.readIntLE()
                         }
                     }
-                    if (length > expectedSize - output.size) throw CompressionInvalidDataException("Snappy match exceeds declared size", offset = input.position)
+                    if (length > expectedSize - output.size) throw CompressionException.InvalidData("Snappy match exceeds declared size", offset = input.position)
                     output.copyMatch(distance, length)
                 }
             }
         }
-        if (output.size != expectedSize) throw CompressionInvalidDataException("Snappy size does not match its header", offset = input.position)
+
+        if (output.size != expectedSize) throw CompressionException.InvalidData("Snappy size does not match its header", offset = input.position)
     }
 
     override fun decompress(data: ByteArray): ByteArray = CompressionOutput.decompressBytes(maxDecompressedSize) {

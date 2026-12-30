@@ -1,10 +1,11 @@
 package love.yinlin.foundation.compression
 
 /**
- * Zstandard RFC 8878 帧编解码（无字典）。
+ * Zstandard RFC 8878 帧编解码（无字典）
  *
- * 解码支持标准帧的 raw/RLE/compressed 块、Huffman 与 FSE、校验和及跳过帧；
- * 编码输出标准帧。通用编码器写入 raw/RLE 块。
+ * 解码支持标准帧的 raw/RLE/compressed 块、Huffman 与 FSE、校验和及跳过帧
+ *
+ * 编码输出标准帧。通用编码器写入 raw/RLE 块
  */
 class Zstandard(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_LIMIT) : CompressionCodec {
     private companion object {
@@ -21,13 +22,13 @@ class Zstandard(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRE
         return CompressionCodec.compressedBound(sourceSize, 32L + chunks * 3L)
     }
 
-    override fun compress(data: ByteArray): ByteArray =
-        compressPlatformBytes(data, maxCompressedSize(data.size), PlatformCompressionFormat.Zstandard) { encode(data, it) }
+    override fun compress(data: ByteArray): ByteArray = compressPlatformBytes(data, maxCompressedSize(data.size), PlatformCompressionFormat.Zstandard) { encode(data, it) }
 
     private fun writeHeader(output: CompressionOutput, size: Int) {
         output.writeIntLE(MAGIC)
         val fcsFlag: Int
         val fcsSize: Int
+
         when {
             size <= 0xFF -> {
                 fcsFlag = 0
@@ -42,8 +43,10 @@ class Zstandard(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRE
                 fcsSize = 4
             }
         }
+
         // single segment flag + fcs flag; no checksum, no dictionary id.
         output.writeByte((fcsFlag shl 6) or 0x20)
+
         when (fcsSize) {
             1 -> output.writeByte(size)
             2 -> output.writeShortLE(size - 256)
@@ -60,16 +63,24 @@ class Zstandard(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRE
     }
 
     override fun compressPlaceable(src: ByteArray, dst: ByteArray, dstOffset: Int): Int = CompressionOutput.writeInto(src, dst, dstOffset) { output ->
-        output.compressPlatform(src, PlatformCompressionFormat.Zstandard, { maxCompressedSize(src.size) }) { encode(src, it) }
+        output.compressPlatform(
+            source = src,
+            format = PlatformCompressionFormat.Zstandard,
+            bound = { maxCompressedSize(src.size) },
+            fallback = { encode(src, it) }
+        )
     }
 
     private fun encode(src: ByteArray, output: CompressionOutput) {
         writeHeader(output, src.size)
+
         if (src.isEmpty()) {
             writeSimpleBlockHeader(output, 0, last = true, rle = false)
             return
         }
+
         var position = 0
+
         while (position < src.size) {
             val length = minOf(BLOCK_MAX_SIZE, src.size - position)
             val last = position + length == src.size

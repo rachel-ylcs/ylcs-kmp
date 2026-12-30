@@ -13,7 +13,7 @@ class TestModernCompressionFormats {
             assertTrue(encoded.size <= codec.maxCompressedSize(size))
             assertDecoded(codec, encoded, source)
             val tooSmall = ByteArray(5) { 0x5A }
-            assertFailsWith<CompressionOutputTooSmallException> { codec.compressPlaceable(source, tooSmall, 1) }
+            assertFailsWith<CompressionException.OutputTooSmall> { codec.compressPlaceable(source, tooSmall, 1) }
             assertContentEquals(ByteArray(5) { 0x5A }, tooSmall)
             val destination = ByteArray(encoded.size + 2) { 0x5A }
             assertEquals(encoded.size, codec.compressPlaceable(source, destination, 1))
@@ -29,10 +29,10 @@ class TestModernCompressionFormats {
         val expected = ByteArray(65536) { (it % 43).toByte() }
         val codec = XZ()
         assertDecoded(codec, encoded, expected)
-        assertFailsWith<CompressionOutputLimitExceededException> { XZ(expected.size - 1).decompress(encoded) }
+        assertFailsWith<CompressionException.OutputLimitExceeded> { XZ(expected.size - 1).decompress(encoded) }
         val checksum = encoded.size - 28
         encoded[checksum] = (encoded[checksum].toInt() xor 1).toByte()
-        assertFailsWith<CompressionChecksumMismatchException> { codec.decompress(encoded) }
+        assertFailsWith<CompressionException.ChecksumMismatch> { codec.decompress(encoded) }
     }
 
     @Test
@@ -88,7 +88,7 @@ class TestModernCompressionFormats {
         val encoded = codec.compress(first) + skippableFrame + codec.compress(second)
         val expected = first + second
         assertDecoded(codec, encoded, expected)
-        assertFailsWith<CompressionOutputLimitExceededException> { Zstandard(expected.size - 1).decompress(encoded) }
+        assertFailsWith<CompressionException.OutputLimitExceeded> { Zstandard(expected.size - 1).decompress(encoded) }
     }
 
     @Test
@@ -124,8 +124,8 @@ class TestModernCompressionFormats {
         val source = ByteArray(70117) { pattern[it % pattern.size] }
         val encoded = Brotli().compress(source)
         assertDecoded(Brotli(source.size), encoded, source)
-        assertFailsWith<CompressionOutputLimitExceededException> { Brotli(source.size - 1).decompress(encoded) }
-        assertFailsWith<CompressionInvalidDataException> { Brotli().decompress(encoded + 0.toByte()) }
+        assertFailsWith<CompressionException.OutputLimitExceeded> { Brotli(source.size - 1).decompress(encoded) }
+        assertFailsWith<CompressionException.InvalidData> { Brotli().decompress(encoded + 0.toByte()) }
     }
 
     private fun checkNotNull(value: ByteArray?): ByteArray = value ?: error("Missing fixture payload")

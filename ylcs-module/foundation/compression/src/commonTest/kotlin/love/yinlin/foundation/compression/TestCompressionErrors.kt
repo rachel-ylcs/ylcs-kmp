@@ -13,10 +13,10 @@ class TestCompressionErrors {
         ]
         for ([codec, hex] in cases) {
             val data = compressionHex(hex)
-            assertFailsWith<CompressionTruncatedInputException> { codec.decompress(data) }
-            assertFailsWith<CompressionTruncatedInputException> { codec.decompressPlaceable(data, ByteArray(64)) }
+            assertFailsWith<CompressionException.TruncatedInput> { codec.decompress(data) }
+            assertFailsWith<CompressionException.TruncatedInput> { codec.decompressPlaceable(data, ByteArray(64)) }
         }
-        val error = assertFailsWith<CompressionTruncatedInputException> { RLE().decompress(compressionHex("004201")) }
+        val error = assertFailsWith<CompressionException.TruncatedInput> { RLE().decompress(compressionHex("004201")) }
         assertEquals(3, error.offset)
         assertTrue(error.message.orEmpty().contains("byte 3"))
     }
@@ -30,11 +30,11 @@ class TestCompressionErrors {
         ]
         for ([codec, hex] in cases) {
             val data = compressionHex(hex)
-            assertFailsWith<CompressionInvalidDataException> { codec.decompress(data) }
-            assertFailsWith<CompressionInvalidDataException> { codec.decompressPlaceable(data, ByteArray(64)) }
+            assertFailsWith<CompressionException.InvalidData> { codec.decompress(data) }
+            assertFailsWith<CompressionException.InvalidData> { codec.decompressPlaceable(data, ByteArray(64)) }
         }
         val gzip = Gzip().compress([]).apply { this[3] = 0xE0.toByte() }
-        assertFailsWith<CompressionInvalidDataException> { Gzip().decompress(gzip) }
+        assertFailsWith<CompressionException.InvalidData> { Gzip().decompress(gzip) }
     }
 
     @Test
@@ -45,8 +45,8 @@ class TestCompressionErrors {
             Gzip() to Gzip().compress([]).apply { this[2] = 0 }
         ]
         for ([codec, data] in cases) {
-            assertFailsWith<CompressionUnsupportedFormatException> { codec.decompress(data) }
-            assertFailsWith<CompressionUnsupportedFormatException> { codec.decompressPlaceable(data, ByteArray(64)) }
+            assertFailsWith<CompressionException.UnsupportedFormat> { codec.decompress(data) }
+            assertFailsWith<CompressionException.UnsupportedFormat> { codec.decompressPlaceable(data, ByteArray(64)) }
         }
     }
 
@@ -54,27 +54,27 @@ class TestCompressionErrors {
     fun damagedChecksumsAndGzipSizeAreDistinguished() {
         val source = "checksum".convert()
         val zlib = Zlib().compress(source).apply { this[lastIndex] = (this[lastIndex].toInt() xor 1).toByte() }
-        assertEquals(zlib.size - 4, assertFailsWith<CompressionChecksumMismatchException> { Zlib().decompress(zlib) }.offset)
-        assertFailsWith<CompressionChecksumMismatchException> { Zlib().decompressPlaceable(zlib, ByteArray(source.size), 0) }
+        assertEquals(zlib.size - 4, assertFailsWith<CompressionException.ChecksumMismatch> { Zlib().decompress(zlib) }.offset)
+        assertFailsWith<CompressionException.ChecksumMismatch> { Zlib().decompressPlaceable(zlib, ByteArray(source.size), 0) }
 
         val gzip = Gzip().compress(source)
         val badCrc = gzip.copyOf().apply { this[size - 8] = (this[size - 8].toInt() xor 1).toByte() }
-        assertEquals(gzip.size - 8, assertFailsWith<CompressionChecksumMismatchException> { Gzip().decompress(badCrc) }.offset)
-        assertFailsWith<CompressionChecksumMismatchException> { Gzip().decompressPlaceable(badCrc, ByteArray(source.size)) }
+        assertEquals(gzip.size - 8, assertFailsWith<CompressionException.ChecksumMismatch> { Gzip().decompress(badCrc) }.offset)
+        assertFailsWith<CompressionException.ChecksumMismatch> { Gzip().decompressPlaceable(badCrc, ByteArray(source.size)) }
         val badSize = gzip.copyOf().apply { this[lastIndex] = (this[lastIndex].toInt() xor 1).toByte() }
-        assertFailsWith<CompressionInvalidDataException> { Gzip().decompress(badSize) }
-        assertFailsWith<CompressionInvalidDataException> { Gzip().decompressPlaceable(badSize, ByteArray(source.size)) }
+        assertFailsWith<CompressionException.InvalidData> { Gzip().decompress(badSize) }
+        assertFailsWith<CompressionException.InvalidData> { Gzip().decompressPlaceable(badSize, ByteArray(source.size)) }
     }
 
     @Test
     fun snappyValidatesDeclaredSizesBeforeWritingOrAllocatingOutput() {
         val hugeLength = compressionHex("ffffffff07")
-        assertFailsWith<CompressionOutputLimitExceededException> { Snappy().decompress(hugeLength) }
-        assertFailsWith<CompressionOutputLimitExceededException> { Snappy().decompressPlaceable(hugeLength, ByteArray(64)) }
-        assertFailsWith<CompressionInvalidDataException> { Snappy().decompress(compressionHex("ffffffff08")) }
-        assertFailsWith<CompressionInvalidDataException> { Snappy().decompress(compressionHex("01")) }
+        assertFailsWith<CompressionException.OutputLimitExceeded> { Snappy().decompress(hugeLength) }
+        assertFailsWith<CompressionException.OutputLimitExceeded> { Snappy().decompressPlaceable(hugeLength, ByteArray(64)) }
+        assertFailsWith<CompressionException.InvalidData> { Snappy().decompress(compressionHex("ffffffff08")) }
+        assertFailsWith<CompressionException.InvalidData> { Snappy().decompress(compressionHex("01")) }
         val dst = ByteArray(3) { 0x5A }
-        assertFailsWith<CompressionOutputTooSmallException> { Snappy().decompressPlaceable(compressionHex("040c01020304"), dst) }
+        assertFailsWith<CompressionException.OutputTooSmall> { Snappy().decompressPlaceable(compressionHex("040c01020304"), dst) }
         assertContentEquals(ByteArray(3) { 0x5A }, dst)
     }
 
@@ -82,8 +82,8 @@ class TestCompressionErrors {
     fun rawDeflateAndZlibRejectTrailingData() {
         for (codec in [Deflate(), Zlib()]) {
             val encoded = codec.compress([]) + 0
-            assertFailsWith<CompressionInvalidDataException> { codec.decompress(encoded) }
-            assertFailsWith<CompressionInvalidDataException> { codec.decompressPlaceable(encoded, ByteArray(64)) }
+            assertFailsWith<CompressionException.InvalidData> { codec.decompress(encoded) }
+            assertFailsWith<CompressionException.InvalidData> { codec.decompressPlaceable(encoded, ByteArray(64)) }
         }
     }
 
