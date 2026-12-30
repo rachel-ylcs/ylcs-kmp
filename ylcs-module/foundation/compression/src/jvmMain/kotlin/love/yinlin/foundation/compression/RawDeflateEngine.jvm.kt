@@ -16,13 +16,13 @@ private class JvmDeflateEncoder : RawDeflateEngine {
     private val deflater = Deflater(Deflater.BEST_SPEED, true)
     override val finished: Boolean get() = deflater.finished()
 
-    override fun process(data: ByteArray, start: Int, end: Int, output: CompressionWriter, flush: DeflateFlush): Int {
+    override fun process(data: ByteArray, start: Int, end: Int, destination: CompressionOutput?, write: (ByteArray, Int) -> Unit, flush: DeflateFlush): Int {
         val mode = if (flush == DeflateFlush.SYNC) Deflater.SYNC_FLUSH else Deflater.NO_FLUSH
         deflater.setInput(data, start, end - start)
         if (flush == DeflateFlush.FINISH) deflater.finish()
         try {
             do {
-                val full = output.writeDeflateOutput(buffer) { bytes, start, space -> deflater.deflate(bytes, start, space, mode) }
+                val full = writeDeflateOutput(buffer, destination, write) { bytes, offset, space -> deflater.deflate(bytes, offset, space, mode) }
             } while (!finished && (!deflater.needsInput() || full || flush == DeflateFlush.FINISH))
         }
         finally {
@@ -39,12 +39,12 @@ private class JvmDeflateDecoder : RawDeflateEngine {
     private val inflater = Inflater(true)
     override val finished: Boolean get() = inflater.finished()
 
-    override fun process(data: ByteArray, start: Int, end: Int, output: CompressionWriter, flush: DeflateFlush): Int {
+    override fun process(data: ByteArray, start: Int, end: Int, destination: CompressionOutput?, write: (ByteArray, Int) -> Unit, flush: DeflateFlush): Int {
         inflater.setInput(data, start, end - start)
         try {
             do {
                 var produced = 0
-                output.writeDeflateOutput(buffer) { bytes, offset, space ->
+                writeDeflateOutput(buffer, destination, write) { bytes, offset, space ->
                     inflater.inflate(bytes, offset, space).also { produced = it }
                 }
                 if (produced == 0 && !finished && !inflater.needsInput()) throw CompressionInvalidDataException("Invalid Deflate data")

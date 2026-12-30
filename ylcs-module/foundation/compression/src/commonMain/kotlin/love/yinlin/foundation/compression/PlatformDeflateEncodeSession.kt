@@ -1,11 +1,13 @@
 package love.yinlin.foundation.compression
 
+import kotlinx.io.Sink
+
 internal class PlatformDeflateEncodeSession(
-    output: CompressionSinkOutput,
+    output: Sink,
     private val engine: RawDeflateEngine,
-    private val writeHeader: (CompressionWriter) -> Unit,
+    private val writeHeader: (Sink) -> Unit,
     private val updateChecksum: (ByteArray, Int, Int) -> Unit,
-    private val writeTrailer: (CompressionWriter, Int) -> Unit,
+    private val writeTrailer: (Sink, Int) -> Unit,
 ) : CompressionEncodeSession(output) {
     private var started = false
     private var size = 0

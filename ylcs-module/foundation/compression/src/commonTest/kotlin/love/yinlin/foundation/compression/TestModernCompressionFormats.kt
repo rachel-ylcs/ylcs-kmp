@@ -50,16 +50,16 @@ class TestModernCompressionFormats {
 
     @Test
     fun decodesExternalXzBrotliAndZstandardFixtures() {
-        for ((name, fixture) in TestModernFixtures.xz) {
-            val payload = CheckNotNull(TestModernFixtures.payloads[name.substringBefore('_')])
+        for ([name, fixture] in TestModernFixtures.xz) {
+            val payload = this@TestModernCompressionFormats.checkNotNull(TestModernFixtures.payloads[name.substringBefore('_')])
             assertDecoded(XZ(), compressionHex(fixture), payload)
         }
-        for ((name, fixture) in TestModernFixtures.brotli) {
-            val payload = CheckNotNull(TestModernFixtures.payloads[name.substringBefore('_')])
+        for ([name, fixture] in TestModernFixtures.brotli) {
+            val payload = this@TestModernCompressionFormats.checkNotNull(TestModernFixtures.payloads[name.substringBefore('_')])
             assertDecoded(Brotli(), compressionHex(fixture), payload)
         }
-        for ((name, fixture) in TestModernFixtures.zstd) {
-            val payload = CheckNotNull(TestModernFixtures.payloads[name.substringBefore('_')])
+        for ([name, fixture] in TestModernFixtures.zstd) {
+            val payload = this@TestModernCompressionFormats.checkNotNull(TestModernFixtures.payloads[name.substringBefore('_')])
             assertDecoded(Zstandard(), compressionHex(fixture), payload)
         }
     }
@@ -70,7 +70,7 @@ class TestModernCompressionFormats {
             XZ() to TestModernFixtures.xz.getValue("empty_4"),
             Brotli() to "a101",
         ]
-        for ((codec, hex) in cases) {
+        for ([codec, hex] in cases) {
             val encoded = compressionHex(hex)
             assertDecoded(codec, encoded, [])
         }
@@ -128,5 +128,5 @@ class TestModernCompressionFormats {
         assertFailsWith<CompressionInvalidDataException> { Brotli().decompress(encoded + 0.toByte()) }
     }
 
-    private fun CheckNotNull(value: ByteArray?): ByteArray = value ?: error("Missing fixture payload")
+    private fun checkNotNull(value: ByteArray?): ByteArray = value ?: error("Missing fixture payload")
 }

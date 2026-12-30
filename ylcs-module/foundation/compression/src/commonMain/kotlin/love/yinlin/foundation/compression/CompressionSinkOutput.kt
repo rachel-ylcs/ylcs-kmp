@@ -4,7 +4,7 @@ import kotlinx.io.Sink
 
 internal class CompressionSinkOutput(
     private val sink: Sink,
-    private val limit: Int? = null,
+    private val limit: Int,
 ) : CompressionDecodeOutput {
     private val buffer = ByteArray(8192)
     private var history: ByteArray = []
@@ -19,7 +19,7 @@ internal class CompressionSinkOutput(
     }
 
     private fun checkSpace(count: Int) {
-        if (limit != null && count > limit - total) throw CompressionOutputLimitExceededException("Output exceeds the configured limit")
+        if (count > limit - total) throw CompressionOutputLimitExceededException("Output exceeds the configured limit")
     }
 
     private fun append(value: Byte) {

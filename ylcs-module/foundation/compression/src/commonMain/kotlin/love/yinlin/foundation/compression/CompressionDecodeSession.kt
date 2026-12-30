@@ -11,7 +11,7 @@ import kotlin.coroutines.startCoroutine
  * 解析器只会在输入用尽时暂停。update 在调用线程恢复它，返回前解除对输入数组的引用。
  */
 internal class CompressionDecodeSession(
-    private val output: CompressionDecodeOutput,
+    private val output: CompressionSinkOutput,
     decode: suspend (CompressionStreamInput, CompressionDecodeOutput) -> Unit,
 ) : CompressionStreamInput(), IncrementalSession<ByteArray, Unit> {
     private var bytes: ByteArray? = null
@@ -57,7 +57,7 @@ internal class CompressionDecodeSession(
         return true
     }
 
-    override suspend fun copyTo(output: CompressionWriter, count: Int) {
+    override suspend fun copyTo(output: CompressionDecodeOutput, count: Int) {
         var pending = count
         while (pending > 0) {
             if (!awaitInput()) throw CompressionTruncatedInputException("Truncated compressed data", position)
@@ -74,7 +74,7 @@ internal class CompressionDecodeSession(
         waiting = null
         next?.resume(Unit)
         completed?.getOrThrow()
-        (output as? CompressionSinkOutput)?.emit()
+        output.emit()
     }
 
     override fun update(data: ByteArray, start: Int, end: Int) {
@@ -138,7 +138,7 @@ internal fun decodeOnce(
             return true
         }
 
-        override suspend fun copyTo(output: CompressionWriter, count: Int) {
+        override suspend fun copyTo(output: CompressionDecodeOutput, count: Int) {
             source.requireBytes(count)
             output.write(data, source.position, count)
             source.skip(count)

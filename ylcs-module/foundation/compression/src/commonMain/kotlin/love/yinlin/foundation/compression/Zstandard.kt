@@ -24,7 +24,7 @@ class Zstandard(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRE
     override fun compress(data: ByteArray): ByteArray =
         compressPlatformBytes(data, maxCompressedSize(data.size), PlatformCompressionFormat.Zstandard) { encode(data, it) }
 
-    private fun writeHeader(output: CompressionWriter, size: Int) {
+    private fun writeHeader(output: CompressionOutput, size: Int) {
         output.writeIntLE(MAGIC)
         val fcsFlag: Int
         val fcsSize: Int
@@ -51,7 +51,7 @@ class Zstandard(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRE
         }
     }
 
-    private fun writeSimpleBlockHeader(output: CompressionWriter, size: Int, last: Boolean, rle: Boolean) {
+    private fun writeSimpleBlockHeader(output: CompressionOutput, size: Int, last: Boolean, rle: Boolean) {
         val type = if (rle) 1 else 0
         val value = (size shl 3) or (type shl 1) or (if (last) 1 else 0)
         output.writeByte(value)

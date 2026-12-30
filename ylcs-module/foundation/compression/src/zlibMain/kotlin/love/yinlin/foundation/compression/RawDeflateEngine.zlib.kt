@@ -30,7 +30,7 @@ private class NativeDeflateEngine(private val encode: Boolean) : RawDeflateEngin
         }
     }
 
-    override fun process(data: ByteArray, start: Int, end: Int, output: CompressionWriter, flush: DeflateFlush): Int {
+    override fun process(data: ByteArray, start: Int, end: Int, destination: CompressionOutput?, write: (ByteArray, Int) -> Unit, flush: DeflateFlush): Int {
         val mode = when (flush) {
             DeflateFlush.NONE -> Z_NO_FLUSH
             DeflateFlush.SYNC -> Z_SYNC_FLUSH
@@ -42,7 +42,7 @@ private class NativeDeflateEngine(private val encode: Boolean) : RawDeflateEngin
             try {
                 do {
                     var status = Z_OK
-                    val full = output.writeDeflateOutput(buffer) { bytes, offset, space ->
+                    val full = writeDeflateOutput(buffer, destination, write) { bytes, offset, space ->
                         bytes.usePinned { target ->
                             stream.next_out = target.addressOf(offset).reinterpret()
                             stream.avail_out = space.convert()

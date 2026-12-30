@@ -7,7 +7,8 @@ import platform.windows.*
 
 actual class PositionalFileReader actual constructor(file: File) : AutoCloseable {
     actual val supported: Boolean = file is NativeFile
-    private var handle: HANDLE? = if (supported) CreateFileW(
+    // Match the narrow paths used by kotlinx.io for NativeFile operations on MinGW.
+    private var handle: HANDLE? = if (supported) CreateFileA(
         lpFileName = file.path,
         dwDesiredAccess = GENERIC_READ,
         dwShareMode = (FILE_SHARE_READ or FILE_SHARE_WRITE or FILE_SHARE_DELETE).toUInt(),

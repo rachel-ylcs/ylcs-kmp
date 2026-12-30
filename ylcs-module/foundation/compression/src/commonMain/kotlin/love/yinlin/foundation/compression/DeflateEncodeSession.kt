@@ -1,11 +1,13 @@
 package love.yinlin.foundation.compression
 
+import kotlinx.io.Sink
+
 internal class DeflateEncodeSession(
-    output: CompressionSinkOutput,
+    output: Sink,
     private val deflate: Deflate,
-    private val writeHeader: (CompressionWriter) -> Unit = {},
+    private val writeHeader: (Sink) -> Unit = {},
     private val updateChecksum: (ByteArray, Int, Int) -> Unit = { _, _, _ -> },
-    private val writeTrailer: (CompressionWriter, Int) -> Unit = { _, _ -> },
+    private val writeTrailer: (Sink, Int) -> Unit = { _, _ -> },
 ) : CompressionEncodeSession(output) {
     private val blockSize = 65535
     private val windowSize = 32768

@@ -1,6 +1,7 @@
 package love.yinlin.foundation.compression
 
 import kotlinx.io.Sink
+import kotlinx.io.writeShortLe
 import love.yinlin.bit.bitMask
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
@@ -95,7 +96,18 @@ class Deflate(private val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DE
         }
     }
 
-    internal class DeflateBitWriter(val output: CompressionWriter) {
+    internal class DeflateBitWriter private constructor(
+        private val writeByte: (Int) -> Unit,
+        private val writeShortLE: (Int) -> Unit,
+        private val write: (ByteArray, Int, Int) -> Unit,
+    ) {
+        constructor(output: CompressionOutput) : this(output::writeByte, output::writeShortLE, output::write)
+        constructor(output: Sink) : this(
+            { output.writeByte(it.toByte()) },
+            { output.writeShortLe(it.toShort()) },
+            { data, offset, count -> output.write(data, offset, offset + count) },
+        )
+
         private var buffer = 0
         var bitCount = 0
             private set
@@ -104,7 +116,7 @@ class Deflate(private val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DE
             buffer = buffer or ((value and width.bitMask) shl bitCount)
             bitCount += width
             while (bitCount >= 8) {
-                output.writeByte(buffer)
+                writeByte(buffer)
                 buffer = buffer ushr 8
                 bitCount -= 8
             }
@@ -112,10 +124,17 @@ class Deflate(private val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DE
 
         fun align() {
             if (bitCount != 0) {
-                output.writeByte(buffer)
+                writeByte(buffer)
                 buffer = 0
                 bitCount = 0
             }
+        }
+
+        fun writeStoredBlock(data: ByteArray, start: Int, end: Int) {
+            val size = end - start
+            writeShortLE(size)
+            writeShortLE(size xor 0xFFFF)
+            write(data, start, size)
         }
     }
 
@@ -190,7 +209,7 @@ class Deflate(private val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DE
         bits.write(FIXED_CODES[symbol], FIXED_LENGTHS[symbol])
     }
 
-    internal fun encode(data: ByteArray, output: CompressionWriter) {
+    internal fun encode(data: ByteArray, output: CompressionOutput) {
         val engine = if (hasPlatformDeflate && preferPlatformDeflate(data, 0, data.size)) platformDeflateEncoder() else null
         if (engine != null) {
             engine.use {
@@ -281,9 +300,7 @@ class Deflate(private val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DE
         else {
             bits.write(final, 3)
             bits.align()
-            bits.output.writeShortLE(end - begin)
-            bits.output.writeShortLE((end - begin) xor 0xFFFF)
-            bits.output.write(data, begin, end - begin)
+            bits.writeStoredBlock(data, begin, end)
         }
     }
 
@@ -439,20 +456,19 @@ class Deflate(private val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DE
 
     internal fun newWrappedCompressor(
         output: Sink,
-        header: (CompressionWriter) -> Unit = {},
+        header: (Sink) -> Unit = {},
         checksum: (ByteArray, Int, Int) -> Unit = { _, _, _ -> },
-        trailer: (CompressionWriter, Int) -> Unit = { _, _ -> },
+        trailer: (Sink, Int) -> Unit = { _, _ -> },
     ): IncrementalSession<ByteArray, Unit> {
-        val target = CompressionSinkOutput(output)
-        if (!hasPlatformDeflate) return DeflateEncodeSession(target, this, header, checksum, trailer)
-        return object : CompressionEncodeSession(target) {
+        if (!hasPlatformDeflate) return DeflateEncodeSession(output, this, header, checksum, trailer)
+        return object : CompressionEncodeSession(output) {
             private var session: IncrementalSession<ByteArray, Unit>? = null
 
             private fun encoder(data: ByteArray, start: Int, end: Int): IncrementalSession<ByteArray, Unit> {
                 session?.let { return it }
                 val engine = if (preferPlatformDeflate(data, start, end)) platformDeflateEncoder() else null
-                val selected = if (engine == null) DeflateEncodeSession(target, this@Deflate, header, checksum, trailer)
-                else PlatformDeflateEncodeSession(target, engine, header, checksum, trailer)
+                val selected = if (engine == null) DeflateEncodeSession(output, this@Deflate, header, checksum, trailer)
+                else PlatformDeflateEncodeSession(output, engine, header, checksum, trailer)
                 session = selected
                 return selected
             }

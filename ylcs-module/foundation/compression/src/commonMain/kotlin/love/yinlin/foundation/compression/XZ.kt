@@ -1,5 +1,6 @@
 package love.yinlin.foundation.compression
 
+import love.yinlin.exception.catchingNull
 import love.yinlin.foundation.checksum.CRC32
 import love.yinlin.foundation.checksum.CRC64
 
@@ -339,18 +340,14 @@ class XZ(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_L
         if ((backwardSize + 1) * 4 != indexSize.toLong()) throw CompressionInvalidDataException("XZ stream footer backward size mismatch", input.position - 8)
     }
 
-    private fun decodeCompactBlock(data: ByteArray, output: CompressionOutput, expected: Int): Int? =
-        output.decodeExact(expected) { target, offset ->
-            val blockInput = CompressionInput(data)
-            val blockOutput = CompressionOutput(target, offset, expected)
-            try {
-                decodeBlocksAndIndex(blockInput, blockOutput)
-                if (blockInput.remaining == 0 && blockOutput.size == expected) data.size else null
-            }
-            catch (_: CompressionException) {
-                null
-            }
+    private fun decodeCompactBlock(data: ByteArray, output: CompressionOutput, expected: Int): Int? = output.decodeExact(expected) { target, offset ->
+        val blockInput = CompressionInput(data)
+        val blockOutput = CompressionOutput(target, offset, expected)
+        catchingNull {
+            decodeBlocksAndIndex(blockInput, blockOutput)
+            if (blockInput.remaining == 0 && blockOutput.size == expected) data.size else null
         }
+    }
 
     private fun decode(input: CompressionInput, output: CompressionOutput) {
         val data = input.bytes
@@ -365,6 +362,7 @@ class XZ(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_L
                 }
             }
         }
+
         var firstStream = true
         while (input.remaining > 0) {
             if (!firstStream) {
@@ -379,6 +377,7 @@ class XZ(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION_L
             decodeBlocksAndIndex(input, output)
             firstStream = false
         }
+
         if (firstStream) throw CompressionTruncatedInputException("Missing XZ stream", 0)
     }
 

@@ -239,7 +239,7 @@ internal class KotlinAes(
         var s2 = input.readInt(inputOffset + 8, endian) xor encryptionKeys[2]
         var s3 = input.readInt(inputOffset + 12, endian) xor encryptionKeys[3]
 
-        for (round in 1 until rounds) {
+        for (round in 1 ..< rounds) {
             val keyOffset = round * 4
             val t0 = TE0[s0 ushr 24] xor TE1[(s1 ushr 16) and 0xff] xor TE2[(s2 ushr 8) and 0xff] xor TE3[s3 and 0xff] xor encryptionKeys[keyOffset]
             val t1 = TE0[s1 ushr 24] xor TE1[(s2 ushr 16) and 0xff] xor TE2[(s3 ushr 8) and 0xff] xor TE3[s0 and 0xff] xor encryptionKeys[keyOffset + 1]
@@ -267,7 +267,7 @@ internal class KotlinAes(
         var s2 = input.readInt(inputOffset + 8, endian) xor decryptionKeys[2]
         var s3 = input.readInt(inputOffset + 12, endian) xor decryptionKeys[3]
 
-        for (round in 1 until rounds) {
+        for (round in 1 ..< rounds) {
             val keyOffset = round * 4
             val t0 = TD0[s0 ushr 24] xor TD1[(s3 ushr 16) and 0xff] xor TD2[(s2 ushr 8) and 0xff] xor TD3[s1 and 0xff] xor decryptionKeys[keyOffset]
             val t1 = TD0[s1 ushr 24] xor TD1[(s0 ushr 16) and 0xff] xor TD2[(s3 ushr 8) and 0xff] xor TD3[s2 and 0xff] xor decryptionKeys[keyOffset + 1]

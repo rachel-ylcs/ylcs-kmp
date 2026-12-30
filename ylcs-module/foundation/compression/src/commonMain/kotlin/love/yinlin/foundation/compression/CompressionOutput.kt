@@ -1,10 +1,7 @@
 package love.yinlin.foundation.compression
 
-import love.yinlin.bit.byte0
-import love.yinlin.bit.byte1
-import love.yinlin.bit.byte2
-import love.yinlin.bit.byte3
 import love.yinlin.io.ByteArrayIO
+import love.yinlin.io.Endian
 
 internal class CompressionOutput private constructor(
     bytes: ByteArray,
@@ -72,7 +69,7 @@ internal class CompressionOutput private constructor(
         expected: Int,
         decode: (ByteArray, Int) -> Int?,
     ): Int? {
-        if (expected <= 0 || expected > remainingCapacity) return null
+        if (expected !in 1 .. remainingCapacity) return null
         reserve(size + expected)
         val consumed = decode(bytes, position) ?: return null
         position += expected
@@ -93,32 +90,22 @@ internal class CompressionOutput private constructor(
         bytes[position++] = value.toByte()
     }
 
-    override fun writeShortLE(value: Int) {
+    fun writeShortLE(value: Int) {
         ensure(2)
-        val target = position
-        bytes[target] = value.byte0
-        bytes[target + 1] = value.byte1
-        position = target + 2
+        io.writeShort(position, value.toShort(), Endian.LITTLE)
+        position += 2
     }
 
-    override fun writeIntLE(value: Int) {
+    fun writeIntLE(value: Int) {
         ensure(4)
-        val target = position
-        bytes[target] = value.byte0
-        bytes[target + 1] = value.byte1
-        bytes[target + 2] = value.byte2
-        bytes[target + 3] = value.byte3
-        position = target + 4
+        io.writeInt(position, value, Endian.LITTLE)
+        position += 4
     }
 
-    override fun writeIntBE(value: Int) {
+    fun writeIntBE(value: Int) {
         ensure(4)
-        val target = position
-        bytes[target] = value.byte3
-        bytes[target + 1] = value.byte2
-        bytes[target + 2] = value.byte1
-        bytes[target + 3] = value.byte0
-        position = target + 4
+        io.writeInt(position, value, Endian.BIG)
+        position += 4
     }
 
     override fun write(data: ByteArray, offset: Int, count: Int) {

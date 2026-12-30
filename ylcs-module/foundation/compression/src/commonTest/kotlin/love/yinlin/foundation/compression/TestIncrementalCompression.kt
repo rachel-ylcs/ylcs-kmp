@@ -1,6 +1,8 @@
 package love.yinlin.foundation.compression
 
 import kotlinx.io.Buffer
+import kotlinx.io.RawSink
+import kotlinx.io.buffered
 import kotlinx.io.readByteArray
 import love.yinlin.io.IncrementalSession
 import kotlin.random.Random
@@ -114,6 +116,25 @@ class TestIncrementalCompression {
     }
 
     @Test
+    fun compressionLeavesTheCallerInControlOfTheSink() {
+        val input = "caller-owned sink".encodeToByteArray()
+        for (codec in codecs) {
+            val encoded = Buffer()
+            val raw = object : RawSink {
+                override fun write(source: Buffer, byteCount: Long) = encoded.write(source, byteCount)
+                override fun flush() = Unit
+                override fun close() = Unit
+            }
+            raw.buffered().use { sink ->
+                transform(codec.newCompressor(sink), input, 3)
+                assertEquals(0L, encoded.size)
+                sink.flush()
+                assertContentEquals(codec.compress(input), encoded.readByteArray())
+            }
+        }
+    }
+
+    @Test
     fun deflateFamilyAcceptsReusedInputAndPreservesDestinationRanges() {
         val input = Random(1951).nextBytes(131071)
         for (codec in [Deflate(), Zlib(), Gzip()]) {
@@ -152,7 +173,7 @@ class TestIncrementalCompression {
         val plain = stored + repeated + repeated
         val deflate = Deflate()
         val encoded = Buffer()
-        transform(DeflateEncodeSession(CompressionSinkOutput(encoded), deflate), plain, 8191)
+        transform(DeflateEncodeSession(encoded, deflate), plain, 8191)
         val compressed = encoded.readByteArray()
         assertEquals(0, compressed[0].toInt() and 7)
         assertTrue(compressed.size < stored.size + repeated.size / 2)

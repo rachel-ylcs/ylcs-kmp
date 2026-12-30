@@ -1,6 +1,8 @@
 package love.yinlin.foundation.compression
 
 import kotlinx.io.Sink
+import kotlinx.io.writeIntLe
+import kotlinx.io.writeShortLe
 import love.yinlin.bit.anyFlag
 import love.yinlin.foundation.checksum.CRC32
 import love.yinlin.io.IncrementalSession
@@ -25,13 +27,22 @@ class Gzip(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION
         output.writeIntLE(src.size)
     }
 
-    private fun writeHeader(output: CompressionWriter) {
+    private fun writeHeader(output: CompressionOutput) {
         output.writeShortLE(0x8B1F)
         output.writeByte(8)
         output.writeByte(0)
         output.writeIntLE(0) // MTIME 固定为 0
         output.writeByte(0)
         output.writeByte(255) // 未指定 OS
+    }
+
+    private fun writeHeader(output: Sink) {
+        output.writeShortLe(0x8B1F.toShort())
+        output.writeByte(8)
+        output.writeByte(0)
+        output.writeIntLe(0)
+        output.writeByte(0)
+        output.writeByte(255.toByte())
     }
 
     private suspend fun readHeaderByte(input: CompressionStreamInput, checksum: CRC32?): Int {
@@ -90,8 +101,8 @@ class Gzip(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION
             ::writeHeader,
             { bytes, start, end -> crc32.update(bytes, start, end) },
             { writer, size ->
-                writer.writeIntLE(crc32.value)
-                writer.writeIntLE(size)
+                writer.writeIntLe(crc32.value)
+                writer.writeIntLe(size)
             },
         )
     }

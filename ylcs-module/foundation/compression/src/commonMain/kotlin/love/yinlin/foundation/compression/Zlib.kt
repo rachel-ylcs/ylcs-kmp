@@ -23,7 +23,12 @@ class Zlib(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION
         output.writeIntBE(Adler32().calculate(src))
     }
 
-    private fun writeHeader(output: CompressionWriter) {
+    private fun writeHeader(output: CompressionOutput) {
+        output.writeByte(0x78)
+        output.writeByte(0x01)
+    }
+
+    private fun writeHeader(output: Sink) {
         output.writeByte(0x78)
         output.writeByte(0x01)
     }
@@ -50,7 +55,7 @@ class Zlib(val maxDecompressedSize: Int = CompressionCodec.DEFAULT_DECOMPRESSION
             output,
             ::writeHeader,
             { bytes, start, end -> adler32.update(bytes, start, end) },
-            { writer, _ -> writer.writeIntBE(adler32.value) },
+            { writer, _ -> writer.writeInt(adler32.value) },
         )
     }
 

@@ -1,9 +1,10 @@
 package love.yinlin.foundation.compression
 
+import kotlinx.io.Sink
 import love.yinlin.io.IncrementalSession
 
 internal abstract class CompressionEncodeSession(
-    protected val output: CompressionSinkOutput,
+    protected val output: Sink,
 ) : IncrementalSession<ByteArray, Unit> {
     private var closed = false
     private var active = false
@@ -15,7 +16,6 @@ internal abstract class CompressionEncodeSession(
         active = true
         try {
             encode(data, start, end)
-            output.emit()
         }
         catch (failure: Throwable) {
             closed = true
@@ -32,7 +32,6 @@ internal abstract class CompressionEncodeSession(
         closed = true
         try {
             complete()
-            output.emit()
         }
         finally {
             release()

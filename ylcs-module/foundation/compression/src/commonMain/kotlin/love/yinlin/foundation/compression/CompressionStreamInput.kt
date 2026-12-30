@@ -25,7 +25,7 @@ internal abstract class CompressionStreamInput {
         return value
     }
 
-    open suspend fun copyTo(output: CompressionWriter, count: Int) {
+    open suspend fun copyTo(output: CompressionDecodeOutput, count: Int) {
         repeat(count) { output.writeByte(readByte()) }
     }
 }
