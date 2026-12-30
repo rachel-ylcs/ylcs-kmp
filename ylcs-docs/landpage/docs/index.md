@@ -1,7 +1,7 @@
 ---
 title: 银临茶舍
 description: 晚安，好梦。银临茶舍：听歌，看现场，和同好坐到散场。Android、iOS、鸿蒙、Windows、Linux、macOS、网页版与服务端均已稳定。
-template: landing.html
+template: landpage.html
 ---
 
 <div class="yl-app" id="yl-app">

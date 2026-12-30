@@ -45,6 +45,6 @@ def on_page_markdown(markdown: str, *, config: MkDocsConfig, **_) -> str:
 
 
 def on_post_build(config: MkDocsConfig) -> None:
-    if config.extra.get("site_kind") == "landing":
-        source = Path(__file__).resolve().parent / "landing" / "404.html"
+    if config.extra.get("site_kind") == "landpage":
+        source = Path(__file__).resolve().parent / "landpage" / "404.html"
         shutil.copyfile(source, Path(config.site_dir) / "404.html")

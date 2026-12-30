@@ -1,7 +1,7 @@
 ---
 title: 茶舍招新
 description: 银临茶舍的招新方向、参与方式与联系方式。
-template: landing-page.html
+template: landpage-page.html
 ---
 
 <div class="yl-doc__head">

@@ -173,9 +173,9 @@ jobs:
 
       - uses: actions/cache@v6
         with:
-          key: mkdocs-landing-pip-${{ runner.os }}-${{ hashFiles('ylcs-docs/landing/mkdocs.yml', 'ylcs-docs/hooks.py') }}
+          key: mkdocs-landpage-pip-${{ runner.os }}-${{ hashFiles('ylcs-docs/landpage/mkdocs.yml', 'ylcs-docs/hooks.py') }}
           path: ~/.cache/pip
-          restore-keys: mkdocs-landing-pip-${{ runner.os }}-
+          restore-keys: mkdocs-landpage-pip-${{ runner.os }}-
 
       - name: Install MkDocs
         run: |
@@ -183,12 +183,12 @@ jobs:
           pip install jieba
 
       - name: Build
-        run: mkdocs build --strict --clean -f ylcs-docs/landing/mkdocs.yml
+        run: mkdocs build --strict --clean -f ylcs-docs/landpage/mkdocs.yml
 
       - name: Package
         run: |
           mkdir -p outputs
-          cd ylcs-docs/landing/site
+          cd ylcs-docs/landpage/site
           zip -r "$GITHUB_WORKSPACE/outputs/landpage.zip" .
 
       - name: Upload

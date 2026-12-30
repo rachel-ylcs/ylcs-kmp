@@ -50,7 +50,7 @@ plugins:
 
 extra_css:
     - assets/stylesheets/rachel.css
-    - assets/stylesheets/landing.css
+    - assets/stylesheets/landpage.css
 
 extra_javascript:
     - assets/javascripts/rachel.js
@@ -58,7 +58,7 @@ extra_javascript:
 extra:
     generator: false
     shared_theme_assets: true
-    site_kind: landing
+    site_kind: landpage
     switch_url: https://rachel-ylcs.github.io/ylcs-kmp/
     switch_label: Rachel 框架
     switch_short: 框架

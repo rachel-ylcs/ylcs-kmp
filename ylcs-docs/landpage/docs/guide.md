@@ -1,7 +1,7 @@
 ---
 title: 使用指南
 description: 银临茶舍的安装、账号、资讯、音乐、世界与反馈说明。
-template: landing-page.html
+template: landpage-page.html
 ---
 
 <div class="yl-doc__head">
