@@ -8,34 +8,31 @@ template: landing.html
   <span class="yl-anchor" id="download" aria-hidden="true"></span>
   <div class="yl-stage" id="yl-stage">
     <canvas id="yl-canvas" aria-hidden="true"></canvas>
-    <div class="yl-fallback" aria-hidden="true">
-      <span class="yl-fallback__moon"></span>
-      <span class="yl-fallback__glow"></span>
-      <span class="yl-fallback__bamboo yl-fallback__bamboo--left"></span>
-      <span class="yl-fallback__bamboo yl-fallback__bamboo--right"></span>
-    </div>
+    <div class="yl-fallback" aria-hidden="true"></div>
   </div>
   <div class="yl-grain" aria-hidden="true"></div>
   <div class="yl-shade" aria-hidden="true"></div>
-  <div class="yl-leaves" aria-hidden="true">
-    <i style="--x:6%;--d:15s;--dl:-2s;--s:13px;--w:58px;--c:#c9b17a;--o:.6"></i>
-    <i style="--x:16%;--d:21s;--dl:-9s;--s:10px;--w:-74px;--c:#8fb494;--o:.5"></i>
-    <i style="--x:27%;--d:17s;--dl:-13s;--s:16px;--w:44px;--c:#d9c58f;--o:.52"></i>
-    <i style="--x:38%;--d:23s;--dl:-5s;--s:9px;--w:-48px;--c:#7fa88a;--o:.46"></i>
-    <i style="--x:49%;--d:19s;--dl:-16s;--s:12px;--w:66px;--c:#cdb98a;--o:.42"></i>
-    <i style="--x:58%;--d:25s;--dl:-1s;--s:8px;--w:-52px;--c:#94b999;--o:.4"></i>
-    <i style="--x:69%;--d:16s;--dl:-11s;--s:15px;--w:38px;--c:#e0c992;--o:.55"></i>
-    <i style="--x:78%;--d:22s;--dl:-7s;--s:11px;--w:-66px;--c:#86ab8f;--o:.5"></i>
-    <i style="--x:88%;--d:18s;--dl:-15s;--s:14px;--w:54px;--c:#cbb382;--o:.58"></i>
-    <i style="--x:94%;--d:24s;--dl:-4s;--s:9px;--w:-40px;--c:#a7c29f;--o:.44"></i>
-    <i style="--x:11%;--d:12.5s;--dl:-7s;--s:20px;--w:84px;--c:#d6be86;--o:.5"></i>
-    <i style="--x:34%;--d:14s;--dl:-3s;--s:18px;--w:-72px;--c:#9cc0a1;--o:.46"></i>
-    <i style="--x:62%;--d:11.5s;--dl:-9s;--s:22px;--w:96px;--c:#e3cd98;--o:.52"></i>
-    <i style="--x:83%;--d:13.5s;--dl:-5.5s;--s:17px;--w:-62px;--c:#b3cfa9;--o:.48"></i>
-    <i style="--x:21%;--d:27s;--dl:-19s;--s:7px;--w:30px;--c:#c2b287;--o:.5"></i>
-    <i style="--x:44%;--d:29s;--dl:-12s;--s:6px;--w:-26px;--c:#9bb59c;--o:.48"></i>
-    <i style="--x:74%;--d:26s;--dl:-22s;--s:8px;--w:34px;--c:#d9c795;--o:.54"></i>
-    <i style="--x:92%;--d:15s;--dl:-8s;--s:19px;--w:-88px;--c:#b8cea4;--o:.44"></i>
+  <div class="yl-leaves" aria-hidden="true" data-weather="snow">
+    <i style="--x:6%;--d:16s;--dl:-2s;--s:7px;--w:58px;--o:.55"></i>
+    <i style="--x:16%;--d:21s;--dl:-9s;--s:5px;--w:-74px;--o:.5"></i>
+    <i style="--x:27%;--d:17s;--dl:-13s;--s:8px;--w:44px;--o:.52"></i>
+    <i style="--x:38%;--d:23s;--dl:-5s;--s:4px;--w:-48px;--o:.46"></i>
+    <i style="--x:49%;--d:19s;--dl:-16s;--s:6px;--w:66px;--o:.42"></i>
+    <i style="--x:58%;--d:25s;--dl:-1s;--s:4px;--w:-52px;--o:.4"></i>
+    <i style="--x:69%;--d:16s;--dl:-11s;--s:8px;--w:38px;--o:.55"></i>
+    <i style="--x:78%;--d:24s;--dl:-7s;--s:6px;--w:-66px;--o:.5"></i>
+    <i style="--x:88%;--d:18s;--dl:-15s;--s:7px;--w:54px;--o:.58"></i>
+    <i style="--x:94%;--d:26s;--dl:-4s;--s:5px;--w:-40px;--o:.44"></i>
+    <i style="--x:11%;--d:9.5s;--dl:-7s;--s:10px;--w:84px;--o:.5"></i>
+    <i style="--x:34%;--d:11s;--dl:-3s;--s:9px;--w:-72px;--o:.46"></i>
+    <i style="--x:62%;--d:8.5s;--dl:-9s;--s:11px;--w:96px;--o:.52"></i>
+    <i style="--x:83%;--d:10.5s;--dl:-5.5s;--s:8px;--w:-62px;--o:.48"></i>
+    <i style="--x:21%;--d:28s;--dl:-19s;--s:4px;--w:30px;--o:.5"></i>
+    <i style="--x:44%;--d:30s;--dl:-12s;--s:4px;--w:-26px;--o:.48"></i>
+    <i style="--x:74%;--d:27s;--dl:-22s;--s:5px;--w:34px;--o:.54"></i>
+    <i style="--x:92%;--d:15s;--dl:-8s;--s:9px;--w:-88px;--o:.44"></i>
+    <i style="--x:52%;--d:12.5s;--dl:-6s;--s:7px;--w:52px;--o:.5"></i>
+    <i style="--x:2%;--d:20s;--dl:-17s;--s:6px;--w:-36px;--o:.46"></i>
   </div>
 
   <header class="yl-top">
@@ -50,10 +47,13 @@ template: landing.html
     </nav>
   </header>
 
-  <main class="yl-main is-enter" id="yl-main" tabindex="-1" data-layout="hero">
-    <p class="yl-kicker" id="yl-kicker">01 / 首页</p>
-    <h1 class="yl-title" id="yl-title">晚安，<br>好梦<span class="yl-title__dot yl-title__dot--accent">。</span></h1>
-    <p class="yl-caption" id="yl-caption" hidden></p>
+  <main class="yl-main" id="yl-main" tabindex="-1" data-layout="hero" data-len="3">
+    <p class="yl-kicker" id="yl-kicker"><b>00</b><i>/</i><em>碧溪水</em></p>
+    <h1 class="yl-title" id="yl-title">碧溪水<span class="yl-title__dot yl-title__dot--accent">。</span></h1>
+    <div class="yl-caption" id="yl-caption">
+      <p class="yl-caption__line" id="yl-caption-line">晚安，好梦。</p>
+      <p class="yl-caption__note" id="yl-caption-note">名姓化入碧溪水 · 留与春风辨认</p>
+    </div>
     <div class="yl-actions" id="yl-actions">
       <div class="yl-download">
         <button class="yl-btn" type="button" data-open-download aria-haspopup="dialog" aria-controls="yl-download" aria-expanded="false">
@@ -63,15 +63,9 @@ template: landing.html
         <span class="yl-version" title="当前版本"><i aria-hidden="true"></i>版本 v{{rachel_version}}</span>
       </div>
       <a class="yl-link" href="https://web.yinlin.love" target="_blank" rel="noopener noreferrer">网页版<span class="yl-link__arrow" aria-hidden="true">↗</span></a>
-      <a class="yl-link" href="guide/">使用指南<span class="yl-link__arrow yl-link__arrow--line" aria-hidden="true">→</span></a>
+      <a class="yl-link yl-actions__guide" href="guide/">使用指南<span class="yl-link__arrow yl-link__arrow--line" aria-hidden="true">→</span></a>
     </div>
-    <figure class="yl-photo" id="yl-photo">
-      <div class="yl-photo__frame">
-        <img src="assets/media/preview.webp" alt="银临手持折扇，在茶舍与同好相见" width="1000" height="794" fetchpriority="high" decoding="async">
-      </div>
-      <figcaption><span>银临</span>现场留影</figcaption>
-    </figure>
-    <p class="yl-sr">背景是一间可以转动的 3D 夜间茶舍，共有五个可切换的 3D 板块：首页、资讯、听歌、资源、娱乐。鼠标拖动环视，滚轮或右侧灯串切换板块，方向键也可环视与换席；点击场景里的唱片、水面、画屏、灯盏或星环会有回应。按数字键 1 到 5 直达对应板块，0 键回到首页。</p>
+    <p class="yl-sr">背景是六首银临歌曲的 3D 场景。场景会自动运镜，并随机播放各席动效。使用右侧灯珠、滚轮、数字键 1 至 6 或 PageUp 和 PageDown 换席。数字键 0 返回首页。切换后页面标题会随场景更新。</p>
     <noscript>
       <div class="yl-noscript">
         <p>未启用 JavaScript，直接下载 v{{rachel_version}}</p>
@@ -89,30 +83,20 @@ template: landing.html
     </noscript>
   </main>
 
-  <p class="yl-hint" id="yl-hint" aria-hidden="true">
-    <span class="yl-hint__fine" id="yl-hint-fine">拖动环视 · 滚轮换席 · 点唱片或水面</span>
-    <span class="yl-hint__coarse" id="yl-hint-coarse">单指环视 · 双指远近 · 轻点唱片</span>
-  </p>
-
-  <nav class="yl-chapters" id="yl-chapters" aria-label="板块目录">
+  <nav class="yl-chapters" id="yl-chapters" aria-label="六席歌单">
     <div class="yl-chapters__list">
-      <svg class="yl-chapters__rail" viewBox="0 0 64 356" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M36 22 Q 0 178 36 334" fill="none" stroke="currentColor" stroke-width="1"/></svg>
-      <button type="button" class="yl-chapter is-active" data-world="0" style="--i:0;--x:36px" aria-label="第一席：首页" aria-current="true"><span class="yl-chapter__tag"><i>01</i><b>首页</b></span><span class="yl-chapter__bead"></span></button>
-      <button type="button" class="yl-chapter" data-world="1" style="--i:1;--x:23px" aria-label="第二席：资讯"><span class="yl-chapter__tag"><i>02</i><b>资讯</b></span><span class="yl-chapter__bead"></span></button>
-      <button type="button" class="yl-chapter" data-world="2" style="--i:2;--x:18px" aria-label="第三席：听歌"><span class="yl-chapter__tag"><i>03</i><b>听歌</b></span><span class="yl-chapter__bead"></span></button>
-      <button type="button" class="yl-chapter" data-world="3" style="--i:3;--x:23px" aria-label="第四席：资源"><span class="yl-chapter__tag"><i>04</i><b>资源</b></span><span class="yl-chapter__bead"></span></button>
-      <button type="button" class="yl-chapter" data-world="4" style="--i:4;--x:36px" aria-label="第五席：娱乐"><span class="yl-chapter__tag"><i>05</i><b>娱乐</b></span><span class="yl-chapter__bead"></span></button>
+      <svg class="yl-chapters__rail" viewBox="0 0 64 356" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M36 22 Q 1 177 36 332" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      <button type="button" class="yl-chapter is-active" data-world="0" style="--i:0;--x:36px" aria-label="第一席：碧溪水（首页）" aria-current="true"><span class="yl-chapter__tag"><i>00</i><b>碧溪水</b></span><span class="yl-chapter__bead"></span></button>
+      <button type="button" class="yl-chapter" data-world="1" style="--i:1;--x:25px" aria-label="第二席：琉璃"><span class="yl-chapter__tag"><i>01</i><b>琉璃</b></span><span class="yl-chapter__bead"></span></button>
+      <button type="button" class="yl-chapter" data-world="2" style="--i:2;--x:19px" aria-label="第三席：你奔向春野"><span class="yl-chapter__tag"><i>02</i><b>你奔向春野</b></span><span class="yl-chapter__bead"></span></button>
+      <button type="button" class="yl-chapter" data-world="3" style="--i:3;--x:19px" aria-label="第四席：腐草为萤"><span class="yl-chapter__tag"><i>03</i><b>腐草为萤</b></span><span class="yl-chapter__bead"></span></button>
+      <button type="button" class="yl-chapter" data-world="4" style="--i:4;--x:25px" aria-label="第五席：无题雪"><span class="yl-chapter__tag"><i>04</i><b>无题雪</b></span><span class="yl-chapter__bead"></span></button>
+      <button type="button" class="yl-chapter" data-world="5" style="--i:5;--x:36px" aria-label="第六席：不老梦"><span class="yl-chapter__tag"><i>05</i><b>不老梦</b></span><span class="yl-chapter__bead"></span></button>
     </div>
   </nav>
 
   <footer class="yl-foot" id="yl-foot">
     <div class="yl-foot__inner">
-      <div class="yl-foot__brand">
-        <a class="yl-foot__mark" href="./" aria-label="银临茶舍 · 首页">
-          <img src="assets/logo.webp" alt="" width="30" height="30" decoding="async">
-          <span class="yl-foot__id"><strong>银临茶舍</strong></span>
-        </a>
-      </div>
       <div class="yl-foot__links" id="yl-foot-links">
         <nav class="yl-foot__group" aria-label="社区">
           <h2>社区</h2>
@@ -132,7 +116,6 @@ template: landing.html
         </nav>
       </div>
       <div class="yl-foot__legal">
-        <button class="yl-foot__motion" type="button" data-motion-toggle aria-pressed="true" title="关闭场景动效"><i aria-hidden="true"></i><span data-motion-label>动效 · 开</span></button>
         <span>© 2024-2027 银临茶舍 版权所有</span>
         <span><a href="https://beian.miit.gov.cn" target="_blank" rel="noopener noreferrer">皖ICP备2024063749号</a></span>
       </div>
