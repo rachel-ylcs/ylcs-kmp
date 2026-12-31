@@ -67,7 +67,7 @@ class TestCipher {
         val cipher = XChaCha20(key)
         for (size in [0, 1, 63, 64, 65, 127, 128, 129, 192]) {
             val input = plaintext.copyOf(size)
-            assertContentEquals(input, cipher.decode(nonce + ciphertext.copyOf(size)), "libsodium size=$size")
+            assertContentEquals(input, cipher.decode(nonce + ciphertext.copyOf(size)), "lib sodium size=$size")
             assertContentEquals(input, cipher.decode(cipher.encode(input)), "round trip size=$size")
         }
         val framedCiphertext = nonce + ciphertext
@@ -79,7 +79,7 @@ class TestCipher {
                 }
                 session.finish()
             }
-            assertContentEquals(plaintext, output.readByteArray(), "libsodium chunk=$chunkSize")
+            assertContentEquals(plaintext, output.readByteArray(), "lib sodium chunk=$chunkSize")
         }
         val transformNonce = ByteArray(12)
         nonce.copyInto(transformNonce, 4, 16)

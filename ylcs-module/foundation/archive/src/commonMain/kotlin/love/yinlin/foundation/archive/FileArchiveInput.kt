@@ -1,13 +1,10 @@
 package love.yinlin.foundation.archive
 
 import kotlinx.io.Source
+import love.yinlin.exception.cleaning
 import love.yinlin.foundation.fs.File
 import love.yinlin.foundation.fs.PositionalFileReader
 
-/**
- * 优先使用 filesystem 的同步位置读取。流式文件源向前定位时跳过字节，向后定位时重新打开。
- * 文件内容在使用期间应保持稳定。请在关闭归档读会话之后关闭本输入。
- */
 class FileArchiveInput(private val file: File) : ArchiveInput, AutoCloseable {
     override val size: Long = file.metadataSync()?.takeIf { it.isRegularFile }?.size ?: throw ArchiveException("Archive input is not a regular file: ${file.path}")
 
@@ -34,6 +31,7 @@ class FileArchiveInput(private val file: File) : ArchiveInput, AutoCloseable {
         val input = source ?: file.bufferedSourceSync().also { source = it }
         input.skip(position - cursor)
         cursor = position
+
         val count = input.readAtMostTo(destination, start, targetEnd)
         if (count > 0) cursor += count
         return count
@@ -50,11 +48,7 @@ class FileArchiveInput(private val file: File) : ArchiveInput, AutoCloseable {
         closed = true
         val handle = reader
         reader = null
-        try {
-            handle?.close()
-        }
-        finally {
-            releaseSource()
-        }
+
+        cleaning({ handle?.close() }, ::releaseSource)
     }
 }

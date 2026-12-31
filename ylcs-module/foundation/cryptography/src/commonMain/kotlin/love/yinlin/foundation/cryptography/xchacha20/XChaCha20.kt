@@ -6,6 +6,7 @@ import love.yinlin.exception.cleaning
 import love.yinlin.foundation.cryptography.Cipher
 import love.yinlin.foundation.cryptography.CipherSession
 import love.yinlin.foundation.cryptography.IncrementalCipher
+import love.yinlin.foundation.cryptography.PlatformCryptography
 import love.yinlin.foundation.cryptography.SecureEntropy
 import love.yinlin.io.IncrementalSession
 
@@ -17,8 +18,9 @@ class XChaCha20(key: ByteArray) : Cipher(), IncrementalCipher {
         val shortNonce = ByteArray(12)
         nonce.copyInto(shortNonce, 4, 16, 24)
         val subkey = KotlinChaCha20.deriveKey(key, nonce)
+
         return cleaning({
-            val platform = if (count >= 256) platformChaCha20(subkey, shortNonce) else null
+            val platform = if (count >= 256) PlatformCryptography.chacha20Transform(subkey, shortNonce) else null
             platform ?: KotlinChaCha20(subkey, shortNonce)
         }) {
             subkey.fill(0)
@@ -53,6 +55,7 @@ class XChaCha20(key: ByteArray) : Cipher(), IncrementalCipher {
 
         override fun transform(data: ByteArray, start: Int, end: Int) {
             var cursor = start
+
             if (!encrypt && nonceBytes < nonce.size) {
                 val count = minOf(nonce.size - nonceBytes, end - cursor)
                 data.copyInto(nonce, nonceBytes, cursor, cursor + count)
@@ -64,17 +67,19 @@ class XChaCha20(key: ByteArray) : Cipher(), IncrementalCipher {
 
             if (cursor == end) return
             val target = engine ?: openTransform(nonce, end - cursor).also { engine = it }
+
             while (cursor < end) {
                 val count = minOf(8192, end - cursor)
                 require(position + count <= (UInt.MAX_VALUE.toLong() + 1) * 64) { "ChaCha20 counter overflow" }
                 if (buffer.size < count) buffer = ByteArray(maxOf(count, minOf(8192, buffer.size * 2)))
-                try {
+
+                cleaning({
                     target.apply(data, cursor, count, buffer, 0)
                     output.write(buffer, 0, count)
-                }
-                finally {
+                }) {
                     buffer.fill(0, 0, count)
                 }
+
                 position += count
                 cursor += count
             }
@@ -93,7 +98,6 @@ class XChaCha20(key: ByteArray) : Cipher(), IncrementalCipher {
         }
     }
 
-    /** 沿用现有的 nonce 前缀格式。此格式没有认证标签。 */
     override fun newEncryptor(output: Sink): IncrementalSession<ByteArray, Unit> = Session(output, encrypt = true)
 
     override fun newDecryptor(output: Sink): IncrementalSession<ByteArray, Unit> = Session(output, encrypt = false)

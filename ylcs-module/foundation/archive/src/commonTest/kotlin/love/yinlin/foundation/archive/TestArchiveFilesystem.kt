@@ -103,7 +103,7 @@ class TestArchiveFilesystem {
         val vfs = VirtualFileSystem()
         vfs.mount("/virtual", MemoryStorage())
         val file = vfs.file("/virtual/压缩包")
-        file.writeSync { it.write(ByteArray(20000) { (it % 31).toByte() }) }
+        file.writeSync { it.write(ByteArray(20000) { v -> (v % 31).toByte() }) }
         FileArchiveInput(file).use { input ->
             val target = ByteArray(7) { -1 }
             assertEquals(3, input.readAt(19997, target, 2, 7))

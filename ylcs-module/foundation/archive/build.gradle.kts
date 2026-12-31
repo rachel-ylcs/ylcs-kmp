@@ -22,15 +22,12 @@ rachel {
                     projects.ylcsModule.foundation.compression,
                     projects.ylcsModule.foundation.checksum,
                     ExportLib,
-                    projects.ylcsModule.core,
                     projects.ylcsModule.foundation.filesystem,
                 )
             }
 
             commonTest {
-                lib(
-                    libs.test,
-                )
+                lib(libs.test)
             }
         }
     }

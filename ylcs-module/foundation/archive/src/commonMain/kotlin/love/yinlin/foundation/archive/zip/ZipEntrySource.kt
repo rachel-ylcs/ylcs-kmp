@@ -4,13 +4,12 @@ import kotlinx.io.Buffer
 import kotlinx.io.RawSource
 import kotlinx.io.UnsafeIoApi
 import kotlinx.io.unsafe.UnsafeBufferOperations
+import love.yinlin.exception.rethrow
+import love.yinlin.exception.throwClean
 import love.yinlin.foundation.archive.ArchiveException
 import love.yinlin.foundation.archive.ArchiveReadCursor
-import love.yinlin.foundation.compression.CompressionException
 import love.yinlin.foundation.compression.deflate.Deflate
 import love.yinlin.foundation.checksum.crc32.CRC32
-
-private const val DEFLATE_INPUT_CHUNK = 1024
 
 internal class ZipEntrySource(
     private val cursor: ArchiveReadCursor,
@@ -19,6 +18,10 @@ internal class ZipEntrySource(
     private val expectedCrc: Int,
     method: Int,
 ) : RawSource {
+    companion {
+        private const val DEFLATE_INPUT_CHUNK = 1024
+    }
+
     private val decoded = Buffer()
     private val decoder = if (method == ZIP_DEFLATE) Deflate(size.toInt()).newDecompressor(decoded) else null
     private val bytes = ByteArray(8192)
@@ -32,6 +35,7 @@ internal class ZipEntrySource(
     private fun fetch(maximum: Int): Int {
         val count = cursor.read(bytes, 0, minOf(maximum.toLong(), compressed).toInt())
         if (count <= 0) throw ArchiveException("Truncated ZIP entry content")
+
         compressed -= count
         return count
     }
@@ -46,13 +50,15 @@ internal class ZipEntrySource(
             sink.write(bytes, 0, count)
             return count
         }
+
         while (decoded.size == 0L && !finished) {
-            try {
+            rethrow({
                 if (inputStart == inputEnd && compressed > 0L) {
                     // Keep the first read small for callers that only need a prefix.
                     inputEnd = fetch(if (inputEnd == 0) DEFLATE_INPUT_CHUNK else bytes.size)
                     inputStart = 0
                 }
+
                 if (inputStart < inputEnd) {
                     // Read ahead from the archive, but bound the amount of input
                     // that can expand into pending output in one decoder update.
@@ -64,11 +70,11 @@ internal class ZipEntrySource(
                     session.finish()
                     finished = true
                 }
-            }
-            catch (failure: CompressionException) {
-                throw ArchiveException("Invalid ZIP Deflate data", failure)
+            }) {
+                ArchiveException("Invalid ZIP Deflate data", it)
             }
         }
+
         if (decoded.size == 0L) return -1
         val count: Int
         val _ = UnsafeBufferOperations.readFromHead(decoded) { segment, start, end ->
@@ -82,20 +88,17 @@ internal class ZipEntrySource(
     override fun readAtMostTo(sink: Buffer, byteCount: Long): Long {
         check(!closed) { "ZIP entry source is closed" }
         require(byteCount >= 0)
+
         if (byteCount == 0L) return 0
-        try {
+        return throwClean({
             val count = readContent(sink, minOf(byteCount, bytes.size.toLong()).toInt())
             if (count < 0) {
                 zipCheck(read == size && crc.value == expectedCrc, "ZIP entry size or CRC mismatch")
                 return -1
             }
             read += count
-            return count.toLong()
-        }
-        catch (failure: Throwable) {
-            close()
-            throw failure
-        }
+            count.toLong()
+        }, ::close)
     }
 
     override fun close() {

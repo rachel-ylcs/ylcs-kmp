@@ -1,21 +1,16 @@
 @file:OptIn(ExperimentalForeignApi::class)
-
 package love.yinlin.foundation.cryptography.aes
 
 import kotlinx.cinterop.*
 import cnames.structs.OH_CryptoSymCipher
 import cnames.structs.OH_CryptoSymKey
 import cnames.structs.OH_CryptoSymKeyGenerator
+import love.yinlin.exception.cleaning
 import love.yinlin.exception.throwClean
 import platform.harmony.symmetriccrypto.*
 import platform.harmony.posix.memcpy
 
-internal actual fun platformAes(key: ByteArray, padding: AES.Padding): AesBackend? {
-    val material = key.copyOf()
-    return PlatformAes(padding) { HarmonyAesBlocks(material, it) }
-}
-
-private class HarmonyAesBlocks(key: ByteArray, encrypt: Boolean) : AesBlocks {
+internal class HarmonyAESBlocks(key: ByteArray, encrypt: Boolean) : AESBlocks {
     private var context: CPointer<OH_CryptoSymCipher>? = null
     private var symmetricKey: CPointer<OH_CryptoSymKey>? = null
 
@@ -25,7 +20,8 @@ private class HarmonyAesBlocks(key: ByteArray, encrypt: Boolean) : AesBlocks {
                 val algorithm = "AES${key.size * 8}"
                 val generator = alloc<CPointerVar<OH_CryptoSymKeyGenerator>>()
                 checkStatus(OH_CryptoSymKeyGenerator_Create(algorithm, generator.ptr))
-                try {
+
+                cleaning({
                     val result = alloc<CPointerVar<OH_CryptoSymKey>>()
                     val blob = alloc<Crypto_DataBlob>()
                     key.usePinned {
@@ -34,10 +30,10 @@ private class HarmonyAesBlocks(key: ByteArray, encrypt: Boolean) : AesBlocks {
                         checkStatus(OH_CryptoSymKeyGenerator_Convert(generator.value, blob.ptr, result.ptr))
                     }
                     symmetricKey = checkNotNull(result.value)
-                }
-                finally {
+                }) {
                     OH_CryptoSymKeyGenerator_Destroy(generator.value)
                 }
+
                 val cipher = alloc<CPointerVar<OH_CryptoSymCipher>>()
                 checkStatus(OH_CryptoSymCipher_Create("$algorithm|ECB|NoPadding", cipher.ptr))
                 context = checkNotNull(cipher.value)
@@ -52,7 +48,7 @@ private class HarmonyAesBlocks(key: ByteArray, encrypt: Boolean) : AesBlocks {
         val target = alloc<Crypto_DataBlob>()
         target.data = null
         target.len = 0u
-        try {
+        cleaning({
             input.usePinned {
                 source.data = it.addressOf(start).reinterpret()
                 source.len = count.toULong()
@@ -61,8 +57,7 @@ private class HarmonyAesBlocks(key: ByteArray, encrypt: Boolean) : AesBlocks {
             check(target.len == count.toULong())
             output.usePinned { memcpy(it.addressOf(offset), checkNotNull(target.data), target.len) }
             Unit
-        }
-        finally {
+        }) {
             OH_Crypto_FreeDataBlob(target.ptr)
         }
     }

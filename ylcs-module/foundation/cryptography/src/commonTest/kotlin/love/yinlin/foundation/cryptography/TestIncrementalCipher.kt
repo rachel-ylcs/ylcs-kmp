@@ -7,7 +7,7 @@ import kotlin.test.assertFailsWith
 import kotlinx.io.Buffer
 import kotlinx.io.readByteArray
 import love.yinlin.foundation.cryptography.aes.AES
-import love.yinlin.foundation.cryptography.aes.KotlinAes
+import love.yinlin.foundation.cryptography.aes.KotlinAES
 import love.yinlin.foundation.cryptography.rc4.RC4
 import love.yinlin.foundation.cryptography.xchacha20.XChaCha20
 import love.yinlin.io.IncrementalSession
@@ -65,7 +65,7 @@ class TestIncrementalCipher {
     fun aesMatchesExistingCiphertextWithIndependentBatchedSessions() {
         for (keySize in [16, 24, 32]) {
             val key = ByteArray(keySize) { (it * 3).toByte() }
-            val reference = KotlinAes(key, AES.Padding.PKCS7)
+            val reference = KotlinAES(key, AES.Padding.PKCS7)
             val cipher = AES(key)
             key.fill(0)
             for (size in [0, 1, 15, 16, 17, 8191, 8192, 8193, 16399]) {

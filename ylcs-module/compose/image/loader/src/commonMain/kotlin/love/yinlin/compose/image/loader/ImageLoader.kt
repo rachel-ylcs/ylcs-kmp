@@ -12,7 +12,6 @@ import love.yinlin.coroutines.cpuContext
 import love.yinlin.exception.catching
 import love.yinlin.exception.catchingNull
 import love.yinlin.exception.cleaning
-import love.yinlin.exception.throwing
 import love.yinlin.foundation.fs.File
 import love.yinlin.compose.image.core.ByteArrayImageResult
 import love.yinlin.compose.image.core.ImageFetchContext
@@ -20,6 +19,7 @@ import love.yinlin.compose.image.core.ImageFormat
 import love.yinlin.compose.image.core.ImageInput
 import love.yinlin.compose.image.core.ImageInputResult
 import love.yinlin.compose.image.standard.StandardImageFormats
+import love.yinlin.exception.rethrow
 
 class ImageLoader(
     private val readHttp: suspend (String, Map<String, String>, Int, (Long, Long?) -> Unit) -> ByteArray,
@@ -131,7 +131,7 @@ class ImageLoader(
     private suspend fun decode(request: ImageRequest, cacheGroup: String, resultKey: String, epoch: Long, onProgress: (ImageProgress) -> Unit): ImageResult {
         lock.synchronized { memory.get(resultKey, cacheGroup, request) }?.let { return it }
 
-        return throwing(::ImageDecodeException) {
+        return rethrow({
             val session = openSession(request, { index, maxBytes, cacheEncoded, progress ->
                 fetchInput(request.source.inputs[index], request, maxBytes, cacheEncoded, epoch, progress)
             }, onProgress)
@@ -148,7 +148,7 @@ class ImageLoader(
                 }
             }
             result
-        }
+        }, ::ImageDecodeException)
     }
 
     private suspend fun fetchInput(

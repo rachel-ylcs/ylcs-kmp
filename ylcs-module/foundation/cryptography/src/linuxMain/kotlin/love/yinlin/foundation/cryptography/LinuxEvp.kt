@@ -1,10 +1,9 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
-
+@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.foundation.cryptography
 
 import kotlinx.cinterop.*
 import love.yinlin.exception.throwClean
-import love.yinlin.foundation.cryptography.aes.AesBlocks
+import love.yinlin.foundation.cryptography.aes.AESBlocks
 import love.yinlin.foundation.cryptography.xchacha20.ChaCha20Transform
 import platform.posix.RTLD_LOCAL
 import platform.posix.RTLD_NOW
@@ -12,7 +11,6 @@ import platform.posix.dlclose
 import platform.posix.dlopen
 import platform.posix.dlsym
 
-/** Binds to the distribution's OpenSSL 3 at runtime. */
 internal class LinuxEvp private constructor(
     private val fetch: CPointer<CFunction<(COpaquePointer?, CPointer<ByteVar>, COpaquePointer?) -> COpaquePointer?>>,
     private val create: CPointer<CFunction<() -> COpaquePointer?>>,
@@ -22,7 +20,7 @@ internal class LinuxEvp private constructor(
     private val update: CPointer<CFunction<(COpaquePointer, CPointer<ByteVar>, CPointer<IntVar>, CPointer<ByteVar>, Int) -> Int>>,
 ) {
     companion {
-        val system: LinuxEvp? by lazy { load() }
+        val system: LinuxEvp? by lazy(::load)
 
         private fun load(): LinuxEvp? {
             val library = dlopen("libcrypto.so.3", RTLD_NOW or RTLD_LOCAL) ?: return null
@@ -36,9 +34,8 @@ internal class LinuxEvp private constructor(
                 dlclose(library)
                 return null
             }
-            // The loaded library backs the cached algorithms for the lifetime of the process.
-            return LinuxEvp(fetch.reinterpret(), create.reinterpret(), destroy.reinterpret(),
-                init.reinterpret(), noPadding.reinterpret(), update.reinterpret())
+
+            return LinuxEvp(fetch.reinterpret(), create.reinterpret(), destroy.reinterpret(), init.reinterpret(), noPadding.reinterpret(), update.reinterpret())
         }
     }
 
@@ -59,19 +56,20 @@ internal class LinuxEvp private constructor(
     }
 
     fun open(cipher: COpaquePointer, key: ByteArray, encrypt: Boolean, iv: ByteArray? = null): Session {
-        val ctx = checkNotNull(create()) { "OpenSSL could not allocate a cipher context" }
+        val ctx = create() ?: throw IllegalArgumentException("OpenSSL could not allocate a cipher context")
         return throwClean({
             val mode = if (encrypt) 1 else 0
             val status = key.usePinned { pinned ->
-                if (iv == null) init(ctx, cipher, pinned.addressOf(0), null, mode, null)
-                else iv.usePinned { init(ctx, cipher, pinned.addressOf(0), it.addressOf(0), mode, null) }
+                iv?.usePinned {
+                    init(ctx, cipher, pinned.addressOf(0), it.addressOf(0), mode, null)
+                } ?: init(ctx, cipher, pinned.addressOf(0), null, mode, null)
             }
             check(status == 1 && noPadding(ctx, 0) == 1) { "OpenSSL could not initialize the cipher" }
             Session(ctx)
         }) { destroy(ctx) }
     }
 
-    inner class Session(private val ctx: COpaquePointer) : AesBlocks, ChaCha20Transform {
+    inner class Session(private val ctx: COpaquePointer) : AESBlocks, ChaCha20Transform {
         override fun transform(input: ByteArray, start: Int, count: Int, output: ByteArray, offset: Int) {
             memScoped {
                 val length = alloc<IntVar>()
@@ -84,8 +82,7 @@ internal class LinuxEvp private constructor(
             }
         }
 
-        override fun apply(input: ByteArray, start: Int, count: Int, output: ByteArray, offset: Int) =
-            transform(input, start, count, output, offset)
+        override fun apply(input: ByteArray, start: Int, count: Int, output: ByteArray, offset: Int) = transform(input, start, count, output, offset)
 
         override fun close() {
             destroy(ctx)

@@ -5,6 +5,8 @@ import kotlinx.io.RawSink
 import kotlinx.io.Sink
 import kotlinx.io.Source
 import kotlinx.io.buffered
+import love.yinlin.exception.cleaning
+import love.yinlin.exception.throwClean
 import love.yinlin.foundation.archive.*
 import love.yinlin.foundation.compression.deflate.Deflate
 import love.yinlin.io.ByteArrayIO
@@ -43,6 +45,7 @@ internal class ZipWriter(private val output: Sink) : ArchiveWriter {
         }
 
         override fun flush() {}
+
         override fun close() {}
     }.buffered()
 
@@ -60,16 +63,19 @@ internal class ZipWriter(private val output: Sink) : ArchiveWriter {
     private fun write(entry: ArchiveEntry, content: Source?) {
         check(!closed) { "ZIP writer is closed" }
         zipCheck(records.size < 65534, "ZIP64 entry count is unsupported")
+
         val directory = content == null
         val name = (if (directory) entry.path.trimEnd('/') + "/" else entry.path).encodeToByteArray()
         require(directory || !entry.path.endsWith('/'))
         zipCheck(name.size in 1 .. 65535, "ZIP entry name exceeds the supported length")
+
         val method = if (directory) ZIP_STORE else ZIP_DEFLATE
         val flags = if (directory) ZIP_UTF8 else ZIP_UTF8 or ZIP_HAS_DESCRIPTOR
         val time = zipDosTime(entry.modifiedAt)
         val start = position
         val crc = CRC32()
-        try {
+
+        throwClean({
             val header = ByteArrayIO(30)
             header.zipPutInt(0, ZIP_LOCAL)
             header.zipPutShort(4, 20)
@@ -103,11 +109,7 @@ internal class ZipWriter(private val output: Sink) : ArchiveWriter {
                 write(descriptor.bytes)
             }
             records.add(Record(entry, name, start, flags, method, crc.value, compressed, time))
-        }
-        catch (failure: Throwable) {
-            close()
-            throw failure
-        }
+        }, ::close)
     }
 
     private fun writeCentral(record: Record) {
@@ -131,7 +133,8 @@ internal class ZipWriter(private val output: Sink) : ArchiveWriter {
     override fun finish() {
         check(!closed) { "ZIP writer is closed" }
         closed = true
-        try {
+
+        cleaning({
             val start = position
             for (record in records) writeCentral(record)
             val end = ByteArrayIO(22)
@@ -141,8 +144,7 @@ internal class ZipWriter(private val output: Sink) : ArchiveWriter {
             end.zipPutInt(12, (position - start).toInt())
             end.zipPutInt(16, start.toInt())
             write(end.bytes)
-        }
-        finally {
+        }) {
             close()
         }
     }

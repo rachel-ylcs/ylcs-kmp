@@ -1,9 +1,15 @@
 package love.yinlin.foundation.archive.zip
 
+import love.yinlin.exception.catchingNull
+import love.yinlin.exception.rethrow
 import love.yinlin.foundation.archive.ArchiveException
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 import kotlin.time.Instant
+
+private const val CP437 = "ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ "
+
+private fun Int.zipPadded(): String = toString().padStart(2, '0')
 
 internal const val ZIP_LOCAL = 0x04034b50
 internal const val ZIP_CENTRAL = 0x02014b50
@@ -25,17 +31,15 @@ internal fun zipCheck(condition: Boolean, message: String) {
     if (!condition) throw ArchiveException(message)
 }
 
-private const val CP437 = "ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ "
-
 internal fun zipName(bytes: ByteArray, flags: Int): String {
     if (flags and ZIP_UTF8 != 0) {
-        return try {
+        return rethrow({
             bytes.decodeToString(throwOnInvalidSequence = true)
-        }
-        catch (failure: Exception) {
-            throw ArchiveException("Invalid UTF-8 ZIP name", failure)
+        }) {
+            ArchiveException("Invalid UTF-8 ZIP name", it)
         }
     }
+
     return buildString(bytes.size) {
         for (byte in bytes) {
             val value = byte.toUByte().toInt()
@@ -52,20 +56,12 @@ internal fun zipTime(dos: Int): Instant? {
     val minute = (dos ushr 5) and 63
     val second = (dos and 31) * 2
     if (month !in 1 .. 12 || day !in 1 .. 31 || hour > 23 || minute > 59 || second > 59) return null
-    return try {
-        Instant.parse("${year}-${month.zipPadded()}-${day.zipPadded()}T${hour.zipPadded()}:${minute.zipPadded()}:${second.zipPadded()}Z")
-    }
-    catch (_: IllegalArgumentException) {
-        null
-    }
+
+    return catchingNull { Instant.parse("${year}-${month.zipPadded()}-${day.zipPadded()}T${hour.zipPadded()}:${minute.zipPadded()}:${second.zipPadded()}Z") }
 }
 
-private fun Int.zipPadded(): String = toString().padStart(2, '0')
-
 internal fun zipDosTime(time: Instant?): Int {
-    if (time == null || time < Instant.parse("1980-01-01T00:00:00Z") ||
-        time >= Instant.parse("2108-01-01T00:00:00Z")
-    ) return 0x00210000
+    if (time == null || time < Instant.parse("1980-01-01T00:00:00Z") || time >= Instant.parse("2108-01-01T00:00:00Z")) return 0x00210000
     val value = time.toString()
     return ((value.substring(0, 4).toInt() - 1980) shl 25) or
         (value.substring(5, 7).toInt() shl 21) or (value.substring(8, 10).toInt() shl 16) or

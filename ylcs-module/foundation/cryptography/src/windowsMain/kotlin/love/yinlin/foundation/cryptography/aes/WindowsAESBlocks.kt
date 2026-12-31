@@ -1,17 +1,32 @@
 @file:OptIn(ExperimentalForeignApi::class)
-
 package love.yinlin.foundation.cryptography.aes
 
 import kotlinx.cinterop.*
 import love.yinlin.exception.throwClean
 import platform.windows.*
 
-internal actual fun platformAes(key: ByteArray, padding: AES.Padding): AesBackend? {
-    val material = key.copyOf()
-    return PlatformAes(padding) { WindowsAesBlocks(material, it) }
-}
+internal class WindowsAESBlocks(key: ByteArray, private val encrypt: Boolean) : AESBlocks {
+    companion {
+        private val aesProvider by lazy {
+            memScoped {
+                val provider = alloc<BCRYPT_ALG_HANDLEVar>()
+                checkStatus(BCryptOpenAlgorithmProvider(provider.ptr, "AES", null, 0u))
+                val handle = checkNotNull(provider.value)
+                throwClean({
+                    val mode = "ChainingModeECB"
+                    checkStatus(BCryptSetProperty(handle, "ChainingMode", mode.wcstr.getPointer(this).reinterpret(), ((mode.length + 1) * 2).toUInt(), 0u))
+                    handle
+                }) {
+                    BCryptCloseAlgorithmProvider(handle, 0u)
+                }
+            }
+        }
 
-private class WindowsAesBlocks(key: ByteArray, private val encrypt: Boolean) : AesBlocks {
+        private fun checkStatus(status: Int) {
+            check(status >= 0) { "Windows AES operation failed: 0x${status.toUInt().toString(16)}" }
+        }
+    }
+
     private val handle = memScoped {
         val result = alloc<BCRYPT_KEY_HANDLEVar>()
         key.usePinned {
@@ -38,22 +53,4 @@ private class WindowsAesBlocks(key: ByteArray, private val encrypt: Boolean) : A
     override fun close() {
         BCryptDestroyKey(handle)
     }
-}
-
-// The process keeps one immutable provider. Each session owns and destroys a separate key.
-private val aesProvider by lazy {
-    memScoped {
-        val provider = alloc<BCRYPT_ALG_HANDLEVar>()
-        checkStatus(BCryptOpenAlgorithmProvider(provider.ptr, "AES", null, 0u))
-        val handle = checkNotNull(provider.value)
-        throwClean({
-            val mode = "ChainingModeECB"
-            checkStatus(BCryptSetProperty(handle, "ChainingMode", mode.wcstr.getPointer(this).reinterpret(), ((mode.length + 1) * 2).toUInt(), 0u))
-            handle
-        }, { BCryptCloseAlgorithmProvider(handle, 0u) })
-    }
-}
-
-private fun checkStatus(status: Int) {
-    check(status >= 0) { "Windows AES operation failed: 0x${status.toUInt().toString(16)}" }
 }

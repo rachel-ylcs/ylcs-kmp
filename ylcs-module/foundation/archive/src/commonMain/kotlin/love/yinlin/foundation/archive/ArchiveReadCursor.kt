@@ -1,8 +1,8 @@
 package love.yinlin.foundation.archive
 
 import kotlinx.io.Buffer
-import kotlinx.io.EOFException
 import kotlinx.io.Source
+import love.yinlin.exception.rethrow
 
 internal class ArchiveReadCursor private constructor(
     private val indexed: ArchiveInput?,
@@ -17,8 +17,7 @@ internal class ArchiveReadCursor private constructor(
     private var scratch: ByteArray? = null
 
     fun read(bytes: ByteArray, start: Int, end: Int): Int {
-        val count = if (indexed != null) indexed.readAt(position, bytes, start, end)
-        else checkNotNull(sequential).readAtMostTo(bytes, start, end)
+        val count = indexed?.readAt(position, bytes, start, end) ?: checkNotNull(sequential).readAtMostTo(bytes, start, end)
         if (count > 0) position += count
         return count
     }
@@ -62,11 +61,10 @@ internal class ArchiveReadCursor private constructor(
             if (count > indexed.size - position) throw ArchiveException("Truncated archive at byte $position")
         }
         else {
-            try {
+            rethrow({
                 checkNotNull(sequential).skip(count)
-            }
-            catch (failure: EOFException) {
-                throw ArchiveException("Truncated archive at byte $position", failure)
+            }) {
+                ArchiveException("Truncated archive at byte $position", it)
             }
         }
         position += count

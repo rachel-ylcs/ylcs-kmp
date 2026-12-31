@@ -86,7 +86,7 @@ inline fun <R> cleaning(block: () -> R, clean: () -> Unit): R {
 /**
  * 转发异常
  */
-inline fun <R, E : Throwable> throwing(transform: (Throwable) -> E, block: () -> R): R {
+inline fun <R, E : Throwable> rethrow(block: () -> R, transform: (Throwable) -> E): R {
     contract {
         callsInPlace(block, InvocationKind.EXACTLY_ONCE)
         callsInPlace(transform, InvocationKind.AT_MOST_ONCE)

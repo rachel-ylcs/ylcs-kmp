@@ -1,5 +1,6 @@
 package love.yinlin.foundation.cryptography.xchacha20
 
+import love.yinlin.exception.cleaning
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 
@@ -11,16 +12,20 @@ internal class KotlinChaCha20(key: ByteArray, nonce: ByteArray) : ChaCha20Transf
 
     init {
         val nonceIO = ByteArrayIO(nonce)
-        for (index in 0 ..< 3) initial[13 + index] = nonceIO.readInt(index * 4, Endian.LITTLE)
+        for (index in 0 ..< 3) {
+            initial[13 + index] = nonceIO.readInt(index * 4, Endian.LITTLE)
+        }
     }
 
     override fun apply(input: ByteArray, start: Int, count: Int, output: ByteArray, offset: Int) {
         val inputIO = ByteArrayIO(input)
         val outputIO = ByteArrayIO(output)
         var cursor = 0
+
         while (cursor < count) {
             if (blockOffset == 64) generateBlock()
             val end = cursor + minOf(count - cursor, 64 - blockOffset)
+
             while (cursor < end) {
                 val word = block[blockOffset ushr 2]
                 if (blockOffset and 3 == 0 && end - cursor >= 4) {
@@ -39,10 +44,15 @@ internal class KotlinChaCha20(key: ByteArray, nonce: ByteArray) : ChaCha20Transf
 
     private fun generateBlock() {
         require(counter <= UInt.MAX_VALUE.toLong()) { "ChaCha20 counter overflow" }
+
         initial[12] = counter.toInt()
         initial.copyInto(block)
         permute(block)
-        for (index in block.indices) block[index] += initial[index]
+
+        for (index in block.indices) {
+            block[index] += initial[index]
+        }
+
         counter++
         blockOffset = 0
     }
@@ -58,15 +68,15 @@ internal class KotlinChaCha20(key: ByteArray, nonce: ByteArray) : ChaCha20Transf
 
         fun deriveKey(key: ByteArray, nonce: ByteArray): ByteArray {
             val state = initialState(key)
-            try {
+
+            cleaning({
                 val nonceIO = ByteArrayIO(nonce)
                 for (index in 0 ..< 4) state[12 + index] = nonceIO.readInt(index * 4, Endian.LITTLE)
                 permute(state)
                 val output = ByteArrayIO(32)
                 for (index in derivedWords.indices) output.writeInt(index * 4, state[derivedWords[index]], Endian.LITTLE)
                 return output.bytes
-            }
-            finally {
+            }) {
                 state.fill(0)
             }
         }
@@ -75,7 +85,11 @@ internal class KotlinChaCha20(key: ByteArray, nonce: ByteArray) : ChaCha20Transf
             val state = IntArray(16)
             constants.copyInto(state)
             val keyIO = ByteArrayIO(key)
-            for (index in 0 ..< 8) state[4 + index] = keyIO.readInt(index * 4, Endian.LITTLE)
+
+            for (index in 0 ..< 8) {
+                state[4 + index] = keyIO.readInt(index * 4, Endian.LITTLE)
+            }
+
             return state
         }
 
@@ -89,6 +103,7 @@ internal class KotlinChaCha20(key: ByteArray, nonce: ByteArray) : ChaCha20Transf
             val nextD = (firstD xor nextA).rotateLeft(8)
             val nextC = firstC + nextD
             val nextB = (firstB xor nextC).rotateLeft(7)
+
             state[a] = nextA
             state[b] = nextB
             state[c] = nextC

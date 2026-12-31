@@ -1,6 +1,7 @@
 package love.yinlin.foundation.cryptography
 
 import kotlinx.io.Sink
+import love.yinlin.exception.cleaning
 import love.yinlin.io.IncrementalSession
 
 internal abstract class CipherSession(protected val output: Sink) : IncrementalSession<ByteArray, Unit> {
@@ -10,6 +11,7 @@ internal abstract class CipherSession(protected val output: Sink) : IncrementalS
     final override fun update(data: ByteArray, start: Int, end: Int) {
         check(!closed && !active) { "Cipher session is unavailable" }
         require(start in 0 .. end && end <= data.size)
+
         if (start == end) return
         active = true
         try {
@@ -28,12 +30,7 @@ internal abstract class CipherSession(protected val output: Sink) : IncrementalS
     final override fun finish() {
         check(!closed && !active) { "Cipher session is unavailable" }
         closed = true
-        try {
-            complete()
-        }
-        finally {
-            clear()
-        }
+        cleaning(::complete, ::clear)
     }
 
     final override fun close() {
@@ -45,6 +42,8 @@ internal abstract class CipherSession(protected val output: Sink) : IncrementalS
     }
 
     protected abstract fun transform(data: ByteArray, start: Int, end: Int)
+
     protected abstract fun clear()
+
     protected open fun complete() {}
 }

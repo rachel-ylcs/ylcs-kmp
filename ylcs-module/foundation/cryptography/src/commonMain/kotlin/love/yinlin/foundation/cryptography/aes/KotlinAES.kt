@@ -7,10 +7,10 @@ import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 import love.yinlin.io.IncrementalSession
 
-internal class KotlinAes(
+internal class KotlinAES(
     key: ByteArray,
     private val padding: Padding,
-) : AesBackend() {
+) : AESBackend() {
     companion {
         private const val BLOCK_SIZE = 16
 
@@ -67,17 +67,9 @@ internal class KotlinAes(
             return result
         }
 
-        private fun substituteWord(word: Int): Int =
-            (SBOX[word ushr 24] shl 24) or
-                    (SBOX[(word ushr 16) and 0xff] shl 16) or
-                    (SBOX[(word ushr 8) and 0xff] shl 8) or
-                    SBOX[word and 0xff]
+        private fun substituteWord(word: Int): Int = (SBOX[word ushr 24] shl 24) or (SBOX[(word ushr 16) and 0xff] shl 16) or (SBOX[(word ushr 8) and 0xff] shl 8) or SBOX[word and 0xff]
 
-        private fun finalWord(a: Int, b: Int, c: Int, d: Int, box: IntArray): Int =
-            (box[a ushr 24] shl 24) or
-                    (box[(b ushr 16) and 0xff] shl 16) or
-                    (box[(c ushr 8) and 0xff] shl 8) or
-                    box[d and 0xff]
+        private fun finalWord(a: Int, b: Int, c: Int, d: Int, box: IntArray): Int = (box[a ushr 24] shl 24) or (box[(b ushr 16) and 0xff] shl 16) or (box[(c ushr 8) and 0xff] shl 8) or box[d and 0xff]
 
         private fun inverseMixWord(word: Int): Int {
             val a = word ushr 24
@@ -105,14 +97,18 @@ internal class KotlinAes(
         for (i in 0 ..< keyWords) words[i] = io.readInt(i * 4, Endian.BIG)
 
         var rcon = 1
+
         for (i in keyWords ..< words.size) {
             var previous = words[i - 1]
+
             if (i % keyWords == 0) {
                 previous = substituteWord((previous shl 8) or (previous ushr 24)) xor (rcon shl 24)
                 rcon = xtime(rcon)
-            } else if (keyWords == 8 && i % keyWords == 4) {
+            }
+            else if (keyWords == 8 && i % keyWords == 4) {
                 previous = substituteWord(previous)
             }
+
             words[i] = words[i - keyWords] xor previous
         }
     }
@@ -138,13 +134,16 @@ internal class KotlinAes(
                 fullSize + BLOCK_SIZE
             }
         }
+
         val input = ByteArrayIO(data)
         val output = ByteArrayIO(outputSize)
         var offset = 0
+
         while (offset < fullSize) {
             encryptBlock(input, offset, output, offset)
             offset += BLOCK_SIZE
         }
+
         if (padding == Padding.PKCS7) {
             val padSize = BLOCK_SIZE - (data.size - fullSize)
             val lastBlock = ByteArray(BLOCK_SIZE) { padSize.toByte() }
@@ -156,6 +155,7 @@ internal class KotlinAes(
 
     private fun decodeEcb(data: ByteArray): ByteArray {
         require(data.size % BLOCK_SIZE == 0) { "AES ciphertext must contain complete blocks" }
+
         val input = ByteArrayIO(data)
         if (padding == Padding.NONE) {
             val output = ByteArrayIO(data.size)
@@ -172,13 +172,15 @@ internal class KotlinAes(
         val lastOffset = data.size - BLOCK_SIZE
         decryptBlock(input, lastOffset, ByteArrayIO(lastBlock), 0)
 
-        val padSize = aesPaddingSize(lastBlock)
+        val padSize = PlatformAES.aesPaddingSize(lastBlock)
         val output = ByteArrayIO(data.size - padSize)
         var offset = 0
+
         while (offset < lastOffset) {
             decryptBlock(input, offset, output, offset)
             offset += BLOCK_SIZE
         }
+
         lastBlock.copyInto(output.bytes, lastOffset, 0, BLOCK_SIZE - padSize)
         return output.bytes
     }
@@ -218,7 +220,7 @@ internal class KotlinAes(
                 else -> {
                     require(buffered == BLOCK_SIZE) { "AES ciphertext must contain a final PKCS#7 block" }
                     decryptBlock(block, 0, result, 0)
-                    output.write(result.bytes, 0, BLOCK_SIZE - aesPaddingSize(result.bytes))
+                    output.write(result.bytes, 0, BLOCK_SIZE - PlatformAES.aesPaddingSize(result.bytes))
                 }
             }
         }

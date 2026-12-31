@@ -1,57 +1,82 @@
 package love.yinlin.foundation.cryptography.aes
 
 import kotlinx.io.Sink
+import love.yinlin.exception.cleaning
 import love.yinlin.foundation.cryptography.CipherSession
 import love.yinlin.io.IncrementalSession
 
-internal interface AesBlocks : AutoCloseable {
-    fun transform(input: ByteArray, start: Int, count: Int, output: ByteArray, offset: Int)
-}
-
-internal class PlatformAes(
+internal class PlatformAES(
     private val padding: AES.Padding,
-    private val open: (encrypt: Boolean) -> AesBlocks,
-) : AesBackend() {
+    private val open: (encrypt: Boolean) -> AESBlocks,
+) : AESBackend() {
+    companion {
+        private const val BLOCK = 16
+
+        internal fun aesPaddingSize(lastBlock: ByteArray): Int {
+            val padSize = lastBlock[BLOCK - 1].toUByte().toInt()
+            var invalidPadding = if (padSize in 1 .. BLOCK) 0 else 1
+
+            for (i in 0 ..< BLOCK) {
+                val mask = (i - padSize) shr 31
+                invalidPadding = invalidPadding or ((lastBlock[BLOCK - 1 - i].toUByte().toInt() xor padSize) and mask)
+            }
+
+            require(invalidPadding == 0) { "Invalid PKCS#7 padding" }
+            return padSize
+        }
+    }
+
     override fun encode(data: ByteArray): ByteArray {
         val full = data.size - data.size % BLOCK
+
         if (padding == AES.Padding.NONE) {
             require(full == data.size) { "AES without padding requires complete blocks" }
             if (full == 0) return []
             return ByteArray(full).also { output -> open(true).use { it.transform(data, 0, full, output, 0) } }
         }
+
         require(data.size <= Int.MAX_VALUE - BLOCK) { "AES input is too large" }
+
         val output = ByteArray(full + BLOCK)
         val tail = ByteArray(BLOCK) { (BLOCK - data.size + full).toByte() }
-        try {
+
+        cleaning({
             data.copyInto(tail, 0, full)
             open(true).use {
                 if (full != 0) it.transform(data, 0, full, output, 0)
                 it.transform(tail, 0, BLOCK, output, full)
             }
-        }
-        finally {
+        }) {
             tail.fill(0)
         }
+
         return output
     }
 
     override fun decode(data: ByteArray): ByteArray {
         require(data.size % BLOCK == 0) { "AES ciphertext must contain complete blocks" }
+
         val padded = padding == AES.Padding.PKCS7
         if (!padded && data.isEmpty()) return []
+
         require(data.isNotEmpty()) { "AES ciphertext with PKCS#7 padding cannot be empty" }
+
         return open(false).use {
-            if (!padded) ByteArray(data.size).also { output -> it.transform(data, 0, data.size, output, 0) }
+            if (!padded) {
+                ByteArray(data.size).also { output ->
+                    it.transform(data, 0, data.size, output, 0)
+                }
+            }
             else {
                 val tail = ByteArray(BLOCK)
-                try {
+
+                cleaning({
                     val last = data.size - BLOCK
                     it.transform(data, last, BLOCK, tail, 0)
                     val output = ByteArray(data.size - aesPaddingSize(tail))
                     if (last != 0) it.transform(data, 0, last, output, 0)
                     tail.copyInto(output, last, 0, output.size - last)
-                }
-                finally {
+                }) {
                     tail.fill(0)
                 }
             }
@@ -68,7 +93,7 @@ internal class PlatformAes(
         private val padded = padding == AES.Padding.PKCS7
         private val holdLast = padded && !encrypt
         private var buffered = 0
-        private var blocks: AesBlocks? = null
+        private var blocks: AESBlocks? = null
 
         private fun transformBlocks(data: ByteArray, start: Int, count: Int) {
             val engine = blocks ?: open(encrypt).also { blocks = it }
@@ -81,6 +106,7 @@ internal class PlatformAes(
 
         override fun transform(data: ByteArray, start: Int, end: Int) {
             var cursor = start
+
             if (buffered != 0) {
                 val count = minOf(BLOCK - buffered, end - cursor)
                 data.copyInto(tail, buffered, cursor, cursor + count)
@@ -94,6 +120,7 @@ internal class PlatformAes(
 
             val available = end - cursor - if (holdLast) 1 else 0
             var whole = maxOf(0, available / BLOCK * BLOCK)
+
             while (whole > 0) {
                 val count = minOf(whole, 8192)
                 transformBlocks(data, cursor, count)
@@ -101,6 +128,7 @@ internal class PlatformAes(
                 cursor += count
                 whole -= count
             }
+
             data.copyInto(tail, 0, cursor, end)
             buffered = end - cursor
         }
@@ -128,17 +156,4 @@ internal class PlatformAes(
             blocks = null
         }
     }
-}
-
-private const val BLOCK = 16
-
-internal fun aesPaddingSize(lastBlock: ByteArray): Int {
-    val padSize = lastBlock[BLOCK - 1].toUByte().toInt()
-    var invalidPadding = if (padSize in 1 .. BLOCK) 0 else 1
-    for (i in 0 ..< BLOCK) {
-        val mask = (i - padSize) shr 31
-        invalidPadding = invalidPadding or ((lastBlock[BLOCK - 1 - i].toUByte().toInt() xor padSize) and mask)
-    }
-    require(invalidPadding == 0) { "Invalid PKCS#7 padding" }
-    return padSize
 }

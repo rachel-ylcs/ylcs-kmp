@@ -5,5 +5,3 @@ internal interface ChaCha20Transform : AutoCloseable {
 
     override fun close() {}
 }
-
-internal expect fun platformChaCha20(key: ByteArray, nonce: ByteArray): ChaCha20Transform?

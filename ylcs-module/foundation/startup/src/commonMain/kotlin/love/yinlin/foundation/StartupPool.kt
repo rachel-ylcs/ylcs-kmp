@@ -13,8 +13,8 @@ import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.cpuContext
 import love.yinlin.coroutines.mainContext
 import love.yinlin.exception.catchingError
+import love.yinlin.exception.rethrow
 import love.yinlin.lang.then
-import love.yinlin.exception.throwing
 import kotlin.reflect.KProperty
 import kotlin.uuid.Uuid
 
@@ -108,8 +108,8 @@ open class StartupPool(
                 throw IllegalStateException("sync startup $id is dependent on async startup $dependentId")
             }
             // 初始化同步服务
-            val startup = throwing({ StartupError(id, "init", it) }) {
-                syncStartup.build(pool)
+            val startup = rethrow({ syncStartup.build(pool) }) {
+                StartupError(id, "init", it)
             }
             startupMap[id] = startup
         }
@@ -139,8 +139,10 @@ open class StartupPool(
                             // 等待依赖服务完成
                             for (dependencyTask in dependencyTasks) dependencyTask.await()
                             // 初始化异步服务
-                            val startup = throwing({ StartupError(id, "init", it) }) {
+                            val startup = rethrow({
                                 factory.build(pool).also { it.init() }
+                            }) {
+                                StartupError(id, "init", it)
                             }
                             Coroutines.main {
                                 mutex.with { startupMap[id] = startup } // LinkedHashMap线程不安全

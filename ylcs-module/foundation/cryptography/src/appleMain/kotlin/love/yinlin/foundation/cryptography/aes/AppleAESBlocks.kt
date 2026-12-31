@@ -1,23 +1,16 @@
-@file:OptIn(ExperimentalForeignApi::class, UnsafeNumber::class)
-
+@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.foundation.cryptography.aes
 
 import kotlinx.cinterop.*
 import platform.CoreCrypto.*
 import platform.posix.size_tVar
 
-internal actual fun platformAes(key: ByteArray, padding: AES.Padding): AesBackend? {
-    val material = key.copyOf()
-    return PlatformAes(padding) { AppleAesBlocks(material, it) }
-}
-
-private class AppleAesBlocks(key: ByteArray, encrypt: Boolean) : AesBlocks {
+internal class AppleAESBlocks(key: ByteArray, encrypt: Boolean) : AESBlocks {
     private val handle = memScoped {
         val result = alloc<CCCryptorRefVar>()
         val operation = if (encrypt) kCCEncrypt else kCCDecrypt
         val status = key.usePinned {
-            CCCryptorCreate(operation.convert(), kCCAlgorithmAES.convert(), kCCOptionECBMode.convert(),
-                it.addressOf(0), key.size.convert(), null, result.ptr)
+            CCCryptorCreate(operation.convert(), kCCAlgorithmAES.convert(), kCCOptionECBMode.convert(), it.addressOf(0), key.size.convert(), null, result.ptr)
         }
         check(status == kCCSuccess) { "Could not initialize CommonCrypto AES: $status" }
         checkNotNull(result.value)

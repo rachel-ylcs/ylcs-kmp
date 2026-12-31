@@ -13,7 +13,7 @@ import kotlinx.serialization.json.*
 import love.yinlin.concurrent.Atomic
 import love.yinlin.concurrent.atomic
 import love.yinlin.cs.mysql.MysqlResultConversions.Conversion
-import love.yinlin.exception.throwing
+import love.yinlin.exception.rethrow
 import love.yinlin.serialization.GlobalJson
 import love.yinlin.serialization.to
 
@@ -109,12 +109,12 @@ internal class MysqlRowDecoder private constructor(
 
         fun bytes(value: ByteArray, size: Int = value.size): JsonPrimitive = JsonPrimitive(value.toHexString(endIndex = size, format = HexFormat.UpperCase))
 
-        fun <T> decode(row: JsonObject, deserializer: DeserializationStrategy<T>, rowNumber: Int): T = throwing({ MysqlException.ResultDecoding(rowNumber, it) }) {
-            row.to(deserializer)
+        fun <T> decode(row: JsonObject, deserializer: DeserializationStrategy<T>, rowNumber: Int): T = rethrow({ row.to(deserializer) }) {
+            MysqlException.ResultDecoding(rowNumber, it)
         }
 
-        fun <T> decode(row: Scalars, deserializer: DeserializationStrategy<T>, rowNumber: Int): T = throwing({ MysqlException.ResultDecoding(rowNumber, it) }) {
-            row.decode(deserializer)
+        fun <T> decode(row: Scalars, deserializer: DeserializationStrategy<T>, rowNumber: Int): T = rethrow({ row.decode(deserializer) }) {
+            MysqlException.ResultDecoding(rowNumber, it)
         }
 
         inline fun read(
@@ -225,7 +225,7 @@ internal class MysqlRowDecoder private constructor(
         private inline fun add(rowNumber: Int, decode: () -> T) {
             if (failure == null) {
                 try {
-                    values.add(throwing({ MysqlException.ResultDecoding(rowNumber, it) }, decode))
+                    values.add(rethrow(decode) { MysqlException.ResultDecoding(rowNumber, it) })
                 }
                 catch (error: MysqlException.ResultDecoding) {
                     failure = error
