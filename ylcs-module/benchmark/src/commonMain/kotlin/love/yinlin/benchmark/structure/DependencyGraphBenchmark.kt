@@ -1,8 +1,8 @@
 package love.yinlin.benchmark.structure
 
 import kotlinx.benchmark.*
-import love.yinlin.collection.DependencyAnalyzer
-import love.yinlin.foundation.structure.dependencygraph.DependencyGraph
+import love.yinlin.foundation.structure.graph.DependencyAnalyzer
+import love.yinlin.foundation.structure.graph.DependencyGraph
 
 @State(Scope.Benchmark)
 open class DependencyGraphBenchmark {

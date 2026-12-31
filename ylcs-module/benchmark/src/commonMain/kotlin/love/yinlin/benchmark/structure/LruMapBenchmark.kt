@@ -1,7 +1,7 @@
 package love.yinlin.benchmark.structure
 
 import kotlinx.benchmark.*
-import love.yinlin.foundation.structure.lrumap.LruMap
+import love.yinlin.foundation.structure.map.LruMap
 
 @State(Scope.Benchmark)
 open class LruMapBenchmark {

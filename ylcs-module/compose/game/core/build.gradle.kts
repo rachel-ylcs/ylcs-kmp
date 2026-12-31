@@ -25,7 +25,7 @@ rachel {
                 lib(
                     libs.compose.resources,
                     projects.ylcsModule.compose.core,
-                    projects.ylcsModule.foundation.structure.dependencyGraph,
+                    projects.ylcsModule.foundation.structure,
                 )
             }
 

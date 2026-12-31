@@ -1,7 +1,7 @@
 package love.yinlin.benchmark.structure
 
 import kotlinx.benchmark.*
-import love.yinlin.foundation.structure.bitset.BitSet
+import love.yinlin.foundation.structure.set.BitSet
 
 @State(Scope.Benchmark)
 open class BitSetBenchmark {

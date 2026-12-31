@@ -1,7 +1,7 @@
 package love.yinlin.benchmark.structure
 
 import kotlinx.benchmark.*
-import love.yinlin.foundation.structure.priorityqueue.PriorityQueue
+import love.yinlin.foundation.structure.queue.PriorityQueue
 
 @State(Scope.Benchmark)
 open class PriorityQueueBenchmark {

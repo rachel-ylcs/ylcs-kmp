@@ -1,7 +1,7 @@
 package love.yinlin.benchmark.structure
 
 import kotlinx.benchmark.*
-import love.yinlin.foundation.structure.ringbuffer.RingBuffer
+import love.yinlin.foundation.structure.buffer.RingBuffer
 
 @State(Scope.Benchmark)
 open class RingBufferBenchmark {

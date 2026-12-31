@@ -4,7 +4,7 @@ description: foundation 模块提供的上下文、文件、网络、启动、�
 
 # 基础能力模块
 
-<p class="rc-lead"><code>ylcs-module/foundation</code> 在 <code>core</code> 之上提供可直接用于业务的基础设施。每个模块按需引用，目录分组本身不是汇总依赖。</p>
+<p class="rc-lead"><code>ylcs-module/foundation</code> 提供可直接用于业务的基础设施。每个模块按需引用。</p>
 
 ## 模块选择
 
@@ -19,14 +19,7 @@ description: foundation 模块提供的上下文、文件、网络、启动、�
 | `text/fts` | 内存中的多字段检索 | `love.yinlin.foundation.text.fts` |
 | `text/diff` | 行级差异区块与块内字符差异 | `love.yinlin.foundation.text.diff` |
 | `text/semver` | SemVer 2.0 与版本范围 | `love.yinlin.foundation.text.semver` |
-| `structure/priority-queue` | 普通优先队列 | `love.yinlin.foundation.structure.priorityqueue` |
-| `structure/union-find` | 并查集 | `love.yinlin.foundation.structure.unionfind` |
-| `structure/ring-buffer` | 定长环形缓冲区，保留最新元素 | `love.yinlin.foundation.structure.ringbuffer` |
-| `structure/lru-map` | 按访问顺序维护的映射，支持主动淘汰 | `love.yinlin.foundation.structure.lrumap` |
-| `structure/multi-map` | 每个键对应一组唯一值的映射 | `love.yinlin.foundation.structure.multimap` |
-| `structure/bit-set` | 非负整数的位集合 | `love.yinlin.foundation.structure.bitset` |
-| `structure/bloom-filter` | 64 位键的概率成员查询 | `love.yinlin.foundation.structure.bloomfilter` |
-| `structure/dependency-graph` | 拓扑排序、正反向依赖和传递查询 | `love.yinlin.foundation.structure.dependencygraph` |
+| `structure` | 容器、集合、布隆过滤器与依赖图 | `love.yinlin.foundation.structure.*` |
 | `parser/xml` | 拉式 XML 读取、属性与命名空间 | `love.yinlin.foundation.parser.xml` |
 | `parser/svg` | SVG 解析与共享矢量模型 | `love.yinlin.foundation.parser.svg` |
 | `parser/arguments` | 命令行参数 | `love.yinlin.foundation.parser.arguments` |
@@ -170,6 +163,17 @@ assertTrue(range.test(SemVer.parse("1.2.4-beta.1"), includePrerelease = true))
 默认不匹配预发布版本，除非同一比较器组内存在相同 `major.minor.patch` 的预发布比较器；`includePrerelease = true` 可关闭该限制。`VersionRange.toString()` 输出可重新解析的规范比较器序列。
 
 ## 数据结构
+
+使用这些类型的模块直接声明 `projects.ylcsModule.foundation.structure` 依赖。Kotlin 包统一使用 `love.yinlin.foundation.structure` 前缀。
+
+| 子包 | 类型 | 用途 |
+| --- | --- | --- |
+| `buffer` | `RingBuffer` | 按索引读取固定容量内保留的最新元素 |
+| `queue` | `PriorityQueue` | 按优先级出队 |
+| `map` | `LruMap`、`MultiMap` | 按访问顺序淘汰、为一个键关联多个值 |
+| `set` | `BitSet`、`UnionFind` | 表示整数集合、维护互不相交的集合 |
+| `filter` | `BloomFilter` | 概率式成员查询 |
+| `graph` | `DependencyGraph`、`DependencyAnalyzer` | 依赖查询、拓扑排序与依赖检查 |
 
 `PriorityQueue` 是普通二叉堆优先队列，按比较器较小者先出队，相同优先级保持入队顺序；`priorityQueueOf` 默认最小堆，`maxPriorityQueueOf` 使用逆序比较器。
 

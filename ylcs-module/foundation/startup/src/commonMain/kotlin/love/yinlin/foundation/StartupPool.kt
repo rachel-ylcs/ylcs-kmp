@@ -6,7 +6,6 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
-import love.yinlin.collection.DependencyAnalyzer
 import love.yinlin.concurrent.Lock
 import love.yinlin.concurrent.Mutex
 import love.yinlin.coroutines.Coroutines
@@ -14,6 +13,7 @@ import love.yinlin.coroutines.cpuContext
 import love.yinlin.coroutines.mainContext
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.rethrow
+import love.yinlin.foundation.structure.graph.DependencyAnalyzer
 import love.yinlin.lang.then
 import kotlin.reflect.KProperty
 import kotlin.uuid.Uuid

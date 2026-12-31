@@ -1,7 +1,7 @@
 package love.yinlin.benchmark.structure
 
 import kotlinx.benchmark.*
-import love.yinlin.foundation.structure.bloomfilter.BloomFilter
+import love.yinlin.foundation.structure.filter.BloomFilter
 
 @State(Scope.Benchmark)
 open class BloomFilterBenchmark {

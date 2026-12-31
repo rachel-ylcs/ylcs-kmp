@@ -1,5 +1,5 @@
 ---
-description: Rachel core 提供的平台识别、协程、异常、序列化、URI、文件、字节与依赖分析能力。
+description: Rachel 的平台识别、协程、异常、序列化、URI、文件、字节与依赖分析能力。
 ---
 
 # 基础核心
@@ -181,7 +181,7 @@ when (val result = loadProfile()) {
 
 | 源码 | 能力 |
 | --- | --- |
-| `foundation:structure:dependency-graph` 的 `DependencyAnalyzer` 和 `DependencyGraph` | 拓扑排序、正反向与传递依赖查询、未知依赖与依赖环检查 |
+| `foundation:structure` 的 `DependencyAnalyzer` 和 `DependencyGraph` | 拓扑排序、正反向与传递依赖查询、未知依赖与依赖环检查 |
 | `extension/EnumEx.kt` | 枚举查找、默认值与集合操作 |
 | `extension/DateEx.kt` | 时间与格式辅助 |
 | `extension/Lazy.kt`、`Reference.kt` | 延迟引用与属性委托 |

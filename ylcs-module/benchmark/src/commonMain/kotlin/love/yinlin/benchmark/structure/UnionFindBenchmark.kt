@@ -1,7 +1,7 @@
 package love.yinlin.benchmark.structure
 
 import kotlinx.benchmark.*
-import love.yinlin.foundation.structure.unionfind.UnionFind
+import love.yinlin.foundation.structure.set.UnionFind
 
 @State(Scope.Benchmark)
 open class UnionFindBenchmark {

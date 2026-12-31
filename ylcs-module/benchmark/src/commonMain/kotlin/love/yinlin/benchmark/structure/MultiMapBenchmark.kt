@@ -1,7 +1,7 @@
 package love.yinlin.benchmark.structure
 
 import kotlinx.benchmark.*
-import love.yinlin.foundation.structure.multimap.MultiMap
+import love.yinlin.foundation.structure.map.MultiMap
 
 @State(Scope.Benchmark)
 open class MultiMapBenchmark {

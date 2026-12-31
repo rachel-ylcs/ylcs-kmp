@@ -10,14 +10,14 @@ description: 理解 Rachel 核心库、Compose 核心与基础能力模块的分
 
 | 层 | 模块 | 依赖 | 适合放置 |
 | --- | --- | --- | --- |
-| 基础运行库 | `ylcs-module/runtime` | Kotlin 标准库 | 异常处理、原子值、依赖排序、基础类型 |
+| 基础运行库 | `ylcs-module/runtime` | Kotlin 标准库 | 异常处理、原子值、基础类型 |
 | 通用核心 | `ylcs-module/core` | Runtime、Kotlinx、AndroidX | 平台识别、协程、序列化、URI |
 | Compose 核心 | `ylcs-module/compose/core` | Compose Runtime | 状态工厂、窗口生命周期、图形辅助 |
 | 基础能力 | `ylcs-module/foundation/*` | 按需 | 文件、网络、启动、压缩、加密、解析器 |
 
 ```text title="依赖方向"
 compose/ui、compose/screen  →  compose/core  →  core  →  runtime
-foundation/*               →  core
+foundation 的部分模块      →  core
 cs/*                       →  core、foundation
 ```
 
@@ -40,7 +40,7 @@ cs/*                       →  core、foundation
 | 应用级服务编排 | `foundation:startup` |
 | 压缩、摘要、检索 | `foundation:compression`、`cryptography`、`text/fts` |
 | 文本差异与语义版本 | `foundation:text/diff`、`semver` |
-| 容器、位集合、概率成员查询与依赖图 | `foundation:structure` 下的各子模块 |
+| 容器、位集合、概率成员查询与依赖图 | `foundation:structure` |
 | TOML、YAML、Markdown、LRC、XML、SVG | `foundation:parser/*` |
 | Compose 状态委托 | `compose/core` |
 | 窗口焦点与生命周期 | `compose/core` 的 window API |

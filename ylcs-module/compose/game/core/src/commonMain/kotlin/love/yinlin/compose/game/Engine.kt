@@ -15,7 +15,6 @@ import androidx.compose.ui.util.*
 import androidx.compose.ui.zIndex
 import kotlinx.coroutines.*
 import love.yinlin.annotation.CompatibleRachelApi
-import love.yinlin.collection.DependencyAnalyzer
 import love.yinlin.compose.game.drawer.LayerOrder
 import love.yinlin.compose.game.viewport.Viewport
 import love.yinlin.compose.game.plugin.Plugin
@@ -23,6 +22,7 @@ import love.yinlin.compose.game.plugin.PluginFactory
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.coroutines.cpuContext
 import love.yinlin.coroutines.emptyContext
+import love.yinlin.foundation.structure.graph.DependencyAnalyzer
 import love.yinlin.reflect.metaClassName
 import love.yinlin.reflect.metaRawClassName
 import kotlin.coroutines.CoroutineContext

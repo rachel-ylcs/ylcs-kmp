@@ -22,7 +22,6 @@ rachel {
                     libs.kotlinx.atomicfu,
                     ExportLib,
                     projects.ylcsModule.runtime,
-                    projects.ylcsModule.foundation.structure.dependencyGraph,
                     libs.androidx.annotation,
                     libs.androidx.collection,
 
