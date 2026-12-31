@@ -8,6 +8,24 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class TestXml {
+    @Test
+    fun plainAndNormalizedRangesRemainDistinctAcrossNamespaceScopes() {
+        val events = readAll("<root xmlns='urn:outer'><item p='plain'/><inner xmlns='urn:inner'><item p='a&amp;b\r\nc'/></inner>text&amp;more\r\n<item p='tail'/></root>")
+        val items = events.filterIsInstance<XmlEvent.StartElement>().filter { it.name.localName == "item" }
+        assertEquals(listOf("urn:outer", "urn:inner", "urn:outer"), items.map { it.name.namespaceUri })
+        assertEquals(listOf("plain", "a&b c", "tail"), items.map { it.attributes.single().value })
+        assertEquals("text&more\n", events.filterIsInstance<XmlEvent.Text>().single().text)
+        assertEquals(3, items.last().position.line)
+    }
+
+    @Test
+    fun retainsAttributeOrderWhenResolvingPrefixesDeclaredLater() {
+        val start = readAll("<root x:first='one' plain='two' xmlns:x='urn:x' x:third='three'/>").single() as XmlEvent.StartElement
+        assertEquals(listOf("x:first", "plain", "xmlns:x", "x:third"), start.attributes.map { it.name.qualifiedName })
+        assertEquals(listOf("one", "two", "urn:x", "three"), start.attributes.map { it.value })
+        assertEquals("urn:x", start.attributes.last().name.namespaceUri)
+    }
+
     private fun readAll(source: String, configuration: XmlConfiguration = XmlConfiguration()): List<XmlEvent> {
         val reader = Xml(configuration).reader(source)
         val events = ArrayList<XmlEvent>()

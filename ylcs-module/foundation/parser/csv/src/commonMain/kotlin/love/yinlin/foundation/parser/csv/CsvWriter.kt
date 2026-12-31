@@ -1,6 +1,10 @@
 package love.yinlin.foundation.parser.csv
 
 internal class CsvWriter(private val configuration: CsvConfiguration) {
+    private val delimiter = configuration.delimiter
+    private val quote = configuration.quote
+    private val comment = configuration.comment
+
     fun write(document: CsvDocument): String {
         val output = StringBuilder()
         document.header?.let { writeRecord(output, it) }
@@ -11,15 +15,18 @@ internal class CsvWriter(private val configuration: CsvConfiguration) {
     private fun writeRecord(output: StringBuilder, fields: List<String>) {
         val single = fields.size == 1
         for (index in fields.indices) {
-            if (index > 0) output.append(configuration.delimiter)
+            if (index > 0) output.append(delimiter)
             val field = fields[index]
             if (needsQuote(field, index == 0, single)) {
-                output.append(configuration.quote)
-                for (c in field) {
-                    if (c == configuration.quote) output.append(configuration.quote)
-                    output.append(c)
+                output.append(quote)
+                var start = 0
+                var next = field.indexOf(quote)
+                while (next >= 0) {
+                    output.append(field, start, next + 1).append(quote)
+                    start = next + 1
+                    next = field.indexOf(quote, start)
                 }
-                output.append(configuration.quote)
+                output.append(field, start, field.length).append(quote)
             }
             else output.append(field)
         }
@@ -28,10 +35,11 @@ internal class CsvWriter(private val configuration: CsvConfiguration) {
 
     private fun needsQuote(field: String, first: Boolean, single: Boolean): Boolean {
         if (field.isEmpty()) return single
-        if (field.indexOf(configuration.delimiter) >= 0) return true
-        if (field.indexOf(configuration.quote) >= 0) return true
-        if ('\r' in field || '\n' in field) return true
-        if (first && configuration.comment != null && field[0] == configuration.comment) return true
+        if (first && comment != null && field[0] == comment) return true
+        for (index in field.indices) {
+            val c = field[index]
+            if (c == delimiter || c == quote || c == '\r' || c == '\n') return true
+        }
         return false
     }
 }

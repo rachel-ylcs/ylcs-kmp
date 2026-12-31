@@ -8,6 +8,26 @@ import kotlin.test.assertTrue
 
 class TestProperties {
     @Test
+    fun latin1PreservesHighBytesInPropertyValues() {
+        val bytes = "value=".encodeToByteArray() + ByteArray(128) { (it + 128).toByte() }
+        val expected = buildString(128) { repeat(128) { append((it + 128).toChar()) } }
+        assertEquals(expected, Properties.parse(bytes)["value"])
+    }
+
+    @Test
+    fun plainAndContinuedLinesShareDuplicatePolicyAndOffsets() {
+        val source = "\uFEFFkey=first\r\nkey=second\\\r\n  part\rbare\nempty:"
+        assertEquals("secondpart", Properties.parse(source)["key"])
+        assertEquals("", Properties.parse(source)["bare"])
+        val first = Properties(PropertiesConfiguration(duplicateKeys = PropertiesDuplicateKeyPolicy.FirstWins))
+        assertEquals("first", first.parse(source)["key"])
+        val strict = Properties(PropertiesConfiguration(duplicateKeys = PropertiesDuplicateKeyPolicy.Reject))
+        val error = assertFailsWith<PropertiesParseException> { strict.parse(source) }
+        assertEquals(2, error.line)
+        assertEquals(11, error.offset)
+    }
+
+    @Test
     fun parsesSeparatorsCommentsBareKeysAndEmptyValues() {
         val source = "\uFEFF# comment\r\n! second comment\r\nkey = value\r\nempty =\r\nbare\r\ncolon: value2\r\nspace value3\r\n"
         val document = Properties.parse(source)

@@ -12,6 +12,10 @@ class PropertiesDocument private constructor(
 ) : Map<String, String> by content {
     constructor(entries: Map<String, String>) : this(entries.toMap(), Unit)
 
+    companion {
+        internal fun parsed(entries: Map<String, String>): PropertiesDocument = PropertiesDocument(entries, Unit)
+    }
+
     @OptIn(CompatibleRachelApi::class)
     object Serializer : StringSerializer<PropertiesDocument>(metaClassName<PropertiesDocument>()) {
         override fun encode(value: PropertiesDocument): String = Properties.encodeToString(value)

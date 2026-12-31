@@ -4,8 +4,8 @@ internal class SvgWriter {
     fun write(document: SvgDocument): String = buildString {
         append("<svg xmlns=\"http://www.w3.org/2000/svg\"")
         document.viewBox?.let { appendViewBox(this, it) }
-        document.width?.let { appendAttribute(this, "width", formatSvgLength(it)) }
-        document.height?.let { appendAttribute(this, "height", formatSvgLength(it)) }
+        document.width?.let { appendAttribute(this, "width", it) }
+        document.height?.let { appendAttribute(this, "height", it) }
         document.preserveAspectRatio?.let { appendAttribute(this, "preserveAspectRatio", it) }
         appendCommon(this, document.root)
 
@@ -31,10 +31,10 @@ internal class SvgWriter {
             }
             is SvgNestedSvg -> {
                 builder.append("<svg")
-                appendAttribute(builder, "x", formatSvgLength(element.x))
-                appendAttribute(builder, "y", formatSvgLength(element.y))
-                element.width?.let { appendAttribute(builder, "width", formatSvgLength(it)) }
-                element.height?.let { appendAttribute(builder, "height", formatSvgLength(it)) }
+                appendAttribute(builder, "x", element.x)
+                appendAttribute(builder, "y", element.y)
+                element.width?.let { appendAttribute(builder, "width", it) }
+                element.height?.let { appendAttribute(builder, "height", it) }
                 element.viewBox?.let { appendViewBox(builder, it) }
                 element.preserveAspectRatio?.let { appendAttribute(builder, "preserveAspectRatio", it) }
                 appendCommon(builder, element)
@@ -47,12 +47,12 @@ internal class SvgWriter {
             }
             is SvgSymbol -> {
                 builder.append("<symbol")
-                element.width?.let { appendAttribute(builder, "width", formatSvgLength(it)) }
-                element.height?.let { appendAttribute(builder, "height", formatSvgLength(it)) }
+                element.width?.let { appendAttribute(builder, "width", it) }
+                element.height?.let { appendAttribute(builder, "height", it) }
                 element.viewBox?.let { appendViewBox(builder, it) }
                 element.preserveAspectRatio?.let { appendAttribute(builder, "preserveAspectRatio", it) }
-                element.refX?.let { appendAttribute(builder, "refX", formatSvgNumber(it)) }
-                element.refY?.let { appendAttribute(builder, "refY", formatSvgNumber(it)) }
+                element.refX?.let { appendAttribute(builder, "refX", it) }
+                element.refY?.let { appendAttribute(builder, "refY", it) }
                 appendCommon(builder, element)
                 appendChildren(builder, "symbol", element.children, depth)
             }
@@ -88,7 +88,7 @@ internal class SvgWriter {
                 appendLengthList(builder, "dx", element.dx)
                 appendLengthList(builder, "dy", element.dy)
                 appendNumberList(builder, "rotate", element.rotate)
-                element.textLength?.let { appendAttribute(builder, "textLength", formatSvgLength(it)) }
+                element.textLength?.let { appendAttribute(builder, "textLength", it) }
                 element.lengthAdjust?.let { appendAttribute(builder, "lengthAdjust", it) }
                 appendCommon(builder, element)
                 if (element.content.isEmpty()) builder.append("/>")
@@ -101,10 +101,10 @@ internal class SvgWriter {
             is SvgImage -> {
                 builder.append("<image")
                 appendAttribute(builder, "href", element.href)
-                appendAttribute(builder, "x", formatSvgLength(element.x))
-                appendAttribute(builder, "y", formatSvgLength(element.y))
-                element.width?.let { appendAttribute(builder, "width", formatSvgLength(it)) }
-                element.height?.let { appendAttribute(builder, "height", formatSvgLength(it)) }
+                appendAttribute(builder, "x", element.x)
+                appendAttribute(builder, "y", element.y)
+                element.width?.let { appendAttribute(builder, "width", it) }
+                element.height?.let { appendAttribute(builder, "height", it) }
                 element.preserveAspectRatio?.let { appendAttribute(builder, "preserveAspectRatio", it) }
                 element.crossOrigin?.let { appendAttribute(builder, "crossorigin", it) }
                 appendCommon(builder, element)
@@ -113,19 +113,19 @@ internal class SvgWriter {
             is SvgUse -> {
                 builder.append("<use")
                 appendAttribute(builder, "href", element.href)
-                appendAttribute(builder, "x", formatSvgLength(element.x))
-                appendAttribute(builder, "y", formatSvgLength(element.y))
-                element.width?.let { appendAttribute(builder, "width", formatSvgLength(it)) }
-                element.height?.let { appendAttribute(builder, "height", formatSvgLength(it)) }
+                appendAttribute(builder, "x", element.x)
+                appendAttribute(builder, "y", element.y)
+                element.width?.let { appendAttribute(builder, "width", it) }
+                element.height?.let { appendAttribute(builder, "height", it) }
                 appendCommon(builder, element)
                 builder.append("/>")
             }
             is SvgLinearGradient -> {
                 builder.append("<linearGradient")
-                element.x1?.let { appendAttribute(builder, "x1", formatSvgLength(it)) }
-                element.y1?.let { appendAttribute(builder, "y1", formatSvgLength(it)) }
-                element.x2?.let { appendAttribute(builder, "x2", formatSvgLength(it)) }
-                element.y2?.let { appendAttribute(builder, "y2", formatSvgLength(it)) }
+                element.x1?.let { appendAttribute(builder, "x1", it) }
+                element.y1?.let { appendAttribute(builder, "y1", it) }
+                element.x2?.let { appendAttribute(builder, "x2", it) }
+                element.y2?.let { appendAttribute(builder, "y2", it) }
                 element.gradientUnits?.let { appendAttribute(builder, "gradientUnits", it) }
                 if (!element.gradientTransform.isIdentity) appendAttribute(builder, "gradientTransform", formatSvgTransform(element.gradientTransform))
                 element.spreadMethod?.let { appendAttribute(builder, "spreadMethod", it) }
@@ -135,12 +135,12 @@ internal class SvgWriter {
             }
             is SvgRadialGradient -> {
                 builder.append("<radialGradient")
-                element.cx?.let { appendAttribute(builder, "cx", formatSvgLength(it)) }
-                element.cy?.let { appendAttribute(builder, "cy", formatSvgLength(it)) }
-                element.r?.let { appendAttribute(builder, "r", formatSvgLength(it)) }
-                element.fx?.let { appendAttribute(builder, "fx", formatSvgLength(it)) }
-                element.fy?.let { appendAttribute(builder, "fy", formatSvgLength(it)) }
-                element.fr?.let { appendAttribute(builder, "fr", formatSvgLength(it)) }
+                element.cx?.let { appendAttribute(builder, "cx", it) }
+                element.cy?.let { appendAttribute(builder, "cy", it) }
+                element.r?.let { appendAttribute(builder, "r", it) }
+                element.fx?.let { appendAttribute(builder, "fx", it) }
+                element.fy?.let { appendAttribute(builder, "fy", it) }
+                element.fr?.let { appendAttribute(builder, "fr", it) }
                 element.gradientUnits?.let { appendAttribute(builder, "gradientUnits", it) }
                 if (!element.gradientTransform.isIdentity) appendAttribute(builder, "gradientTransform", formatSvgTransform(element.gradientTransform))
                 element.spreadMethod?.let { appendAttribute(builder, "spreadMethod", it) }
@@ -150,7 +150,7 @@ internal class SvgWriter {
             }
             is SvgGradientStop -> {
                 builder.append("<stop")
-                appendAttribute(builder, "offset", formatSvgNumber(element.offset))
+                appendAttribute(builder, "offset", element.offset)
                 appendCommon(builder, element)
                 builder.append("/>")
             }
@@ -162,10 +162,10 @@ internal class SvgWriter {
             }
             is SvgMask -> {
                 builder.append("<mask")
-                element.x?.let { appendAttribute(builder, "x", formatSvgLength(it)) }
-                element.y?.let { appendAttribute(builder, "y", formatSvgLength(it)) }
-                element.width?.let { appendAttribute(builder, "width", formatSvgLength(it)) }
-                element.height?.let { appendAttribute(builder, "height", formatSvgLength(it)) }
+                element.x?.let { appendAttribute(builder, "x", it) }
+                element.y?.let { appendAttribute(builder, "y", it) }
+                element.width?.let { appendAttribute(builder, "width", it) }
+                element.height?.let { appendAttribute(builder, "height", it) }
                 element.maskUnits?.let { appendAttribute(builder, "maskUnits", it) }
                 element.maskContentUnits?.let { appendAttribute(builder, "maskContentUnits", it) }
                 appendCommon(builder, element)
@@ -173,10 +173,10 @@ internal class SvgWriter {
             }
             is SvgPattern -> {
                 builder.append("<pattern")
-                element.x?.let { appendAttribute(builder, "x", formatSvgLength(it)) }
-                element.y?.let { appendAttribute(builder, "y", formatSvgLength(it)) }
-                element.width?.let { appendAttribute(builder, "width", formatSvgLength(it)) }
-                element.height?.let { appendAttribute(builder, "height", formatSvgLength(it)) }
+                element.x?.let { appendAttribute(builder, "x", it) }
+                element.y?.let { appendAttribute(builder, "y", it) }
+                element.width?.let { appendAttribute(builder, "width", it) }
+                element.height?.let { appendAttribute(builder, "height", it) }
                 element.patternUnits?.let { appendAttribute(builder, "patternUnits", it) }
                 element.patternContentUnits?.let { appendAttribute(builder, "patternContentUnits", it) }
                 if (!element.patternTransform.isIdentity) appendAttribute(builder, "patternTransform", formatSvgTransform(element.patternTransform))
@@ -188,10 +188,10 @@ internal class SvgWriter {
             }
             is SvgMarker -> {
                 builder.append("<marker")
-                element.markerWidth?.let { appendAttribute(builder, "markerWidth", formatSvgLength(it)) }
-                element.markerHeight?.let { appendAttribute(builder, "markerHeight", formatSvgLength(it)) }
-                element.refX?.let { appendAttribute(builder, "refX", formatSvgNumber(it)) }
-                element.refY?.let { appendAttribute(builder, "refY", formatSvgNumber(it)) }
+                element.markerWidth?.let { appendAttribute(builder, "markerWidth", it) }
+                element.markerHeight?.let { appendAttribute(builder, "markerHeight", it) }
+                element.refX?.let { appendAttribute(builder, "refX", it) }
+                element.refY?.let { appendAttribute(builder, "refY", it) }
                 element.orient?.let { appendAttribute(builder, "orient", it) }
                 element.markerUnits?.let { appendAttribute(builder, "markerUnits", it) }
                 element.viewBox?.let { appendViewBox(builder, it) }
@@ -201,10 +201,10 @@ internal class SvgWriter {
             }
             is SvgFilter -> {
                 builder.append("<filter")
-                element.x?.let { appendAttribute(builder, "x", formatSvgLength(it)) }
-                element.y?.let { appendAttribute(builder, "y", formatSvgLength(it)) }
-                element.width?.let { appendAttribute(builder, "width", formatSvgLength(it)) }
-                element.height?.let { appendAttribute(builder, "height", formatSvgLength(it)) }
+                element.x?.let { appendAttribute(builder, "x", it) }
+                element.y?.let { appendAttribute(builder, "y", it) }
+                element.width?.let { appendAttribute(builder, "width", it) }
+                element.height?.let { appendAttribute(builder, "height", it) }
                 element.filterUnits?.let { appendAttribute(builder, "filterUnits", it) }
                 element.primitiveUnits?.let { appendAttribute(builder, "primitiveUnits", it) }
                 element.href?.let { appendAttribute(builder, "href", it) }
@@ -225,44 +225,44 @@ internal class SvgWriter {
             }
             is SvgPath -> {
                 builder.append("<path")
-                appendAttribute(builder, "d", formatPath(element.commands))
+                appendPath(builder, element.commands)
                 appendCommon(builder, element)
                 builder.append("/>")
             }
             is SvgRect -> {
                 builder.append("<rect")
-                appendAttribute(builder, "x", formatSvgLength(element.x))
-                appendAttribute(builder, "y", formatSvgLength(element.y))
-                appendAttribute(builder, "width", formatSvgLength(element.width))
-                appendAttribute(builder, "height", formatSvgLength(element.height))
-                element.rx?.let { appendAttribute(builder, "rx", formatSvgLength(it)) }
-                element.ry?.let { appendAttribute(builder, "ry", formatSvgLength(it)) }
+                appendAttribute(builder, "x", element.x)
+                appendAttribute(builder, "y", element.y)
+                appendAttribute(builder, "width", element.width)
+                appendAttribute(builder, "height", element.height)
+                element.rx?.let { appendAttribute(builder, "rx", it) }
+                element.ry?.let { appendAttribute(builder, "ry", it) }
                 appendCommon(builder, element)
                 builder.append("/>")
             }
             is SvgCircle -> {
                 builder.append("<circle")
-                appendAttribute(builder, "cx", formatSvgLength(element.cx))
-                appendAttribute(builder, "cy", formatSvgLength(element.cy))
-                appendAttribute(builder, "r", formatSvgLength(element.r))
+                appendAttribute(builder, "cx", element.cx)
+                appendAttribute(builder, "cy", element.cy)
+                appendAttribute(builder, "r", element.r)
                 appendCommon(builder, element)
                 builder.append("/>")
             }
             is SvgEllipse -> {
                 builder.append("<ellipse")
-                appendAttribute(builder, "cx", formatSvgLength(element.cx))
-                appendAttribute(builder, "cy", formatSvgLength(element.cy))
-                appendAttribute(builder, "rx", formatSvgLength(element.rx))
-                appendAttribute(builder, "ry", formatSvgLength(element.ry))
+                appendAttribute(builder, "cx", element.cx)
+                appendAttribute(builder, "cy", element.cy)
+                appendAttribute(builder, "rx", element.rx)
+                appendAttribute(builder, "ry", element.ry)
                 appendCommon(builder, element)
                 builder.append("/>")
             }
             is SvgLine -> {
                 builder.append("<line")
-                appendAttribute(builder, "x1", formatSvgLength(element.x1))
-                appendAttribute(builder, "y1", formatSvgLength(element.y1))
-                appendAttribute(builder, "x2", formatSvgLength(element.x2))
-                appendAttribute(builder, "y2", formatSvgLength(element.y2))
+                appendAttribute(builder, "x1", element.x1)
+                appendAttribute(builder, "y1", element.y1)
+                appendAttribute(builder, "x2", element.x2)
+                appendAttribute(builder, "y2", element.y2)
                 appendCommon(builder, element)
                 builder.append("/>")
             }
@@ -316,7 +316,7 @@ internal class SvgWriter {
                     appendLengthList(builder, "dx", content.dx)
                     appendLengthList(builder, "dy", content.dy)
                     appendNumberList(builder, "rotate", content.rotate)
-                    content.textLength?.let { appendAttribute(builder, "textLength", formatSvgLength(it)) }
+                    content.textLength?.let { appendAttribute(builder, "textLength", it) }
                     content.lengthAdjust?.let { appendAttribute(builder, "lengthAdjust", it) }
                     content.id?.let { appendAttribute(builder, "id", it) }
                     appendStyle(builder, content.style)
@@ -330,7 +330,7 @@ internal class SvgWriter {
                 is SvgTextPath -> {
                     builder.append("<textPath")
                     appendAttribute(builder, "href", content.href)
-                    content.startOffset?.let { appendAttribute(builder, "startOffset", formatSvgLength(it)) }
+                    content.startOffset?.let { appendAttribute(builder, "startOffset", it) }
                     content.method?.let { appendAttribute(builder, "method", it) }
                     content.spacing?.let { appendAttribute(builder, "spacing", it) }
                     content.side?.let { appendAttribute(builder, "side", it) }
@@ -355,17 +355,17 @@ internal class SvgWriter {
 
     private fun appendStyle(builder: StringBuilder, style: SvgStyle) {
         style.fill?.let { appendAttribute(builder, "fill", it) }
-        style.fillOpacity?.let { appendAttribute(builder, "fill-opacity", formatSvgNumber(it)) }
+        style.fillOpacity?.let { appendAttribute(builder, "fill-opacity", it) }
         style.fillRule?.let { appendAttribute(builder, "fill-rule", it) }
         style.stroke?.let { appendAttribute(builder, "stroke", it) }
-        style.strokeOpacity?.let { appendAttribute(builder, "stroke-opacity", formatSvgNumber(it)) }
-        style.strokeWidth?.let { appendAttribute(builder, "stroke-width", formatSvgLength(it)) }
+        style.strokeOpacity?.let { appendAttribute(builder, "stroke-opacity", it) }
+        style.strokeWidth?.let { appendAttribute(builder, "stroke-width", it) }
         style.strokeLineCap?.let { appendAttribute(builder, "stroke-linecap", it) }
         style.strokeLineJoin?.let { appendAttribute(builder, "stroke-linejoin", it) }
-        style.strokeMiterLimit?.let { appendAttribute(builder, "stroke-miterlimit", formatSvgNumber(it)) }
+        style.strokeMiterLimit?.let { appendAttribute(builder, "stroke-miterlimit", it) }
         style.strokeDashArray?.let { array -> appendAttribute(builder, "stroke-dasharray", array.joinToString(" ") { formatSvgLength(it) }) }
-        style.strokeDashOffset?.let { appendAttribute(builder, "stroke-dashoffset", formatSvgLength(it)) }
-        style.opacity?.let { appendAttribute(builder, "opacity", formatSvgNumber(it)) }
+        style.strokeDashOffset?.let { appendAttribute(builder, "stroke-dashoffset", it) }
+        style.opacity?.let { appendAttribute(builder, "opacity", it) }
         style.color?.let { appendAttribute(builder, "color", it) }
         style.display?.let { appendAttribute(builder, "display", it) }
         style.visibility?.let { appendAttribute(builder, "visibility", it) }
@@ -386,7 +386,7 @@ internal class SvgWriter {
         style.letterSpacing?.let { appendAttribute(builder, "letter-spacing", it) }
         style.wordSpacing?.let { appendAttribute(builder, "word-spacing", it) }
         style.stopColor?.let { appendAttribute(builder, "stop-color", it) }
-        style.stopOpacity?.let { appendAttribute(builder, "stop-opacity", formatSvgNumber(it)) }
+        style.stopOpacity?.let { appendAttribute(builder, "stop-opacity", it) }
     }
 
     private fun appendViewBox(builder: StringBuilder, viewBox: SvgViewBox) {
@@ -403,6 +403,19 @@ internal class SvgWriter {
         appendAttribute(builder, name, values.joinToString(" ") { formatSvgNumber(it) })
     }
 
+    private fun appendAttribute(builder: StringBuilder, name: String, value: SvgLength) {
+        builder.append(' ').append(name).append("=\"").appendNumber(value.value).append(value.unit.symbol).append('"')
+    }
+
+    private fun appendAttribute(builder: StringBuilder, name: String, value: Double) {
+        builder.append(' ').append(name).append("=\"").appendNumber(value).append('"')
+    }
+
+    private fun StringBuilder.appendNumber(value: Double): StringBuilder {
+        val integer = value.toInt()
+        return if (integer.toDouble() == value) append(integer) else append(formatSvgNumber(value))
+    }
+
     private fun appendAttribute(builder: StringBuilder, name: String, value: String) {
         builder.append(' ').append(name).append("=\"")
         appendEscaped(builder, value)
@@ -410,48 +423,52 @@ internal class SvgWriter {
     }
 
     private fun appendEscaped(builder: StringBuilder, value: String) {
-        for (c in value) {
-            when (c) {
-                '&' -> builder.append("&amp;")
-                '<' -> builder.append("&lt;")
-                '>' -> builder.append("&gt;")
-                '"' -> builder.append("&quot;")
-                else -> builder.append(c)
-            }
-        }
+        appendEscaped(builder, value, attribute = true)
     }
 
     private fun appendEscapedText(builder: StringBuilder, value: String) {
-        for (c in value) {
-            when (c) {
-                '&' -> builder.append("&amp;")
-                '<' -> builder.append("&lt;")
-                '>' -> builder.append("&gt;")
-                else -> builder.append(c)
+        appendEscaped(builder, value, attribute = false)
+    }
+
+    private fun appendEscaped(builder: StringBuilder, value: String, attribute: Boolean) {
+        var start = 0
+        for (index in value.indices) {
+            val replacement = when (value[index]) {
+                '&' -> "&amp;"
+                '<' -> "&lt;"
+                '>' -> "&gt;"
+                '"' -> if (attribute) "&quot;" else continue
+                else -> continue
             }
+            builder.append(value, start, index).append(replacement)
+            start = index + 1
         }
+        builder.append(value, start, value.length)
     }
 
     private fun formatSvgLength(length: SvgLength): String = "${formatSvgNumber(length.value)}${length.unit.symbol}"
 
     private fun formatPoints(points: List<SvgPoint>): String = points.joinToString(" ") { "${formatSvgNumber(it.x)} ${formatSvgNumber(it.y)}" }
 
-    private fun formatPath(commands: List<SvgPathCommand>): String = buildString {
+    private fun appendPath(builder: StringBuilder, commands: List<SvgPathCommand>) = with(builder) {
+        append(" d=\"")
+        val start = length
         for (command in commands) {
-            if (isNotEmpty()) append(' ')
+            if (length > start) append(' ')
             when (command) {
-                is SvgPathCommand.MoveTo -> append(if (command.relative) 'm' else 'M').append(' ').append(formatSvgNumber(command.x)).append(' ').append(formatSvgNumber(command.y))
-                is SvgPathCommand.LineTo -> append(if (command.relative) 'l' else 'L').append(' ').append(formatSvgNumber(command.x)).append(' ').append(formatSvgNumber(command.y))
-                is SvgPathCommand.HorizontalTo -> append(if (command.relative) 'h' else 'H').append(' ').append(formatSvgNumber(command.x))
-                is SvgPathCommand.VerticalTo -> append(if (command.relative) 'v' else 'V').append(' ').append(formatSvgNumber(command.y))
-                is SvgPathCommand.CurveTo -> append(if (command.relative) 'c' else 'C').append(' ').append(formatSvgNumber(command.x1)).append(' ').append(formatSvgNumber(command.y1)).append(' ').append(formatSvgNumber(command.x2)).append(' ').append(formatSvgNumber(command.y2)).append(' ').append(formatSvgNumber(command.x)).append(' ').append(formatSvgNumber(command.y))
-                is SvgPathCommand.SmoothCurveTo -> append(if (command.relative) 's' else 'S').append(' ').append(formatSvgNumber(command.x2)).append(' ').append(formatSvgNumber(command.y2)).append(' ').append(formatSvgNumber(command.x)).append(' ').append(formatSvgNumber(command.y))
-                is SvgPathCommand.QuadraticTo -> append(if (command.relative) 'q' else 'Q').append(' ').append(formatSvgNumber(command.x1)).append(' ').append(formatSvgNumber(command.y1)).append(' ').append(formatSvgNumber(command.x)).append(' ').append(formatSvgNumber(command.y))
-                is SvgPathCommand.SmoothQuadraticTo -> append(if (command.relative) 't' else 'T').append(' ').append(formatSvgNumber(command.x)).append(' ').append(formatSvgNumber(command.y))
-                is SvgPathCommand.ArcTo -> append(if (command.relative) 'a' else 'A').append(' ').append(formatSvgNumber(command.rx)).append(' ').append(formatSvgNumber(command.ry)).append(' ').append(formatSvgNumber(command.xAxisRotation)).append(' ').append(if (command.largeArc) '1' else '0').append(' ').append(if (command.sweep) '1' else '0').append(' ').append(formatSvgNumber(command.x)).append(' ').append(formatSvgNumber(command.y))
+                is SvgPathCommand.MoveTo -> append(if (command.relative) 'm' else 'M').append(' ').appendNumber(command.x).append(' ').appendNumber(command.y)
+                is SvgPathCommand.LineTo -> append(if (command.relative) 'l' else 'L').append(' ').appendNumber(command.x).append(' ').appendNumber(command.y)
+                is SvgPathCommand.HorizontalTo -> append(if (command.relative) 'h' else 'H').append(' ').appendNumber(command.x)
+                is SvgPathCommand.VerticalTo -> append(if (command.relative) 'v' else 'V').append(' ').appendNumber(command.y)
+                is SvgPathCommand.CurveTo -> append(if (command.relative) 'c' else 'C').append(' ').appendNumber(command.x1).append(' ').appendNumber(command.y1).append(' ').appendNumber(command.x2).append(' ').appendNumber(command.y2).append(' ').appendNumber(command.x).append(' ').appendNumber(command.y)
+                is SvgPathCommand.SmoothCurveTo -> append(if (command.relative) 's' else 'S').append(' ').appendNumber(command.x2).append(' ').appendNumber(command.y2).append(' ').appendNumber(command.x).append(' ').appendNumber(command.y)
+                is SvgPathCommand.QuadraticTo -> append(if (command.relative) 'q' else 'Q').append(' ').appendNumber(command.x1).append(' ').appendNumber(command.y1).append(' ').appendNumber(command.x).append(' ').appendNumber(command.y)
+                is SvgPathCommand.SmoothQuadraticTo -> append(if (command.relative) 't' else 'T').append(' ').appendNumber(command.x).append(' ').appendNumber(command.y)
+                is SvgPathCommand.ArcTo -> append(if (command.relative) 'a' else 'A').append(' ').appendNumber(command.rx).append(' ').appendNumber(command.ry).append(' ').appendNumber(command.xAxisRotation).append(' ').append(if (command.largeArc) '1' else '0').append(' ').append(if (command.sweep) '1' else '0').append(' ').appendNumber(command.x).append(' ').appendNumber(command.y)
                 SvgPathCommand.ClosePath -> append('Z')
             }
         }
+        append('"')
     }
 }
 

@@ -1,5 +1,7 @@
 package love.yinlin.foundation.parser.properties
 
+import love.yinlin.encoding.Encoding
+import love.yinlin.encoding.convert
 import org.intellij.lang.annotations.Language
 
 class Properties(val configuration: PropertiesConfiguration = PropertiesConfiguration()) {
@@ -10,9 +12,7 @@ class Properties(val configuration: PropertiesConfiguration = PropertiesConfigur
     fun encodeToString(document: PropertiesDocument): String = PropertiesWriter().write(document)
 
     private fun decode(source: ByteArray): String = when (configuration.encoding) {
-        PropertiesEncoding.ISO_8859_1 -> buildString(source.size) {
-            for (byte in source) append((byte.toInt() and 0xFF).toChar())
-        }
+        PropertiesEncoding.ISO_8859_1 -> source.convert(Encoding.LATIN1)
         PropertiesEncoding.UTF_8 -> source.decodeToString()
     }
 

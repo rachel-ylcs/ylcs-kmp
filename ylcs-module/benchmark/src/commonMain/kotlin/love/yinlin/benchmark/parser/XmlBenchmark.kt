@@ -12,6 +12,7 @@ open class XmlBenchmark {
     var elements: Int = 100
 
     private var source: String = ""
+    private var mixedContent: String = ""
 
     @Setup
     open fun prepare() {
@@ -24,6 +25,13 @@ open class XmlBenchmark {
                 append("</g>")
             }
             append("</svg>")
+        }
+        mixedContent = buildString {
+            append("<log xmlns='urn:log'>")
+            repeat(elements) { index ->
+                append("<entry timestamp='$index' source='local &amp; remote'>status &lt;ready&gt;\r\n<![CDATA[detail]]><part xmlns='urn:part'>中文&#10;😀</part></entry>")
+            }
+            append("</log>")
         }
     }
 
@@ -47,5 +55,19 @@ open class XmlBenchmark {
             if (event is XmlEvent.StartElement) count++
         }
         return count
+    }
+
+    @Benchmark
+    open fun readMixedContent(): Int {
+        val reader = Xml.Default.reader(mixedContent)
+        var length = 0
+        while (true) {
+            when (val event = reader.next() ?: break) {
+                is XmlEvent.Text -> length += event.text.length
+                is XmlEvent.CData -> length += event.text.length
+                else -> Unit
+            }
+        }
+        return length
     }
 }

@@ -18,10 +18,42 @@ internal class PropertiesParser(source: String, private val configuration: Prope
                 else -> index = parseLogicalLine(index)
             }
         }
-        return PropertiesDocument(entries)
+        return PropertiesDocument.parsed(entries)
     }
 
     private fun parseLogicalLine(start: Int): Int {
+        var end = start
+        var keyEnd = -1
+        while (end < source.length) {
+            val c = source[end]
+            if (c == '\r' || c == '\n') break
+            if (c == '\\') return parseEscapedLine(start)
+            if (keyEnd < 0 && (c == '=' || c == ':' || isHorizontalWhitespace(c))) keyEnd = end
+            end++
+        }
+        if (keyEnd < 0) keyEnd = end
+        var valueStart = keyEnd
+        while (valueStart < end && isHorizontalWhitespace(source[valueStart])) valueStart++
+        if (valueStart < end && (source[valueStart] == '=' || source[valueStart] == ':')) valueStart++
+        while (valueStart < end && isHorizontalWhitespace(source[valueStart])) valueStart++
+        insertEntry(source.substring(start, keyEnd), source.substring(valueStart, end), start)
+        return end + lineEndingLength(end)
+    }
+
+    private fun parseEscapedLine(start: Int): Int {
+        var end = start
+        var slashes = 0
+        while (end < source.length) {
+            val c = source[end]
+            if (c == '\r' || c == '\n') break
+            slashes = if (c == '\\') slashes + 1 else 0
+            end++
+        }
+        if (end == source.length || slashes % 2 == 0) {
+            processLine(source, start, end, start, null)
+            return end + lineEndingLength(end)
+        }
+
         var index = start
         val raw = StringBuilder()
         val offsets = ArrayList<Int>()
@@ -36,7 +68,7 @@ internal class PropertiesParser(source: String, private val configuration: Prope
                 index++
             }
             if (index >= source.length) {
-                processLine(raw.toString(), offsets, start, source.length)
+                processLine(raw.toString(), 0, raw.length, start, offsets)
                 return source.length
             }
             val lineEnd = index
@@ -46,39 +78,39 @@ internal class PropertiesParser(source: String, private val configuration: Prope
                 index += lineEndingLength(index)
                 while (index < source.length && isHorizontalWhitespace(source[index])) index++
                 if (index >= source.length) {
-                    processLine(raw.toString(), offsets, start, source.length)
+                    processLine(raw.toString(), 0, raw.length, start, offsets)
                     return source.length
                 }
                 continue
             }
             val next = index + lineEndingLength(index)
-            processLine(raw.toString(), offsets, start, lineEnd)
+            processLine(raw.toString(), 0, raw.length, start, offsets)
             return next
         }
     }
 
-    private fun processLine(raw: String, offsets: List<Int>, startOffset: Int, endOffset: Int) {
-        var position = 0
+    private fun processLine(raw: String, from: Int, end: Int, startOffset: Int, offsets: List<Int>?) {
+        var position = from
         val key = StringBuilder()
-        while (position < raw.length) {
+        while (position < end) {
             val c = raw[position]
             if (c == '\\') {
-                position = decodeEscape(raw, position, key, offsets, endOffset)
+                position = decodeEscape(raw, position, end, key, offsets)
                 continue
             }
             if (c == '=' || c == ':' || isHorizontalWhitespace(c)) break
             key.append(c)
             position++
         }
-        while (position < raw.length && isHorizontalWhitespace(raw[position])) position++
-        if (position < raw.length && (raw[position] == '=' || raw[position] == ':')) position++
-        while (position < raw.length && isHorizontalWhitespace(raw[position])) position++
+        while (position < end && isHorizontalWhitespace(raw[position])) position++
+        if (position < end && (raw[position] == '=' || raw[position] == ':')) position++
+        while (position < end && isHorizontalWhitespace(raw[position])) position++
 
         val value = StringBuilder()
-        while (position < raw.length) {
+        while (position < end) {
             val c = raw[position]
             if (c == '\\') {
-                position = decodeEscape(raw, position, value, offsets, endOffset)
+                position = decodeEscape(raw, position, end, value, offsets)
                 continue
             }
             value.append(c)
@@ -87,8 +119,8 @@ internal class PropertiesParser(source: String, private val configuration: Prope
         insertEntry(key.toString(), value.toString(), startOffset)
     }
 
-    private fun decodeEscape(raw: String, start: Int, output: StringBuilder, offsets: List<Int>, endOffset: Int): Int {
-        if (start + 1 >= raw.length) fail("Incomplete escape sequence", offsetAt(raw, start, offsets, endOffset))
+    private fun decodeEscape(raw: String, start: Int, end: Int, output: StringBuilder, offsets: List<Int>?): Int {
+        if (start + 1 >= end) fail("Incomplete escape sequence", offsets?.get(start) ?: start)
         return when (val c = raw[start + 1]) {
             't' -> {
                 output.append('\t')
@@ -107,11 +139,11 @@ internal class PropertiesParser(source: String, private val configuration: Prope
                 start + 2
             }
             'u' -> {
-                if (start + 6 > raw.length) fail("Incomplete unicode escape", offsetAt(raw, start, offsets, endOffset))
+                if (end - start < 6) fail("Incomplete unicode escape", offsets?.get(start) ?: start)
                 var code = 0
                 for (index in start + 2 ..< start + 6) {
                     val digit = hexValue(raw[index])
-                    if (digit < 0) fail("Invalid unicode escape", offsetAt(raw, index, offsets, endOffset))
+                    if (digit < 0) fail("Invalid unicode escape", offsets?.get(index) ?: index)
                     code = (code shl 4) or digit
                 }
                 output.append(code.toChar())
@@ -125,18 +157,15 @@ internal class PropertiesParser(source: String, private val configuration: Prope
     }
 
     private fun insertEntry(key: String, value: String, startOffset: Int) {
-        if (key in entries) {
+        if (configuration.duplicateKeys != PropertiesDuplicateKeyPolicy.LastWins && key in entries) {
             when (configuration.duplicateKeys) {
                 PropertiesDuplicateKeyPolicy.Reject -> fail("Duplicate key '$key'", startOffset)
                 PropertiesDuplicateKeyPolicy.FirstWins -> return
-                PropertiesDuplicateKeyPolicy.LastWins -> entries[key] = value
+                PropertiesDuplicateKeyPolicy.LastWins -> Unit
             }
         }
-        else entries[key] = value
+        entries[key] = value
     }
-
-    private fun offsetAt(raw: String, rawIndex: Int, offsets: List<Int>, endOffset: Int): Int =
-        if (rawIndex < offsets.size && rawIndex < raw.length) offsets[rawIndex] else endOffset
 
     private fun fail(message: String, offset: Int): Nothing {
         var line = 1

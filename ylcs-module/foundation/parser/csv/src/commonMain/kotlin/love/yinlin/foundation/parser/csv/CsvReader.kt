@@ -10,6 +10,9 @@ class CsvReader(private val source: String, val configuration: CsvConfiguration 
     private var line = 1
     private var column = 1
     private var finished = false
+    private val delimiter = configuration.delimiter
+    private val quote = configuration.quote
+    private val comment = configuration.comment
 
     internal var recordLine = 1
         private set
@@ -45,12 +48,6 @@ class CsvReader(private val source: String, val configuration: CsvConfiguration 
         column = 1
     }
 
-    private fun consumeLineBreakInto(builder: StringBuilder) {
-        val start = index
-        consumeLineBreak()
-        builder.append(source, start, index)
-    }
-
     private fun fail(message: String, atLine: Int = line, atColumn: Int = column, atOffset: Int = index): Nothing =
         throw CsvParseException(message, atLine, atColumn, atOffset)
 
@@ -65,8 +62,8 @@ class CsvReader(private val source: String, val configuration: CsvConfiguration 
                 consumeLineBreak()
                 continue
             }
-            if (configuration.comment != null && peek() == configuration.comment) {
-                while (!eof() && lineBreakLength() == 0) consumeChar()
+            if (comment != null && peek() == comment) {
+                while (index < source.length && source[index] != '\r' && source[index] != '\n') index++
                 if (!eof()) consumeLineBreak()
                 continue
             }
@@ -82,7 +79,7 @@ class CsvReader(private val source: String, val configuration: CsvConfiguration 
             fields += readField()
             if (eof()) break
             val next = peek()
-            if (next == configuration.delimiter) {
+            if (next == delimiter) {
                 consumeChar()
                 continue
             }
@@ -96,46 +93,47 @@ class CsvReader(private val source: String, val configuration: CsvConfiguration 
     }
 
     private fun readField(): String {
-        if (!eof() && peek() == configuration.quote) {
-            val startLine = line
-            val startColumn = column
-            val startOffset = index
-            consumeChar()
-            val builder = StringBuilder()
-            var closed = false
-            while (!eof()) {
-                if (lineBreakLength() > 0) {
-                    consumeLineBreakInto(builder)
-                    continue
-                }
-                val c = consumeChar()
-                if (c == configuration.quote) {
-                    if (!eof() && peek() == configuration.quote) {
+        if (!eof() && peek() == quote) return readQuotedField()
+        val start = index
+        var end = start
+        while (end < source.length) {
+            val c = source[end]
+            if (c == delimiter || c == '\r' || c == '\n') break
+            end++
+        }
+        index = end
+        column += end - start
+        return source.substring(start, end)
+    }
+
+    private fun readQuotedField(): String {
+        val startLine = line
+        val startColumn = column
+        val startOffset = index
+        consumeChar()
+        var start = index
+        var buffer: StringBuilder? = null
+        while (!eof()) {
+            val c = peek()
+            when {
+                c == '\r' || c == '\n' -> consumeLineBreak()
+                c != quote -> consumeChar()
+                else -> {
+                    val end = index
+                    consumeChar()
+                    if (!eof() && peek() == quote) {
+                        val output = buffer ?: StringBuilder().also { buffer = it }
+                        output.append(source, start, end + 1)
                         consumeChar()
-                        builder.append(configuration.quote)
+                        start = index
                     }
                     else {
-                        closed = true
-                        break
+                        if (!eof() && peek() != delimiter && lineBreakLength() == 0) fail("Unexpected character after closing quote")
+                        return buffer?.append(source, start, end)?.toString() ?: source.substring(start, end)
                     }
                 }
-                else builder.append(c)
             }
-            if (!closed) fail("Unterminated quoted field", startLine, startColumn, startOffset)
-            if (!eof()) {
-                val next = peek()
-                if (next != configuration.delimiter && lineBreakLength() == 0) fail("Unexpected character after closing quote")
-            }
-            return builder.toString()
         }
-
-        val builder = StringBuilder()
-        while (!eof()) {
-            if (lineBreakLength() > 0) break
-            val c = peek()
-            if (c == configuration.delimiter) break
-            builder.append(consumeChar())
-        }
-        return builder.toString()
+        fail("Unterminated quoted field", startLine, startColumn, startOffset)
     }
 }

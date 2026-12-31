@@ -5,10 +5,18 @@ import love.yinlin.foundation.parser.xml.XmlPosition
 /**
  * SVG 数值列表扫描器；路径与变换均共享同一套数值与分隔符规则。
  */
-internal class SvgNumberReader(private val source: String, private val position: XmlPosition) {
+internal class SvgNumberReader(private var source: String, private var position: XmlPosition) {
     var index: Int = 0
 
-    val length: Int get() = source.length
+    var length: Int = source.length
+        private set
+
+    fun reset(text: String, at: XmlPosition, start: Int = 0, end: Int = text.length) {
+        source = text
+        position = at
+        index = start
+        length = end
+    }
 
     fun atEnd(): Boolean = index >= length
 
@@ -25,26 +33,39 @@ internal class SvgNumberReader(private val source: String, private val position:
     }
 
     fun skipSeparators() {
-        while (index < length && (source[index].isWhitespace() || source[index] == ',')) index++
+        while (index < length) {
+            val c = source[index]
+            if (c != ',' && (c in '!' .. '~' || !c.isWhitespace())) break
+            index++
+        }
     }
 
     fun readNumber(): Double {
         skipSeparators()
         val start = index
+        val source = source
+        val length = length
+        val negative = index < length && source[index] == '-'
         if (index < length && (source[index] == '+' || source[index] == '-')) index++
         var digitCount = 0
+        var fractionDigits = 0
+        var significand = 0.0
         while (index < length && source[index].isSvgDigit()) {
+            significand = significand * 10.0 + (source[index] - '0')
             index++
             digitCount++
         }
         if (index < length && source[index] == '.') {
             index++
             while (index < length && source[index].isSvgDigit()) {
+                significand = significand * 10.0 + (source[index] - '0')
                 index++
-                digitCount++
+                fractionDigits++
             }
         }
+        digitCount += fractionDigits
         if (digitCount == 0) fail("Expected a number")
+        val endOfMantissa = index
         if (index < length && (source[index] == 'e' || source[index] == 'E')) {
             var lookahead = index + 1
             if (lookahead < length && (source[lookahead] == '+' || source[lookahead] == '-')) lookahead++
@@ -52,6 +73,11 @@ internal class SvgNumberReader(private val source: String, private val position:
                 index = lookahead
                 while (index < length && source[index].isSvgDigit()) index++
             }
+        }
+        // Both operands are exact for up to 15 digits, so division rounds once.
+        if (index == endOfMantissa && digitCount <= 15) {
+            val value = if (fractionDigits == 0) significand else significand / POWERS_OF_TEN[fractionDigits]
+            return if (negative) -value else value
         }
         val text = source.substring(start, index)
         val value = text.toDoubleOrNull() ?: fail("Invalid number '$text'")
@@ -72,9 +98,9 @@ internal class SvgNumberReader(private val source: String, private val position:
         val value = readNumber()
         val unitStart = index
         while (index < length && (source[index].isLetter() || source[index] == '%')) index++
+        if (unitStart == index) return SvgLength(value, SvgLengthUnit.None)
         val unitName = source.substring(unitStart, index).lowercase()
         val unit = when (unitName) {
-            "" -> SvgLengthUnit.None
             "px" -> SvgLengthUnit.Px
             "em" -> SvgLengthUnit.Em
             "ex" -> SvgLengthUnit.Ex
@@ -89,5 +115,10 @@ internal class SvgNumberReader(private val source: String, private val position:
         return SvgLength(value, unit)
     }
 }
+
+private val POWERS_OF_TEN: DoubleArray = [
+    1.0, 1e1, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7,
+    1e8, 1e9, 1e10, 1e11, 1e12, 1e13, 1e14, 1e15,
+]
 
 private fun Char.isSvgDigit(): Boolean = this in '0' .. '9'

@@ -8,6 +8,31 @@ import kotlin.test.assertTrue
 
 class TestIni {
     @Test
+    fun sourceRangesHandleMixedLineEndingsAndUnicodeWhitespace() {
+        val source = "\uFEFF\u2003[ database ]\r\n\u2003port\u2003 : \u20035432\rpath=/data:dir\nlast="
+        val document = Ini.parse(source)
+        assertEquals("5432", document["database", "port"])
+        assertEquals("/data:dir", document["database", "path"])
+        assertEquals("", document["database", "last"])
+        val error = assertFailsWith<IniParseException> { Ini.parse("[database]\r\n  good=1\r  broken") }
+        assertEquals(3, error.line)
+        assertEquals(3, error.column)
+    }
+
+    @Test
+    fun duplicateKeysPreserveTheirOrderAcrossSectionSizes() {
+        val source = buildString {
+            append("[section]\n")
+            repeat(12) { append("key$it=$it\n") }
+            append("key1=updated\nkey11=last\n")
+        }
+        val section = checkNotNull(Ini.parse(source).section("section"))
+        assertEquals((0 ..< 12).map { "key$it" }, section.properties.map { it.key })
+        assertEquals("updated", section["key1"])
+        assertEquals("last", section["key11"])
+    }
+
+    @Test
     fun parsesSectionsGlobalEntriesCommentsAndValues() {
         val source = "\uFEFF; BOM 注释\r\n# 另一条注释\r\nname = demo\r\nempty =\r\nurl : http://example.com/a=b\r\n[server]\r\nhost=localhost\r\nport : 8080\r\n[ 空节 ]\r\nflag = true\r\n"
         val document = Ini.parse(source)

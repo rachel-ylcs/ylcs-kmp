@@ -1,13 +1,19 @@
 package love.yinlin.foundation.parser.ini
 
-class IniSection(val name: String?, properties: List<IniProperty>) : Iterable<IniProperty> {
-    val properties: List<IniProperty> = properties.toList()
+class IniSection private constructor(val name: String?, val properties: List<IniProperty>, validated: Boolean) : Iterable<IniProperty> {
+    constructor(name: String?, properties: List<IniProperty>) : this(name, properties.toList(), false)
 
     init {
-        val keys = HashSet<String>()
-        for (property in this.properties) {
-            require(keys.add(property.key)) { "Duplicate key '${property.key}' in INI section" }
+        if (!validated) {
+            val keys = HashSet<String>()
+            for (property in properties) {
+                require(keys.add(property.key)) { "Duplicate key '${property.key}' in INI section" }
+            }
         }
+    }
+
+    companion {
+        internal fun parsed(name: String?, properties: List<IniProperty>): IniSection = IniSection(name, properties, true)
     }
 
     val size: Int get() = properties.size

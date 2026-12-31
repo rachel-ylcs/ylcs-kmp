@@ -12,6 +12,7 @@ open class SvgBenchmark {
     var shapes: Int = 50
 
     private var source: String = ""
+    private var paths: String = ""
     private var document: SvgDocument = SvgDocument()
 
     @Setup
@@ -31,10 +32,20 @@ open class SvgBenchmark {
             append("</svg>")
         }
         document = Svg.parse(source)
+        paths = buildString {
+            append("<svg>")
+            repeat(shapes) { index ->
+                append("<path d='M$index 0.125 c1.33333333333333e-15 2.5 3.25 4.5 5.25 6.5 a4.5 6.25 0 0 1 12.25 9.875z'/>")
+            }
+            append("</svg>")
+        }
     }
 
     @Benchmark
     open fun parse(): Int = Svg.parse(source).children.size
+
+    @Benchmark
+    open fun parsePaths(): SvgDocument = Svg.parse(paths)
 
     @Benchmark
     open fun encode(): Int = Svg.encodeToString(document).length

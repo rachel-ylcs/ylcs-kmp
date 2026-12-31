@@ -6,14 +6,20 @@ import love.yinlin.reflect.metaClassName
 import love.yinlin.serialization.StringSerializer
 
 @Serializable(IniDocument.Serializer::class)
-class IniDocument(sections: List<IniSection>) {
-    val sections: List<IniSection> = sections.toList()
+class IniDocument private constructor(val sections: List<IniSection>, validated: Boolean) {
+    constructor(sections: List<IniSection>) : this(sections.toList(), false)
 
     init {
-        val names = HashSet<String?>()
-        for (section in this.sections) {
-            require(names.add(section.name)) { "Duplicate section name '${section.name}' in INI document" }
+        if (!validated) {
+            val names = HashSet<String?>()
+            for (section in sections) {
+                require(names.add(section.name)) { "Duplicate section name '${section.name}' in INI document" }
+            }
         }
+    }
+
+    companion {
+        internal fun parsed(sections: List<IniSection>): IniDocument = IniDocument(sections, true)
     }
 
     val isEmpty: Boolean get() = sections.isEmpty()

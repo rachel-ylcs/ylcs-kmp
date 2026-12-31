@@ -22,6 +22,10 @@ class CsvDocument private constructor(
     val size: Int get() = recordsContent.size
     val columns: Int? get() = headerContent?.size ?: recordsContent.firstOrNull()?.size
 
+    companion {
+        internal fun parsed(header: List<String>?, records: List<CsvRecord>): CsvDocument = CsvDocument(header, records, Unit)
+    }
+
     operator fun get(index: Int): CsvRecord = recordsContent[index]
 
     @OptIn(CompatibleRachelApi::class)

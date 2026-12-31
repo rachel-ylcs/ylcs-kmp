@@ -19,6 +19,7 @@ class XmlReader(source: String, val configuration: XmlConfiguration = XmlConfigu
     private var rootState = RootState.None
 
     private val elementStack = ArrayList<OpenElement>()
+    private val nameCache = arrayOfNulls<RawName>(64)
 
     val depth: Int get() = elementStack.size
     val position: XmlPosition get() = XmlPosition(index, line, column)
@@ -47,27 +48,24 @@ class XmlReader(source: String, val configuration: XmlConfiguration = XmlConfigu
                 return XmlEvent.Text(text, startPosition)
             }
 
-            if (startsWith("<!--")) {
-                skipComment(startPosition)
-                continue
+            when (source.getOrNull(index + 1)) {
+                '/' -> return readEndTag(startPosition)
+                '?' -> skipProcessingInstruction(startPosition)
+                '!' -> when {
+                    startsWith("<!--") -> skipComment(startPosition)
+                    startsWith("<![CDATA[") -> {
+                        if (elementStack.isEmpty()) fail("CDATA section is not allowed outside the root element", startPosition)
+                        return readCData(startPosition)
+                    }
+                    startsWith("<!DOCTYPE") -> {
+                        if (rootState != RootState.None || elementStack.isNotEmpty()) fail("DOCTYPE must appear before the root element", startPosition)
+                        if (sawDoctype) fail("Multiple DOCTYPE declarations", startPosition)
+                        skipDoctype(startPosition)
+                    }
+                    else -> fail("Unsupported markup declaration", startPosition)
+                }
+                else -> return readStartTag(startPosition)
             }
-            if (startsWith("<?")) {
-                skipProcessingInstruction(startPosition)
-                continue
-            }
-            if (startsWith("<![CDATA[")) {
-                if (elementStack.isEmpty()) fail("CDATA section is not allowed outside the root element", startPosition)
-                return readCData(startPosition)
-            }
-            if (startsWith("<!DOCTYPE")) {
-                if (rootState != RootState.None || elementStack.isNotEmpty()) fail("DOCTYPE must appear before the root element", startPosition)
-                if (sawDoctype) fail("Multiple DOCTYPE declarations", startPosition)
-                skipDoctype(startPosition)
-                continue
-            }
-            if (startsWith("<!")) fail("Unsupported markup declaration", startPosition)
-            if (startsWith("</")) return readEndTag(startPosition)
-            return readStartTag(startPosition)
         }
     }
 
@@ -111,19 +109,47 @@ class XmlReader(source: String, val configuration: XmlConfiguration = XmlConfigu
         return index > start
     }
 
-    private fun readName(role: String): String {
+    private fun readName(role: String): String = readRawName(role).text
+
+    private fun readRawName(role: String): RawName {
         if (index >= source.length || !isXmlNameStartChar(source[index])) fail("Expected $role name")
         val start = index
-        consume()
-        while (index < source.length && isXmlNameChar(source[index])) consume()
-        return source.substring(start, index)
+        var end = start + 1
+        var hash = source[start].code
+        while (end < source.length) {
+            val c = source[end]
+            if (!isXmlNameChar(c)) break
+            hash = hash * 31 + c.code
+            end++
+        }
+        advancePlain(end)
+        val slot = hash and (nameCache.size - 1)
+        val cached = nameCache[slot]
+        if (cached != null && cached.text.length == end - start && source.regionMatches(start, cached.text, 0, cached.text.length)) return cached
+        return RawName(source.substring(start, end)).also { nameCache[slot] = it }
+    }
+
+    private fun advancePlain(end: Int) {
+        if (end == index) return
+        column += end - index
+        index = end
+        previousWasCarriageReturn = false
     }
 
     private fun readText(): String {
-        val builder = StringBuilder()
+        val start = index
+        var end = start
+        while (end < source.length) {
+            val c = source[end]
+            if (c == '<' || c == '&' || c == '\r' || c == '\n' || c == ']') break
+            end++
+        }
+        advancePlain(end)
+        if (index == source.length || source[index] == '<') return source.substring(start, end)
+        val builder = StringBuilder().append(source, start, end)
         while (index < source.length && source[index] != '<') {
-            if (startsWith("]]>")) fail("']]>' is not allowed in character data")
             val c = source[index]
+            if (c == ']' && startsWith("]]>")) fail("']]>' is not allowed in character data")
             when {
                 c == '&' -> builder.append(readEntityReference())
                 c == '\r' -> {
@@ -137,10 +163,23 @@ class XmlReader(source: String, val configuration: XmlConfiguration = XmlConfigu
         return builder.toString()
     }
 
-    private fun readAttributeValue(quote: Char, attributePosition: XmlPosition): String {
-        val builder = StringBuilder()
+    private fun readAttributeValue(quote: Char, attributeOffset: Int): String {
+        val start = index
+        var end = start
+        while (end < source.length) {
+            val c = source[end]
+            if (c == quote || c == '<' || c == '&' || c == '\r' || c == '\n' || c == '\t') break
+            end++
+        }
+        advancePlain(end)
+        if (index == source.length) failAt(attributeOffset, "Unterminated attribute value")
+        if (source[index] == quote) {
+            consume()
+            return source.substring(start, end)
+        }
+        val builder = StringBuilder().append(source, start, end)
         while (true) {
-            if (index >= source.length) fail("Unterminated attribute value", attributePosition)
+            if (index >= source.length) failAt(attributeOffset, "Unterminated attribute value")
             val c = source[index]
             if (c == quote) {
                 consume()
@@ -227,8 +266,10 @@ class XmlReader(source: String, val configuration: XmlConfiguration = XmlConfigu
     private fun readStartTag(startPosition: XmlPosition): XmlEvent.StartElement {
         if (elementStack.isEmpty() && rootState == RootState.Closed) fail("Multiple root elements", startPosition)
         consume()
-        val rawName = readName("element")
-        val rawAttributes = ArrayList<RawAttribute>()
+        val element = readRawName("element")
+        val rawName = element.text
+        val attributes = ArrayList<XmlAttribute>()
+        var pending: ArrayList<PendingAttribute>? = null
         var empty = false
 
         while (true) {
@@ -248,71 +289,87 @@ class XmlReader(source: String, val configuration: XmlConfiguration = XmlConfigu
             }
             if (index == whitespaceStart) fail("Expected whitespace before attribute", position())
 
-            val attributePosition = position()
-            val rawAttributeName = readName("attribute")
+            val attributeOffset = index
+            val attributeLine = line
+            val attributeColumn = column
+            val attributeName = readRawName("attribute")
+            val rawAttributeName = attributeName.text
             skipWhitespace()
             if (index >= source.length || source[index] != '=') fail("Expected '=' after attribute '$rawAttributeName'", position())
             consume()
             skipWhitespace()
             if (index >= source.length || (source[index] != '"' && source[index] != '\'')) fail("Expected a quoted value for attribute '$rawAttributeName'", position())
             val quote = consume()
-            val value = readAttributeValue(quote, attributePosition)
+            val value = readAttributeValue(quote, attributeOffset)
 
-            if (rawAttributes.any { it.name == rawAttributeName }) fail("Duplicate attribute '$rawAttributeName'", attributePosition)
-            if (rawAttributes.size + 1 > configuration.maxAttributes) fail("Element '<$rawName>' exceeds the maximum attribute count of ${configuration.maxAttributes}", attributePosition)
-            rawAttributes += RawAttribute(rawAttributeName, value, attributePosition)
+            if (attributes.any { it.name.localName == rawAttributeName }) failAt(attributeOffset, "Duplicate attribute '$rawAttributeName'")
+            if (attributes.size >= configuration.maxAttributes) failAt(attributeOffset, "Element '<$rawName>' exceeds the maximum attribute count of ${configuration.maxAttributes}")
+            val colon = attributeName.colon
+            if (colon >= 0 || rawAttributeName == "xmlns") {
+                val deferred = pending ?: ArrayList<PendingAttribute>().also { pending = it }
+                deferred += PendingAttribute(attributes.size, colon, XmlPosition(attributeOffset, attributeLine, attributeColumn))
+            }
+            attributes += XmlAttribute(attributeName.withoutNamespace, value)
         }
 
-        val newScope = HashMap<String, String>(elementStack.lastOrNull()?.scope ?: emptyMap())
-        for (raw in rawAttributes) {
-            if (raw.name == "xmlns") {
-                if (raw.value == XML_NAMESPACE) fail("The XML namespace cannot be declared as the default namespace", raw.position)
-                if (raw.value == XMLNS_NAMESPACE) fail("The XMLNS namespace cannot be declared as the default namespace", raw.position)
-                newScope[""] = raw.value
-            } else if (raw.name.startsWith("xmlns:")) {
-                val prefix = raw.name.substring(6)
-                if (prefix.isEmpty() || prefix.contains(':') || !prefix.all(::isXmlNameChar)) fail("Invalid namespace prefix in '${raw.name}'", raw.position)
-                if (prefix == "xmlns") fail("The 'xmlns' prefix cannot be declared", raw.position)
-                if (raw.value.isEmpty()) fail("Namespace prefix '$prefix' cannot be bound to an empty URI", raw.position)
+        val parentScope = elementStack.lastOrNull()?.scope ?: emptyMap()
+        var declarations: HashMap<String, String>? = null
+        for (entry in pending.orEmpty()) {
+            val attribute = attributes[entry.index]
+            val name = attribute.name.localName
+            if (name == "xmlns") {
+                if (attribute.value == XML_NAMESPACE) fail("The XML namespace cannot be declared as the default namespace", entry.position)
+                if (attribute.value == XMLNS_NAMESPACE) fail("The XMLNS namespace cannot be declared as the default namespace", entry.position)
+                val scope = declarations ?: HashMap(parentScope).also { declarations = it }
+                scope[""] = attribute.value
+                attributes[entry.index] = XmlAttribute(XmlName("xmlns", null, XMLNS_NAMESPACE), attribute.value, true)
+            } else if (entry.colon == 5 && name.startsWith("xmlns:")) {
+                val prefix = name.substring(6)
+                if (prefix.isEmpty() || prefix.contains(':') || !prefix.all(::isXmlNameChar)) fail("Invalid namespace prefix in '$name'", entry.position)
+                if (prefix == "xmlns") fail("The 'xmlns' prefix cannot be declared", entry.position)
+                if (attribute.value.isEmpty()) fail("Namespace prefix '$prefix' cannot be bound to an empty URI", entry.position)
                 if (prefix == "xml") {
-                    if (raw.value != XML_NAMESPACE) fail("The 'xml' prefix must be bound to '$XML_NAMESPACE'", raw.position)
+                    if (attribute.value != XML_NAMESPACE) fail("The 'xml' prefix must be bound to '$XML_NAMESPACE'", entry.position)
                 } else {
-                    if (raw.value == XML_NAMESPACE) fail("Prefix '$prefix' cannot be bound to the XML namespace", raw.position)
-                    if (raw.value == XMLNS_NAMESPACE) fail("Prefix '$prefix' cannot be bound to the XMLNS namespace", raw.position)
+                    if (attribute.value == XML_NAMESPACE) fail("Prefix '$prefix' cannot be bound to the XML namespace", entry.position)
+                    if (attribute.value == XMLNS_NAMESPACE) fail("Prefix '$prefix' cannot be bound to the XMLNS namespace", entry.position)
                 }
-                newScope[prefix] = raw.value
+                val scope = declarations ?: HashMap(parentScope).also { declarations = it }
+                scope[prefix] = attribute.value
+                attributes[entry.index] = XmlAttribute(XmlName(prefix, "xmlns", XMLNS_NAMESPACE), attribute.value, true)
             }
         }
 
-        val elementParts = splitQName(rawName, "element", startPosition)
-        val elementNamespace = when {
-            elementParts.prefix == null -> newScope[""]?.takeIf { it.isNotEmpty() }
-            elementParts.prefix == "xml" -> XML_NAMESPACE
-            elementParts.prefix == "xmlns" -> fail("Element name '$rawName' must not use the 'xmlns' prefix", startPosition)
-            else -> newScope[elementParts.prefix] ?: fail("Unbound namespace prefix '${elementParts.prefix}' on element '$rawName'", startPosition)
+        val newScope = declarations ?: parentScope
+        val elementName = if (element.colon < 0) element.withNamespace(newScope[""]?.takeIf { it.isNotEmpty() })
+        else {
+            val parts = splitQName(rawName, "element", startPosition, element.colon)
+            val namespace = when (parts.prefix) {
+                "xml" -> XML_NAMESPACE
+                "xmlns" -> fail("Element name '$rawName' must not use the 'xmlns' prefix", startPosition)
+                else -> newScope[parts.prefix] ?: fail("Unbound namespace prefix '${parts.prefix}' on element '$rawName'", startPosition)
+            }
+            XmlName(parts.localName, parts.prefix, namespace)
         }
-        val elementName = XmlName(elementParts.localName, elementParts.prefix, elementNamespace)
 
-        val resolvedAttributes = ArrayList<XmlAttribute>(rawAttributes.size)
-        val expandedNames = HashSet<String>()
-        for (raw in rawAttributes) {
-            if (raw.name == "xmlns") {
-                resolvedAttributes += XmlAttribute(XmlName("xmlns", null, XMLNS_NAMESPACE), raw.value, true)
-                continue
-            }
-            if (raw.name.startsWith("xmlns:")) {
-                resolvedAttributes += XmlAttribute(XmlName(raw.name.substring(6), "xmlns", XMLNS_NAMESPACE), raw.value, true)
-                continue
-            }
-            val parts = splitQName(raw.name, "attribute", raw.position)
+        val deferred = pending.orEmpty()
+        for (i in deferred.indices) {
+            val entry = deferred[i]
+            val attribute = attributes[entry.index]
+            if (attribute.isNamespaceDeclaration) continue
+            val name = attribute.name.localName
+            val parts = splitQName(name, "attribute", entry.position, entry.colon)
             val namespace = when {
-                parts.prefix == null -> null
                 parts.prefix == "xml" -> XML_NAMESPACE
-                else -> newScope[parts.prefix] ?: fail("Unbound namespace prefix '${parts.prefix}' on attribute '${raw.name}'", raw.position)
+                else -> newScope[parts.prefix] ?: fail("Unbound namespace prefix '${parts.prefix}' on attribute '$name'", entry.position)
             }
-            val expandedKey = "${namespace.orEmpty()}|${parts.localName}"
-            if (!expandedNames.add(expandedKey)) fail("Duplicate expanded attribute name '${raw.name}'", raw.position)
-            resolvedAttributes += XmlAttribute(XmlName(parts.localName, parts.prefix, namespace), raw.value)
+            for (j in 0 ..< i) {
+                val other = attributes[deferred[j].index]
+                if (!other.isNamespaceDeclaration && other.name.namespaceUri == namespace && other.name.localName == parts.localName) {
+                    fail("Duplicate expanded attribute name '$name'", entry.position)
+                }
+            }
+            attributes[entry.index] = XmlAttribute(XmlName(parts.localName, parts.prefix, namespace), attribute.value)
         }
 
         val depth = elementStack.size + 1
@@ -320,7 +377,7 @@ class XmlReader(source: String, val configuration: XmlConfiguration = XmlConfigu
 
         if (elementStack.isEmpty()) rootState = if (empty) RootState.Closed else RootState.Inside
         if (!empty) elementStack += OpenElement(elementName, rawName, newScope)
-        return XmlEvent.StartElement(elementName, resolvedAttributes, empty, startPosition)
+        return XmlEvent.StartElement(elementName, attributes, empty, startPosition)
     }
 
     private fun readEndTag(startPosition: XmlPosition): XmlEvent.EndElement {
@@ -410,8 +467,7 @@ class XmlReader(source: String, val configuration: XmlConfiguration = XmlConfigu
             skipWhitespace()
             if (index >= source.length || (source[index] != '"' && source[index] != '\'')) fail("Expected a quoted value for '$name' in XML declaration", position())
             val quote = consume()
-            val valueStart = position()
-            val value = readAttributeValue(quote, valueStart)
+            val value = readAttributeValue(quote, index)
             when (name) {
                 "version" -> {
                     if (seenVersion || seenEncoding || seenStandalone) fail("Unexpected 'version' in XML declaration", namePosition)
@@ -476,22 +532,23 @@ class XmlReader(source: String, val configuration: XmlConfiguration = XmlConfigu
 
     private fun validateCharacters() {
         var position = 0
+        while (position < source.length) {
+            val c = source[position]
+            when {
+                c in ' ' .. '\uD7FF' || c in '\uE000' .. '\uFFFD' || c.isXmlWhitespace() -> position++
+                c.isHighSurrogate() && position + 1 < source.length && source[position + 1].isLowSurrogate() -> position += 2
+                c in '\uD800' .. '\uDFFF' -> failAt(position, "Unpaired surrogate in XML document")
+                else -> failAt(position, "Invalid XML character U+${c.code.toString(16).uppercase().padStart(4, '0')}")
+            }
+        }
+    }
+
+    private fun failAt(offset: Int, message: String): Nothing {
         var currentLine = 1
         var currentColumn = 1
         var previousCarriageReturn = false
-        while (position < source.length) {
-            val c = source[position]
-            if (c.isHighSurrogate()) {
-                if (position + 1 >= source.length || !source[position + 1].isLowSurrogate()) throw XmlParseException("Unpaired surrogate in XML document", currentLine, currentColumn, position)
-                position += 2
-                currentColumn += 2
-                previousCarriageReturn = false
-                continue
-            }
-            if (c.isLowSurrogate()) throw XmlParseException("Unpaired surrogate in XML document", currentLine, currentColumn, position)
-            if (!isXmlChar(c.code)) throw XmlParseException("Invalid XML character U+${c.code.toString(16).uppercase().padStart(4, '0')}", currentLine, currentColumn, position)
-            position++
-            when (c) {
+        for (index in 0 ..< offset) {
+            when (source[index]) {
                 '\r' -> {
                     currentLine++
                     currentColumn = 1
@@ -510,22 +567,33 @@ class XmlReader(source: String, val configuration: XmlConfiguration = XmlConfigu
                 }
             }
         }
+        throw XmlParseException(message, currentLine, currentColumn, offset)
     }
 
-    private fun splitQName(raw: String, role: String, at: XmlPosition): QNameParts {
-        val first = raw.indexOf(':')
-        if (first < 0) return QNameParts(null, raw)
+    private fun splitQName(raw: String, role: String, at: XmlPosition, first: Int): QNameParts {
         if (first == 0 || first == raw.length - 1 || raw.indexOf(':', first + 1) >= 0) fail("Invalid $role name '$raw'", at)
         return QNameParts(raw.substring(0, first), raw.substring(first + 1))
     }
 
     private enum class RootState { None, Inside, Closed }
 
-    private class RawAttribute(val name: String, val value: String, val position: XmlPosition)
+    private class PendingAttribute(val index: Int, val colon: Int, val position: XmlPosition)
 
-    private class OpenElement(val name: XmlName, val qualifiedName: String, val scope: MutableMap<String, String>)
+    private class OpenElement(val name: XmlName, val qualifiedName: String, val scope: Map<String, String>)
 
-    private class QNameParts(val prefix: String?, val localName: String)
+    private class QNameParts(val prefix: String, val localName: String)
+
+    private class RawName(val text: String) {
+        val colon = text.indexOf(':')
+        val withoutNamespace = XmlName(text)
+        private var resolved = withoutNamespace
+
+        fun withNamespace(namespace: String?): XmlName {
+            if (namespace == null) return withoutNamespace
+            if (resolved.namespaceUri != namespace) resolved = XmlName(text, namespaceUri = namespace)
+            return resolved
+        }
+    }
 
     companion {
         private const val XML_NAMESPACE = "http://www.w3.org/XML/1998/namespace"

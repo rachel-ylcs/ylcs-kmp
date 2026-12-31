@@ -84,6 +84,9 @@ benchmarks {
         projects.ylcsModule.foundation.structure.bloomFilter,
         projects.ylcsModule.foundation.structure.dependencyGraph,
         projects.ylcsModule.foundation.parser.arguments,
+        projects.ylcsModule.foundation.parser.properties,
+        projects.ylcsModule.foundation.parser.ini,
+        projects.ylcsModule.foundation.parser.csv,
         projects.ylcsModule.foundation.parser.lrc,
         projects.ylcsModule.foundation.parser.markdown,
         projects.ylcsModule.foundation.parser.toml,
@@ -125,6 +128,14 @@ benchmarks {
 }
 
 configure<BenchmarksExtension> {
+    configurations.register("parsers") {
+        include("(^|[.])(PropertiesBenchmark|IniBenchmark|CsvBenchmark|SvgBenchmark|XmlBenchmark)[.][^.]+$")
+        warmups = 3
+        iterations = 5
+        iterationTime = 300
+        iterationTimeUnit = "ms"
+    }
+
     configurations.register("foundation") {
         include("(^|[.])(CompressionBenchmark|CipherBenchmark|ArchiveBenchmark)[.][^.]+$")
         warmups = 2

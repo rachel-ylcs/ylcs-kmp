@@ -9,6 +9,19 @@ import kotlin.test.assertTrue
 
 class TestCsv {
     @Test
+    fun quotedRangesPreserveNewlinesAndCursorAfterEscapedQuotes() {
+        val reader = CsvReader("plain,\"a\r\nb\rc\n\"\"d\"\r\nlast,")
+        assertEquals(listOf("plain", "a\r\nb\rc\n\"d"), reader.read()?.fields)
+        assertEquals(listOf("last", ""), reader.read()?.fields)
+        assertEquals(null, reader.read())
+        val invalid = CsvReader("a,\"b\r\nc\"x")
+        val error = assertFailsWith<CsvParseException> { invalid.read() }
+        assertEquals(2, error.line)
+        assertEquals(3, error.column)
+        assertEquals(8, error.offset)
+    }
+
+    @Test
     fun parsesQuotesNewlinesAndEmptyFields() {
         val source = "\uFEFFname,note,empty\r\n\"a,b\",\"line1\nline2\",\r\n\"say \"\"hi\"\"\",plain,\"\"\r\n"
         val document = Csv.parse(source)

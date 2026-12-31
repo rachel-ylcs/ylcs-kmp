@@ -2,9 +2,12 @@ package love.yinlin.foundation.parser.svg
 
 import love.yinlin.foundation.parser.xml.XmlPosition
 
-internal object SvgValueParser {
+internal class SvgValueParser {
+    private val reader = SvgNumberReader("", XmlPosition(0, 1, 1))
+
     fun parseLength(text: String, position: XmlPosition): SvgLength {
-        val reader = SvgNumberReader(text, position)
+        if (text.length == 1 && text[0] in '0' .. '9') return DIGIT_LENGTHS[text[0] - '0']
+        reader.reset(text, position)
         val length = reader.readLength()
         reader.skipWhitespace()
         if (!reader.atEnd()) reader.fail("Unexpected content in length '$text'")
@@ -12,7 +15,7 @@ internal object SvgValueParser {
     }
 
     fun parseNumber(text: String, position: XmlPosition): Double {
-        val reader = SvgNumberReader(text, position)
+        reader.reset(text, position)
         val value = reader.readNumber()
         reader.skipWhitespace()
         if (!reader.atEnd()) reader.fail("Unexpected content in number '$text'")
@@ -20,7 +23,7 @@ internal object SvgValueParser {
     }
 
     fun parseOpacity(text: String, position: XmlPosition): Double {
-        val reader = SvgNumberReader(text, position)
+        reader.reset(text, position)
         var value = reader.readNumber()
         if (reader.index < reader.length && reader.current() == '%') {
             reader.advance()
@@ -32,7 +35,7 @@ internal object SvgValueParser {
     }
 
     fun parseLengthList(text: String, position: XmlPosition): List<SvgLength> {
-        val reader = SvgNumberReader(text, position)
+        reader.reset(text, position)
         val values = ArrayList<SvgLength>()
         while (true) {
             reader.skipSeparators()
@@ -44,7 +47,7 @@ internal object SvgValueParser {
     }
 
     fun parseNumberList(text: String, position: XmlPosition): List<Double> {
-        val reader = SvgNumberReader(text, position)
+        reader.reset(text, position)
         val values = ArrayList<Double>()
         while (true) {
             reader.skipSeparators()
@@ -62,7 +65,7 @@ internal object SvgValueParser {
     }
 
     fun parsePoints(text: String, position: XmlPosition): List<SvgPoint> {
-        val reader = SvgNumberReader(text, position)
+        reader.reset(text, position)
         val points = ArrayList<SvgPoint>()
         while (true) {
             reader.skipSeparators()
@@ -75,7 +78,7 @@ internal object SvgValueParser {
     }
 
     fun parseViewBox(text: String, position: XmlPosition): SvgViewBox {
-        val reader = SvgNumberReader(text, position)
+        reader.reset(text, position)
         val minX = reader.readNumber()
         val minY = reader.readNumber()
         val width = reader.readNumber()
@@ -91,3 +94,5 @@ internal object SvgValueParser {
         return length
     }
 }
+
+private val DIGIT_LENGTHS = Array(10) { SvgLength(it.toDouble()) }

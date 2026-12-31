@@ -20,7 +20,7 @@ class Csv(val configuration: CsvConfiguration = CsvConfiguration()) {
             }
             records += record
         }
-        return CsvDocument(header, records)
+        return CsvDocument.parsed(header, records)
     }
 
     fun parse(source: ByteArray): CsvDocument = parse(source.decodeToString())

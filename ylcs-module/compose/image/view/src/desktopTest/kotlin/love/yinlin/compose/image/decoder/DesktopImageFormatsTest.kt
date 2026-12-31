@@ -3,6 +3,8 @@ package love.yinlin.compose.image.decoder
 import love.yinlin.compose.image.livephoto.LivePhoto
 import love.yinlin.compose.image.ico.Ico
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.InternalComposeUiApi
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import love.yinlin.compose.image.data.RasterImageData
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.unit.IntSize
@@ -62,10 +64,25 @@ import kotlin.test.assertSame
 import kotlin.test.assertTrue
 import love.yinlin.compose.image.network.UrlImageInput
 import love.yinlin.compose.image.standard.BytesImageInput
+import love.yinlin.compose.image.svg.SvgImageFormat
 
 class DesktopImageFormatsTest {
     private val ImageResult.image get() = (data as RasterImageData).image
     private val ImageResult.animation get() = (data as? RasterImageData)?.animation
+
+    @Test
+    @OptIn(InternalComposeUiApi::class)
+    fun svgUsesTheDefaultRegistryAndReusesTheVectorAcrossTargetSizes() = runTest {
+        registerSkikoComposeImplementation()
+        val bytes = "<svg viewBox='0 0 24 12'><path d='M0 0h24v12z' fill='red'/></svg>".encodeToByteArray()
+        val source = ImageSource(BytesImageInput(bytes))
+        val loader = ImageManager.loader
+        val first = loader.load(ImageRequest(source, targetSize = IntSize(12, 6)))
+        val second = loader.load(ImageRequest(source, targetSize = IntSize(120, 60)))
+        assertSame(SvgImageFormat.renderer, first.renderer)
+        assertEquals(ImageSize(24, 12), first.data.originalSize)
+        assertSame(first.data, second.data)
+    }
 
     @Test
     fun jpegUsesIntermediateNativeScalingForAnOddSizedCover() = runTest {

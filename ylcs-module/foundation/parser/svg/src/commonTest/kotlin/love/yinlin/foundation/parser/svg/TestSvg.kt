@@ -9,8 +9,18 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import love.yinlin.foundation.parser.xml.XmlConfiguration
 import love.yinlin.foundation.parser.xml.XmlParseException
+import love.yinlin.foundation.parser.xml.XmlPosition
 
 class TestSvg {
+    @Test
+    fun numbersPreserveSignedZeroAndFallbackRounding() {
+        val reader = SvgNumberReader("-0 -.0 +.125 1. 9007199254740993 0.10000000000000001 1e-300 1e+30", XmlPosition(0, 1, 1))
+        for (expected in listOf(-0.0, -0.0, 0.125, 1.0, 9007199254740992.0, 0.1, 1e-300, 1e30)) {
+            assertEquals(expected.toRawBits(), reader.readNumber().toRawBits())
+        }
+        assertTrue(reader.atEnd())
+    }
+
     private fun assertClose(expected: Double, actual: Double) {
         assertTrue(abs(expected - actual) < 1e-9, "Expected $expected but was $actual")
     }

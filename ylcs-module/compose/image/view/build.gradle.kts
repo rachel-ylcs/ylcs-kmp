@@ -52,6 +52,7 @@ rachel {
                     projects.ylcsModule.compose.image.livePhoto,
                     projects.ylcsModule.compose.image.ico,
                     projects.ylcsModule.compose.image.animatedRaster,
+                    projects.ylcsModule.compose.image.svg,
                 )
             }
 

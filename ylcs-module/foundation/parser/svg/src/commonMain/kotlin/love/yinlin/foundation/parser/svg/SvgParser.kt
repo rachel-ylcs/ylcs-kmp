@@ -6,6 +6,8 @@ import love.yinlin.foundation.parser.xml.XmlPosition
 
 internal class SvgParser(private val source: String, private val configuration: SvgConfiguration) {
     private val reader = Xml(configuration.xml).reader(source)
+    private val valueParser = SvgValueParser()
+    private val styleValues = arrayOfNulls<String>(StyleAttribute.entries.size)
     private var elementCount = 0
 
     fun parse(): SvgDocument {
@@ -17,7 +19,7 @@ internal class SvgParser(private val source: String, private val configuration: 
     }
 
     private fun buildRoot(event: XmlEvent.StartElement): SvgDocument {
-        val viewBox = attribute(event, "viewBox")?.let { SvgValueParser.parseViewBox(it, event.position) }
+        val viewBox = attribute(event, "viewBox")?.let { valueParser.parseViewBox(it, event.position) }
         val width = parseNonNegativeLength(event, "width", required = false)
         val height = parseNonNegativeLength(event, "height", required = false)
         val preserveAspectRatio = attributeToken(event, "preserveAspectRatio")
@@ -54,7 +56,7 @@ internal class SvgParser(private val source: String, private val configuration: 
             }
             "svg" -> {
                 val common = parseCommon(event)
-                val viewBox = attribute(event, "viewBox")?.let { SvgValueParser.parseViewBox(it, position) }
+                val viewBox = attribute(event, "viewBox")?.let { valueParser.parseViewBox(it, position) }
                 val width = parseNonNegativeLength(event, "width", required = false)
                 val height = parseNonNegativeLength(event, "height", required = false)
                 val x = parseLengthAttribute(event, "x") ?: SvgLength(0.0)
@@ -70,7 +72,7 @@ internal class SvgParser(private val source: String, private val configuration: 
             }
             "symbol" -> {
                 val common = parseCommon(event)
-                val viewBox = attribute(event, "viewBox")?.let { SvgValueParser.parseViewBox(it, position) }
+                val viewBox = attribute(event, "viewBox")?.let { valueParser.parseViewBox(it, position) }
                 val preserveAspectRatio = attributeToken(event, "preserveAspectRatio")
                 val width = parseNonNegativeLength(event, "width", required = false)
                 val height = parseNonNegativeLength(event, "height", required = false)
@@ -138,16 +140,16 @@ internal class SvgParser(private val source: String, private val configuration: 
                 val href = hrefAttribute(event)
                 val cx = parseLengthAttribute(event, "cx")
                 val cy = parseLengthAttribute(event, "cy")
-                val r = parseLengthAttribute(event, "r")?.let { SvgValueParser.requireNonNegative(it, "r", position) }
+                val r = parseLengthAttribute(event, "r")?.let { valueParser.requireNonNegative(it, "r", position) }
                 val fx = parseLengthAttribute(event, "fx")
                 val fy = parseLengthAttribute(event, "fy")
-                val fr = parseLengthAttribute(event, "fr")?.let { SvgValueParser.requireNonNegative(it, "fr", position) }
+                val fr = parseLengthAttribute(event, "fr")?.let { valueParser.requireNonNegative(it, "fr", position) }
                 val common = parseCommon(event)
                 val children = if (event.empty) [] else readChildren()
                 SvgRadialGradient(children, cx, cy, r, fx, fy, fr, gradientUnits, gradientTransform, spreadMethod, href, common.id, common.transform, common.style)
             }
             "stop" -> {
-                val offset = attribute(event, "offset")?.let { SvgValueParser.parseOffset(it, position) } ?: 0.0
+                val offset = attribute(event, "offset")?.let { valueParser.parseOffset(it, position) } ?: 0.0
                 val common = parseCommon(event)
                 skipContent(event)
                 SvgGradientStop(offset, common.id, common.transform, common.style)
@@ -177,7 +179,7 @@ internal class SvgParser(private val source: String, private val configuration: 
                 val patternUnits = attributeToken(event, "patternUnits")
                 val patternContentUnits = attributeToken(event, "patternContentUnits")
                 val patternTransform = attribute(event, "patternTransform")?.let { SvgTransformParser.parse(it, position) } ?: SvgTransform.Identity
-                val viewBox = attribute(event, "viewBox")?.let { SvgValueParser.parseViewBox(it, position) }
+                val viewBox = attribute(event, "viewBox")?.let { valueParser.parseViewBox(it, position) }
                 val preserveAspectRatio = attributeToken(event, "preserveAspectRatio")
                 val href = hrefAttribute(event)
                 val common = parseCommon(event)
@@ -185,13 +187,13 @@ internal class SvgParser(private val source: String, private val configuration: 
                 SvgPattern(children, x, y, width, height, patternUnits, patternContentUnits, patternTransform, viewBox, preserveAspectRatio, href, common.id, common.transform, common.style)
             }
             "marker" -> {
-                val markerWidth = parseLengthAttribute(event, "markerWidth")?.let { SvgValueParser.requireNonNegative(it, "markerWidth", position) }
-                val markerHeight = parseLengthAttribute(event, "markerHeight")?.let { SvgValueParser.requireNonNegative(it, "markerHeight", position) }
+                val markerWidth = parseLengthAttribute(event, "markerWidth")?.let { valueParser.requireNonNegative(it, "markerWidth", position) }
+                val markerHeight = parseLengthAttribute(event, "markerHeight")?.let { valueParser.requireNonNegative(it, "markerHeight", position) }
                 val refX = parseNumberAttribute(event, "refX")
                 val refY = parseNumberAttribute(event, "refY")
                 val orient = attributeToken(event, "orient")
                 val markerUnits = attributeToken(event, "markerUnits")
-                val viewBox = attribute(event, "viewBox")?.let { SvgValueParser.parseViewBox(it, position) }
+                val viewBox = attribute(event, "viewBox")?.let { valueParser.parseViewBox(it, position) }
                 val preserveAspectRatio = attributeToken(event, "preserveAspectRatio")
                 val common = parseCommon(event)
                 val children = if (event.empty) [] else readChildren()
@@ -254,13 +256,13 @@ internal class SvgParser(private val source: String, private val configuration: 
                 SvgLine(x1, y1, x2, y2, common.id, common.transform, common.style)
             }
             "polyline" -> {
-                val points = SvgValueParser.parsePoints(attribute(event, "points") ?: svgFail("Element <polyline> requires a 'points' attribute", position), position)
+                val points = valueParser.parsePoints(attribute(event, "points") ?: svgFail("Element <polyline> requires a 'points' attribute", position), position)
                 val common = parseCommon(event)
                 skipContent(event)
                 SvgPolyline(points, common.id, common.transform, common.style)
             }
             "polygon" -> {
-                val points = SvgValueParser.parsePoints(attribute(event, "points") ?: svgFail("Element <polygon> requires a 'points' attribute", position), position)
+                val points = valueParser.parsePoints(attribute(event, "points") ?: svgFail("Element <polygon> requires a 'points' attribute", position), position)
                 val common = parseCommon(event)
                 skipContent(event)
                 SvgPolygon(points, common.id, common.transform, common.style)
@@ -275,7 +277,7 @@ internal class SvgParser(private val source: String, private val configuration: 
         val dx = parseLengthListAttribute(event, "dx") ?: []
         val dy = parseLengthListAttribute(event, "dy") ?: []
         val rotate = parseNumberListAttribute(event, "rotate") ?: []
-        val textLength = parseLengthAttribute(event, "textLength")?.let { SvgValueParser.requireNonNegative(it, "textLength", event.position) }
+        val textLength = parseLengthAttribute(event, "textLength")?.let { valueParser.requireNonNegative(it, "textLength", event.position) }
         val lengthAdjust = attributeToken(event, "lengthAdjust")
         val common = parseCommon(event)
         val content = if (event.empty) [] else readTextContents()
@@ -320,7 +322,7 @@ internal class SvgParser(private val source: String, private val configuration: 
         val dx = parseLengthListAttribute(event, "dx") ?: []
         val dy = parseLengthListAttribute(event, "dy") ?: []
         val rotate = parseNumberListAttribute(event, "rotate") ?: []
-        val textLength = parseLengthAttribute(event, "textLength")?.let { SvgValueParser.requireNonNegative(it, "textLength", event.position) }
+        val textLength = parseLengthAttribute(event, "textLength")?.let { valueParser.requireNonNegative(it, "textLength", event.position) }
         val lengthAdjust = attributeToken(event, "lengthAdjust")
         val id = attribute(event, "id")
         val style = parseStyle(event)
@@ -383,16 +385,16 @@ internal class SvgParser(private val source: String, private val configuration: 
     }
 
     private fun parseLengthAttribute(event: XmlEvent.StartElement, name: String): SvgLength? =
-        attribute(event, name)?.let { SvgValueParser.parseLength(it, event.position) }
+        attribute(event, name)?.let { valueParser.parseLength(it, event.position) }
 
     private fun parseLengthListAttribute(event: XmlEvent.StartElement, name: String): List<SvgLength>? =
-        attribute(event, name)?.takeIf { it.isNotBlank() }?.let { SvgValueParser.parseLengthList(it, event.position) }
+        attribute(event, name)?.takeIf { it.isNotBlank() }?.let { valueParser.parseLengthList(it, event.position) }
 
     private fun parseNumberListAttribute(event: XmlEvent.StartElement, name: String): List<Double>? =
-        attribute(event, name)?.takeIf { it.isNotBlank() }?.let { SvgValueParser.parseNumberList(it, event.position) }
+        attribute(event, name)?.takeIf { it.isNotBlank() }?.let { valueParser.parseNumberList(it, event.position) }
 
     private fun parseNumberAttribute(event: XmlEvent.StartElement, name: String): Double? =
-        attribute(event, name)?.let { SvgValueParser.parseNumber(it, event.position) }
+        attribute(event, name)?.let { valueParser.parseNumber(it, event.position) }
 
     private fun parseNonNegativeLength(event: XmlEvent.StartElement, name: String, required: Boolean): SvgLength? {
         val raw = attribute(event, name)
@@ -400,8 +402,8 @@ internal class SvgParser(private val source: String, private val configuration: 
             if (required) svgFail("Element <${event.name.localName}> requires a '$name' attribute", event.position)
             return null
         }
-        val length = SvgValueParser.parseLength(raw, event.position)
-        return SvgValueParser.requireNonNegative(length, name, event.position)
+        val length = valueParser.parseLength(raw, event.position)
+        return valueParser.requireNonNegative(length, name, event.position)
     }
 
     private fun parseCommon(event: XmlEvent.StartElement): CommonProperties {
@@ -411,65 +413,76 @@ internal class SvgParser(private val source: String, private val configuration: 
 
     private fun parseStyle(event: XmlEvent.StartElement): SvgStyle {
         val position = event.position
-        val values = HashMap<String, String>()
+        var hasValues = false
+        var inline: String? = null
         for (attribute in event.attributes) {
             if (attribute.isNamespaceDeclaration || attribute.name.prefix != null) continue
             val name = attribute.name.localName
-            if (name in PRESENTATION_ATTRIBUTES) values[name] = attribute.value
+            if (name == "style") inline = attribute.value
+            else {
+                val property = PRESENTATION_ATTRIBUTES[name] ?: continue
+                styleValues[property.ordinal] = attribute.value
+                hasValues = true
+            }
         }
-        val inline = attribute(event, "style")
         if (inline != null) {
             for (declaration in inline.split(';')) {
                 val colon = declaration.indexOf(':')
                 if (colon <= 0) continue
                 val key = declaration.substring(0, colon).trim().lowercase()
                 val value = declaration.substring(colon + 1).trim()
-                if (key in PRESENTATION_ATTRIBUTES && value.isNotEmpty()) values[key] = value
+                val property = PRESENTATION_ATTRIBUTES[key] ?: continue
+                if (value.isEmpty()) continue
+                styleValues[property.ordinal] = value
+                hasValues = true
             }
         }
+        if (!hasValues) return EMPTY_STYLE
 
-        val strokeWidth = values["stroke-width"]?.takeIf { it.isNotBlank() }?.let { SvgValueParser.requireNonNegative(SvgValueParser.parseLength(it, position), "stroke-width", position) }
-        val dashArray = values["stroke-dasharray"]?.takeIf { it.isNotBlank() }?.let { raw ->
-            if (raw.trim().equals("none", ignoreCase = true)) null else SvgValueParser.parseLengthList(raw, position)
+        val strokeWidth = styleValues[StyleAttribute.StrokeWidth.ordinal]?.takeIf { it.isNotBlank() }?.let { valueParser.requireNonNegative(valueParser.parseLength(it, position), "stroke-width", position) }
+        val dashArray = styleValues[StyleAttribute.StrokeDasharray.ordinal]?.takeIf { it.isNotBlank() }?.let { raw ->
+            if (raw.trim().equals("none", ignoreCase = true)) null else valueParser.parseLengthList(raw, position)
         }
-        return SvgStyle(
-            fill = styleToken(values, "fill"),
-            fillOpacity = values["fill-opacity"]?.takeIf { it.isNotBlank() }?.let { SvgValueParser.parseOpacity(it, position) },
-            fillRule = styleToken(values, "fill-rule"),
-            stroke = styleToken(values, "stroke"),
-            strokeOpacity = values["stroke-opacity"]?.takeIf { it.isNotBlank() }?.let { SvgValueParser.parseOpacity(it, position) },
+        val style = SvgStyle(
+            fill = styleToken(styleValues[StyleAttribute.Fill.ordinal]),
+            fillOpacity = styleValues[StyleAttribute.FillOpacity.ordinal]?.takeIf { it.isNotBlank() }?.let { valueParser.parseOpacity(it, position) },
+            fillRule = styleToken(styleValues[StyleAttribute.FillRule.ordinal]),
+            stroke = styleToken(styleValues[StyleAttribute.Stroke.ordinal]),
+            strokeOpacity = styleValues[StyleAttribute.StrokeOpacity.ordinal]?.takeIf { it.isNotBlank() }?.let { valueParser.parseOpacity(it, position) },
             strokeWidth = strokeWidth,
-            strokeLineCap = styleToken(values, "stroke-linecap"),
-            strokeLineJoin = styleToken(values, "stroke-linejoin"),
-            strokeMiterLimit = values["stroke-miterlimit"]?.takeIf { it.isNotBlank() }?.let { SvgValueParser.parseNumber(it, position) },
+            strokeLineCap = styleToken(styleValues[StyleAttribute.StrokeLinecap.ordinal]),
+            strokeLineJoin = styleToken(styleValues[StyleAttribute.StrokeLinejoin.ordinal]),
+            strokeMiterLimit = styleValues[StyleAttribute.StrokeMiterlimit.ordinal]?.takeIf { it.isNotBlank() }?.let { valueParser.parseNumber(it, position) },
             strokeDashArray = dashArray,
-            strokeDashOffset = values["stroke-dashoffset"]?.takeIf { it.isNotBlank() }?.let { SvgValueParser.parseLength(it, position) },
-            opacity = values["opacity"]?.takeIf { it.isNotBlank() }?.let { SvgValueParser.parseOpacity(it, position) },
-            color = styleToken(values, "color"),
-            display = styleToken(values, "display"),
-            visibility = styleToken(values, "visibility"),
-            clipPath = styleToken(values, "clip-path"),
-            clipRule = styleToken(values, "clip-rule"),
-            mask = styleToken(values, "mask"),
-            filter = styleToken(values, "filter"),
-            markerStart = styleToken(values, "marker-start"),
-            markerMid = styleToken(values, "marker-mid"),
-            markerEnd = styleToken(values, "marker-end"),
-            fontFamily = styleToken(values, "font-family"),
-            fontSize = styleToken(values, "font-size"),
-            fontStyle = styleToken(values, "font-style"),
-            fontWeight = styleToken(values, "font-weight"),
-            textAnchor = styleToken(values, "text-anchor"),
-            textDecoration = styleToken(values, "text-decoration"),
-            dominantBaseline = styleToken(values, "dominant-baseline"),
-            letterSpacing = styleToken(values, "letter-spacing"),
-            wordSpacing = styleToken(values, "word-spacing"),
-            stopColor = styleToken(values, "stop-color"),
-            stopOpacity = values["stop-opacity"]?.takeIf { it.isNotBlank() }?.let { SvgValueParser.parseOpacity(it, position) },
+            strokeDashOffset = styleValues[StyleAttribute.StrokeDashoffset.ordinal]?.takeIf { it.isNotBlank() }?.let { valueParser.parseLength(it, position) },
+            opacity = styleValues[StyleAttribute.Opacity.ordinal]?.takeIf { it.isNotBlank() }?.let { valueParser.parseOpacity(it, position) },
+            color = styleToken(styleValues[StyleAttribute.Color.ordinal]),
+            display = styleToken(styleValues[StyleAttribute.Display.ordinal]),
+            visibility = styleToken(styleValues[StyleAttribute.Visibility.ordinal]),
+            clipPath = styleToken(styleValues[StyleAttribute.ClipPath.ordinal]),
+            clipRule = styleToken(styleValues[StyleAttribute.ClipRule.ordinal]),
+            mask = styleToken(styleValues[StyleAttribute.Mask.ordinal]),
+            filter = styleToken(styleValues[StyleAttribute.Filter.ordinal]),
+            markerStart = styleToken(styleValues[StyleAttribute.MarkerStart.ordinal]),
+            markerMid = styleToken(styleValues[StyleAttribute.MarkerMid.ordinal]),
+            markerEnd = styleToken(styleValues[StyleAttribute.MarkerEnd.ordinal]),
+            fontFamily = styleToken(styleValues[StyleAttribute.FontFamily.ordinal]),
+            fontSize = styleToken(styleValues[StyleAttribute.FontSize.ordinal]),
+            fontStyle = styleToken(styleValues[StyleAttribute.FontStyle.ordinal]),
+            fontWeight = styleToken(styleValues[StyleAttribute.FontWeight.ordinal]),
+            textAnchor = styleToken(styleValues[StyleAttribute.TextAnchor.ordinal]),
+            textDecoration = styleToken(styleValues[StyleAttribute.TextDecoration.ordinal]),
+            dominantBaseline = styleToken(styleValues[StyleAttribute.DominantBaseline.ordinal]),
+            letterSpacing = styleToken(styleValues[StyleAttribute.LetterSpacing.ordinal]),
+            wordSpacing = styleToken(styleValues[StyleAttribute.WordSpacing.ordinal]),
+            stopColor = styleToken(styleValues[StyleAttribute.StopColor.ordinal]),
+            stopOpacity = styleValues[StyleAttribute.StopOpacity.ordinal]?.takeIf { it.isNotBlank() }?.let { valueParser.parseOpacity(it, position) },
         )
+        styleValues.fill(null)
+        return style
     }
 
-    private fun styleToken(values: Map<String, String>, name: String): String? = values[name]?.trim()?.takeIf { it.isNotEmpty() }
+    private fun styleToken(value: String?): String? = value?.trim()?.takeIf { it.isNotEmpty() }
 
     private fun attribute(event: XmlEvent.StartElement, name: String): String? {
         for (attribute in event.attributes) {
@@ -516,13 +529,44 @@ internal class SvgParser(private val source: String, private val configuration: 
 
 private fun isSvgNamespace(namespaceUri: String?): Boolean = namespaceUri == null || namespaceUri == "http://www.w3.org/2000/svg"
 
+private val EMPTY_STYLE = SvgStyle()
+
 private val RAW_SKIPPED_ATTRIBUTES: Set<String> = ["id", "transform", "style"]
 
-private val PRESENTATION_ATTRIBUTES: Set<String> = [
-    "fill", "fill-opacity", "fill-rule",
-    "stroke", "stroke-opacity", "stroke-width", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "stroke-dasharray", "stroke-dashoffset",
-    "opacity", "color",
-    "display", "visibility", "clip-path", "clip-rule", "mask", "filter", "marker-start", "marker-mid", "marker-end",
-    "font-family", "font-size", "font-style", "font-weight", "text-anchor", "text-decoration", "dominant-baseline", "letter-spacing", "word-spacing",
-    "stop-color", "stop-opacity",
-]
+private val PRESENTATION_ATTRIBUTES = StyleAttribute.entries.associateBy { it.xmlName }
+
+private enum class StyleAttribute(val xmlName: String) {
+    Fill("fill"),
+    FillOpacity("fill-opacity"),
+    FillRule("fill-rule"),
+    Stroke("stroke"),
+    StrokeOpacity("stroke-opacity"),
+    StrokeWidth("stroke-width"),
+    StrokeLinecap("stroke-linecap"),
+    StrokeLinejoin("stroke-linejoin"),
+    StrokeMiterlimit("stroke-miterlimit"),
+    StrokeDasharray("stroke-dasharray"),
+    StrokeDashoffset("stroke-dashoffset"),
+    Opacity("opacity"),
+    Color("color"),
+    Display("display"),
+    Visibility("visibility"),
+    ClipPath("clip-path"),
+    ClipRule("clip-rule"),
+    Mask("mask"),
+    Filter("filter"),
+    MarkerStart("marker-start"),
+    MarkerMid("marker-mid"),
+    MarkerEnd("marker-end"),
+    FontFamily("font-family"),
+    FontSize("font-size"),
+    FontStyle("font-style"),
+    FontWeight("font-weight"),
+    TextAnchor("text-anchor"),
+    TextDecoration("text-decoration"),
+    DominantBaseline("dominant-baseline"),
+    LetterSpacing("letter-spacing"),
+    WordSpacing("word-spacing"),
+    StopColor("stop-color"),
+    StopOpacity("stop-opacity"),
+}

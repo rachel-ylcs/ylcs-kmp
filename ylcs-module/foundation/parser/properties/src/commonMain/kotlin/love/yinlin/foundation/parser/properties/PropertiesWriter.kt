@@ -8,18 +8,25 @@ internal class PropertiesWriter {
     fun write(document: PropertiesDocument): String {
         val output = StringBuilder()
         for ([key, value] in document) {
-            output.append(escape(key, key = true))
+            appendEscaped(output, key, key = true)
             output.append('=')
-            output.append(escape(value, key = false))
+            appendEscaped(output, value, key = false)
             output.append('\n')
         }
         return output.toString()
     }
 
-    private fun escape(text: String, key: Boolean): String {
-        val output = StringBuilder(text.length)
-        var leading = true
-        for (c in text) {
+    private fun appendEscaped(output: StringBuilder, text: String, key: Boolean) {
+        var start = 0
+        while (start < text.length) {
+            val c = text[start]
+            if (c !in ' ' .. '~' || c == '\\' || c == ' ' && (key || start == 0) || key && (c == '=' || c == ':' || c == '#' || c == '!')) break
+            start++
+        }
+        output.append(text, 0, start)
+        var leading = start == 0
+        for (index in start ..< text.length) {
+            val c = text[index]
             when (c) {
                 '\\' -> {
                     output.append("\\\\")
@@ -44,7 +51,6 @@ internal class PropertiesWriter {
                 ' ' -> {
                     if (key || leading) output.append("\\ ")
                     else output.append(' ')
-                    if (!key) leading = leading && c == ' '
                 }
                 '=', ':', '#', '!' -> {
                     if (key) output.append('\\')
@@ -57,7 +63,6 @@ internal class PropertiesWriter {
                 }
             }
         }
-        return output.toString()
     }
 
     private fun appendUnicode(output: StringBuilder, c: Char) {

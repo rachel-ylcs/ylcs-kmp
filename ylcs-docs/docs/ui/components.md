@@ -88,7 +88,7 @@ StatefulBox(
 
 `compose:image:view` 提供 `BasicImage`、`WebImage`、`LocalFileImage` 与 `ResourceFileImage`，并引入默认的图片来源、缓存和格式实现。仓库外的 Gradle 消费方使用 `love.yinlin.compose.image:view`，Kotlin 调用继续使用 `love.yinlin.compose.image` 和 `love.yinlin.compose.ui.image` 下的现有入口。
 
-使用前需初始化图片管理器。
+异步图片入口使用前需初始化图片管理器。
 
 ```kotlin title="初始化"
 ImageManager.initialize(context, appName, ImageConfiguration())
@@ -104,6 +104,17 @@ ImageManager.shutdown()
 | `LocalFileImage` | 框架 `File` |
 | `ResourceFileImage` | Compose 资源 URI，例如 `Res.getUri(...)` |
 | `BasicImage` | 包含 `ImageInput` 列表及 `ImageOptions` 的 `ImageSource` |
+
+异步图片入口默认识别 UTF-8 SVG，使用框架的 SVG 解析器生成矢量绘制数据。使用同步入口时，消费模块直接依赖 `compose:image:svg`。它提供接受 SVG 文本或 `SvgDocument` 的 `Image` 重载，以及供其他组件使用的 `rememberSvgPainter`。
+
+```kotlin
+import love.yinlin.compose.ui.image.Image
+
+Image(svg = svgText)
+Image(svg = svgDocument)
+```
+
+同步和异步入口共用 `compose:image:svg` 的渲染实现，支持形状和路径、变换、填充和描边、基础渐变、裁剪、同文档引用和普通文本。CSS 样式表、滤镜、蒙版、外部资源和沿路径排字暂未支持。
 
 特化组件根据地址、文件或资源路径构造 `ImageSource`。使用 `key` 可主动刷新同一来源的缓存，`options` 和 `quality` 用于设置展示及解码。直接使用 `BasicImage` 时，把这些设置放进 `ImageSource` 的配置。
 
