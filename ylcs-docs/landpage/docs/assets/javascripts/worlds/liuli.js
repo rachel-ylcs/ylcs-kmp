@@ -1,4 +1,5 @@
 import { createPorcelainPagoda } from './liuli-pagoda.js';
+import { makeLiuliFracture, makeLiuliFractureMask } from './liuli-fracture.js';
 
 export function createLiuliWorld(c) {
     const { kit, THREE, lowPower, basePath, makeTexture, TAU, easeOut, flat, group, screenLayer, vignetteAlpha, makeFalling, makeBackdrop, glow } = c;
@@ -141,9 +142,68 @@ export function createLiuliWorld(c) {
     const MOON_TOP = 2.22;
     const MOON_CONTACT = LAKE_LEVEL + 0.46;
     const MOON_TOUCH_TIME = 4.3;
+    const MOON_SINK_TIME = 5.19;
     const MOON_CYCLE = 10;
     const moon = group(core, MOON_X, MOON_TOP, MOON_Z);
-    const moonDisc = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), flat('#ffffff', { map: moonTex, transparent: true, depthWrite: false }));
+    const contactWorld = { value: new THREE.Vector3() };
+    const waveAge = { value: -1 };
+    const moonUniforms = {
+        uMap: { value: moonTex },
+        uContact: contactWorld,
+        uWaveAge: waveAge,
+        uVisibility: { value: 1 }
+    };
+    const moonDisc = new THREE.Mesh(new THREE.PlaneGeometry(2.05, 1.25), new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, uniforms: moonUniforms,
+        vertexShader: `
+            varying vec2 vLocal;
+            varying float vHeight;
+            void main() {
+                vLocal = position.xy;
+                vec4 world = modelMatrix * vec4(position, 1.0);
+                vHeight = world.y;
+                gl_Position = projectionMatrix * viewMatrix * world;
+            }
+        `,
+        fragmentShader: `
+            uniform sampler2D uMap;
+            uniform vec3 uContact;
+            uniform float uWaveAge;
+            uniform float uVisibility;
+            varying vec2 vLocal;
+            varying float vHeight;
+            void main() {
+                vec2 source = vLocal;
+                float coverage = 1.0;
+                float wet = 0.0;
+                float crest = 0.0;
+                if (uWaveAge >= 0.0) {
+                    float t = uWaveAge;
+                    float immersion = smoothstep(0.0, 0.33, t);
+                    float height = vHeight - uContact.y;
+                    float surface = immersion * (sin(vLocal.x * 14.0 - t * 13.0) * 0.055
+                        + sin(vLocal.x * 31.0 + t * 18.0) * 0.023);
+                    float above = height - surface;
+                    coverage = smoothstep(-0.007, 0.012, above);
+                    wet = (1.0 - smoothstep(0.015, 0.43, above)) * immersion;
+                    float band = source.y * 35.0 - t * 26.0;
+                    float current = sin(band + sin(source.x * 8.0 + t * 6.0) * 1.3);
+                    float chop = sin(band * 1.93 - sin(band * 0.47) * 1.4 + source.x * 11.0);
+                    source.x = (source.x + wet * (current * 0.21 + chop * 0.095)) / (1.0 + wet * 0.56);
+                    source.y = source.y / mix(1.0, 0.58, immersion)
+                        + wet * (sin(source.x * 23.0 - t * 17.0) * 0.078 + chop * 0.048);
+                    crest = wet * smoothstep(0.58, 1.0, current) * (0.43 + 0.57 * chop * chop);
+                }
+                vec2 uv = source + 0.5;
+                if (coverage <= 0.0 || any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) discard;
+                vec4 body = texture2D(uMap, uv);
+                vec3 light = mix(body.rgb, body.rgb * vec3(0.61, 0.69, 0.91), wet);
+                light += vec3(0.37, 0.23, 0.42) * crest;
+                gl_FragColor = vec4(light, body.a * coverage * uVisibility);
+                #include <colorspace_fragment>
+            }
+        `
+    }));
     moonDisc.renderOrder = 4;
     moon.add(moonDisc);
     const moonHalo = glow(moon, 0xf6acd6, 2.7, 0.45, 0, 0, -0.06);
@@ -155,10 +215,13 @@ export function createLiuliWorld(c) {
         uTime: { value: 0 },
         uMoon: { value: new THREE.Vector3() },
         uMoonLight: { value: 1 },
-        uContact: { value: new THREE.Vector3() },
+        uContact: contactWorld,
         uBoat: { value: new THREE.Vector3() },
         uTowerFoot: { value: new THREE.Vector2() },
-        uWaveAge: { value: 10 },
+        uWaveAge: waveAge,
+        uFracture: { value: makeLiuliFracture(makeTexture, lowPower) },
+        uFractureMask: { value: null },
+        uShoreFrame: shore.material.uniforms.uFrame,
         uPortraitWake: { value: new THREE.Vector4(0, 0, -1, 0) }
     };
     const waterMaterial = new THREE.ShaderMaterial({
@@ -185,6 +248,9 @@ export function createLiuliWorld(c) {
             uniform vec3 uBoat;
             uniform vec2 uTowerFoot;
             uniform float uWaveAge;
+            uniform sampler2D uFracture;
+            uniform sampler2D uFractureMask;
+            uniform vec4 uShoreFrame;
             uniform vec4 uPortraitWake;
             varying vec3 vWorld;
             varying vec2 vLake;
@@ -193,29 +259,79 @@ export function createLiuliWorld(c) {
             void main() {
                 vec2 p = vWorld.xz;
                 vec2 delta = p - uContact.xz;
-                float radius = length(delta);
-                float ringFront = radius - uWaveAge * 1.7;
-                float wake = exp(-abs(ringFront) * 2.4) * exp(-uWaveAge * 0.63) * step(0.0, uWaveAge);
-                float ring = (0.5 + 0.5 * cos(ringFront * 24.0)) * wake;
                 float excursion = sin(p.y * 13.0 + p.x * 0.6 + uTime * 0.78) * 0.011;
                 float crossRipple = sin(p.x * 5.4 + p.y * 9.8 - uTime * 0.57) * 0.008;
-                vec2 outward = delta / max(0.1, radius);
-                vec3 n = normalize(vec3(crossRipple + outward.x * ring * 0.1, 1.0, excursion + outward.y * ring * 0.1));
+                vec2 slope = vec2(crossRipple, excursion);
+                vec3 fractureLight = vec3(0.0);
+                float reflectionShift = 0.0;
+                float shore = 1.0 - smoothstep(-9.0, 12.0, vLake.y);
+                vec2 screenUv = vClip.xy / vClip.w * 0.5 + 0.5;
+                if (uWaveAge >= 0.0 && uWaveAge < 5.6) {
+                    // The photograph's waterline uses the same crop as the shore layer.
+                    float shoreY = screenUv.y * uShoreFrame.y + uShoreFrame.w;
+                    float coverage = (1.0 - smoothstep(0.458, 0.468, shoreY))
+                        * (1.0 - texture2D(uFractureMask, screenUv).r);
+                    vec2 surface = delta * vec2(0.86, 1.18);
+                    float radius = length(surface);
+                    vec2 outward = surface / max(0.001, radius);
+                    // Keep a tight fracture at the contact point and reach the far bank within the descent cycle.
+                    float distanceAcrossLake = 3.0 * log(1.0 + radius * 0.72);
+                    vec2 fractureUv = outward * distanceAcrossLake / 27.0 + 0.5;
+                    vec2 uvDx = dFdx(fractureUv);
+                    vec2 uvDy = dFdy(fractureUv);
+                    vec3 glass = textureGrad(uFracture, fractureUv, uvDx, uvDy).rgb;
+                    vec2 facet = glass.rg * 2.0 - 1.0;
+                    float travel = distanceAcrossLake * (1.0 + 0.15 * outward.x - 0.09 * outward.y)
+                        + sin(surface.x * 2.1 + surface.y * 1.6) * min(radius * 0.23, 0.22)
+                        + facet.x * min(radius * 0.32, 0.36);
+                    float front = travel - uWaveAge * 2.95;
+                    float swell = exp(-abs(front) * 1.65);
+                    float trailing = exp(-abs(front + 0.92) * 2.55);
+                    float fadeIn = smoothstep(0.0, 0.045, uWaveAge);
+                    float decay = exp(-uWaveAge * 0.42) * fadeIn * (1.0 - smoothstep(4.5, 5.6, uWaveAge)) * coverage;
+                    float burst = exp(-radius * 1.45 - uWaveAge * 3.8) * fadeIn * coverage;
+                    float brokenWater = (swell + trailing * 0.48) * decay + burst;
+                    float crest = sin(front * 9.5 + facet.y * 2.8);
+                    slope += (outward * crest * 0.073 + facet * 0.26) * brokenWater;
+                    reflectionShift = dot(facet, vec2(2.1, 3.3)) * brokenWater;
+
+                    float angle = dot(facet, vec2(-0.72, 0.59));
+                    float glint = smoothstep(-0.21, 0.62, angle + crest * 0.22);
+                    vec3 tint = mix(vec3(0.70, 0.32, 0.59), vec3(0.40, 0.64, 0.86), smoothstep(-0.30, 0.63, facet.y));
+                    float bevel = glass.b * (0.34 + 0.66 * glint);
+                    fractureLight = tint * (bevel * 3.5 + glint * 0.20) * brokenWater;
+                    // Only a few short sections of each bevel catch the sharpest light.
+                    float spark = smoothstep(0.23, 0.74, glass.b) * glint * smoothstep(0.76, 1.0, crest);
+                    fractureLight += vec3(0.96, 0.80, 0.92) * (spark * swell * decay * 1.65 + glass.b * burst * 3.2);
+                    // The last light from the sinking disc travels along the broken surface.
+                    float sinking = smoothstep(0.07, 0.26, uWaveAge) * (1.0 - smoothstep(0.44, 1.18, uWaveAge));
+                    float folded = sin(surface.y * 21.0 - uWaveAge * 13.0 + facet.x * 1.8
+                        + sin(surface.x * 5.2 - uWaveAge * 4.0) * 1.3);
+                    float streaks = smoothstep(0.58, 0.97, folded) * (0.22 + glint * 0.78);
+                    float spill = exp(-abs(front + 0.46) * 2.05 - abs(surface.x) * 0.75 - abs(surface.y) * 0.9);
+                    fractureLight += vec3(0.62, 0.61, 0.94) * streaks * spill * sinking * coverage;
+                }
+                vec3 n = normalize(vec3(slope.x, 1.0, slope.y));
                 vec3 incident = normalize(vWorld - cameraPosition);
                 vec3 reflectedRay = reflect(incident, n);
                 vec3 toMoon = uMoon - vWorld;
+                float unsettled = smoothstep(0.0, 0.20, uWaveAge) * (1.0 - smoothstep(0.52, 0.88, uWaveAge));
+                if (unsettled > 0.0) {
+                    toMoon.x += unsettled * (sin(delta.y * 23.0 - uWaveAge * 20.0) * 0.23
+                        + sin(delta.y * 41.0 + delta.x * 5.0 + uWaveAge * 14.0) * 0.09);
+                }
                 float reflectedDistance = max(0.0, dot(reflectedRay, toMoon));
                 float mirror = length(toMoon - reflectedRay * reflectedDistance);
-                float moon = (1.0 - smoothstep(0.32, 0.61, mirror)) * uMoonLight;
-                float halo = exp(-mirror * 2.2) * uMoonLight;
+                float reflectedLight = uMoonLight * smoothstep(-0.12, 0.28, uMoon.y - vWorld.y);
+                float moon = (1.0 - smoothstep(0.32, 0.61, mirror)) * reflectedLight;
+                float halo = exp(-mirror * 2.2) * reflectedLight;
 
                 float fresnel = pow(1.0 - max(0.0, dot(n, -incident)), 3.2);
-                float silk = 0.5 + 0.5 * sin(p.y * 28.0 + sin(p.x * 4.0 + p.y * 1.3) * 1.4 + uTime * 0.8);
+                float silk = 0.5 + 0.5 * sin(p.y * 28.0 + sin(p.x * 4.0 + p.y * 1.3) * 1.4 + uTime * 0.8 + reflectionShift);
                 vec3 water = mix(vec3(0.031, 0.011, 0.042), vec3(0.166, 0.054, 0.139), fresnel);
                 water += vec3(0.35, 0.15, 0.30) * silk * fresnel * 0.13;
                 water += (vec3(0.93, 0.61, 0.85) * moon + vec3(0.52, 0.23, 0.45) * halo) * (0.55 + silk * 0.4);
-                water += vec3(0.77, 0.34, 0.65) * ring * 1.05;
-                water += vec3(0.62, 0.20, 0.47) * exp(-radius * 2.1) * exp(-uWaveAge * 1.15);
+                water += fractureLight * mix(0.18, 1.0, shore);
                 float portraitRadius = length((p - uPortraitWake.xy) * vec2(1.0, 1.24));
                 float floatAge = uPortraitWake.z;
                 float shoulderWave = exp(-abs(portraitRadius - floatAge * 0.82) * 5.2)
@@ -234,12 +350,11 @@ export function createLiuliWorld(c) {
                 water += vec3(0.55, 0.23, 0.069) * exp(-lamp * 11.0) * (0.42 + silk * 0.58);
                 float twinkle = sin(p.x * 13.0 + p.y * 9.0 + uTime * 0.56) * sin(p.x * 6.0 - p.y * 21.0);
                 water += vec3(0.14, 0.26, 0.33) * smoothstep(0.91, 1.0, twinkle) * fresnel * 0.21;
-                vec2 belowTower = (vClip.xy / vClip.w * 0.5 + 0.5) - uTowerFoot;
+                vec2 belowTower = screenUv - uTowerFoot;
                 float reflectionWidth = exp(-abs(belowTower.x + crossRipple * 0.45) * 119.0);
                 float reflectionLength = (1.0 - smoothstep(0.018, 0.13, -belowTower.y)) *
                     (1.0 - smoothstep(-0.01, 0.0, belowTower.y));
                 water += vec3(0.43, 0.24, 0.12) * reflectionWidth * reflectionLength * (0.22 + silk * 0.78);
-                float shore = 1.0 - smoothstep(-9.0, 12.0, vLake.y);
                 gl_FragColor = vec4(water, shore * 0.96);
                 #include <colorspace_fragment>
             }
@@ -409,6 +524,8 @@ export function createLiuliWorld(c) {
         rim: '#f2ecff', rimAmt: 0.1, order: 22
     });
     flowers.add(flowersFig.group);
+    const fractureMask = makeLiuliFractureMask(THREE, lowPower, [girlFig, butterflyFig, flowersFig]);
+    waterUniforms.uFractureMask.value = fractureMask.texture;
 
     const mistTex = makeTexture(256, 256, (c2, w, h) => {
         c2.clearRect(0, 0, w, h);
@@ -526,6 +643,8 @@ export function createLiuliWorld(c) {
         waterUniforms.uPortraitWake.value.x = portraitWorld.x;
         waterUniforms.uPortraitWake.value.y = portraitWorld.z;
         girlFig.setWaterLevel(0, waterUniforms.uContact.value.y);
+        const waveAge = waterUniforms.uWaveAge.value;
+        if (waveAge >= 0 && waveAge < 5.6) fractureMask.render(camera, renderer);
     }
 
     function triggerButterfly() {
@@ -568,9 +687,9 @@ export function createLiuliWorld(c) {
             if (floatAge >= 5.7) floatAge = null;
         }
         const approach = THREE.MathUtils.smoothstep(moonTime, 0.95, MOON_TOUCH_TIME);
-        const submerge = THREE.MathUtils.smoothstep(moonTime, MOON_TOUCH_TIME, 5.05);
+        const submerge = THREE.MathUtils.smoothstep(moonTime, MOON_TOUCH_TIME, MOON_SINK_TIME);
         const returning = moonTime >= MOON_CYCLE - 0.8;
-        const fade = returning ? THREE.MathUtils.smoothstep(moonTime, MOON_CYCLE - 0.8, MOON_CYCLE) : 1 - submerge;
+        const visibility = returning ? THREE.MathUtils.smoothstep(moonTime, MOON_CYCLE - 0.8, MOON_CYCLE) : 1;
         const impactAge = Math.max(0, moonTime - MOON_TOUCH_TIME);
         const impact = moonTime >= MOON_TOUCH_TIME ? Math.exp(-impactAge * 1.8) : 0;
         const crossing = birdTime >= 0 ? birdTime : (moonTime >= 2.3 ? moonTime - 2.3 : -1);
@@ -660,17 +779,19 @@ export function createLiuliWorld(c) {
         butterflyFig.update(dt, t);
         flowersFig.update(dt, t);
 
-        moon.position.y = returning ? MOON_TOP : THREE.MathUtils.lerp(MOON_TOP, MOON_CONTACT, approach) - submerge * 0.82;
-        moonDisc.material.opacity = fade * (0.65 + 0.35 * ent);
-        moonHalo.material.opacity = 0.29 * moonDisc.material.opacity;
-        moonCore.material.opacity = 0.34 * moonDisc.material.opacity;
+        moon.position.y = returning ? MOON_TOP : THREE.MathUtils.lerp(MOON_TOP, MOON_CONTACT, approach) - submerge * 0.96;
+        moonDisc.visible = returning || moonTime < MOON_SINK_TIME;
+        moonUniforms.uVisibility.value = visibility * (0.65 + 0.35 * ent);
+        const glowVisibility = moonUniforms.uVisibility.value * (1 - THREE.MathUtils.smoothstep(impactAge, 0, 0.24));
+        moonHalo.material.opacity = 0.29 * glowVisibility;
+        moonCore.material.opacity = 0.34 * glowVisibility;
         waterUniforms.uTime.value = t;
-        waterUniforms.uMoonLight.value = moonDisc.material.opacity;
-        waterUniforms.uWaveAge.value = impactAge > 0 ? impactAge : 10;
+        waterUniforms.uMoonLight.value = moonUniforms.uVisibility.value;
+        waterUniforms.uWaveAge.value = moonTime >= MOON_TOUCH_TIME ? impactAge : -1;
         waterUniforms.uPortraitWake.value.z = swellTime;
         waterUniforms.uPortraitWake.value.w = (0.9 + floatLift * 0.55) * (1 - THREE.MathUtils.smoothstep(swellTime, 4.8, 5.7));
-        bloom.material.opacity = impact * 0.7;
-        bloom.scale.setScalar(0.8 + impactAge * 1.9);
+        bloom.material.opacity = impact * Math.exp(-impactAge * 4.8) * 0.38;
+        bloom.scale.setScalar(0.62 + Math.min(impactAge, 0.6) * 0.43);
 
         mists.forEach((m) => {
             m.mesh.position.x = m.x + Math.sin(t * 0.18 + m.phase) * (m.mesh.position.z < 0 ? 0.55 : 0.12);

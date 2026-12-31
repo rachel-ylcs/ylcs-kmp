@@ -302,6 +302,10 @@ export function createBulaomengWorld(c) {
         layers: [
             {
                 color: 'bulaomeng-open-palms.webp', depth: 'bulaomeng-depth.webp', amp: 0.12, aspect: 654 / 896, sceneLight: '#ffbb67',
+                idleMotion: {
+                    head: [0.477, 0.829, 0.143, 0.119],
+                    cloth: { hem: [0.5, 0.11, 0.34, 0.139], sleeves: [[0.396, 0.464, 0.066, 0.120], [0.663, 0.469, 0.063, 0.110]] }
+                },
                 gesture: {
                     garment: 'bulaomeng-fixed-sleeves.webp',
                     mask: 'bulaomeng-hand-matte.webp',
@@ -310,7 +314,7 @@ export function createBulaomengWorld(c) {
                 }
             }
         ],
-        width: 3.4, segments: 160, sway: 0.015, swayFreq: 0.48, breath: 0.012,
+        width: 3.4, segments: 160, sway: 0.008, swayFreq: 0.48, breath: 0.004,
         tint: '#e9dbed', rim: '#efa973', rimAmt: 0.24,
         lightDir: [-0.48, 0.24, 0.76], lightColor: '#fbd19e', lightIntensity: 0.41, ambient: 0.61
     });
@@ -490,9 +494,6 @@ export function createBulaomengWorld(c) {
         sparks.uniforms.uTime.value = sparkTime;
         redThread.material.opacity = 0.62 + 0.38 * chainPulse;
 
-        const gust = 0.5 + 0.5 * Math.sin(t * 0.31) * Math.sin(t * 0.17 + 1.3);
-        girlFig.impulse(0.1 + 0.2 * gust + lampBurst * 0.4);
-
         lanterns.forEach((l, i) => {
             const k = l.rise ? ((l.y + t * l.speed) % RISE_SPAN) / RISE_SPAN : 0.5;
             const fade = l.rise ? THREE.MathUtils.smoothstep(k, 0.025, 0.18) *
@@ -523,14 +524,22 @@ export function createBulaomengWorld(c) {
             l.halo.scale.setScalar(l.sc * (3.0 + Math.sin(t * 1.6 + i) * 0.12));
         });
 
-        girl.rotation.set(bow * 0.045, -bow * 0.065, Math.sin(t * 0.7) * 0.013 - bow * 0.038);
-        girl.position.y = girlY + Math.sin(t * 1.08) * 0.019 - bow * 0.065;
-        girlFig.setGesture(0, clasp);
+        const rest = 1 - THREE.MathUtils.smoothstep(clasp, 0.08, 0.72);
+        const inhale = Math.sin(t * 1.39 + Math.sin(t * 0.29) * 0.34);
+        const attention = Math.sin(t * 0.67 + 0.65);
+        const handFlex = (0.5 + 0.5 * Math.sin(t * 0.79 + 0.4)) * 0.09 * rest;
+        girl.rotation.set(bow * 0.045 + inhale * rest * 0.011, -bow * 0.065 + attention * rest * 0.021,
+            Math.sin(t * 0.7) * 0.013 - bow * 0.038);
+        girl.position.x = girlX + attention * 0.024 * rest;
+        girl.position.y = girlY + inhale * 0.013 - bow * 0.065;
+        girlFig.setIdlePose(0, attention * 0.054 * rest, 0, 0, 0);
+        girlFig.setClothWind(0, (0.025 + 0.014 * Math.sin(t * 0.48 + 0.9)) * (0.65 + rest * 0.35));
+        girlFig.setGesture(0, clasp, handFlex);
         girlFig.update(dt, t);
         girlFig.setGlow(0.018 + lampBurst * 0.035);
         girlFig.setLight(warmLight, 0.39 + lampBurst * 0.17);
         hands.position.x = 0.30;
-        hands.position.y = 2.99 + clasp * 0.10 + Math.sin(t * 1.08) * 0.01;
+        hands.position.y = 2.99 + clasp * 0.10;
         hands.rotation.z = Math.sin(t * 0.5) * 0.016;
         handGlow.material.opacity = (clasp * 0.20 + prayPulse * 0.53) * (0.4 + 0.6 * ent);
         handGlow.scale.setScalar(0.76 + prayPulse * 0.74 + Math.sin(t * 1.3) * 0.035);

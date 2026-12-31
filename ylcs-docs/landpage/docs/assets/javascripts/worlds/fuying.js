@@ -1,3 +1,6 @@
+import { createMarshLotuses } from './fuying-lotuses.js';
+import { createMarshBanks } from './fuying-marsh.js';
+
 export function createFuyingWorld(c) {
     const { THREE, lowPower, makeTexture, TAU, easeOut, lerp, flat, group, blob, petalGeometry, screenLayer, vignetteAlpha, makeFalling, makeBackdrop, glow } = c;
     const g0 = new THREE.Group();
@@ -6,18 +9,34 @@ export function createFuyingWorld(c) {
     core.scale.setScalar(1.25);
 
     const backdrop = makeBackdrop({
-        top: '#0b2426', mid: '#103033', bottom: '#07161a', accent: '#6fd8c8',
-        seed: 21.4, cloud: 0.55, vignette: 0.6, horizonY: 0.02
+        top: '#181831', mid: '#564d61', bottom: '#102c35', accent: '#ebaf9c',
+        seed: 21.4, cloud: 0.76, vignette: 0.6, horizonY: 0.02
     });
     g0.add(backdrop.mesh);
     const horizonTexture = makeTexture(1024, 256, (ctx, w, h) => {
+        const dusk = ctx.createRadialGradient(w * 0.62, h * 0.40, 5, w * 0.62, h * 0.40, w * 0.53);
+        dusk.addColorStop(0, 'rgba(239,175,148,0.72)');
+        dusk.addColorStop(0.46, 'rgba(164,120,135,0.46)');
+        dusk.addColorStop(1, 'rgba(89,102,136,0)');
+        const skyEdge = ctx.createLinearGradient(0, 0, 0, h);
+        skyEdge.addColorStop(0, 'transparent');
+        skyEdge.addColorStop(0.31, '#fff');
+        skyEdge.addColorStop(0.68, '#fff');
+        skyEdge.addColorStop(1, 'transparent');
+        ctx.fillStyle = dusk;
+        ctx.fillRect(0, 0, w, h);
+        ctx.globalCompositeOperation = 'destination-in';
+        ctx.fillStyle = skyEdge;
+        ctx.fillRect(0, 0, w, h);
+        ctx.globalCompositeOperation = 'source-over';
         for (let layer = 0; layer < 3; layer++) {
-            ctx.fillStyle = ['#345454', '#234244', '#162f34'][layer];
+            ctx.fillStyle = ['#695967', '#454951', '#2a4145'][layer];
             ctx.beginPath();
             ctx.moveTo(0, h);
             for (let x = 0; x <= w; x += 3) {
-                const y = h * (0.31 + layer * 0.16) + Math.sin(x * 0.011 + layer) * 19
-                    + Math.cos(x * 0.026 - layer) * 8 - Math.pow(Math.sin(x * 1.17 + layer), 8) * (7 + layer * 4);
+                const ridge = Math.sin(x * 0.011 + layer * 1.5) * 19 + Math.cos(x * 0.026 - layer) * 8;
+                const thicket = Math.sin(x * 0.117 + layer * 3) * 3 + Math.sin(x * 0.271 + Math.sin(x * 0.052) * 2) * 1.8;
+                const y = h * (0.31 + layer * 0.16) + ridge + thicket * (0.7 + layer * 0.35);
                 ctx.lineTo(x, y);
             }
             ctx.lineTo(w, h);
@@ -96,6 +115,10 @@ export function createFuyingWorld(c) {
                 float glancing = pow(1.0 - max(0.0, normalize(cameraPosition - vWorld).y), 3.0);
                 col += vec3(0.073, 0.13, 0.15) * glancing * (1.0 - fringe) *
                     (0.45 + 0.55 * sin(p.y * 88.0 + p.x * 2.0 - uTime * 0.71));
+                float reflectedSky = glancing * (1.0 - smoothstep(-14.0, 1.0, vWorld.z))
+                    * exp(-abs(vWorld.x - 2.8 + warp.x * 3.0) * 0.09);
+                float bands = 0.42 + 0.58 * smoothstep(-0.55, 0.84, sin(p.y * 74.0 + warp.y * 6.0 - uTime * 0.86));
+                col += vec3(0.25, 0.137, 0.141) * reflectedSky * bands;
 
                 vec2 lp = vWorld.xz - vec2(0.2, -0.2);
                 float d2 = dot(lp, lp);
@@ -234,6 +257,7 @@ export function createFuyingWorld(c) {
         core.add(pad);
         pads.push({ pad, rot, phase: x * 1.3 + z });
     });
+    const marshLotuses = createMarshLotuses(c, core, WATER_Y, padGeo, padTexture);
 
     const plantUniforms = {
         uTime: { value: 0 },
@@ -516,6 +540,7 @@ export function createFuyingWorld(c) {
     const plants = new THREE.Mesh(plantGeo, plantMat);
     plants.frustumCulled = false;
     core.add(plants);
+    const updateMarshBanks = createMarshBanks(c, core, WATER_Y, waterUniforms.uTime);
 
     const stoneMatA = flat('#05171a');
     const stoneMatB = flat('#08201c');
@@ -535,8 +560,8 @@ export function createFuyingWorld(c) {
     }
 
     const flies = makeFalling({
-        count: lowPower ? 48 : 92, yMin: -1.1, ySpan: 4.6, spreadX: 4.6, centerX: 0.2,
-        zMin: -3.2, zSpan: 5, colors: ['#ffffff', '#d9f5e8', '#bff0ff'], size: 3.4, opacity: 0.85,
+        count: lowPower ? 82 : 182, yMin: -0.7, ySpan: 3.0, spreadX: 14, centerX: 0.2,
+        zMin: -26, zSpan: 20, colors: ['#f4ffba', '#ffeab5', '#cdf3a9'], size: 4.1, opacity: 0.85,
         speedMin: 0.08, speedMax: 0.3, swayX: 0.42, swayZ: 0.22, flicker: 1, fall: -1
     });
     core.add(flies.points);
@@ -547,15 +572,15 @@ export function createFuyingWorld(c) {
     });
     core.add(fliesNear.points);
 
-    const flyCount = lowPower ? 62 : 133;
+    const flyCount = lowPower ? 135 : 310;
     const flyPos = new Float32Array(flyCount * 3);
     const flyBright = new Float32Array(flyCount);
     const flySize = new Float32Array(flyCount);
     const reflPos = new Float32Array(flyCount * 3);
     const reflBright = new Float32Array(flyCount);
     const flyData = [];
-    const perchedLotus = Math.max(4, Math.round(flyCount * 0.14));
-    const perchedGrass = Math.max(4, Math.round(flyCount * 0.12));
+    const perchedLotus = lowPower ? 10 : 18;
+    const perchedGrass = lowPower ? 13 : 28;
     for (let i = 0; i < flyCount; i++) {
         const f = {
             hx: 0, hy: 0, hz: 0,
@@ -575,24 +600,29 @@ export function createFuyingWorld(c) {
             const ci = blade.centers.length - 1 - Math.floor(Math.random() * 3);
             f.perch = { type: 'blade', blade, ci };
         } else {
+            const [bankX, bankZ, bankWidth, bankDepth] = shallows[(i * 7) % shallows.length];
             let x = 0;
             let z = 0;
-            const near = Math.random() < 0.36;
+            const near = i % 5 === 0;
+            const nearBank = i % 5 < 4;
             for (let tries = 0; tries < 12; tries++) {
                 if (near) {
                     const a = Math.random() * TAU;
                     const r = 1.5 + Math.random() * 1.8;
                     x = 0.3 + Math.cos(a) * r;
                     z = 0.2 + Math.sin(a) * r * 0.9;
+                } else if (nearBank) {
+                    x = bankX + (Math.random() - 0.5) * bankWidth * 2.45;
+                    z = bankZ + (Math.random() - 0.5) * bankDepth * 2.25;
                 } else {
-                    x = (Math.random() * 2 - 1) * 9.6;
-                    z = -16.3 + Math.random() * 19.5;
+                    x = (Math.random() * 2 - 1) * 14.5;
+                    z = -26.3 + Math.random() * 32.0;
                 }
                 if (!(Math.abs(x - 0.3) < 1.7 && z > 0.3)) break;
             }
             f.hx = x;
             f.hz = z;
-            f.hy = WATER_Y + 0.16 + Math.pow(Math.random(), 1.45) * 2.45;
+            f.hy = WATER_Y + 0.18 + Math.pow(Math.random(), nearBank ? 2.25 : 1.22) * (nearBank ? 1.95 : 3.3);
         }
         const ddx = f.hx - 0.3;
         const ddz = f.hz - 0.2;
@@ -658,12 +688,17 @@ export function createFuyingWorld(c) {
                     float abdomen = oval(p, vec2(0.0, 0.115), vec2(0.083, 0.108));
                     float plates = 0.72 + 0.28 * smoothstep(-0.5, 0.5, cos(p.y * 108.0));
                     float light = clamp(vBright, 0.0, 1.0);
-                    float haze = exp(-dot(p - vec2(0.0, 0.11), p - vec2(0.0, 0.11)) * 25.0) * light;
+                    vec2 glowOffset = p - vec2(0.0, 0.11);
+                    float glowDistance = dot(glowOffset, glowOffset);
+                    float haze = exp(-glowDistance * 31.0) * light;
+                    float glimmer = exp(-glowDistance * 132.0) * light;
                     vec3 color = vec3(0.30, 0.49, 0.13);
                     color = mix(color, vec3(0.25, 0.33, 0.19), wings * 0.75);
                     color = mix(color, vec3(0.06, 0.088, 0.04), max(shell, head));
-                    color = mix(color, vec3(0.76, 0.92, 0.33) * plates, abdomen * light);
-                    float alpha = max(max(shell, head) * (0.35 + light * 0.52), max(wings * 0.47, haze * 0.42));
+                    vec3 luminous = mix(vec3(0.72, 0.95, 0.32), vec3(1.0, 0.78, 0.27), smoothstep(0.23, 0.88, vSeed));
+                    color = mix(color, luminous * plates, max(abdomen * light, haze * 0.78));
+                    color += vec3(0.43, 0.33, 0.14) * glimmer;
+                    float alpha = max(max(shell, head) * (0.32 + light * 0.46), max(wings * 0.37, haze * 0.58 + glimmer * 0.52));
                     float reflection = oval(c, vec2(0.0), vec2(0.38, 0.19)) * light * 0.62;
                     gl_FragColor = vec4(mix(color, vec3(0.60, 0.84, 0.27), uMirror), mix(alpha, reflection, uMirror));
                     #include <colorspace_fragment>
@@ -713,7 +748,7 @@ export function createFuyingWorld(c) {
     core.add(screenLayer(washTex, { opacity: 0.95, order: 68 }));
 
     const look = {
-        bg: 0x06161a, fog: 0x0a2224, fogDensity: 0.012,
+        bg: 0x151b31, fog: 0x293945, fogDensity: 0.012,
         hemiSky: 0x2f6a60, hemiGround: 0x091618, hemiIntensity: 0.6,
         moonColor: 0xcfeae0, moonIntensity: 0.6,
         fillColor: 0x8fe0d0, fillIntensity: 0.35,
@@ -865,6 +900,8 @@ export function createFuyingWorld(c) {
             blossom.rotation.y = Math.sin(t * 0.3 + i * 1.6) * 0.12;
             blossom.position.y = y + Math.sin(t * 0.45 + i * 1.2) * 0.035;
         });
+        marshLotuses.update(t, leafWobble + openPulse * 0.55);
+        updateMarshBanks(t, leafWobble);
 
         pads.forEach((p, i) => {
             p.pad.rotation.z = p.rot + Math.sin(t * 0.35 + p.phase) * 0.05 + leafWobble * Math.sin(t * 6 + i) * 0.1;
@@ -876,13 +913,13 @@ export function createFuyingWorld(c) {
 
         flies.uniforms.uBoost.value = lerp(flies.uniforms.uBoost.value, 1 + openPulse * 1.4, 0.2);
         fliesNear.uniforms.uBoost.value = flies.uniforms.uBoost.value;
-        flies.uniforms.uOpacity.value = (0.13 + 0.18 * ent) * (1 + openPulse * 0.35);
+        flies.uniforms.uOpacity.value = (0.18 + 0.28 * ent) * (1 + openPulse * 0.35);
         fliesNear.uniforms.uOpacity.value = (0.10 + 0.12 * ent) * (1 + openPulse * 0.5);
     }
 
     return {
         group: g0, look, update, activate, enter, actions: [triggerLotus, triggerWater, triggerLeaf],
-        sky: { zenith: '#0b2426', horizon: '#07161a' },
+        sky: { zenith: '#181831', horizon: '#766267' },
         mist: { flash: 0.8, flashWidth: 0.34, tintMix: 0.5, spark: 1.0 },
         dive: { depth: 1.2, drop: 0.12, side: 0, roll: 0 },
         distWide: 1.0, distNarrow: 1.18, targetWide: 1.45, targetNarrow: 1.58

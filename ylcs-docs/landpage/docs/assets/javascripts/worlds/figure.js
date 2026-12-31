@@ -27,6 +27,22 @@ export function createFigureKit(c) {
         uniform float uBreath;
         uniform vec2 uMotionAnchor;
         uniform vec3 uMotionOffset;
+        #ifdef FIGURE_IDLE_POSE
+            uniform vec4 uIdleHead;
+            uniform vec4 uIdleChest;
+            uniform vec4 uIdleHands;
+            uniform vec4 uIdlePose;
+            #ifdef FIGURE_IDLE_CLOTH
+                uniform vec4 uClothHem;
+                uniform vec4 uClothSleeveA;
+                uniform vec4 uClothSleeveB;
+                uniform float uClothWind;
+            #endif
+
+            float influence(vec2 uv, vec4 region) {
+                return 1.0 - smoothstep(0.22, 1.0, length((uv - region.xy) / region.zw));
+            }
+        #endif
         #ifdef FIGURE_WIND
             uniform vec2 uCanopyPivot;
             uniform vec3 uWindPose;
@@ -57,6 +73,29 @@ export function createFigureKit(c) {
             p.y += (lift * uSway * 0.35 + uPulse * 0.03 * swayW) * swayW;
             p.z += uPulse * 0.06 * swayW + sin(uTime * 0.9 + uSwayPhase) * uBreath * d;
             p += uMotionOffset * (1.0 - smoothstep(0.035, 0.24, distance(uv, uMotionAnchor)));
+            #ifdef FIGURE_IDLE_POSE
+                vec2 neck = (uIdleHead.xy - vec2(0.5, 0.5 + uIdleHead.w * 0.48)) * uSize;
+                vec2 head = p.xy - neck;
+                float angle = uIdlePose.x * influence(uv, uIdleHead);
+                float sn = sin(angle);
+                float cs = cos(angle);
+                p.xy = neck + vec2(cs * head.x - sn * head.y, sn * head.x + cs * head.y);
+                float chest = uIdlePose.y * influence(uv, uIdleChest);
+                p.y += chest;
+                p.z += chest * 0.76;
+                p.xy += uIdlePose.zw * influence(uv, uIdleHands);
+                #ifdef FIGURE_IDLE_CLOTH
+                    float hem = influence(uv, uClothHem);
+                    float sleeveA = influence(uv, uClothSleeveA);
+                    float sleeveB = influence(uv, uClothSleeveB);
+                    float hemWave = sin(uTime * 1.2 - uv.x * 9.0 + uv.y * 3.1) * uClothWind;
+                    float sleeveWave = (sleeveA * sin(uTime * 1.43 - uv.y * 8.0)
+                        + sleeveB * sin(uTime * 1.27 + uv.y * 5.0 + 1.4)) * uClothWind;
+                    p.x += hem * hemWave + sleeveWave * 0.72;
+                    p.y += hem * hemWave * 0.19 + sleeveWave * 0.15;
+                    p.z += hem * hemWave * 0.65 + sleeveWave * 0.54;
+                #endif
+            #endif
             #ifdef FIGURE_WIND
                 float cloth = smoothstep(0.08, 0.21, uv.y) * (1.0 - smoothstep(0.52, 0.70, uv.y));
                 float edge = smoothstep(0.10, 0.44, abs(uv.x - 0.5));
@@ -107,6 +146,7 @@ export function createFigureKit(c) {
             uniform vec2 uHandAngles;
             uniform vec2 uSize;
             uniform float uGesture;
+            uniform float uIdleWrist;
 
             vec2 handSource(vec2 dest, vec2 pivot, float angle) {
                 vec2 p = (dest - pivot) * uSize;
@@ -140,15 +180,23 @@ export function createFigureKit(c) {
         void main() {
             vec4 c = texture2D(uMap, vUv);
             #ifdef FIGURE_GESTURE
-                if (uGesture > 0.0 && vUv.x > 0.43 && vUv.x < 0.71 && vUv.y > 0.56 && vUv.y < 0.80) {
+                float gesture = max(uGesture, uIdleWrist);
+                if (gesture > 0.0 && vUv.x > 0.43 && vUv.x < 0.71 && vUv.y > 0.56 && vUv.y < 0.80) {
                     vec4 garment = texture2D(uGarment, vUv);
                     garment.rgb *= garment.a;
-                    vec2 farHand = handSource(vUv, uHandPivots.zw, uHandAngles.y * uGesture);
+                    vec2 farHand = handSource(vUv, uHandPivots.zw, uHandAngles.y * gesture);
                     vec2 nearDest = vUv;
-                    nearDest.y -= 0.015 * uGesture * smoothstep(uHandPivots.y, uHandPivots.y + 0.1, vUv.y);
-                    vec2 nearHand = handSource(nearDest, uHandPivots.xy, uHandAngles.x * uGesture);
+                    nearDest.y -= 0.015 * gesture * smoothstep(uHandPivots.y, uHandPivots.y + 0.1, vUv.y);
+                    vec2 nearHand = handSource(nearDest, uHandPivots.xy, uHandAngles.x * gesture);
                     vec4 pose = handOver(handOver(garment, farHand, 1.0), nearHand, 0.0);
-                    vec4 blended = mix(vec4(c.rgb * c.a, c.a), pose, smoothstep(0.0, 0.14, uGesture));
+                    float blend = smoothstep(0.0, 0.14, gesture);
+                    if (uIdleWrist > 0.0 && uGesture < 0.14) {
+                        vec2 palms = texture2D(uHandMask, vUv).rg;
+                        float moved = max(texture2D(uHandMask, nearHand).r, texture2D(uHandMask, farHand).g);
+                        float handRegion = smoothstep(0.0, 0.35, max(max(palms.r, palms.g), moved));
+                        blend *= mix(handRegion, 1.0, smoothstep(0.0, 0.14, uGesture));
+                    }
+                    vec4 blended = mix(vec4(c.rgb * c.a, c.a), pose, blend);
                     c = vec4(blended.rgb / max(blended.a, 0.001), blended.a);
                 }
             #endif
@@ -225,6 +273,8 @@ export function createFigureKit(c) {
             if (height == null) height = h;
             const geo = new THREE.PlaneGeometry(w, h, segments, Math.max(8, Math.round(segments / aspect)));
             const gesture = layer.gesture;
+            const idle = layer.idleMotion;
+            const cloth = idle?.cloth;
             const material = new THREE.ShaderMaterial({
                 transparent: true,
                 depthWrite: false,
@@ -232,6 +282,8 @@ export function createFigureKit(c) {
                 defines: {
                     ...(layer.canopyPivot && { FIGURE_WIND: 1 }),
                     ...(gesture && { FIGURE_GESTURE: 1 }),
+                    ...(idle && { FIGURE_IDLE_POSE: 1 }),
+                    ...(cloth && { FIGURE_IDLE_CLOTH: 1 }),
                     ...(layer.waterline && { FIGURE_WATERLINE: 1 }),
                     ...(layer.sceneLight && { FIGURE_SCENE_LIGHT: 1 })
                 },
@@ -243,11 +295,23 @@ export function createFigureKit(c) {
                     uTime: { value: 0 },
                     uSway: { value: layer.sway ?? sway },
                     uSwayFreq: { value: layer.swayFreq ?? swayFreq },
-                    uSwayPhase: { value: index * 1.7 },
+                    uSwayPhase: { value: layer.swayPhase ?? index * 1.7 },
                     uPulse: { value: 0 },
                     uBreath: { value: layer.breath ?? breath },
                     uMotionAnchor: { value: new THREE.Vector2(...(layer.motionAnchor ?? [0.5, 0.5])) },
                     uMotionOffset: { value: new THREE.Vector3() },
+                    ...(idle && {
+                        uIdleHead: { value: new THREE.Vector4(...idle.head) },
+                        uIdleChest: { value: idle.chest ? new THREE.Vector4(...idle.chest) : new THREE.Vector4(0, 0, 1, 1) },
+                        uIdleHands: { value: idle.hands ? new THREE.Vector4(...idle.hands) : new THREE.Vector4(0, 0, 1, 1) },
+                        uIdlePose: { value: new THREE.Vector4() }
+                    }),
+                    ...(cloth && {
+                        uClothHem: { value: new THREE.Vector4(...cloth.hem) },
+                        uClothSleeveA: { value: new THREE.Vector4(...cloth.sleeves[0]) },
+                        uClothSleeveB: { value: new THREE.Vector4(...cloth.sleeves[1]) },
+                        uClothWind: { value: 0 }
+                    }),
                     ...(layer.canopyPivot && {
                         uCanopyPivot: { value: new THREE.Vector2(...layer.canopyPivot) },
                         uWindPose: { value: new THREE.Vector3() }
@@ -271,7 +335,8 @@ export function createFigureKit(c) {
                         uHandMask: { value: texture(gesture.mask, false) },
                         uHandPivots: { value: new THREE.Vector4(...gesture.pivots) },
                         uHandAngles: { value: new THREE.Vector2(...gesture.angles) },
-                        uGesture: { value: 0 }
+                        uGesture: { value: 0 },
+                        uIdleWrist: { value: 0 }
                     })
                 },
                 vertexShader,
@@ -315,7 +380,14 @@ export function createFigureKit(c) {
             impulse(v = 1) { pulse = Math.max(pulse, v); },
             moveLayer(index, x, y, z) { materials[index].uniforms.uMotionOffset.value.set(x, y, z); },
             setWindPose(index, cloth, canopy, crouch) { materials[index].uniforms.uWindPose.value.set(cloth, canopy, crouch); },
-            setGesture(index, progress) { materials[index].uniforms.uGesture.value = progress; },
+            setGesture(index, progress, idleWrist = 0) {
+                materials[index].uniforms.uGesture.value = progress;
+                materials[index].uniforms.uIdleWrist.value = idleWrist;
+            },
+            setIdlePose(index, headTilt, breathLift, handX, handY) {
+                materials[index].uniforms.uIdlePose.value.set(headTilt, breathLift, handX, handY);
+            },
+            setClothWind(index, strength) { materials[index].uniforms.uClothWind.value = strength; },
             setSceneLight(index, position, power) {
                 const { uSceneLightPosition, uSceneLightPower } = materials[index].uniforms;
                 uSceneLightPosition.value.copy(position);

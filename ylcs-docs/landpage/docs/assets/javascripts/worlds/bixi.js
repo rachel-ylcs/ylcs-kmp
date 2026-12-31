@@ -14,10 +14,38 @@ export function createBixiWorld(c) {
     });
     g0.add(backdrop.mesh);
 
-    const snowBankTexture = new THREE.TextureLoader().load(basePath + 'bixi-snow-bank.webp');
+    const snowBankTexture = new THREE.TextureLoader().load(basePath + 'bixi-snow-bank.webp', () => {
+        snowBank.visible = true;
+    });
     snowBankTexture.colorSpace = THREE.SRGBColorSpace;
-    snowBankTexture.anisotropy = 4;
-    add(new THREE.Mesh(new THREE.PlaneGeometry(24, 16), flat('#dfe8fa', { map: snowBankTexture })), core, 0.5, 0.1, -6.2);
+    const snowBank = screenLayer(snowBankTexture, { order: -9 });
+    snowBank.visible = false;
+    snowBank.material.transparent = false;
+    snowBank.material.uniforms.uTint = { value: new THREE.Color('#dfe8fa') };
+    snowBank.material.fragmentShader = `
+        uniform sampler2D uMap;
+        uniform vec3 uTint;
+        varying vec2 vUv;
+        void main() {
+            gl_FragColor = vec4(texture2D(uMap, vUv).rgb * uTint, 1.0);
+            #include <colorspace_fragment>
+        }
+    `;
+    g0.add(snowBank);
+    const viewSize = new THREE.Vector2();
+    let snowBankAspect = 0;
+
+    function place(_camera, renderer) {
+        if (!snowBank.visible) return;
+        renderer.getSize(viewSize);
+        const aspect = viewSize.x / Math.max(1, viewSize.y);
+        if (aspect === snowBankAspect) return;
+        snowBankAspect = aspect;
+        const imageAspect = snowBankTexture.image.width / snowBankTexture.image.height;
+        const width = Math.min(1, aspect / imageAspect);
+        const height = Math.min(1, imageAspect / aspect);
+        snowBank.material.uniforms.uFrame.value.set(width, height, (1 - width) * 0.56, (1 - height) * 0.53);
+    }
 
     const iceUniforms = {
         uTime: { value: 0 },
@@ -370,7 +398,13 @@ export function createBixiWorld(c) {
     const leftP = group(core, -1.43, -1.27, 1.38);
     leftP.rotation.y = 0.07;
     const leftFig = kit.figure({
-        layers: [{ color: 'bixi-tea-left.webp', depth: 'bixi-tea-left-depth.webp', amp: 0.24, aspect: 1.5 }],
+        layers: [{
+            color: 'bixi-tea-left.webp', depth: 'bixi-tea-left-depth.webp', amp: 0.24, aspect: 1.5,
+            idleMotion: {
+                head: [0.492, 0.81, 0.148, 0.216], chest: [0.467, 0.62, 0.245, 0.25], hands: [0.610, 0.735, 0.156, 0.274],
+                cloth: { hem: [0.267, 0.134, 0.256, 0.117], sleeves: [[0.305, 0.404, 0.104, 0.229], [0.685, 0.488, 0.081, 0.151]] }
+            }
+        }],
         width: 2.65, sway: 0.014, swayFreq: 0.6, breath: 0.008,
         lightDir: [0.3, 0.5, 0.8], lightColor: '#fff0db', lightIntensity: 0.61, ambient: 0.91,
         rim: '#e8f4ff', rimAmt: 0.16, order: 20
@@ -381,7 +415,13 @@ export function createBixiWorld(c) {
     const rightP = group(core, 1.46, -1.27, 1.37);
     rightP.rotation.y = -0.08;
     const rightFig = kit.figure({
-        layers: [{ color: 'bixi-tea-right.webp', depth: 'bixi-tea-right-depth.webp', amp: 0.24, aspect: 1.5 }],
+        layers: [{
+            color: 'bixi-tea-right.webp', depth: 'bixi-tea-right-depth.webp', amp: 0.24, aspect: 1.5,
+            idleMotion: {
+                head: [0.533, 0.785, 0.172, 0.215], chest: [0.553, 0.56, 0.233, 0.25], hands: [0.390, 0.563, 0.147, 0.254],
+                cloth: { hem: [0.752, 0.113, 0.223, 0.122], sleeves: [[0.389, 0.351, 0.079, 0.136], [0.678, 0.389, 0.124, 0.191]] }
+            }
+        }],
         width: 2.68, sway: 0.013, swayFreq: 0.55, breath: 0.007,
         lightDir: [-0.3, 0.5, 0.8], lightColor: '#fff0db', lightIntensity: 0.61, ambient: 0.91,
         rim: '#e8f4ff', rimAmt: 0.16, order: 20
@@ -456,6 +496,16 @@ export function createBixiWorld(c) {
         backdrop.uniforms.uTime.value = t;
         iceUniforms.uTime.value = t;
         snow.uniforms.uTime.value = t;
+        const leftSip = Math.pow(0.5 + 0.5 * Math.sin(t * 0.76 + 0.4), 5);
+        const rightLift = Math.pow(0.5 + 0.5 * Math.sin(t * 0.69 + 3.2), 4);
+        const leftBreath = Math.sin(t * 1.72 + 0.62) * 0.027;
+        const rightBreath = Math.sin(t * 1.52 + 2.15) * 0.024;
+        leftFig.setIdlePose(0, -leftSip * 0.068 + Math.sin(t * 0.91) * 0.018, leftBreath, -leftSip * 0.035, leftSip * 0.052 + leftBreath * 0.25);
+        rightFig.setIdlePose(0, rightLift * 0.079 + Math.sin(t * 0.84 + 0.75) * 0.028, rightBreath, rightLift * 0.039, rightLift * 0.099 + rightBreath * 0.25);
+        leftFig.setClothWind(0, 0.033 + 0.017 * Math.sin(t * 0.43 + 0.56));
+        rightFig.setClothWind(0, 0.034 + 0.018 * Math.sin(t * 0.38 + 2.3));
+        leftP.rotation.z = -leftSip * 0.021;
+        rightP.rotation.z = rightLift * 0.018;
         leftFig.update(dt, t);
         rightFig.update(dt, t);
         lampPulse *= Math.exp(-dt * 2.2);
@@ -491,7 +541,7 @@ export function createBixiWorld(c) {
     }
 
     return {
-        group: g0, look, update, activate, enter, actions: [triggerLamp, triggerCup, triggerWater, triggerBamboo],
+        group: g0, look, update, activate, enter, place, actions: [triggerLamp, triggerCup, triggerWater, triggerBamboo],
         sky: { zenith: '#8fb6d6', horizon: '#e9f4fb' },
         mist: { flash: 0.95, flashWidth: 0.26, tintMix: 0.35, spark: 1.1 },
         dive: { depth: 1.0, drop: 0.05, side: 0, roll: 0 },
