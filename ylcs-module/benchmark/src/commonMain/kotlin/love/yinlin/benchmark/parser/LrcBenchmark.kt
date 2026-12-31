@@ -4,8 +4,6 @@ import kotlinx.benchmark.*
 import love.yinlin.foundation.parser.lrc.Lrc
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class LrcBenchmark {
     companion {
         val SOURCE: String = buildString {

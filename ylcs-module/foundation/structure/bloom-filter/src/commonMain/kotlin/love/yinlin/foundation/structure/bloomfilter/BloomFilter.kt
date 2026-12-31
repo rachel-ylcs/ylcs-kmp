@@ -13,7 +13,7 @@ import kotlin.math.roundToInt
  * Exceeding [expectedInsertions] increases the false-positive rate. Instances are not thread-safe.
  */
 class BloomFilter(val expectedInsertions: Int, val falsePositiveProbability: Double = 0.01) {
-    private val words: LongArray
+    private val words: IntArray
     private val mask: Int
     private val mixEachProbe: Boolean
     val hashCount: Int
@@ -36,31 +36,34 @@ class BloomFilter(val expectedInsertions: Int, val falsePositiveProbability: Dou
         mask = bitSize - 1
         // A pair of indexes offers too few distinct probe sequences for some small, precise filters.
         mixEachProbe = bitSize.toDouble() * bitSize * falsePositiveProbability < 128.0
-        words = LongArray(bitSize ushr 6)
+        words = IntArray(bitSize ushr 5)
     }
 
     /** Returns true when at least one bit changed. */
     fun add(key: Long): Boolean {
-        var changed = false
+        val words = words
+        var changed = 0
         forEachProbe(key) { index ->
-            val word = index ushr 6
+            val word = index ushr 5
+            val bit = 1 shl (index and 31)
             val previous = words[word]
-            val updated = previous or (1L shl (index and 63))
+            val updated = previous or bit
             words[word] = updated
-            changed = changed or (previous != updated)
+            changed = changed or (previous xor updated)
         }
-        return changed
+        return changed != 0
     }
 
     fun mightContain(key: Long): Boolean {
+        val words = words
         forEachProbe(key) { index ->
-            if ((words[index ushr 6] and (1L shl (index and 63))) == 0L) return false
+            if ((words[index ushr 5] and (1 shl (index and 31))) == 0) return false
         }
         return true
     }
 
     fun clear() {
-        words.fill(0L)
+        words.fill(0)
     }
 
     private inline fun forEachProbe(key: Long, action: (Int) -> Unit) {

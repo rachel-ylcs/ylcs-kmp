@@ -6,8 +6,6 @@ import love.yinlin.foundation.text.fts.SearchMode
 import love.yinlin.foundation.text.fts.SearchTokenizer
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class FullTextSearchBenchmark {
     @Param("1000", "5000")
     var documents: Int = 1000

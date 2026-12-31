@@ -6,8 +6,6 @@ import love.yinlin.time.toLocalDateTime
 import love.yinlin.time.toLong
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class DateBenchmark {
     companion {
         const val DATE_TIME_SOURCE = "2026-12-13 21:14:57"

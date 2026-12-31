@@ -2,7 +2,7 @@ package love.yinlin.cs.user
 
 import love.yinlin.cs.UnauthorizedException
 import love.yinlin.cs.redis.RedisClient
-import love.yinlin.foundation.cryptography.AES
+import love.yinlin.foundation.cryptography.aes.AES
 import kotlin.io.encoding.Base64
 import kotlin.time.Duration.Companion.days
 

@@ -6,9 +6,9 @@ import kotlinx.io.Sink
 import kotlinx.io.Source
 import kotlinx.io.buffered
 import love.yinlin.foundation.archive.*
-import love.yinlin.foundation.compression.Deflate
+import love.yinlin.foundation.compression.deflate.Deflate
 import love.yinlin.io.ByteArrayIO
-import love.yinlin.foundation.checksum.CRC32
+import love.yinlin.foundation.checksum.crc32.CRC32
 
 internal class ZipWriter(private val output: Sink) : ArchiveWriter {
     private class Record(

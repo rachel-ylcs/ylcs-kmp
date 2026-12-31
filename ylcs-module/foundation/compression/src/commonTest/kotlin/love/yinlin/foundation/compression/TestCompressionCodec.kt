@@ -1,8 +1,17 @@
 package love.yinlin.foundation.compression
 
-import love.yinlin.encoding.convert
 import kotlin.random.Random
 import kotlin.test.*
+import love.yinlin.encoding.convert
+import love.yinlin.foundation.compression.brotli.Brotli
+import love.yinlin.foundation.compression.deflate.Deflate
+import love.yinlin.foundation.compression.gzip.Gzip
+import love.yinlin.foundation.compression.lz4.LZ4
+import love.yinlin.foundation.compression.rle.RLE
+import love.yinlin.foundation.compression.snappy.Snappy
+import love.yinlin.foundation.compression.xz.XZ
+import love.yinlin.foundation.compression.zlib.Zlib
+import love.yinlin.foundation.compression.zstandard.Zstandard
 
 class TestCompressionCodec {
     @Test

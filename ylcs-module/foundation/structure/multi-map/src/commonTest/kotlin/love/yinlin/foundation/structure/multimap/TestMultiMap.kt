@@ -52,4 +52,20 @@ class TestMultiMap {
         assertTrue(map[1].isEmpty())
         assertEquals(0, map.size)
     }
+
+    @Test
+    fun nullableSingletonsPromoteAndKeepIndependentSnapshots() {
+        val map = MultiMap<Int, String?>()
+        assertTrue(map.put(1, null))
+        val singleton = map[1]
+        assertTrue(map.put(1, "value"))
+        assertFalse(map.put(1, null))
+        assertTrue(map.remove(1, null))
+        assertEquals<Set<String?>>([null], singleton)
+        assertEquals<Set<String?>>(["value"], map.removeAll(1))
+        assertTrue(map.put(1, null))
+        assertTrue(map.contains(1, null))
+        assertEquals<Set<String?>>([null], map.removeAll(1))
+        assertTrue(map.isEmpty)
+    }
 }

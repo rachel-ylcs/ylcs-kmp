@@ -9,8 +9,6 @@ import love.yinlin.compose.ui.widget.DataTableState
 import kotlin.random.Random
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class DataTableSortBenchmark {
     @Param("128", "4096")
     var rowCount: Int = 128

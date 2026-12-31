@@ -5,8 +5,6 @@ import love.yinlin.foundation.parser.yaml.Yaml
 import love.yinlin.foundation.parser.yaml.YamlObject
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class YamlBenchmark {
     companion {
         val SOURCE: String = buildString {

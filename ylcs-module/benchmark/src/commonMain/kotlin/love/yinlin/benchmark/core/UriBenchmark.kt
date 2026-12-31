@@ -5,8 +5,6 @@ import love.yinlin.uri.Scheme
 import love.yinlin.uri.Uri
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class UriBenchmark {
     companion {
         const val HOST = "example.com"

@@ -10,8 +10,6 @@ import love.yinlin.serialization.parseJsonValue
 import love.yinlin.serialization.toJsonString
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class JsonBenchmark {
     @Param("32", "256")
     var records: Int = 32

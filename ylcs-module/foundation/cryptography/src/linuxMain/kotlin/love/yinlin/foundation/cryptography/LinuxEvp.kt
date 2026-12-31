@@ -4,6 +4,8 @@ package love.yinlin.foundation.cryptography
 
 import kotlinx.cinterop.*
 import love.yinlin.exception.throwClean
+import love.yinlin.foundation.cryptography.aes.AesBlocks
+import love.yinlin.foundation.cryptography.xchacha20.ChaCha20Transform
 import platform.posix.RTLD_LOCAL
 import platform.posix.RTLD_NOW
 import platform.posix.dlclose

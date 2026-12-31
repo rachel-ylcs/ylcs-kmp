@@ -51,4 +51,36 @@ class TestBitSet {
         left.and(left)
         assertEquals(2L, left.cardinality)
     }
+
+    @Test
+    fun preservesBitIndexesAcross32And64BitBoundaries() {
+        val bits = BitSet(32)
+        val indexes: IntArray = [30, 31, 32, 33, 62, 63, 64, 65]
+        for (index in indexes) assertTrue(bits.set(index))
+        for (index in indexes) assertEquals(index, bits.nextSetBit(index))
+        assertTrue(bits.clear(31))
+        assertTrue(bits.clear(63))
+        assertEquals(32, bits.nextSetBit(31))
+        assertEquals(64, bits.nextSetBit(63))
+        bits.xor(bits)
+        assertEquals(-1, bits.nextSetBit(0))
+        assertTrue(bits.set(63))
+        assertEquals(1L, bits.cardinality)
+    }
+
+    @Test
+    fun intersectionClearsUnusedWordsBeforeTheyBecomeVisibleAgain() {
+        val bits = BitSet(256)
+        bits.set(3)
+        bits.set(73)
+        bits.set(190)
+        val mask = BitSet().apply { set(3) }
+        bits.and(mask)
+        assertEquals(1L, bits.cardinality)
+        assertTrue(bits.set(191))
+        assertEquals(191, bits.nextSetBit(4))
+        assertEquals(2L, bits.cardinality)
+        assertFalse(73 in bits)
+        assertFalse(190 in bits)
+    }
 }

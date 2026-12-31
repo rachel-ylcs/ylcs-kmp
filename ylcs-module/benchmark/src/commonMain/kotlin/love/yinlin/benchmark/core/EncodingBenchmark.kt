@@ -5,8 +5,6 @@ import love.yinlin.encoding.Encoding
 import love.yinlin.encoding.convert
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class EncodingBenchmark {
     @Param("UTF8", "GBK", "UTF16LE", "UTF32BE")
     var encodingName: String = "UTF8"

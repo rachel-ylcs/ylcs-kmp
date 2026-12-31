@@ -4,15 +4,13 @@ import kotlinx.benchmark.*
 import kotlinx.io.Buffer
 import kotlinx.io.readByteArray
 import love.yinlin.encoding.convert
-import love.yinlin.foundation.cryptography.AES
+import love.yinlin.foundation.cryptography.aes.AES
 import love.yinlin.foundation.cryptography.Cipher
 import love.yinlin.foundation.cryptography.IncrementalCipher
-import love.yinlin.foundation.cryptography.RC4
-import love.yinlin.foundation.cryptography.XChaCha20
+import love.yinlin.foundation.cryptography.rc4.RC4
+import love.yinlin.foundation.cryptography.xchacha20.XChaCha20
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class CipherBenchmark {
     @Param("AES", "RC4", "XChaCha20")
     var cipherName: String = "AES"

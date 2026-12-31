@@ -5,6 +5,11 @@ import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import love.yinlin.encoding.convert
+import love.yinlin.foundation.digest.md5.MD5
+import love.yinlin.foundation.digest.rachel.RachelDigest
+import love.yinlin.foundation.digest.sha2.SHA2
+import love.yinlin.foundation.digest.sha3.SHA3
+import love.yinlin.foundation.digest.sm3.SM3
 
 class TestIncrementalDigest {
     private fun <D> digestCase(digest: D): Pair<ByteDigest, IncrementalDigest<ByteArray, ByteArray>> where D : ByteDigest, D : IncrementalDigest<ByteArray, ByteArray> = digest to digest

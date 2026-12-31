@@ -49,7 +49,6 @@ class DependencyGraph<K : Any, V>(
         var edgeCount = 0
         val seenFrom = IntArray(nodeCount) { -1 }
         val reverseDegrees = IntArray(nodeCount)
-        val incoming = IntArray(nodeCount)
         for (node in 0 ..< nodeCount) {
             for (dependency in dependenciesProvider(values[node])) {
                 val target = indexes[dependency] ?: throw DependencyAnalyzer.UnknownDependencyError(keys[node].toString(), dependency.toString())
@@ -59,15 +58,20 @@ class DependencyGraph<K : Any, V>(
                 edges[edgeCount++] = target
                 reverseDegrees[target]++
             }
-            val start = dependencyOffsets[node]
             dependencyOffsets[node + 1] = edgeCount
-            incoming[node] = edgeCount - start
         }
         dependencies = if (edgeCount == edges.size) edges else edges.copyOf(edgeCount)
 
         dependentOffsets = IntArray(nodeCount + 1)
-        for (node in 0 ..< nodeCount) dependentOffsets[node + 1] = dependentOffsets[node] + reverseDegrees[node]
-        val nextDependent = dependentOffsets.copyOf(nodeCount)
+        // Reuse the scratch arrays as reverse-edge cursors and pending dependency counts.
+        val nextDependent = reverseDegrees
+        val incoming = seenFrom
+        for (node in 0 ..< nodeCount) {
+            val offset = dependentOffsets[node]
+            dependentOffsets[node + 1] = offset + nextDependent[node]
+            nextDependent[node] = offset
+            incoming[node] = dependencyOffsets[node + 1] - dependencyOffsets[node]
+        }
         dependents = IntArray(edgeCount)
         for (node in 0 ..< nodeCount) {
             for (edge in dependencyOffsets[node] ..< dependencyOffsets[node + 1]) {
@@ -95,16 +99,18 @@ class DependencyGraph<K : Any, V>(
     }
 
     val dependenciesMap: Map<K, List<K>> by lazy {
-        keys.associateWith { directDependencies(it) }
+        val result = LinkedHashMap<K, List<K>>(size + size / 3 + 1)
+        for (node in keys.indices) result[keys[node]] = adjacent(node, dependencyOffsets, dependencies)
+        result
     }
 
     operator fun contains(key: K): Boolean = key in indexes
 
     operator fun get(key: K): V? = indexes[key]?.let { values[it] }
 
-    fun directDependencies(key: K): List<K> = adjacent(key, dependencyOffsets, dependencies)
+    fun directDependencies(key: K): List<K> = adjacent(indexes[key] ?: -1, dependencyOffsets, dependencies)
 
-    fun directDependents(key: K): List<K> = adjacent(key, dependentOffsets, dependents)
+    fun directDependents(key: K): List<K> = adjacent(indexes[key] ?: -1, dependentOffsets, dependents)
 
     /** Returns reachable prerequisites once each, in breadth-first discovery order. */
     fun transitiveDependencies(key: K): List<K> = reachable(key, dependencyOffsets, dependencies)
@@ -112,8 +118,8 @@ class DependencyGraph<K : Any, V>(
     /** Returns all nodes affected by [key], in breadth-first discovery order. */
     fun transitiveDependents(key: K): List<K> = reachable(key, dependentOffsets, dependents)
 
-    private fun adjacent(key: K, offsets: IntArray, edges: IntArray): List<K> {
-        val node = indexes[key] ?: return []
+    private fun adjacent(node: Int, offsets: IntArray, edges: IntArray): List<K> {
+        if (node < 0) return []
         val first = offsets[node]
         val count = offsets[node + 1] - first
         if (count == 0) return []
@@ -129,13 +135,35 @@ class DependencyGraph<K : Any, V>(
 
     private fun reachable(key: K, offsets: IntArray, edges: IntArray): List<K> {
         val start = indexes[key] ?: return []
-        if (offsets[start] == offsets[start + 1]) return []
+        val first = offsets[start]
+        val end = offsets[start + 1]
+        if (first == end) return []
+        if (end == first + 1) {
+            val target = edges[first]
+            if (offsets[target] == offsets[target + 1]) return [keys[target]]
+        }
+        // Follow the unbranched prefix before allocating breadth-first traversal state.
+        // In a DAG, descendants of the branch cannot reach any node in this prefix.
+        var branch = start
+        var prefixLength = 0
+        while (offsets[branch + 1] == offsets[branch] + 1) {
+            branch = edges[offsets[branch]]
+            prefixLength++
+        }
+        if (offsets[branch] == offsets[branch + 1]) {
+            var node = start
+            return List(prefixLength) {
+                node = edges[offsets[node]]
+                keys[node]
+            }
+        }
+
         val seen = BooleanArray(size)
         val queue = IntArray(size)
         var head = 0
         var tail = 1
-        seen[start] = true
-        queue[0] = start
+        seen[branch] = true
+        queue[0] = branch
         while (head < tail) {
             val node = queue[head++]
             for (edge in offsets[node] ..< offsets[node + 1]) {
@@ -146,6 +174,15 @@ class DependencyGraph<K : Any, V>(
                 }
             }
         }
-        return List(tail - 1) { keys[queue[it + 1]] }
+        if (prefixLength == 0) return List(tail - 1) { keys[queue[it + 1]] }
+
+        val result = ArrayList<K>(prefixLength + tail - 1)
+        var node = start
+        repeat(prefixLength) {
+            node = edges[offsets[node]]
+            result.add(keys[node])
+        }
+        for (index in 1 ..< tail) result.add(keys[queue[index]])
+        return result
     }
 }

@@ -49,4 +49,17 @@ class TestBloomFilter {
         assertFailsWith<IllegalArgumentException> { BloomFilter(1, 1.0) }
         assertFailsWith<IllegalArgumentException> { BloomFilter(Int.MAX_VALUE, 0.01) }
     }
+
+    @Test
+    fun oneProbeHandlesSignBitsAndDoesNotChangeExistingEntries() {
+        val filter = BloomFilter(4096, 0.9)
+        assertEquals(1, filter.hashCount)
+        for (key in -1024L ..< 1024L) {
+            filter.add(key)
+            assertFalse(filter.add(key))
+        }
+        for (key in -1024L ..< 1024L) assertTrue(filter.mightContain(key))
+        filter.clear()
+        for (key in -1024L ..< 1024L) assertFalse(filter.mightContain(key))
+    }
 }

@@ -3,6 +3,7 @@ package love.yinlin.benchmark
 import kotlinx.benchmark.gradle.BenchmarkConfiguration
 import kotlinx.benchmark.gradle.BenchmarksExtension
 import org.gradle.api.Project
+import org.gradle.api.file.Directory
 import org.gradle.kotlin.dsl.getByType
 import org.jetbrains.kotlin.compose.compiler.gradle.ComposeCompilerGradlePluginExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
@@ -48,6 +49,11 @@ open class BenchmarkSuiteExtension internal constructor(private val project: Pro
     fun profile(block: BenchmarkConfiguration.() -> Unit) = configure("main", block)
 
     fun smoke(block: BenchmarkConfiguration.() -> Unit) = configure("smoke", block)
+
+    fun desktopResources(directory: Directory) {
+        val kotlin = project.extensions.getByType<KotlinMultiplatformExtension>()
+        kotlin.sourceSets.getByName("desktopMain").resources.srcDir(directory)
+    }
 
     private fun configure(name: String, block: BenchmarkConfiguration.() -> Unit) {
         val configurations = project.extensions.getByType<BenchmarksExtension>().configurations

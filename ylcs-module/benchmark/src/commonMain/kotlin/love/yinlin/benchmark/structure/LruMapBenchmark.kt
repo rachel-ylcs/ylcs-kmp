@@ -4,8 +4,6 @@ import kotlinx.benchmark.*
 import love.yinlin.foundation.structure.lrumap.LruMap
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class LruMapBenchmark {
     @Param("256", "4096")
     var capacity: Int = 256

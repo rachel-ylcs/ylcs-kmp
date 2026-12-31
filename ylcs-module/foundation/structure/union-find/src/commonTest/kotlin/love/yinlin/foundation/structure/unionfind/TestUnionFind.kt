@@ -81,4 +81,20 @@ class TestUnionFind {
         assertFailsWith<IndexOutOfBoundsException> { set.connected(3, 0) }
         assertFailsWith<IndexOutOfBoundsException> { set.componentSize(-1) }
     }
+
+    @Test
+    fun mergesBalancedGroupsAndPreservesRootSelection() {
+        val set = UnionFind(32)
+        var step = 1
+        while (step < set.size) {
+            for (index in 0 ..< set.size step step * 2) assertTrue(set.union(index + step, index))
+            step *= 2
+        }
+        for (index in 0 ..< set.size) {
+            assertEquals(31, set.find(index))
+            assertEquals(32, set.componentSize(index))
+        }
+        assertEquals(1, set.componentCount)
+        assertFalse(set.union(0, 31))
+    }
 }

@@ -2,7 +2,7 @@ package love.yinlin.foundation.archive
 
 import kotlinx.io.readByteArray
 import love.yinlin.foundation.archive.tar.Tar
-import love.yinlin.foundation.compression.Gzip
+import love.yinlin.foundation.compression.gzip.Gzip
 import kotlin.io.encoding.Base64
 import kotlin.test.*
 import kotlin.time.Instant

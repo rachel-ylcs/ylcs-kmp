@@ -1,12 +1,16 @@
 package love.yinlin.foundation.cryptography
 
-import kotlinx.io.Buffer
-import kotlinx.io.readByteArray
-import love.yinlin.io.IncrementalSession
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlinx.io.Buffer
+import kotlinx.io.readByteArray
+import love.yinlin.foundation.cryptography.aes.AES
+import love.yinlin.foundation.cryptography.aes.KotlinAes
+import love.yinlin.foundation.cryptography.rc4.RC4
+import love.yinlin.foundation.cryptography.xchacha20.XChaCha20
+import love.yinlin.io.IncrementalSession
 
 class TestIncrementalCipher {
     private fun transform(session: IncrementalSession<ByteArray, Unit>, data: ByteArray, chunkSize: Int) {

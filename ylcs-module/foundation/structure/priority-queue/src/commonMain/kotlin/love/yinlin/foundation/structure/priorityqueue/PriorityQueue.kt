@@ -22,20 +22,18 @@ class PriorityQueue<T>(
     val isNotEmpty: Boolean get() = entries.isNotEmpty()
 
     fun enqueue(value: T) {
-        entries += Entry(value, nextSequence++)
-        siftUp(entries.lastIndex)
+        val entry = Entry(value, nextSequence++)
+        entries.add(entry)
+        siftUp(entries.lastIndex, entry)
     }
 
-    fun peek(): T? = entries.firstOrNull()?.value
+    fun peek(): T? = if (entries.isEmpty()) null else entries[0].value
 
     fun dequeue(): T? {
         if (entries.isEmpty()) return null
         val top = entries[0].value
         val last = entries.removeAt(entries.lastIndex)
-        if (entries.isNotEmpty()) {
-            entries[0] = last
-            siftDown(0)
-        }
+        if (entries.isNotEmpty()) siftDown(0, last)
         return top
     }
 
@@ -49,56 +47,64 @@ class PriorityQueue<T>(
         return if (comparison != 0) comparison < 0 else left.sequence < right.sequence
     }
 
-    private fun swap(first: Int, second: Int) {
-        val temporary = entries[first]
-        entries[first] = entries[second]
-        entries[second] = temporary
-    }
-
-    private fun siftUp(start: Int) {
+    private fun siftUp(start: Int, entry: Entry<T>) {
         var index = start
-        while (index > 0) {
-            val parent = (index - 1) / 2
-            if (!higherPriority(entries[index], entries[parent])) break
-            swap(index, parent)
-            index = parent
+        try {
+            while (index > 0) {
+                val parent = (index - 1) ushr 1
+                val parentEntry = entries[parent]
+                if (!higherPriority(entry, parentEntry)) break
+                entries[index] = parentEntry
+                index = parent
+            }
+        }
+        finally {
+            entries[index] = entry
         }
     }
 
-    private fun siftDown(start: Int) {
+    private fun siftDown(start: Int, entry: Entry<T>) {
         var index = start
         val size = entries.size
-        while (true) {
-            val left = index * 2 + 1
-            if (left >= size) break
-            val right = left + 1
-            var candidate = left
-            if (right < size && higherPriority(entries[right], entries[left])) candidate = right
-            if (!higherPriority(entries[candidate], entries[index])) break
-            swap(index, candidate)
-            index = candidate
+        val firstLeaf = size ushr 1
+        try {
+            while (index < firstLeaf) {
+                var child = index * 2 + 1
+                var childEntry = entries[child]
+                val right = child + 1
+                if (right < size) {
+                    val rightEntry = entries[right]
+                    if (higherPriority(rightEntry, childEntry)) {
+                        child = right
+                        childEntry = rightEntry
+                    }
+                }
+                if (!higherPriority(childEntry, entry)) break
+                entries[index] = childEntry
+                index = child
+            }
+        }
+        finally {
+            entries[index] = entry
         }
     }
 
     private class Entry<T>(val value: T, val sequence: Long)
 
     companion {
-        fun <T> priorityQueueOf(comparator: Comparator<T>, vararg values: T): PriorityQueue<T> {
+        fun <T> priorityQueueOf(comparator: Comparator<T>, vararg values: T): PriorityQueue<T> = heapOf(comparator, values)
+
+        private fun <T> heapOf(comparator: Comparator<T>, values: Array<out T>): PriorityQueue<T> {
             val queue = PriorityQueue(comparator, values.size)
-            for (value in values) queue.enqueue(value)
+            for (value in values) queue.entries.add(Entry(value, queue.nextSequence++))
+            for (index in (values.size ushr 1) - 1 downTo 0) queue.siftDown(index, queue.entries[index])
             return queue
         }
 
-        fun <T : Comparable<T>> priorityQueueOf(vararg values: T): PriorityQueue<T> {
-            val queue = PriorityQueue<T>(Comparator { left, right -> left.compareTo(right) }, values.size)
-            for (value in values) queue.enqueue(value)
-            return queue
-        }
+        fun <T : Comparable<T>> priorityQueueOf(vararg values: T): PriorityQueue<T> =
+            heapOf(Comparator { left, right -> left.compareTo(right) }, values)
 
-        fun <T : Comparable<T>> maxPriorityQueueOf(vararg values: T): PriorityQueue<T> {
-            val queue = PriorityQueue<T>(Comparator { left, right -> right.compareTo(left) }, values.size)
-            for (value in values) queue.enqueue(value)
-            return queue
-        }
+        fun <T : Comparable<T>> maxPriorityQueueOf(vararg values: T): PriorityQueue<T> =
+            heapOf(Comparator { left, right -> right.compareTo(left) }, values)
     }
 }

@@ -7,8 +7,8 @@ import io.ktor.client.engine.winhttp.WinHttp
 import io.ktor.client.engine.winhttp.WinHttpClientEngineConfig
 import io.ktor.client.plugins.compression.ContentEncoding
 import io.ktor.http.HttpProtocolVersion
-import love.yinlin.foundation.compression.Gzip
-import love.yinlin.foundation.compression.Zlib
+import love.yinlin.foundation.compression.gzip.Gzip
+import love.yinlin.foundation.compression.zlib.Zlib
 import love.yinlin.foundation.http.compression.NativeContentEncoder
 
 private fun HttpClientConfig<WinHttpClientEngineConfig>.useEngine() {

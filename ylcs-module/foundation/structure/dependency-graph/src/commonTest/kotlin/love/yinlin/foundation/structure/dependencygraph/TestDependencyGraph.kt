@@ -50,4 +50,30 @@ class TestDependencyGraph {
         assertEquals((1 ..< count).toList(), graph.transitiveDependents(0))
         assertFailsWith<IndexOutOfBoundsException> { graph.directDependencies(count - 1)[1] }
     }
+
+    @Test
+    fun mapsEdgesUsingFirstKeyPositionAndKeepsBreadthFirstOrder() {
+        val graph = DependencyGraph(
+            [Node("root", ["unknown"]), Node("left", ["leaf"]), Node("leaf"), Node("right", ["leaf"]), Node("root", ["right", "left", "right"])],
+            Node::key,
+            Node::requires,
+        )
+        assertEquals(["root", "left", "leaf", "right"], graph.dependenciesMap.keys.toList())
+        assertEquals(["right", "left"], graph.dependenciesMap["root"])
+        assertEquals(["leaf"], graph.transitiveDependencies("right"))
+        assertEquals(["right", "left", "leaf"], graph.transitiveDependencies("root"))
+        assertEquals(["left", "right", "root"], graph.transitiveDependents("leaf"))
+    }
+
+    @Test
+    fun passesThroughSingleEdgePrefixBeforeBreadthFirstTraversal() {
+        val graph = DependencyGraph(
+            [Node("top", ["a"]), Node("a", ["branch"]), Node("branch", ["right", "left"]),
+                Node("left", ["leaf"]), Node("right", ["leaf"]), Node("leaf")],
+            Node::key,
+            Node::requires,
+        )
+        assertEquals(["a", "branch", "right", "left", "leaf"], graph.transitiveDependencies("top"))
+        assertEquals(["branch", "a", "top"], graph.transitiveDependents("right"))
+    }
 }

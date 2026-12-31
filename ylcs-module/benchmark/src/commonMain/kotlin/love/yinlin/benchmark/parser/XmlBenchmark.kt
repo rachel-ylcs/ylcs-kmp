@@ -5,8 +5,6 @@ import love.yinlin.foundation.parser.xml.Xml
 import love.yinlin.foundation.parser.xml.XmlEvent
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class XmlBenchmark {
     @Param("100", "500")
     var elements: Int = 100

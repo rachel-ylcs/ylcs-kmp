@@ -14,8 +14,6 @@ import java.io.ByteArrayOutputStream
 import javax.imageio.ImageIO
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class ImageCacheBenchmark {
     private lateinit var source: ImageSource
     private val exact = IntSize(64, 64)

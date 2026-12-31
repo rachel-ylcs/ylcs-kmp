@@ -6,8 +6,8 @@ import io.ktor.client.engine.HttpClientEngineConfig
 import io.ktor.client.engine.darwin.Darwin
 import io.ktor.client.engine.darwin.DarwinClientEngineConfig
 import io.ktor.client.plugins.compression.ContentEncoding
-import love.yinlin.foundation.compression.Gzip
-import love.yinlin.foundation.compression.Zlib
+import love.yinlin.foundation.compression.gzip.Gzip
+import love.yinlin.foundation.compression.zlib.Zlib
 import love.yinlin.foundation.http.compression.NativeContentEncoder
 
 private fun HttpClientConfig<DarwinClientEngineConfig>.useEngine() {

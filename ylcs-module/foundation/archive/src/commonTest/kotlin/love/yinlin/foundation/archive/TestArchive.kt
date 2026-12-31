@@ -7,8 +7,8 @@ import love.yinlin.foundation.archive.tar.Tar
 import love.yinlin.foundation.archive.zip.Zip
 import love.yinlin.foundation.archive.zip.ZIP_DEFLATE
 import love.yinlin.foundation.archive.zip.ZipEntrySource
-import love.yinlin.foundation.checksum.CRC32
-import love.yinlin.foundation.compression.Deflate
+import love.yinlin.foundation.checksum.crc32.CRC32
+import love.yinlin.foundation.compression.deflate.Deflate
 import kotlin.test.*
 import kotlin.time.Instant
 

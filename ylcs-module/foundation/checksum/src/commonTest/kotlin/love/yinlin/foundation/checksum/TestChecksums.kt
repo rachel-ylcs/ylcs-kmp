@@ -3,6 +3,9 @@ package love.yinlin.foundation.checksum
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import love.yinlin.foundation.checksum.adler32.Adler32
+import love.yinlin.foundation.checksum.crc32.CRC32
+import love.yinlin.foundation.checksum.crc64.CRC64
 
 class TestChecksums {
     @Test

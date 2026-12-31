@@ -5,14 +5,13 @@ import love.yinlin.collection.DependencyAnalyzer
 import love.yinlin.foundation.structure.dependencygraph.DependencyGraph
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class DependencyGraphBenchmark {
     @Param("1000", "5000")
     var nodes: Int = 1000
 
     private lateinit var requires: Array<List<Int>>
     private lateinit var graph: DependencyGraph<Int, Int>
+    private lateinit var sparseChain: DependencyGraph<Int, Int>
 
     @Setup
     open fun prepare() {
@@ -25,6 +24,7 @@ open class DependencyGraphBenchmark {
             }
         }
         graph = DependencyGraph(0 ..< nodes, { it }, { requires[it] })
+        sparseChain = DependencyGraph(0 ..< nodes, { it }, { if (it in 1 .. 32) [it - 1] else [] })
     }
 
     @Benchmark
@@ -35,4 +35,10 @@ open class DependencyGraphBenchmark {
 
     @Benchmark
     open fun findAffectedNodes(): Int = graph.transitiveDependents(0).sum()
+
+    @Benchmark
+    open fun findSinglePrerequisite(): Int = graph.transitiveDependencies(1).single()
+
+    @Benchmark
+    open fun findSparseChain(): Int = sparseChain.transitiveDependencies(32).sum()
 }

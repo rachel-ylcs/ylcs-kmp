@@ -5,8 +5,6 @@ import love.yinlin.foundation.parser.properties.Properties
 import love.yinlin.foundation.parser.properties.PropertiesDocument
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class PropertiesBenchmark {
     @Param("100", "1000")
     var rows: Int = 100

@@ -2,8 +2,8 @@ package love.yinlin.tpl.douyin
 
 import love.yinlin.encoding.Encoding
 import love.yinlin.encoding.convert
-import love.yinlin.foundation.cryptography.RC4
-import love.yinlin.foundation.digest.SM3
+import love.yinlin.foundation.cryptography.rc4.RC4
+import love.yinlin.foundation.digest.sm3.SM3
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 import love.yinlin.time.Clock

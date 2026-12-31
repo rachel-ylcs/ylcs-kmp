@@ -2,6 +2,11 @@
 package love.yinlin.foundation.compression
 
 import kotlinx.cinterop.*
+import love.yinlin.foundation.compression.brotli.LinuxBrotli
+import love.yinlin.foundation.compression.lz4.LinuxLz4
+import love.yinlin.foundation.compression.snappy.LinuxSnappy
+import love.yinlin.foundation.compression.xz.LinuxXz
+import love.yinlin.foundation.compression.zstandard.LinuxZstandard
 import platform.posix.*
 
 internal actual fun platformCompression(format: PlatformCompressionFormat): PlatformCompression? = when (format) {

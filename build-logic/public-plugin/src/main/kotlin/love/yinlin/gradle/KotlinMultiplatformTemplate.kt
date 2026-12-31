@@ -32,9 +32,24 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 import org.jetbrains.kotlin.gradle.plugin.mpp.TestExecutable
 import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinJsTargetDsl
 import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinWasmJsTargetDsl
+import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsExec
 import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 import org.jetbrains.kotlin.gradle.targets.jvm.KotlinJvmTarget
 import org.jetbrains.kotlin.konan.target.Family
+import java.util.Base64
+
+private fun Project.configureWasmNodeSkiko(target: KotlinWasmJsTargetDsl) {
+    pluginManager.withPlugin("org.jetbrains.compose") {
+        val script = checkNotNull(KotlinMultiplatformTemplate::class.java.getResourceAsStream("skiko-node-preload.mjs")).use { it.readBytes() }
+        val preload = "--import=data:text/javascript;base64,${Base64.getEncoder().encodeToString(script)}"
+        tasks.withType(NodeJsExec::class.java).configureEach {
+            if (compilation.target.name == target.name) nodeArgs.add(preload)
+        }
+        target.nodejs {
+            testTask { nodeJsArgs.add(preload) }
+        }
+    }
+}
 
 class NativeSourceSetReference internal constructor(resolve: () -> KotlinSourceSet) {
     internal val actions = mutableListOf<KotlinSourceSet.() -> Unit>()
@@ -638,7 +653,10 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
                             webpack()
                         }
                     }
-                    if (webNodeJs) nodejs()
+                    if (webNodeJs) {
+                        nodejs()
+                        owner.configureWasmNodeSkiko(this)
+                    }
                     if (enableWebExecutable) binaries.executable()
 
                     js()

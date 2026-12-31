@@ -6,8 +6,6 @@ import love.yinlin.foundation.parser.csv.CsvDocument
 import love.yinlin.foundation.parser.csv.CsvReader
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class CsvBenchmark {
     @Param("100", "1000")
     var rows: Int = 100

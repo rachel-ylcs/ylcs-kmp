@@ -5,8 +5,6 @@ import love.yinlin.foundation.parser.ini.Ini
 import love.yinlin.foundation.parser.ini.IniDocument
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class IniBenchmark {
     @Param("100", "1000")
     var rows: Int = 100

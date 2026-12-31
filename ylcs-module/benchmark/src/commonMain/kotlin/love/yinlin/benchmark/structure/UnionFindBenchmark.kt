@@ -4,8 +4,6 @@ import kotlinx.benchmark.*
 import love.yinlin.foundation.structure.unionfind.UnionFind
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class UnionFindBenchmark {
     @Param("1000", "10000")
     var count: Int = 1000

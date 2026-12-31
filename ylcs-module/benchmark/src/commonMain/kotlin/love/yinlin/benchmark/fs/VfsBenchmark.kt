@@ -11,8 +11,6 @@ import love.yinlin.foundation.vfs.VfsPath
 import love.yinlin.foundation.vfs.VirtualFileSystem
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class VfsBenchmark {
     companion {
         const val PATH = "/workspace/projects/2026/./archive/../archive/sample.txt"

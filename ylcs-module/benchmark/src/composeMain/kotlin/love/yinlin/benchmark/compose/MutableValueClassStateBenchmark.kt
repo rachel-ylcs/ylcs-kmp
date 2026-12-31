@@ -21,8 +21,6 @@ import love.yinlin.compose.state.mutableOffsetStateOf
 import love.yinlin.compose.state.mutableSizeStateOf
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.NANOSECONDS)
 open class MutableValueClassStateBenchmark {
     private enum class SampleMode { First, Second }
 

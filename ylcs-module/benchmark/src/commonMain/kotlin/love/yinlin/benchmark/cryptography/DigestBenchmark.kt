@@ -2,15 +2,13 @@ package love.yinlin.benchmark.cryptography
 
 import kotlinx.benchmark.*
 import love.yinlin.encoding.convert
-import love.yinlin.foundation.digest.MD5
-import love.yinlin.foundation.digest.SHA2
-import love.yinlin.foundation.digest.SHA3
-import love.yinlin.foundation.digest.SM3
-import love.yinlin.foundation.digest.RachelDigest
+import love.yinlin.foundation.digest.md5.MD5
+import love.yinlin.foundation.digest.sha2.SHA2
+import love.yinlin.foundation.digest.sha3.SHA3
+import love.yinlin.foundation.digest.sm3.SM3
+import love.yinlin.foundation.digest.rachel.RachelDigest
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class DigestBenchmark {
     @Param("MD5", "SHA2", "SHA3", "SM3", "RachelDigest")
     var digestName: String = "MD5"

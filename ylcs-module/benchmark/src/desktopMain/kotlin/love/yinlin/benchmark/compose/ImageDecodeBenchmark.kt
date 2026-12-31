@@ -29,7 +29,6 @@ import love.yinlin.foundation.PlatformContext
 import love.yinlin.foundation.fs.File
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
-import love.yinlin.media.DesktopVideoFrameReader
 import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream
 import java.net.InetSocketAddress
@@ -41,8 +40,6 @@ import javax.imageio.ImageIO
 import kotlin.io.encoding.Base64
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class ImageDecodeBenchmark {
     private lateinit var png: ImageSource
     private lateinit var ico: ImageSource
@@ -64,7 +61,6 @@ open class ImageDecodeBenchmark {
     private lateinit var diskKey: String
     private lateinit var dib: ByteArrayIO
     private lateinit var dibEntry: IcoEntry
-    private lateinit var video: Path
     private lateinit var file: Path
     private lateinit var directory: Path
     private lateinit var server: HttpServer
@@ -101,7 +97,6 @@ open class ImageDecodeBenchmark {
         streamPng = ImageSource(StreamImageInput("benchmark-png") { Buffer().apply { write(bytes) } }, ImageOptions.DisableAnimate)
         base64Png = ImageSource(Base64ImageInput(Base64.encode(bytes)), ImageOptions.DisableAnimate)
         val videoBytes = fixture("live-photo-color-bars.mov")
-        video = Files.write(directory.resolve("motion.mov"), videoBytes)
         val jpegImage = BufferedImage(128, 128, BufferedImage.TYPE_INT_RGB)
         jpegImage.createGraphics().apply {
             drawImage(image, 0, 0, null)
@@ -168,7 +163,6 @@ open class ImageDecodeBenchmark {
         server.stop(0)
         ImageManager.shutdown()
         Files.deleteIfExists(file)
-        Files.deleteIfExists(video)
         directory.toFile().deleteRecursively()
     }
 
@@ -232,13 +226,6 @@ open class ImageDecodeBenchmark {
 
     @Benchmark
     open fun decodeIcoDibPixels(): IntArray = readIcoDib(dib, dibEntry)
-
-    @Benchmark
-    open fun openAndReadFirstVideoFrame(): Int = runBlocking {
-        DesktopVideoFrameReader.open(video.toString()).use { reader ->
-            reader.frame(0).use { it.width }
-        }
-    }
 
     private fun fixture(name: String): ByteArray = checkNotNull(javaClass.getResourceAsStream("/$name")).use { it.readBytes() }
 

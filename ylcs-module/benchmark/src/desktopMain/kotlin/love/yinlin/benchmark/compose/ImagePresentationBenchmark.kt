@@ -40,8 +40,6 @@ import javax.imageio.ImageIO
 
 @OptIn(ExperimentalComposeUiApi::class)
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class ImagePresentationBenchmark {
     private val columns = 4
     private val side = 24
@@ -95,15 +93,9 @@ open class ImagePresentationBenchmark {
     }
 
     @Benchmark
-    @BenchmarkMode(Mode.SampleTime)
-    open fun mountMixedGridLatency(): Int = mountMixedGrid()
-
-    @Benchmark
-    @BenchmarkMode(Mode.SampleTime)
     open fun mountGridWaitingForInputSlots(): Int = mountGridWithOccupiedSlots(useMemorySlots = false)
 
     @Benchmark
-    @BenchmarkMode(Mode.SampleTime)
     open fun mountGridUsingMemorySlots(): Int = mountGridWithOccupiedSlots(useMemorySlots = true)
 
     private fun mountGridWithOccupiedSlots(useMemorySlots: Boolean): Int = runBlocking {

@@ -4,8 +4,6 @@ import kotlinx.benchmark.*
 import love.yinlin.foundation.parser.toml.Toml
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class TomlBenchmark {
     companion {
         val SOURCE: String = buildString {

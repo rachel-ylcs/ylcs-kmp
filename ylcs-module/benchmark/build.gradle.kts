@@ -1,8 +1,3 @@
-import kotlinx.benchmark.gradle.BenchmarksExtension
-import love.yinlin.gradle.useDesktopNativeRuntimeForJvmExec
-import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsExec
-import org.jetbrains.kotlin.konan.target.HostManager
-
 plugins {
     install(
         libs.plugins.rachel,
@@ -13,52 +8,6 @@ plugins {
         libs.plugins.composeCompiler,
     )
     id("ylcs.benchmark")
-}
-
-rachel {
-    multiplatform {
-        iosTarget = false
-        webBrowser = false
-        webNodeJs = true
-
-        sources {
-            commonMain { lib(libs.kotlinx.benchmark.runtime) }
-        }
-
-        kotlin {
-            // The host benchmarks also run when Native Compose is disabled.
-            when (HostManager.host.name) {
-                "mingw_x64" -> mingwX64()
-                "linux_x64" -> linuxX64()
-                "macos_arm64" -> macosArm64()
-                else -> Unit
-            }
-        }
-
-        actions {
-            tasks.register("jvmBenchmark") {
-                group = "benchmark"
-                description = "Run the desktop JVM benchmarks"
-                dependsOn("desktopBenchmark")
-            }
-        }
-    }
-}
-
-kotlin.sourceSets.named("desktopMain") {
-    resources.srcDir(project(":ylcs-module:compose:image:view").layout.projectDirectory.dir("src/desktopTest/resources"))
-}
-
-useDesktopNativeRuntimeForJvmExec { task ->
-    task.startsWith("desktop") && task.endsWith("Benchmark")
-}
-
-val wasmSkikoPreload = layout.projectDirectory.file("gradle/skiko-node-preload.mjs")
-tasks.withType<NodeJsExec>().configureEach {
-    if (name.startsWith("wasmJs") && name.endsWith("Benchmark")) {
-        inputs.file(wasmSkikoPreload)
-        nodeArgs.add("--import=${wasmSkikoPreload.asFile.toURI().toASCIIString()}")
-    }
 }
 
 benchmarks {
@@ -112,7 +61,11 @@ benchmarks {
         native = false,
     )
 
+    desktopResources(project(":ylcs-module:compose:image:view").layout.projectDirectory.dir("src/desktopTest/resources"))
+
     profile {
+        mode = "avgt"
+        outputTimeUnit = "us"
         warmups = 3
         iterations = 5
         iterationTime = 1
@@ -120,27 +73,11 @@ benchmarks {
     }
 
     smoke {
+        mode = "avgt"
+        outputTimeUnit = "us"
         warmups = 1
         iterations = 3
         iterationTime = 200
-        iterationTimeUnit = "ms"
-    }
-}
-
-configure<BenchmarksExtension> {
-    configurations.register("parsers") {
-        include("(^|[.])(PropertiesBenchmark|IniBenchmark|CsvBenchmark|SvgBenchmark|XmlBenchmark)[.][^.]+$")
-        warmups = 3
-        iterations = 5
-        iterationTime = 300
-        iterationTimeUnit = "ms"
-    }
-
-    configurations.register("foundation") {
-        include("(^|[.])(CompressionBenchmark|CipherBenchmark|ArchiveBenchmark)[.][^.]+$")
-        warmups = 2
-        iterations = 4
-        iterationTime = 250
         iterationTimeUnit = "ms"
     }
 }

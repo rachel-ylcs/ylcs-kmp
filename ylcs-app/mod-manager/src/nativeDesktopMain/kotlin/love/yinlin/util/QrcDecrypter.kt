@@ -4,7 +4,7 @@ import androidx.compose.runtime.Stable
 import love.yinlin.exception.catchingDefault
 import love.yinlin.exception.catchingNull
 import love.yinlin.foundation.compression.CompressionException
-import love.yinlin.foundation.compression.Zlib
+import love.yinlin.foundation.compression.zlib.Zlib
 
 @Stable
 object QrcDecrypter {

@@ -1,14 +1,17 @@
 package love.yinlin.benchmark
 
 import kotlinx.benchmark.gradle.BenchmarksExtension
+import love.yinlin.gradle.RachelExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.artifacts.VersionCatalogsExtension
 import org.gradle.kotlin.dsl.getByType
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 import org.jetbrains.kotlin.gradle.plugin.KotlinTarget
 import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinJsTargetDsl
 import org.jetbrains.kotlin.gradle.targets.js.npm.NpmDependency
+import org.jetbrains.kotlin.konan.target.HostManager
 
 class BenchmarkPlugin : Plugin<Project> {
     override fun apply(target: Project) {
@@ -16,13 +19,45 @@ class BenchmarkPlugin : Plugin<Project> {
         check(target.pluginManager.hasPlugin("org.jetbrains.kotlinx.benchmark"))
 
         val suite = target.extensions.create("benchmarks", BenchmarkSuiteExtension::class.java, target)
+        configureTargets(target)
         val kotlin = target.extensions.getByType<KotlinMultiplatformExtension>()
         registerBenchmarks(target, kotlin)
+        configureRunners(target)
         target.afterEvaluate { applyPlatformSelection(target, suite, kotlin) }
         target.afterEvaluate { dropDeprecatedNpmScopes(target) }
     }
 
+    private fun configureTargets(project: Project) {
+        project.extensions.getByType<RachelExtension>().multiplatform {
+            iosTarget = false
+            webBrowser = false
+            webNodeJs = true
+
+            // Keep the host benchmark available when Native Compose is disabled.
+            kotlin {
+                when (HostManager.host.name) {
+                    "mingw_x64" -> mingwX64()
+                    "linux_x64" -> linuxX64()
+                    "macos_arm64" -> macosArm64()
+                    else -> Unit
+                }
+            }
+        }
+    }
+
+    private fun configureRunners(project: Project) {
+        project.tasks.register("jvmBenchmark") {
+            group = "benchmark"
+            description = "Run the desktop JVM benchmarks"
+            dependsOn("desktopBenchmark")
+        }
+    }
+
     private fun registerBenchmarks(project: Project, kotlin: KotlinMultiplatformExtension) {
+        val catalog = project.extensions.getByType<VersionCatalogsExtension>().named("libs")
+        val runtime = catalog.findLibrary("kotlinx-benchmark-runtime").orElseThrow().get()
+        project.dependencies.add("commonMainImplementation", runtime)
+
         val benchmark = project.extensions.getByType<BenchmarksExtension>()
         kotlin.targets.all {
             if (benchmarkPlatform != null) benchmark.targets.create(name)

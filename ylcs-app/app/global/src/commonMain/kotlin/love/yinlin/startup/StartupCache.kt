@@ -8,7 +8,7 @@ import love.yinlin.foundation.StartupID
 import love.yinlin.foundation.StartupPool
 import love.yinlin.foundation.SyncStartup
 import love.yinlin.foundation.SyncStartupFactory
-import love.yinlin.foundation.digest.RachelDigest
+import love.yinlin.foundation.digest.rachel.RachelDigest
 import love.yinlin.foundation.fs.File
 
 @Stable

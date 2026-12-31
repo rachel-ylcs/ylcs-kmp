@@ -4,8 +4,6 @@ import kotlinx.benchmark.*
 import love.yinlin.foundation.structure.multimap.MultiMap
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class MultiMapBenchmark {
     @Param("128", "2048")
     var keys: Int = 128

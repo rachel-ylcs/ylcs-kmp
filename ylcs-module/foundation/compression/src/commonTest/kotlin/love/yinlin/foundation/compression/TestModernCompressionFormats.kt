@@ -2,6 +2,9 @@ package love.yinlin.foundation.compression
 
 import kotlin.random.Random
 import kotlin.test.*
+import love.yinlin.foundation.compression.brotli.Brotli
+import love.yinlin.foundation.compression.xz.XZ
+import love.yinlin.foundation.compression.zstandard.Zstandard
 
 class TestModernCompressionFormats {
     @Test

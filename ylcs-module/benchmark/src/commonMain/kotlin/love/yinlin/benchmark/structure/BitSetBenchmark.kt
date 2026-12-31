@@ -4,8 +4,6 @@ import kotlinx.benchmark.*
 import love.yinlin.foundation.structure.bitset.BitSet
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class BitSetBenchmark {
     @Param("1024", "65536")
     var count: Int = 1024

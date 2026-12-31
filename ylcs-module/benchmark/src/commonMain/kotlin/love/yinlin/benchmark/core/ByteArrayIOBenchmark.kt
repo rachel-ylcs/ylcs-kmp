@@ -4,8 +4,6 @@ import kotlinx.benchmark.*
 import love.yinlin.io.ByteArrayIO
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class ByteArrayIOBenchmark {
     @Param("64", "1024")
     var count: Int = 0

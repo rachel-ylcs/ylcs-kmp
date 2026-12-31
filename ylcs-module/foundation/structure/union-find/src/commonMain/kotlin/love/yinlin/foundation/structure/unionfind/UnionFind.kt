@@ -7,13 +7,12 @@ package love.yinlin.foundation.structure.unionfind
  * 因此均摊复杂度接近常数。
  */
 class UnionFind(val size: Int) {
+    // A root stores its negated component size. Other elements store a parent index.
     private val parent: IntArray
-    private val sizes: IntArray
 
     init {
         require(size >= 0) { "size must not be negative" }
-        parent = IntArray(size) { it }
-        sizes = IntArray(size) { 1 }
+        parent = IntArray(size) { -1 }
     }
 
     var componentCount: Int = size
@@ -21,15 +20,17 @@ class UnionFind(val size: Int) {
 
     fun find(element: Int): Int {
         checkIndex(element)
-        var root = element
-        while (parent[root] != root) root = parent[root]
+        val parents = parent
         var current = element
-        while (parent[current] != current) {
-            val next = parent[current]
-            parent[current] = root
-            current = next
+        var next = parents[current]
+        while (next >= 0) {
+            val grandparent = parents[next]
+            if (grandparent < 0) return next
+            parents[current] = grandparent
+            current = grandparent
+            next = parents[current]
         }
-        return root
+        return current
     }
 
     fun union(first: Int, second: Int): Boolean {
@@ -37,12 +38,15 @@ class UnionFind(val size: Int) {
         val rootSecond = find(second)
         if (rootFirst == rootSecond) return false
 
-        if (sizes[rootFirst] < sizes[rootSecond]) {
+        val firstSize = parent[rootFirst]
+        val secondSize = parent[rootSecond]
+        if (firstSize > secondSize) {
             parent[rootFirst] = rootSecond
-            sizes[rootSecond] += sizes[rootFirst]
-        } else {
+            parent[rootSecond] = firstSize + secondSize
+        }
+        else {
             parent[rootSecond] = rootFirst
-            sizes[rootFirst] += sizes[rootSecond]
+            parent[rootFirst] = firstSize + secondSize
         }
         componentCount--
         return true
@@ -50,7 +54,7 @@ class UnionFind(val size: Int) {
 
     fun connected(first: Int, second: Int): Boolean = find(first) == find(second)
 
-    fun componentSize(element: Int): Int = sizes[find(element)]
+    fun componentSize(element: Int): Int = -parent[find(element)]
 
     private fun checkIndex(element: Int) {
         if (element !in 0 ..< size) throw IndexOutOfBoundsException("Element $element is outside 0..<$size")

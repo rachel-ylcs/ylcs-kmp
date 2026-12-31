@@ -36,4 +36,37 @@ class TestRingBuffer {
         buffer.appendAll(buffer)
         assertEquals([3, 1, 2, 3], buffer.toList())
     }
+
+    @Test
+    fun readsAcrossTheWrapBoundaryAfterClearAndRefill() {
+        val buffer = RingBuffer<Int>(5)
+        buffer.appendAll(0 ..< 7)
+        assertEquals([2, 3, 4, 5, 6], buffer.toList())
+        assertEquals([3, 4, 5], buffer.subList(1, 4).toList())
+        buffer.clear()
+        buffer.appendAll(10 ..< 14)
+        assertEquals([10, 11, 12, 13], buffer.toList())
+        buffer.append(14)
+        buffer.append(15)
+        assertEquals([11, 12, 13, 14, 15], buffer.toList())
+    }
+
+    @Test
+    fun appendsWrappedBuffersOfDifferentCapacities() {
+        val source = RingBuffer<Int?>(7)
+        source.appendAll(0 ..< 10)
+        source.append(null)
+        val target = RingBuffer<Int?>(4)
+        target.appendAll([10, 11, 12, 13, 14, 15])
+        target.appendAll(source)
+        assertEquals<List<Int?>>([7, 8, 9, null], target.toList())
+        target.appendAll(target)
+        assertEquals<List<Int?>>([7, 8, 9, null], target.toList())
+        target.append(16)
+        assertEquals<List<Int?>>([8, 9, null, 16], target.toList())
+        val larger = RingBuffer<Int?>(10)
+        larger.append(42)
+        larger.appendAll(target)
+        assertEquals<List<Int?>>([42, 8, 9, null, 16], larger.toList())
+    }
 }

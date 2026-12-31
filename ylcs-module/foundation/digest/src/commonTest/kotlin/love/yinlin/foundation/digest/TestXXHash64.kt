@@ -3,6 +3,7 @@ package love.yinlin.foundation.digest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import love.yinlin.foundation.digest.xxhash64.XXHash64
 
 class TestXXHash64 {
     @Test

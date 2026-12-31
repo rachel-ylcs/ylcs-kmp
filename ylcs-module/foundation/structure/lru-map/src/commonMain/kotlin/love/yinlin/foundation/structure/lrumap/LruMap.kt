@@ -61,7 +61,10 @@ class LruMap<K, V : Any>(initialCapacity: Int = 16) {
     fun removeOldest(): Entry<K, V>? {
         val node = oldest ?: return null
         nodes.remove(node.key)
-        unlink(node)
+        val next = node.next
+        oldest = next
+        if (next == null) newest = null
+        else next.previous = null
         return Entry(node.key, node.value)
     }
 
@@ -72,9 +75,16 @@ class LruMap<K, V : Any>(initialCapacity: Int = 16) {
     }
 
     private fun promote(node: Node<K, V>) {
-        if (node === newest) return
-        unlink(node)
-        append(node)
+        val next = node.next ?: return
+        val previous = node.previous
+        if (previous == null) oldest = next
+        else previous.next = next
+        next.previous = previous
+        val last = newest!!
+        last.next = node
+        node.previous = last
+        node.next = null
+        newest = node
     }
 
     private fun append(node: Node<K, V>) {
@@ -92,7 +102,5 @@ class LruMap<K, V : Any>(initialCapacity: Int = 16) {
         else previous.next = next
         if (next == null) newest = previous
         else next.previous = previous
-        node.previous = null
-        node.next = null
     }
 }

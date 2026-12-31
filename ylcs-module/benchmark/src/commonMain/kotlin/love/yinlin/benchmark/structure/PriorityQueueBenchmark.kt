@@ -4,17 +4,17 @@ import kotlinx.benchmark.*
 import love.yinlin.foundation.structure.priorityqueue.PriorityQueue
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class PriorityQueueBenchmark {
     @Param("1000", "10000")
     var count: Int = 1000
 
     private var values: IntArray = IntArray(0)
+    private lateinit var descending: Array<Int>
 
     @Setup
     open fun prepare() {
         values = IntArray(count) { index -> (index * 2654435761L % 1_000_003L).toInt() }
+        descending = Array(count) { count - it }
     }
 
     @Benchmark
@@ -45,5 +45,11 @@ open class PriorityQueueBenchmark {
         }
         while (queue.isNotEmpty) checksum += queue.dequeue()!!
         return checksum
+    }
+
+    @Benchmark
+    open fun buildDescendingBatch(): Int {
+        val queue = PriorityQueue.priorityQueueOf(*descending)
+        return queue.size + queue.peek()!!
     }
 }

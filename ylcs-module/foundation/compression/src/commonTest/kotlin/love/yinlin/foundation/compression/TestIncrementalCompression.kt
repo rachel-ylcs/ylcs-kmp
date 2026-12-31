@@ -1,16 +1,21 @@
 package love.yinlin.foundation.compression
 
-import kotlinx.io.Buffer
-import kotlinx.io.RawSink
-import kotlinx.io.buffered
-import kotlinx.io.readByteArray
-import love.yinlin.io.IncrementalSession
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
+import kotlinx.io.Buffer
+import kotlinx.io.RawSink
+import kotlinx.io.buffered
+import kotlinx.io.readByteArray
+import love.yinlin.foundation.compression.deflate.Deflate
+import love.yinlin.foundation.compression.deflate.DeflateEncodeSession
+import love.yinlin.foundation.compression.gzip.Gzip
+import love.yinlin.foundation.compression.rle.RLE
+import love.yinlin.foundation.compression.zlib.Zlib
+import love.yinlin.io.IncrementalSession
 
 class TestIncrementalCompression {
     private val codecs: List<IncrementalCompressionCodec> = [RLE(), Deflate(), Zlib(), Gzip()]

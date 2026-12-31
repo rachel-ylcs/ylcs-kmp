@@ -41,8 +41,6 @@ import javax.imageio.ImageIO
 
 @OptIn(ExperimentalComposeUiApi::class)
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class ImageFirstPaintBenchmark {
     private val side = 64
     private val maxBytes = 4 * 1024 * 1024

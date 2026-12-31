@@ -4,8 +4,6 @@ import kotlinx.benchmark.*
 import love.yinlin.compose.ui.widget.LogOutputState
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class LogOutputBenchmark {
     @Param("16", "128")
     var lineCount: Int = 16

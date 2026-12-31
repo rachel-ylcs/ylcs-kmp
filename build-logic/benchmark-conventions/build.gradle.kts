@@ -8,6 +8,7 @@ version = libs.versions.rachel.get()
 
 dependencies {
     implementation(kotlin("stdlib"))
+    compileOnly(project(":public-plugin"))
     compileOnly(libs.gradle.plugin.benchmark)
     compileOnly(libs.gradle.plugin.composeCompiler)
     compileOnly(libs.gradle.plugin.kotlin.api)

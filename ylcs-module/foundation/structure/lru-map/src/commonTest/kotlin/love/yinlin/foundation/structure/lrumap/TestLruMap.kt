@@ -40,4 +40,20 @@ class TestLruMap {
         assertEquals(12, map.remove(11))
         assertTrue(map.isEmpty)
     }
+
+    @Test
+    fun promotingAnEndAndEvictingLastEntryAllowsReuse() {
+        val map = LruMap<Int, String>(0)
+        map.put(1, "one")
+        map.put(2, "two")
+        assertTrue(map.touch(2))
+        assertEquals("one", map[1])
+        assertEquals(LruMap.Entry(2, "two"), map.removeOldest())
+        assertTrue(map.touch(1))
+        assertEquals(LruMap.Entry(1, "one"), map.removeOldest())
+        map.put(3, "three")
+        assertEquals(LruMap.Entry(3, "three"), map.peekOldest())
+        assertEquals("three", map.remove(3))
+        assertTrue(map.isEmpty)
+    }
 }

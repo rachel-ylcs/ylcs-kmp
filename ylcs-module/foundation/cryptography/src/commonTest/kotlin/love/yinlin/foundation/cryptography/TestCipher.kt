@@ -1,12 +1,16 @@
 package love.yinlin.foundation.cryptography
 
-import kotlinx.io.Buffer
-import kotlinx.io.readByteArray
-import love.yinlin.enums.enumForEach
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlinx.io.Buffer
+import kotlinx.io.readByteArray
+import love.yinlin.enums.enumForEach
+import love.yinlin.foundation.cryptography.aes.AES
+import love.yinlin.foundation.cryptography.rc4.RC4
+import love.yinlin.foundation.cryptography.xchacha20.KotlinChaCha20
+import love.yinlin.foundation.cryptography.xchacha20.XChaCha20
 
 class TestCipher {
     @Test

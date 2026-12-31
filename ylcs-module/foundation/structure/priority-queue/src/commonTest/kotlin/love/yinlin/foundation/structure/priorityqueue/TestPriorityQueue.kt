@@ -86,4 +86,16 @@ class TestPriorityQueue {
     fun rejectsNegativeInitialCapacity() {
         assertFailsWith<IllegalArgumentException> { PriorityQueue<Int>(Comparator { left, right -> left.compareTo(right) }, -1) }
     }
+
+    @Test
+    fun heapifiesLargeBatchesWithStableComparatorTies() {
+        val tasks = Array(513) { index -> Task(index.toString(), (512 - index) % 7) }
+        val comparator = Comparator<Task> { left, right -> left.priority.compareTo(right.priority) }
+        val queue = PriorityQueue.priorityQueueOf(comparator, *tasks)
+        val appended = Task("last", 1)
+        queue.enqueue(appended)
+        val expected = (tasks.asList() + appended).sortedWith(comparator)
+        assertEquals(expected, List(expected.size) { queue.dequeue() })
+        assertTrue(queue.isEmpty)
+    }
 }

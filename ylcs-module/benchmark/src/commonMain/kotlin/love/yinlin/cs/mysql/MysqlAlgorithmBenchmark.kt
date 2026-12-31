@@ -7,8 +7,6 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonPrimitive
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class MysqlAlgorithmBenchmark {
     @Serializable
     data class Record(val id: Int, val enabled: Boolean, val name: String, val created: LocalDateTime)

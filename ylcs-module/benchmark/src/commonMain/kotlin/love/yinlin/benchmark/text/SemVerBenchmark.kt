@@ -6,8 +6,6 @@ import love.yinlin.foundation.text.semver.Version
 import love.yinlin.foundation.text.semver.VersionRange
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class SemVerBenchmark {
     companion {
         const val RANGE_TEXT = "^1.2.0 || >=2.0.0 <3.0.0"

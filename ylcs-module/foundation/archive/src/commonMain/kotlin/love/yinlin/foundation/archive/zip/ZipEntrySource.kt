@@ -7,8 +7,8 @@ import kotlinx.io.unsafe.UnsafeBufferOperations
 import love.yinlin.foundation.archive.ArchiveException
 import love.yinlin.foundation.archive.ArchiveReadCursor
 import love.yinlin.foundation.compression.CompressionException
-import love.yinlin.foundation.compression.Deflate
-import love.yinlin.foundation.checksum.CRC32
+import love.yinlin.foundation.compression.deflate.Deflate
+import love.yinlin.foundation.checksum.crc32.CRC32
 
 private const val DEFLATE_INPUT_CHUNK = 1024
 

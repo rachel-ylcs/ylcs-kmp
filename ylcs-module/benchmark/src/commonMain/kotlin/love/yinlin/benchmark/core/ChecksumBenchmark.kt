@@ -1,12 +1,10 @@
 package love.yinlin.benchmark.core
 
 import kotlinx.benchmark.*
-import love.yinlin.foundation.checksum.Adler32
-import love.yinlin.foundation.checksum.CRC32
+import love.yinlin.foundation.checksum.adler32.Adler32
+import love.yinlin.foundation.checksum.crc32.CRC32
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class ChecksumBenchmark {
     @Param("1024", "65536")
     var size: Int = 1024

@@ -9,8 +9,6 @@ import love.yinlin.foundation.archive.tar.Tar
 import love.yinlin.foundation.archive.zip.Zip
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class ArchiveBenchmark {
     @Param("Zip", "Tar")
     var formatName: String = "Zip"

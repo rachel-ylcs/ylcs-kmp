@@ -5,8 +5,6 @@ import love.yinlin.foundation.parser.svg.Svg
 import love.yinlin.foundation.parser.svg.SvgDocument
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class SvgBenchmark {
     @Param("50", "200")
     var shapes: Int = 50

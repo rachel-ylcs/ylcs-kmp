@@ -4,8 +4,6 @@ import kotlinx.benchmark.*
 import love.yinlin.foundation.parser.markdown.Markdown
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class MarkdownBenchmark {
     companion {
         val SOURCE: String = buildString {

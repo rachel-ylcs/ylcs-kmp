@@ -4,8 +4,6 @@ import kotlinx.benchmark.*
 import love.yinlin.foundation.text.diff.Diff
 
 @State(Scope.Benchmark)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MICROSECONDS)
 open class DiffBenchmark {
     @Param("100", "500")
     var lines: Int = 100
