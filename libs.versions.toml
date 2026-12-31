@@ -237,7 +237,7 @@ skiko-lottie-awt = { module = "org.jetbrains.skiko:skiko-skottie-awt-runtime-all
 npm-jsqr = { module = "npm:jsqr", version = "1.4.0" }
 
 # kotlinx
-kotlinx-broswer = { module = "org.jetbrains.kotlinx:kotlinx-browser", version = "0.6.1" }
+kotlinx-browser = { module = "org.jetbrains.kotlinx:kotlinx-browser", version = "0.6.1" }
 
 # ktor
 ktor-js = { module = "io.ktor:ktor-client-js", version.ref = "ktor" }

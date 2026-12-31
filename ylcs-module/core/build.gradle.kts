@@ -76,19 +76,13 @@ rachel {
             webMain(commonMain) {
                 lib(
                     ExportLib,
-                    libs.kotlinx.broswer
+                    projects.ylcsModule.platform.web.core
                 )
             }
 
             jsMain(webMain)
 
             wasmJsMain(webMain)
-
-            webTest(commonTest)
-
-            jsTest(webTest)
-
-            wasmJsTest(webTest)
         }
     }
 }

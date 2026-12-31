@@ -165,6 +165,10 @@ repository {
             module("platform") {
                 module("libloader")
 
+                module("web") {
+                    module("core")
+                }
+
                 module("ffi") {
                     module("core")
                     module("posix", "win32", "macos")

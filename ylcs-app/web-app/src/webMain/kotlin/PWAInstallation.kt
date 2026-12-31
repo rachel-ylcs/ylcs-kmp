@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlinx.browser.window
+import love.yinlin.web.dom.on
 
 private fun shouldSuggestPwaInstall(): Boolean = js("window.rachelPwaInstall && window.rachelPwaInstall.shouldSuggest() || false")
 private fun canPromptPwaInstall(): Boolean = js("window.rachelPwaInstall && window.rachelPwaInstall.canInstall() || false")
@@ -15,7 +16,7 @@ internal object PWAInstallation {
     private var canInstall by mutableStateOf(canPromptPwaInstall())
 
     init {
-        window.addEventListener("rachel-pwa-install-change") {
+        window.on("rachel-pwa-install-change") {
             canInstall = canPromptPwaInstall()
         }
     }
