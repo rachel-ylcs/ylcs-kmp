@@ -7,10 +7,12 @@ class TestBitSet {
     fun findsMembersAcrossWordBoundariesAndAfterGrowth() {
         val bits = BitSet()
         val values: IntArray = [0, 31, 63, 64, 65, 130, 4096]
+
         for (index in values) {
             assertTrue(bits.set(index))
             assertFalse(bits.set(index))
         }
+
         assertEquals(values.size.toLong(), bits.cardinality)
         assertEquals(63, bits.nextSetBit(32))
         assertEquals(130, bits.nextSetBit(66))
@@ -36,19 +38,20 @@ class TestBitSet {
             set(63)
             set(70)
         }
-        assertTrue(left.intersects(right))
-        left.and(right)
+
+        assertTrue(left intersects right)
+        left and right
         assertEquals(1L, left.cardinality)
         assertEquals(-1, left.nextSetBit(64))
-        left.or(right)
+        left or right
         assertEquals(2L, left.cardinality)
-        left.xor(right)
+        left xor right
         assertTrue(left.isEmpty)
-        left.or(right)
-        left.andNot(left)
+        left or right
+        left andNot left
         assertTrue(left.isEmpty)
-        left.or(right)
-        left.and(left)
+        left or right
+        left and left
         assertEquals(2L, left.cardinality)
     }
 
@@ -62,7 +65,7 @@ class TestBitSet {
         assertTrue(bits.clear(63))
         assertEquals(32, bits.nextSetBit(31))
         assertEquals(64, bits.nextSetBit(63))
-        bits.xor(bits)
+        bits xor bits
         assertEquals(-1, bits.nextSetBit(0))
         assertTrue(bits.set(63))
         assertEquals(1L, bits.cardinality)
@@ -75,7 +78,7 @@ class TestBitSet {
         bits.set(73)
         bits.set(190)
         val mask = BitSet().apply { set(3) }
-        bits.and(mask)
+        bits and mask
         assertEquals(1L, bits.cardinality)
         assertTrue(bits.set(191))
         assertEquals(191, bits.nextSetBit(4))

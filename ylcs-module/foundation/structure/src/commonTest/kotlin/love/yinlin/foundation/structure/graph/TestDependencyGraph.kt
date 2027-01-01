@@ -30,12 +30,12 @@ class TestDependencyGraph {
         val analyzer = DependencyAnalyzer([Node("a", ["missing"]), Node("b"), Node("a", ["b"])], Node::key, Node::requires)
         assertEquals(["b", "a"], analyzer.result.map(Node::key))
         assertEquals(["a", "b"], analyzer.dependenciesMap.keys.toList())
-        val unknown = assertFailsWith<DependencyAnalyzer.UnknownDependencyError> {
+        val unknown = assertFailsWith<DependencyGraph.UnknownDependencyError> {
             DependencyGraph([Node("a", ["missing"])], Node::key, Node::requires)
         }
         assertEquals("a", unknown.key)
         assertEquals("a needs an unknown dependency on missing", unknown.message)
-        assertFailsWith<DependencyAnalyzer.LoopDependencyError> {
+        assertFailsWith<DependencyGraph.LoopDependencyError> {
             DependencyGraph([Node("a", ["b"]), Node("b", ["a"])], Node::key, Node::requires)
         }
     }

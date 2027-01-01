@@ -1,10 +1,6 @@
 package love.yinlin.foundation.structure.set
 
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
+import kotlin.test.*
 
 class TestUnionFind {
     @Test
@@ -86,14 +82,17 @@ class TestUnionFind {
     fun mergesBalancedGroupsAndPreservesRootSelection() {
         val set = UnionFind(32)
         var step = 1
+
         while (step < set.size) {
             for (index in 0 ..< set.size step step * 2) assertTrue(set.union(index + step, index))
             step *= 2
         }
+
         for (index in 0 ..< set.size) {
             assertEquals(31, set.find(index))
             assertEquals(32, set.componentSize(index))
         }
+
         assertEquals(1, set.componentCount)
         assertFalse(set.union(0, 31))
     }

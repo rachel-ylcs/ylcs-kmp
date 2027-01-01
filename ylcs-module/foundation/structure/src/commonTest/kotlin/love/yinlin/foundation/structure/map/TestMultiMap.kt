@@ -17,7 +17,7 @@ class TestMultiMap {
         assertFalse(map.remove(null, null))
         assertFalse(map.containsKey(null))
         assertEquals(1, map.keyCount)
-        assertEquals<Set<Int?>>([null, 2], map.removeAll("a"))
+        assertEquals([null, 2], map.removeAll("a"))
         assertTrue(map.isEmpty)
         assertEquals(0, map.size)
     }
@@ -47,7 +47,7 @@ class TestMultiMap {
         val visited = HashSet<String>()
         map.forEachValue(1) { visited.add(it) }
         assertEquals<Set<String>>(["one", "other"], visited)
-        assertEquals<Set<String>>(["one"], snapshot)
+        assertEquals(["one"], snapshot)
         map.clear()
         assertTrue(map[1].isEmpty())
         assertEquals(0, map.size)
@@ -61,11 +61,11 @@ class TestMultiMap {
         assertTrue(map.put(1, "value"))
         assertFalse(map.put(1, null))
         assertTrue(map.remove(1, null))
-        assertEquals<Set<String?>>([null], singleton)
-        assertEquals<Set<String?>>(["value"], map.removeAll(1))
+        assertEquals([null], singleton)
+        assertEquals(["value"], map.removeAll(1))
         assertTrue(map.put(1, null))
         assertTrue(map.contains(1, null))
-        assertEquals<Set<String?>>([null], map.removeAll(1))
+        assertEquals([null], map.removeAll(1))
         assertTrue(map.isEmpty)
     }
 }

@@ -3,7 +3,6 @@ package love.yinlin.foundation.structure.queue
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
-import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -12,10 +11,10 @@ class TestPriorityQueue {
 
     @Test
     fun dequeuesInPriorityOrder() {
-        val queue = PriorityQueue.priorityQueueOf(5, 1, 9, 3, 7)
+        val queue: PriorityQueue<Int> = [5, 1, 9, 3, 7]
         assertEquals(5, queue.size)
         assertEquals(1, queue.peek())
-        val drained = ArrayList<Int>()
+        val drained: MutableList<Int> = []
         while (queue.isNotEmpty) drained += queue.dequeue()!!
         assertEquals([1, 3, 5, 7, 9], drained)
         assertTrue(queue.isEmpty)
@@ -25,14 +24,14 @@ class TestPriorityQueue {
 
     @Test
     fun supportsMaxHeapAndCustomComparator() {
-        val max = PriorityQueue.maxPriorityQueueOf(5, 1, 9, 3, 7)
+        val max = PriorityQueue.maxOf(5, 1, 9, 3, 7)
         assertEquals([9, 7, 5, 3, 1], List(5) { max.dequeue()!! })
 
-        val byLength = PriorityQueue.priorityQueueOf(
-            Comparator<Task> { left, right -> left.priority.compareTo(right.priority) },
+        val byLength = PriorityQueue.of(
             Task("medium", 2),
             Task("low", 1),
             Task("high", 3),
+            comparator = Comparator { left, right -> left.priority.compareTo(right.priority) },
         )
         assertEquals(["low", "medium", "high"], List(3) { byLength.dequeue()!!.name })
     }
@@ -40,14 +39,14 @@ class TestPriorityQueue {
     @Test
     fun equalPrioritiesKeepFifoInsertionOrder() {
         val comparison = Comparator<Task> { left, right -> left.priority.compareTo(right.priority) }
-        val queue = PriorityQueue(comparison)
+        val queue = PriorityQueue(comparator = comparison)
         val names = ["a", "b", "c", "d", "e", "f", "g"]
         for (name in names) queue.enqueue(Task(name, 1))
         queue.enqueue(Task("urgent", 0))
         assertEquals("urgent", queue.dequeue()!!.name)
         assertEquals(names, List(names.size) { queue.dequeue()!!.name })
 
-        val interleaved = PriorityQueue(comparison)
+        val interleaved = PriorityQueue(comparator = comparison)
         interleaved.enqueue(Task("first", 2))
         interleaved.enqueue(Task("high", 1))
         interleaved.enqueue(Task("second", 2))
@@ -58,7 +57,7 @@ class TestPriorityQueue {
 
     @Test
     fun dynamicGrowthAndClearResetState() {
-        val queue = PriorityQueue<Int>(Comparator { left, right -> left.compareTo(right) }, 2)
+        val queue = PriorityQueue<Int>(2) { left, right -> left.compareTo(right) }
         val values = (0 ..< 200).map { (it * 37) % 101 }
         for (value in values) queue.enqueue(value)
         assertEquals(values.size, queue.size)
@@ -78,20 +77,22 @@ class TestPriorityQueue {
 
     @Test
     fun handlesDuplicatesAndNegativeValues() {
-        val queue = PriorityQueue.priorityQueueOf(-1, 4, -1, 0, 4, -5)
+        val queue: PriorityQueue<Int> = [-1, 4, -1, 0, 4, -5]
         assertEquals([-5, -1, -1, 0, 4, 4], List(6) { queue.dequeue()!! })
     }
 
     @Test
     fun rejectsNegativeInitialCapacity() {
-        assertFailsWith<IllegalArgumentException> { PriorityQueue<Int>(Comparator { left, right -> left.compareTo(right) }, -1) }
+        assertFailsWith<IllegalArgumentException> {
+            PriorityQueue<Int>(-1) { left, right -> left.compareTo(right) }
+        }
     }
 
     @Test
-    fun heapifiesLargeBatchesWithStableComparatorTies() {
+    fun largeBatchesWithStableComparatorTies() {
         val tasks = Array(513) { index -> Task(index.toString(), (512 - index) % 7) }
         val comparator = Comparator<Task> { left, right -> left.priority.compareTo(right.priority) }
-        val queue = PriorityQueue.priorityQueueOf(comparator, *tasks)
+        val queue = PriorityQueue.of(*tasks, comparator = comparator)
         val appended = Task("last", 1)
         queue.enqueue(appended)
         val expected = (tasks.asList() + appended).sortedWith(comparator)

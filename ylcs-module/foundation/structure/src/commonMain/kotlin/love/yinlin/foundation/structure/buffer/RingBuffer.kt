@@ -1,9 +1,5 @@
 package love.yinlin.foundation.structure.buffer
 
-/**
- * Keeps the newest [capacity] values, with index zero at the oldest retained value.
- * Appending to a full buffer overwrites its oldest value. Instances are not thread-safe.
- */
 class RingBuffer<T>(val capacity: Int) : AbstractList<T>(), RandomAccess {
     private val elements: Array<Any?>
     private var next = 0
@@ -15,8 +11,35 @@ class RingBuffer<T>(val capacity: Int) : AbstractList<T>(), RandomAccess {
         elements = arrayOfNulls(capacity)
     }
 
+    private fun wrappedIndex(index: Int): Int {
+        val tail = capacity - next
+        return if (index < tail) next + index else index - tail
+    }
+
+    private fun appendBuffer(source: RingBuffer<*>) {
+        val count = minOf(source.size, capacity)
+        if (count == 0) return
+
+        val sourceElements = source.elements
+        val sourceIndex = source.size - count
+        var from = if (source.size == source.capacity) source.wrappedIndex(sourceIndex) else sourceIndex
+        var remaining = count
+
+        while (remaining > 0) {
+            val chunk = minOf(remaining, sourceElements.size - from, capacity - next)
+            sourceElements.copyInto(elements, next, from, from + chunk)
+            from += chunk
+            next += chunk
+            if (from == sourceElements.size) from = 0
+            if (next == capacity) next = 0
+            remaining -= chunk
+        }
+
+        size += minOf(count, capacity - size)
+    }
+
     override fun get(index: Int): T {
-        if (index !in 0 ..< size) throw IndexOutOfBoundsException("index: $index, size: $size")
+        if (index !in indices) throw IndexOutOfBoundsException("index: $index, size: $size")
         @Suppress("UNCHECKED_CAST")
         return elements[if (size == capacity) wrappedIndex(index) else index] as T
     }
@@ -33,39 +56,15 @@ class RingBuffer<T>(val capacity: Int) : AbstractList<T>(), RandomAccess {
         if (capacity == 0) return
         if (values is RingBuffer<*>) {
             if (values !== this || size < capacity) appendBuffer(values)
-            return
         }
-        for (value in values) append(value)
-    }
-
-    private fun appendBuffer(source: RingBuffer<*>) {
-        val count = minOf(source.size, capacity)
-        if (count == 0) return
-        // A partial self-append first copies into free slots, then uses an overlapping copy at the head.
-        val sourceElements = source.elements
-        val sourceIndex = source.size - count
-        var from = if (source.size == source.capacity) source.wrappedIndex(sourceIndex) else sourceIndex
-        var remaining = count
-        while (remaining > 0) {
-            val chunk = minOf(remaining, sourceElements.size - from, capacity - next)
-            sourceElements.copyInto(elements, next, from, from + chunk)
-            from += chunk
-            next += chunk
-            if (from == sourceElements.size) from = 0
-            if (next == capacity) next = 0
-            remaining -= chunk
+        else {
+            for (value in values) append(value)
         }
-        size += minOf(count, capacity - size)
     }
 
     fun clear() {
         elements.fill(null, toIndex = size)
         next = 0
         size = 0
-    }
-
-    private fun wrappedIndex(index: Int): Int {
-        val tail = capacity - next
-        return if (index < tail) next + index else index - tail
     }
 }

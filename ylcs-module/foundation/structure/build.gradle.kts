@@ -14,6 +14,10 @@ rachel {
         harmonyTarget = true
 
         sources {
+            commonMain {
+                lib(projects.ylcsModule.core)
+            }
+
             commonTest {
                 lib(libs.test)
             }

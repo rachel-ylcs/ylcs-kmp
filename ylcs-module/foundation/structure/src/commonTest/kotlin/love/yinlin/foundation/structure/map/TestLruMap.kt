@@ -31,7 +31,7 @@ class TestLruMap {
         assertFalse(map.touch(4))
         map.put(null, 5)
         assertTrue(null in map)
-        assertEquals<List<Int?>>([1, 3, null], List(map.size) { map.removeOldest()!!.key })
+        assertEquals([1, 3, null], List(map.size) { map.removeOldest()!!.key })
         map.put(9, 10)
         map.clear()
         assertTrue(map.isEmpty)
