@@ -81,28 +81,12 @@ jobs:
           task: ylcs-app:ios-app:linkDebugFrameworkIosArm64
 
   build-nativeDesktop:
-    name: Build Native Desktop / ${{ matrix.target }}
+    name: Build Native Desktop
     needs: changes
     if: >-
       ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.changes.result == 'success') &&
         contains(fromJSON(inputs.changed || needs.changes.outputs.changed || '[]'), 'build-nativeDesktop') }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - runner: ubuntu-24.04
-            target: Linux
-          - runner: macos-26
-            target: Macos
-    runs-on: ${{ matrix.runner }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          submodules: recursive
-      - uses: ./.github/actions/gradle-build
-        with:
-          task: ylcs-app:native-desktop-app:linkDebugExecutable${{ matrix.target }}
-          native-tools: 'true'
+    uses: ./.github/workflows/build-native-desktop.yml
 
   build-windows-native:
     name: Build Windows Native Desktop and Mod Manager

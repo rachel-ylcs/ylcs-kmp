@@ -1,0 +1,25 @@
+name: Build Native Desktop
+
+on:
+  workflow_call:
+
+jobs:
+  build-nativeDesktop:
+    name: ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            target: Linux
+          - runner: macos-26
+            target: Macos
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: ./.github/actions/gradle-build
+        with:
+          task: ylcs-app:native-desktop-app:linkDebugExecutable${{ matrix.target }}
+          native-tools: 'true'

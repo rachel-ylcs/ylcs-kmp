@@ -1,0 +1,88 @@
+name: Benchmark Matrix
+
+on:
+  workflow_call:
+    inputs:
+      profile:
+        description: Benchmark configuration.
+        type: string
+        default: main
+
+jobs:
+  benchmark:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: ${{ matrix.timeout }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: JVM, Web JS and Web Wasm
+            slug: linux-jvm-web
+            runner: ubuntu-latest
+            timeout: 180
+            native-compose: false
+            targets: desktop js wasmJs
+          - name: Native Linux
+            slug: linux
+            runner: ubuntu-latest
+            timeout: 90
+            native-compose: true
+            targets: linuxX64
+          - name: Native Windows
+            slug: windows
+            runner: windows-latest
+            timeout: 90
+            native-compose: true
+            targets: mingwX64
+          - name: Native macOS
+            slug: macos
+            runner: macos-26
+            timeout: 120
+            native-compose: true
+            targets: macosArm64
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Setup Build Environment
+        uses: ./.github/actions/setup-build
+        with:
+          msvc: ${{ matrix.native-compose && runner.os == 'Windows' }}
+          native-tools: ${{ matrix.native-compose }}
+
+      - name: Run Benchmarks
+        env:
+          BENCHMARK_PROFILE: ${{ (github.event_name == 'push' || inputs.profile == 'smoke') && 'Smoke' || '' }}
+          BENCHMARK_TARGETS: ${{ matrix.targets }}
+          NATIVE_COMPOSE: ${{ matrix.native-compose }}
+        run: |
+          read -r -a targets <<< "$BENCHMARK_TARGETS"
+          mkdir -p build/benchmark-timing
+          status=0
+          for target in "${targets[@]}"; do
+            start=$(date +%s)
+            GRADLE_RETRY_LOG="build/benchmark-timing/gradle-$target.log" \
+              bash .github/scripts/gradle_retry.sh ./gradlew ":ylcs-module:benchmark:${target}${BENCHMARK_PROFILE}Benchmark" \
+                "-Prachel.native.compose=$NATIVE_COMPOSE" -Prachel.harmony=false --console=plain --stacktrace || status=$?
+            elapsed=$(( $(date +%s) - start ))
+            printf '{"target":"%s","seconds":%s}\n' "$target" "$elapsed" > "build/benchmark-timing/$target.timing.json"
+          done
+          exit "$status"
+
+      - name: Upload Benchmark Results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          overwrite: true
+          name: benchmark-${{ matrix.slug }}
+          path: |
+            ylcs-module/benchmark/build/reports/benchmarks/**/*.json
+            build/benchmark-timing/**/*.json
+          if-no-files-found: warn
+          retention-days: 14

@@ -57,6 +57,7 @@ build-nativeDesktop: &build-nativeDesktop
   - 'native-compose/upstream/**'
   - 'native-compose/gradle/**'
   - 'ylcs-app/native-desktop-app/**'
+  - '.github/workflows/build-native-desktop.yml'
 build-web: &build-web
   - *build-client
   - 'ylcs-module/**/webMain/**'
@@ -256,6 +257,7 @@ benchmark:
   - '.github/scripts/benchmark_report.py'
   - '.github/scripts/gradle_retry.sh'
   - '.github/workflows/benchmark.yml'
+  - '.github/workflows/benchmark-matrix.yml'
 
 lint:
   - '**/*.kt'
