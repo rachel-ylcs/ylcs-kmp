@@ -28,16 +28,6 @@ rachel {
                     projects.ylcsModule.compose.platformView,
                 )
             }
-
-            iosMain(commonMain)
-
-            nativeDesktopMain(commonMain)
-
-            webMain(commonMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
         }
 
         windows {

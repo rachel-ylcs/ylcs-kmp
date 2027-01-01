@@ -18,7 +18,7 @@ rachel {
         }
 
         sources {
-            nativeDesktopMain(commonMain) {
+            nativeDesktopMain {
                 lib(
                     projects.ylcsApp.cs,
 

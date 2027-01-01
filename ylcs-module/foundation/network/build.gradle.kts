@@ -31,17 +31,15 @@ rachel {
                 )
             }
 
-            androidMain(commonMain) {
+            androidMain {
                 lib(libs.ktor.okhttp)
             }
 
-            appleMain(commonMain) {
+            appleMain {
                 lib(libs.ktor.apple)
             }
 
-            iosMain(appleMain)
-
-            desktopMain(commonMain) {
+            desktopMain {
                 lib(libs.ktor.okhttp)
             }
 
@@ -57,15 +55,9 @@ rachel {
 
             harmonyMain(cioMain)
 
-            macosMain(appleMain)
-
-            webMain(commonMain) {
+            webMain {
                 lib(libs.ktor.js)
             }
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
         }
     }
 }

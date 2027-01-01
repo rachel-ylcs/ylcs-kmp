@@ -5,7 +5,6 @@ import love.yinlin.nativebridge.NativeApplicationExtension
 import love.yinlin.nativebridge.NativeBridgeExtension
 import love.yinlin.nativebridge.NativeDesktopDistribution
 import love.yinlin.nativeide.configureNativeForwardDeclarationsIde
-import org.gradle.api.NamedDomainObjectContainer
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.gradle.api.Project
 import org.gradle.api.artifacts.VersionCatalogsExtension
@@ -47,118 +46,6 @@ private fun Project.configureWasmNodeSkiko(target: KotlinWasmJsTargetDsl) {
         }
         target.nodejs {
             testTask { nodeJsArgs.add(preload) }
-        }
-    }
-}
-
-class NativeSourceSetReference internal constructor(resolve: () -> KotlinSourceSet) {
-    internal val actions = mutableListOf<KotlinSourceSet.() -> Unit>()
-    internal val sourceSet: KotlinSourceSet by lazy { resolve().apply { actions.forEach { it(this) } } }
-}
-
-class KotlinMultiplatformSourceSetsScope(
-    p: Project,
-    private val extension: KotlinMultiplatformExtension,
-    private val set: NamedDomainObjectContainer<KotlinSourceSet>
-) : KotlinSourceSetsScope(p, set) {
-    private val desktopSources = mutableMapOf<String, NativeSourceSetReference>()
-    private val nativeParents = mutableListOf<() -> Unit>()
-
-    val commonMain: KotlinSourceSet by lazy { with(extension) { set.commonMain.get() } }
-    val commonTest: KotlinSourceSet by lazy { with(extension) { set.commonTest.get() } }
-    val cppMain: KotlinSourceSet by lazy { p.getCppMain(set) }
-    val cinteropMain: KotlinSourceSet by lazy { set.maybeCreate("cinteropMain") }
-    val nativeMain = NativeSourceSetReference { set.maybeCreate("nativeMain") }
-    val nativeTest = NativeSourceSetReference { set.maybeCreate("nativeTest") }
-    val nativeDesktopMain = NativeSourceSetReference { set.maybeCreate("nativeDesktopMain") }
-    val nativeDesktopTest = NativeSourceSetReference { set.maybeCreate("nativeDesktopTest") }
-    val harmonyMain = NativeSourceSetReference { set.getByName("harmonyMain") }
-    val harmonyTest = NativeSourceSetReference { set.getByName("harmonyTest") }
-    val androidMain: KotlinSourceSet by lazy { with(extension) { set.androidMain.get() } }
-    val androidTest: KotlinSourceSet by lazy { set.getByName("androidHostTest") }
-    val appleMain: KotlinSourceSet by lazy { with(extension) { set.appleMain.get() } }
-    val appleTest: KotlinSourceSet by lazy { with(extension) { set.appleTest.get() } }
-    val iosMain: KotlinSourceSet by lazy {
-        val sourceSet = with(extension) { set.iosMain.get() }
-        extension.targets.withType(KotlinNativeTarget::class.java).configureEach {
-            if (konanTarget.family == Family.IOS) {
-                compilations.configureEach {
-                    if (name == "main" && defaultSourceSet != sourceSet) defaultSourceSet.dependsOn(sourceSet)
-                }
-            }
-        }
-        sourceSet
-    }
-    val iosTest: KotlinSourceSet by lazy { with(extension) { set.iosTest.get() } }
-    val desktopMain: KotlinSourceSet by lazy { set.getByName("desktopMain") }
-    val desktopTest: KotlinSourceSet by lazy { set.getByName("desktopTest") }
-    val webMain: KotlinSourceSet by lazy { with(extension) { set.webMain.get() } }
-    val webTest: KotlinSourceSet by lazy { with(extension) { set.webTest.get() } }
-    val jsMain: KotlinSourceSet by lazy { with(extension) { set.jsMain.get() } }
-    val jsTest: KotlinSourceSet by lazy { with(extension) { set.jsTest.get()} }
-    val wasmJsMain: KotlinSourceSet by lazy { with(extension) { set.wasmJsMain.get() } }
-    val wasmJsTest: KotlinSourceSet by lazy { with(extension) { set.wasmJsTest.get() } }
-
-    val windowsMain = desktopSource("windowsMain")
-    val windowsTest = desktopSource("windowsTest")
-    val linuxMain = desktopSource("linuxMain")
-    val linuxTest = desktopSource("linuxTest")
-    val macosMain = desktopSource("macosMain")
-    val macosTest = desktopSource("macosTest")
-
-    val skikoMain: KotlinSourceSet by lazy { set.maybeCreate("skikoMain") }
-    val skikoTest: KotlinSourceSet by lazy { set.maybeCreate("skikoTest") }
-    val jvmMain: KotlinSourceSet by lazy { set.maybeCreate("jvmMain") }
-    val jvmTest: KotlinSourceSet by lazy { set.maybeCreate("jvmTest") }
-    val clientMain: KotlinSourceSet by lazy { set.maybeCreate("clientMain") }
-    val clientTest: KotlinSourceSet by lazy { set.maybeCreate("clientTest") }
-    val posixMain: KotlinSourceSet by lazy { set.maybeCreate("posixMain") }
-    val posixTest: KotlinSourceSet by lazy { set.maybeCreate("posixTest") }
-    val pcMain: KotlinSourceSet by lazy { set.maybeCreate("pcMain") }
-    val pcTest: KotlinSourceSet by lazy { set.maybeCreate("pcTest") }
-
-    private fun desktopSource(name: String): NativeSourceSetReference = NativeSourceSetReference { set.getByName(name) }.also { desktopSources[name] = it }
-
-    operator fun NativeSourceSetReference.invoke(vararg parents: KotlinSourceSet, block: KotlinSourceSet.() -> Unit = {}) {
-        actions += {
-            parents.forEach { dependsOn(it) }
-            block()
-        }
-    }
-
-    operator fun NativeSourceSetReference.invoke(parent: NativeSourceSetReference, vararg parents: KotlinSourceSet, block: KotlinSourceSet.() -> Unit = {}) {
-        actions += {
-            dependsOn(parent.sourceSet)
-            parents.forEach { dependsOn(it) }
-            block()
-        }
-    }
-
-    operator fun KotlinSourceSet.invoke(parent: NativeSourceSetReference, vararg parents: KotlinSourceSet, block: KotlinSourceSet.() -> Unit = {}) {
-        nativeParents += {
-            dependsOn(parent.sourceSet)
-            parents.forEach { dependsOn(it) }
-            block()
-        }
-    }
-
-    operator fun List<KotlinSourceSet>.invoke(parent: NativeSourceSetReference, vararg parents: KotlinSourceSet, block: KotlinSourceSet.() -> Unit = {}) {
-        for (source in this) source(parent, *parents, block = block)
-    }
-
-    internal fun configureNativeSources() {
-        nativeParents.forEach { it() }
-        for (target in extension.targets.withType(KotlinNativeTarget::class.java)) {
-            for (compilation in target.compilations) {
-                val source = desktopSources[compilation.defaultSourceSet.name] ?: continue
-                val shared = if (compilation.name == "main") nativeDesktopMain else nativeDesktopTest
-                if (shared.actions.isNotEmpty()) compilation.defaultSourceSet.dependsOn(shared.sourceSet)
-                if (source.actions.isNotEmpty()) source.sourceSet
-            }
-        }
-        if (set.findByName("harmonyMain") != null) {
-            if (harmonyMain.actions.isNotEmpty()) harmonyMain.sourceSet
-            if (harmonyTest.actions.isNotEmpty()) harmonyTest.sourceSet
         }
     }
 }
@@ -704,13 +591,11 @@ open class KotlinMultiplatformTemplate : KotlinTemplate<KotlinMultiplatformExten
 
             // SourceSet
             if (harmonyTarget && targets.none { it.name != "metadata" }) jvm("harmonyTooling")
-            KotlinMultiplatformSourceSetsScope(this@build, extension, sourceSets).apply {
-                source()
-                configureNativeSources()
-            }
+            val scope = KotlinMultiplatformSourceSetsScope(this@build, extension).apply { source() }
+            action()
+            scope.configure()
 
             if (composeTestsEnabled) this@build.configureComposeTest(this)
-            action()
         }
 
         extensions.findByType<ComposeCompilerGradlePluginExtension>()?.apply {

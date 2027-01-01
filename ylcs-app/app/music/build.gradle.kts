@@ -37,23 +37,13 @@ rachel {
                 lib(libs.test)
             }
 
-            iosMain(commonMain)
-
-            desktopMain(commonMain) {
+            desktopMain {
                 lib(
                     projects.ylcsModule.platform.ffi.posix,
                     projects.ylcsModule.platform.ffi.win32,
                     projects.ylcsModule.platform.ffi.macos,
                 )
             }
-
-            nativeDesktopMain(commonMain)
-
-            webMain(commonMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
         }
     }
 }

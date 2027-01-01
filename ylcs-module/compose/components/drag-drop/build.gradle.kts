@@ -27,19 +27,11 @@ rachel {
                 )
             }
 
-            iosMain(commonMain)
-
             val nativeDropMain by create(commonMain)
 
             nativeDesktopMain(nativeDropMain)
 
             harmonyMain(nativeDropMain)
-
-            webMain(commonMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
         }
     }
 }

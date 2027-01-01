@@ -17,7 +17,7 @@ rachel {
         iosFrameworkIsStatic = true
 
         sources {
-            iosMain(commonMain) {
+            iosMain {
                 lib(projects.ylcsApp.app.portal)
             }
         }

@@ -31,22 +31,6 @@ rachel {
                     projects.ylcsModule.compose.core
                 )
             }
-
-            skikoMain(commonMain)
-
-            iosMain(skikoMain)
-
-            harmonyMain(skikoMain)
-
-            desktopMain(skikoMain)
-
-            nativeDesktopMain(skikoMain)
-
-            webMain(skikoMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
         }
     }
 }

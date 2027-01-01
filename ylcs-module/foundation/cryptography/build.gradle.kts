@@ -30,30 +30,6 @@ rachel {
                     libs.kotlinx.coroutines.test,
                 )
             }
-
-            appleMain(commonMain)
-
-            jvmMain(commonMain)
-
-            androidMain(jvmMain)
-
-            iosMain(appleMain)
-
-            harmonyMain(commonMain)
-
-            desktopMain(jvmMain)
-
-            webMain(commonMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
-
-            windowsMain(commonMain)
-
-            linuxMain(commonMain)
-
-            macosMain(appleMain)
         }
     }
 }

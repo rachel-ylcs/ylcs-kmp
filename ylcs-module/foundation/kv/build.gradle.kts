@@ -24,14 +24,14 @@ rachel {
                 )
             }
 
-            androidMain(commonMain) {
+            androidMain {
                 lib(
                     ExportLib,
                     libs.mmkv
                 )
             }
 
-            iosMain(commonMain) {
+            iosMain {
                 lib(
                     ExportLib,
                     libs.mmkv
@@ -41,12 +41,6 @@ rachel {
             desktopMain(cppMain) {
                 lib(projects.ylcsModule.platform.libloader)
             }
-
-            webMain(commonMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
 
             cinteropMain(cppMain)
 

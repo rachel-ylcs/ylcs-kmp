@@ -33,31 +33,11 @@ rachel {
                 )
             }
 
-            cinteropMain(commonMain)
-
             appleMain(cinteropMain)
-
-            jvmMain(commonMain)
-
-            androidMain(jvmMain)
-
-            iosMain(appleMain)
-
-            harmonyMain(commonMain)
-
-            desktopMain(jvmMain)
-
-            webMain(commonMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
 
             windowsMain(cinteropMain)
 
             linuxMain(cinteropMain)
-
-            macosMain(appleMain)
         }
     }
 }

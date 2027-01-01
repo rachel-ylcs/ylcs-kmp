@@ -32,12 +32,6 @@ rachel {
                     projects.ylcsModule.compose.theme,
                 )
             }
-
-            pcMain(commonMain)
-
-            desktopMain(pcMain)
-
-            nativeDesktopMain(pcMain)
         }
     }
 }

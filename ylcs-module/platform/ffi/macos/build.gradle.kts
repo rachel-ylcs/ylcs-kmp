@@ -18,7 +18,6 @@ rachel {
                     projects.ylcsModule.platform.ffi.core,
                 )
             }
-
         }
     }
 }

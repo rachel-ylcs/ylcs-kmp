@@ -30,19 +30,9 @@ rachel {
                 lib(libs.test, libs.kotlinx.coroutines.test)
             }
 
-            androidMain(commonMain) {
+            androidMain {
                 lib(libs.androidx.activity.compose)
             }
-
-            iosMain(commonMain)
-
-            nativeDesktopMain(commonMain)
-
-            webMain(commonMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
         }
     }
 }

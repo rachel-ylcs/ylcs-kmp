@@ -31,23 +31,7 @@ rachel {
                 )
             }
 
-            cinteropMain(commonMain)
-
-            jvmMain(commonMain)
-
-            androidMain(jvmMain)
-
             iosMain(cinteropMain)
-
-            harmonyMain(commonMain)
-
-            desktopMain(jvmMain)
-
-            webMain(commonMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
 
             nativeDesktopMain(cinteropMain)
         }

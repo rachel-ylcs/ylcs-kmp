@@ -24,31 +24,19 @@ rachel {
                 )
             }
 
-            androidMain(commonMain) {
+            androidMain {
                 lib(
                     ExportLib,
                     libs.androidx.activity,
                 )
             }
 
-            iosMain(commonMain)
-
-            harmonyMain(commonMain) {
+            harmonyMain {
                 lib(
                     ExportLib,
                     projects.ylcsModule.platform.native.harmony.napi,
                 )
             }
-
-            desktopMain(commonMain)
-
-            webMain(commonMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
-
-            nativeDesktopMain(commonMain)
         }
     }
 }

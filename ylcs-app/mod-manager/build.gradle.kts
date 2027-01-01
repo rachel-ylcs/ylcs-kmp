@@ -23,7 +23,7 @@ rachel {
                 lib(libs.compose.resources)
             }
 
-            nativeDesktopMain(commonMain) {
+            nativeDesktopMain {
                 lib(
                     projects.ylcsModule.foundation.compression,
                     projects.ylcsApp.mod,

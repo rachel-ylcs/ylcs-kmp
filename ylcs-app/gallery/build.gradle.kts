@@ -41,14 +41,6 @@ rachel {
                     projects.ylcsModule.compose.components.paginationLayout,
                 )
             }
-
-            nativeDesktopMain(commonMain)
-
-            webMain(commonMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
         }
 
         desktopPackage {

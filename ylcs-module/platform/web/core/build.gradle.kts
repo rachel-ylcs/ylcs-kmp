@@ -15,7 +15,7 @@ rachel {
         desktopTarget = false
 
         sources {
-            webMain(commonMain) {
+            webMain {
                 lib(
                     libs.kotlinx.coroutines,
                     ExportLib,
@@ -24,20 +24,12 @@ rachel {
                 )
             }
 
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
-
-            webTest(commonTest) {
+            webTest {
                 lib(
                     libs.test,
                     libs.kotlinx.coroutines.test
                 )
             }
-
-            jsTest(webTest)
-
-            wasmJsTest(webTest)
         }
     }
 }

@@ -31,28 +31,6 @@ rachel {
                     libs.kotlinx.coroutines.test
                 )
             }
-
-            skikoMain(commonMain)
-
-            androidMain(commonMain)
-
-            iosMain(skikoMain)
-
-            harmonyMain(skikoMain)
-
-            desktopMain(skikoMain)
-
-            webMain(skikoMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
-
-            windowsMain(skikoMain)
-
-            linuxMain(skikoMain)
-
-            macosMain(skikoMain)
         }
     }
 }

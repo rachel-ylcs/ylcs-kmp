@@ -13,15 +13,5 @@ rachel {
         desktopTarget = false
         webTarget = false
         harmonyTarget = true
-
-        sources {
-            nativeMain(commonMain)
-
-            iosMain(nativeMain)
-
-            nativeDesktopMain(nativeMain)
-
-            harmonyMain(nativeMain)
-        }
     }
 }

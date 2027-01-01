@@ -4,7 +4,7 @@ description: 理解 Rachel 的显式源集层级、依赖导出、公共 API 与
 
 # 源集与 API
 
-<p class="rc-lead">Rachel 关闭了 Kotlin 默认层级模板。目标叶子仍继承 commonMain 或 commonTest，模块可以声明其他共享源集及其依赖关系。</p>
+<p class="rc-lead">Rachel 根据模板启用的目标和预置源集的覆盖范围自动连接源集。模块脚本只需要配置本地依赖和额外的继承关系。</p>
 
 ## 源集层级
 
@@ -20,10 +20,10 @@ commonMain
 | 源集 | 典型职责 |
 | --- | --- |
 | `commonMain` | 所有启用目标共享的模型、状态与逻辑 |
-| `clientMain` | Android、iOS、JVM 和 Native 桌面端共享实现 |
+| `clientMain` | Android、iOS、Harmony、Desktop JVM 和 Native 桌面端共享实现 |
 | `jvmMain` | Android 与 JVM Desktop 共享实现 |
 | `webMain` | JS 与 WasmJS 共享实现 |
-| `nativeMain` | Kotlin/Native 共享实现 |
+| `nativeMain` | iOS、Harmony、Windows、Linux、macOS 的 Kotlin/Native 共享实现 |
 | `nativeDesktopMain` | Windows、Linux、macOS 的 Kotlin/Native 共享实现 |
 | `posixMain` | iOS、Linux、macOS 共享的 POSIX 实现 |
 | `appleMain`、`iosMain` | Apple 共享实现和 iOS 专属实现 |
@@ -31,7 +31,11 @@ commonMain
 | `pcMain` | JVM 桌面和三个桌面 Native 目标共享实现 |
 | `androidMain`、`desktopMain` | 平台专属入口与系统 API |
 
-声明 `iosMain` 后，模板会让已注册的 iOS 目标继承它。声明 `nativeDesktopMain` 或 `nativeDesktopTest` 后，实际启用的桌面 Native 目标继承对应的源集。源集也可以有多个父节点，例如 macOS 可以同时继承桌面 Native 与 Apple 共享实现。只有转接作用的空源集可以省略，已有依赖、资源或共享实现的源集应保留。
+预置源集既可以通过 `sources {}` 声明，也可以通过 `src/<源集>/` 的目录启用。只有依赖的源集可以只写脚本。有 `webMain` 就会自动接到启用的 JS 和 Wasm 编译。`skikoMain` 同时启用时，`webMain` 也会自动继承它，因此 Web 共享代码可以直接使用 Skiko 声明。
+
+两个已启用的预置源集中，覆盖范围较窄的一方会继承完全覆盖它的另一方，例如 `appleMain` 继承 `posixMain`。模板按完整的 target 对应表判断，当前构建禁用某些目标时也使用同一规则。覆盖范围只有部分重叠时，两个源集分别由重叠目标继承。没有父源集的 Main 源集默认继承 `commonMain`。自定义源集、`cppMain` 和 `cinteropMain` 的继承关系由模块显式声明。
+
+单元测试同样按目标接线。对应的测试源集有目录或脚本声明时，会沿主源集的父级关系连接，例如 `desktopMain → skikoMain → commonMain` 对应 `desktopTest → skikoTest → commonTest`。没有启用的中间测试源集会被跳过。
 
 ## 依赖导出
 

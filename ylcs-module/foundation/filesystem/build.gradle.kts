@@ -31,44 +31,12 @@ rachel {
                 )
             }
 
-            jvmMain(commonMain)
-
-            nativeMain(commonMain)
-
-            posixMain(nativeMain)
-
-            appleMain(posixMain)
-
-            androidMain(jvmMain)
-
-            iosMain(appleMain)
-
-            harmonyMain(nativeMain) {
+            harmonyMain {
                 lib(
                     projects.ylcsModule.platform.native.harmony.core,
                     projects.ylcsModule.platform.native.harmony.arkts,
                 )
             }
-
-            desktopMain(jvmMain)
-
-            webMain(commonMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
-
-            webTest(commonTest)
-
-            jsTest(webTest)
-
-            wasmJsTest(webTest)
-
-            windowsMain(nativeMain)
-
-            linuxMain(posixMain)
-
-            macosMain(appleMain)
         }
     }
 }

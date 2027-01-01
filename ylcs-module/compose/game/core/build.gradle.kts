@@ -28,24 +28,6 @@ rachel {
                     projects.ylcsModule.foundation.structure,
                 )
             }
-
-            skikoMain(commonMain)
-
-            iosMain(skikoMain)
-
-            harmonyMain(skikoMain)
-
-            desktopMain(skikoMain)
-
-            windowsMain(skikoMain)
-
-            linuxMain(skikoMain)
-
-            macosMain(skikoMain)
-
-            jsMain(skikoMain)
-
-            wasmJsMain(skikoMain)
         }
     }
 }

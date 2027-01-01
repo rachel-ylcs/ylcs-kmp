@@ -35,23 +35,13 @@ rachel {
                 )
             }
 
-            iosMain(commonMain)
-
             harmonyMain {
                 lib(projects.ylcsModule.platform.native.harmony.arkts)
             }
 
-            desktopMain(commonMain) {
+            desktopMain {
                 lib(projects.ylcsModule.platform.libloader)
             }
-
-            webMain(commonMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
-
-            nativeDesktopMain(commonMain)
         }
     }
 }

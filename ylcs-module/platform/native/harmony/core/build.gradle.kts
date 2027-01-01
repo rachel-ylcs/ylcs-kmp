@@ -18,7 +18,7 @@ rachel {
         harmonyTarget = true
 
         sources {
-            harmonyMain(commonMain) {
+            harmonyMain {
                 lib(
                     ExportLib,
                     projects.ylcsModule.runtime

@@ -54,32 +54,16 @@ rachel {
                 )
             }
 
-            skikoMain(commonMain) {
+            skikoMain {
                 lib(
                     ExportLib,
                     libs.skiko
                 )
             }
 
-            iosMain(skikoMain)
-
-            harmonyMain(skikoMain) {
+            harmonyMain {
                 lib(projects.ylcsModule.platform.native.harmony.core)
             }
-
-            desktopMain(skikoMain)
-
-            windowsMain(skikoMain)
-
-            linuxMain(skikoMain)
-
-            macosMain(skikoMain)
-
-            webMain(skikoMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
         }
     }
 }

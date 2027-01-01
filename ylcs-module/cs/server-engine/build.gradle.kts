@@ -15,7 +15,7 @@ rachel {
         nativeDesktopTarget = true
 
         sources {
-            nativeDesktopMain(commonMain) {
+            nativeDesktopMain {
                 lib(
                     libs.ktor.json,
                     libs.ktor.server.cio,

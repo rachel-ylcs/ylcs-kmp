@@ -24,8 +24,6 @@ rachel {
                     projects.ylcsModule.compose.screen,
                 )
             }
-
-            nativeDesktopMain(commonMain)
         }
 
         desktopPackage {

@@ -24,33 +24,17 @@ rachel {
                 )
             }
 
-            pcMain(commonMain)
-
-            iosMain(commonMain)
-
-            harmonyMain(commonMain) {
+            harmonyMain {
                 lib(projects.ylcsModule.platform.native.harmony.core)
             }
 
-            desktopMain(pcMain) {
+            desktopMain {
                 lib(
                     projects.ylcsModule.platform.ffi.posix,
                     projects.ylcsModule.platform.ffi.win32,
                     projects.ylcsModule.platform.ffi.macos,
                 )
             }
-
-            windowsMain(pcMain)
-
-            linuxMain(pcMain)
-
-            macosMain(pcMain)
-
-            webMain(commonMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
         }
     }
 }

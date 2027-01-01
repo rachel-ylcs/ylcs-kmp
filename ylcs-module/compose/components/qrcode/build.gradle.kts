@@ -31,31 +31,23 @@ rachel {
                 lib(libs.test)
             }
 
-            androidMain(commonMain) {
+            androidMain {
                 lib(
                     libs.scan.android,
                     libs.scan.camera.android
                 )
             }
 
-            iosMain(commonMain)
-
-            harmonyMain(commonMain) {
+            harmonyMain {
                 lib(
                     projects.ylcsModule.foundation.filesystem,
                     projects.ylcsModule.platform.native.harmony.arkts,
                 )
             }
 
-            nativeDesktopMain(commonMain)
-
-            webMain(commonMain) {
+            webMain {
                 lib(npm(libs.npm.jsqr))
             }
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
         }
     }
 }

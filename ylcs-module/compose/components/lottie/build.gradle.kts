@@ -26,31 +26,17 @@ rachel {
                 )
             }
 
-            androidMain(commonMain) {
+            androidMain {
                 lib(libs.lottie.android)
             }
 
-            skikoMain(commonMain) {
+            skikoMain {
                 lib(libs.skiko.lottie)
             }
 
-            iosMain(skikoMain)
-
-            harmonyMain(skikoMain)
-
-            desktopMain(skikoMain) {
+            desktopMain {
                 lib(libs.skiko.lottie.awt)
             }
-
-            windowsMain(skikoMain)
-
-            linuxMain(skikoMain)
-
-            macosMain(skikoMain)
-
-            jsMain(skikoMain)
-
-            wasmJsMain(skikoMain)
         }
     }
 }

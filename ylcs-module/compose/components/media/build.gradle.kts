@@ -41,7 +41,7 @@ rachel {
                 )
             }
 
-            androidMain(commonMain) {
+            androidMain {
                 lib(
                     ExportLib,
                     libs.media3.ui,
@@ -56,7 +56,7 @@ rachel {
 
             iosMain(audioInteropMain)
 
-            harmonyMain(commonMain) {
+            harmonyMain {
                 lib(
                     projects.ylcsModule.foundation.parser.lrc,
                     projects.ylcsModule.platform.native.harmony.core,
@@ -66,19 +66,15 @@ rachel {
 
             pcMain(audioBackendMain)
 
-            desktopMain(pcMain) {
+            desktopMain {
                 lib(projects.ylcsModule.platform.libloader)
             }
 
-            nativeDesktopMain(pcMain, audioInteropMain)
+            nativeDesktopMain(audioInteropMain)
 
-            webMain(commonMain) {
+            webMain {
                 lib(projects.ylcsModule.compose.platformView)
             }
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
         }
 
         actions {

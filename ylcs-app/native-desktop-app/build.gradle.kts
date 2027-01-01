@@ -19,7 +19,7 @@ rachel {
         desktopTarget = false
 
         sources {
-            nativeDesktopMain(commonMain) {
+            nativeDesktopMain {
                 lib(
                     libs.compose.resources,
                     projects.ylcsApp.app.portal,

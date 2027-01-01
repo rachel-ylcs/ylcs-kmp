@@ -12,29 +12,5 @@ rachel {
     multiplatform {
         nativeDesktopTarget = true
         harmonyTarget = true
-
-        sources {
-            posixMain(commonMain)
-
-            jvmMain(commonMain)
-
-            androidMain(jvmMain)
-
-            iosMain(posixMain)
-
-            desktopMain(jvmMain)
-
-            webMain(commonMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
-
-            windowsMain(commonMain)
-
-            linuxMain(posixMain)
-
-            macosMain(posixMain)
-        }
     }
 }

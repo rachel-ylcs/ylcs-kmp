@@ -18,13 +18,9 @@ rachel {
         desktopTarget = false
 
         sources {
-            webMain(commonMain) {
+            webMain {
                 lib(projects.ylcsApp.app.portal)
             }
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
         }
 
         webDevProxy(port = C.web.webServerPort, outputFileName = "${C.app.projectName}.js")

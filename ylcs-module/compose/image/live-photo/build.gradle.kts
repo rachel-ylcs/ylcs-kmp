@@ -30,31 +30,13 @@ rachel {
                 lib(libs.test)
             }
 
-            androidMain(commonMain)
-
-            iosMain(commonMain)
-
             harmonyMain(cppMain)
 
             pcMain(cppMain)
 
-            desktopMain(pcMain) {
+            desktopMain {
                 lib(projects.ylcsModule.platform.libloader)
             }
-
-            webMain(commonMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
-
-            nativeDesktopMain(pcMain)
-
-            windowsMain(nativeDesktopMain)
-
-            linuxMain(nativeDesktopMain)
-
-            macosMain(nativeDesktopMain)
         }
     }
 }

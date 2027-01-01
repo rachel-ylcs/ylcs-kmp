@@ -24,31 +24,9 @@ rachel {
                 )
             }
 
-            appleMain(commonMain)
-
-            jvmMain(commonMain)
-
-            androidMain(jvmMain)
-
-            iosMain(appleMain)
-
-            desktopMain(jvmMain)
-
-            webMain(commonMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
-
-            windowsMain(commonMain)
-
-            linuxMain(commonMain)
-
-            harmonyMain(commonMain) {
+            harmonyMain {
                 lib(projects.ylcsModule.platform.native.harmony.core)
             }
-
-            macosMain(appleMain)
         }
     }
 }

@@ -30,26 +30,16 @@ rachel {
                 )
             }
 
-            androidMain(commonMain) {
+            androidMain {
                 lib(
                     ExportLib,
                     libs.androidx.activity.compose
                 )
             }
 
-            iosMain(commonMain)
-
-            harmonyMain(commonMain) {
+            harmonyMain {
                 lib(projects.ylcsModule.platform.native.harmony.arkts)
             }
-
-            nativeDesktopMain(commonMain)
-
-            webMain(commonMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
         }
     }
 }

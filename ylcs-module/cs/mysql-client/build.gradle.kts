@@ -33,31 +33,11 @@ rachel {
                 )
             }
 
-            jvmMain(commonMain) {
+            jvmMain {
                 lib(libs.mariadb.jdbc)
             }
 
-            androidMain(jvmMain)
-
-            desktopMain(jvmMain)
-
             nativeMain(cppMain)
-
-            iosMain(nativeMain)
-
-            harmonyMain(nativeMain)
-
-            webMain(commonMain)
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
-
-            windowsMain(nativeMain)
-
-            linuxMain(nativeMain)
-
-            macosMain(nativeMain)
         }
     }
 }

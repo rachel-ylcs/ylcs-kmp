@@ -39,49 +39,27 @@ rachel {
                 )
             }
 
-            clientMain(commonMain)
-
-            nativeMain(clientMain)
-
-            jvmMain(clientMain)
-
-            appleMain(nativeMain)
-
-            androidMain(jvmMain) {
+            androidMain {
                 lib(
                     ExportLib,
                     libs.kotlinx.coroutines.android,
                 )
             }
 
-            iosMain(appleMain)
-
-            harmonyMain(nativeMain)
-
             // appleMain是原生objc，desktopMain是基于jvm的，不许在这加appleMain了:(
-            desktopMain(jvmMain) {
+            desktopMain {
                 lib(
                     ExportLib,
                     libs.kotlinx.coroutines.swing
                 )
             }
 
-            windowsMain(nativeMain)
-
-            linuxMain(nativeMain)
-
-            macosMain(appleMain)
-
-            webMain(commonMain) {
+            webMain {
                 lib(
                     ExportLib,
                     projects.ylcsModule.platform.web.core
                 )
             }
-
-            jsMain(webMain)
-
-            wasmJsMain(webMain)
         }
     }
 }
