@@ -1,10 +1,12 @@
 package love.yinlin.compose.image.animated
 
+import androidx.compose.runtime.Stable
 import love.yinlin.bit.lowUShort
 import love.yinlin.bit.byte2
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 
+@Stable
 class WebpFrame(
     val x: Int,
     val y: Int,

@@ -21,11 +21,8 @@ rachel {
             desktop {
                 cpp("src/nativeDesktopMain/cpp")
             }
-            native {
-                sources { layout.projectDirectory.dir("src/nativeDesktopMain/cpp/include") }
-            }
             harmony {
-                sources("src/nativeDesktopMain/cpp/include")
+                sources("src/nativeDesktopMain/cpp")
             }
         }
 

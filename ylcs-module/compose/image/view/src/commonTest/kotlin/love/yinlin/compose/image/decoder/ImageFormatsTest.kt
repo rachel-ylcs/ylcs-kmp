@@ -5,31 +5,15 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineStart
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeout
 import kotlinx.io.files.SystemTemporaryDirectory
 import love.yinlin.compose.image.ImageLoadSession
-import love.yinlin.compose.image.core.ByteArrayImageResult
-import love.yinlin.compose.image.core.ImageCache
-import love.yinlin.compose.image.core.ImageContentKey
-import love.yinlin.compose.image.core.ImageData
-import love.yinlin.compose.image.core.ImageDecoder
-import love.yinlin.compose.image.core.ImageFetchContext
-import love.yinlin.compose.image.core.ImageFormat
-import love.yinlin.compose.image.core.ImageInput
-import love.yinlin.compose.image.core.ImageInputResult
-import love.yinlin.compose.image.core.ImageProbe
-import love.yinlin.compose.image.core.ImageRender
-import love.yinlin.compose.image.core.ImageRenderContext
-import love.yinlin.compose.image.core.ImageSize
-import love.yinlin.compose.image.core.ImageSource
-import love.yinlin.compose.image.data.ImageConfiguration
+import love.yinlin.compose.image.core.*
+import love.yinlin.compose.image.loader.ImageConfiguration
 import love.yinlin.compose.image.data.RasterImageData
 import love.yinlin.compose.image.ico.Ico
 import love.yinlin.compose.image.livephoto.LivePhoto
@@ -41,6 +25,8 @@ import love.yinlin.compose.image.network.UrlImageInput
 import love.yinlin.compose.image.standard.BytesImageInput
 import love.yinlin.compose.image.svg.Svg
 import love.yinlin.concurrent.atomic
+import love.yinlin.coroutines.Coroutines
+import love.yinlin.exception.cleaning
 import love.yinlin.foundation.fs.File
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
@@ -48,17 +34,39 @@ import love.yinlin.platform.Platform
 import love.yinlin.platform.platform
 import kotlin.io.encoding.Base64
 import kotlin.random.Random
-import kotlin.test.AfterTest
-import kotlin.test.Test
-import kotlin.test.assertContentEquals
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertNotNull
-import kotlin.test.assertNull
-import kotlin.test.assertSame
-import kotlin.test.assertTrue
+import kotlin.test.*
+import kotlin.time.Duration.Companion.milliseconds
 
 class ImageFormatsTest {
+    private object TextFormat : ImageFormat {
+        override val renderer = object : ImageRender {
+            @Composable
+            override fun Render(data: ImageData, context: ImageRenderContext) {}
+        }
+
+        override val cache = object : ImageCache {
+            override fun store(data: ImageData): ImageData? = null
+        }
+
+        override suspend fun detect(probe: ImageProbe): Boolean = probe.source.inputs.size == 1 && probe.input(0).readString() == "<test-image/>"
+
+        override fun create(): ImageDecoder = ImageDecoder { context ->
+            check(context.input(0).readString() == "<test-image/>")
+            object : ImageData {
+                override val size = ImageSize(1, 1)
+                override val originalSize = size
+                override val byteCount = 0L
+            }
+        }
+    }
+
+    companion {
+        private val redPng16 = Base64.decode("iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAF0lEQVR4nGP4z8BAEiJN9aiGUQ1DSgMAkPn/Afnh+ngAAAAASUVORK5CYII=")
+        private val bluePng16 = Base64.decode("iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFUlEQVR4nGNgYPhPIhrVMKph2GoAAJLb/wFh5Z4RAAAAAElFTkSuQmCC")
+        private val bluePng32 = Base64.decode("iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAJklEQVR4nO3NsQkAAAjAsP7/tF7hIASyp5pjAoFAIBAIBAKB4EmwOkv8Lm7+zY4AAAAASUVORK5CYII=")
+        private val greenPng32 = Base64.decode("iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAJklEQVR4nO3NsQkAAAjAsP7/tF7hIASyp6ZbAoFAIBAIBAKB4EuwNof8LkGrxSIAAAAASUVORK5CYII=")
+    }
+
     private val loader = createLoader(ImageConfiguration(maxDiskCacheBytes = 0, formats = [Svg, LivePhoto, Ico, TextFormat]))
     private val ImageResult.image get() = (data as RasterImageData).image
     private val ImageResult.animation get() = (data as? RasterImageData)?.animation
@@ -95,16 +103,27 @@ class ImageFormatsTest {
                 loader.load(ImageRequest(ImageSource(input)))
             }
         }
-        try {
-            withContext(Dispatchers.Default) { withTimeout(5000) { started.awaitAll() } }
-            val loaded = withContext(Dispatchers.Default) {
-                withTimeout(2000) { loader.load(ImageRequest(ImageSource(BytesImageInput(bytes)))) }
+
+        cleaning({
+            Coroutines.io {
+                Coroutines.timeout(5000.milliseconds) {
+                    started.awaitAll()
+                }
             }
+
+            val loaded = Coroutines.io {
+                Coroutines.timeout(2000.milliseconds) {
+                    loader.load(ImageRequest(ImageSource(BytesImageInput(bytes))))
+                }
+            }
+
             assertEquals(IntSize(16, 16), loaded.size)
             assertSame(Svg.renderer, loaded.renderer)
             assertTrue(waiting.none { it.isCompleted })
+        }) {
+            release.complete(Unit)
         }
-        finally { release.complete(Unit) }
+
         assertEquals(6, waiting.awaitAll().size)
     }
 
@@ -136,10 +155,10 @@ class ImageFormatsTest {
             val cache = ImageDiskCache(directory, maxBytes = 1024, maxSourceBytes = 256)
             val key = "test:image"
             assertNull(cache.read(key))
-            cache.write(key, byteArrayOf(1, 2, 3))
-            assertContentEquals(byteArrayOf(1, 2, 3), cache.read(key))
+            cache.write(key, [1, 2, 3])
+            assertContentEquals([1, 2, 3], cache.read(key))
             val record = File(directory, "rachel-image", ImageContentKey.hash(key))
-            assertTrue(record.writeByteArray(byteArrayOf(0, 1)))
+            assertTrue(record.writeByteArray([0, 1]))
             assertNull(cache.read(key))
             assertFalse(record.exists())
         }
@@ -151,6 +170,7 @@ class ImageFormatsTest {
         val opened = CompletableDeferred<Unit>()
         val release = CompletableDeferred<Unit>()
         val fetches = atomic(0)
+
         val input = object : ImageInput {
             override val cacheKey = "test:coalesced-load"
             override val preparedCacheKey get() = cacheKey
@@ -164,6 +184,7 @@ class ImageFormatsTest {
                 }
             }
         }
+
         val request = ImageRequest(ImageSource(input))
         assertNull(loader.loadFromMemory(request))
         val cancelled = async(start = CoroutineStart.UNDISPATCHED) { loader.load(request) }
@@ -183,6 +204,7 @@ class ImageFormatsTest {
     fun customTextInputIsFetchedOnceAndClosedAfterItsFormatDecodesIt() = runTest {
         var opened = 0
         var closed = 0
+
         val input = object : ImageInput {
             override val cacheKey = "test:text-only"
 
@@ -194,6 +216,7 @@ class ImageFormatsTest {
                 }
             }
         }
+
         val source = ImageSource(input)
         val result = loader.load(ImageRequest(source))
         assertEquals(ImageSize(1, 1), result.data.size)
@@ -231,6 +254,7 @@ class ImageFormatsTest {
     fun loadsIcoThroughNormalEntryAndKeepsSizeVariantsInCache() = runBitmapTest {
         val small = redPng16
         val large = bluePng32
+
         val source = ImageSource(BytesImageInput(ByteArrayIO(38 + small.size + large.size).write {
             writeShort(2, 1, Endian.LITTLE)
             writeShort(4, 2, Endian.LITTLE)
@@ -245,6 +269,7 @@ class ImageFormatsTest {
             writeByteArray(38, small)
             writeByteArray(38 + small.size, large)
         }))
+
         val smallRequest = ImageRequest(source, targetSize = IntSize(16, 16))
         val first = loader.load(smallRequest)
         assertEquals(IntSize(32, 32), first.originalSize)
@@ -278,6 +303,7 @@ class ImageFormatsTest {
             writeInt(66, 0x000000ff, Endian.LITTLE)
             writeByte(70, 0x40)
         }
+
         val image = loader.load(ImageRequest(ImageSource(BytesImageInput(ico)))).image
         val pixels = IntArray(2)
         image.readPixels(pixels)
@@ -288,13 +314,15 @@ class ImageFormatsTest {
     @Test
     fun retainsTheStillImageWhenThePairedVideoCannotBeDecoded() = runBitmapTest {
         val videoReads = atomic(0)
+
         val video = object : ImageInput {
             override val cacheKey = "test:invalid-motion"
             override suspend fun fetch(context: ImageFetchContext): ImageInputResult {
                 videoReads.incrementAndGet()
-                return ByteArrayImageResult(byteArrayOf(7, 8, 9))
+                return ByteArrayImageResult([7, 8, 9])
             }
         }
+
         val source = ImageSource([BytesImageInput(greenPng32), video])
         val request = ImageRequest(source, targetSize = IntSize(16, 16))
         val still = loader.load(request.copy(animated = false))
@@ -324,39 +352,13 @@ class ImageFormatsTest {
         val root = if (platform in Platform.Web) File("/") else File(SystemTemporaryDirectory.toString())
         val directory = File(root, "rachel-image-test-${Random.nextLong().toULong()}")
         directory.mkdir()
-        try { block(directory) }
-        finally { directory.deleteRecursively() }
+
+        cleaning({
+            block(directory)
+        }) {
+            directory.deleteRecursively()
+        }
     }
 
     private fun pixel(image: ImageBitmap): Int = IntArray(1).also { image.readPixels(it, width = 1, height = 1) }[0]
-
-    private companion object {
-        private val redPng16 = Base64.decode("iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAF0lEQVR4nGP4z8BAEiJN9aiGUQ1DSgMAkPn/Afnh+ngAAAAASUVORK5CYII=")
-        private val bluePng16 = Base64.decode("iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFUlEQVR4nGNgYPhPIhrVMKph2GoAAJLb/wFh5Z4RAAAAAElFTkSuQmCC")
-        private val bluePng32 = Base64.decode("iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAJklEQVR4nO3NsQkAAAjAsP7/tF7hIASyp5pjAoFAIBAIBAKB4EmwOkv8Lm7+zY4AAAAASUVORK5CYII=")
-        private val greenPng32 = Base64.decode("iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAJklEQVR4nO3NsQkAAAjAsP7/tF7hIASyp6ZbAoFAIBAIBAKB4EuwNof8LkGrxSIAAAAASUVORK5CYII=")
-    }
-}
-
-private object TextFormat : ImageFormat {
-    override val renderer = object : ImageRender {
-        @Composable
-        override fun render(data: ImageData, context: ImageRenderContext) {}
-    }
-
-    override val cache = object : ImageCache {
-        override fun store(data: ImageData): ImageData? = null
-    }
-
-    override suspend fun detect(probe: ImageProbe): Boolean =
-        probe.source.inputs.size == 1 && probe.input(0).readString() == "<test-image/>"
-
-    override fun create(): ImageDecoder = ImageDecoder { context ->
-        check(context.input(0).readString() == "<test-image/>")
-        object : ImageData {
-            override val size = ImageSize(1, 1)
-            override val originalSize = size
-            override val byteCount = 0L
-        }
-    }
 }

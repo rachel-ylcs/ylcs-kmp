@@ -456,13 +456,13 @@ private data class CropImageRegionElement(
 }
 
 /**
- * 为关联的图片添加区域裁剪交互。
+ * 为关联的图片添加区域裁剪交互
  *
- * 对应 BasicImage 开启 ImageOptions.zoom 时，裁剪交互停用。
+ * 对应 BasicImage 开启 ImageOptions.zoom 时，裁剪交互停用
  *
- * 不绘制裁剪层、不处理裁剪手势，并清空裁剪范围。
+ * 不绘制裁剪层、不处理裁剪手势，并清空裁剪范围
  *
- * 关闭 zoom 后重新初始化裁剪框。
+ * 关闭 zoom 后重新初始化裁剪框
  */
 @Stable
 fun Modifier.cropImageRegion(imageState: ImageState, cropImageState: CropImageState, aspectRatio: Float = 0f): Modifier {

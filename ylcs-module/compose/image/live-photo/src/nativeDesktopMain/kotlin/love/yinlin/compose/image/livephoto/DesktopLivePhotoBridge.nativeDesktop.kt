@@ -1,16 +1,9 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
+@file:OptIn(ExperimentalForeignApi::class)
 package love.yinlin.compose.image.livephoto
 
-import kotlinx.cinterop.CPointed
-import kotlinx.cinterop.alloc
-import kotlinx.cinterop.memScoped
-import kotlinx.cinterop.ptr
-import kotlinx.cinterop.toCPointer
-import love.yinlin.compose.image.livephoto.interop.LivePhotoInfo
-import love.yinlin.compose.image.livephoto.interop.live_photo_close
-import love.yinlin.compose.image.livephoto.interop.live_photo_open
-import love.yinlin.compose.image.livephoto.interop.live_photo_read
-import org.jetbrains.skia.impl.NativePointer
+import kotlinx.cinterop.*
+import love.yinlin.compose.image.livephoto.interop.*
+import org.jetbrains.skia.Data
 
 internal actual object DesktopLivePhotoBridge {
     actual fun open(path: String, info: LongArray): Long = memScoped {
@@ -22,8 +15,7 @@ internal actual object DesktopLivePhotoBridge {
         reader.rawValue.toLong()
     }
 
-    actual fun read(handle: Long, timeMillis: Long, pixels: NativePointer, capacity: Int): Boolean =
-        live_photo_read(handle.toCPointer(), timeMillis, pixels.toLong().toCPointer<CPointed>(), capacity.toULong()) != 0
+    actual fun read(handle: Long, timeMillis: Long, pixels: Data, capacity: Int): Boolean = live_photo_read(handle.toCPointer(), timeMillis, pixels.writableData().toLong().toCPointer<CPointed>(), capacity.toULong()) != 0
 
     actual fun close(handle: Long) = live_photo_close(handle.toCPointer())
 }

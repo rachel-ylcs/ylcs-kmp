@@ -4,14 +4,20 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.io.Buffer
 import love.yinlin.compose.image.core.ByteArrayImageResult
 import love.yinlin.compose.image.core.ImageFetchContext
-import kotlin.test.Test
-import kotlin.test.assertContentEquals
-import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
-import kotlin.test.assertNotEquals
-import kotlin.test.assertTrue
+import kotlin.test.*
 
 class StandardImageInputTest {
+    private class FetchContext(override val maxBytes: Int) : ImageFetchContext {
+        var received = 0L
+            private set
+
+        override fun progress(received: Long, total: Long?) {
+            this.received = received
+        }
+
+        override suspend fun fetchHttp(url: String, headers: Map<String, String>): ByteArrayImageResult = error("Unexpected HTTP request")
+    }
+
     @Test
     fun streamAcceptsExactlyTheByteBudget() = runTest {
         val bytes = ByteArray(16385) { it.toByte() }
@@ -39,15 +45,4 @@ class StandardImageInputTest {
         assertEquals(input.cacheKey, Base64ImageInput("AQID").cacheKey)
         assertNotEquals(input.cacheKey, Base64ImageInput("AQIE").cacheKey)
     }
-}
-
-private class FetchContext(override val maxBytes: Int) : ImageFetchContext {
-    var received = 0L
-        private set
-
-    override fun progress(received: Long, total: Long?) {
-        this.received = received
-    }
-
-    override suspend fun fetchHttp(url: String, headers: Map<String, String>): ByteArrayImageResult = error("Unexpected HTTP request")
 }

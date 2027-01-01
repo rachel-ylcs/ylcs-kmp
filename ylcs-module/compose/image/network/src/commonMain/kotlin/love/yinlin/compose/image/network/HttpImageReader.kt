@@ -1,5 +1,6 @@
 package love.yinlin.compose.image.network
 
+import androidx.compose.runtime.Stable
 import io.ktor.client.HttpClient
 import io.ktor.client.request.prepareGet
 import io.ktor.client.statement.bodyAsChannel
@@ -12,6 +13,8 @@ import kotlinx.io.readByteArray
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeSource
 
+@Suppress("HttpUrlsUsage")
+@Stable
 class HttpImageReader(private val client: HttpClient) {
     suspend fun read(url: String, requestHeaders: Map<String, String>, maxBytes: Int, onProgress: (Long, Long?) -> Unit): ByteArray {
         require(url.startsWith("https://", true) || url.startsWith("http://", true)) { "Expected an HTTP image URL" }
@@ -41,6 +44,7 @@ class HttpImageReader(private val client: HttpClient) {
 
             while (true) {
                 currentCoroutineContext().ensureActive()
+
                 val direct = bytes != null && offset < bytes.size
                 val count = if (direct) channel.readAvailable(bytes, offset, bytes.size - offset)
                 else {

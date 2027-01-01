@@ -1,6 +1,8 @@
 package love.yinlin.compose.image.core
 
-/** Shared detection for formats that recognize a single encoded raster resource. */
+import androidx.compose.runtime.Stable
+
+@Stable
 interface RasterImageFormat : ImageFormat {
     override val cache: ImageCache get() = ImageCache.Raster
 

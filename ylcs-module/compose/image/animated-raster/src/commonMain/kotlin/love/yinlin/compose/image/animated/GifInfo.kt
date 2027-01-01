@@ -1,13 +1,15 @@
 package love.yinlin.compose.image.animated
 
-import love.yinlin.compose.image.core.normalizedFrameDuration
+import androidx.compose.runtime.Stable
 import love.yinlin.compose.image.core.ImageSize
 import love.yinlin.bit.anyFlag
 import love.yinlin.bit.pack
+import love.yinlin.compose.image.core.RasterFrames
 import love.yinlin.lang.forever
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 
+@Stable
 class GifInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
     companion {
         private fun readGifPalette(input: ByteArrayIO, start: Int, count: Int): IntArray = IntArray(count) { index ->
@@ -36,10 +38,12 @@ class GifInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
     init {
         val input = ByteArrayIO(bytes)
         require(input.readString(0, 6) in ["GIF87a", "GIF89a"]) { "Invalid GIF header" }
+
         size = ImageSize(input.readUShort(6, Endian.LITTLE).toInt(), input.readUShort(8, Endian.LITTLE).toInt())
         val flags = input.readUByte(10).toInt()
         val globalPalette = if (flags.anyFlag(0x80)) readGifPalette(input, 13, 2 shl (flags and 7)) else IntArray(0)
         val backgroundIndex = input.readUByte(11).toInt()
+
         var offset = 13 + if (flags.anyFlag(0x80)) 3 * (2 shl (flags and 7)) else 0
         var delay = 0
         var repeats = 0
@@ -71,7 +75,7 @@ class GifInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
 
                     val dataOffset = offset
                     offset = skipGifBlocks(input, dataOffset)
-                    result += GifFrame(x, y, width, height, normalizedFrameDuration(delay), disposal, transparent, local.anyFlag(0x40), palette, codeSize, dataOffset)
+                    result += GifFrame(x, y, width, height, RasterFrames.normalizedDuration(delay), disposal, transparent, local.anyFlag(0x40), palette, codeSize, dataOffset)
                     if (firstFrameOnly) {
                         ended = true
                         break

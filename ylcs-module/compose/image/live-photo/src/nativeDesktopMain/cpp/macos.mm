@@ -72,7 +72,7 @@ struct LivePhotoReader {
     }
 };
 
-LivePhotoReader *live_photo_open(const char *path, LivePhotoInfo *info) {
+LivePhotoHandle live_photo_open(const char *path, LivePhotoInfo *info) {
     @autoreleasepool {
         if (!path || !info) return nullptr;
         NSString *name = [NSString stringWithUTF8String:path];
@@ -100,7 +100,8 @@ LivePhotoReader *live_photo_open(const char *path, LivePhotoInfo *info) {
     }
 }
 
-int live_photo_read(LivePhotoReader *state, int64_t time_ms, void *pixels, size_t capacity) {
+int live_photo_read(LivePhotoHandle handle, int64_t time_ms, void *pixels, size_t capacity) {
+    auto *state = static_cast<LivePhotoReader *>(handle);
     @autoreleasepool {
         if (!state || !pixels || time_ms < 0 || capacity < live_photo_pixel_bytes(state->width, state->height)) return 0;
         const CMTime target = CMTimeMake(time_ms, 1000);
@@ -125,6 +126,6 @@ int live_photo_read(LivePhotoReader *state, int64_t time_ms, void *pixels, size_
     }
 }
 
-void live_photo_close(LivePhotoReader *reader) {
-    @autoreleasepool { delete reader; }
+void live_photo_close(LivePhotoHandle handle) {
+    @autoreleasepool { delete static_cast<LivePhotoReader *>(handle); }
 }

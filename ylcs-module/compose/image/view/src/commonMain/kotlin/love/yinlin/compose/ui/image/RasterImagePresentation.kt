@@ -11,11 +11,10 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.painter.Painter
 import kotlinx.coroutines.delay
-import love.yinlin.compose.data.ImageQuality
-import love.yinlin.compose.image.data.ImageQualityPolicy
+import love.yinlin.compose.graphics.ImageQuality
 import love.yinlin.compose.image.loader.ImageResult
 import love.yinlin.compose.image.loader.ImageDecodeException
-import love.yinlin.compose.image.decoder.RasterDecoder
+import love.yinlin.compose.image.core.RasterFrames
 import love.yinlin.compose.state.rememberState
 import love.yinlin.compose.window.rememberOffScreenWindowState
 import love.yinlin.coroutines.Coroutines
@@ -26,11 +25,12 @@ import kotlin.time.Duration.Companion.milliseconds
 internal object RasterImagePresentation {
     @Composable
     fun rememberPainter(result: ImageResult, state: ImageState, quality: ImageQuality): Painter {
-        val platform = if (result.isAnimated) rememberPlatformAnimatedPainter(result, state) else null
+        val platform = if (result.isAnimated) PlatformImage.rememberPlatformAnimatedPainter(result, state) else null
         if (platform != null) return platform
         val frame = if (result.isAnimated) rememberAnimatedImageFrame(result, state) else null
+
         return remember(result, frame, quality) {
-            val filterQuality = ImageQualityPolicy.from(quality).filterQuality
+            val filterQuality = quality.filterQuality
             if (frame != null) AnimatedImagePainter(frame, result.size, filterQuality)
             else BitmapPainter((result.data as RasterImageData).image, filterQuality = filterQuality)
         }
@@ -45,7 +45,8 @@ internal object RasterImagePresentation {
 
         LaunchedEffect(result, state.isPlaying, foreground, state.visible) {
             if (!state.isPlaying || !foreground || !state.visible || cursor.next() == null) return@LaunchedEffect
-            var decoder: RasterDecoder? = null
+            var decoder: RasterFrames? = null
+
             val error = catchingError {
                 cleaning({
                     Coroutines.cpu {
@@ -77,24 +78,5 @@ internal object RasterImagePresentation {
             if (error != null) state.failure(ImageDecodeException(error))
         }
         return frame
-    }
-}
-
-private class AnimationCursor(private val frameCount: Int, private val repeatCount: Int) {
-    var index = 0
-        private set
-
-    private var repeats = 0
-
-    fun next(): Int? = when {
-        index < frameCount - 1 -> index + 1
-        repeatCount !in 0 .. repeats -> 0
-        else -> null
-    }
-
-    fun advance(index: Int) {
-        require(index == next())
-        if (index == 0) repeats++
-        this.index = index
     }
 }

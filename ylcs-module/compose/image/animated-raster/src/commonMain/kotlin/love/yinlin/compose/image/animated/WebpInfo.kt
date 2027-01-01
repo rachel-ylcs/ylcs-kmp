@@ -1,12 +1,14 @@
 package love.yinlin.compose.image.animated
 
-import love.yinlin.compose.image.core.normalizedFrameDuration
+import androidx.compose.runtime.Stable
 import love.yinlin.compose.image.core.ImageSize
 import love.yinlin.bit.anyFlag
 import love.yinlin.bit.pack
+import love.yinlin.compose.image.core.RasterFrames
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 
+@Stable
 class WebpInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
     companion object {
         private const val RIFF = 0x52494646
@@ -59,7 +61,7 @@ class WebpInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
         require(input.readUInt(4, Endian.LITTLE).toLong() + 8 == bytes.size.toLong()) { "Truncated WebP RIFF" }
 
         var offset = 12
-        var canvas: ImageSize? = null
+        var canvasSize: ImageSize? = null
         var color = 0
         var repeats = 0
         var animated = false
@@ -74,9 +76,9 @@ class WebpInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
             val begin = offset + 8
             when (tag) {
                 VP8X -> {
-                    require(length == 10L && canvas == null)
+                    require(length == 10L && canvasSize == null)
                     animated = input.readUByte(begin).toInt().anyFlag(2)
-                    canvas = ImageSize(input.readUInt24(begin + 4) + 1, input.readUInt24(begin + 7) + 1)
+                    canvasSize = ImageSize(input.readUInt24(begin + 4) + 1, input.readUInt24(begin + 7) + 1)
                 }
                 ANIM -> {
                     require(length == 6L && animated && !animationHeader)
@@ -88,15 +90,15 @@ class WebpInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
                 }
                 ANMF -> {
                     require(length > 16L && animated && animationHeader)
-                    val canvasSize = checkNotNull(canvas)
+                    (val canvasWidth = width, val canvasHeight = height) = checkNotNull(canvasSize)
 
                     val x = input.readUInt24(begin) * 2
                     val y = input.readUInt24(begin + 3) * 2
                     val width = input.readUInt24(begin + 6) + 1
                     val height = input.readUInt24(begin + 9) + 1
-                    val duration = normalizedFrameDuration(input.readUInt24(begin + 12))
+                    val duration = RasterFrames.normalizedDuration(input.readUInt24(begin + 12))
                     val flags = input.readUByte(begin + 15).toInt()
-                    require(!flags.anyFlag(0xfc) && width <= canvasSize.width - x && height <= canvasSize.height - y)
+                    require(!flags.anyFlag(0xfc) && width <= canvasWidth - x && height <= canvasHeight - y)
 
                     validateWebpFrame(input, begin + 16, begin + length.toInt())
                     result += WebpFrame(x, y, width, height, duration, flags.anyFlag(1), !flags.anyFlag(2), begin + 16, length.toInt() - 16)
@@ -114,7 +116,7 @@ class WebpInfo(bytes: ByteArray, firstFrameOnly: Boolean = false) {
 
         require(animated && animationHeader && result.isNotEmpty()) { "Not an animated WebP" }
 
-        size = checkNotNull(canvas)
+        size = checkNotNull(canvasSize)
         background = color
         repeatCount = repeats
         frames = result

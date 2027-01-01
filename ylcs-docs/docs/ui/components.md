@@ -91,6 +91,9 @@ StatefulBox(
 异步图片入口使用前需初始化图片管理器。
 
 ```kotlin title="初始化"
+import love.yinlin.compose.image.ImageManager
+import love.yinlin.compose.image.loader.ImageConfiguration
+
 ImageManager.initialize(context, appName, ImageConfiguration())
 // 应用退出时：
 ImageManager.shutdown()
@@ -133,6 +136,8 @@ Image(svg = svgDocument)
 ICO、动画和实况照片按需引入对应的格式模块，并通过 `formats` 注册。桌面和 OpenHarmony 的媒体取帧依赖由可选的 `compose:image:live-photo` 模块提供。
 
 ```kotlin title="资源图片"
+import love.yinlin.compose.image.core.ImageOptions
+
 val state = rememberImageState()
 
 ResourceFileImage(

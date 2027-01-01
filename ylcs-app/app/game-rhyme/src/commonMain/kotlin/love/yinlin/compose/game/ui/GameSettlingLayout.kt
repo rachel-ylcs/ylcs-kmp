@@ -32,10 +32,10 @@ import love.yinlin.compose.Device
 import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
-import love.yinlin.compose.data.ImageQuality
+import love.yinlin.compose.graphics.ImageQuality
 import love.yinlin.compose.game.common.BlockResult
 import love.yinlin.compose.game.data.RhymeState
-import love.yinlin.compose.image.data.ImageOptions
+import love.yinlin.compose.image.core.ImageOptions
 import love.yinlin.compose.rememberDeviceType
 import love.yinlin.compose.rememberFontFamily
 import love.yinlin.compose.ui.container.Surface

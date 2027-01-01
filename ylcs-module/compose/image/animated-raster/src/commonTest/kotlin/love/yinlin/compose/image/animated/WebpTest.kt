@@ -13,20 +13,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class WebpTest {
-    @Test
-    fun detectsTheAnimatedFormatEvenWhenAnimationIsDisabled() = runTest {
-        val input = probe(header(animated = true), ImageOptions.DisableAnimate)
-        assertTrue(AnimatedWebp.detect(input))
-        assertTrue(Webp.detect(input))
-    }
-
-    @Test
-    fun onlyStandardWebpMatchesAStaticImage() = runTest {
-        val input = probe(header(animated = false), ImageOptions.Default)
-        assertTrue(Webp.detect(input))
-        assertFalse(AnimatedWebp.detect(input))
-    }
-
     private fun header(animated: Boolean): ByteArray = ByteArray(30).apply {
         "RIFF".encodeToByteArray().copyInto(this)
         "WEBPVP8X".encodeToByteArray().copyInto(this, 8)
@@ -41,5 +27,19 @@ class WebpTest {
         }, config)
 
         override suspend fun input(index: Int, cacheEncoded: Boolean) = ByteArrayImageResult(bytes)
+    }
+
+    @Test
+    fun detectsTheAnimatedFormatEvenWhenAnimationIsDisabled() = runTest {
+        val input = probe(header(animated = true), ImageOptions.DisableAnimate)
+        assertTrue(AnimatedWebp.detect(input))
+        assertTrue(Webp.detect(input))
+    }
+
+    @Test
+    fun onlyStandardWebpMatchesAStaticImage() = runTest {
+        val input = probe(header(animated = false), ImageOptions.Default)
+        assertTrue(Webp.detect(input))
+        assertFalse(AnimatedWebp.detect(input))
     }
 }

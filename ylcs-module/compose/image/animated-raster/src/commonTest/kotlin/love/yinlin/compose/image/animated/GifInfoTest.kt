@@ -5,6 +5,8 @@ import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 
 class GifInfoTest {
+    private fun frame(delay: Byte): ByteArray = [0x21, -7, 4, 0, delay, 0, 0, 0, 0x2c, 0, 0, 0, 0, 1, 0, 1, 0, 0, 2, 2, 0x44, 1, 0]
+
     @Test
     fun readsFrameDurationsAndStopsAfterTheFirstFrameWhenRequested() {
         val header: ByteArray = "GIF89a".encodeToByteArray() + byteArrayOf(1, 0, 1, 0, 0x80.toByte(), 0, 0, 0, 0, 0, -1, -1, -1)
@@ -16,7 +18,4 @@ class GifInfoTest {
         assertContentEquals(intArrayOf(50, 100), animation.durations)
         assertContentEquals(intArrayOf(50), GifInfo(data, firstFrameOnly = true).durations)
     }
-
-    private fun frame(delay: Byte): ByteArray =
-        byteArrayOf(0x21, -7, 4, 0, delay, 0, 0, 0, 0x2c, 0, 0, 0, 0, 1, 0, 1, 0, 0, 2, 2, 0x44, 1, 0)
 }

@@ -7,7 +7,7 @@ import love.yinlin.compose.PlatformApplication
 import love.yinlin.compose.ThemeMode
 import love.yinlin.compose.ToolingTheme
 import love.yinlin.compose.image.ImageManager
-import love.yinlin.compose.image.data.ImageConfiguration
+import love.yinlin.compose.image.loader.ImageConfiguration
 import love.yinlin.compose.image.animated.AnimatedWebp
 import love.yinlin.compose.image.animated.Gif
 import love.yinlin.lazy.BaseLazyReference

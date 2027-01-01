@@ -22,7 +22,7 @@ import love.yinlin.compose.Theme
 import love.yinlin.compose.state.movableComposable
 import love.yinlin.compose.state.mutableEnumStateOf
 import love.yinlin.compose.state.rememberDerivedState
-import love.yinlin.compose.image.data.ImageOptions
+import love.yinlin.compose.image.core.ImageOptions
 import love.yinlin.compose.rememberDeviceType
 import love.yinlin.compose.ui.layout.ActionScope
 import love.yinlin.compose.ui.icon.Icons

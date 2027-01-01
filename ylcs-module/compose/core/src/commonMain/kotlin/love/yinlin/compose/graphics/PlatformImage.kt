@@ -2,9 +2,9 @@
 package love.yinlin.compose.graphics
 
 import androidx.compose.ui.graphics.ImageBitmap
-import love.yinlin.compose.data.CropRegion
-import love.yinlin.compose.data.ImageFormat
-import love.yinlin.compose.data.ImageQuality
+import love.yinlin.compose.graphics.CropRegion
+import love.yinlin.compose.graphics.ImageFormat
+import love.yinlin.compose.graphics.ImageQuality
 
 // ByteArray <-> ImageBitmap
 

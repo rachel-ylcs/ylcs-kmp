@@ -1,25 +1,14 @@
 package love.yinlin.compose.image.decoder
 
-import love.yinlin.compose.image.core.normalizedFrameDuration
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asComposeImageBitmap
 import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import love.yinlin.compose.image.core.RasterFrames
 import love.yinlin.exception.cleaning
-import org.jetbrains.skia.AnimationDisposalMode
-import org.jetbrains.skia.AnimationFrameInfo
-import org.jetbrains.skia.Bitmap
-import org.jetbrains.skia.Canvas
-import org.jetbrains.skia.Codec
-import org.jetbrains.skia.Data
-import org.jetbrains.skia.EncodedImageFormat
-import org.jetbrains.skia.EncodedOrigin
-import org.jetbrains.skia.Image
-import org.jetbrains.skia.ImageInfo
-import org.jetbrains.skia.Rect
-import org.jetbrains.skia.SamplingMode
+import org.jetbrains.skia.*
 import kotlin.coroutines.CoroutineContext
 
 @Stable
@@ -32,9 +21,9 @@ internal class SkiaImageDecoder(
     animated: Boolean,
     private val origin: EncodedOrigin = EncodedOrigin.TOP_LEFT,
     private val sampling: SamplingMode = SamplingMode.LINEAR,
-) : RasterDecoder {
+) : RasterFrames {
     private val frames: Array<AnimationFrameInfo> = if (animated) requireNotNull(codec).framesInfo else []
-    override val durations: IntArray = if (animated) IntArray(frames.size) { normalizedFrameDuration(frames[it].duration) } else [0]
+    override val durations: IntArray = if (animated) IntArray(frames.size) { RasterFrames.normalizedDuration(frames[it].duration) } else [0]
     override val repeatCount: Int = if (animated) requireNotNull(codec).repetitionCount else 0
 
     private var scratch: Bitmap? = null

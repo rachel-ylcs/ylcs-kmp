@@ -1,6 +1,8 @@
 package love.yinlin.compose.image.core
 
-/** Raster operations implemented by the active platform backend. */
+import androidx.compose.runtime.Stable
+
+@Stable
 interface RasterDecodeContext {
     val targetSize: ImageSize?
     val scaleToFill: Boolean

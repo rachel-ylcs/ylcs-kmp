@@ -6,7 +6,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import love.yinlin.compose.*
-import love.yinlin.compose.data.CropRegion
+import love.yinlin.compose.graphics.CropRegion
 import love.yinlin.compose.state.mutableRefStateOf
 import love.yinlin.compose.image.core.ImageSource
 import love.yinlin.compose.ui.icon.Icons

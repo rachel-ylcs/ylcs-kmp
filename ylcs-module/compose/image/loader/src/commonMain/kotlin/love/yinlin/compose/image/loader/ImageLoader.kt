@@ -52,12 +52,14 @@ class ImageLoader(
     val cacheGeneration: Long get() = lock.synchronized { generation }
     val memoryCacheSize: Long get() = lock.synchronized { memory.size }
 
-    /** Looks up a decoded result without fetching input or preparing an expensive key. */
     fun loadFromMemory(request: ImageRequest): ImageResult? {
         if (configuration.maxMemoryCacheBytes == 0L) return null
+
         val inputs = request.source.inputs
         if (inputs.isEmpty()) return null
+
         val key = inputKey(inputs) { it.preparedCacheKey } ?: return null
+
         val group = request.cacheGroup(request.sourceKey(key))
         val resultKey = request.resultKeyForGroup(group)
         return lock.synchronized { memory.get(resultKey, group, request) }
@@ -74,6 +76,7 @@ class ImageLoader(
             check(!closed) { "ImageLoader is closed" }
             memory.get(resultKey, cacheGroup, request)
         }?.let { return it }
+
         val epoch = maintenance.with {
             lock.synchronized {
                 check(!closed) { "ImageLoader is closed" }
@@ -103,6 +106,7 @@ class ImageLoader(
     private suspend inline fun <T> withInputPermit(request: ImageRequest, action: () -> T): T {
         // A screen can still display resident bytes while all ordinary slots are waiting for I/O.
         if (operations.tryAcquire()) return cleaning(action, operations::release)
+
         if (request.source.inputs.all { it.isInMemory } && memoryOperations.tryAcquire()) {
             return cleaning(action, memoryOperations::release)
         }
@@ -112,13 +116,14 @@ class ImageLoader(
     private suspend fun sourceKey(request: ImageRequest): String {
         val inputs = request.source.inputs
         require(inputs.isNotEmpty())
-        val key = inputKey(inputs) { it.preparedCacheKey }
-            ?: Coroutines.cpu { checkNotNull(inputKey(inputs) { it.cacheKey }) }
+
+        val key = inputKey(inputs) { it.preparedCacheKey } ?: Coroutines.cpu { checkNotNull(inputKey(inputs) { it.cacheKey }) }
         return request.sourceKey(key)
     }
 
     private inline fun inputKey(inputs: List<ImageInput>, keyFor: (ImageInput) -> String?): String? {
         if (inputs.size == 1) return keyFor(inputs[0])
+
         return buildString {
             append("bundle:")
             for (input in inputs) {
@@ -135,18 +140,21 @@ class ImageLoader(
             val session = openSession(request, { index, maxBytes, cacheEncoded, progress ->
                 fetchInput(request.source.inputs[index], request, maxBytes, cacheEncoded, epoch, progress)
             }, onProgress)
+
             val result = cleaning({
                 val format = checkNotNull(formatRegistry.detect(session)) { "Image format is not configured" }
                 val data = decodes.withPermit { format.create().decode(session) }
                 require(data.size.pixels <= configuration.maxDecodePixels && data.byteCount >= 0L) { "Invalid decoded image size" }
                 ImageResult(data, format.cache, format.renderer)
             }, session::close)
+
             val cached = if (configuration.maxMemoryCacheBytes > 0) result.forCache() else null
             if (cached != null) {
                 lock.synchronized {
                     if (generation == epoch && !closed) memory.put(resultKey, cacheGroup, cached)
                 }
             }
+
             result
         }, ::ImageDecodeException)
     }
@@ -160,10 +168,10 @@ class ImageLoader(
         onProgress: (ImageProgress) -> Unit,
     ): ImageInputResult = input.fetch(object : ImageFetchContext {
         override val maxBytes = byteLimit
+
         override fun progress(received: Long, total: Long?) = onProgress(ImageProgress(received, total))
 
-        override suspend fun fetchHttp(url: String, headers: Map<String, String>): ByteArrayImageResult =
-            acquireNetwork(request.sourceKey(input.cacheKey), url, headers, request.diskCache && cacheEncoded, byteLimit, epoch, onProgress)
+        override suspend fun fetchHttp(url: String, headers: Map<String, String>): ByteArrayImageResult = acquireNetwork(request.sourceKey(input.cacheKey), url, headers, request.diskCache && cacheEncoded, byteLimit, epoch, onProgress)
     })
 
     private suspend fun acquireNetwork(
@@ -176,6 +184,7 @@ class ImageLoader(
         onProgress: (ImageProgress) -> Unit,
     ): ByteArrayImageResult {
         val flightKey = "$key:$disk:$maxBytes:$epoch"
+
         val flight = lock.synchronized {
             check(!closed && generation == epoch) { "Image cache was cleared" }
             flights.getOrPut(flightKey) {
@@ -187,6 +196,7 @@ class ImageLoader(
                 }, progress)
             }.also { it.users++ }
         }
+
         return consumeFlight(flightKey, flight, flights, onProgress)
     }
 
@@ -225,9 +235,11 @@ class ImageLoader(
         onProgress: (ImageProgress) -> Unit,
     ): ByteArrayImageResult {
         val storage = disk.takeIf { useDisk }
+
         val cached = if (storage != null) {
             lock.synchronized { pendingWrites[key] } ?: catchingNull { storage.read(key) }
         } else null
+
         if (cached != null) {
             require(cached.size <= maxBytes) { "Image response exceeds the byte budget" }
             return ByteArrayImageResult(cached)
@@ -242,7 +254,7 @@ class ImageLoader(
     }
 
     private suspend fun persistEncoded(storage: ImageDiskCache, key: String, bytes: ByteArray, epoch: Long) {
-        // Cache writes are best effort. Keep bytes available for other size variants until committed.
+        // Cache writes are the best effort. Keep bytes available for other size variants until committed.
         val deferred = lock.synchronized {
             if (closed || generation != epoch || key in pendingWrites) return
             if (pendingWrites.size >= 8 || pendingWriteBytes + bytes.size > maxPendingWriteBytes) false
@@ -252,15 +264,16 @@ class ImageLoader(
                 true
             }
         }
+
         if (!deferred) {
             writeEncoded(storage, key, bytes, epoch)
             return
         }
+
         scope.launch {
-            try {
+            cleaning({
                 writeEncoded(storage, key, bytes, epoch)
-            }
-            finally {
+            }) {
                 lock.synchronized {
                     if (generation == epoch && pendingWrites[key] === bytes) {
                         pendingWrites.remove(key)
@@ -280,11 +293,15 @@ class ImageLoader(
         lock.synchronized {
             generation++
 
-            for (flight in outputs.values) flight.result.cancel()
+            for (flight in outputs.values) {
+                flight.result.cancel()
+            }
 
             outputs.clear()
 
-            for (flight in flights.values) flight.result.cancel()
+            for (flight in flights.values) {
+                flight.result.cancel()
+            }
 
             flights.clear()
             pendingWrites.clear()

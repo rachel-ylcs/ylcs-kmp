@@ -1,5 +1,6 @@
 package love.yinlin.compose.image.standard
 
+import androidx.compose.runtime.Stable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.io.Buffer
@@ -10,6 +11,7 @@ import love.yinlin.compose.image.core.ImageFetchContext
 import love.yinlin.compose.image.core.ImageInput
 import love.yinlin.compose.image.core.ImageInputResult
 
+@Stable
 data class FileImageInput(val file: File) : ImageInput {
     override val cacheKey: String get() = "file:${file.path}"
     override val preparedCacheKey: String get() = cacheKey

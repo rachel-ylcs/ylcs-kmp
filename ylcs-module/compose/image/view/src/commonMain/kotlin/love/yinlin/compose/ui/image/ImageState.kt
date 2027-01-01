@@ -5,20 +5,22 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.unit.IntSize
 import love.yinlin.compose.image.data.ImageLoadStatus
-import love.yinlin.compose.image.data.ImageProgress
+import love.yinlin.compose.image.loader.ImageProgress
 import love.yinlin.compose.image.loader.ImageRequest
 import love.yinlin.compose.image.loader.ImageResult
 import love.yinlin.compose.image.loader.ImageDecodeException
 import love.yinlin.compose.image.core.ImageSource
+import love.yinlin.compose.state.mutableEnumStateOf
+import love.yinlin.compose.state.mutableRefStateOf
 import kotlin.time.TimeSource
 
 @Stable
 class ImageState {
-    var status by mutableStateOf(ImageLoadStatus.Empty)
+    var status by mutableEnumStateOf(ImageLoadStatus.Empty)
         internal set
 
     internal var feedbackStatus: ImageLoadStatus? by mutableStateOf(null)
-    internal var result: ImageResult? by mutableStateOf(null)
+    internal var result: ImageResult? by mutableRefStateOf(null)
 
     var error: Throwable? by mutableStateOf(null)
         internal set
@@ -28,9 +30,10 @@ class ImageState {
         internal set
 
     private var loadingStarted: TimeSource.Monotonic.ValueTimeMark? = null
-    fun loadingElapsedMillis(): Long = loadingStarted?.elapsedNow()?.inWholeMilliseconds ?: 0L
     private var displayed = false
     private var fadeResult: ImageResult? = null
+
+    fun loadingElapsedMillis(): Long = loadingStarted?.elapsedNow()?.inWholeMilliseconds ?: 0L
 
     var size: IntSize? by mutableStateOf(null)
         internal set
@@ -82,8 +85,7 @@ class ImageState {
             bounds.size * zoom.scale)
     }
 
-    internal fun activeResult(source: ImageSource?, version: String?, ready: Boolean): ImageResult? =
-        result.takeIf { ready && this.source == source && this.version == version }
+    internal fun activeResult(source: ImageSource?, version: String?, ready: Boolean): ImageResult? = result.takeIf { ready && this.source == source && this.version == version }
 
     internal fun updateGeometry(geometry: ImageGeometry) {
         if (this.geometry != geometry) {

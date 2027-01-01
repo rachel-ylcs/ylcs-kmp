@@ -1,4 +1,4 @@
-package love.yinlin.compose.data
+package love.yinlin.compose.graphics
 
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.FilterQuality

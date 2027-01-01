@@ -15,7 +15,7 @@ import love.yinlin.collection.remove
 import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.Theme
 import love.yinlin.compose.state.mutableRefStateOf
-import love.yinlin.compose.image.data.ImageOptions
+import love.yinlin.compose.image.core.ImageOptions
 import love.yinlin.compose.screen.Screen
 import love.yinlin.compose.ui.container.Surface
 import love.yinlin.compose.ui.image.WebImage

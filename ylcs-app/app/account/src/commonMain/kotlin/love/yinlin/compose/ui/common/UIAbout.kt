@@ -14,7 +14,7 @@ import love.yinlin.compose.LocalColor
 import love.yinlin.compose.LocalColorVariant
 import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
-import love.yinlin.compose.image.data.ImageOptions
+import love.yinlin.compose.image.core.ImageOptions
 import love.yinlin.compose.ui.container.Surface
 import love.yinlin.compose.ui.container.ThemeContainer
 import love.yinlin.compose.ui.image.Icon

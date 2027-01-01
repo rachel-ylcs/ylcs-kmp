@@ -104,7 +104,7 @@ struct LivePhotoReader {
     }
 };
 
-LivePhotoReader *live_photo_open(const char *path, LivePhotoInfo *info) {
+LivePhotoHandle live_photo_open(const char *path, LivePhotoInfo *info) {
     auto &api = gst();
     if (!api.ready || !path || !info) return nullptr;
     auto result = std::unique_ptr<LivePhotoReader>(new(std::nothrow) LivePhotoReader());
@@ -140,7 +140,8 @@ LivePhotoReader *live_photo_open(const char *path, LivePhotoInfo *info) {
     return result.release();
 }
 
-int live_photo_read(LivePhotoReader *state, int64_t time_ms, void *pixels, size_t capacity) {
+int live_photo_read(LivePhotoHandle handle, int64_t time_ms, void *pixels, size_t capacity) {
+    auto *state = static_cast<LivePhotoReader *>(handle);
     if (!state || !pixels || time_ms < 0 || time_ms > INT64_MAX / GST_MSECOND ||
         capacity < live_photo_pixel_bytes(state->info.width, state->info.height)) return 0;
     auto &api = gst();
@@ -170,6 +171,6 @@ int live_photo_read(LivePhotoReader *state, int64_t time_ms, void *pixels, size_
     return state->copy_frame(static_cast<uint8_t *>(pixels));
 }
 
-void live_photo_close(LivePhotoReader *reader) {
-    delete reader;
+void live_photo_close(LivePhotoHandle handle) {
+    delete static_cast<LivePhotoReader *>(handle);
 }

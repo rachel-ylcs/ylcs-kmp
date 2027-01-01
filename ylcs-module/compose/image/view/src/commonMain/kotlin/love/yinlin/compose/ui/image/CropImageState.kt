@@ -6,7 +6,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Rect
-import love.yinlin.compose.data.CropRegion
+import love.yinlin.compose.graphics.CropRegion
 
 @Stable
 class CropImageState {

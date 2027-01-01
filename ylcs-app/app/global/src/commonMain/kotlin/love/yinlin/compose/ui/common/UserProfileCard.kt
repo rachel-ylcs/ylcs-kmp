@@ -13,7 +13,7 @@ import love.yinlin.app
 import love.yinlin.compose.Colors
 import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
-import love.yinlin.compose.image.data.ImageOptions
+import love.yinlin.compose.image.core.ImageOptions
 import love.yinlin.compose.ui.image.WebImage
 import love.yinlin.compose.ui.node.verticalFade
 import love.yinlin.compose.ui.text.SelectionBox

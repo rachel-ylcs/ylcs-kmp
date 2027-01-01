@@ -9,7 +9,7 @@ import love.yinlin.compose.DurationTheme
 import love.yinlin.compose.PlatformApplication
 import love.yinlin.compose.ThemeMode
 import love.yinlin.compose.ToolingTheme
-import love.yinlin.compose.image.data.ImageConfiguration
+import love.yinlin.compose.image.loader.ImageConfiguration
 import love.yinlin.compose.screen.DeepLink
 import love.yinlin.cs.ClientEngine
 import love.yinlin.exception.catchingNull

@@ -8,8 +8,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.roundToIntSize
 import androidx.compose.ui.unit.toSize
-import kotlin.math.roundToInt
 
 internal class AnimatedImagePainter(
     private val frame: State<ImageBitmap>,
@@ -32,6 +32,6 @@ internal class AnimatedImagePainter(
     }
 
     override fun DrawScope.onDraw() {
-        drawImage(frame.value, dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()), alpha = alpha, colorFilter = colorFilter, filterQuality = quality)
+        drawImage(frame.value, dstSize = size.roundToIntSize(), alpha = alpha, colorFilter = colorFilter, filterQuality = quality)
     }
 }

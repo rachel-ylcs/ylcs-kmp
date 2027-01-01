@@ -28,11 +28,11 @@ import kotlinx.serialization.json.Json
 import love.yinlin.compose.Colors
 import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
-import love.yinlin.compose.data.ImageQuality
+import love.yinlin.compose.graphics.ImageQuality
 import love.yinlin.compose.data.keyList
 import love.yinlin.compose.state.mutableRefStateOf
 import love.yinlin.compose.state.rememberFalse
-import love.yinlin.compose.image.data.ImageOptions
+import love.yinlin.compose.image.core.ImageOptions
 import love.yinlin.compose.rememberFontFamily
 import love.yinlin.compose.screen.Screen
 import love.yinlin.compose.ui.layout.ActionScope

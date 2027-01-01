@@ -13,7 +13,11 @@ data class SvgMatrix(
     val e: Double = 0.0,
     val f: Double = 0.0,
 ) {
-    fun times(other: SvgMatrix): SvgMatrix = SvgMatrix(
+    companion {
+        val Identity: SvgMatrix = SvgMatrix()
+    }
+
+    operator fun times(other: SvgMatrix): SvgMatrix = SvgMatrix(
         a = a * other.a + c * other.b,
         b = b * other.a + d * other.b,
         c = a * other.c + c * other.d,
@@ -25,8 +29,4 @@ data class SvgMatrix(
     fun apply(x: Double, y: Double): SvgPoint = SvgPoint(a * x + c * y + e, b * x + d * y + f)
 
     fun apply(point: SvgPoint): SvgPoint = apply(point.x, point.y)
-
-    companion {
-        val Identity: SvgMatrix = SvgMatrix()
-    }
 }

@@ -2,7 +2,7 @@ package love.yinlin.compose.image.data
 
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.unit.IntSize
-import love.yinlin.compose.data.ImageQuality
+import love.yinlin.compose.graphics.ImageQuality
 import love.yinlin.compose.image.core.ImageSize
 
 @Stable
@@ -21,7 +21,6 @@ internal data class ImageDecodeOptions(
     fun sampledSize(original: IntSize): IntSize {
         val source = ImageSize(original.width, original.height)
         val target = targetSize?.let { ImageSize(it.width, it.height) }
-        val sampled = source.sampled(target, scaleToFill, maxDecodePixels)
-        return IntSize(sampled.width, sampled.height)
+        return source.sampled(target, scaleToFill, maxDecodePixels).asIntSize
     }
 }

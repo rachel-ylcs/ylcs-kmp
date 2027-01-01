@@ -18,5 +18,4 @@ internal object AndroidAnimationFactory {
             AndroidDrawableDecoder.decode(animation.bytes, animation.size, animation.repeatCount)
         }
     }
-
 }

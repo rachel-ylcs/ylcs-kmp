@@ -21,7 +21,7 @@ import love.yinlin.collection.findReplace
 import love.yinlin.collection.remove
 import love.yinlin.collection.replaceAll
 import love.yinlin.compose.*
-import love.yinlin.compose.data.ImageQuality
+import love.yinlin.compose.graphics.ImageQuality
 import love.yinlin.compose.ds.DataSourceMusic
 import love.yinlin.compose.state.movableComposable
 import love.yinlin.compose.state.mutableRefStateOf
@@ -32,7 +32,7 @@ import love.yinlin.compose.graphics.PlatformImage
 import love.yinlin.compose.graphics.crop
 import love.yinlin.compose.graphics.decode
 import love.yinlin.compose.graphics.encode
-import love.yinlin.compose.image.data.ImageOptions
+import love.yinlin.compose.image.core.ImageOptions
 import love.yinlin.compose.image.core.ImageSource
 import love.yinlin.compose.screen.Screen
 import love.yinlin.compose.ui.common.UserBar

@@ -43,7 +43,7 @@ sealed interface SvgTransformOperation {
             if (centerX == 0.0 && centerY == 0.0) return rotation
             val translate = SvgMatrix(e = centerX, f = centerY)
             val inverse = SvgMatrix(e = -centerX, f = -centerY)
-            return translate.times(rotation).times(inverse)
+            return translate * rotation * inverse
         }
     }
 

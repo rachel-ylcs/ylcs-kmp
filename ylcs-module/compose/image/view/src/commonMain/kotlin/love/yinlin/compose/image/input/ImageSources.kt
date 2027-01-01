@@ -1,5 +1,6 @@
 package love.yinlin.compose.image.input
 
+import androidx.compose.runtime.Stable
 import love.yinlin.compose.image.core.ImageInput
 import love.yinlin.compose.image.core.ImageSource
 import love.yinlin.compose.image.network.UrlImageInput
@@ -9,6 +10,7 @@ import love.yinlin.foundation.fs.File
 import love.yinlin.platform.Platform
 import love.yinlin.platform.platform
 
+@Stable
 object ImageSources {
     private fun imageFileUriPath(uri: String, windows: Boolean): String {
         val path = uri.substringAfter(':').removePrefix("//")

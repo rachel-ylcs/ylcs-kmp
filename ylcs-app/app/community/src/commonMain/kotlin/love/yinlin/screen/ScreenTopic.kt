@@ -29,7 +29,7 @@ import love.yinlin.compose.ds.DataSourceDiscovery
 import love.yinlin.compose.state.movableComposable
 import love.yinlin.compose.state.mutableRefStateOf
 import love.yinlin.compose.state.rememberFalse
-import love.yinlin.compose.image.data.ImageOptions
+import love.yinlin.compose.image.core.ImageOptions
 import love.yinlin.compose.rememberDeviceType
 import love.yinlin.compose.screen.Screen
 import love.yinlin.compose.ui.common.BoxText

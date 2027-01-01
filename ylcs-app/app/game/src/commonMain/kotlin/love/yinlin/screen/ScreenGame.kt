@@ -23,7 +23,7 @@ import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
 import love.yinlin.compose.state.mutableRefStateOf
 import love.yinlin.compose.state.rememberFalse
-import love.yinlin.compose.image.data.ImageOptions
+import love.yinlin.compose.image.core.ImageOptions
 import love.yinlin.compose.screen.BasicScreen
 import love.yinlin.compose.ui.layout.ActionScope
 import love.yinlin.compose.ui.container.Surface

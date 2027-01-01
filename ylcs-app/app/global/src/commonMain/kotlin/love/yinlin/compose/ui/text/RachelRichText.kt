@@ -11,8 +11,8 @@ import love.yinlin.compose.Colors
 import love.yinlin.compose.LocalStyle
 import love.yinlin.compose.Theme
 import love.yinlin.compose.cache.StateCache
-import love.yinlin.compose.data.ImageQuality
-import love.yinlin.compose.image.data.ImageOptions
+import love.yinlin.compose.graphics.ImageQuality
+import love.yinlin.compose.image.core.ImageOptions
 import love.yinlin.compose.ui.image.WebImage
 import love.yinlin.compose.ui.lottie.Lottie
 import love.yinlin.data.rachel.emoji.Emoji

@@ -17,6 +17,7 @@ class ImageContentKeyTest {
             29 to "efe11a54cdc5e434c1d698f8",
             31 to "e4c6ce6104aa238a798115e4",
         )
+
         for ([size, key] in expected) {
             assertEquals(key, ImageContentKey.hash(ByteArray(size) { (255 - it).toByte() }), "size=$size")
         }

@@ -26,13 +26,13 @@ Java_love_yinlin_compose_image_livephoto_DesktopLivePhotoBridge_openNative(
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
-Java_love_yinlin_compose_image_livephoto_DesktopLivePhotoBridge_read(
+Java_love_yinlin_compose_image_livephoto_DesktopLivePhotoBridge_readNative(
         JNIEnv *, jobject, jlong reader, jlong time_ms, jlong pixels, jint capacity) {
-    return capacity > 0 && live_photo_read(reinterpret_cast<LivePhotoReader *>(reader), time_ms,
+    return capacity > 0 && live_photo_read(reinterpret_cast<LivePhotoHandle>(reader), time_ms,
         reinterpret_cast<void *>(pixels), static_cast<size_t>(capacity)) != 0;
 }
 
 extern "C" JNIEXPORT void JNICALL
 Java_love_yinlin_compose_image_livephoto_DesktopLivePhotoBridge_close(JNIEnv *, jobject, jlong reader) {
-    live_photo_close(reinterpret_cast<LivePhotoReader *>(reader));
+    live_photo_close(reinterpret_cast<LivePhotoHandle>(reader));
 }

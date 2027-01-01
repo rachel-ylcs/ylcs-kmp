@@ -1,6 +1,6 @@
 package love.yinlin.compose.image.decoder
 
-import love.yinlin.compose.data.ImageQuality
+import love.yinlin.compose.graphics.ImageQuality
 import love.yinlin.compose.image.data.ImageDecodeOptions
 import org.jetbrains.skia.SamplingMode
 

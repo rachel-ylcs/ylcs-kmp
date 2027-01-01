@@ -1,6 +1,8 @@
 package love.yinlin.compose.image.svg
 
+import androidx.compose.runtime.Stable
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Matrix
@@ -8,14 +10,56 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.vector.PathNode
 import androidx.compose.ui.graphics.vector.PathParser
 import love.yinlin.foundation.parser.svg.*
+import kotlin.math.hypot
+import kotlin.math.sqrt
 
+@Stable
 internal class SvgGeometry(val width: Double, val height: Double) {
+    companion {
+        internal fun svgFloat(value: Double): Float = value.toFloat().also { require(it.isFinite()) { "SVG coordinate is out of range" } }
+
+        internal fun svgOffset(x: Double, y: Double): Offset = Offset(svgFloat(x), svgFloat(y))
+        
+        internal fun svgRect(x: Double, y: Double, width: Double, height: Double): Rect = Rect(svgFloat(x), svgFloat(y), svgFloat(x + width), svgFloat(y + height))
+
+        private fun pathNode(command: SvgPathCommand): PathNode = when (command) {
+            is SvgPathCommand.MoveTo -> if (command.relative) PathNode.RelativeMoveTo(svgFloat(command.x), svgFloat(command.y)) else PathNode.MoveTo(svgFloat(command.x), svgFloat(command.y))
+            is SvgPathCommand.LineTo -> if (command.relative) PathNode.RelativeLineTo(svgFloat(command.x), svgFloat(command.y)) else PathNode.LineTo(svgFloat(command.x), svgFloat(command.y))
+            is SvgPathCommand.HorizontalTo -> if (command.relative) PathNode.RelativeHorizontalTo(svgFloat(command.x)) else PathNode.HorizontalTo(svgFloat(command.x))
+            is SvgPathCommand.VerticalTo -> if (command.relative) PathNode.RelativeVerticalTo(svgFloat(command.y)) else PathNode.VerticalTo(svgFloat(command.y))
+            is SvgPathCommand.CurveTo -> if (command.relative) PathNode.RelativeCurveTo(svgFloat(command.x1), svgFloat(command.y1), svgFloat(command.x2), svgFloat(command.y2), svgFloat(command.x), svgFloat(command.y))
+            else PathNode.CurveTo(svgFloat(command.x1), svgFloat(command.y1), svgFloat(command.x2), svgFloat(command.y2), svgFloat(command.x), svgFloat(command.y))
+            is SvgPathCommand.SmoothCurveTo -> if (command.relative) PathNode.RelativeReflectiveCurveTo(svgFloat(command.x2), svgFloat(command.y2), svgFloat(command.x), svgFloat(command.y))
+            else PathNode.ReflectiveCurveTo(svgFloat(command.x2), svgFloat(command.y2), svgFloat(command.x), svgFloat(command.y))
+            is SvgPathCommand.QuadraticTo -> if (command.relative) PathNode.RelativeQuadTo(svgFloat(command.x1), svgFloat(command.y1), svgFloat(command.x), svgFloat(command.y))
+            else PathNode.QuadTo(svgFloat(command.x1), svgFloat(command.y1), svgFloat(command.x), svgFloat(command.y))
+            is SvgPathCommand.SmoothQuadraticTo -> if (command.relative) PathNode.RelativeReflectiveQuadTo(svgFloat(command.x), svgFloat(command.y)) else PathNode.ReflectiveQuadTo(svgFloat(command.x), svgFloat(command.y))
+            is SvgPathCommand.ArcTo -> when {
+                command.rx == 0.0 || command.ry == 0.0 -> if (command.relative) PathNode.RelativeLineTo(svgFloat(command.x), svgFloat(command.y)) else PathNode.LineTo(svgFloat(command.x), svgFloat(command.y))
+                command.relative -> PathNode.RelativeArcTo(svgFloat(command.rx), svgFloat(command.ry), svgFloat(command.xAxisRotation), command.largeArc, command.sweep, svgFloat(command.x), svgFloat(command.y))
+                else -> PathNode.ArcTo(svgFloat(command.rx), svgFloat(command.ry), svgFloat(command.xAxisRotation), command.largeArc, command.sweep, svgFloat(command.x), svgFloat(command.y))
+            }
+            SvgPathCommand.ClosePath -> PathNode.Close
+        }
+        
+        internal fun convertComposeMatrix(matrix: SvgMatrix): Matrix {
+            val composeMatrix = Matrix()
+            composeMatrix[0, 0] = svgFloat(matrix.a)
+            composeMatrix[0, 1] = svgFloat(matrix.b)
+            composeMatrix[1, 0] = svgFloat(matrix.c)
+            composeMatrix[1, 1] = svgFloat(matrix.d)
+            composeMatrix[3, 0] = svgFloat(matrix.e)
+            composeMatrix[3, 1] = svgFloat(matrix.f)
+            return composeMatrix
+        }
+    }
+    
     fun x(length: SvgLength): Double = resolve(length, width)
     fun y(length: SvgLength): Double = resolve(length, height)
-    fun radius(length: SvgLength): Double = resolve(length, kotlin.math.hypot(width, height) / kotlin.math.sqrt(2.0))
+    fun radius(length: SvgLength): Double = resolve(length, hypot(width, height) / sqrt(2.0))
 
     fun path(element: SvgElement): Path? = when (element) {
-        is SvgPath -> PathParser().addPathNodes(element.commands.map { it.pathNode() }).toPath()
+        is SvgPath -> PathParser().addPathNodes(element.commands.map { pathNode(it) }).toPath()
         is SvgRect -> {
             val left = x(element.x)
             val top = y(element.y)
@@ -28,15 +72,15 @@ internal class SvgGeometry(val width: Double, val height: Double) {
                 val ry = element.ry ?: element.rx
                 Path().apply {
                     if (rx == null || ry == null || rx.value == 0.0 || ry.value == 0.0) addRect(rect)
-                    else addRoundRect(RoundRect(rect, CornerRadius(minOf(x(rx), w / 2).svgFloat(), minOf(y(ry), h / 2).svgFloat())))
+                    else addRoundRect(RoundRect(rect, CornerRadius(svgFloat(minOf(x(rx), w / 2)), svgFloat(minOf(y(ry), h / 2)))))
                 }
             }
         }
         is SvgCircle -> oval(x(element.cx), y(element.cy), radius(element.r), radius(element.r))
         is SvgEllipse -> oval(x(element.cx), y(element.cy), x(element.rx), y(element.ry))
         is SvgLine -> Path().apply {
-            moveTo(x(element.x1).svgFloat(), y(element.y1).svgFloat())
-            lineTo(x(element.x2).svgFloat(), y(element.y2).svgFloat())
+            moveTo(svgFloat(x(element.x1)), svgFloat(y(element.y1)))
+            lineTo(svgFloat(x(element.x2)), svgFloat(y(element.y2)))
         }
         is SvgPolyline -> polygon(element.points, false)
         is SvgPolygon -> polygon(element.points, true)
@@ -49,8 +93,8 @@ internal class SvgGeometry(val width: Double, val height: Double) {
     private fun polygon(points: List<SvgPoint>, closed: Boolean): Path? {
         if (points.isEmpty()) return null
         return Path().apply {
-            moveTo(points[0].x.svgFloat(), points[0].y.svgFloat())
-            for (index in 1 ..< points.size) lineTo(points[index].x.svgFloat(), points[index].y.svgFloat())
+            moveTo(svgFloat(points[0].x), svgFloat(points[0].y))
+            for (index in 1 ..< points.size) lineTo(svgFloat(points[index].x), svgFloat(points[index].y))
             if (closed) close()
         }
     }
@@ -89,38 +133,4 @@ internal class SvgGeometry(val width: Double, val height: Double) {
             return SvgMatrix(a = scale, d = scale, e = (width - viewBox.width * scale) * x - viewBox.minX * scale, f = (height - viewBox.height * scale) * y - viewBox.minY * scale)
         }
     }
-}
-
-internal fun Double.svgFloat(): Float = toFloat().also { require(it.isFinite()) { "SVG coordinate is out of range" } }
-
-internal fun svgRect(x: Double, y: Double, width: Double, height: Double): Rect =
-    Rect(x.svgFloat(), y.svgFloat(), (x + width).svgFloat(), (y + height).svgFloat())
-
-internal fun SvgMatrix.composeMatrix(): Matrix = Matrix().also {
-    it[0, 0] = a.svgFloat()
-    it[0, 1] = b.svgFloat()
-    it[1, 0] = c.svgFloat()
-    it[1, 1] = d.svgFloat()
-    it[3, 0] = e.svgFloat()
-    it[3, 1] = f.svgFloat()
-}
-
-private fun SvgPathCommand.pathNode(): PathNode = when (this) {
-    is SvgPathCommand.MoveTo -> if (relative) PathNode.RelativeMoveTo(x.svgFloat(), y.svgFloat()) else PathNode.MoveTo(x.svgFloat(), y.svgFloat())
-    is SvgPathCommand.LineTo -> if (relative) PathNode.RelativeLineTo(x.svgFloat(), y.svgFloat()) else PathNode.LineTo(x.svgFloat(), y.svgFloat())
-    is SvgPathCommand.HorizontalTo -> if (relative) PathNode.RelativeHorizontalTo(x.svgFloat()) else PathNode.HorizontalTo(x.svgFloat())
-    is SvgPathCommand.VerticalTo -> if (relative) PathNode.RelativeVerticalTo(y.svgFloat()) else PathNode.VerticalTo(y.svgFloat())
-    is SvgPathCommand.CurveTo -> if (relative) PathNode.RelativeCurveTo(x1.svgFloat(), y1.svgFloat(), x2.svgFloat(), y2.svgFloat(), x.svgFloat(), y.svgFloat())
-        else PathNode.CurveTo(x1.svgFloat(), y1.svgFloat(), x2.svgFloat(), y2.svgFloat(), x.svgFloat(), y.svgFloat())
-    is SvgPathCommand.SmoothCurveTo -> if (relative) PathNode.RelativeReflectiveCurveTo(x2.svgFloat(), y2.svgFloat(), x.svgFloat(), y.svgFloat())
-        else PathNode.ReflectiveCurveTo(x2.svgFloat(), y2.svgFloat(), x.svgFloat(), y.svgFloat())
-    is SvgPathCommand.QuadraticTo -> if (relative) PathNode.RelativeQuadTo(x1.svgFloat(), y1.svgFloat(), x.svgFloat(), y.svgFloat())
-        else PathNode.QuadTo(x1.svgFloat(), y1.svgFloat(), x.svgFloat(), y.svgFloat())
-    is SvgPathCommand.SmoothQuadraticTo -> if (relative) PathNode.RelativeReflectiveQuadTo(x.svgFloat(), y.svgFloat()) else PathNode.ReflectiveQuadTo(x.svgFloat(), y.svgFloat())
-    is SvgPathCommand.ArcTo -> when {
-        rx == 0.0 || ry == 0.0 -> if (relative) PathNode.RelativeLineTo(x.svgFloat(), y.svgFloat()) else PathNode.LineTo(x.svgFloat(), y.svgFloat())
-        relative -> PathNode.RelativeArcTo(rx.svgFloat(), ry.svgFloat(), xAxisRotation.svgFloat(), largeArc, sweep, x.svgFloat(), y.svgFloat())
-        else -> PathNode.ArcTo(rx.svgFloat(), ry.svgFloat(), xAxisRotation.svgFloat(), largeArc, sweep, x.svgFloat(), y.svgFloat())
-    }
-    SvgPathCommand.ClosePath -> PathNode.Close
 }

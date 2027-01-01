@@ -28,7 +28,7 @@ else()
     target_link_libraries(rachel_live_photo PUBLIC ${CMAKE_DL_LIBS})
 endif()
 
-target_include_directories(rachel_live_photo PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_include_directories(rachel_live_photo PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 target_compile_features(rachel_live_photo PRIVATE cxx_std_17)
 set_target_properties(rachel_live_photo PROPERTIES POSITION_INDEPENDENT_CODE ON)
 if(APPLE)

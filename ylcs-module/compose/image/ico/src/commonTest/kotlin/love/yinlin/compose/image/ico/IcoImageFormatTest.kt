@@ -48,10 +48,10 @@ class IcoImageFormatTest {
             writeByte(48, 0x40)
         }
         val entry = IcoEntry(ImageSize(2, 1), 32, 0, dib.size)
-        assertContentEquals(intArrayOf(0xffff0000.toInt(), 0), readIcoDib(dib, entry))
+        assertContentEquals(intArrayOf(0xffff0000.toInt(), 0), Ico.readDib(dib, entry))
         dib.writeByte(43, 0x80.toByte())
         dib.writeByte(47, 0xff.toByte())
-        assertContentEquals(intArrayOf(0x80ff0000.toInt(), 0xff0000ff.toInt()), readIcoDib(dib, entry))
-        assertFailsWith<IllegalArgumentException> { readIcoDib(dib, entry.copy(length = 50)) }
+        assertContentEquals(intArrayOf(0x80ff0000.toInt(), 0xff0000ff.toInt()), Ico.readDib(dib, entry))
+        assertFailsWith<IllegalArgumentException> { Ico.readDib(dib, entry.copy(length = 50)) }
     }
 }

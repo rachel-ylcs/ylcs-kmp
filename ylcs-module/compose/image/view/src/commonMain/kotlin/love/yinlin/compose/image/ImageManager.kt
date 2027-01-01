@@ -1,12 +1,12 @@
 package love.yinlin.compose.image
 
 import androidx.compose.ui.unit.IntSize
-import love.yinlin.compose.image.loader.ImageLoader
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import love.yinlin.compose.state.mutableRefStateOf
-import love.yinlin.compose.image.data.ImageConfiguration
+import love.yinlin.compose.image.loader.ImageConfiguration
 import love.yinlin.compose.image.loader.ImageRequest
+import love.yinlin.compose.image.loader.ImageLoader
 import love.yinlin.concurrent.Lock
 import love.yinlin.exception.catchingError
 import love.yinlin.foundation.NetClient
@@ -69,8 +69,7 @@ object ImageManager {
 
     suspend fun clearCache() = loader.clearCache()
 
-    suspend fun load(source: ImageSource, targetSize: IntSize? = null): ImageData =
-        loader.load(ImageRequest(source, targetSize = targetSize)).data
+    suspend fun load(source: ImageSource, targetSize: IntSize? = null): ImageData = loader.load(ImageRequest(source, targetSize = targetSize)).data
 
     fun shutdown() {
         lock.synchronized {

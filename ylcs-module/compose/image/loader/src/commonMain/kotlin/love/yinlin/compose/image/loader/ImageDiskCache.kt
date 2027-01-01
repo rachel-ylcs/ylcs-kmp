@@ -1,5 +1,6 @@
 package love.yinlin.compose.image.loader
 
+import androidx.compose.runtime.Stable
 import kotlinx.io.readByteArray
 import love.yinlin.compose.cache.DiskPolicy
 import love.yinlin.compose.cache.FileDiskStorage
@@ -8,7 +9,7 @@ import love.yinlin.foundation.fs.File
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.compose.image.core.ImageContentKey
 
-/** Encoded HTTP responses, using the existing image cache directory and record format. */
+@Stable
 class ImageDiskCache(
     directory: File,
     maxBytes: Long,
@@ -22,7 +23,8 @@ class ImageDiskCache(
 
     suspend fun read(key: String): ByteArray? {
         val fileKey = ImageContentKey.hash(key)
-        return catchingDefault<ByteArray?>(default = { _ ->
+
+        return catchingDefault(default = { _ ->
             storage.remove(fileKey)
             null
         }) {
@@ -37,7 +39,6 @@ class ImageDiskCache(
                 bytes
             }
         }
-
     }
 
     suspend fun write(key: String, bytes: ByteArray) {

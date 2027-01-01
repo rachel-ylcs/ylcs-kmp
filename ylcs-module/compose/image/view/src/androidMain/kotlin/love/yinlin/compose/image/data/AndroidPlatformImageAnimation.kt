@@ -9,7 +9,10 @@ internal class AndroidPlatformImageAnimation private constructor(
     private val reference: WeakReference<AndroidAnimationLease>,
 ) : PlatformImageAnimation {
     private constructor(lease: AndroidAnimationLease) : this(lease, WeakReference(lease))
+
     constructor(drawable: AnimatedImageDrawable) : this(AndroidAnimationLease(drawable))
+
     fun acquire(): AnimatedImageDrawable? = (lease ?: reference.get())?.acquire()
+
     override fun cacheCopy(): PlatformImageAnimation = AndroidPlatformImageAnimation(null, reference)
 }

@@ -1,5 +1,6 @@
 package love.yinlin.compose.image.decoder
 
+import love.yinlin.compose.image.core.RasterFrames
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asComposeImageBitmap
@@ -15,7 +16,7 @@ internal class SkiaBitmapDecoder(
     override val originalSize: IntSize,
     override val size: IntSize,
     private val sampling: SamplingMode,
-) : RasterDecoder {
+) : RasterFrames {
     override val durations: IntArray = [0]
     override val repeatCount: Int = 0
     private var image: ImageBitmap? = null

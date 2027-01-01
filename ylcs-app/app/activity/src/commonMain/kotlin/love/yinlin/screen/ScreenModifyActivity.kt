@@ -16,7 +16,7 @@ import love.yinlin.compose.Colors
 import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
-import love.yinlin.compose.data.ImageQuality
+import love.yinlin.compose.graphics.ImageQuality
 import love.yinlin.compose.ds.DataSourceActivity
 import love.yinlin.compose.state.mutableRefStateOf
 import love.yinlin.compose.graphics.PlatformImage

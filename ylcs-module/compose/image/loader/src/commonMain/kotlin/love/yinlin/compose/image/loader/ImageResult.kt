@@ -1,7 +1,6 @@
 package love.yinlin.compose.image.loader
 
 import androidx.compose.runtime.Stable
-import androidx.compose.ui.unit.IntSize
 import love.yinlin.compose.image.core.ImageCache
 import love.yinlin.compose.image.core.ImageData
 import love.yinlin.compose.image.core.ImageRender
@@ -13,8 +12,8 @@ class ImageResult internal constructor(
     val renderer: ImageRender,
     val isMemoryCacheHit: Boolean = false,
 ) {
-    val originalSize = IntSize(data.originalSize.width, data.originalSize.height)
-    val size = IntSize(data.size.width, data.size.height)
+    val originalSize = data.originalSize.asIntSize
+    val size = data.size.asIntSize
     val isAnimated get() = data.isAnimated
     val byteCount get() = data.byteCount
 

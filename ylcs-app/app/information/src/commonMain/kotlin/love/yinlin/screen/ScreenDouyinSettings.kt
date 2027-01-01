@@ -14,7 +14,7 @@ import love.yinlin.app
 import love.yinlin.common.DouyinManager
 import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.Theme
-import love.yinlin.compose.image.data.ImageOptions
+import love.yinlin.compose.image.core.ImageOptions
 import love.yinlin.compose.screen.Screen
 import love.yinlin.compose.ui.animation.CircleLoading
 import love.yinlin.compose.ui.container.RachelStatefulProvider

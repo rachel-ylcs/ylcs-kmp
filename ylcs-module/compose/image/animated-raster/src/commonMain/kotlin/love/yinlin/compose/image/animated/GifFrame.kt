@@ -1,6 +1,8 @@
 package love.yinlin.compose.image.animated
 
+import androidx.compose.runtime.Stable
 
+@Stable
 class GifFrame(
     val x: Int,
     val y: Int,

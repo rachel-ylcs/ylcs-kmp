@@ -21,7 +21,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.Paint
@@ -51,16 +50,15 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.*
 import kotlinx.coroutines.*
 import love.yinlin.compose.Theme
-import love.yinlin.compose.data.ImageQuality
+import love.yinlin.compose.graphics.ImageQuality
 import love.yinlin.compose.state.rememberDerivedState
-import love.yinlin.compose.state.rememberState
 import love.yinlin.compose.image.loader.ImageLoader
 import love.yinlin.compose.image.loader.ImageRequest
 import love.yinlin.compose.image.loader.ImageResult
 import love.yinlin.compose.image.ImageManager
 import love.yinlin.compose.image.data.*
-import love.yinlin.compose.image.decoder.*
 import love.yinlin.compose.image.core.ImageData
+import love.yinlin.compose.image.core.ImageOptions
 import love.yinlin.compose.image.core.ImageRender
 import love.yinlin.compose.image.core.ImageRenderContext
 import love.yinlin.compose.image.core.ImageSource
@@ -426,8 +424,6 @@ private fun rememberImageTap(state: ImageState, onClick: () -> Unit): (Offset) -
     }
 }
 
-
-
 private fun Modifier.imageZoomGestures(state: ImageState, interactionSource: MutableInteractionSource, onTap: ((Offset) -> Unit)? = null, onInteract: () -> Unit): Modifier = this
     .focusable(interactionSource = interactionSource)
     .pointerInput(state, onTap, interactionSource) {
@@ -557,7 +553,7 @@ private fun BoxScope.ImageContent(state: ImageState, geometry: ImageGeometry, co
         translationY = zoom.translation.y
     } else Modifier
 
-    result.renderer.render(result.data, ComposeImageRenderContext(
+    result.renderer.Render(result.data, ComposeImageRenderContext(
         result, state, options, Modifier.matchParentSize().then(drawing), contentDescription,
         geometry.alignment, geometry.contentScale, alpha,
     ))
@@ -594,7 +590,7 @@ fun BasicImage(
     val loader = if (source == null) null else ImageManager.loaderOrNull
     val decodeScale = if (options.zoom) rememberImageDecodeScale(state) else 1f
     val animated = options.animated
-    val hardwareAllowed = imageHardwareAllowed()
+    val hardwareAllowed = PlatformImage.hardwareAllowed()
     val direction = LocalLayoutDirection.current
     val geometry = remember(source, version, loader != null, contentScale, alignment, direction, options.zoom) {
         ImageGeometry(source, version, loader != null, contentScale, alignment, direction, options.zoom)
@@ -617,7 +613,7 @@ fun BasicImage(
             role = Role.Image
         } else Modifier
     }
-    val drawing = ImageElement(layout, alpha, options.colorFilter, ImageQualityPolicy.from(options.quality).filterQuality,
+    val drawing = ImageElement(layout, alpha, options.colorFilter, options.quality.filterQuality,
         !separateContent, options.fadeIn, if (options.fadeIn) Theme.animation.duration.default else 0)
 
     val overlayClick = onClick.takeIf { !options.zoom }
@@ -655,7 +651,7 @@ private class ComposeImageRenderContext(
     override val isPlaying get() = state.isPlaying && state.visible
 
     @Composable
-    override fun raster(data: ImageData) {
+    override fun Raster(data: ImageData) {
         require(data === result.data)
         Image(
             painter = RasterImagePresentation.rememberPainter(result, state, options.quality),

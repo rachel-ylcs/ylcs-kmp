@@ -2,17 +2,11 @@ package love.yinlin.compose.image.svg
 
 import androidx.compose.foundation.Image
 import androidx.compose.runtime.Composable
-import love.yinlin.compose.image.core.ImageCache
-import love.yinlin.compose.image.core.ImageData
-import love.yinlin.compose.image.core.ImageDecoder
-import love.yinlin.compose.image.core.ImageFormat
-import love.yinlin.compose.image.core.ImageProbe
-import love.yinlin.compose.image.core.ImageRender
-import love.yinlin.compose.image.core.ImageRenderContext
-import love.yinlin.compose.image.core.ImageSize
+import androidx.compose.runtime.Stable
+import love.yinlin.compose.image.core.*
 import love.yinlin.foundation.parser.svg.Svg as SvgParser
 
-/** A single static SVG image rendered from the framework's parsed document. */
+@Stable
 object Svg : ImageFormat {
     override val cache: ImageCache = object : ImageCache {
         override fun store(data: ImageData): ImageData = data
@@ -21,10 +15,9 @@ object Svg : ImageFormat {
 
     override val renderer: ImageRender = object : ImageRender {
         @Composable
-        override fun render(data: ImageData, context: ImageRenderContext) {
-            val painter = rememberSvgImagePainter(data as SvgImageData)
+        override fun Render(data: ImageData, context: ImageRenderContext) {
             Image(
-                painter = painter,
+                painter = rememberSvgImagePainter(data as SvgImageData),
                 contentDescription = context.contentDescription,
                 modifier = context.modifier,
                 alignment = context.alignment,
@@ -38,13 +31,16 @@ object Svg : ImageFormat {
     override suspend fun detect(probe: ImageProbe): Boolean {
         if (probe.source.inputs.size != 1) return false
         val header = probe.readPrefix(0, 32)?.decodeToString() ?: return false
+
         val start = header.removePrefix("\uFEFF").firstOrNull { it != ' ' && it != '\t' && it != '\r' && it != '\n' }
         if (start != null && start != '<') return false
         val previewSize = 4096
         val prefix = probe.readPrefix(0, previewSize) ?: return false
+
         SvgParser.probeRoot(prefix)?.let { return it }
         if (prefix.size < previewSize) return false
         val bytes = probe.input(0).readByteArray() ?: return false
+
         return SvgParser.probeRoot(bytes) == true
     }
 

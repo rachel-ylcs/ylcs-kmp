@@ -1,10 +1,12 @@
 package love.yinlin.compose.image.standard
 
+import androidx.compose.runtime.Stable
 import love.yinlin.compose.image.core.ByteArrayImageResult
 import love.yinlin.compose.image.core.ImageFetchContext
 import love.yinlin.compose.image.core.ImageInput
 import love.yinlin.compose.image.core.ImageContentKey
 
+@Stable
 class BytesImageInput(bytes: ByteArray) : ImageInput {
     private val data = bytes.copyOf()
     private val key = lazy { "bytes:${ImageContentKey.hash(data)}" }

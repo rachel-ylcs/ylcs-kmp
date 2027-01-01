@@ -13,7 +13,7 @@ import love.yinlin.app
 import love.yinlin.app.global.resources.Res
 import love.yinlin.app.global.resources.img_logo
 import love.yinlin.compose.*
-import love.yinlin.compose.data.ImageQuality
+import love.yinlin.compose.graphics.ImageQuality
 import love.yinlin.compose.ds.DataSourceAccount
 import love.yinlin.compose.state.movableComposable
 import love.yinlin.compose.state.rememberDerivedState
@@ -23,7 +23,7 @@ import love.yinlin.compose.graphics.crop
 import love.yinlin.compose.graphics.decode
 import love.yinlin.compose.graphics.encode
 import love.yinlin.compose.graphics.thumbnail
-import love.yinlin.compose.image.data.ImageOptions
+import love.yinlin.compose.image.core.ImageOptions
 import love.yinlin.compose.image.core.ImageSource
 import love.yinlin.compose.screen.ClearPolicy
 import love.yinlin.compose.screen.CreatePolicy

@@ -15,7 +15,7 @@ import love.yinlin.compose.image.core.ByteArrayImageResult
 import love.yinlin.compose.image.core.ImageFetchContext
 import love.yinlin.compose.image.core.ImageOptions
 import love.yinlin.compose.image.core.ImageSource
-import love.yinlin.compose.image.data.ImageConfiguration
+import love.yinlin.compose.image.loader.ImageConfiguration
 import love.yinlin.compose.image.data.ImageLoadStatus
 import love.yinlin.compose.image.loader.ImageDiskCache
 import love.yinlin.compose.image.loader.ImageRequest

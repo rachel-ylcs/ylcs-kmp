@@ -29,8 +29,8 @@ import love.yinlin.GalleryParagraph
 import love.yinlin.Page
 import love.yinlin.PageGroup
 import love.yinlin.compose.Theme
-import love.yinlin.compose.data.ImageQuality
-import love.yinlin.compose.image.data.ImageOptions
+import love.yinlin.compose.graphics.ImageQuality
+import love.yinlin.compose.image.core.ImageOptions
 import love.yinlin.compose.ui.image.ResourceFileImage
 import love.yinlin.compose.bold
 import love.yinlin.compose.state.rememberFalse

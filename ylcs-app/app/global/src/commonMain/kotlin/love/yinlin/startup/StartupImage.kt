@@ -3,7 +3,7 @@ package love.yinlin.startup
 import androidx.compose.runtime.Stable
 import love.yinlin.compose.image.ImageManager
 import love.yinlin.compose.image.core.ImageFormat
-import love.yinlin.compose.image.data.ImageConfiguration
+import love.yinlin.compose.image.loader.ImageConfiguration
 import love.yinlin.foundation.StartupID
 import love.yinlin.foundation.StartupPool
 import love.yinlin.foundation.SyncStartup

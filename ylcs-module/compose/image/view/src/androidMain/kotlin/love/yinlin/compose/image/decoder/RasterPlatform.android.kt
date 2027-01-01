@@ -7,19 +7,17 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.unit.IntSize
 import java.nio.ByteBuffer
+import love.yinlin.compose.image.core.RasterFrames
 import love.yinlin.compose.image.data.ImageDecodeOptions
 import love.yinlin.compose.image.data.PlatformImageAnimation
 import love.yinlin.compose.image.data.AndroidPlatformImageAnimation
 import love.yinlin.compose.image.core.AndroidRasterFrames
 import love.yinlin.exception.catchingNull
 import love.yinlin.exception.cleaning
+import androidx.core.graphics.scale
 
-internal actual val rasterPlatform: RasterPlatform = AndroidRasterPlatform
-
-internal object AndroidRasterPlatform : RasterPlatform {
-    override fun openEncoded(bytes: ByteArray, request: ImageDecodeOptions): RasterDecoder = decodeBitmap(bytes, request)
-
-    private fun decodeBitmap(bytes: ByteArray, request: ImageDecodeOptions): RasterDecoder {
+internal actual object RasterPlatform {
+    private fun decodeBitmap(bytes: ByteArray, request: ImageDecodeOptions): RasterFrames {
         var original = IntSize.Zero
         val source = AndroidDecoder.createSource(ByteBuffer.wrap(bytes))
         val bitmap = AndroidDecoder.decodeBitmap(source) { decoder, info, _ ->
@@ -32,20 +30,15 @@ internal object AndroidRasterPlatform : RasterPlatform {
         return AndroidBitmapDecoder(bitmap, original)
     }
 
-    override fun takeAnimation(decoder: RasterDecoder): PlatformImageAnimation? = (decoder as? AndroidRasterFrames)?.takeDrawable()?.let(::AndroidPlatformImageAnimation)
-
-    override fun openPixels(pixels: IntArray, size: IntSize, request: ImageDecodeOptions): RasterDecoder {
-        val original = size
-        val target = request.sampledSize(original)
-        val bitmap = Bitmap.createBitmap(pixels, original.width, original.height, Bitmap.Config.ARGB_8888)
-        if (target == original) return AndroidBitmapDecoder(bitmap, original)
-        val scaled = cleaning({
-            Bitmap.createScaledBitmap(bitmap, target.width, target.height, true)
-        }, bitmap::recycle)
-        return AndroidBitmapDecoder(scaled, original)
+    actual fun openPixels(pixels: IntArray, size: IntSize, request: ImageDecodeOptions): RasterFrames {
+        val target = request.sampledSize(size)
+        val bitmap = Bitmap.createBitmap(pixels, size.width, size.height, Bitmap.Config.ARGB_8888)
+        if (target == size) return AndroidBitmapDecoder(bitmap, size)
+        val scaled = cleaning({ bitmap.scale(target.width, target.height) }, bitmap::recycle)
+        return AndroidBitmapDecoder(scaled, size)
     }
 
-    override fun allocationBytes(image: ImageBitmap): Long {
+    actual fun allocationBytes(image: ImageBitmap): Long {
         val bitmap = image.asAndroidBitmap()
         check(!bitmap.isRecycled)
 
@@ -60,4 +53,8 @@ internal object AndroidRasterPlatform : RasterPlatform {
         }
         return colorSpace * bitmap.width * bitmap.height
     }
+
+    actual fun openEncoded(bytes: ByteArray, request: ImageDecodeOptions): RasterFrames = decodeBitmap(bytes, request)
+
+    actual fun takeAnimation(decoder: RasterFrames): PlatformImageAnimation? = (decoder as? AndroidRasterFrames)?.takeDrawable()?.let(::AndroidPlatformImageAnimation)
 }

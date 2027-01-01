@@ -13,7 +13,7 @@ import love.yinlin.app
 import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.Theme
 import love.yinlin.compose.bold
-import love.yinlin.compose.data.ImageQuality
+import love.yinlin.compose.graphics.ImageQuality
 import love.yinlin.compose.ds.DataSourceDiscovery
 import love.yinlin.compose.graphics.PlatformImage
 import love.yinlin.compose.graphics.decode

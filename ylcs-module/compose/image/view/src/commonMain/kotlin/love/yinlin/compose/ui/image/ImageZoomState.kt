@@ -3,11 +3,11 @@ package love.yinlin.compose.ui.image
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.unit.IntSize
+import love.yinlin.compose.state.mutableOffsetStateOf
 
 @Stable
 class ImageZoomState internal constructor(val maxScale: Float = 8f) {
@@ -17,7 +17,7 @@ class ImageZoomState internal constructor(val maxScale: Float = 8f) {
 
     var scale by mutableFloatStateOf(1f)
         private set
-    var translation by mutableStateOf(Offset.Zero)
+    var translation by mutableOffsetStateOf(Offset.Zero)
         private set
     internal var viewport = IntSize.Zero
         private set

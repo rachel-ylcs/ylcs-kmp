@@ -14,11 +14,11 @@ import androidx.compose.ui.layout.ContentScale
 import love.yinlin.compose.Device
 import love.yinlin.compose.LocalImmersivePadding
 import love.yinlin.compose.Theme
-import love.yinlin.compose.data.ImageQuality
+import love.yinlin.compose.graphics.ImageQuality
 import love.yinlin.compose.data.getByData
 import love.yinlin.compose.data.keyList
 import love.yinlin.compose.state.movableComposable
-import love.yinlin.compose.image.data.ImageOptions
+import love.yinlin.compose.image.core.ImageOptions
 import love.yinlin.compose.image.input.ImageSources
 import love.yinlin.compose.image.core.ImageSource
 import love.yinlin.compose.rememberDeviceType

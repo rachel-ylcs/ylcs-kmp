@@ -3,11 +3,13 @@ package love.yinlin.compose.image.decoder
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.ImageBitmapConfig
 import androidx.compose.ui.unit.IntSize
-import love.yinlin.compose.data.ImageQuality
+import love.yinlin.compose.graphics.ImageQuality
+import love.yinlin.compose.image.core.RasterFrames
+import love.yinlin.compose.image.core.ImageProbe
 import love.yinlin.compose.image.data.ImageDecodeOptions
+import love.yinlin.compose.image.data.PlatformImageAnimation
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
-import love.yinlin.compose.image.core.matchesImageSignature
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 import org.jetbrains.skia.*
@@ -20,71 +22,10 @@ import org.jetbrains.skia.Image
 import org.jetbrains.skia.ImageInfo
 import org.jetbrains.skia.impl.use
 
-internal actual val rasterPlatform: RasterPlatform = SkiaRasterPlatform
-
-internal object SkiaRasterPlatform : RasterPlatform {
-    override fun openEncoded(bytes: ByteArray, request: ImageDecodeOptions): RasterDecoder {
-        if (!request.animated) openStaticBitmapDecoder(bytes, request)?.let { return it }
-
-        val maxDecodePixels = request.maxDecodePixels
-
-        // 非 sRGB 或平台不支持的直接解码路径沿用 Image 的色彩和方向处理
-        if (!request.animated) {
-            val image = Image.makeFromEncoded(bytes)
-            var transferred = false
-
-            return cleaning({
-                val original = IntSize(image.width, image.height)
-                val size = request.sampledSize(original)
-                val decoder = SkiaImageDecoder(null, null, image, original, size, false, sampling = request.samplingMode)
-                transferred = true
-                decoder
-            }) {
-                if (!transferred) image.close()
-            }
-        }
-
-        val data = Data.makeFromBytes(bytes)
-        var codec: Codec? = null
-        var image: Image? = null
-        var transferred = false
-
-        return cleaning({
-            val parsed = Codec.makeFromData(data)
-            codec = parsed
-
-            val frameCount = parsed.frameCount
-            val animated = request.animated && frameCount > 1
-
-            if (animated) {
-                require(frameCount <= 10000) { "Animation has too many frames" }
-            }
-
-            // Image.makeFromEncoded 应用 Exif orientation；Codec 的动画像素使用其画布尺寸
-            val static = if (animated) null else Image.makeFromEncoded(bytes).also { image = it }
-            val original = if (static != null) IntSize(static.width, static.height) else IntSize(parsed.width, parsed.height)
-            val size = request.sampledSize(original)
-
-            if (animated) {
-                val working = if (parsed.encodedImageFormat == EncodedImageFormat.WEBP) size else original
-                require(working.width.toLong() * working.height <= maxDecodePixels) { "Animation exceeds the frame pixel budget" }
-            }
-            val decoder = SkiaImageDecoder(data, parsed, static, original, size, animated, sampling = request.samplingMode)
-
-            transferred = true
-            decoder
-        }) {
-            if (!transferred) {
-                image?.close()
-                codec?.close()
-                data.close()
-            }
-        }
-    }
-
-    private fun openStaticBitmapDecoder(bytes: ByteArray, request: ImageDecodeOptions): RasterDecoder? {
+internal actual object RasterPlatform {
+    private fun openStaticBitmapDecoder(bytes: ByteArray, request: ImageDecodeOptions): RasterFrames? {
         // PNG 不支持 Codec 原生缩放；缩略图保留原有 Image 栅格路径，避免多余的工作位图和 Pixmap 包装
-        if (bytes.size >= 24 && bytes[0] == 0x89.toByte() && bytes.matchesImageSignature(1, "PNG\r\n\u001a\n") && bytes.matchesImageSignature(12, "IHDR")) {
+        if (bytes.size >= 24 && bytes[0] == 0x89.toByte() && ImageProbe.matchSignature(bytes, 1, "PNG\r\n\u001a\n") && ImageProbe.matchSignature(bytes, 12, "IHDR")) {
             val input = ByteArrayIO(bytes)
             val original = IntSize(input.readInt(16), input.readInt(20))
             if (request.sampledSize(original) != original) return null
@@ -94,7 +35,7 @@ internal object SkiaRasterPlatform : RasterPlatform {
     }
 
     /** 接管 data；文件入口可直接填充原生缓冲，PNG 缩放仍采用 Canvas 保持相同采样像素。 */
-    private fun openStaticData(data: Data, request: ImageDecodeOptions): RasterDecoder? =
+    private fun openStaticData(data: Data, request: ImageDecodeOptions): RasterFrames? =
         cleaning({
             val codec = Codec.makeFromData(data)
 
@@ -158,7 +99,66 @@ internal object SkiaRasterPlatform : RasterPlatform {
             }, codec::close)
         }, data::close)
 
-    override fun openPixels(pixels: IntArray, size: IntSize, request: ImageDecodeOptions): RasterDecoder {
+    actual fun openEncoded(bytes: ByteArray, request: ImageDecodeOptions): RasterFrames {
+        if (!request.animated) openStaticBitmapDecoder(bytes, request)?.let { return it }
+
+        val maxDecodePixels = request.maxDecodePixels
+
+        // 非 sRGB 或平台不支持的直接解码路径沿用 Image 的色彩和方向处理
+        if (!request.animated) {
+            val image = Image.makeFromEncoded(bytes)
+            var transferred = false
+
+            return cleaning({
+                val original = IntSize(image.width, image.height)
+                val size = request.sampledSize(original)
+                val decoder = SkiaImageDecoder(null, null, image, original, size, false, sampling = request.samplingMode)
+                transferred = true
+                decoder
+            }) {
+                if (!transferred) image.close()
+            }
+        }
+
+        val data = Data.makeFromBytes(bytes)
+        var codec: Codec? = null
+        var image: Image? = null
+        var transferred = false
+
+        return cleaning({
+            val parsed = Codec.makeFromData(data)
+            codec = parsed
+
+            val frameCount = parsed.frameCount
+            val animated = request.animated && frameCount > 1
+
+            if (animated) {
+                require(frameCount <= 10000) { "Animation has too many frames" }
+            }
+
+            // Image.makeFromEncoded 应用 Exif orientation；Codec 的动画像素使用其画布尺寸
+            val static = if (animated) null else Image.makeFromEncoded(bytes).also { image = it }
+            val original = if (static != null) IntSize(static.width, static.height) else IntSize(parsed.width, parsed.height)
+            val size = request.sampledSize(original)
+
+            if (animated) {
+                val working = if (parsed.encodedImageFormat == EncodedImageFormat.WEBP) size else original
+                require(working.width.toLong() * working.height <= maxDecodePixels) { "Animation exceeds the frame pixel budget" }
+            }
+            val decoder = SkiaImageDecoder(data, parsed, static, original, size, animated, sampling = request.samplingMode)
+
+            transferred = true
+            decoder
+        }) {
+            if (!transferred) {
+                image?.close()
+                codec?.close()
+                data.close()
+            }
+        }
+    }
+
+    actual fun openPixels(pixels: IntArray, size: IntSize, request: ImageDecodeOptions): RasterFrames {
         val original = size
         val target = request.sampledSize(original)
         val bgra = ByteArrayIO(pixels.size * Int.SIZE_BYTES).write {
@@ -172,5 +172,7 @@ internal object SkiaRasterPlatform : RasterPlatform {
         return SkiaBitmapDecoder(bitmap, original, target, request.samplingMode)
     }
 
-    override fun allocationBytes(image: ImageBitmap): Long = (if (image.config == ImageBitmapConfig.F16) 8L else 4L) * image.width * image.height
+    actual fun allocationBytes(image: ImageBitmap): Long = (if (image.config == ImageBitmapConfig.F16) 8L else 4L) * image.width * image.height
+
+    actual fun takeAnimation(decoder: RasterFrames): PlatformImageAnimation? = null
 }

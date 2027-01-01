@@ -3,11 +3,8 @@ package love.yinlin.compose.ui.image
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.unit.IntSize
-import love.yinlin.compose.data.CropRegion
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
+import love.yinlin.compose.graphics.CropRegion
+import kotlin.test.*
 
 class ImageGeometryTest {
     @Test

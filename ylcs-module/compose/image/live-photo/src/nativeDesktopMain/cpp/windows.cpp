@@ -127,7 +127,7 @@ struct LivePhotoReader {
     }
 };
 
-LivePhotoReader *live_photo_open(const char *path, LivePhotoInfo *info) try {
+LivePhotoHandle live_photo_open(const char *path, LivePhotoInfo *info) try {
     Apartment apartment;
     if (!apartment.ready() || !path || !info) return nullptr;
     const int length = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, path, -1, nullptr, 0);
@@ -177,7 +177,8 @@ LivePhotoReader *live_photo_open(const char *path, LivePhotoInfo *info) try {
     return nullptr;
 }
 
-int live_photo_read(LivePhotoReader *state, int64_t time_ms, void *pixels, size_t capacity) {
+int live_photo_read(LivePhotoHandle handle, int64_t time_ms, void *pixels, size_t capacity) {
+    auto *state = static_cast<LivePhotoReader *>(handle);
     Apartment apartment;
     if (!apartment.ready() || !state || !pixels || time_ms < 0 || time_ms > INT64_MAX / 10000 ||
         capacity < live_photo_pixel_bytes(state->width, state->height)) return 0;
@@ -212,7 +213,7 @@ int live_photo_read(LivePhotoReader *state, int64_t time_ms, void *pixels, size_
     return state->sample && state->copy_frame(static_cast<uint8_t *>(pixels));
 }
 
-void live_photo_close(LivePhotoReader *reader) {
+void live_photo_close(LivePhotoHandle handle) {
     Apartment apartment;
-    delete reader;
+    delete static_cast<LivePhotoReader *>(handle);
 }

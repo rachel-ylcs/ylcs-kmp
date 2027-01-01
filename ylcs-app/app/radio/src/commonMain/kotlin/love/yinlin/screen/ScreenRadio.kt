@@ -31,7 +31,7 @@ import love.yinlin.compose.bold
 import love.yinlin.compose.state.movableComposable
 import love.yinlin.compose.state.mutableRefStateOf
 import love.yinlin.compose.state.rememberDerivedState
-import love.yinlin.compose.image.data.ImageOptions
+import love.yinlin.compose.image.core.ImageOptions
 import love.yinlin.compose.rememberDeviceType
 import love.yinlin.compose.screen.Screen
 import love.yinlin.compose.ui.animation.WaveLoading

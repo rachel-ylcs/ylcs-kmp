@@ -1,14 +1,19 @@
 package love.yinlin.compose.image.core
 
+import androidx.compose.runtime.Stable
 import love.yinlin.io.ByteArrayIO
 import love.yinlin.io.Endian
 
+@Stable
 object ImageContentKey {
     private fun readTail(input: ByteArrayIO, start: Int): Int {
         val remaining = input.size - start
         if (remaining >= Int.SIZE_BYTES) return input.readInt(start, Endian.LITTLE)
+
         var word = 0
-        for (offset in 0 ..< remaining) word = word or (input.readUByte(start + offset).toInt() shl (offset * 8))
+        for (offset in 0 ..< remaining) {
+            word = word or (input.readUByte(start + offset).toInt() shl (offset * 8))
+        }
         return word
     }
 

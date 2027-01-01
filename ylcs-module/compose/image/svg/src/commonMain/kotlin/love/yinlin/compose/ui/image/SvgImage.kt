@@ -13,9 +13,10 @@ import love.yinlin.foundation.parser.svg.Svg
 import love.yinlin.foundation.parser.svg.SvgDocument
 
 @Composable
-fun rememberSvgPainter(svg: SvgDocument): Painter = rememberSvgImagePainter(remember(svg) { SvgDrawing(svg).build(0) })
+fun rememberSvgPainter(svg: SvgDocument): Painter = rememberSvgImagePainter(remember(svg) {
+    SvgDrawing(svg).build(0)
+})
 
-/** Draws an in-memory SVG document synchronously. */
 @Composable
 fun Image(
     svg: SvgDocument,
@@ -36,7 +37,6 @@ fun Image(
     )
 }
 
-/** Parses and draws SVG text synchronously. */
 @Composable
 fun Image(
     svg: String,

@@ -2,7 +2,7 @@ package love.yinlin.foundation.parser.svg
 
 class SvgTransform(operations: List<SvgTransformOperation>) {
     val operations: List<SvgTransformOperation> = operations.toList()
-    val matrix: SvgMatrix = this.operations.fold(SvgMatrix.Identity) { current, operation -> current.times(operation.toMatrix()) }
+    val matrix: SvgMatrix = this.operations.fold(SvgMatrix.Identity) { current, operation -> current * operation.toMatrix() }
 
     val isIdentity: Boolean get() = operations.isEmpty()
 

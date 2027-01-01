@@ -1,19 +1,33 @@
 package love.yinlin.compose.image.loader
 
 import kotlinx.coroutines.test.runTest
-import love.yinlin.compose.image.core.ImageDecoder
-import love.yinlin.compose.image.core.ImageFormat
-import love.yinlin.compose.image.core.ImageFormatGroup
-import love.yinlin.compose.image.core.ImageInputResult
-import love.yinlin.compose.image.core.ImageProbe
-import love.yinlin.compose.image.core.ImageSource
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
-import kotlin.test.assertNull
-import kotlin.test.assertSame
+import love.yinlin.compose.image.core.*
+import kotlin.test.*
 
 class ImageFormatRegistryTest {
+    private open class ProbeFormat(
+        var matches: Boolean = false,
+        override var detectBefore: List<ImageFormat> = [],
+        override val detectionGroups: List<ImageFormatGroup> = [],
+    ) : ImageFormat {
+        var probes = 0
+            private set
+
+        override suspend fun detect(probe: ImageProbe): Boolean {
+            probes++
+            return matches
+        }
+
+        override fun create(): ImageDecoder = error("Decoding is outside this test")
+    }
+
+    private class ProbeGroup(matches: Boolean) : ProbeFormat(matches), ImageFormatGroup
+
+    private object UnusedProbe : ImageProbe {
+        override val source: ImageSource get() = error("Source is outside this test")
+        override suspend fun input(index: Int, cacheEncoded: Boolean): ImageInputResult = error("Input is outside this test")
+    }
+
     @Test
     fun followsPriorityChainsAndFallsBackWhenEarlierFormatsRejectTheInput() = runTest {
         val base = ProbeGroup(matches = true)
@@ -98,27 +112,4 @@ class ImageFormatRegistryTest {
 
         assertFailsWith<IllegalArgumentException> { ImageFormatRegistry([first, second]) }
     }
-}
-
-private open class ProbeFormat(
-    var matches: Boolean = false,
-    override var detectBefore: List<ImageFormat> = [],
-    override val detectionGroups: List<ImageFormatGroup> = [],
-) : ImageFormat {
-    var probes = 0
-        private set
-
-    override suspend fun detect(probe: ImageProbe): Boolean {
-        probes++
-        return matches
-    }
-
-    override fun create(): ImageDecoder = error("Decoding is outside this test")
-}
-
-private class ProbeGroup(matches: Boolean) : ProbeFormat(matches), ImageFormatGroup
-
-private object UnusedProbe : ImageProbe {
-    override val source: ImageSource get() = error("Source is outside this test")
-    override suspend fun input(index: Int, cacheEncoded: Boolean): ImageInputResult = error("Input is outside this test")
 }

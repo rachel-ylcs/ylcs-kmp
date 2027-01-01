@@ -6,7 +6,7 @@ import kotlinx.coroutines.runBlocking
 import love.yinlin.compose.image.ImageManager
 import love.yinlin.compose.image.core.ImageOptions
 import love.yinlin.compose.image.core.ImageSource
-import love.yinlin.compose.image.data.ImageConfiguration
+import love.yinlin.compose.image.loader.ImageConfiguration
 import love.yinlin.compose.image.standard.BytesImageInput
 import love.yinlin.foundation.PlatformContext
 import java.awt.image.BufferedImage

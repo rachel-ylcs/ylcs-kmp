@@ -1,4 +1,6 @@
 package love.yinlin.compose.image.core
 
-/** A base format whose detection also determines whether its group can handle the input. */
+import androidx.compose.runtime.Stable
+
+@Stable
 interface ImageFormatGroup : ImageFormat
