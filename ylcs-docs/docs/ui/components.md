@@ -105,7 +105,9 @@ ImageManager.shutdown()
 | `ResourceFileImage` | Compose 资源 URI，例如 `Res.getUri(...)` |
 | `BasicImage` | 包含 `ImageInput` 列表及 `ImageOptions` 的 `ImageSource` |
 
-异步图片入口默认识别 UTF-8 SVG，使用框架的 SVG 解析器生成矢量绘制数据。使用同步入口时，消费模块直接依赖 `compose:image:svg`。它提供接受 SVG 文本或 `SvgDocument` 的 `Image` 重载，以及供其他组件使用的 `rememberSvgPainter`。
+异步图片入口默认注册 WebP、BMP、PNG 和 JPEG。需要加载 UTF-8 SVG 时，消费模块依赖 `compose:image:svg`，并在初始化图片加载器时将 `love.yinlin.compose.image.svg.Svg` 加入 `ImageConfiguration.formats`。
+
+`compose:image:svg` 也提供接受 SVG 文本或 `SvgDocument` 的同步 `Image` 重载，以及供其他组件使用的 `rememberSvgPainter`。
 
 ```kotlin
 import love.yinlin.compose.ui.image.Image

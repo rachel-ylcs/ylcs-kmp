@@ -7,20 +7,28 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-class SvgImageFormatTest {
+class SvgTest {
     @Test
     fun findsOnlyAnSvgRootAndSkipsTheLargerProbeForBinaryInputs() = runTest {
-        assertTrue(SvgImageFormat.detect(Probe("\uFEFF<?xml version='1.0'?><!-- icon --><x:svg xmlns:x='http://www.w3.org/2000/svg'/>")))
-        assertTrue(SvgImageFormat.detect(Probe("<!--" + " ".repeat(5000) + "--><svg/>")))
-        assertFalse(SvgImageFormat.detect(Probe("<html><svg/></html>")))
-        assertFalse(SvgImageFormat.detect(Probe("<svg xmlns='urn:other'/>")))
+        assertTrue(Svg.detect(Probe("\uFEFF<?xml version='1.0'?><!-- icon --><x:svg xmlns:x='http://www.w3.org/2000/svg'/>")))
+        val longPreamble = Probe("<!--" + " ".repeat(5000) + "--><svg/>")
+        assertTrue(Svg.detect(longPreamble))
+        assertEquals(1, longPreamble.fullReads)
+
+        val svgWithLongBody = Probe("<svg>" + " ".repeat(5000) + "</svg>")
+        assertTrue(Svg.detect(svgWithLongBody))
+        assertEquals(0, svgWithLongBody.fullReads)
+        assertFalse(Svg.detect(Probe("<html><svg/></html>")))
+        assertFalse(Svg.detect(Probe("<svg xmlns='urn:other'/>")))
         val binary = Probe("GIF89a")
-        assertFalse(SvgImageFormat.detect(binary))
-        assertEquals(listOf(32), binary.prefixSizes)
+        assertFalse(Svg.detect(binary))
+        assertEquals([32], binary.prefixSizes)
     }
 
     private class Probe(text: String) : ImageProbe {
         val prefixSizes = mutableListOf<Int>()
+        var fullReads = 0
+            private set
         private val result = ByteArrayImageResult(text.encodeToByteArray())
 
         override val source = ImageSource(object : ImageInput {
@@ -28,7 +36,10 @@ class SvgImageFormatTest {
             override suspend fun fetch(context: ImageFetchContext): ImageInputResult = result
         })
 
-        override suspend fun input(index: Int, cacheEncoded: Boolean): ImageInputResult = result
+        override suspend fun input(index: Int, cacheEncoded: Boolean): ImageInputResult {
+            fullReads++
+            return result
+        }
 
         override suspend fun readPrefix(index: Int, maxBytes: Int): ByteArray? {
             prefixSizes += maxBytes

@@ -20,26 +20,39 @@ rachel {
         sources {
             commonMain {
                 lib(
-                    projects.ylcsModule.core,
-                    projects.ylcsModule.compose.image.standard,
                     ExportLib,
-                    projects.ylcsModule.compose.image.core,
+                    projects.ylcsModule.compose.image.standard,
                 )
             }
 
             commonTest {
-                lib(libs.test, libs.kotlinx.coroutines.test)
+                lib(
+                    libs.test,
+                    libs.kotlinx.coroutines.test
+                )
             }
 
-            androidMain(commonMain)
             skikoMain(commonMain)
-            desktopMain(skikoMain)
-            nativeDesktopMain(skikoMain)
+
+            androidMain(commonMain)
+
             iosMain(skikoMain)
-            webMain(skikoMain)
-            jsMain(webMain)
-            wasmJsMain(webMain)
+
             harmonyMain(skikoMain)
+
+            desktopMain(skikoMain)
+
+            webMain(skikoMain)
+
+            jsMain(webMain)
+
+            wasmJsMain(webMain)
+
+            windowsMain(skikoMain)
+
+            linuxMain(skikoMain)
+
+            macosMain(skikoMain)
         }
     }
 }

@@ -20,16 +20,16 @@ rachel {
         sources {
             commonMain {
                 lib(
-                    projects.ylcsModule.core,
-                    projects.ylcsModule.compose.image.svg,
                     ExportLib,
                     projects.ylcsModule.compose.image.core,
-                    projects.ylcsModule.foundation.filesystem,
                 )
             }
 
             commonTest {
-                lib(libs.test, libs.kotlinx.coroutines.test)
+                lib(
+                    libs.test,
+                    libs.kotlinx.coroutines.test
+                )
             }
         }
     }

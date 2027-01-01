@@ -19,10 +19,6 @@ rachel {
         harmonyTarget = true
 
         sources {
-            commonTest {
-                lib(libs.test, libs.kotlinx.coroutines.test)
-            }
-
             commonMain {
                 lib(
                     projects.ylcsModule.compose.image.network,
@@ -35,34 +31,37 @@ rachel {
                 )
             }
 
-            jvmMain(commonMain)
-
-            androidMain(jvmMain)
+            commonTest {
+                lib(
+                    libs.test,
+                    libs.kotlinx.coroutines.test,
+                    projects.ylcsModule.compose.image.ico,
+                    projects.ylcsModule.compose.image.livePhoto,
+                    projects.ylcsModule.compose.image.svg,
+                )
+            }
 
             skikoMain(commonMain)
+
+            androidMain(commonMain)
 
             iosMain(skikoMain)
 
             harmonyMain(skikoMain)
 
-            val pcMain by create(skikoMain)
-            desktopMain(pcMain, jvmMain)
-            desktopTest {
-                lib(
-                    projects.ylcsModule.compose.image.livePhoto,
-                    projects.ylcsModule.compose.image.ico,
-                    projects.ylcsModule.compose.image.animatedRaster,
-                    projects.ylcsModule.compose.image.svg,
-                )
-            }
-
-            nativeDesktopMain(pcMain)
+            desktopMain(skikoMain)
 
             webMain(skikoMain)
 
             jsMain(webMain)
 
             wasmJsMain(webMain)
+
+            windowsMain(skikoMain)
+
+            linuxMain(skikoMain)
+
+            macosMain(skikoMain)
         }
     }
 }

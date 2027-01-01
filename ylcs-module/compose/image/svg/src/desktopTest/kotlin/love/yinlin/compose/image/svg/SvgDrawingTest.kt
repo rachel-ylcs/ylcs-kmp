@@ -14,7 +14,7 @@ import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.font.createFontFamilyResolver
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
-import love.yinlin.foundation.parser.svg.Svg
+import love.yinlin.foundation.parser.svg.Svg as SvgParser
 import love.yinlin.compose.ui.image.Image
 import org.jetbrains.skia.Bitmap
 import kotlin.test.BeforeTest
@@ -31,7 +31,7 @@ class SvgDrawingTest {
     @OptIn(ExperimentalComposeUiApi::class)
     fun rendersBothSynchronousImageOverloadsInAComposeScene() {
         val text = "<svg width='20' height='20'><rect width='20' height='20' fill='red'/></svg>"
-        val document = Svg.parse(text)
+        val document = SvgParser.parse(text)
         val scene = ImageComposeScene(20, 20)
         try {
             scene.setContent { Image(svg = document) }
@@ -90,7 +90,7 @@ class SvgDrawingTest {
 
     private fun draw(text: String, measurer: TextMeasurer? = null): androidx.compose.ui.graphics.PixelMap {
         val bitmap = ImageBitmap(40, 20)
-        val painter = SvgPainter(SvgDrawing(Svg.parse(text)).build(text.length), measurer)
+        val painter = SvgPainter(SvgDrawing(SvgParser.parse(text)).build(text.length), measurer)
         val size = Size(40f, 20f)
         CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(bitmap), size) {
             with(painter) { draw(size) }

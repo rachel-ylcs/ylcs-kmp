@@ -6,9 +6,7 @@ import kotlinx.benchmark.*
 import kotlinx.coroutines.runBlocking
 import kotlinx.io.Buffer
 import love.yinlin.compose.image.ImageManager
-import love.yinlin.compose.image.animated.AnimatedWebp
 import love.yinlin.compose.image.animated.Gif
-import love.yinlin.compose.image.animated.WebpInfo
 import love.yinlin.compose.image.data.ImageConfiguration
 import love.yinlin.compose.image.ico.Ico
 import love.yinlin.compose.image.ico.IcoEntry
@@ -17,7 +15,6 @@ import love.yinlin.compose.image.core.ImageSource
 import love.yinlin.compose.image.core.ImageOptions
 import love.yinlin.compose.image.core.ImageSize
 import love.yinlin.compose.image.core.ImageContentKey
-import love.yinlin.compose.image.livephoto.LivePhoto
 import love.yinlin.compose.image.loader.ImageDiskCache
 import love.yinlin.compose.image.loader.ImageRequest
 import love.yinlin.compose.image.network.UrlImageInput
@@ -34,8 +31,6 @@ import java.io.ByteArrayOutputStream
 import java.net.InetSocketAddress
 import java.nio.file.Files
 import java.nio.file.Path
-import java.util.zip.ZipEntry
-import java.util.zip.ZipOutputStream
 import javax.imageio.ImageIO
 import kotlin.io.encoding.Base64
 
@@ -52,12 +47,7 @@ open class ImageDecodeBenchmark {
     private lateinit var largeJpeg: ImageSource
     private lateinit var largePng: ImageSource
     private lateinit var largeWebp: ImageSource
-    private lateinit var webp: ImageSource
     private lateinit var jpeg: ImageSource
-    private lateinit var motionPhoto: ImageSource
-    private lateinit var largeMotionPhoto: ImageSource
-    private lateinit var zipMotionPhoto: ImageSource
-    private lateinit var animatedWebpBytes: ByteArray
     private lateinit var diskKey: String
     private lateinit var dib: ByteArrayIO
     private lateinit var dibEntry: IcoEntry
@@ -73,7 +63,7 @@ open class ImageDecodeBenchmark {
             if (!ImageManager.isReady) ImageManager.initialize(
                 PlatformContext.Instance,
                 appName = "RachelImageBenchmark",
-                configuration = ImageConfiguration(cacheDirectory = File(directory.toString()), maxMemoryCacheBytes = 0, formats = [AnimatedWebp, Gif, Ico, LivePhoto]),
+                configuration = ImageConfiguration(cacheDirectory = File(directory.toString()), maxMemoryCacheBytes = 0, formats = [Gif, Ico]),
             )
         }
         val image = BufferedImage(128, 128, BufferedImage.TYPE_INT_ARGB)
@@ -96,7 +86,6 @@ open class ImageDecodeBenchmark {
         filePng = ImageSource(FileImageInput(File(file.toString())), ImageOptions.DisableAnimate)
         streamPng = ImageSource(StreamImageInput("benchmark-png") { Buffer().apply { write(bytes) } }, ImageOptions.DisableAnimate)
         base64Png = ImageSource(Base64ImageInput(Base64.encode(bytes)), ImageOptions.DisableAnimate)
-        val videoBytes = fixture("live-photo-color-bars.mov")
         val jpegImage = BufferedImage(128, 128, BufferedImage.TYPE_INT_RGB)
         jpegImage.createGraphics().apply {
             drawImage(image, 0, 0, null)
@@ -104,29 +93,10 @@ open class ImageDecodeBenchmark {
         }
         val jpegBytes = encode(jpegImage, "jpeg")
         jpeg = ImageSource(BytesImageInput(jpegBytes), ImageOptions.DisableAnimate)
-        motionPhoto = ImageSource(BytesImageInput(jpegBytes + videoBytes), ImageOptions.DisableAnimate)
-        val padding = ByteArrayIO(3 * 1024 * 1024).write {
-            writeInt(0, size)
-            writeString(4, "free")
-        }
-        largeMotionPhoto = ImageSource(BytesImageInput(jpegBytes + videoBytes + padding), ImageOptions.DisableAnimate)
-        val zip = ByteArrayOutputStream()
-        ZipOutputStream(zip).use { archive ->
-            archive.putNextEntry(ZipEntry("cover.jpg"))
-            archive.write(jpegBytes)
-            archive.closeEntry()
-            archive.putNextEntry(ZipEntry("motion.mov"))
-            archive.write(videoBytes)
-            archive.write(padding)
-            archive.closeEntry()
-        }
-        zipMotionPhoto = ImageSource(BytesImageInput(zip.toByteArray()), ImageOptions.DisableAnimate)
         gif = ImageSource(BytesImageInput(encode(image, "gif")), ImageOptions.DisableAnimate)
         largeJpeg = ImageSource(BytesImageInput(fixture("large-image/thumbnail.jpg")), ImageOptions.DisableAnimate)
         largePng = ImageSource(BytesImageInput(fixture("large-image/thumbnail.png")), ImageOptions.DisableAnimate)
         largeWebp = ImageSource(BytesImageInput(fixture("large-image/thumbnail.webp")), ImageOptions.DisableAnimate)
-        animatedWebpBytes = fixture("animated-webp.webp")
-        webp = ImageSource(BytesImageInput(animatedWebpBytes))
         val side = 256
         val imageBytes = side * side * 4
         dib = ByteArrayIO(ByteArray(40 + imageBytes)).apply {
@@ -195,9 +165,6 @@ open class ImageDecodeBenchmark {
     open fun decodeGif(): Int = runBlocking { ImageManager.load(gif, target).size.width }
 
     @Benchmark
-    open fun decodeAnimatedWebp(): Int = runBlocking { ImageManager.load(webp, target).size.width }
-
-    @Benchmark
     open fun decodeJpeg(): Int = runBlocking { ImageManager.load(jpeg, target).size.width }
 
     @Benchmark
@@ -208,18 +175,6 @@ open class ImageDecodeBenchmark {
 
     @Benchmark
     open fun decodeLargeWebpThumbnail(): Int = runBlocking { ImageManager.load(largeWebp, IntSize(600, 338)).size.width }
-
-    @Benchmark
-    open fun decodeEmbeddedMotionPhotoCover(): Int = runBlocking { ImageManager.load(motionPhoto, target).size.width }
-
-    @Benchmark
-    open fun decodeLargeEmbeddedMotionPhotoCover(): Int = runBlocking { ImageManager.load(largeMotionPhoto, target).size.width }
-
-    @Benchmark
-    open fun decodeZipMotionPhotoCover(): Int = runBlocking { ImageManager.load(zipMotionPhoto, target).size.width }
-
-    @Benchmark
-    open fun parseAnimatedWebpMetadata(): WebpInfo = WebpInfo(animatedWebpBytes)
 
     @Benchmark
     open fun hashDiskCacheKey(): String = ImageContentKey.hash(diskKey)

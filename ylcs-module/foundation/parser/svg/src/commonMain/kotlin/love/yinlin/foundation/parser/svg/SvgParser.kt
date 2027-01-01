@@ -7,6 +7,8 @@ import org.intellij.lang.annotations.Language
 
 internal class SvgParser(@Language("SVG") private val source: String, private val configuration: SvgConfiguration) {
     companion {
+        fun isSvgRoot(root: XmlEvent.StartElement): Boolean = root.name.localName == "svg" && isSvgNamespace(root.name.namespaceUri)
+
         private fun isSvgNamespace(namespaceUri: String?): Boolean = namespaceUri == null || namespaceUri == "http://www.w3.org/2000/svg"
 
         private val RAW_SKIPPED_ATTRIBUTES: Set<String> = ["id", "transform", "style"]
@@ -24,7 +26,7 @@ internal class SvgParser(@Language("SVG") private val source: String, private va
     fun parse(): SvgDocument {
         val event = reader.next()
         val root = event as? XmlEvent.StartElement ?: throw SvgParseException("SVG document must start with an <svg> root element", event?.position ?: reader.position)
-        if (root.name.localName != "svg" || !isSvgNamespace(root.name.namespaceUri)) throw SvgParseException("Root element must be <svg>", root.position)
+        if (!isSvgRoot(root)) throw SvgParseException("Root element must be <svg>", root.position)
         countElement(root.position)
         return buildRoot(root)
     }

@@ -21,7 +21,6 @@ rachel {
             commonMain {
                 lib(
                     ExportLib,
-                    projects.ylcsModule.core,
                     projects.ylcsModule.compose.image.core,
                 )
             }

@@ -19,14 +19,14 @@ open class PriorityQueueBenchmark {
 
     @Benchmark
     open fun enqueueOnly(): Int {
-        val queue = PriorityQueue.priorityQueueOf<Int>()
+        val queue = PriorityQueue.of<Int>()
         for (value in values) queue.enqueue(value)
         return queue.size
     }
 
     @Benchmark
     open fun enqueueAndDrain(): Int {
-        val queue = PriorityQueue.priorityQueueOf<Int>()
+        val queue = PriorityQueue.of<Int>()
         for (value in values) queue.enqueue(value)
         var checksum = 0
         while (queue.isNotEmpty) checksum = checksum * 31 + queue.dequeue()!!
@@ -35,7 +35,7 @@ open class PriorityQueueBenchmark {
 
     @Benchmark
     open fun batchedEnqueueDequeue(): Int {
-        val queue = PriorityQueue.priorityQueueOf<Int>()
+        val queue = PriorityQueue.of<Int>()
         var checksum = 0
         var index = 0
         while (index < values.size) {
@@ -49,7 +49,7 @@ open class PriorityQueueBenchmark {
 
     @Benchmark
     open fun buildDescendingBatch(): Int {
-        val queue = PriorityQueue.priorityQueueOf(*descending)
+        val queue = PriorityQueue.of(*descending)
         return queue.size + queue.peek()!!
     }
 }

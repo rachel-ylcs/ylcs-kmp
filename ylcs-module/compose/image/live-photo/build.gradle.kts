@@ -20,30 +20,41 @@ rachel {
         sources {
             commonMain {
                 lib(
-                    projects.ylcsModule.core,
-                    projects.ylcsModule.compose.image.standard,
                     projects.ylcsModule.foundation.archive,
                     ExportLib,
-                    projects.ylcsModule.compose.image.core,
-                    projects.ylcsModule.foundation.filesystem,
+                    projects.ylcsModule.compose.image.standard,
                 )
             }
-
-            androidMain(commonMain)
-            skikoMain(commonMain) { lib(libs.skiko) }
-            iosMain(skikoMain)
-            webMain(skikoMain)
-            jsMain(webMain)
-            wasmJsMain(webMain)
-            val videoMain by create(skikoMain) { lib(projects.ylcsModule.compose.components.media) }
-            val pcMain by create(videoMain)
-            desktopMain(pcMain)
-            nativeDesktopMain(pcMain)
-            harmonyMain(videoMain)
 
             commonTest {
                 lib(libs.test)
             }
+
+            androidMain(commonMain)
+
+            iosMain(commonMain)
+
+            harmonyMain(commonMain) {
+                lib(projects.ylcsModule.compose.components.media)
+            }
+
+            pcMain(commonMain) {
+                lib(projects.ylcsModule.compose.components.media)
+            }
+
+            desktopMain(pcMain)
+
+            webMain(commonMain)
+
+            jsMain(webMain)
+
+            wasmJsMain(webMain)
+
+            windowsMain(pcMain)
+
+            linuxMain(pcMain)
+
+            macosMain(pcMain)
         }
     }
 }

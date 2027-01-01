@@ -45,7 +45,6 @@ benchmarks {
         projects.ylcsModule.compose.image.view,
         projects.ylcsModule.compose.image.ico,
         projects.ylcsModule.compose.image.animatedRaster,
-        projects.ylcsModule.compose.image.livePhoto,
         projects.ylcsModule.compose.image.network,
         projects.ylcsModule.compose.image.loader,
         projects.ylcsModule.foundation.network,
@@ -53,8 +52,6 @@ benchmarks {
         web = false,
         native = false,
     )
-
-    desktopResources(project(":ylcs-module:compose:image:view").layout.projectDirectory.dir("src/desktopTest/resources"))
 
     profile {
         mode = "avgt"

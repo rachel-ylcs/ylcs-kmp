@@ -19,7 +19,11 @@ rachel {
 
         sources {
             commonMain {
-                lib(ExportLib, projects.ylcsModule.compose.core, projects.ylcsModule.foundation.filesystem)
+                lib(
+                    ExportLib,
+                    projects.ylcsModule.foundation.filesystem,
+                    projects.ylcsModule.compose.core,
+                )
             }
 
             commonTest {

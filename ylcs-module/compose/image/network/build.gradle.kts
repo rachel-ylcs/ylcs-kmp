@@ -20,7 +20,6 @@ rachel {
         sources {
             commonMain {
                 lib(
-                    projects.ylcsModule.core,
                     ExportLib,
                     projects.ylcsModule.compose.image.core,
                     projects.ylcsModule.foundation.network,
