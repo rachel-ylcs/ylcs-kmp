@@ -13,7 +13,7 @@ class NumberInputState(
     internal val imeAction: ImeAction = ImeAction.Done,
 ) {
     init {
-        require(initialValue.length <= 8 && initialValue.all { it in '0' .. '9' }) {
+        require(initialValue.length <= 8 && initialValue.all { it.isDigit() }) {
             "NumberInput initialValue must contain at most 8 digits (0-9)"
         }
     }

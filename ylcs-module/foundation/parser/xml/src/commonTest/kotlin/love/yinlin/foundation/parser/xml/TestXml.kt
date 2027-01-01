@@ -178,6 +178,7 @@ class TestXml {
             "<a>&#x110000;</a>",
             "<a>&#xD800;</a>",
             "<a>&#xZZ;</a>",
+            "<a>&#x\uFF21;</a>",
             "<a><!-- bad -- comment --></a>",
             "<a><!-- unclosed",
             "<a><![CDATA[x",

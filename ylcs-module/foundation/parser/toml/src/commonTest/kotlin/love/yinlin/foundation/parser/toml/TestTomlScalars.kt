@@ -30,7 +30,7 @@ class TestTomlScalars {
     @Test
     fun invalidNumberGrammar() {
         for (text in ["00", "01", "+01", "-01", "0_0", "1_", "_1", "1__0", "0x_1",
-            "+0x1", "-0b1", "0X1", "0x", "0o8", "0b2", ".5", "1.", "1.e2", "01.2", "1e",
+            "+0x1", "-0b1", "0X1", "0x", "0o8", "0b2", "0x\uFF21", "0b\u0661", ".5", "1.", "1.e2", "01.2", "1e",
             "1e+", "1e_1", "1e1_", "1_.0", "1._0", "1.0_e2", "1.0e1.2", "NaN", "Infinity"])
             assertFailsWith<TomlParseException>(text) { read(text) }
     }

@@ -90,6 +90,7 @@ class TestProperties {
         assertEquals(9, invalidUnicode.column)
         assertEquals(8, invalidUnicode.offset)
         assertTrue(invalidUnicode.message!!.contains("unicode"))
+        assertFailsWith<PropertiesParseException> { Properties.parse("bad=\\u12\uFF214") }
 
         val dangling = assertFailsWith<PropertiesParseException> { Properties.parse("key=abc\\") }
         assertEquals(1, dangling.line)

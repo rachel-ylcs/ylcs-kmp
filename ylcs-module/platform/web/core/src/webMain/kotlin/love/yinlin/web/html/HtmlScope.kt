@@ -25,7 +25,7 @@ open class HtmlScope internal constructor(
 
     fun tag(name: String, namespace: HtmlNamespace = childNamespace(), block: HtmlElementScope.() -> Unit = {}) {
         require(parent?.isTextOnly != true) { "<${parent?.name}> accepts text only" }
-        require(name.isNotEmpty() && name.first().isLetter() && name.all { it.isLetter() || it in '0' .. '9' || it in "-_.:" }) {
+        require(name.isNotEmpty() && name.first().isLetter() && name.all { it.isLetter() || it.isDigit() || it in "-_.:" }) {
             "Invalid element name: $name"
         }
         val localName = if (namespace == HtmlNamespace.Html) name.lowercase() else name

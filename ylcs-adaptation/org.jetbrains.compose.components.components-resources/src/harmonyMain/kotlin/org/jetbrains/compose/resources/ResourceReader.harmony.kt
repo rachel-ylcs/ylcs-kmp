@@ -36,7 +36,7 @@ private object HarmonyResourceReader : ResourceReader {
             for (byte in path.encodeToByteArray()) {
                 val value = byte.toInt() and 0xFF
                 val character = value.toChar()
-                if (character in 'a' .. 'z' || character in 'A' .. 'Z' || character in '0' .. '9' || character in "-._~/") {
+                if ((value < 128 && character.isLetterOrDigit()) || character in "-._~/") {
                     append(character)
                 }
                 else {

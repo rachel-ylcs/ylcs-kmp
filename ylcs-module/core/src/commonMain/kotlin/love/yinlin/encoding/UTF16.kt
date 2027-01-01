@@ -5,12 +5,13 @@ import love.yinlin.io.Endian
 
 private fun convertStringToUTF16(data: String, endian: Endian): ByteArray = ByteArrayIO(data.length * 2).write {
     for (index in data.indices) {
-        var code = data[index].code
-        when (code) {
-            in 0xD800 .. 0xDBFF if (index + 1 == data.length || data[index + 1].code !in 0xDC00 .. 0xDFFF) -> code = 0xFFFD
-            in 0xDC00 .. 0xDFFF if (index == 0 || data[index - 1].code !in 0xD800 .. 0xDBFF) -> code = 0xFFFD
+        val char = data[index]
+        val result = when {
+            char.isHighSurrogate() && (index + 1 == data.length || !data[index + 1].isLowSurrogate()) -> '\uFFFD'
+            char.isLowSurrogate() && (index == 0 || !data[index - 1].isHighSurrogate()) -> '\uFFFD'
+            else -> char
         }
-        writeShort(index * 2, code.toShort(), endian)
+        writeChar(index * 2, result, endian)
     }
 }
 
@@ -21,23 +22,23 @@ private fun convertUTF16ToString(data: ByteArray, endian: Endian): String {
     var input = 0
     var output = 0
     while (input < end) {
-        val code = io.readUShort(input, endian).toInt()
+        val char = io.readChar(input, endian)
         input += 2
-        when (code) {
-            in 0xD800 .. 0xDBFF -> {
+        when {
+            char.isHighSurrogate() -> {
                 if (input < end) {
-                    val next = io.readUShort(input, endian).toInt()
-                    if (next in 0xDC00 .. 0xDFFF) {
-                        chars[output++] = code.toChar()
-                        chars[output++] = next.toChar()
+                    val next = io.readChar(input, endian)
+                    if (next.isLowSurrogate()) {
+                        chars[output++] = char
+                        chars[output++] = next
                         input += 2
                     }
                     else chars[output++] = '\uFFFD'
                 }
                 else chars[output++] = '\uFFFD'
             }
-            in 0xDC00 .. 0xDFFF -> chars[output++] = '\uFFFD'
-            else -> chars[output++] = code.toChar()
+            char.isLowSurrogate() -> chars[output++] = '\uFFFD'
+            else -> chars[output++] = char
         }
     }
     if (input < data.size) chars[output] = '\uFFFD'

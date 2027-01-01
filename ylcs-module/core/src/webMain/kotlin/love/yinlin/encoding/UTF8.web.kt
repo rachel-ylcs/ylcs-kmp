@@ -1,9 +1,9 @@
 package love.yinlin.encoding
 
-private fun codePointFromSurrogate(string: String, high: Int, index: Int, endIndex: Int): Int {
-    if (high !in 0xD800 .. 0xDBFF || index >= endIndex) return 0
-    val low = string[index].code
-    return if (low !in 0xDC00 .. 0xDFFF) 0 else 0x10000 + ((high and 0x3FF) shl 10) or (low and 0x3FF)
+private fun codePointFromSurrogate(string: String, high: Char, index: Int, endIndex: Int): Int {
+    if (!high.isHighSurrogate() || index >= endIndex) return 0
+    val low = string[index]
+    return if (!low.isLowSurrogate()) 0 else 0x10000 + ((high.code and 0x3FF) shl 10) or (low.code and 0x3FF)
 }
 
 private fun codePointFrom2(bytes: ByteArray, byte1: Int, index: Int, endIndex: Int): Int {
@@ -64,20 +64,21 @@ internal actual fun convertStringToUTF8(data: String): ByteArray {
     var charIndex = 0
 
     while (charIndex < length) {
-        val code = data[charIndex++].code
+        val char = data[charIndex++]
+        val code = char.code
         when {
             code < 0x80 -> bytes[byteIndex++] = code.toByte()
             code < 0x800 -> {
                 bytes[byteIndex++] = ((code shr 6) or 0xC0).toByte()
                 bytes[byteIndex++] = ((code and 0x3F) or 0x80).toByte()
             }
-            code !in 0xD800 ..< 0xE000 -> {
+            !char.isSurrogate() -> {
                 bytes[byteIndex++] = ((code shr 12) or 0xE0).toByte()
                 bytes[byteIndex++] = (((code shr 6) and 0x3F) or 0x80).toByte()
                 bytes[byteIndex++] = ((code and 0x3F) or 0x80).toByte()
             }
             else -> {
-                val codePoint = codePointFromSurrogate(data, code, charIndex, length)
+                val codePoint = codePointFromSurrogate(data, char, charIndex, length)
                 if (codePoint <= 0) {
                     bytes[byteIndex++] = REPLACEMENT_BYTE_SEQUENCE[0]
                     bytes[byteIndex++] = REPLACEMENT_BYTE_SEQUENCE[1]

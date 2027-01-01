@@ -215,7 +215,7 @@ internal class YamlParser(private val source: String, private val config: YamlCo
                 }
                 in '1' .. '9' -> {
                     if (indicator != 0) fail("Duplicate indentation indicator", p)
-                    indicator = c - '0'
+                    indicator = c.digitToInt()
                 }
                 else -> fail("Invalid block scalar header", p)
             }

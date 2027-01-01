@@ -1,12 +1,6 @@
 package love.yinlin.gallery.screen
 
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.Stable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.*
 import love.yinlin.compose.screen.ScreenModel
 import love.yinlin.compose.screen.ScreenRegistry
 import love.yinlin.exception.cleaning
@@ -28,7 +22,6 @@ internal data class InstanceRecord(
     val state: String = "等待 initialize",
 )
 
-/** 只记录文本和数值快照，不持有 Screen、Manager、资源或协程。 */
 @Stable
 internal class GalleryJournal {
     private val start = TimeSource.Monotonic.markNow()
@@ -36,9 +29,9 @@ internal class GalleryJournal {
     private var instanceSequence = 0
     val events = mutableStateListOf<GalleryEvent>()
     val instances = mutableStateListOf<InstanceRecord>()
-    var createdCount by mutableStateOf(0)
+    var createdCount by mutableIntStateOf(0)
         private set
-    var clearedCount by mutableStateOf(0)
+    var clearedCount by mutableIntStateOf(0)
         private set
 
     fun event(scope: String, kind: String, message: String) {

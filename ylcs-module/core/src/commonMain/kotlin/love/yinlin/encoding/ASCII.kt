@@ -5,10 +5,11 @@ internal fun convertStringToASCII(data: String): ByteArray {
     var input = 0
     var output = 0
     while (input < data.length) {
-        val code = data[input++].code
+        val char = data[input++]
+        val code = char.code
         if (code < 0x80) bytes[output++] = code.toByte()
         else {
-            if (code in 0xD800 .. 0xDBFF && input < data.length && data[input].code in 0xDC00 .. 0xDFFF) input++
+            if (char.isHighSurrogate() && input < data.length && data[input].isLowSurrogate()) input++
             bytes[output++] = 0x3F
         }
     }

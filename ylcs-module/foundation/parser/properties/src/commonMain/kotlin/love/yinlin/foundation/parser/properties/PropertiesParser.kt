@@ -109,8 +109,7 @@ internal class PropertiesParser(source: String, private val configuration: Prope
                 if (end - start < 6) fail("Incomplete unicode escape", offsets?.get(start) ?: start)
                 var code = 0
                 for (index in start + 2 ..< start + 6) {
-                    val digit = hexValue(raw[index])
-                    if (digit < 0) fail("Invalid unicode escape", offsets?.get(index) ?: index)
+                    val digit = hexValue(raw[index]) ?: fail("Invalid unicode escape", offsets?.get(index) ?: index)
                     code = (code shl 4) or digit
                 }
                 append(code.toChar())
@@ -201,12 +200,7 @@ internal class PropertiesParser(source: String, private val configuration: Prope
 
     private fun isHorizontalWhitespace(c: Char): Boolean = c == ' ' || c == '\t' || c == '\u000C'
 
-    private fun hexValue(c: Char): Int = when (c) {
-        in '0' .. '9' -> c - '0'
-        in 'a' .. 'f' -> c - 'a' + 10
-        in 'A' .. 'F' -> c - 'A' + 10
-        else -> -1
-    }
+    private fun hexValue(c: Char): Int? = if (c.code < 128) c.digitToIntOrNull(16) else null
 
     fun parse(): PropertiesDocument {
         var index = 0

@@ -10,7 +10,7 @@ internal class SvgValueParser {
     private val reader = SvgNumberReader("", XmlPosition(0, 1, 1))
 
     fun parseLength(text: String, position: XmlPosition): SvgLength {
-        if (text.length == 1 && text[0] in '0' .. '9') return DIGIT_LENGTHS[text[0] - '0']
+        if (text.length == 1 && text[0] in '0' .. '9') return DIGIT_LENGTHS[text[0].digitToInt()]
         reader.reset(text, position)
         val length = reader.readLength()
         reader.skipWhitespace()

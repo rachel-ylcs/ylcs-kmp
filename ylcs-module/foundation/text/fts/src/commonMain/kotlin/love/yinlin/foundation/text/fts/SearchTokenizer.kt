@@ -21,16 +21,13 @@ fun interface SearchTokenizer {
             }
         }
 
-        internal fun foldCharacter(char: Char): Char = when {
-            char in 'A' .. 'Z' -> (char.code or 32).toChar()
-            char.code < 128 -> char
-            else -> char.uppercaseChar().lowercaseChar()
-        }
+        internal fun foldCharacter(char: Char): Char =
+            if (char.code < 128) char.lowercaseChar() else char.uppercaseChar().lowercaseChar()
 
         private fun isWordCharacter(char: Char): Boolean {
-            val code = char.code
-            if (code < 128) return (code or 32) - 'a'.code in 0 .. 25 || char in '0' .. '9' || char == '_'
-            return char.isLetterOrDigit() || when (char.category) {
+            if (char == '_' || char.isLetterOrDigit()) return true
+            if (char.code < 128) return false
+            return when (char.category) {
                 CharCategory.NON_SPACING_MARK, CharCategory.COMBINING_SPACING_MARK, CharCategory.ENCLOSING_MARK -> true
                 else -> false
             }

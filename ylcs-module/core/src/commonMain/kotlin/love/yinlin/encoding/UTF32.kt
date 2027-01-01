@@ -7,8 +7,8 @@ private fun convertStringToUTF32(data: String, endian: Endian): ByteArray {
     var count = data.length
     var input = 0
     while (input < data.length) {
-        val code = data[input++].code
-        if (code in 0xD800 .. 0xDBFF && input < data.length && data[input].code in 0xDC00 .. 0xDFFF) {
+        val char = data[input++]
+        if (char.isHighSurrogate() && input < data.length && data[input].isLowSurrogate()) {
             input++
             count--
         }
@@ -17,15 +17,16 @@ private fun convertStringToUTF32(data: String, endian: Endian): ByteArray {
         input = 0
         var output = 0
         while (input < data.length) {
-            var code = data[input++].code
-            when (code) {
-                in 0xD800 .. 0xDBFF -> {
-                    code = if (input < data.length && data[input].code in 0xDC00 .. 0xDFFF) {
-                        0x10000 + ((code - 0xD800) shl 10) + (data[input++].code - 0xDC00)
+            val char = data[input++]
+            val code = when {
+                char.isHighSurrogate() -> {
+                    if (input < data.length && data[input].isLowSurrogate()) {
+                        0x10000 + ((char.code - 0xD800) shl 10) + (data[input++].code - 0xDC00)
                     }
                     else 0xFFFD
                 }
-                in 0xDC00 .. 0xDFFF -> code = 0xFFFD
+                char.isLowSurrogate() -> 0xFFFD
+                else -> char.code
             }
             writeInt(output, code, endian)
             output += 4

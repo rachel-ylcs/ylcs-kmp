@@ -36,12 +36,7 @@ class XmlReader(@Language("XML") source: String, val configuration: XmlConfigura
         private fun isXmlNameChar(c: Char): Boolean = isXmlNameStartChar(c) || c.isDigit() || c == '-' || c == '.' || c == '\u00B7' ||
                 c in '\u0300' .. '\u036F' || c in '\u203F' .. '\u2040'
 
-        private fun hexDigitValue(c: Char): Int = when (c) {
-            in '0' .. '9' -> c - '0'
-            in 'a' .. 'f' -> c - 'a' + 10
-            in 'A' .. 'F' -> c - 'A' + 10
-            else -> -1
-        }
+        private fun hexDigitValue(c: Char): Int? = if (c.code < 128) c.digitToIntOrNull(16) else null
 
         private fun isXmlChar(codePoint: Int): Boolean = codePoint == 0x9 || codePoint == 0xA || codePoint == 0xD || codePoint in 0x20 .. 0xD7FF || codePoint in 0xE000 .. 0xFFFD || codePoint in 0x10000 .. 0x10FFFF
     }
@@ -294,8 +289,7 @@ class XmlReader(@Language("XML") source: String, val configuration: XmlConfigura
             var value = 0L
 
             for (position in 2 ..< name.length) {
-                val digit = hexDigitValue(name[position])
-                if (digit < 0) fail("Invalid character reference '&$name;'", at)
+                val digit = hexDigitValue(name[position]) ?: fail("Invalid character reference '&$name;'", at)
                 value = value * 16 + digit
                 if (value > 0x10FFFF) fail("Character reference '&$name;' is out of range", at)
             }

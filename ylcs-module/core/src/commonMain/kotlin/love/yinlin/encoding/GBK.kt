@@ -119,12 +119,13 @@ internal fun convertStringToGBK(data: String): ByteArray {
     var input = asciiLength
     var output = asciiLength
     while (input < length) {
-        val code = data[input++].code
+        val char = data[input++]
+        val code = char.code
         when {
             code < 0x80 -> bytes[output++] = code.toByte()
             code == 0x20AC -> bytes[output++] = 0x80.toByte()
-            code in 0xD800 .. 0xDFFF -> {
-                if (code <= 0xDBFF && input < length && data[input].code in 0xDC00 .. 0xDFFF) input++
+            char.isSurrogate() -> {
+                if (char.isHighSurrogate() && input < length && data[input].isLowSurrogate()) input++
                 bytes[output++] = 0x3F
             }
             else -> {

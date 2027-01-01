@@ -23,6 +23,8 @@ class TestUri {
     fun invalidEscapesDoNotInsertPartialBytes() {
         assertEquals("\uFFFD1", Uri.decodeUri("%G1"))
         assertEquals("\uFFFD", Uri.decodeUri("%1G"))
+        assertEquals("\uFFFD1", Uri.decodeUri("%\uFF211"))
+        assertEquals("\uFFFD", Uri.decodeUri("%1\u0661"))
         assertEquals("a\uFFFD0b", Uri.decodeUri("a%G0b"))
         assertEquals("+", Uri.decodeUri("+"))
         assertEquals("\uFFFD", Uri.decodeUri("%"))

@@ -52,7 +52,7 @@ internal object QrcodeEncoder {
                 while (index < length) {
                     val count = minOf(3, length - index)
                     var value = 0
-                    repeat(count) { value = value * 10 + (text[index++] - '0') }
+                    repeat(count) { value = value * 10 + text[index++].digitToInt() }
                     buffer.put(value, count * 3 + 1)
                 }
             }

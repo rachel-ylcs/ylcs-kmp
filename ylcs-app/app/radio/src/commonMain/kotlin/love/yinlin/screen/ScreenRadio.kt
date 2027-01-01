@@ -121,7 +121,7 @@ class ScreenRadio : Screen() {
             val radioData = Coroutines.io {
                 catchingDefault([]) {
                     app.radioPath.list().filter {
-                        it.name.isNotEmpty() && it.name.all { char -> char in '0' .. '9' } && it.fileSize() > 1024 * 100 // 至少100KB的音频文件
+                        it.name.isNotEmpty() && it.name.all { char -> char.isDigit() } && it.fileSize() > 1024 * 100 // 至少100KB的音频文件
                     }.map { it.name }
                 }
             }

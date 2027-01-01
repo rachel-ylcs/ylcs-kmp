@@ -95,7 +95,7 @@ data class Uri(
 
         private val hexDigits: CharArray = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F']
         private val defaultSet: CharArray = ['_', '-', '!', '.', '~', '\'', '(', ')', '*']
-        private fun isAllowed(c: Char): Boolean = c in 'a' .. 'z' || c in 'A' .. 'Z' || c in '0' .. '9' || c in defaultSet
+        private fun isAllowed(c: Char): Boolean = (c.code < 128 && c.isLetterOrDigit()) || c in defaultSet
 
         private fun parseUri(uri: String): Uri? {
             val schemeEnd = uri.indexOf(':')
@@ -205,13 +205,9 @@ data class Uri(
                                     builder.append('\uFFFD')
                                     return builder.toString()
                                 }
-                                val newDigit: Int = when (val nextC = str[i++]) {
-                                    in '0' .. '9' -> nextC.code - '0'.code
-                                    in 'a' .. 'f' -> 10 + nextC.code - 'a'.code
-                                    in 'A' .. 'F' -> 10 + nextC.code - 'A'.code
-                                    else -> -1
-                                }
-                                if (newDigit < 0) {
+                                val next = str[i++]
+                                val newDigit = if (next.code < 128) next.digitToIntOrNull(16) else null
+                                if (newDigit == null) {
                                     flushDecodingByteAccumulator(builder)
                                     builder.append('\uFFFD')
                                     valid = false

@@ -12,14 +12,9 @@ internal enum class TomlScalarKind {
 
     companion {
         internal fun isBareKey(char: Char): Boolean =
-            char in 'a' .. 'z' || char in 'A' .. 'Z' || char in '0' .. '9' || char == '_' || char == '-'
+            (char.code < 128 && char.isLetterOrDigit()) || char == '_' || char == '-'
 
-        internal fun digit(char: Char): Int = when (char) {
-            in '0' .. '9' -> char - '0'
-            in 'a' .. 'f' -> char - 'a' + 10
-            in 'A' .. 'F' -> char - 'A' + 10
-            else -> -1
-        }
+        internal fun digit(char: Char): Int = if (char.code < 128) char.digitToIntOrNull(16) ?: -1 else -1
 
         /** Scan digits and underscores without allocating a normalized copy. */
         private fun digitGroup(text: String, start: Int, radix: Int): Int {
@@ -96,7 +91,7 @@ internal enum class TomlScalarKind {
             var result = 0
             for (i in start until start + count) {
                 if (text[i] !in '0' .. '9') return -1
-                result = result * 10 + (text[i] - '0')
+                result = result * 10 + text[i].digitToInt()
             }
             return result
         }

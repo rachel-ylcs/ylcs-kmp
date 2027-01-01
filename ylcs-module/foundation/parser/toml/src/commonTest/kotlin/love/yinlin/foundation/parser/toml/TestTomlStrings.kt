@@ -75,7 +75,7 @@ class TestTomlStrings {
     @Test
     fun invalidEscapesAndControls() {
         for (value in [
-            "\"\\a\"", "\"\\/\"", "\"\\u123\"", "\"\\uXXXX\"", "\"\\U00110000\"",
+            "\"\\a\"", "\"\\/\"", "\"\\u123\"", "\"\\uXXXX\"", "\"\\u12\uFF214\"", "\"\\U00110000\"",
             "\"\\uD800\"", "\"\\uDFFF\"", "\"\\xG0\"", "\"line\nnext\"", "'line\nnext'",
             "\"control\u0001\"", "'control\u007f'", "'''control\u000c'''", "\"unterminated", "'''unterminated",
         ]) assertFailsWith<TomlParseException>(value) { read(value) }
