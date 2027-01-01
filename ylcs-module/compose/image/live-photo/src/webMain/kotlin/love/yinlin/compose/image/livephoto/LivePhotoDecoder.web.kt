@@ -9,7 +9,7 @@ import kotlinx.coroutines.delay
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.exception.throwClean
 import love.yinlin.lang.asByteArray
-import love.yinlin.w3c.createElement
+import love.yinlin.web.dom.createElement
 import org.jetbrains.skia.Bitmap
 import org.jetbrains.skia.ColorAlphaType
 import org.jetbrains.skia.ColorSpace

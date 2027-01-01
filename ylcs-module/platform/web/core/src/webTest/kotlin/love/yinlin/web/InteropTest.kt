@@ -1,11 +1,12 @@
 @file:OptIn(ExperimentalWasmJsInterop::class)
-
 package love.yinlin.web
 
 import love.yinlin.web.binary.*
 import org.khronos.webgl.*
 import kotlin.js.*
 import kotlin.test.*
+
+private fun dateConstructor(): JsAny = js("Date")
 
 class InteropTest {
     @Test
@@ -68,5 +69,3 @@ class InteropTest {
         assertEquals(6, bytes.length)
     }
 }
-
-private fun dateConstructor(): JsAny = js("Date")

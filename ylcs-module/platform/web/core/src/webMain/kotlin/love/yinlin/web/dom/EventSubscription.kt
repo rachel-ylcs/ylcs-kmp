@@ -1,15 +1,14 @@
 @file:OptIn(ExperimentalWasmJsInterop::class)
-
 package love.yinlin.web.dom
 
 import org.w3c.dom.AbortSignal
 import org.w3c.dom.events.*
 import kotlin.js.*
 
-fun abortAfter(milliseconds: Double): AbortSignal = timeoutSignal(milliseconds)
 private fun timeoutSignal(milliseconds: Double): AbortSignal = js("AbortSignal.timeout(milliseconds)")
 
-/** Closing removes the native listener even when it was registered in the capture phase. */
+private fun removeListener(target: EventTarget, type: String, handler: JsAny, capture: Boolean): Unit = js("{ target.removeEventListener(type, handler, capture); }")
+
 class EventSubscription internal constructor(private var remove: (() -> Unit)?) : AutoCloseable {
     override fun close() {
         val listener = remove ?: return
@@ -49,5 +48,4 @@ internal fun addListener(
     }
 """)
 
-private fun removeListener(target: EventTarget, type: String, handler: JsAny, capture: Boolean): Unit =
-    js("{ target.removeEventListener(type, handler, capture); }")
+fun abortAfter(milliseconds: Double): AbortSignal = timeoutSignal(milliseconds)

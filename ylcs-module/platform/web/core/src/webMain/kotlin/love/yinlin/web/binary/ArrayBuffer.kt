@@ -1,5 +1,4 @@
 @file:OptIn(ExperimentalWasmJsInterop::class)
-
 package love.yinlin.web.binary
 
 import org.khronos.webgl.ArrayBuffer
@@ -17,7 +16,6 @@ fun ArrayBuffer.resize(byteLength: Int) {
     resizeBuffer(this, byteLength)
 }
 
-private fun allocateResizable(byteLength: Int, maximumByteLength: Int): ArrayBuffer =
-    js("new ArrayBuffer(byteLength, { maxByteLength: maximumByteLength })")
+private fun allocateResizable(byteLength: Int, maximumByteLength: Int): ArrayBuffer = js("new ArrayBuffer(byteLength, { maxByteLength: maximumByteLength })")
 private fun isResizable(buffer: ArrayBuffer): Boolean = js("buffer.resizable === true")
 private fun resizeBuffer(buffer: ArrayBuffer, byteLength: Int): Unit = js("{ buffer.resize(byteLength); }")

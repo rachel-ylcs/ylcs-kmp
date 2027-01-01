@@ -9,7 +9,7 @@ import love.yinlin.coroutines.Coroutines
 import love.yinlin.data.MimeType
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
-import love.yinlin.w3c.createElement
+import love.yinlin.web.dom.createElement
 import love.yinlin.foundation.PlatformContextProvider
 import love.yinlin.foundation.fs.FileSystemFileHandle
 import love.yinlin.foundation.fs.openSource

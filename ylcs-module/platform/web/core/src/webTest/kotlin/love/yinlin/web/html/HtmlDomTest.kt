@@ -1,10 +1,9 @@
 @file:OptIn(ExperimentalWasmJsInterop::class)
-
 package love.yinlin.web.html
 
 import kotlinx.browser.document
-import love.yinlin.w3c.createElement
-import love.yinlin.w3c.getElementById
+import love.yinlin.web.dom.createElement
+import love.yinlin.web.dom.getElementById
 import org.w3c.dom.HTMLDivElement
 import org.w3c.dom.HTMLTemplateElement
 import org.w3c.dom.events.Event

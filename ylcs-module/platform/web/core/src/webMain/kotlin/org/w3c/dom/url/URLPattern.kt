@@ -1,9 +1,8 @@
-@file:OptIn(ExperimentalWasmJsInterop::class)
-
 package org.w3c.dom.url
 
 import kotlin.js.*
 
+@OptIn(ExperimentalWasmJsInterop::class)
 external class URLPattern(input: JsAny = definedExternally, baseURL: String = definedExternally, options: JsAny = definedExternally) : JsAny {
     val protocol: String
     val hostname: String

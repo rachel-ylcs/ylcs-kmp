@@ -14,7 +14,7 @@ import love.yinlin.lang.asByteArray
 import love.yinlin.exception.catching
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.catchingNull
-import love.yinlin.w3c.createElement
+import love.yinlin.web.dom.createElement
 import org.w3c.dom.Document
 import org.w3c.dom.HTMLIFrameElement
 import org.w3c.dom.MutationObserver

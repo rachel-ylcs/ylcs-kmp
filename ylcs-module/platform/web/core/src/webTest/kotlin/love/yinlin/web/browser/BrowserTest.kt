@@ -1,5 +1,4 @@
 @file:OptIn(ExperimentalWasmJsInterop::class)
-
 package love.yinlin.web.browser
 
 import kotlinx.browser.document
@@ -39,7 +38,7 @@ class BrowserTest {
 
     @Test
     fun buildsStandardRequestsAndFetchesLocally() = runTest {
-        val built = request("data:text/plain,demo") {
+        val built = Browser.request("data:text/plain,demo") {
             method = "GET"
             headers { set("X-Rachel-Test", "present") }
         }

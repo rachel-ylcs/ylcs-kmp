@@ -23,7 +23,7 @@ import love.yinlin.exception.catchingError
 import love.yinlin.exception.catchingNull
 import love.yinlin.exception.cleaning
 import love.yinlin.lang.cast
-import love.yinlin.w3c.createElement
+import love.yinlin.web.dom.createElement
 import org.w3c.dom.HTMLCanvasElement
 import org.w3c.dom.HTMLDivElement
 import org.w3c.dom.HTMLVideoElement

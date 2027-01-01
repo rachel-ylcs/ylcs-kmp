@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalWasmJsInterop::class)
-
 package love.yinlin.web.dom
 
 import love.yinlin.web.jsDictionary
@@ -8,8 +6,12 @@ import org.w3c.dom.ShadowRoot
 import org.w3c.dom.ShadowRootInit
 import kotlin.js.*
 
-fun Element.shadow(open: Boolean = true, delegatesFocus: Boolean = false): ShadowRoot =
-    attachShadow(jsDictionary {
+@OptIn(ExperimentalWasmJsInterop::class)
+fun Element.shadow(open: Boolean = true, delegatesFocus: Boolean = false): ShadowRoot {
+    val init = jsDictionary {
         this["mode"] = if (open) "open" else "closed"
         this["delegatesFocus"] = delegatesFocus
-    }.unsafeCast<ShadowRootInit>())
+    }.unsafeCast<ShadowRootInit>()
+
+    return attachShadow(init)
+}
