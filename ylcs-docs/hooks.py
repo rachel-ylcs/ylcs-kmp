@@ -41,7 +41,10 @@ def on_files(files: Files, config: MkDocsConfig) -> Files:
 
 def on_page_markdown(markdown: str, *, config: MkDocsConfig, **_) -> str:
     version = str(config.extra["rachel_version"])
-    return re.sub(r"\{\{\s*rachel_version\s*\}\}", version, markdown)
+    markdown = re.sub(r"\{\{\s*rachel_version\s*\}\}", version, markdown)
+    if config.extra.get("site_kind") == "landpage":
+        markdown = markdown.replace("{{copyright}}", config.copyright)
+    return markdown
 
 
 def on_post_build(config: MkDocsConfig) -> None:

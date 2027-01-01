@@ -8,7 +8,7 @@ site_name: 银临茶舍
 site_url: https://yinlin.love/
 site_author: 银临茶舍项目组
 site_description: 银临茶舍是集资讯、音乐、美图、演出、社区与轻量游戏于一体的跨平台应用。
-copyright: © 2024-2027 银临茶舍 版权所有
+copyright: '© 2024<span data-copyright-end-year></span> 银临茶舍 · 仅供喜爱交流，不作商业用途'
 
 theme:
     name: material
@@ -54,6 +54,7 @@ extra_css:
 
 extra_javascript:
     - assets/javascripts/rachel.js
+    - assets/javascripts/copyright-year.js
 
 extra:
     generator: false

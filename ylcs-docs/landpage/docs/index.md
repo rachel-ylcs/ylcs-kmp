@@ -268,7 +268,7 @@ template: landpage.html
         </nav>
       </div>
       <div class="yl-foot__legal">
-        <span>© 2024-2027 银临茶舍 版权所有</span>
+        <span>{{copyright}}</span>
         <span><a href="https://beian.miit.gov.cn" target="_blank" rel="noopener noreferrer">皖ICP备2024063749号</a></span>
       </div>
     </div>
