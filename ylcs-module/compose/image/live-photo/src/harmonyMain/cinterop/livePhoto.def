@@ -1,0 +1,5 @@
+headers = live_photo.h
+headerFilter = live_photo.h
+package = love.yinlin.compose.image.livephoto.interop
+staticLibraries = librachel_live_photo.a
+linkerOpts = -lc++ -lavimage_generator -lavmetadata_extractor -lnative_media_core -lpixelmap

@@ -17,6 +17,18 @@ rachel {
         nativeDesktopTarget = true
         harmonyTarget = true
 
+        interop {
+            desktop {
+                cpp("src/nativeDesktopMain/cpp")
+            }
+            native {
+                sources { layout.projectDirectory.dir("src/nativeDesktopMain/cpp/include") }
+            }
+            harmony {
+                sources("src/nativeDesktopMain/cpp/include")
+            }
+        }
+
         sources {
             commonMain {
                 lib(
@@ -34,15 +46,13 @@ rachel {
 
             iosMain(commonMain)
 
-            harmonyMain(commonMain) {
-                lib(projects.ylcsModule.compose.components.media)
-            }
+            harmonyMain(commonMain)
 
-            pcMain(commonMain) {
-                lib(projects.ylcsModule.compose.components.media)
-            }
+            pcMain(commonMain)
 
-            desktopMain(pcMain)
+            desktopMain(pcMain) {
+                lib(projects.ylcsModule.platform.libloader)
+            }
 
             webMain(commonMain)
 
@@ -50,11 +60,13 @@ rachel {
 
             wasmJsMain(webMain)
 
-            windowsMain(pcMain)
+            nativeDesktopMain(pcMain)
 
-            linuxMain(pcMain)
+            windowsMain(nativeDesktopMain)
 
-            macosMain(pcMain)
+            linuxMain(nativeDesktopMain)
+
+            macosMain(nativeDesktopMain)
         }
     }
 }
