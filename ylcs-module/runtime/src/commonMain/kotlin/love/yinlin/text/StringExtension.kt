@@ -7,7 +7,7 @@ inline fun CharSequence.mapString(transform: (Char) -> Char): String = buildStri
 }
 
 inline fun CharSequence.mapStringIndexed(transform: (Int, Char) -> Char): String = buildString(length) {
-    for (i in indices) {
+    for (i in this@mapStringIndexed.indices) {
         append(transform(i, this@mapStringIndexed[i]))
     }
 }

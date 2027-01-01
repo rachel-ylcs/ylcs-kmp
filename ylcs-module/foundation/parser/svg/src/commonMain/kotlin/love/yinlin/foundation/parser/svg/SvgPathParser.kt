@@ -3,18 +3,22 @@ package love.yinlin.foundation.parser.svg
 import love.yinlin.foundation.parser.xml.XmlPosition
 
 internal object SvgPathParser {
+    private fun isPathCommand(c: Char): Boolean = c in "MmLlHhVvCcSsQqTtAaZz"
+
     fun parse(data: String, position: XmlPosition, maxCommands: Int): List<SvgPathCommand> {
         val reader = SvgNumberReader(data, position)
-        val commands = ArrayList<SvgPathCommand>()
+        val commands: MutableList<SvgPathCommand> = []
         var current = '\u0000'
         reader.skipWhitespace()
 
         while (!reader.atEnd()) {
             val c = reader.current()
+
             if (isPathCommand(c)) {
                 reader.advance()
                 current = c
-            } else {
+            }
+            else {
                 if (current == '\u0000') reader.fail("Path data must start with a command")
                 if (current == 'Z' || current == 'z') reader.fail("Expected a path command after ClosePath")
                 if (c.isLetter()) reader.fail("Unknown path command '$c'")
@@ -47,12 +51,12 @@ internal object SvgPathParser {
                 'Z', 'z' -> SvgPathCommand.ClosePath
                 else -> reader.fail("Unknown path command '$current'")
             }
+
             commands += command
             if (commands.size > maxCommands) reader.fail("Path exceeds the maximum command count of $maxCommands")
             reader.skipWhitespace()
         }
+
         return commands
     }
-
-    private fun isPathCommand(c: Char): Boolean = c in "MmLlHhVvCcSsQqTtAaZz"
 }

@@ -2,10 +2,14 @@ package love.yinlin.foundation.parser.svg
 
 import love.yinlin.foundation.parser.xml.XmlPosition
 
-/**
- * SVG 数值列表扫描器；路径与变换均共享同一套数值与分隔符规则。
- */
 internal class SvgNumberReader(private var source: String, private var position: XmlPosition) {
+    companion {
+        private val POWERS_OF_TEN: DoubleArray = [
+            1.0, 1e1, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7,
+            1e8, 1e9, 1e10, 1e11, 1e12, 1e13, 1e14, 1e15,
+        ]
+    }
+
     var index: Int = 0
 
     var length: Int = source.length
@@ -26,7 +30,7 @@ internal class SvgNumberReader(private var source: String, private var position:
         index++
     }
 
-    fun fail(message: String): Nothing = svgFail(message, position)
+    fun fail(message: String): Nothing = throw SvgParseException(message, position)
 
     fun skipWhitespace() {
         while (index < length && source[index].isWhitespace()) index++
@@ -50,35 +54,41 @@ internal class SvgNumberReader(private var source: String, private var position:
         var digitCount = 0
         var fractionDigits = 0
         var significand = 0.0
-        while (index < length && source[index].isSvgDigit()) {
+
+        while (index < length && source[index].isDigit()) {
             significand = significand * 10.0 + (source[index] - '0')
             index++
             digitCount++
         }
+
         if (index < length && source[index] == '.') {
             index++
-            while (index < length && source[index].isSvgDigit()) {
+            while (index < length && source[index].isDigit()) {
                 significand = significand * 10.0 + (source[index] - '0')
                 index++
                 fractionDigits++
             }
         }
+
         digitCount += fractionDigits
         if (digitCount == 0) fail("Expected a number")
         val endOfMantissa = index
+
         if (index < length && (source[index] == 'e' || source[index] == 'E')) {
             var lookahead = index + 1
             if (lookahead < length && (source[lookahead] == '+' || source[lookahead] == '-')) lookahead++
-            if (lookahead < length && source[lookahead].isSvgDigit()) {
+            if (lookahead < length && source[lookahead].isDigit()) {
                 index = lookahead
-                while (index < length && source[index].isSvgDigit()) index++
+                while (index < length && source[index].isDigit()) index++
             }
         }
+
         // Both operands are exact for up to 15 digits, so division rounds once.
         if (index == endOfMantissa && digitCount <= 15) {
             val value = if (fractionDigits == 0) significand else significand / POWERS_OF_TEN[fractionDigits]
             return if (negative) -value else value
         }
+
         val text = source.substring(start, index)
         val value = text.toDoubleOrNull() ?: fail("Invalid number '$text'")
         if (value.isNaN() || value.isInfinite()) fail("Number '$text' is out of range")
@@ -97,10 +107,12 @@ internal class SvgNumberReader(private var source: String, private var position:
     fun readLength(): SvgLength {
         val value = readNumber()
         val unitStart = index
+
         while (index < length && (source[index].isLetter() || source[index] == '%')) index++
+
         if (unitStart == index) return SvgLength(value, SvgLengthUnit.None)
-        val unitName = source.substring(unitStart, index).lowercase()
-        val unit = when (unitName) {
+
+        val unit = when (val unitName = source.substring(unitStart, index).lowercase()) {
             "px" -> SvgLengthUnit.Px
             "em" -> SvgLengthUnit.Em
             "ex" -> SvgLengthUnit.Ex
@@ -112,13 +124,7 @@ internal class SvgNumberReader(private var source: String, private var position:
             "%" -> SvgLengthUnit.Percent
             else -> fail("Unknown length unit '$unitName'")
         }
+
         return SvgLength(value, unit)
     }
 }
-
-private val POWERS_OF_TEN: DoubleArray = [
-    1.0, 1e1, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7,
-    1e8, 1e9, 1e10, 1e11, 1e12, 1e13, 1e14, 1e15,
-]
-
-private fun Char.isSvgDigit(): Boolean = this in '0' .. '9'

@@ -34,4 +34,8 @@ data class SvgStyle(
     val wordSpacing: String? = null,
     val stopColor: String? = null,
     val stopOpacity: Double? = null,
-)
+) {
+    companion {
+        val Empty = SvgStyle()
+    }
+}

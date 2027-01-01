@@ -8,9 +8,11 @@ class Csv(val configuration: CsvConfiguration = CsvConfiguration()) {
         val reader = CsvReader(content, configuration)
         val header = if (configuration.hasHeader) reader.read()?.fields else null
         var expectedWidth = header?.size
-        val records = ArrayList<CsvRecord>()
+        val records: MutableList<CsvRecord> = []
+
         while (true) {
             val record = reader.read() ?: break
+
             val width = record.size
             if (!configuration.flexible) {
                 if (expectedWidth == null) expectedWidth = width
@@ -20,6 +22,7 @@ class Csv(val configuration: CsvConfiguration = CsvConfiguration()) {
             }
             records += record
         }
+
         return CsvDocument.parsed(header, records)
     }
 

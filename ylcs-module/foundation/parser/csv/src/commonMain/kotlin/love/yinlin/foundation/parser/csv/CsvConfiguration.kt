@@ -1,10 +1,7 @@
 package love.yinlin.foundation.parser.csv
 
 /**
- * CSV 方言配置。
- *
- * 默认采用 RFC 4180 风格：逗号分隔、双引号包裹、引号内 `""` 表示一个引号字符，
- * 空行被忽略，记录宽度由表头或首条记录决定。
+ * CSV 方言配置
  */
 data class CsvConfiguration(
     val delimiter: Char = ',',

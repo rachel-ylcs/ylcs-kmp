@@ -2,7 +2,8 @@ package love.yinlin.foundation.parser.svg
 
 /**
  * 2D 仿射矩阵，按 SVG 顺序 `[a, b, c, d, e, f]` 表示：
- * `x' = a * x + c * y + e`，`y' = b * x + d * y + f`。
+ *
+ * `x' = a * x + c * y + e`，`y' = b * x + d * y + f`
  */
 data class SvgMatrix(
     val a: Double = 1.0,

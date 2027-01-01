@@ -1,5 +1,6 @@
 package love.yinlin.foundation.parser.xml
 
+import org.intellij.lang.annotations.Language
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -12,8 +13,8 @@ class TestXml {
     fun plainAndNormalizedRangesRemainDistinctAcrossNamespaceScopes() {
         val events = readAll("<root xmlns='urn:outer'><item p='plain'/><inner xmlns='urn:inner'><item p='a&amp;b\r\nc'/></inner>text&amp;more\r\n<item p='tail'/></root>")
         val items = events.filterIsInstance<XmlEvent.StartElement>().filter { it.name.localName == "item" }
-        assertEquals(listOf("urn:outer", "urn:inner", "urn:outer"), items.map { it.name.namespaceUri })
-        assertEquals(listOf("plain", "a&b c", "tail"), items.map { it.attributes.single().value })
+        assertEquals(["urn:outer", "urn:inner", "urn:outer"], items.map { it.name.namespaceUri })
+        assertEquals(["plain", "a&b c", "tail"], items.map { it.attributes.single().value })
         assertEquals("text&more\n", events.filterIsInstance<XmlEvent.Text>().single().text)
         assertEquals(3, items.last().position.line)
     }
@@ -21,18 +22,20 @@ class TestXml {
     @Test
     fun retainsAttributeOrderWhenResolvingPrefixesDeclaredLater() {
         val start = readAll("<root x:first='one' plain='two' xmlns:x='urn:x' x:third='three'/>").single() as XmlEvent.StartElement
-        assertEquals(listOf("x:first", "plain", "xmlns:x", "x:third"), start.attributes.map { it.name.qualifiedName })
-        assertEquals(listOf("one", "two", "urn:x", "three"), start.attributes.map { it.value })
+        assertEquals(["x:first", "plain", "xmlns:x", "x:third"], start.attributes.map { it.name.qualifiedName })
+        assertEquals(["one", "two", "urn:x", "three"], start.attributes.map { it.value })
         assertEquals("urn:x", start.attributes.last().name.namespaceUri)
     }
 
-    private fun readAll(source: String, configuration: XmlConfiguration = XmlConfiguration()): List<XmlEvent> {
+    private fun readAll(@Language("XML") source: String, configuration: XmlConfiguration = XmlConfiguration()): List<XmlEvent> {
         val reader = Xml(configuration).reader(source)
-        val events = ArrayList<XmlEvent>()
+        val events: MutableList<XmlEvent> = []
+
         while (true) {
             val event = reader.next() ?: break
             events += event
         }
+
         assertNull(reader.next())
         return events
     }
@@ -187,6 +190,7 @@ class TestXml {
             "<a xmlns:xmlns=\"urn:x\"/>",
             "<a><![CDATA[x]]></a><b/>",
         ]
+
         for (source in invalid) {
             val error = assertFailsWith<XmlParseException>("Expected failure for '$source'") { readAll(source) }
             assertTrue(error.line >= 1 && error.column >= 1 && error.offset >= 0)
@@ -225,8 +229,10 @@ class TestXml {
     fun readsBytesWithBomAndUnicodeNames() {
         val source = "\uFEFF<根 属性=\"值\">文本</根>".encodeToByteArray()
         val reader = Xml.Default.reader(source)
-        val events = ArrayList<XmlEvent>()
+        val events: MutableList<XmlEvent> = []
+
         while (true) events += reader.next() ?: break
+
         assertEquals(3, events.size)
         val start = events[0] as XmlEvent.StartElement
         assertEquals("根", start.name.localName)
@@ -254,6 +260,7 @@ class TestXml {
             "<?pi?x?><a/>",
             "<?1pi?><a/>",
         ]
+
         for (source in invalid) assertFailsWith<XmlParseException>("Expected failure for '$source'") { readAll(source) }
 
         val misplaced = assertFailsWith<XmlParseException> { readAll(" <?xml version=\"1.0\"?><a/>") }
@@ -274,6 +281,7 @@ class TestXml {
             "<a>]]></a>",
             "<a>&1x;</a>",
         ]
+
         for (source in invalid) assertFailsWith<XmlParseException>("Expected failure for '$source'") { readAll(source) }
 
         assertEquals("\uD83D\uDE00", (readAll("<a>\uD83D\uDE00</a>")[1] as XmlEvent.Text).text)

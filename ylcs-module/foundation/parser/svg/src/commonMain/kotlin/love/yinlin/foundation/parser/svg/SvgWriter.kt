@@ -127,7 +127,7 @@ internal class SvgWriter {
                 element.x2?.let { appendAttribute(builder, "x2", it) }
                 element.y2?.let { appendAttribute(builder, "y2", it) }
                 element.gradientUnits?.let { appendAttribute(builder, "gradientUnits", it) }
-                if (!element.gradientTransform.isIdentity) appendAttribute(builder, "gradientTransform", formatSvgTransform(element.gradientTransform))
+                if (!element.gradientTransform.isIdentity) appendAttribute(builder, "gradientTransform", element.gradientTransform.toString())
                 element.spreadMethod?.let { appendAttribute(builder, "spreadMethod", it) }
                 element.href?.let { appendAttribute(builder, "href", it) }
                 appendCommon(builder, element)
@@ -142,7 +142,7 @@ internal class SvgWriter {
                 element.fy?.let { appendAttribute(builder, "fy", it) }
                 element.fr?.let { appendAttribute(builder, "fr", it) }
                 element.gradientUnits?.let { appendAttribute(builder, "gradientUnits", it) }
-                if (!element.gradientTransform.isIdentity) appendAttribute(builder, "gradientTransform", formatSvgTransform(element.gradientTransform))
+                if (!element.gradientTransform.isIdentity) appendAttribute(builder, "gradientTransform", element.gradientTransform.toString())
                 element.spreadMethod?.let { appendAttribute(builder, "spreadMethod", it) }
                 element.href?.let { appendAttribute(builder, "href", it) }
                 appendCommon(builder, element)
@@ -179,7 +179,7 @@ internal class SvgWriter {
                 element.height?.let { appendAttribute(builder, "height", it) }
                 element.patternUnits?.let { appendAttribute(builder, "patternUnits", it) }
                 element.patternContentUnits?.let { appendAttribute(builder, "patternContentUnits", it) }
-                if (!element.patternTransform.isIdentity) appendAttribute(builder, "patternTransform", formatSvgTransform(element.patternTransform))
+                if (!element.patternTransform.isIdentity) appendAttribute(builder, "patternTransform", element.patternTransform.toString())
                 element.viewBox?.let { appendViewBox(builder, it) }
                 element.preserveAspectRatio?.let { appendAttribute(builder, "preserveAspectRatio", it) }
                 element.href?.let { appendAttribute(builder, "href", it) }
@@ -213,7 +213,7 @@ internal class SvgWriter {
             }
             is SvgRawElement -> {
                 builder.append('<').append(element.name)
-                for ((name, value) in element.attributes) appendAttribute(builder, name, value)
+                for ([name, value] in element.attributes) appendAttribute(builder, name, value)
                 appendCommon(builder, element)
                 if (element.children.isEmpty() && element.text == null) builder.append("/>")
                 else {
@@ -287,10 +287,12 @@ internal class SvgWriter {
             return
         }
         builder.append('>')
+
         for (child in children) {
             builder.append('\n')
             writeElement(child, builder, depth + 1)
         }
+
         builder.append('\n')
         repeat(depth) { builder.append("  ") }
         builder.append("</").append(tag).append('>')
@@ -349,7 +351,7 @@ internal class SvgWriter {
 
     private fun appendCommon(builder: StringBuilder, element: SvgElement) {
         element.id?.let { appendAttribute(builder, "id", it) }
-        if (!element.transform.isIdentity) appendAttribute(builder, "transform", formatSvgTransform(element.transform))
+        if (!element.transform.isIdentity) appendAttribute(builder, "transform", element.transform.toString())
         appendStyle(builder, element.style)
     }
 
@@ -390,7 +392,7 @@ internal class SvgWriter {
     }
 
     private fun appendViewBox(builder: StringBuilder, viewBox: SvgViewBox) {
-        appendAttribute(builder, "viewBox", "${formatSvgNumber(viewBox.minX)} ${formatSvgNumber(viewBox.minY)} ${formatSvgNumber(viewBox.width)} ${formatSvgNumber(viewBox.height)}")
+        appendAttribute(builder, "viewBox", "${SvgLength.formatNumber(viewBox.minX)} ${SvgLength.formatNumber(viewBox.minY)} ${SvgLength.formatNumber(viewBox.width)} ${SvgLength.formatNumber(viewBox.height)}")
     }
 
     private fun appendLengthList(builder: StringBuilder, name: String, values: List<SvgLength>) {
@@ -400,7 +402,7 @@ internal class SvgWriter {
 
     private fun appendNumberList(builder: StringBuilder, name: String, values: List<Double>) {
         if (values.isEmpty()) return
-        appendAttribute(builder, name, values.joinToString(" ") { formatSvgNumber(it) })
+        appendAttribute(builder, name, values.joinToString(" ") { SvgLength.formatNumber(it) })
     }
 
     private fun appendAttribute(builder: StringBuilder, name: String, value: SvgLength) {
@@ -413,7 +415,7 @@ internal class SvgWriter {
 
     private fun StringBuilder.appendNumber(value: Double): StringBuilder {
         val integer = value.toInt()
-        return if (integer.toDouble() == value) append(integer) else append(formatSvgNumber(value))
+        return if (integer.toDouble() == value) append(integer) else append(SvgLength.formatNumber(value))
     }
 
     private fun appendAttribute(builder: StringBuilder, name: String, value: String) {
@@ -446,9 +448,11 @@ internal class SvgWriter {
         builder.append(value, start, value.length)
     }
 
-    private fun formatSvgLength(length: SvgLength): String = "${formatSvgNumber(length.value)}${length.unit.symbol}"
+    private fun formatSvgLength(length: SvgLength): String = "${SvgLength.formatNumber(length.value)}${length.unit.symbol}"
 
-    private fun formatPoints(points: List<SvgPoint>): String = points.joinToString(" ") { "${formatSvgNumber(it.x)} ${formatSvgNumber(it.y)}" }
+    private fun formatPoints(points: List<SvgPoint>): String = points.joinToString(" ") { (val x, val y) ->
+        "${SvgLength.formatNumber(x)} ${SvgLength.formatNumber(y)}"
+    }
 
     private fun appendPath(builder: StringBuilder, commands: List<SvgPathCommand>) = with(builder) {
         append(" d=\"")
@@ -469,20 +473,5 @@ internal class SvgWriter {
             }
         }
         append('"')
-    }
-}
-
-internal fun formatSvgTransform(transform: SvgTransform): String = transform.operations.joinToString(" ") { operation ->
-    when (operation) {
-        is SvgTransformOperation.Matrix -> "matrix(${formatSvgNumber(operation.a)} ${formatSvgNumber(operation.b)} ${formatSvgNumber(operation.c)} ${formatSvgNumber(operation.d)} ${formatSvgNumber(operation.e)} ${formatSvgNumber(operation.f)})"
-        is SvgTransformOperation.Translate -> "translate(${formatSvgNumber(operation.x)} ${formatSvgNumber(operation.y)})"
-        is SvgTransformOperation.Scale -> "scale(${formatSvgNumber(operation.x)} ${formatSvgNumber(operation.y)})"
-        is SvgTransformOperation.Rotate -> if (operation.centerX == 0.0 && operation.centerY == 0.0) {
-            "rotate(${formatSvgNumber(operation.angle)})"
-        } else {
-            "rotate(${formatSvgNumber(operation.angle)} ${formatSvgNumber(operation.centerX)} ${formatSvgNumber(operation.centerY)})"
-        }
-        is SvgTransformOperation.SkewX -> "skewX(${formatSvgNumber(operation.angle)})"
-        is SvgTransformOperation.SkewY -> "skewY(${formatSvgNumber(operation.angle)})"
     }
 }

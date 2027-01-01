@@ -1,11 +1,9 @@
 package love.yinlin.foundation.parser.csv
 
 /**
- * 逐记录读取 CSV 的读取器。
- *
- * 只处理记录级语法，不负责表头识别与列数一致性检查；这些规则由 [Csv.parse] 根据配置执行。
+ * 逐记录读取 CSV 的读取器
  */
-class CsvReader(private val source: String, val configuration: CsvConfiguration = CsvConfiguration()) {
+class CsvReader(private val source: String, configuration: CsvConfiguration = CsvConfiguration()) {
     private var index = 0
     private var line = 1
     private var column = 1
@@ -48,59 +46,20 @@ class CsvReader(private val source: String, val configuration: CsvConfiguration 
         column = 1
     }
 
-    private fun fail(message: String, atLine: Int = line, atColumn: Int = column, atOffset: Int = index): Nothing =
-        throw CsvParseException(message, atLine, atColumn, atOffset)
-
-    fun read(): CsvRecord? {
-        if (finished) return null
-        while (true) {
-            if (eof()) {
-                finished = true
-                return null
-            }
-            if (lineBreakLength() > 0) {
-                consumeLineBreak()
-                continue
-            }
-            if (comment != null && peek() == comment) {
-                while (index < source.length && source[index] != '\r' && source[index] != '\n') index++
-                if (!eof()) consumeLineBreak()
-                continue
-            }
-            break
-        }
-
-        recordLine = line
-        recordColumn = column
-        recordOffset = index
-
-        val fields = ArrayList<String>()
-        while (true) {
-            fields += readField()
-            if (eof()) break
-            val next = peek()
-            if (next == delimiter) {
-                consumeChar()
-                continue
-            }
-            if (lineBreakLength() > 0) {
-                consumeLineBreak()
-                break
-            }
-            fail("Unexpected character after quoted field")
-        }
-        return CsvRecord(fields)
-    }
+    private fun fail(message: String, atLine: Int = line, atColumn: Int = column, atOffset: Int = index): Nothing = throw CsvParseException(message, atLine, atColumn, atOffset)
 
     private fun readField(): String {
         if (!eof() && peek() == quote) return readQuotedField()
+
         val start = index
         var end = start
+
         while (end < source.length) {
             val c = source[end]
             if (c == delimiter || c == '\r' || c == '\n') break
             end++
         }
+
         index = end
         column += end - start
         return source.substring(start, end)
@@ -113,6 +72,7 @@ class CsvReader(private val source: String, val configuration: CsvConfiguration 
         consumeChar()
         var start = index
         var buffer: StringBuilder? = null
+
         while (!eof()) {
             val c = peek()
             when {
@@ -121,6 +81,7 @@ class CsvReader(private val source: String, val configuration: CsvConfiguration 
                 else -> {
                     val end = index
                     consumeChar()
+
                     if (!eof() && peek() == quote) {
                         val output = buffer ?: StringBuilder().also { buffer = it }
                         output.append(source, start, end + 1)
@@ -134,6 +95,56 @@ class CsvReader(private val source: String, val configuration: CsvConfiguration 
                 }
             }
         }
+
         fail("Unterminated quoted field", startLine, startColumn, startOffset)
+    }
+
+    fun read(): CsvRecord? {
+        if (finished) return null
+
+        while (true) {
+            if (eof()) {
+                finished = true
+                return null
+            }
+
+            if (lineBreakLength() > 0) {
+                consumeLineBreak()
+                continue
+            }
+
+            if (comment != null && peek() == comment) {
+                while (index < source.length && source[index] != '\r' && source[index] != '\n') index++
+                if (!eof()) consumeLineBreak()
+                continue
+            }
+            break
+        }
+
+        recordLine = line
+        recordColumn = column
+        recordOffset = index
+
+        val fields: MutableList<String> = []
+        while (true) {
+            fields += readField()
+
+            if (eof()) break
+
+            val next = peek()
+            if (next == delimiter) {
+                consumeChar()
+                continue
+            }
+
+            if (lineBreakLength() > 0) {
+                consumeLineBreak()
+                break
+            }
+
+            fail("Unexpected character after quoted field")
+        }
+
+        return CsvRecord(fields)
     }
 }

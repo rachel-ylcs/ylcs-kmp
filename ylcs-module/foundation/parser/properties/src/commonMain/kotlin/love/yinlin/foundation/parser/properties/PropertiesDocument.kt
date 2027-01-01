@@ -10,11 +10,11 @@ class PropertiesDocument private constructor(
     private val content: Map<String, String>,
     @Suppress("unused") owned: Unit,
 ) : Map<String, String> by content {
-    constructor(entries: Map<String, String>) : this(entries.toMap(), Unit)
-
     companion {
         internal fun parsed(entries: Map<String, String>): PropertiesDocument = PropertiesDocument(entries, Unit)
     }
+
+    constructor(entries: Map<String, String>) : this(entries.toMap(), Unit)
 
     @OptIn(CompatibleRachelApi::class)
     object Serializer : StringSerializer<PropertiesDocument>(metaClassName<PropertiesDocument>()) {

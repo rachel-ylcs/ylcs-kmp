@@ -1,12 +1,7 @@
 package love.yinlin.foundation.parser.svg
 
 import kotlin.math.abs
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
-import kotlin.test.assertFalse
-import kotlin.test.assertNull
-import kotlin.test.assertTrue
+import kotlin.test.*
 import love.yinlin.foundation.parser.xml.XmlConfiguration
 import love.yinlin.foundation.parser.xml.XmlParseException
 import love.yinlin.foundation.parser.xml.XmlPosition
@@ -15,7 +10,7 @@ class TestSvg {
     @Test
     fun numbersPreserveSignedZeroAndFallbackRounding() {
         val reader = SvgNumberReader("-0 -.0 +.125 1. 9007199254740993 0.10000000000000001 1e-300 1e+30", XmlPosition(0, 1, 1))
-        for (expected in listOf(-0.0, -0.0, 0.125, 1.0, 9007199254740992.0, 0.1, 1e-300, 1e30)) {
+        for (expected in [-0.0, -0.0, 0.125, 1.0, 9007199254740992.0, 0.1, 1e-300, 1e30]) {
             assertEquals(expected.toRawBits(), reader.readNumber().toRawBits())
         }
         assertTrue(reader.atEnd())
@@ -96,7 +91,7 @@ class TestSvg {
                 SvgPathCommand.SmoothCurveTo(7.0, 8.0, 9.0, 10.0),
                 SvgPathCommand.QuadraticTo(1.0, 2.0, 3.0, 4.0),
                 SvgPathCommand.SmoothQuadraticTo(5.0, 6.0),
-                SvgPathCommand.ArcTo(25.0, 25.0, 0.0, false, true, 50.0, 50.0),
+                SvgPathCommand.ArcTo(25.0, 25.0, 0.0, largeArc = false, sweep = true, x = 50.0, y = 50.0),
                 SvgPathCommand.ClosePath,
             ],
             path.commands,
@@ -382,7 +377,7 @@ class TestSvg {
                 SvgPathCommand.SmoothCurveTo(7.0, 8.0, 9.0, 10.0, true),
                 SvgPathCommand.QuadraticTo(1.0, 2.0, 3.0, 4.0, true),
                 SvgPathCommand.SmoothQuadraticTo(5.0, 6.0, true),
-                SvgPathCommand.ArcTo(2.0, 3.0, 0.0, true, false, 4.0, 5.0, true),
+                SvgPathCommand.ArcTo(2.0, 3.0, 0.0, largeArc = true, sweep = false, x = 4.0, y = 5.0, relative = true),
                 SvgPathCommand.ClosePath,
             ],
             relative.commands,
@@ -399,7 +394,7 @@ class TestSvg {
         )
 
         val arcWithComma = pathOf("<path d=\"M0 0 A 25 25 0 0,1 25 25\"/>")
-        assertEquals([SvgPathCommand.MoveTo(0.0, 0.0), SvgPathCommand.ArcTo(25.0, 25.0, 0.0, false, true, 25.0, 25.0)], arcWithComma.commands)
+        assertEquals([SvgPathCommand.MoveTo(0.0, 0.0), SvgPathCommand.ArcTo(25.0, 25.0, 0.0, largeArc = false, sweep = true, x = 25.0, y = 25.0)], arcWithComma.commands)
         assertEquals([], pathOf("<path d=\"\"/>").commands)
     }
 

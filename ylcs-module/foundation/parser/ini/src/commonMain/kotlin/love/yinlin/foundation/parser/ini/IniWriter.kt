@@ -1,25 +1,6 @@
 package love.yinlin.foundation.parser.ini
 
 internal class IniWriter {
-    fun write(document: IniDocument): String {
-        val output = StringBuilder()
-        for (section in document.sections) {
-            val name = section.name
-            if (name != null) {
-                requireValidSectionName(name)
-                output.append('[').append(name).append("]\n")
-            }
-            for (property in section.properties) writeProperty(output, property)
-        }
-        return output.toString()
-    }
-
-    private fun writeProperty(output: StringBuilder, property: IniProperty) {
-        requireValidKey(property.key)
-        requireValidValue(property.value)
-        output.append(property.key).append('=').append(property.value).append('\n')
-    }
-
     private fun requireValidSectionName(name: String) {
         require(name.isNotEmpty()) { "INI section name must not be empty" }
         require(!name.first().isWhitespace() && !name.last().isWhitespace()) { "INI section name must not have leading or trailing whitespace" }
@@ -36,5 +17,25 @@ internal class IniWriter {
     private fun requireValidValue(value: String) {
         require(value.isEmpty() || !value.first().isWhitespace() && !value.last().isWhitespace()) { "INI value must not have leading or trailing whitespace" }
         require(value.none { it == '\r' || it == '\n' }) { "INI value must not contain line breaks" }
+    }
+
+    private fun StringBuilder.writeProperty(property: IniProperty) {
+        requireValidKey(property.key)
+        requireValidValue(property.value)
+        append(property.key).append('=').append(property.value).append('\n')
+    }
+
+    fun write(document: IniDocument): String = buildString {
+        for (section in document.sections) {
+            val name = section.name
+            if (name != null) {
+                requireValidSectionName(name)
+                append('[').append(name).append("]\n")
+            }
+
+            for (property in section.properties) {
+                writeProperty(property)
+            }
+        }
     }
 }

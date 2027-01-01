@@ -1,7 +1,6 @@
 package love.yinlin.foundation.parser.svg
 
 import love.yinlin.foundation.parser.xml.XmlConfiguration
-import love.yinlin.foundation.parser.xml.XmlPosition
 
 data class SvgConfiguration(
     val xml: XmlConfiguration = XmlConfiguration(),
@@ -13,6 +12,3 @@ data class SvgConfiguration(
         require(maxPathCommands > 0) { "maxPathCommands must be positive" }
     }
 }
-
-internal fun svgFail(message: String, position: XmlPosition): Nothing =
-    throw SvgParseException(message, position.line, position.column, position.offset)

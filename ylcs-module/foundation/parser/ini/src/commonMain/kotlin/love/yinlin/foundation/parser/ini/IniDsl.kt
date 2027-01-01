@@ -21,7 +21,7 @@ class IniBuilder @PublishedApi internal constructor() {
     internal val globalContent: LinkedHashMap<String, String> = linkedMapOf()
 
     @PublishedApi
-    internal val sectionOrder: ArrayList<String> = ArrayList()
+    internal val sectionOrder: MutableList<String> = []
 
     @PublishedApi
     internal val sectionContent: LinkedHashMap<String, LinkedHashMap<String, String>> = linkedMapOf()
@@ -32,6 +32,7 @@ class IniBuilder @PublishedApi internal constructor() {
 
     fun section(name: String, block: IniSectionBuilder.() -> Unit = {}) {
         require(name.isNotEmpty()) { "INI section name must not be empty" }
+
         val content = sectionContent.getOrPut(name) {
             sectionOrder += name
             linkedMapOf()
@@ -42,17 +43,23 @@ class IniBuilder @PublishedApi internal constructor() {
 
 @OptIn(ExperimentalContracts::class)
 inline fun buildIni(block: IniBuilder.() -> Unit): IniDocument {
-    contract { callsInPlace(block, InvocationKind.EXACTLY_ONCE) }
+    contract {
+        callsInPlace(block, InvocationKind.EXACTLY_ONCE)
+    }
+
     val builder = IniBuilder()
     builder.block()
-    val sections = ArrayList<IniSection>()
+    val sections: MutableList<IniSection> = []
+
     if (builder.globalContent.isNotEmpty()) {
         sections += IniSection(null, builder.globalContent.map { IniProperty(it.key, it.value) })
     }
+
     for (name in builder.sectionOrder) {
         val entries = builder.sectionContent.getValue(name)
         sections += IniSection(name, entries.map { IniProperty(it.key, it.value) })
     }
+
     return IniDocument(sections)
 }
 

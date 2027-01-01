@@ -1,10 +1,6 @@
 package love.yinlin.foundation.parser.ini
 
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
-import kotlin.test.assertNull
-import kotlin.test.assertTrue
+import kotlin.test.*
 
 class TestIni {
     @Test
@@ -34,12 +30,12 @@ class TestIni {
 
     @Test
     fun parsesSectionsGlobalEntriesCommentsAndValues() {
-        val source = "\uFEFF; BOM 注释\r\n# 另一条注释\r\nname = demo\r\nempty =\r\nurl : http://example.com/a=b\r\n[server]\r\nhost=localhost\r\nport : 8080\r\n[ 空节 ]\r\nflag = true\r\n"
+        val source = "\uFEFF; BOM 注释\r\n# 另一条注释\r\nname = demo\r\nempty =\r\nurl : https://example.com/a=b\r\n[server]\r\nhost=localhost\r\nport : 8080\r\n[ 空节 ]\r\nflag = true\r\n"
         val document = Ini.parse(source)
         assertEquals(3, document.sections.size)
         val global = document.global!!
         assertNull(global.name)
-        assertEquals([IniProperty("name", "demo"), IniProperty("empty", ""), IniProperty("url", "http://example.com/a=b")], global.properties)
+        assertEquals([IniProperty("name", "demo"), IniProperty("empty", ""), IniProperty("url", "https://example.com/a=b")], global.properties)
         assertEquals("localhost", document["server", "host"])
         assertEquals("8080", document.section("server")!!["port"])
         assertEquals("true", document["空节"]?.get("flag"))

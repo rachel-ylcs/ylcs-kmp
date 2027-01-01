@@ -34,7 +34,10 @@ class CsvBuilder @PublishedApi internal constructor() {
 
 @OptIn(ExperimentalContracts::class)
 inline fun buildCsvDocument(block: CsvBuilder.() -> Unit): CsvDocument {
-    contract { callsInPlace(block, InvocationKind.EXACTLY_ONCE) }
+    contract {
+        callsInPlace(block, InvocationKind.EXACTLY_ONCE)
+    }
+
     val builder = CsvBuilder()
     builder.block()
     return CsvDocument(builder.headerContent, builder.recordContent)

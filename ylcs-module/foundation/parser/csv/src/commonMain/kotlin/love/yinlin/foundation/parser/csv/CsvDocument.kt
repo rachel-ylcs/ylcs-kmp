@@ -11,6 +11,10 @@ class CsvDocument private constructor(
     private val recordsContent: List<CsvRecord>,
     @Suppress("unused") owned: Unit,
 ) {
+    companion {
+        internal fun parsed(header: List<String>?, records: List<CsvRecord>): CsvDocument = CsvDocument(header, records, Unit)
+    }
+
     constructor(header: List<String>?, records: List<CsvRecord>) : this(
         header?.also { require(it.isNotEmpty()) { "CSV header must not be empty" } }?.toList(),
         records.map { CsvRecord(it.fields.toList()) },
@@ -21,10 +25,6 @@ class CsvDocument private constructor(
     val records: List<CsvRecord> get() = recordsContent
     val size: Int get() = recordsContent.size
     val columns: Int? get() = headerContent?.size ?: recordsContent.firstOrNull()?.size
-
-    companion {
-        internal fun parsed(header: List<String>?, records: List<CsvRecord>): CsvDocument = CsvDocument(header, records, Unit)
-    }
 
     operator fun get(index: Int): CsvRecord = recordsContent[index]
 

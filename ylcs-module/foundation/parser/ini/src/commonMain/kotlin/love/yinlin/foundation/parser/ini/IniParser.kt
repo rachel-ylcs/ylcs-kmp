@@ -2,7 +2,7 @@ package love.yinlin.foundation.parser.ini
 
 internal class IniParser(source: String, private val configuration: IniConfiguration) {
     private val source: String = if (source.startsWith('\uFEFF')) source.substring(1) else source
-    private val sections = ArrayList<MutableSection>()
+    private val sections: MutableList<MutableSection> = []
     private val sectionsByName = HashMap<String, MutableSection>()
     private var global: MutableSection? = null
     private var current: MutableSection? = null
@@ -37,10 +37,13 @@ internal class IniParser(source: String, private val configuration: IniConfigura
     fun parse(): IniDocument {
         var index = 0
         var currentLine = 1
+
         while (index < source.length) {
             val start = index
             var end = index
+
             while (end < source.length && source[end] != '\r' && source[end] != '\n') end++
+
             lineStart = start
             lineNumber = currentLine
             processLine(start, end)
@@ -51,6 +54,7 @@ internal class IniParser(source: String, private val configuration: IniConfigura
             }
             currentLine++
         }
+
         return IniDocument.parsed(sections.map { section ->
             IniSection.parsed(section.name, section.properties)
         })
@@ -62,6 +66,7 @@ internal class IniParser(source: String, private val configuration: IniConfigura
         while (start < end && source[start].isWhitespace()) start++
         while (end > start && source[end - 1].isWhitespace()) end--
         if (start == end) return
+
         when (source[start]) {
             ';', '#' -> return
             '[' -> parseSection(start, end)
@@ -71,14 +76,17 @@ internal class IniParser(source: String, private val configuration: IniConfigura
 
     private fun parseSection(start: Int, end: Int) {
         val close = source.indexOf(']', start + 1)
-        if (close < 0 || close >= end) fail("Unterminated section header", start)
+        if (close !in 0 ..< end) fail("Unterminated section header", start)
         val name = trimmed(start + 1, close)
         if (name.isEmpty()) fail("Section name must not be empty", start + 1)
         if ('[' in name || ']' in name) fail("Invalid section name", start + 1)
         var trailing = close + 1
+
         while (trailing < end && source[trailing].isWhitespace()) trailing++
+
         if (trailing < end) fail("Unexpected content after section header", trailing)
         val existing = sectionsByName[name]
+
         current = when {
             existing == null -> MutableSection(name).also {
                 sections += it
@@ -91,6 +99,7 @@ internal class IniParser(source: String, private val configuration: IniConfigura
 
     private fun parseEntry(start: Int, end: Int) {
         var separator = -1
+
         for (index in start ..< end) {
             val c = source[index]
             if (c == '=' || c == ':') {
@@ -98,10 +107,12 @@ internal class IniParser(source: String, private val configuration: IniConfigura
                 break
             }
         }
+
         if (separator < 0) fail("Missing key-value separator", start)
         val key = trimmed(start, separator)
         if (key.isEmpty()) fail("Key must not be empty", start)
         val value = trimmed(separator + 1, end)
+
         val section = current ?: run {
             if (!configuration.allowGlobalEntries) fail("Key '$key' is outside any section", start)
             global ?: MutableSection(null).also {
@@ -109,6 +120,7 @@ internal class IniParser(source: String, private val configuration: IniConfigura
                 sections += it
             }
         }
+
         val existing = section.indexOf(key)
         if (existing >= 0) {
             when (configuration.duplicateKeys) {
@@ -128,6 +140,5 @@ internal class IniParser(source: String, private val configuration: IniConfigura
         return source.substring(start, end)
     }
 
-    private fun fail(message: String, atIndex: Int): Nothing =
-        throw IniParseException(message, lineNumber, atIndex - lineStart + 1, atIndex)
+    private fun fail(message: String, atIndex: Int): Nothing = throw IniParseException(message, lineNumber, atIndex - lineStart + 1, atIndex)
 }

@@ -1,9 +1,6 @@
 package love.yinlin.foundation.parser.svg
 
-import kotlin.math.PI
-import kotlin.math.cos
-import kotlin.math.sin
-import kotlin.math.tan
+import kotlin.math.*
 
 sealed interface SvgTransformOperation {
     fun toMatrix(): SvgMatrix

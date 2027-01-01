@@ -1,10 +1,7 @@
+@file:Suppress("WrongPropertyKeyValueDelimiter")
 package love.yinlin.foundation.parser.properties
 
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
-import kotlin.test.assertNull
-import kotlin.test.assertTrue
+import kotlin.test.*
 
 class TestProperties {
     @Test
@@ -177,7 +174,7 @@ class TestProperties {
         }
         assertEquals("1", merged["a"])
         assertEquals("3", merged["c"])
-        assertEquals(merged, merged.toMap().let { PropertiesDocument(it) })
+        assertEquals(merged, PropertiesDocument(merged.toMap()))
         val serialized = PropertiesDocument.Serializer.encode(merged)
         assertEquals(merged, PropertiesDocument.Serializer.decode(serialized))
     }

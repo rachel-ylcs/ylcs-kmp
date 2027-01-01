@@ -3,6 +3,10 @@ package love.yinlin.foundation.parser.svg
 import love.yinlin.foundation.parser.xml.XmlPosition
 
 internal class SvgValueParser {
+    companion {
+        private val DIGIT_LENGTHS = Array(10) { SvgLength(it.toDouble()) }
+    }
+
     private val reader = SvgNumberReader("", XmlPosition(0, 1, 1))
 
     fun parseLength(text: String, position: XmlPosition): SvgLength {
@@ -36,19 +40,21 @@ internal class SvgValueParser {
 
     fun parseLengthList(text: String, position: XmlPosition): List<SvgLength> {
         reader.reset(text, position)
-        val values = ArrayList<SvgLength>()
+        val values: MutableList<SvgLength> = []
+
         while (true) {
             reader.skipSeparators()
             if (reader.atEnd()) break
             values += reader.readLength()
         }
+
         if (values.isEmpty()) reader.fail("Expected at least one length")
         return values
     }
 
     fun parseNumberList(text: String, position: XmlPosition): List<Double> {
         reader.reset(text, position)
-        val values = ArrayList<Double>()
+        val values: MutableList<Double> = []
         while (true) {
             reader.skipSeparators()
             if (reader.atEnd()) break
@@ -60,13 +66,13 @@ internal class SvgValueParser {
 
     fun parseOffset(text: String, position: XmlPosition): Double {
         val value = parseOpacity(text, position)
-        if (value < 0.0 || value > 1.0) svgFail("Gradient stop offset must be between 0 and 1", position)
+        if (value !in 0.0 .. 1.0) throw SvgParseException("Gradient stop offset must be between 0 and 1", position)
         return value
     }
 
     fun parsePoints(text: String, position: XmlPosition): List<SvgPoint> {
         reader.reset(text, position)
-        val points = ArrayList<SvgPoint>()
+        val points: MutableList<SvgPoint> = []
         while (true) {
             reader.skipSeparators()
             if (reader.atEnd()) break
@@ -85,14 +91,12 @@ internal class SvgValueParser {
         val height = reader.readNumber()
         reader.skipWhitespace()
         if (!reader.atEnd()) reader.fail("viewBox must contain exactly four numbers")
-        if (width <= 0 || height <= 0) svgFail("viewBox width and height must be positive", position)
+        if (width <= 0 || height <= 0) throw SvgParseException("viewBox width and height must be positive", position)
         return SvgViewBox(minX, minY, width, height)
     }
 
     fun requireNonNegative(length: SvgLength, name: String, position: XmlPosition): SvgLength {
-        if (length.value < 0) svgFail("Attribute '$name' must not be negative", position)
+        if (length.value < 0) throw SvgParseException("Attribute '$name' must not be negative", position)
         return length
     }
 }
-
-private val DIGIT_LENGTHS = Array(10) { SvgLength(it.toDouble()) }
