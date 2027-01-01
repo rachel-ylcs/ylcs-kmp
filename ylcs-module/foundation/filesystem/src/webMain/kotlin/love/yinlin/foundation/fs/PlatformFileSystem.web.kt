@@ -1,4 +1,3 @@
-@file:OptIn(ExperimentalWasmJsInterop::class)
 package love.yinlin.foundation.fs
 
 import kotlinx.io.RawSink
@@ -7,12 +6,10 @@ import love.yinlin.exception.catchingError
 import love.yinlin.foundation.PlatformContext
 import love.yinlin.io.WebFileSink
 import love.yinlin.lang.then
-import kotlin.js.*
-
-private fun webPlatformName(): String = js("(typeof navigator !== \"undefined\" && navigator.platform) || \"unknown\"")
+import love.yinlin.web.browser.Browser
 
 actual object PlatformFileSystem {
-    private val isWin32 by lazy { webPlatformName().startsWith("win", true) }
+    private val isWin32 by lazy { Browser.navigator?.platform?.startsWith("win", true) == true }
     actual val PathSeparator: Char = '/'
     actual val LineSeparator: String = if (isWin32) "\r\n" else "\n"
     internal actual fun buildFile(uri: String): File = WebFile.from(uri)

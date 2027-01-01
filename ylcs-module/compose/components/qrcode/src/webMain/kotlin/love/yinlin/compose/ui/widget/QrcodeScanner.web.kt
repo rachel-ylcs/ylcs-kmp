@@ -23,6 +23,9 @@ import love.yinlin.exception.catchingError
 import love.yinlin.exception.catchingNull
 import love.yinlin.exception.cleaning
 import love.yinlin.lang.cast
+import love.yinlin.web.browser.setTorch
+import love.yinlin.web.browser.stopCamera
+import love.yinlin.web.browser.supportsTorch
 import love.yinlin.web.dom.createElement
 import org.w3c.dom.HTMLCanvasElement
 import org.w3c.dom.HTMLDivElement
@@ -72,12 +75,12 @@ private class WebQrcodeScanner : PlatformViewState<HTMLDivElement, (String) -> U
             val video = view.video
             val started = catchingNull { openQrCamera(video) { activePreview === view && !completed }.await().cast }
             if (started != true) {
-                closeQrCamera(video)
+                video.stopCamera()
                 if (activePreview === view && !completed) cameraUnavailable = true
                 return@launch
             }
 
-            torchAvailable = hasQrTorch(video)
+            torchAvailable = video.supportsTorch()
 
             val canvas = createElement<HTMLCanvasElement>()
             while (!completed) {
@@ -97,7 +100,7 @@ private class WebQrcodeScanner : PlatformViewState<HTMLDivElement, (String) -> U
             torchEnabled = false
         }
 
-        closeQrCamera(view.video)
+        view.video.stopCamera()
     }
 
     fun selectPicture(onData: suspend () -> ByteArray?) = withView { view ->
@@ -126,7 +129,7 @@ private class WebQrcodeScanner : PlatformViewState<HTMLDivElement, (String) -> U
         launch(view) {
             val enabled = !torchEnabled
             val result = catchingError {
-                val _ = setQrTorch(view.video, enabled).await()
+                val _ = view.video.setTorch(enabled).await()
             }
             if (result == null && !completed) torchEnabled = enabled
         }
@@ -136,7 +139,7 @@ private class WebQrcodeScanner : PlatformViewState<HTMLDivElement, (String) -> U
         if (completed) return@onView
 
         completed = true
-        closeQrCamera(view.video)
+        view.video.stopCamera()
         torchAvailable = false
         torchEnabled = false
         parameters(result)

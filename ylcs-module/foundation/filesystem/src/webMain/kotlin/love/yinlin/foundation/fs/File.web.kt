@@ -12,39 +12,48 @@ import kotlinx.io.Source
 import kotlinx.io.buffered
 import kotlinx.io.files.FileMetadata
 import love.yinlin.coroutines.Coroutines
-import love.yinlin.lang.asArray
 import love.yinlin.exception.catchingError
-import love.yinlin.lang.then
 import love.yinlin.io.ArrayBufferSource
 import love.yinlin.io.WebFileSink
+import love.yinlin.lang.asArray
+import love.yinlin.lang.then
 import love.yinlin.platform.unsupportedPlatform
-import org.khronos.webgl.ArrayBuffer
+import love.yinlin.web.binary.readArrayBuffer
+import love.yinlin.web.browser.tryMoveTo
+import love.yinlin.web.collectIterator
+import love.yinlin.web.jsDictionary
+import love.yinlin.web.nullOnDomException
+import org.w3c.filesystem.FileSystemDirectoryHandle
+import org.w3c.filesystem.FileSystemFileHandle
+import org.w3c.filesystem.FileSystemWritableFileStream
 import kotlin.js.*
 
-private fun createOption(): JsAny = js("({ create: true })")
-private fun recursiveOption(): JsAny = js("({ recursive: true })")
-private fun writeOption(append: Boolean): JsAny = js("({ keepExistingData: append, mode: 'exclusive' })")
-private fun fileArrayBuffer(file: org.w3c.files.File): Promise<ArrayBuffer> = js("file.arrayBuffer()")
+private fun createOption(): JsAny = jsDictionary { this["create"] = true }
+private fun recursiveOption(): JsAny = jsDictionary { this["recursive"] = true }
+private fun writeOption(append: Boolean): JsAny = jsDictionary {
+    this["keepExistingData"] = append
+    this["mode"] = "exclusive"
+}
 
-suspend fun org.w3c.files.File.openSource(): Source = ArrayBufferSource(fileArrayBuffer(this).await()).buffered()
+suspend fun org.w3c.files.File.openSource(): Source = ArrayBufferSource(readArrayBuffer().await()).buffered()
 
-private suspend fun FileSystemDirectoryHandle.directory(name: String): FileSystemDirectoryHandle? = lookupEntry(getDirectoryHandle(name)).await()
+private suspend fun FileSystemDirectoryHandle.directory(name: String): FileSystemDirectoryHandle? = getDirectoryHandle(name).nullOnDomException("NotFoundError", "TypeMismatchError").await()
 
-private suspend fun FileSystemDirectoryHandle.file(name: String): FileSystemFileHandle? = lookupEntry(getFileHandle(name)).await()
+private suspend fun FileSystemDirectoryHandle.file(name: String): FileSystemFileHandle? = getFileHandle(name).nullOnDomException("NotFoundError", "TypeMismatchError").await()
 
-private suspend fun FileSystemDirectoryHandle.names(): List<String> = awaitEnumIterator<JsString>(keys()).await().asArray.asList()
+private suspend fun FileSystemDirectoryHandle.names(): List<String> = collectIterator<JsString>(keys()).await().asArray.asList()
 
 private suspend fun FileSystemFileHandle.openWritable(append: Boolean = false): FileSystemWritableFileStream {
     val stream = Coroutines.wait {
         createWritable(writeOption(append)).await()
     }
 
-    try {
+    return try {
         currentCoroutineContext().ensureActive()
         if (append) {
             val _ = stream.seek(getFile().await().size.toDouble()).await()
         }
-        return stream
+        stream
     }
     catch (error: Throwable) {
         stream.abortAfter(error)
@@ -105,7 +114,7 @@ internal class WebFile private constructor(private val uri: String, private val 
 
         val handle = parent.file(name)
         if (handle != null) {
-            val snapshot = lookupEntry(handle.getFile()).await() ?: return@io null
+            val snapshot = handle.getFile().nullOnDomException("NotFoundError", "TypeMismatchError").await() ?: return@io null
             FileMetadata(isRegularFile = true, isDirectory = false, size = snapshot.size.toDouble().toLong())
         }
         else if (parent.directory(name) != null) FileMetadata(isRegularFile = false, isDirectory = true)
@@ -118,7 +127,7 @@ internal class WebFile private constructor(private val uri: String, private val 
         require(segments.isNotEmpty()) { "Cannot delete the OPFS root" }
 
         val parent = parentHandle() ?: return@io
-        val _ = ignoreMissingEntry(parent.removeEntry(name)).await()
+        val _ = parent.removeEntry(name).nullOnDomException("NotFoundError").await()
     }
 
     override fun deleteSync(): Unit = unsupportedPlatform()
@@ -150,7 +159,7 @@ internal class WebFile private constructor(private val uri: String, private val 
         val targetName = target.name
 
         if (sourceFile != null) {
-            if (moveOpfsFile(sourceFile, targetParent, targetName).await().toBoolean()) return@io
+            if (sourceFile.tryMoveTo(targetParent, targetName).await().toBoolean()) return@io
             copyFile(sourceFile, targetParent, targetName)
         }
         else {
@@ -168,7 +177,7 @@ internal class WebFile private constructor(private val uri: String, private val 
 
             // 按从叶到根的顺序删除已复制条目，保留移动期间新建的其他条目
             for ([directory, entry] in copiedEntries) {
-                val _ = ignoreMissingEntry(directory.removeEntry(entry)).await()
+                val _ = directory.removeEntry(entry).nullOnDomException("NotFoundError").await()
             }
         }
 
@@ -220,7 +229,7 @@ internal class WebFile private constructor(private val uri: String, private val 
 
     private suspend fun cleanupCopy(parent: FileSystemDirectoryHandle, name: String, error: Throwable) = Coroutines.wait {
         catchingError {
-            ignoreMissingEntry(parent.removeEntry(name, recursiveOption())).await()
+            parent.removeEntry(name, recursiveOption()).nullOnDomException("NotFoundError").await()
         }?.let { error.addSuppressed(it) }
     }
 
@@ -233,7 +242,7 @@ internal class WebFile private constructor(private val uri: String, private val 
 
     override suspend fun rawSource(): RawSource = Coroutines.io {
         val file = snapshot() ?: throw IOException("Not a file: $uri")
-        ArrayBufferSource(fileArrayBuffer(file).await())
+        ArrayBufferSource(file.readArrayBuffer().await())
     }
 
     override fun rawSourceSync(): RawSource = unsupportedPlatform()

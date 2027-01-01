@@ -1,14 +1,16 @@
 @file:OptIn(ExperimentalWasmJsInterop::class)
 package love.yinlin.compose.image.livephoto
 
-import love.yinlin.foundation.fs.File
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asComposeImageBitmap
 import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.delay
 import love.yinlin.coroutines.Coroutines
 import love.yinlin.exception.throwClean
+import love.yinlin.foundation.fs.File
 import love.yinlin.lang.asByteArray
+import love.yinlin.web.binary.binaryBlob
+import love.yinlin.web.browser.Browser
 import love.yinlin.web.dom.createElement
 import org.jetbrains.skia.Bitmap
 import org.jetbrains.skia.ColorAlphaType
@@ -18,28 +20,24 @@ import org.jetbrains.skia.Data
 import org.jetbrains.skia.Image
 import org.jetbrains.skia.ImageInfo
 import org.jetbrains.skia.impl.use
-import org.khronos.webgl.Int8Array
 import org.khronos.webgl.toInt8Array
 import org.w3c.dom.CanvasRenderingContext2D
 import org.w3c.dom.HTMLCanvasElement
 import org.w3c.dom.HTMLVideoElement
 import org.w3c.dom.url.URL
-import org.w3c.files.Blob
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
-
-private fun browserVideoAvailable(): Boolean = js("typeof document !== 'undefined'")
-private fun livePhotoBlob(bytes: Int8Array): Blob = js("new Blob([bytes], {type: 'video/mp4'})")
 
 internal actual val livePhotoPlatform: LivePhotoPlatform = object : LivePhotoPlatform {
     override suspend fun openVideo(bytes: ByteArray, directory: File?, coverSize: IntSize?, sampleSize: (IntSize) -> IntSize): LivePhotoVideo {
-        check(browserVideoAvailable()) { "Live Photo video requires a browser" }
+        check(Browser.document != null) { "Live Photo video requires a browser" }
         val element = createElement<HTMLVideoElement>().apply {
             muted = true
             autoplay = false
             preload = "auto"
             setAttribute("playsinline", "")
         }
-        val url = URL.createObjectURL(livePhotoBlob(bytes.toInt8Array()))
+        val url = URL.createObjectURL(binaryBlob(bytes.toInt8Array(), "video/mp4"))
         return throwClean({
             element.src = url
             element.load()
@@ -55,7 +53,7 @@ private suspend fun HTMLVideoElement.awaitFrame() {
     val ready = Coroutines.timeoutOrNull(3.seconds) {
         while (readyState < 2 || seeking) {
             check(error == null) { "Browser cannot decode the Live Photo clip" }
-            delay(8L)
+            delay(8L.milliseconds)
         }
         true
     }

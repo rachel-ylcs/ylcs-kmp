@@ -1,6 +1,7 @@
 @file:OptIn(ExperimentalWasmJsInterop::class)
 package love.yinlin.foundation.picker
 
+import kotlinx.browser.window
 import kotlinx.coroutines.await
 import kotlinx.io.Buffer
 import kotlinx.io.Sink
@@ -9,35 +10,20 @@ import love.yinlin.coroutines.Coroutines
 import love.yinlin.data.MimeType
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.cleaning
-import love.yinlin.web.dom.createElement
 import love.yinlin.foundation.PlatformContextProvider
-import love.yinlin.foundation.fs.FileSystemFileHandle
 import love.yinlin.foundation.fs.openSource
 import love.yinlin.io.Sources
 import love.yinlin.uri.ImplicitUri
 import love.yinlin.uri.WebFileUri
+import love.yinlin.web.browser.showSaveFilePicker
+import love.yinlin.web.browser.supportsSaveFilePicker
+import love.yinlin.web.dom.EventSubscription
+import love.yinlin.web.dom.createElement
+import love.yinlin.web.dom.on
+import love.yinlin.web.jsDictionary
+import love.yinlin.web.nullOnDomException
 import org.w3c.dom.HTMLInputElement
 import org.w3c.files.File
-import kotlin.js.Promise
-
-
-private fun hasSavePicker(): Boolean = js("typeof window.showSaveFilePicker === 'function'")
-private fun setPickerCancel(input: HTMLInputElement, handler: (() -> Unit)?): Unit = js("{ input.oncancel = handler; }")
-
-private fun showSavePicker(name: String, mime: String, extension: String): Promise<FileSystemFileHandle?> = js("""
-    {
-        const options = { suggestedName: name };
-        if (extension) {
-            const accept = {};
-            accept[mime] = [extension];
-            options.types = [{ accept: accept }];
-        }
-        return window.showSaveFilePicker(options).catch(function (error) {
-            if (error.name === 'AbortError') return null;
-            throw error;
-        });
-    }
-""")
 
 private fun String.fileExtension(): String? = removePrefix("*").takeIf { value ->
     value.startsWith('.') && value.length in 2 .. 16 && value.drop(1).all { it.isLetterOrDigit() || it in "._-+" } && !value.endsWith('.')
@@ -62,9 +48,11 @@ actual class Picker actual constructor(context: PlatformContextProvider) : AutoC
             accept = types
         }
 
+        var cancelSubscription: EventSubscription? = null
         val cleanup = {
             input.onchange = null
-            setPickerCancel(input, null)
+            cancelSubscription?.close()
+            cancelSubscription = null
             if (activeInput === input) {
                 activeInput = null
                 dismissInput = null
@@ -83,7 +71,7 @@ actual class Picker actual constructor(context: PlatformContextProvider) : AutoC
 
         if (activeInput !== input) return@sync
 
-        setPickerCancel(input, dismiss)
+        cancelSubscription = input.on("cancel") { dismiss() }
 
         input.onchange = {
             val files = input.files
@@ -119,9 +107,23 @@ actual class Picker actual constructor(context: PlatformContextProvider) : AutoC
         if (closed) return null
 
         val mime = mimeType.takeIf { '/' in it && '*' !in it } ?: MimeType.BINARY
-        if (!hasSavePicker()) return DownloadUri(filename, mime)
+        if (!window.supportsSaveFilePicker()) return DownloadUri(filename, mime)
 
-        return showSavePicker(filename, mime, filter.fileExtension().orEmpty()).await()?.let(::SaveFileUri)
+        val extension = filter.fileExtension()
+        val options = jsDictionary {
+            this["suggestedName"] = filename
+            if (extension != null) {
+                array("types") {
+                    add(jsDictionary {
+                        dictionary("accept") {
+                            array(mime) { add(extension) }
+                        }
+                    })
+                }
+            }
+        }
+
+        return window.showSaveFilePicker(options).nullOnDomException("AbortError").await()?.let(::SaveFileUri)
     }
 
     actual suspend fun prepareSavePicture(filename: String): Pair<Any, Sink>? = Unit to Buffer()

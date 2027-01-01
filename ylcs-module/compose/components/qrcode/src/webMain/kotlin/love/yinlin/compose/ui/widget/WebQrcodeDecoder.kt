@@ -5,41 +5,26 @@ import kotlinx.coroutines.await
 import love.yinlin.exception.catching
 import love.yinlin.exception.catchingNull
 import love.yinlin.exception.cleaning
-import love.yinlin.lang.cast
+import love.yinlin.web.binary.binaryBlob
+import love.yinlin.web.binary.toImageBitmap
+import love.yinlin.web.browser.createBarcodeDetector
 import love.yinlin.web.dom.createElement
-import org.khronos.webgl.Int8Array
+import love.yinlin.web.member
+import love.yinlin.web.stringOrNull
 import org.khronos.webgl.Uint8ClampedArray
 import org.khronos.webgl.toInt8Array
 import org.w3c.dom.CanvasRenderingContext2D
 import org.w3c.dom.HTMLCanvasElement
 import org.w3c.dom.HTMLVideoElement
-import org.w3c.dom.ImageBitmap
-import kotlin.js.Promise
+import kotlin.js.get
 import kotlin.math.min
 
 @JsModule("jsqr")
 @JsName("default")
 private external fun decodeQrPixels(data: Uint8ClampedArray, width: Int, height: Int): JsAny?
 
-@Suppress("RedundantNullableReturnType")
-private fun decodedQrText(result: JsAny?): String? = js("result == null ? null : result.data")
-
-private fun createQrDetector(): Promise<JsAny?> = js("""
-    Promise.resolve().then(function () {
-        const detector = globalThis.BarcodeDetector;
-        if (!detector) return null;
-        return detector.getSupportedFormats().then(function (formats) {
-            return formats.includes('qr_code') ? new detector({ formats: ['qr_code'] }) : null;
-        });
-    })
-""")
-
-private fun detectQr(detector: JsAny, canvas: HTMLCanvasElement): Promise<JsString?> = js("detector.detect(canvas).then(function (codes) { return codes.length ? codes[0].rawValue : null; })")
-
-private fun loadQrImage(bytes: Int8Array): Promise<ImageBitmap> = js("createImageBitmap(new Blob([bytes]))")
-
 internal class WebQrcodeDecoder {
-    private val nativeDetector by lazy { createQrDetector() }
+    private val nativeDetector by lazy { createBarcodeDetector("qr_code") }
 
     internal suspend fun decodeVideo(canvas: HTMLCanvasElement, video: HTMLVideoElement): String? {
         val width = video.videoWidth
@@ -57,7 +42,7 @@ internal class WebQrcodeDecoder {
     }
 
     internal suspend fun decodeImage(data: ByteArray): String? {
-        val image = loadQrImage(data.toInt8Array()).await()
+        val image = binaryBlob(data.toInt8Array()).toImageBitmap().await()
         val canvas = createElement<HTMLCanvasElement>()
         val context = cleaning({
             val scale = min(1.0, 1600.0 / maxOf(image.width, image.height))
@@ -78,10 +63,10 @@ internal class WebQrcodeDecoder {
     private suspend fun decode(canvas: HTMLCanvasElement, context: CanvasRenderingContext2D): String? {
         val detector = catchingNull { nativeDetector.await() }
         if (detector != null) {
-            catching { return detectQr(detector, canvas).await()?.cast }
+            catching { return detector.detect(canvas).await()[0]?.rawValue }
         }
 
         val pixels = context.getImageData(0.0, 0.0, canvas.width.toDouble(), canvas.height.toDouble())
-        return decodedQrText(decodeQrPixels(pixels.data, pixels.width, pixels.height))
+        return decodeQrPixels(pixels.data, pixels.width, pixels.height)?.member("data")?.stringOrNull()
     }
 }

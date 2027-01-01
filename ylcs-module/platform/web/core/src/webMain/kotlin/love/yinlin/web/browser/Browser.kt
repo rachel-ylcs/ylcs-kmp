@@ -24,6 +24,7 @@ private fun combineSignals(a: AbortSignal, b: AbortSignal): AbortSignal = js("Ab
 object Browser {
     val global: JsAny get() = jsGlobal
     val window: Window? get() = currentWindow()
+    val navigator get() = this["navigator"]?.unsafeCast<Navigator>()
     val document: Document? get() = window?.document
     val indexedDb get() = this["indexedDB"]?.unsafeCast<IndexedDb>()
     val caches get() = this["caches"]?.unsafeCast<CacheStorage>()

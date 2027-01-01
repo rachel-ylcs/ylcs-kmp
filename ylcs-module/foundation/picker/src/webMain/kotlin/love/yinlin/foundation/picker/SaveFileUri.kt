@@ -3,10 +3,10 @@ package love.yinlin.foundation.picker
 import kotlinx.coroutines.await
 import kotlinx.io.Sink
 import kotlinx.io.Source
-import love.yinlin.foundation.fs.FileSystemFileHandle
 import love.yinlin.foundation.fs.openSource
 import love.yinlin.foundation.fs.write
 import love.yinlin.uri.ImplicitUri
+import org.w3c.filesystem.FileSystemFileHandle
 
 @OptIn(ExperimentalWasmJsInterop::class)
 internal class SaveFileUri(private val handle: FileSystemFileHandle) : ImplicitUri {

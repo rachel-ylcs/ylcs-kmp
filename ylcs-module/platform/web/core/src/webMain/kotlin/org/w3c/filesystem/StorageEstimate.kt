@@ -4,4 +4,5 @@ package org.w3c.filesystem
 external interface StorageEstimate : JsAny {
     val usage: Double
     val quota: Double
+    val usageDetails: JsAny?
 }

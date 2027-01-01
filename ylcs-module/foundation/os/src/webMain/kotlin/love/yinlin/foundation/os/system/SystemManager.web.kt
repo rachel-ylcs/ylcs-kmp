@@ -3,43 +3,29 @@ package love.yinlin.foundation.os.system
 
 import kotlinx.coroutines.await
 import love.yinlin.exception.catchingNull
-import kotlin.js.ExperimentalWasmJsInterop
-import kotlin.js.JsAny
-import kotlin.js.Promise
-import kotlin.js.js
+import love.yinlin.lang.jsArrayOf
+import love.yinlin.web.browser.Browser
+import love.yinlin.web.browser.userAgentData
+import love.yinlin.web.hasMethod
+import love.yinlin.web.member
+import love.yinlin.web.stringOrNull
+import org.w3c.dom.Navigator
 
-@Suppress("RedundantNullableReturnType")
-private fun browserPlatform(): String? = js("""
-    (function() {
-        if (typeof navigator === 'undefined') return null;
-        const userAgent = navigator.userAgent || '';
-        const userAgentData = navigator.userAgentData;
-        const clientPlatform = userAgentData ? userAgentData.platform : '';
-        if (clientPlatform) return clientPlatform;
-        if (/Android/i.test(userAgent)) return 'Android';
-        if (/(iPhone|iPad|iPod)/i.test(userAgent)) return 'iOS';
-        if (/CrOS/i.test(userAgent)) return 'Chrome OS';
-        const platform = navigator.platform || '';
-        if (/Win/i.test(platform)) return 'Windows';
-        if (/Mac/i.test(platform)) return 'macOS';
-        if (/Linux/i.test(platform)) return 'Linux';
-        return null;
-    })()
-""")
+private fun Navigator.systemPlatform(): String? {
+    userAgentData?.platform?.takeIf { it.isNotEmpty() }?.let { return it }
+    val agent = userAgent
+    val legacy = platform
 
-private fun browserUserAgent(): String = js("typeof navigator !== 'undefined' ? navigator.userAgent || '' : ''")
-
-@Suppress("RedundantNullableReturnType")
-private fun requestPlatformVersion(): Promise<JsAny>? = js("""
-    typeof navigator !== 'undefined' &&
-    navigator.userAgentData &&
-    typeof navigator.userAgentData.getHighEntropyValues === 'function'
-        ? navigator.userAgentData.getHighEntropyValues(['platformVersion'])
-        : null
-""")
-
-@Suppress("RedundantNullableReturnType")
-private fun readPlatformVersion(values: JsAny): String? = js("values.platformVersion || null")
+    return when {
+        agent.contains("Android", true) -> "Android"
+        ["iPhone", "iPad", "iPod"].any { agent.contains(it, true) } -> "iOS"
+        agent.contains("CrOS", true) -> "Chrome OS"
+        legacy.contains("Win", true) -> "Windows"
+        legacy.contains("Mac", true) -> "macOS"
+        legacy.contains("Linux", true) -> "Linux"
+        else -> null
+    }
+}
 
 actual object SystemManager {
     private fun formatSystemVersion(platform: String, version: String?, userAgent: String): String? = when (platform) {
@@ -72,15 +58,16 @@ actual object SystemManager {
     }
 
     actual suspend fun getSystemVersion(): String? {
-        val platform = browserPlatform() ?: return null
-        val request = requestPlatformVersion() ?: return null
+        val navigator = Browser.navigator ?: return null
+        val platform = navigator.systemPlatform() ?: return null
+        val agentData = navigator.userAgentData?.takeIf { it.hasMethod("getHighEntropyValues") } ?: return null
+        val request = agentData.getHighEntropyValues(jsArrayOf("platformVersion"))
 
         val version = catchingNull {
-            val values = request.await()
-            readPlatformVersion(values)
+            request.await().member("platformVersion")?.stringOrNull()
         }
 
-        return formatSystemVersion(platform, version, browserUserAgent())
+        return formatSystemVersion(platform, version, navigator.userAgent)
     }
 
     actual suspend fun getUserName(): String? = null

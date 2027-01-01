@@ -5,20 +5,11 @@ import kotlinx.io.Buffer
 import kotlinx.io.RawSink
 import kotlinx.io.readByteArray
 import love.yinlin.exception.catchingError
-import love.yinlin.foundation.fs.FileSystemWritableFileStream
+import love.yinlin.web.observeRejection
 import org.khronos.webgl.toInt8Array
+import org.w3c.filesystem.FileSystemWritableFileStream
 import kotlin.js.ExperimentalWasmJsInterop
 import kotlin.js.Promise
-import kotlin.js.js
-
-// RawSink 调用者可能稍后才等待结果。保留原 Promise 的拒绝原因，同时避免未处理的拒绝。
-@OptIn(ExperimentalWasmJsInterop::class)
-private fun observe(promise: Promise<JsAny?>): Promise<JsAny?> = js("""
-    (function(pending) {
-        pending.catch(() => {});
-        return pending;
-    })(promise)
-""")
 
 @OptIn(ExperimentalWasmJsInterop::class)
 class WebFileSink(private val stream: FileSystemWritableFileStream) : RawSink {
@@ -36,7 +27,7 @@ class WebFileSink(private val stream: FileSystemWritableFileStream) : RawSink {
 
         while (remaining > 0) {
             val count = minOf(remaining, 64L * 1024)
-            lastWrite = observe(stream.write(source.readByteArray(count.toInt()).toInt8Array()))
+            lastWrite = stream.write(source.readByteArray(count.toInt()).toInt8Array()).observeRejection()
             remaining -= count
         }
     }
@@ -53,7 +44,7 @@ class WebFileSink(private val stream: FileSystemWritableFileStream) : RawSink {
     }
 
     internal fun commit() {
-        if (closing == null) closing = observe(stream.close())
+        if (closing == null) closing = stream.close().observeRejection()
     }
 
     internal fun abort() {
@@ -61,7 +52,7 @@ class WebFileSink(private val stream: FileSystemWritableFileStream) : RawSink {
 
         closed = true
         lastWrite = null
-        closing = observe(stream.abort())
+        closing = stream.abort().observeRejection()
     }
 
     // 在 [close] 之后等待 OPFS 提交并传播写入失败

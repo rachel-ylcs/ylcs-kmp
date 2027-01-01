@@ -2,33 +2,18 @@
 
 import kotlinx.browser.window
 import love.yinlin.compose.screen.DeepLink
-import love.yinlin.foundation.fs.FileSystemFileHandle
 import love.yinlin.uri.Scheme
 import love.yinlin.uri.Uri
 import love.yinlin.uri.WebFileUri
+import love.yinlin.web.browser.onLaunch
 import org.w3c.dom.url.URL
 import org.w3c.files.File
+import org.w3c.filesystem.FileSystemFileHandle
+import kotlin.js.get
 
 private val protocolScheme = Scheme("web+rachel")
 
 private fun receiveSharedMod(onFile: (File) -> Unit): Unit = js("window.rachelReceiveSharedMod && window.rachelReceiveSharedMod(onFile)")
-
-private fun registerLaunchConsumer(initialUrl: String, onLink: (String) -> Unit, onFile: (FileSystemFileHandle) -> Unit): Unit = js("""
-    {
-        if (!window.launchQueue) return;
-        var firstLaunch = true;
-        window.launchQueue.setConsumer(function (launch) {
-            // The navigation that loaded this document can also appear in launchQueue.
-            var alreadyForwarded = firstLaunch && launch.targetURL === initialUrl;
-            firstLaunch = false;
-            var mod = launch.files.find(function (file) {
-                return file.kind === "file" && file.name.toLowerCase().endsWith(".rachel");
-            });
-            if (mod) onFile(mod);
-            else if (launch.targetURL && !alreadyForwarded) onLink(launch.targetURL);
-        });
-    }
-""")
 
 private fun forwardLink(targetUrl: String) {
     val url = URL(targetUrl)
@@ -42,8 +27,19 @@ private fun forwardLink(targetUrl: String) {
 internal fun listenForWebLaunches() {
     val initialUrl = window.location.href
     forwardLink(initialUrl)
-    registerLaunchConsumer(initialUrl, ::forwardLink) { handle ->
-        DeepLink.navigate(WebFileUri.registerLaunch(handle))
+    var firstLaunch = true
+    window.onLaunch { launch ->
+        // 浏览器可能把加载当前文档的导航也加入 LaunchQueue。
+        val target = launch.targetURL
+        val alreadyForwarded = firstLaunch && target == initialUrl
+        firstLaunch = false
+
+        val files = launch.files
+        val mod = (0 ..< files.length).firstNotNullOfOrNull { index ->
+            files[index]?.takeIf { it.kind == "file" && it.name.endsWith(".rachel", ignoreCase = true) }
+        }
+        if (mod != null) DeepLink.navigate(WebFileUri.registerLaunch(mod.unsafeCast<FileSystemFileHandle>()))
+        else if (!target.isNullOrEmpty() && !alreadyForwarded) forwardLink(target)
     }
     receiveSharedMod { file -> DeepLink.navigate(WebFileUri.registerLaunch(file)) }
 }

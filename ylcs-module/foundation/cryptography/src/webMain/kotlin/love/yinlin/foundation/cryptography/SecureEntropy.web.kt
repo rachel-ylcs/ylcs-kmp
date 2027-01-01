@@ -1,11 +1,9 @@
 package love.yinlin.foundation.cryptography
 
+import love.yinlin.web.browser.fillRandomValues
 import org.khronos.webgl.Int8Array
 import org.khronos.webgl.toByteArray
 
-@OptIn(ExperimentalWasmJsInterop::class)
-private fun webCryptoRandomValues(size: Int): Int8Array = js("globalThis.crypto.getRandomValues(new Int8Array(size))")
-
 actual object SecureEntropy {
-    actual fun bytes(size: Int): ByteArray = webCryptoRandomValues(size).toByteArray()
+    actual fun bytes(size: Int): ByteArray = fillRandomValues(Int8Array(size)).toByteArray()
 }

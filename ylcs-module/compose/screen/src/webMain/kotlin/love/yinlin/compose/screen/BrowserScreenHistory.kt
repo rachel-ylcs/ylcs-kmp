@@ -4,7 +4,8 @@ package love.yinlin.compose.screen
 import kotlinx.browser.window
 import love.yinlin.exception.catching
 import love.yinlin.exception.cleaning
-import org.w3c.dom.events.EventListener
+import love.yinlin.web.dom.EventSubscription
+import love.yinlin.web.dom.on
 
 @Suppress("RedundantNullableReturnType")
 private fun currentHistoryMark(): String? = js("window.history.state && window.history.state.rachelScreenNavigation || null")
@@ -17,8 +18,6 @@ private fun writeHistoryMark(mark: String, push: Boolean): Unit = js("""
     }
 """)
 
-private fun browserPopListener(callback: () -> Unit): EventListener = js("({ handleEvent: function () { callback(); } })")
-
 @PublishedApi
 internal class BrowserScreenHistory(private val manager: ScreenManager) {
     private val id = currentHistoryMark()?.substringBeforeLast(':') ?: ScreenID().toString()
@@ -26,17 +25,18 @@ internal class BrowserScreenHistory(private val manager: ScreenManager) {
     private val entry = "$id:back"
     private var mark = currentHistoryMark()
     private var returningToAnchor = false
-    private val listener = browserPopListener(::onHistoryChanged)
+    private var subscription: EventSubscription? = null
 
     private val canPop: Boolean get() = !manager.isClosed && manager.backStack.size > 1
 
     fun attach() {
-        window.addEventListener("popstate", listener)
+        if (subscription == null) subscription = window.on("popstate") { onHistoryChanged() }
         synchronize()
     }
 
     fun detach() {
-        window.removeEventListener("popstate", listener)
+        subscription?.close()
+        subscription = null
         if (currentHistoryMark() == entry && !returningToAnchor) window.history.back()
     }
 

@@ -4,29 +4,17 @@ package love.yinlin.media
 import kotlinx.coroutines.await
 import love.yinlin.exception.catching
 import love.yinlin.foundation.fs.File
+import love.yinlin.web.browser.createAudioContext
+import love.yinlin.web.browser.playBuffer
+import love.yinlin.web.observeRejection
 import org.khronos.webgl.ArrayBuffer
 import org.khronos.webgl.toInt8Array
-import kotlin.js.Promise
-
-private fun newAudioContext(): JsAny = js("new (window.AudioContext || window.webkitAudioContext)()")
-private fun decodeAudioData(context: JsAny, buffer: ArrayBuffer): Promise<JsAny> = js("context.decodeAudioData(buffer)")
-private fun playAudioBuffer(context: JsAny, audioBuffer: JsAny): Promise<JsAny?> = js("""
-    context.resume().then(function () {
-        if (context.state !== 'running') return null;
-        const source = context.createBufferSource();
-        source.buffer = audioBuffer;
-        source.connect(context.destination);
-        source.onended = function () { source.disconnect(); };
-        source.start();
-        return null;
-    })
-""")
-
-private fun closeAudioContext(context: JsAny): Promise<JsAny?> = js("context.close()")
+import org.w3c.audio.AudioBuffer
+import org.w3c.audio.AudioContext
 
 actual class SoundPlayer {
-    private var caches: List<JsAny> = []
-    private var context: JsAny? = null
+    private var caches: List<AudioBuffer> = []
+    private var context: AudioContext? = null
     private var revision = 0L
     private var released = false
 
@@ -35,13 +23,13 @@ actual class SoundPlayer {
 
         val request = ++revision
         catching {
-            val decoded = ArrayList<JsAny>(count)
+            val decoded = ArrayList<AudioBuffer>(count)
             if (count > 0) {
-                val active = context ?: newAudioContext().also { context = it }
+                val active = context ?: createAudioContext().also { context = it }
                 for (index in 0 ..< count) {
                     val bytes = read(index)
                     if (request != revision) return@catching
-                    decoded += decodeAudioData(active, bytes).await()
+                    decoded += active.decodeAudioData(bytes).await()
                     if (request != revision) return@catching
                 }
             }
@@ -56,7 +44,7 @@ actual class SoundPlayer {
     actual fun play(index: Int) {
         val active = context ?: return
         val buffer = caches.getOrNull(index) ?: return
-        val _ = playAudioBuffer(active, buffer).catch { null }
+        val _ = active.playBuffer(buffer).observeRejection()
     }
 
     actual fun release() {
@@ -65,6 +53,6 @@ actual class SoundPlayer {
         caches = []
         val active = context ?: return
         context = null
-        val _ = closeAudioContext(active).catch { null }
+        val _ = active.close().observeRejection()
     }
 }

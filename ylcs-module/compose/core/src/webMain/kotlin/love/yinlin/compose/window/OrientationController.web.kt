@@ -11,11 +11,9 @@ import kotlinx.coroutines.launch
 import love.yinlin.exception.catching
 import love.yinlin.exception.cleaning
 import love.yinlin.foundation.PlatformContextProvider
+import love.yinlin.web.dom.EventSubscription
+import love.yinlin.web.dom.on
 import org.w3c.dom.Element
-import org.w3c.dom.events.Event
-import org.w3c.dom.events.EventListener
-
-private fun fullscreenListener(callback: (Event) -> Unit): EventListener = js("({ handleEvent: callback })")
 
 @Stable
 actual class OrientationController {
@@ -23,7 +21,7 @@ actual class OrientationController {
     private var ownedFullscreen: Element? = null
     private var changing = false
     private var restorePending = false
-    private val onFullscreenChange = fullscreenListener { updateFullscreen() }
+    private var fullscreenSubscription: EventSubscription? = null
 
     actual fun getOrientation(context: PlatformContextProvider): Orientation = if (document.fullscreenElement != null) Orientation.Horizontal else Orientation.Vertical
 
@@ -42,7 +40,7 @@ actual class OrientationController {
                 root.requestFullscreen().await()
                 if (document.fullscreenElement === root) {
                     ownedFullscreen = root
-                    document.addEventListener("fullscreenchange", onFullscreenChange)
+                    fullscreenSubscription = document.on("fullscreenchange") { updateFullscreen() }
                 }
             }
         }
@@ -92,6 +90,7 @@ actual class OrientationController {
         if (document.fullscreenElement === fullscreen) return
 
         ownedFullscreen = null
-        document.removeEventListener("fullscreenchange", onFullscreenChange)
+        fullscreenSubscription?.close()
+        fullscreenSubscription = null
     }
 }

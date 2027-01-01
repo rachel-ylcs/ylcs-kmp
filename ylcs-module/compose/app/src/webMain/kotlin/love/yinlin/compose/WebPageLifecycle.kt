@@ -1,12 +1,9 @@
-@file:OptIn(ExperimentalWasmJsInterop::class)
 package love.yinlin.compose
 
+import love.yinlin.web.dom.EventSubscription
+import love.yinlin.web.dom.on
 import org.w3c.dom.PageTransitionEvent
-import org.w3c.dom.events.Event
-import org.w3c.dom.events.EventListener
 import org.w3c.dom.events.EventTarget
-
-private fun listener(callback: (Event) -> Unit): EventListener = js("({ handleEvent: callback })")
 
 internal class WebPageLifecycle(
     private val target: EventTarget,
@@ -15,22 +12,26 @@ internal class WebPageLifecycle(
 ) {
     private var ready = false
     private var closed = false
-    private val loadListener = listener { start() }
-    private val pageHideListener = listener { event ->
-        if (event is PageTransitionEvent && !event.persisted) close()
-    }
+    private var loadSubscription: EventSubscription? = null
+    private var pageHideSubscription: EventSubscription? = null
 
     fun bind(alreadyLoaded: Boolean) {
-        target.addEventListener("pagehide", pageHideListener)
+        if (closed) return
+        if (pageHideSubscription == null) {
+            pageHideSubscription = target.on("pagehide") { event ->
+                if (event is PageTransitionEvent && !event.persisted) close()
+            }
+        }
         if (alreadyLoaded) start()
-        else target.addEventListener("load", loadListener)
+        else if (!ready && loadSubscription == null) loadSubscription = target.on("load") { start() }
     }
 
     private fun start() {
         if (ready || closed) return
 
         ready = true
-        target.removeEventListener("load", loadListener)
+        loadSubscription?.close()
+        loadSubscription = null
         onReady()
     }
 
@@ -38,8 +39,10 @@ internal class WebPageLifecycle(
         if (closed) return
 
         closed = true
-        target.removeEventListener("load", loadListener)
-        target.removeEventListener("pagehide", pageHideListener)
+        loadSubscription?.close()
+        loadSubscription = null
+        pageHideSubscription?.close()
+        pageHideSubscription = null
         onClose()
     }
 }

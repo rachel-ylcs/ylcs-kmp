@@ -10,18 +10,15 @@ import kotlinx.io.Sink
 import kotlinx.io.Source
 import kotlinx.io.readByteArray
 import love.yinlin.exception.cleaning
-import love.yinlin.web.dom.createElement
 import love.yinlin.uri.ImplicitUri
-import org.khronos.webgl.Int8Array
+import love.yinlin.web.binary.binaryBlob
+import love.yinlin.web.dom.createElement
 import org.khronos.webgl.toInt8Array
 import org.w3c.dom.HTMLAnchorElement
 import org.w3c.dom.url.URL
-import org.w3c.files.Blob
-
-private fun downloadBlob(bytes: Int8Array, mime: String): Blob = js("new Blob([bytes], { type: mime })")
 
 internal fun download(filename: String, mime: String, buffer: Buffer) {
-    val blob = downloadBlob(buffer.readByteArray().toInt8Array(), mime)
+    val blob = binaryBlob(buffer.readByteArray().toInt8Array(), mime)
     val url = URL.createObjectURL(blob)
 
     cleaning({

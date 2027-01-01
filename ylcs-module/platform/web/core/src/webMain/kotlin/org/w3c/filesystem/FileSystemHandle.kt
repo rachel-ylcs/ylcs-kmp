@@ -7,4 +7,5 @@ external interface FileSystemHandle : JsAny {
     val name: String
     val kind: String
     fun isSameEntry(other: FileSystemHandle): Promise<JsBoolean>
+    fun remove(options: JsAny = definedExternally): Promise<JsAny?>
 }

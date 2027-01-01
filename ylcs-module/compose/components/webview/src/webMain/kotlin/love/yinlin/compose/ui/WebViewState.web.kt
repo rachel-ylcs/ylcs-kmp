@@ -10,11 +10,19 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.await
 import kotlinx.coroutines.job
 import love.yinlin.compose.graphics.decode
-import love.yinlin.lang.asByteArray
 import love.yinlin.exception.catching
 import love.yinlin.exception.catchingError
 import love.yinlin.exception.catchingNull
+import love.yinlin.lang.asByteArray
+import love.yinlin.web.browser.Browser
+import love.yinlin.web.browser.navigationResponseStatus
+import love.yinlin.web.browser.navigationStaysInDocument
+import love.yinlin.web.browser.webNavigation
+import love.yinlin.web.call
 import love.yinlin.web.dom.createElement
+import love.yinlin.web.dom.observeSubtree
+import love.yinlin.web.dom.on
+import love.yinlin.web.observeRejection
 import org.w3c.dom.Document
 import org.w3c.dom.HTMLIFrameElement
 import org.w3c.dom.MutationObserver
@@ -58,7 +66,7 @@ actual class WebViewState actual constructor(initUrl: String) : PlatformViewStat
         val child = observedDocument ?: return@withView
         if (!parameters.config.enableJavaScript || view.contentDocument !== child) return@withView
         val frame = view.contentWindow ?: return@withView
-        catchingError { frameEvaluate(frame, script) }?.let { failure ->
+        catchingError { frame.call("eval") { add(script) } }?.let { failure ->
             stateError = WebViewError(0L, failure.message ?: "JavaScript evaluation failed")
         }
     }
@@ -128,46 +136,44 @@ actual class WebViewState actual constructor(initUrl: String) : PlatformViewStat
         observedDocument = child
         observeDocument(view, child, frame)
         refresh(view, child, frame)
-        val status = catchingNull { frameResponseStatus(frame) } ?: 0
+        val status = catchingNull { frame.navigationResponseStatus } ?: 0
         if (status in 400 .. 599) stateError = WebViewError(status.toLong(), "HTTP $status")
     }
 
     private fun observeDocument(view: HTMLIFrameElement, child: Document, frame: Window) {
-        val refreshListener = webFrameListener {
-            onView(view) { refresh(it, child, frame) }
-        }
-        val navigateListener = webFrameNavigateListener {
-            onView(view) {
-                if (it.contentDocument === child) {
-                    stateLoadingState = WebViewLoadingState.Loading(0f)
-                    stateError = null
+        val onRefresh = { onView(view) { refresh(it, child, frame) } }
+        val hashChange = frame.on("hashchange") { onRefresh() }
+        val popState = frame.on("popstate") { onRefresh() }
+        val navigation = frame.webNavigation
+        val entryChange = navigation?.on("currententrychange") { onRefresh() }
+        val navigate = navigation?.on("navigate") { event ->
+            if (!event.navigationStaysInDocument) {
+                onView(view) {
+                    if (it.contentDocument === child) {
+                        stateLoadingState = WebViewLoadingState.Loading(0f)
+                        stateError = null
+                    }
                 }
             }
         }
-        val failureListener = webFrameListener {
+        val navigationError = navigation?.on("navigateerror") {
             onView(view) {
                 if (it.contentDocument === child) stateLoadingState = WebViewLoadingState.Finished
             }
         }
-        val navigation = frameNavigation(frame)
-        frame.addEventListener("hashchange", refreshListener)
-        frame.addEventListener("popstate", refreshListener)
-        navigation?.addEventListener("currententrychange", refreshListener)
-        navigation?.addEventListener("navigate", navigateListener)
-        navigation?.addEventListener("navigateerror", failureListener)
-        val observer = MutationObserver { _, _ -> onView(view) { refresh(it, child, frame) } }
-        child.head?.let { observeFrameHead(observer, it) }
+        val observer = MutationObserver { _, _ -> onRefresh() }
+        child.head?.let(observer::observeSubtree)
 
         unregisterDocument = {
             observer.disconnect()
-            navigation?.removeEventListener("currententrychange", refreshListener)
-            navigation?.removeEventListener("navigate", navigateListener)
-            navigation?.removeEventListener("navigateerror", failureListener)
+            entryChange?.close()
+            navigate?.close()
+            navigationError?.close()
             // WindowProxy 可能已经指向跨源页面。
             catching {
                 if (frame.document === child) {
-                    frame.removeEventListener("hashchange", refreshListener)
-                    frame.removeEventListener("popstate", refreshListener)
+                    hashChange.close()
+                    popState.close()
                 }
             }
         }
@@ -177,9 +183,9 @@ actual class WebViewState actual constructor(initUrl: String) : PlatformViewStat
         if (observedDocument !== child || view.contentDocument !== child) return
         if (child.URL != "about:blank" || currentUrl.isNotBlank()) currentUrl = child.URL
         stateTitle = child.title
-        val navigation = frameNavigation(frame)
-        stateCanGoBack = navigation != null && frameCanTraverse(navigation, back = true)
-        stateCanGoForward = navigation != null && frameCanTraverse(navigation, back = false)
+        val navigation = frame.webNavigation
+        stateCanGoBack = navigation?.canGoBack == true
+        stateCanGoForward = navigation?.canGoForward == true
         refreshFavicon(view, child)
     }
 
@@ -196,7 +202,7 @@ actual class WebViewState actual constructor(initUrl: String) : PlatformViewStat
             if (observedDocument !== child || faviconUrl != url) return@launch
             faviconJob = coroutineContext.job
             val image = catchingNull {
-                val response = fetchFrameIcon(url).await()
+                val response = Browser.fetch(url) { mode = "same-origin" }
                 if (!response.ok) return@catchingNull null
                 val limit = 256 * 1024
                 val length = response.headers.get("Content-Length")?.toIntOrNull()
@@ -213,11 +219,15 @@ actual class WebViewState actual constructor(initUrl: String) : PlatformViewStat
         val child = observedDocument ?: return@withView
         if (view.contentDocument !== child) return@withView
         val frame = view.contentWindow ?: return@withView
-        val navigation = frameNavigation(frame) ?: return@withView
-        if (!frameCanTraverse(navigation, back)) return@withView
+        val navigation = frame.webNavigation ?: return@withView
+        if (back && !navigation.canGoBack || !back && !navigation.canGoForward) return@withView
         launch(view) {
             if (view.contentDocument !== child) return@launch
-            catchingError { frameTraverse(navigation, back).await() }?.let { failure ->
+            catchingError {
+                val traversal = if (back) navigation.back() else navigation.forward()
+                val _ = traversal.committed.observeRejection()
+                traversal.finished.await()
+            }?.let { failure ->
                 if (view.contentDocument === child) {
                     stateError = WebViewError(0L, failure.message ?: "Navigation failed")
                     stateLoadingState = WebViewLoadingState.Finished

@@ -10,8 +10,6 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.io.Buffer
 import kotlinx.io.IOException
 import kotlinx.io.writeString
-import love.yinlin.foundation.fs.File
-import love.yinlin.foundation.fs.FileTest
 import love.yinlin.io.WebFileSink
 import love.yinlin.platform.UnsupportedPlatformException
 import kotlin.test.*
@@ -32,6 +30,32 @@ class TestOPFS {
             nested.mkdir()
             assertTrue(File(directory, "a", "图像").isDirectory())
             assertFailsWith<IllegalArgumentException> { File("/../outside") }
+        }
+    }
+
+    @Test
+    fun listsAndMovesEmptyDirectories() = runTest {
+        fileTest.withFileTestDirectory { directory ->
+            val empty = File(directory, "empty")
+            empty.mkdir()
+            assertTrue(empty.list().isEmpty())
+
+            val tree = File(directory, "tree")
+            File(tree, "empty-child").mkdir()
+            val moved = File(directory, "moved")
+            tree.move(moved)
+
+            assertNull(tree.metadata())
+            assertEquals(["empty-child"], moved.list().map { it.name })
+            val child = File(moved, "empty-child")
+            assertTrue(child.isDirectory())
+            assertTrue(child.list().isEmpty())
+
+            val renamed = File(directory, "renamed")
+            empty.move(renamed)
+            assertNull(empty.metadata())
+            assertTrue(renamed.isDirectory())
+            assertTrue(renamed.list().isEmpty())
         }
     }
 

@@ -4,34 +4,27 @@ package love.yinlin.foundation.exception
 import kotlinx.browser.window
 import love.yinlin.annotation.CompatibleRachelApi
 import love.yinlin.compatible.ThrowableCompatible
+import love.yinlin.exception.catchingDefault
+import love.yinlin.exception.catchingNull
+import love.yinlin.web.call
+import love.yinlin.web.dom.on
+import love.yinlin.web.jsGlobal
+import love.yinlin.web.member
+import love.yinlin.web.stringOrNull
 import org.w3c.dom.ErrorEvent
 import org.w3c.dom.PromiseRejectionEvent
-import org.w3c.dom.events.Event
-import org.w3c.dom.events.EventListener
 import org.w3c.dom.events.EventTarget
 
-private fun listener(callback: (Event) -> Unit): EventListener = js("({ handleEvent: callback })")
-private fun reasonToString(reason: JsAny?): String = js("""
-    (function() {
-        try { return String(reason); }
-        catch (error) { return 'Unknown rejection reason'; }
-    })()
-""")
-@Suppress("RedundantNullableReturnType")
-private fun reasonStack(reason: JsAny?): String? = js("""
-    (function() {
-        try {
-            const stack = reason == null ? null : reason.stack;
-            return typeof stack === 'string' ? stack : null;
-        }
-        catch (error) { return null; }
-    })()
-""")
+private fun reasonToString(reason: JsAny?): String = catchingDefault("Unknown rejection reason") {
+    jsGlobal.call("String") { add(reason) }?.stringOrNull() ?: "Unknown rejection reason"
+}
+
+private fun reasonStack(reason: JsAny?): String? = catchingNull { reason?.member("stack")?.stringOrNull() }
 
 internal actual fun setupPlatformExceptionHandler(crashKey: String, handler: ExceptionHandler): AutoCloseable = window.observeBrowserExceptions(crashKey, handler)
 
 internal fun EventTarget.observeBrowserExceptions(crashKey: String, handler: ExceptionHandler): AutoCloseable {
-    val errorListener = listener { event ->
+    val errorSubscription = on("error") { event ->
         if (event is ErrorEvent) {
             val cause = event.error
             val error = ThrowableCompatible(cause).build() ?: Throwable(event.message)
@@ -40,7 +33,7 @@ internal fun EventTarget.observeBrowserExceptions(crashKey: String, handler: Exc
         }
     }
 
-    val rejectionListener = listener { event ->
+    val rejectionSubscription = on("unhandledrejection") { event ->
         if (event is PromiseRejectionEvent) {
             val reason = event.reason
             val message = "Unhandled promise rejection: ${reasonToString(reason)}"
@@ -50,11 +43,8 @@ internal fun EventTarget.observeBrowserExceptions(crashKey: String, handler: Exc
         }
     }
 
-    addEventListener("error", errorListener)
-    addEventListener("unhandledrejection", rejectionListener)
-
     return AutoCloseable {
-        removeEventListener("error", errorListener)
-        removeEventListener("unhandledrejection", rejectionListener)
+        errorSubscription.close()
+        rejectionSubscription.close()
     }
 }

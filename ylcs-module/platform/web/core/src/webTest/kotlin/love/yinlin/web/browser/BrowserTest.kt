@@ -4,9 +4,13 @@ package love.yinlin.web.browser
 import kotlinx.browser.document
 import kotlinx.coroutines.await
 import kotlinx.coroutines.test.runTest
+import love.yinlin.lang.asByteArray
+import love.yinlin.web.binary.binaryBlob
+import love.yinlin.web.binary.readArrayBuffer
+import love.yinlin.web.dom.on
+import org.khronos.webgl.toInt8Array
 import org.w3c.dom.AbortController
 import org.w3c.dom.events.Event
-import love.yinlin.web.dom.on
 import org.w3c.dom.url.URL
 import kotlin.js.*
 import kotlin.test.*
@@ -49,6 +53,20 @@ class BrowserTest {
         assertTrue(response.bodyUsed)
         val second = Browser.fetch("data:text/plain,second")
         assertEquals("second", second.text().await().toString())
+    }
+
+    @Test
+    fun unavailableBarcodeFormatReturnsNull() = runTest {
+        assertNull(createBarcodeDetector("rachel-unsupported-format").await())
+    }
+
+    @Test
+    fun createsAndReadsBinaryBlob() = runTest {
+        val bytes: ByteArray = [0, 1, -1]
+        val blob = binaryBlob(bytes.toInt8Array(), "application/octet-stream")
+
+        assertEquals("application/octet-stream", blob.type)
+        assertContentEquals(bytes, blob.readArrayBuffer().await().asByteArray)
     }
 
     @Test

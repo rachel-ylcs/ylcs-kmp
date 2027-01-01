@@ -7,4 +7,5 @@ external interface StorageManager : JsAny {
     fun estimate(): Promise<StorageEstimate>
     fun persist(): Promise<JsBoolean>
     fun persisted(): Promise<JsBoolean>
+    fun getDirectory(): Promise<FileSystemDirectoryHandle>
 }
