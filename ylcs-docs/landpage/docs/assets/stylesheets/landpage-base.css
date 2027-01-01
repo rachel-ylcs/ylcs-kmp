@@ -15,11 +15,15 @@ body.yl-body {
     margin: 0;
     background: #05070d;
     color: #f4eee4;
-    font-family: "Manrope", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-family: var(--yl-serif);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     -webkit-tap-highlight-color: transparent;
+}
+
+.yl-body button {
+    font-family: inherit;
 }
 
 .yl-app,
@@ -33,8 +37,6 @@ body.yl-body {
     --yl-gold-soft: #f2d8ae;
     --yl-cyan: #8fe4e6;
     --yl-line: rgba(244, 238, 228, .14);
-    --yl-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
-    --yl-sans: "Manrope", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     --yl-ease: cubic-bezier(.22, .7, .25, 1);
     --yl-gutter: clamp(24px, 7vw, 116px);
 }
@@ -42,9 +44,15 @@ body.yl-body {
 .yl-app {
     --yl-foot-h: 92px;
     --yl-foot-reserve: max(var(--yl-foot-h), var(--yl-foot-real, 0px));
-    --yl-accent: #8fd6e0;
-    --yl-accent-2: rgba(143, 214, 224, .14);
-    --yl-accent-3: rgba(143, 214, 224, .42);
+    --yl-bixi-accent: #a9d8ea;
+    --yl-liuli-accent: #e5b0ef;
+    --yl-chunye-accent: #ffb2cb;
+    --yl-fuying-accent: #acd28b;
+    --yl-wutixue-accent: #ffb278;
+    --yl-bulaomeng-accent: #ffe18b;
+    --yl-accent: var(--yl-bixi-accent);
+    --yl-accent-2: color-mix(in srgb, var(--yl-accent) 16%, transparent);
+    --yl-accent-3: color-mix(in srgb, var(--yl-accent) 45%, transparent);
     position: relative;
     width: 100%;
     height: 100vh;
@@ -53,10 +61,15 @@ body.yl-body {
     isolation: isolate;
     background: #05070d;
     color: var(--yl-ink);
-    font-family: var(--yl-sans);
     -webkit-user-select: none;
     user-select: none;
 }
+
+.yl-app[data-world="liuli"] { --yl-accent: var(--yl-liuli-accent); }
+.yl-app[data-world="chunye"] { --yl-accent: var(--yl-chunye-accent); }
+.yl-app[data-world="fuying"] { --yl-accent: var(--yl-fuying-accent); }
+.yl-app[data-world="wutixue"] { --yl-accent: var(--yl-wutixue-accent); }
+.yl-app[data-world="bulaomeng"] { --yl-accent: var(--yl-bulaomeng-accent); }
 
 .yl-app *,
 .yl-dialog *,
@@ -191,6 +204,9 @@ body.yl-body {
     width: 38px;
     height: 38px;
     flex: none;
+}
+
+.yl-top--page .yl-brand__mark {
     overflow: hidden;
     border-radius: 50%;
     border: 1px solid rgba(242, 216, 174, .34);
@@ -291,7 +307,7 @@ body.yl-body {
 .yl-foot__group h2 {
     margin: 0;
     color: rgba(232, 191, 134, .74);
-    font-family: var(--yl-sans);
+    font-family: var(--yl-serif);
     font-size: 9.5px;
     font-weight: 700;
     letter-spacing: .18em;
@@ -365,7 +381,7 @@ body.yl-body {
         forced-color-adjust: auto;
     }
 
-    .yl-brand__mark {
+    .yl-top--page .yl-brand__mark {
         border: 1px solid CanvasText;
     }
 }

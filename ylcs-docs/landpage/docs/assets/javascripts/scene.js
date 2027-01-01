@@ -1,4 +1,5 @@
 import * as THREE from './three.module.min.js';
+import { createRhythmPreview } from './rhythm-canvas.js';
 import { createWorlds } from './worlds/index.js';
 
 export function startScene(app) {
@@ -161,56 +162,38 @@ export function startScene(app) {
 
     const worlds = [
         {
-            id: 'bixi', name: '碧溪水', index: '00', accent: '#a9d8ea',
-            accentSoft: 'rgba(169,216,234,.16)', accentLine: 'rgba(169,216,234,.45)',
-            title: '碧溪水', titleLen: 3, weather: 'snow',
-            line: '晚安，好梦。', note: '名姓化入碧溪水 · 留与春风辨认',
-            showActions: true,
+            id: 'bixi', name: '碧溪水', index: '01',
+            album: '粼粼', weather: 'snow',
             focus: [0, 1.95, 0],
             extra: extras[0]
         },
         {
-            id: 'liuli', name: '琉璃', index: '01', accent: '#f0b6dc',
-            accentSoft: 'rgba(240,182,220,.16)', accentLine: 'rgba(240,182,220,.45)',
-            title: '琉璃', titleLen: 2, weather: 'feather',
-            line: '月亮坠入剔透的寂静的琉璃。', note: '词 商连 · 曲 银临 · 《琉璃》2020',
-            showActions: false,
+            id: 'liuli', name: '琉璃', index: '02',
+            album: '琉璃', weather: 'feather',
             focus: [0, 1.95, 0],
             extra: extras[1]
         },
         {
-            id: 'chunye', name: '你奔向春野', index: '02', accent: '#f7a9c2',
-            accentSoft: 'rgba(247,169,194,.16)', accentLine: 'rgba(247,169,194,.45)',
-            title: '你奔向春野', titleLen: 5, weather: 'petal',
-            line: '最盛大破茧，是与自己告别。', note: '词 商连 · 曲 银临 · 《山色有无中》2024',
-            showActions: false,
+            id: 'chunye', name: '你奔向春野', index: '03',
+            album: '山色有无中', weather: 'petal',
             focus: [0, 1.95, 0],
             extra: extras[2]
         },
         {
-            id: 'fuying', name: '腐草为萤', index: '03', accent: '#ffb454',
-            accentSoft: 'rgba(255,180,84,.16)', accentLine: 'rgba(255,180,84,.46)',
-            title: '腐草为萤', titleLen: 4, weather: 'firefly',
-            line: '季夏三月，腐草为萤。', note: '词 择荇 · 曲 银临/灰原穷 · 《腐草为萤》2013',
-            showActions: false,
+            id: 'fuying', name: '腐草为萤', index: '04',
+            album: '腐草为萤', weather: 'firefly',
             focus: [0, 1.95, 0],
             extra: extras[3]
         },
         {
-            id: 'wutixue', name: '无题雪', index: '04', accent: '#ebaebc',
-            accentSoft: 'rgba(235,174,188,.16)', accentLine: 'rgba(235,174,188,.46)',
-            title: '无题雪', titleLen: 3, weather: 'snow',
-            line: '风雪连山，伞下有故人。', note: '词 慕清明 · 曲 银临 · 《风花雪月》2019',
-            showActions: false,
+            id: 'wutixue', name: '无题雪', index: '05',
+            album: '风花雪月', weather: 'snow',
             focus: [0, 1.95, 0],
             extra: extras[4]
         },
         {
-            id: 'bulaomeng', name: '不老梦', index: '05', accent: '#f0c56a',
-            accentSoft: 'rgba(240,197,106,.16)', accentLine: 'rgba(240,197,106,.46)',
-            title: '不老梦', titleLen: 3, weather: 'gold',
-            line: '灯河入梦，此愿不老。', note: '词 慕清明 · 曲 银临 · 《蚍蜉渡海》2017',
-            showActions: false,
+            id: 'bulaomeng', name: '不老梦', index: '06',
+            album: '蚍蜉渡海', weather: 'gold',
             focus: [0, 1.95, 0],
             extra: extras[5]
         }
@@ -326,16 +309,12 @@ export function startScene(app) {
     const mainEl = document.getElementById('yl-main');
     const kickerEl = document.getElementById('yl-kicker');
     const titleEl = document.getElementById('yl-title');
-    const captionEl = document.getElementById('yl-caption');
-    const lineEl = document.getElementById('yl-caption-line');
-    const noteEl = document.getElementById('yl-caption-note');
-    const actionsEl = document.getElementById('yl-actions');
+    const chapterContent = Array.from(mainEl?.querySelectorAll('[data-chapter]') || []);
+    const rhythmPreview = createRhythmPreview(mainEl?.querySelector('.yl-rhythm-illustration__canvas'));
     const leavesEl = document.querySelector('.yl-leaves');
     const kickerNumEl = kickerEl?.querySelector('b') || null;
-    const kickerNameEl = kickerEl?.querySelector('em') || null;
+    const kickerAlbumEl = kickerEl?.querySelector('em') || null;
     const navButtons = Array.from(document.querySelectorAll('.yl-chapter'));
-
-    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
     let activeWorld = 0;
     let pendingWorld = -1;
@@ -373,24 +352,17 @@ export function startScene(app) {
 
     function updateCopy(world, index, entering) {
         if (kickerNumEl) kickerNumEl.textContent = world.index;
-        if (kickerNameEl) kickerNameEl.textContent = world.name;
-        if (titleEl) titleEl.innerHTML = `${escapeHtml(world.title)}<span class="yl-title__dot yl-title__dot--accent">。</span>`;
-        if (lineEl) lineEl.textContent = world.line || '';
-        if (noteEl) noteEl.textContent = world.note || '';
-        if (captionEl) captionEl.hidden = !(world.line || world.note);
-        if (actionsEl) actionsEl.hidden = !world.showActions;
+        if (kickerAlbumEl) kickerAlbumEl.textContent = world.album;
+        if (titleEl) titleEl.textContent = world.name;
+        chapterContent.forEach(panel => { panel.hidden = panel.dataset.chapter !== world.id; });
+        if (world.id === 'bulaomeng') rhythmPreview?.reset();
         if (mainEl) {
-            mainEl.dataset.layout = world.showActions ? 'hero' : 'chapter';
-            mainEl.dataset.len = String(world.titleLen || 4);
             mainEl.classList.remove('is-enter');
             if (entering) {
                 void mainEl.offsetWidth;
                 mainEl.classList.add('is-enter');
             }
         }
-        app.style.setProperty('--yl-accent', world.accent);
-        app.style.setProperty('--yl-accent-2', world.accentSoft || 'rgba(143,214,224,.14)');
-        app.style.setProperty('--yl-accent-3', world.accentLine || 'rgba(143,214,224,.42)');
         app.dataset.world = world.id;
         document.title = index === 0 ? '银临茶舍 · 晚安，好梦' : `银临茶舍 · ${world.name}`;
         markNav(index);
@@ -747,7 +719,9 @@ export function startScene(app) {
             elapsed += dt;
             orbitTime += dt;
             if (transitioning) updateTransition(Math.min(0.3, wallDt));
-            const extra = worlds[activeWorld].extra;
+            const world = worlds[activeWorld];
+            const extra = world.extra;
+            if (!transitioning && world.id === 'bulaomeng') rhythmPreview?.update(dt);
             if (!transitioning && orbitTime >= nextActionTime && extra?.actions.length) {
                 const count = extra.actions.length;
                 let index = 0;

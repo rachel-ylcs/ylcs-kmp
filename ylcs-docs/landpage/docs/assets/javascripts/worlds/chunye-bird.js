@@ -153,3 +153,108 @@ export function createChunyeBird(c, parent) {
         }
     };
 }
+
+export function createChunyeSwan(c, parent) {
+    const { THREE, lowPower, add, group, blob, glow } = c;
+    const root = group(parent, -1.45, -0.55, -0.35);
+    const swan = group(root, 0, 0, 0);
+    const ivory = new THREE.MeshStandardMaterial({ color: '#fff7ee', roughness: 0.81, envMapIntensity: 0.28 });
+    const wood = new THREE.MeshStandardMaterial({ color: '#624839', roughness: 0.94 });
+    const binding = new THREE.MeshStandardMaterial({ color: '#ab9071', roughness: 0.88 });
+    const beak = new THREE.MeshStandardMaterial({ color: '#cd7c37', roughness: 0.62 });
+    const dark = new THREE.MeshStandardMaterial({ color: '#34282b', roughness: 0.38 });
+
+    add(new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.038, 1.98, 12), wood), root, 0, -1.02, 0);
+    const wrap = new THREE.TorusGeometry(0.028, 0.005, 6, 14);
+    for (let i = 0; i < 4; i++) {
+        add(new THREE.Mesh(wrap, binding), root, 0, -0.24 + 0.012 * i, 0).rotation.x = Math.PI / 2;
+    }
+
+    const body = blob(swan, -0.015, 0.03, 0, 0.47, 0.285, 0.255, ivory, 28);
+    body.rotation.z = 0.09;
+    const neckPath = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.24, 0.08, 0.012), new THREE.Vector3(0.42, 0.24, 0.026),
+        new THREE.Vector3(0.49, 0.46, 0.043), new THREE.Vector3(0.42, 0.68, 0.056),
+        new THREE.Vector3(0.28, 0.83, 0.065), new THREE.Vector3(0.13, 0.855, 0.072)
+    ]);
+    const neckRows = lowPower ? 20 : 32;
+    const neckSides = lowPower ? 10 : 16;
+    const neck = new THREE.TubeGeometry(neckPath, neckRows, 0.1, neckSides, false);
+    const vertices = neck.getAttribute('position');
+    const vertex = new THREE.Vector3();
+    for (let row = 0; row <= neckRows; row++) {
+        const t = row / neckRows;
+        const center = neckPath.getPointAt(t);
+        const taper = 0.62 + 0.97 * (1 - t) ** 3;
+        for (let side = 0; side <= neckSides; side++) {
+            const index = row * (neckSides + 1) + side;
+            vertex.fromBufferAttribute(vertices, index).sub(center).multiplyScalar(taper).add(center);
+            vertices.setXYZ(index, vertex.x, vertex.y, vertex.z);
+        }
+    }
+    neck.computeVertexNormals();
+    swan.add(new THREE.Mesh(neck, ivory));
+    blob(swan, 0.083, 0.857, 0.072, 0.117, 0.083, 0.074, ivory, 22);
+    const bill = add(new THREE.Mesh(new THREE.ConeGeometry(0.048, 0.16, 16), beak), swan, -0.065, 0.832, 0.072);
+    bill.rotation.z = 1.71;
+    bill.scale.set(0.62, 1, 0.8);
+    blob(swan, -0.002, 0.842, 0.072, 0.033, 0.034, 0.045, dark, 14);
+    for (const side of [-1, 1]) {
+        blob(swan, 0.043, 0.879, 0.072 + side * 0.068, 0.015, 0.016, 0.007, dark, 10);
+        blob(swan, 0.04, 0.885, 0.072 + side * 0.074, 0.004, 0.004, 0.003, ivory, 8);
+    }
+
+    const featherGeometry = new THREE.SphereGeometry(1, lowPower ? 10 : 14, 12);
+    const featherVertices = featherGeometry.getAttribute('position');
+    for (let i = 0; i < featherVertices.count; i++) {
+        const y = featherVertices.getY(i);
+        const t = (y + 1) * 0.5;
+        featherVertices.setXYZ(i, featherVertices.getX(i) * (0.68 + 0.32 * (1 - t)), t,
+            featherVertices.getZ(i) + 0.36 * Math.sin(Math.PI * t));
+    }
+    featherGeometry.computeVertexNormals();
+    const featherMaterial = ivory.clone();
+    featherMaterial.color.set('#ffffff');
+    const pose = new THREE.Object3D();
+    const tint = new THREE.Color();
+    function wing(x, y, z, tilt, scale) {
+        const pivot = group(swan, x, y, z);
+        pivot.rotation.z = tilt;
+        pivot.scale.setScalar(scale);
+        const primaryCount = 8;
+        const covertCount = 7;
+        const feathers = new THREE.InstancedMesh(featherGeometry, featherMaterial, primaryCount + covertCount);
+        for (let i = 0; i < primaryCount + covertCount; i++) {
+            const primary = i < primaryCount;
+            const t = primary ? i / (primaryCount - 1) : (i - primaryCount) / (covertCount - 1);
+            pose.position.set(0.14 - t * 0.35, primary ? 0.06 - t * 0.23 : -0.065 - t * 0.12, (primary ? 0 : 0.055) - t * 0.034);
+            pose.rotation.set(-0.13 + t * 0.18, 0.04, 0.22 + t * 1.07);
+            pose.scale.set(primary ? 0.084 : 0.076, primary ? 0.63 - t * 0.16 : 0.29 - t * 0.07, primary ? 0.032 : 0.04);
+            pose.updateMatrix();
+            feathers.setMatrixAt(i, pose.matrix);
+            feathers.setColorAt(i, tint.set(primary ? '#f7eee7' : '#fff8ee').multiplyScalar(1 - 0.13 * t));
+        }
+        feathers.instanceMatrix.needsUpdate = true;
+        feathers.instanceColor.needsUpdate = true;
+        pivot.add(feathers);
+        return pivot;
+    }
+    wing(0.04, 0.075, -0.14, -0.31, 0.81);
+    const frontWing = wing(0.02, 0.06, 0.17, 0.42, 1);
+    for (let i = 0; i < 4; i++) {
+        const tail = add(new THREE.Mesh(featherGeometry, ivory), swan, -0.34, 0.06 + i * 0.036, -0.09 + i * 0.051);
+        tail.rotation.z = 0.97 + i * 0.14;
+        tail.scale.set(0.086, 0.32 + i * 0.019, 0.05);
+    }
+
+    const light = glow(swan, 0xffe0ea, 2.0, 0.14, 0, 0.1, -0.15);
+    return {
+        update(time, pulse, enter) {
+            swan.position.y = Math.sin(time * 0.6 + 1) * 0.022;
+            swan.rotation.z = Math.sin(time * 0.4) * 0.026;
+            frontWing.rotation.z = 0.42 + Math.sin(time * 0.8) * 0.055 + pulse * 0.19;
+            light.material.opacity = (0.12 + pulse * 0.26 + Math.sin(time * 1.2) * 0.025) * (0.4 + 0.6 * enter);
+            light.scale.setScalar(2.0 + pulse * 0.8);
+        }
+    };
+}

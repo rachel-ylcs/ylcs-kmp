@@ -135,7 +135,7 @@ export function createWutixueWorld(c) {
     const lampWorld = new THREE.Vector3();
 
     const snowGeo = new THREE.BufferGeometry();
-    const count = lowPower ? 400 : 820;
+    const count = lowPower ? 600 : 1200;
     const positions = new Float32Array(count * 3);
     const seeds = new Float32Array(count);
     for (let i = 0; i < count; i++) {
@@ -172,7 +172,7 @@ export function createWutixueWorld(c) {
                 vec4 view = modelViewMatrix * vec4(p, 1.0);
                 gl_Position = projectionMatrix * view;
                 float softness = 1.0 - smoothstep(0.0, 3.7, position.z) * 0.5;
-                gl_PointSize = max(1.0, (2.5 + aSeed * 7.6) * (9.0 / max(-view.z, 2.0)) * (1.0 + uGust * 1.55));
+                gl_PointSize = max(1.3, (3.3 + aSeed * 10.0) * (9.0 / max(-view.z, 2.0)) * (1.0 + uGust * 1.55));
                 float edges = smoothstep(0.0, 0.07, x) * (1.0 - smoothstep(0.93, 1.0, x))
                     * smoothstep(0.0, 0.08, y) * (1.0 - smoothstep(0.92, 1.0, y));
                 vAlpha = edges * softness * (0.36 + aSeed * 0.41 + uGust * 0.32);

@@ -49,15 +49,12 @@ The UI library covers a large number of UI components, supports dark mode, is in
 > 
 >  银临茶舍 Official WebSite: [https://yinlin.love](https://yinlin.love)
 
-### Feature Preview
-
-![app1](ylcs-docs/docs/assets/app1.png)
-![app2](ylcs-docs/docs/assets/app2.png)
-![app3](ylcs-docs/docs/assets/app3.png)
-![app4](ylcs-docs/docs/assets/app4.png)
-![app5](ylcs-docs/docs/assets/app5.png)
-![app6](ylcs-docs/docs/assets/app6.png)
-![app7](ylcs-docs/docs/assets/app7.png)
+![app1](ylcs-docs/docs/assets/preview/1.webp)
+![app2](ylcs-docs/docs/assets/preview/2.webp)
+![app3](ylcs-docs/docs/assets/preview/3.webp)
+![app4](ylcs-docs/docs/assets/preview/4.webp)
+![app5](ylcs-docs/docs/assets/preview/5.webp)
+![app6](ylcs-docs/docs/assets/preview/6.webp)
 
 ### Video
 

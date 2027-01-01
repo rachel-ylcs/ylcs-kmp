@@ -132,4 +132,4 @@ jobs:
       - name: Deploy
         run: |
           cd ylcs-docs
-          mkdocs gh-deploy --force
+          mkdocs gh-deploy --strict --force

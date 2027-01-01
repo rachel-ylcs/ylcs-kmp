@@ -1,0 +1,62 @@
+{% set version = config.extra.rachel_version %}
+{% set platforms = [
+  ("Android", "material/android", "android", "apk"),
+  ("iOS", "material/apple-ios", "ios", "ipa"),
+  ("HarmonyOS", none, "harmony", "hap"),
+  ("Windows", "material/microsoft-windows", "windows", "zip"),
+  ("Linux", "material/linux", "linux", "zip"),
+  ("macOS", "material/apple", "macos", "zip"),
+  ("网页版", "material/web", "web", config.extra.web_app_url),
+  ("服务端", "material/server", "server", config.extra.github_url)
+] %}
+<dialog class="yl-dialog" id="yl-download" aria-labelledby="yl-download-title">
+  <div class="yl-dialog__inner">
+    <header class="yl-dialog__head">
+      <h2 class="yl-dialog__title" id="yl-download-title" tabindex="-1">选择平台或设备</h2>
+      <button class="yl-dialog__close" type="button" data-close-download aria-label="关闭">
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <ul class="yl-platforms">
+      {% for name, icon, platform, destination in platforms %}
+        {% set external = destination.startswith("https://") %}
+        <li>
+          <a class="yl-pf yl-pf--{{ platform }}"
+            {% if external %}href="{{ destination }}" target="_blank" rel="noopener noreferrer"
+            {% else %}href="{{ config.extra.app_url }}/app/[{{ name }}]银临茶舍{{ version }}.{{ destination }}" download{% endif %}>
+            <span class="yl-pf__icon" aria-hidden="true">
+              {% if icon %}
+                {% include ".icons/" ~ icon ~ ".svg" %}
+              {% else %}
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <defs>
+                    <linearGradient id="yl-harmony-ring" x2="0" y2="1">
+                      <stop offset=".28" stop-color="#ffffff"/>
+                      <stop offset=".62" stop-color="#adc5ee"/>
+                      <stop offset="1" stop-color="#6c91cf"/>
+                    </linearGradient>
+                    <filter id="yl-harmony-glow" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur stdDeviation="1.15"/>
+                    </filter>
+                  </defs>
+                  <circle cx="12" cy="12" r="8.3" fill="none" stroke="#91b9ff" stroke-width="3.2" opacity=".8" filter="url(#yl-harmony-glow)"/>
+                  <circle cx="12" cy="12" r="8.3" fill="none" stroke="url(#yl-harmony-ring)" stroke-width="2.1"/>
+                </svg>
+              {% endif %}
+            </span>
+            <span class="yl-pf__name">{{ name }}</span>
+            <span class="yl-pf__action" aria-hidden="true">
+              {% include ".icons/material/arrow-top-right.svg" if external else ".icons/material/download.svg" %}
+            </span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <footer class="yl-dialog__foot">
+      <a href="{{ 'guide/' | url }}#start">安装与更新说明 <span aria-hidden="true">→</span></a>
+      <span>v{{ version }}</span>
+    </footer>
+  </div>
+</dialog>

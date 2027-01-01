@@ -1,7 +1,7 @@
-import { createChunyeBird } from './chunye-bird.js';
+import { createChunyeBird, createChunyeSwan } from './chunye-bird.js';
 
 export function createChunyeWorld(c) {
-    const { kit, THREE, lowPower, makeTexture, TAU, easeOut, flat, add, group, blob, curve2, strip, petalGeometry, screenLayer, vignetteAlpha, makeBackdrop, glow } = c;
+    const { kit, THREE, lowPower, makeTexture, TAU, easeOut, flat, add, group, blob, curve2, petalGeometry, screenLayer, vignetteAlpha, makeBackdrop, glow } = c;
     const g0 = new THREE.Group();
     g0.position.set(0, 1.95, 0);
     const core = group(g0, -0.42, -0.28, 0);
@@ -396,13 +396,14 @@ export function createChunyeWorld(c) {
     }, { wrap: true });
     const barkMat = flat('#ffffff', { map: barkTex, vertexColors: true, side: THREE.DoubleSide });
     const branchG = group(core, 0, 0, -0.2);
+    const branchPositions = [];
+    const branchUvs = [];
+    const branchColors = [];
+    const branchIndices = [];
 
-    function limb(pts, r0, r1, radial, seed) {
+    function appendLimb(pts, r0, r1, radial, seed) {
         const n = pts.length;
-        const positions = [];
-        const uvs = [];
-        const colors = [];
-        const index = [];
+        const firstVertex = branchPositions.length / 3;
         const light = new THREE.Vector3(-0.4, 0.75, 0.52).normalize();
         const tan = new THREE.Vector3();
         const nor = new THREE.Vector3();
@@ -423,27 +424,19 @@ export function createChunyeWorld(c) {
             for (let k = 0; k <= radial; k++) {
                 const ang = (k / radial) * TAU;
                 dir.set(0, 0, 0).addScaledVector(nor, Math.cos(ang)).addScaledVector(bin, Math.sin(ang));
-                positions.push(p[0] + dir.x * rad, p[1] + dir.y * rad, p[2] + dir.z * rad);
-                uvs.push((k / radial) * 2, len * 3.2);
+                branchPositions.push(p[0] + dir.x * rad, p[1] + dir.y * rad, p[2] + dir.z * rad);
+                branchUvs.push((k / radial) * 2, len * 3.2);
                 const sh = 0.46 + 0.54 * Math.max(0, dir.dot(light));
-                colors.push(sh, sh, sh);
+                branchColors.push(sh, sh, sh);
             }
         }
         for (let i = 0; i < n - 1; i++) {
             for (let k = 0; k < radial; k++) {
-                const a0 = i * (radial + 1) + k;
+                const a0 = firstVertex + i * (radial + 1) + k;
                 const c0 = a0 + radial + 1;
-                index.push(a0, c0, a0 + 1, a0 + 1, c0, c0 + 1);
+                branchIndices.push(a0, c0, a0 + 1, a0 + 1, c0, c0 + 1);
             }
         }
-        const geo = new THREE.BufferGeometry();
-        geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-        geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-        geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-        geo.setIndex(index);
-        const mesh = new THREE.Mesh(geo, barkMat);
-        mesh.frustumCulled = false;
-        return mesh;
     }
 
     const flowerSpots = [];
@@ -453,9 +446,10 @@ export function createChunyeWorld(c) {
         const segs = depth === 0 ? (ctrl.length - 1) * 8 : depth === 1 ? 14 : 8;
         const pts = curve2(ctrl, segs);
         const n = pts.length;
-        branchG.add(limb(pts, radius, radius * (depth === 2 ? 0.06 : 0.18), depth === 0 ? 11 : 7, seed));
+        appendLimb(pts, radius, radius * (depth === 2 ? 0.06 : 0.18), depth === 0 ? 11 : 7, seed);
         if (depth < 2) {
-            const step = depth === 0 ? 4 : 3;
+            const step = lowPower ? 4 : 3;
+            let side = Math.sin(seed) < 0 ? -1 : 1;
             for (let i = Math.round(n * 0.16); i < n - 2; i += step) {
                 const p = pts[i];
                 if (depth === 0 && (p[0] < -6.8 || p[0] > 5.6 || p[1] > 4.7)) continue;
@@ -463,12 +457,13 @@ export function createChunyeWorld(c) {
                 const tx = q[0] - p[0];
                 const ty = q[1] - p[1];
                 const base = Math.atan2(ty, tx);
-                const side = (i + depth) % 2 ? 1 : -1;
                 const ang = base + side * (0.5 + Math.random() * 0.55);
                 const l = (depth === 0 ? 0.8 : 0.42) * (0.6 + Math.random() * 0.75);
-                const mid = [p[0] + Math.cos(ang) * l * 0.5 + (Math.random() - 0.5) * 0.12, p[1] + Math.sin(ang) * l * 0.5 + 0.06, p[2] + 0.05];
-                const tip = [p[0] + Math.cos(ang) * l, p[1] + Math.sin(ang) * l * 0.85 + 0.05, p[2] + (Math.random() - 0.35) * 0.2];
+                const spreadZ = side * (0.12 + Math.random() * 0.26);
+                const mid = [p[0] + Math.cos(ang) * l * 0.5 + (Math.random() - 0.5) * 0.12, p[1] + Math.sin(ang) * l * 0.5 + 0.06, p[2] + spreadZ * 0.48];
+                const tip = [p[0] + Math.cos(ang) * l, p[1] + Math.sin(ang) * l * 0.85 + 0.05, p[2] + spreadZ];
                 growBranch([p, mid, tip], radius * 0.52, depth + 1, seed + i * 1.7);
+                side *= -1;
             }
         }
         if (depth >= 1) {
@@ -495,13 +490,21 @@ export function createChunyeWorld(c) {
         [[-17, 3.14, -0.25], [-11.2, 2.95, -0.2], [-7.7, 2.66, -0.1], [-4.4, 2.55, 0], [-2.5, 2.4, 0.1], [-0.9, 2.05, 0.2], [0.4, 1.98, 0.15]],
         [[-4.5, 6.4, -0.12], [-2.1, 4.8, 0.04], [-0.55, 3.17, 0.06], [0.5, 2.75, 0.1], [2.1, 2.2, 0.2], [3.2, 1.8, 0.1]],
         [[-17, 0.84, -0.35], [-11.2, 0.48, -0.23], [-7.9, 0.61, -0.15], [-4.2, 0.95, 0], [-3.1, 1.3, 0.1], [-2.1, 1.45, 0.2], [-1.35, 1.9, 0.15]],
-        [[11.5, 5.7, -0.3], [6.0, 4.15, -0.09], [3.7, 3.05, 0.05], [3.2, 2.95, 0.10], [2.6, 2.45, 0]]
+        [[11.5, 5.7, -0.3], [6.0, 4.15, -0.09], [3.7, 3.05, 0.05], [3.2, 2.95, 0.10], [2.6, 2.45, 0]],
+        [[-10.2, 5.6, -1.9], [-6.7, 4.28, -1.55], [-4.05, 3.55, -1.23], [-2.0, 3.21, -0.97], [-0.12, 2.96, -0.77]],
+        [[9.2, 5.05, -1.86], [6.1, 4.14, -1.52], [3.95, 3.65, -1.26], [2.22, 3.24, -1.08], [0.78, 2.89, -0.91]]
     ];
     branchSpecs.forEach((ctrl, bi) => growBranch(ctrl, bi === 1 ? 0.1 : 0.085, 0, bi * 3.1));
+    const canopyGeometry = new THREE.BufferGeometry();
+    canopyGeometry.setAttribute('position', new THREE.Float32BufferAttribute(branchPositions, 3));
+    canopyGeometry.setAttribute('uv', new THREE.Float32BufferAttribute(branchUvs, 2));
+    canopyGeometry.setAttribute('color', new THREE.Float32BufferAttribute(branchColors, 3));
+    canopyGeometry.setIndex(branchIndices);
+    branchG.add(new THREE.Mesh(canopyGeometry, barkMat));
 
-    const flowerCap = lowPower ? 78 : 150;
+    const flowerCap = lowPower ? 138 : 270;
     while (flowerSpots.length > flowerCap) flowerSpots.splice((Math.random() * flowerSpots.length) | 0, 1);
-    const leafCap = lowPower ? 30 : 60;
+    const leafCap = lowPower ? 44 : 90;
     while (leafSpots.length > leafCap) leafSpots.splice((Math.random() * leafSpots.length) | 0, 1);
 
     const blossomG = group(branchG, 0, 0, 0);
@@ -579,53 +582,25 @@ export function createChunyeWorld(c) {
         blossomG.add(m);
     });
 
-    const swan = group(core, -1.45, -0.55, -0.35);
-    const swanWhite = flat('#fffaf6');
-    const swanShade = flat('#f2e6e4');
-    add(new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 1.5, 8), flat('#7a6252')), swan, 0, -1.0, 0);
-    blob(swan, 0, 0.05, 0, 0.46, 0.32, 0.26, swanWhite, 18);
-    blob(swan, -0.18, -0.06, 0.06, 0.3, 0.2, 0.2, swanShade, 14);
-
-    const neck = strip(curve2([[0.3, 0.16, 0], [0.5, 0.5, 0.04], [0.36, 0.78, 0.06], [0.12, 0.86, 0.06]], 16), (t) => 0.09 - t * 0.02, swanWhite);
-    swan.add(neck);
-    blob(swan, 0.06, 0.86, 0.06, 0.11, 0.09, 0.08, swanWhite, 12);
-    add(new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.14, 6), flat('#f0a24a')), swan, -0.03, 0.85, 0.08).rotation.z = 1.9;
-
-    const wingGeo = petalGeometry(0.62, 0.3, 1);
-    const wingUp = add(new THREE.Mesh(wingGeo, swanWhite), swan, -0.05, 0.12, 0.1);
-    wingUp.rotation.z = 0.7;
-    const wingBack = add(new THREE.Mesh(wingGeo, swanShade), swan, 0.1, 0.1, 0.08);
-    wingBack.rotation.z = -0.5;
-    wingBack.scale.setScalar(0.85);
-
-    for (let i = 0; i < 3; i++) {
-        const tl = add(new THREE.Mesh(petalGeometry(0.36, 0.13, 1), swanWhite), swan, -0.34 - i * 0.04, 0.1 + i * 0.08, 0.02);
-        tl.rotation.z = 2.4 + i * 0.3;
-    }
-
-    [[0.0, 0.1, 0.18], [-0.16, 0.02, 0.16], [0.16, -0.04, 0.17], [-0.02, -0.1, 0.15]].forEach(([px, py, pz], i) => {
-        for (let k = 0; k < 4; k++) {
-            const pp = add(new THREE.Mesh(petalGeometry(0.17, 0.085, 1), flat('#f28aa6', { side: THREE.DoubleSide })), swan, px, py, pz);
-            pp.rotation.z = k * (TAU / 4) + i;
-        }
-    });
-    const swanGlow = glow(swan, 0xffe0ea, 2.0, 0.34, 0, 0.1, -0.08);
+    const swan = createChunyeSwan(c, core);
 
     const girl = group(core, 0.62, -2.5, 0.15);
     const girlIdle = {
         head: [0.55, 0.79, 0.164, 0.185], chest: [0.61, 0.52, 0.28, 0.29], hands: [0.875, 0.777, 0.228, 0.254],
         cloth: { hem: [0.535, 0.21, 0.184, 0.14], sleeves: [[0.517, 0.333, 0.187, 0.108], [0.72, 0.448, 0.112, 0.142]] }
     };
+    const girlWidth = 3.65;
+    const girlAspect = 885 / 896;
     const girlFig = kit.figure({
         layers: [
-            { color: 'chunye.webp', depth: 'chunye-depth.webp', amp: 0.36, z: 0, aspect: 885 / 896, idleMotion: girlIdle },
-            { color: 'chunye-hand.webp', depth: 'chunye-depth.webp', amp: 0.36, z: 0.14, aspect: 885 / 896, idleMotion: girlIdle, swayPhase: 0 }
+            { color: 'chunye.webp', depth: 'chunye-depth.webp', amp: 0.36, z: 0, aspect: girlAspect, idleMotion: girlIdle },
+            { color: 'chunye-hand.webp', depth: 'chunye-depth.webp', amp: 0.36, z: 0.14, aspect: girlAspect, idleMotion: girlIdle, swayPhase: 0 }
         ],
-        width: 3.3, sway: 0.014, swayFreq: 0.75, breath: 0.012,
+        width: girlWidth, sway: 0.014, swayFreq: 0.75, breath: 0.012,
         lightDir: [0.4, 0.45, 0.8], lightColor: '#fff4f6', lightIntensity: 0.5, ambient: 0.8,
         rim: '#fff0f4', rimAmt: 0.14, order: 20
     });
-    girlFig.group.position.set(0, 1.67, 0);
+    girlFig.group.position.y = girlWidth / girlAspect / 2;
     girl.add(girlFig.group);
 
     const bird = createChunyeBird(c, core);
@@ -892,14 +867,17 @@ export function createChunyeWorld(c) {
     const fOrigin = new Float32Array(fallCount * 3);
     const fTint = new Float32Array(fallCount * 3);
     const fallPalette = ['#ffd7e2', '#f6a8bc', '#fff2f6', '#f9c0d0'].map((v) => new THREE.Color(v));
+    const canopyBlossoms = flowerSpots.filter(({ x, y }) => y > 2 && Math.abs(x) < 5.2);
+    const petalSources = canopyBlossoms.length ? canopyBlossoms : flowerSpots;
     for (let i = 0; i < fallCount; i++) {
+        const source = petalSources[Math.floor(Math.random() * petalSources.length)];
         fSeed[i * 4] = Math.random();
         fSeed[i * 4 + 1] = 0.42 + Math.random() * 0.55;
         fSeed[i * 4 + 2] = 0.1 + Math.random() * 0.11;
         fSeed[i * 4 + 3] = Math.random();
-        fOrigin[i * 3] = 0.2 + (Math.random() * 2 - 1) * 4.2;
-        fOrigin[i * 3 + 1] = Math.random() * 5.6;
-        fOrigin[i * 3 + 2] = 0.32 + Math.random() * 2.6;
+        fOrigin[i * 3] = source.x + (Math.random() - 0.5) * 0.26;
+        fOrigin[i * 3 + 1] = source.y - 0.04;
+        fOrigin[i * 3 + 2] = source.z;
         fallPalette[i % fallPalette.length].toArray(fTint, i * 3);
     }
     fallGeo.setAttribute('aSeed', new THREE.InstancedBufferAttribute(fSeed, 4));
@@ -908,8 +886,7 @@ export function createChunyeWorld(c) {
     fallGeo.instanceCount = fallCount;
     const fallUniforms = {
         uTime: { value: 0 },
-        uYMin: { value: -2.3 },
-        uYSpan: { value: 5.6 }
+        uYMin: { value: -2.3 }
     };
     const fallMat = new THREE.ShaderMaterial({
         transparent: true,
@@ -921,7 +898,6 @@ export function createChunyeWorld(c) {
         vertexShader: `
             uniform float uTime;
             uniform float uYMin;
-            uniform float uYSpan;
             attribute vec4 aSeed;
             attribute vec3 aOrigin;
             attribute vec3 aTint;
@@ -934,13 +910,14 @@ export function createChunyeWorld(c) {
 
             void main() {
                 float t = uTime;
-                float y = mod(aOrigin.y - t * aSeed.y, uYSpan);
-                float k = y / uYSpan;
+                float height = max(aOrigin.y - uYMin, 0.1);
+                float k = fract(aSeed.w + t * aSeed.y / height);
+                float travel = smoothstep(0.0, 0.22, k);
                 float ph = aSeed.x * 6.2831;
                 vec3 c = vec3(
-                    aOrigin.x + sin(t * 0.52 + ph) * 0.5 - k * 1.5,
-                    uYMin + y,
-                    aOrigin.z + cos(t * 0.41 + ph * 1.7) * 0.28);
+                    aOrigin.x + travel * sin(t * 0.52 + ph) * 0.52 + k * 0.92,
+                    mix(aOrigin.y, uYMin, k),
+                    aOrigin.z + travel * cos(t * 0.41 + ph * 1.7) * 0.24 + k * (0.65 + aSeed.x * 1.45));
                 float spin = t * (0.9 + aSeed.w * 1.4) + ph * 3.0;
                 float flip = t * (1.6 + aSeed.x * 1.8) + ph * 5.0;
                 vec3 p = position * aSeed.z;
@@ -953,7 +930,7 @@ export function createChunyeWorld(c) {
                 n = rotZ(n, spin);
                 float lit = 0.66 + 0.34 * abs(dot(n, normalize(vec3(-0.3, 0.75, 0.6))));
                 vCol = aTint * lit;
-                vAlpha = smoothstep(0.0, 0.05, k) * (1.0 - smoothstep(0.93, 1.0, k));
+                vAlpha = smoothstep(0.0, 0.04, k) * (1.0 - smoothstep(0.9, 1.0, k));
                 gl_Position = projectionMatrix * modelViewMatrix * vec4(c + p, 1.0);
             }
         `,
@@ -969,7 +946,7 @@ export function createChunyeWorld(c) {
     const fall = new THREE.Mesh(fallGeo, fallMat);
     fall.frustumCulled = false;
     fall.renderOrder = 30;
-    core.add(fall);
+    branchG.add(fall);
 
     const look = {
         bg: 0xf7bccd, fog: 0xf6c3d2, fogDensity: 0.003,
@@ -1043,11 +1020,7 @@ export function createChunyeWorld(c) {
 
         bird.update(dt, birdFly);
 
-        swan.position.y = -0.55 + Math.sin(t * 0.6 + 1) * 0.05;
-        swan.rotation.z = Math.sin(t * 0.4) * 0.03;
-        wingUp.rotation.z = 0.7 + Math.sin(t * 0.8) * 0.08 + swanPulse * 0.25;
-        swanGlow.material.opacity = (0.26 + swanPulse * 0.4 + Math.sin(t * 1.2) * 0.04) * (0.4 + 0.6 * ent);
-        swanGlow.scale.setScalar(2.0 + swanPulse * 1.1);
+        swan.update(t, swanPulse, ent);
 
         for (let i = 0; i < kites.length; i++) {
             const k = kites[i];

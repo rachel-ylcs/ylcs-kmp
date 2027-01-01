@@ -328,20 +328,23 @@ export function createBulaomengWorld(c) {
     const handWorld = new THREE.Vector3();
     const lightOrigin = new THREE.Vector2(girlX - 0.3 * girlScale, girl.position.z + 0.13);
     const waterLights = [0, 3, 5, 17, 19, 24, 27, 28].map(index => lanterns[index]);
+    const riverCenterZ = -16;
     const floorUniforms = {
         uTime: { value: 0 },
         uWaveAge: { value: -1 },
         uSource: { value: lightOrigin },
+        uCenterZ: { value: riverCenterZ },
         uLights: { value: waterLights.map(() => new THREE.Vector4()) }
     };
-    const river = add(new THREE.Mesh(new THREE.PlaneGeometry(18, 15), new THREE.ShaderMaterial({
+    const river = add(new THREE.Mesh(new THREE.PlaneGeometry(52, 54), new THREE.ShaderMaterial({
         transparent: true,
         depthWrite: false,
         uniforms: floorUniforms,
         vertexShader: `
+            uniform float uCenterZ;
             varying vec2 vGround;
             void main() {
-                vGround = vec2(position.x, -position.y - 2.0);
+                vGround = vec2(position.x, uCenterZ - position.y);
                 gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
             }
         `,
@@ -356,24 +359,36 @@ export function createBulaomengWorld(c) {
                 float distanceFromHands = length(p - uSource);
                 float wavefront = distanceFromHands - uWaveAge * 2.45;
                 float ring = exp(-abs(wavefront) * 3.3) * exp(-max(0.0, uWaveAge) * 0.62) * step(0.0, uWaveAge);
-                float ripple = 0.5 + 0.5 * sin(p.y * 31.0 + sin(p.x * 6.0 + uTime) * 1.4 - uTime * 1.8);
-                vec3 color = vec3(0.026, 0.016, 0.070) + vec3(0.04, 0.025, 0.095) * ripple * 0.16;
+                float finePhase = p.y * 22.0 + sin(p.x * 5.5 + p.y * 0.7 + uTime * 0.5) * 1.65 - uTime * 1.8;
+                float broadPhase = p.y * 5.1 + sin(p.x * 1.9 + p.y * 0.4) * 1.7 - uTime * 0.7;
+                float ripple = 0.5 + 0.5 * sin(finePhase) * (1.0 - smoothstep(0.55, 2.4, fwidth(finePhase)));
+                float swell = 0.5 + 0.5 * sin(broadPhase) * (1.0 - smoothstep(0.65, 2.7, fwidth(broadPhase)));
+                float depth = max(0.0, -p.y);
+                float mist = smoothstep(2.0, 34.0, depth);
+                vec3 color = mix(vec3(0.044, 0.036, 0.103), vec3(0.122, 0.092, 0.171), mist);
+                color += vec3(0.035, 0.034, 0.060) * (0.34 * ripple + 0.66 * swell) * (1.0 - 0.7 * mist);
                 float reflection = 0.0;
                 for (int i = 0; i < 8; i++) {
                     vec2 d = p - uLights[i].xy;
-                    d.x += sin(p.y * 26.0 - uTime * 1.8) * (0.05 + ring * 0.10);
-                    reflection += exp(-d.x * d.x * uLights[i].w - d.y * d.y * 0.65) * uLights[i].z;
+                    d.x += (ripple - 0.5) * (0.15 + abs(d.y) * 0.05 + ring * 0.2);
+                    reflection += exp(-d.x * d.x * uLights[i].w / (1.0 + 0.32 * abs(d.y)) - d.y * d.y * 0.28) * uLights[i].z;
                 }
-                color += vec3(0.68, 0.28, 0.072) * reflection * (0.22 + ripple * 0.47);
+                color += vec3(0.68, 0.30, 0.095) * reflection * (0.18 + ripple * 0.35 + swell * 0.19);
                 color += vec3(0.68, 0.30, 0.10) * ring * (0.18 + ripple * 0.34);
+
+                float shoreEdge = 8.1 + 0.24 * depth + 1.65 * sin(p.y * 0.26) + 0.75 * sin(p.y * 0.63);
+                float shore = smoothstep(0.0, 1.45, abs(p.x + sin(p.y * 0.17) * 2.7) - shoreEdge);
+                float farBank = smoothstep(23.0, 26.5, depth + sin(p.x * 0.27) * 2.6 + sin(p.x * 0.7) * 0.7);
+                vec3 bankColor = mix(vec3(0.021, 0.020, 0.054), vec3(0.091, 0.071, 0.126), mist);
+                color = mix(color, bankColor, max(shore, farBank) * 0.89);
                 vec2 hem = (p - uSource - vec2(0.26, -0.08)) / vec2(0.46, 0.28);
                 color *= 1.0 - exp(-dot(hem, hem)) * 0.56;
-                float edge = 1.0 - smoothstep(0.20, 1.0, length(vec2(p.x / 9.0, (p.y + 1.4) / 7.6)));
-                gl_FragColor = vec4(color, edge * 0.86);
+                float edge = (1.0 - smoothstep(26.5, 42.0, depth)) * (1.0 - smoothstep(19.0, 25.9, abs(p.x)));
+                gl_FragColor = vec4(color, edge * 0.97);
                 #include <colorspace_fragment>
             }
         `
-    })), core, 0, -3.11, -2);
+    })), core, 0, -3.11, riverCenterZ);
     river.rotation.x = -Math.PI / 2;
     river.renderOrder = 4;
 

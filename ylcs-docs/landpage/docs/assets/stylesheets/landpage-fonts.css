@@ -1,0 +1,36 @@
+@font-face {
+    font-family: "Tea House Serif";
+    src: url("../fonts/tea-house-serif.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 300 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Tea House Serif Guide";
+    src: url("../fonts/tea-house-serif-guide.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 300 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Tea House Serif Recruitment";
+    src: url("../fonts/tea-house-serif-recruitment.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 300 800;
+    font-display: swap;
+}
+
+:root {
+    --yl-serif-fallback: "Songti SC", "STSong", "SimSun", Georgia, serif;
+    --yl-serif: "Tea House Serif", var(--yl-serif-fallback);
+}
+
+html[data-yl-font="guide"] {
+    --yl-serif: "Tea House Serif", "Tea House Serif Guide", var(--yl-serif-fallback);
+}
+
+html[data-yl-font="recruitment"] {
+    --yl-serif: "Tea House Serif", "Tea House Serif Recruitment", var(--yl-serif-fallback);
+}

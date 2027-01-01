@@ -97,10 +97,12 @@ mkdocs serve
 CI 的文档工作流按顺序：
 
 1. 生成 Gallery 与 ModernScreen 的 Web 示例；
-2. 生成 Dokka API；
-3. 下载生成产物到 `docs/overrides`；
+2. 分别生成通用 Dokka API 和 OpenHarmony Dokka API；
+3. 汇入 `docs/overrides` 并准备 API 导航；
 4. 安装 MkDocs 主题、统计与中文分词依赖；
-5. 构建并发布站点。
+5. 严格构建并发布站点。
+
+`docs/build/` 是受版本控制的手写构建章。导航使用 Markdown 源文件路径，发布地址使用 MkDocs 生成的目录 URL，例如 `build/index.md` 对应 `/build/`。
 
 文档工作流不负责编译应用或验证所有平台；生成页面失败时，指南构建不能替代应用构建验证。
 

@@ -1,8 +1,8 @@
-import { createMarshLotuses } from './fuying-lotuses.js';
+import { addLotusStamens, createMarshLotuses, lotusPetalGeometry, lotusPetalMaterial } from './fuying-lotuses.js';
 import { createMarshBanks } from './fuying-marsh.js';
 
 export function createFuyingWorld(c) {
-    const { THREE, lowPower, makeTexture, TAU, easeOut, lerp, flat, group, blob, petalGeometry, screenLayer, vignetteAlpha, makeFalling, makeBackdrop, glow } = c;
+    const { THREE, lowPower, makeTexture, TAU, easeOut, lerp, flat, group, blob, screenLayer, vignetteAlpha, makeFalling, makeBackdrop, glow } = c;
     const g0 = new THREE.Group();
     g0.position.set(0, 1.95, 0);
     const core = group(g0, -0.4, -0.2, 0);
@@ -148,37 +148,42 @@ export function createFuyingWorld(c) {
     const WATER_Y = -0.9;
     const BED_Y = -2.5;
 
-    const petalGeoOuter = petalGeometry(1.72, 0.62, 1);
-    const petalGeoMid = petalGeometry(1.46, 0.52, 1);
-    const petalGeoInner = petalGeometry(1.12, 0.4, 1);
-    const petalGeoCore = petalGeometry(0.62, 0.24, 1);
-    const matOuter = flat('#e8f2f0', { side: THREE.DoubleSide, transparent: true, opacity: 0.97 });
-    const matMid = flat('#f7fcf9', { side: THREE.DoubleSide, transparent: true, opacity: 0.98 });
-    const matInner = flat('#fffefa', { side: THREE.DoubleSide });
-    const matCore = flat('#fff4d6', { side: THREE.DoubleSide });
+    const petalRows = lowPower ? 15 : 26;
+    const petalColumns = lowPower ? 8 : 14;
+    const petalGeoOuter = lotusPetalGeometry(THREE, 1.72, 0.62, petalRows, petalColumns, 0.14);
+    const petalGeoMid = lotusPetalGeometry(THREE, 1.46, 0.52, petalRows, petalColumns, 0.10);
+    const petalGeoInner = lotusPetalGeometry(THREE, 1.12, 0.4, petalRows, petalColumns, 0.06);
+    const petalGeoCore = lotusPetalGeometry(THREE, 0.62, 0.24, petalRows, petalColumns, 0.04);
+    const matOuter = lotusPetalMaterial(c);
+    const matInner = matOuter.clone();
+    matInner.color.set('#fff5df');
+    matInner.emissiveIntensity = 0.52;
 
     const lotus = group(core, 0.3, -0.3, 0.2);
     const petalNodes = [];
-    function ring(geo, material, count, length, tilt, azimuthOffset, scale) {
+    function ring(geo, material, count, length, tilt, azimuthOffset) {
         for (let i = 0; i < count; i++) {
             const pivot = new THREE.Group();
-            pivot.rotation.y = azimuthOffset + (i / count) * TAU;
+            const phase = i * 2.39 + count;
+            pivot.rotation.y = azimuthOffset + (i / count) * TAU + Math.sin(phase) * 0.055;
             lotus.add(pivot);
             const petal = new THREE.Mesh(geo, material);
-            petal.rotation.x = tilt;
+            const restTilt = tilt + Math.cos(phase) * 0.045;
+            petal.rotation.x = restTilt;
             petal.position.set(0, -length * 0.1, 0.02);
-            petal.scale.setScalar(scale);
+            petal.scale.x = 0.98 + Math.sin(phase) * 0.075;
             pivot.add(petal);
-            petalNodes.push({ petal, pivot, tilt, length, phase: i * 1.1 + count });
+            petalNodes.push({ petal, pivot, tilt: restTilt, length, phase });
         }
     }
-    ring(petalGeoOuter, matOuter, 8, 1.72, 0.78, 0.2, 1);
-    ring(petalGeoMid, matMid, 8, 1.46, 0.5, 0.5, 1);
-    ring(petalGeoInner, matInner, 7, 1.12, 0.24, 0.15, 1);
-    ring(petalGeoCore, matCore, 5, 0.62, 0.08, 0.35, 1);
+    ring(petalGeoOuter, matOuter, 8, 1.72, 0.84, 0.2);
+    ring(petalGeoMid, matOuter, 8, 1.46, 0.56, 0.5);
+    ring(petalGeoInner, matInner, 7, 1.12, 0.28, 0.15);
+    ring(petalGeoCore, matInner, 5, 0.62, 0.12, 0.35);
 
-    const lotusCoreMat = flat('#fff0b8');
-    blob(lotus, 0, 0.2, 0, 0.2, 0.22, 0.2, lotusCoreMat, 16);
+    const lotusCoreMat = new THREE.MeshStandardMaterial({ color: '#d4ba70', emissive: '#ac7b31', emissiveIntensity: 0.3, roughness: 0.83 });
+    blob(lotus, 0, 0.22, 0, 0.145, 0.095, 0.145, lotusCoreMat, 18);
+    addLotusStamens(c, lotus);
     const coreGlow = glow(lotus, 0xffe8a6, 1.1, 0.55, 0, 0.24, 0.06);
     const coreGlow2 = glow(lotus, 0xe8f6c8, 2.6, 0.24, 0, 0.26, 0.02);
     const coreGlow3 = glow(lotus, 0xd9f5ff, 5.2, 0.12, 0, 0.3, -0.1);
@@ -884,17 +889,17 @@ export function createFuyingWorld(c) {
         lotus.scale.setScalar((0.6 + 0.4 * ent) * (1 + openPulse * 0.08));
 
         const flare = 0.55 + openPulse * 0.75 + Math.sin(t * 1.6) * 0.05;
-        coreGlow.material.opacity = Math.min(1, 0.5 * flare + 0.1) * (0.4 + 0.6 * ent);
+        coreGlow.material.opacity = (0.28 * flare + 0.075) * (0.4 + 0.6 * ent);
         coreGlow.scale.setScalar(1.1 + openPulse * 0.7);
-        coreGlow2.material.opacity = (0.2 + openPulse * 0.22) * (0.4 + 0.6 * ent);
+        coreGlow2.material.opacity = (0.12 + openPulse * 0.16) * (0.4 + 0.6 * ent);
         coreGlow2.scale.setScalar(2.6 + openPulse * 1.0);
-        coreGlow3.material.opacity = (0.1 + openPulse * 0.12) * (0.4 + 0.6 * ent);
-        coreGlowTop.material.opacity = (0.16 + openPulse * 0.3 + Math.sin(t * 1.3) * 0.03) * (0.4 + 0.6 * ent);
+        coreGlow3.material.opacity = (0.07 + openPulse * 0.08) * (0.4 + 0.6 * ent);
+        coreGlowTop.material.opacity = (0.09 + openPulse * 0.18 + Math.sin(t * 1.3) * 0.02) * (0.4 + 0.6 * ent);
         coreGlowTop.scale.setScalar(1.9 + openPulse * 0.9);
         coreGlowRim.material.opacity = (0.09 + openPulse * 0.14) * (0.4 + 0.6 * ent);
         coreGlowRim.scale.setScalar(3.0 + openPulse * 1.2);
         lotusUnder.material.opacity = (0.16 + openPulse * 0.18) * (0.4 + 0.6 * ent);
-        lotusCoreMat.color.setRGB(1, 0.92 + openPulse * 0.06, 0.68 + openPulse * 0.2);
+        lotusCoreMat.emissiveIntensity = 0.3 + openPulse * 0.24;
 
         buds.forEach(({ blossom, y }, i) => {
             blossom.rotation.y = Math.sin(t * 0.3 + i * 1.6) * 0.12;

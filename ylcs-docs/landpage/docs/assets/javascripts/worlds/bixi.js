@@ -1,5 +1,79 @@
 import { createBixiMaterials } from './bixi-materials.js';
 
+function createTeaBanner(c, parent, timber) {
+    const { THREE, lowPower, add, group, blob, lathe, makeTexture, lerp } = c;
+    const wideX = 3.48;
+    const stand = group(parent, wideX, -1.295, 0.26);
+    stand.rotation.y = -0.11;
+    const brass = new THREE.MeshStandardMaterial({ color: '#a78453', metalness: 0.47, roughness: 0.34 });
+    const darkWood = timber.clone();
+    darkWood.color.set('#675247');
+    const crossbarY = 2.92;
+    const poleHeight = crossbarY + 0.08;
+    const clothWidth = 1.72;
+    const clothHeight = 1.38;
+
+    lathe(stand, 0, 0, 0, [[0, 0], [0.105, 0], [0.12, 0.019], [0.09, 0.049],
+        [0.068, 0.056], [0.064, 0.118], [0.043, 0.14]], brass, 18);
+    add(new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.036, poleHeight, 14), darkWood), stand, 0, poleHeight * 0.5 + 0.03, 0);
+    blob(stand, 0, poleHeight + 0.10, 0, 0.046, 0.058, 0.046, brass, 16);
+    const rod = add(new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, clothWidth + 0.19, 12), darkWood),
+        stand, -clothWidth * 0.5 - 0.045, crossbarY, 0);
+    rod.rotation.z = Math.PI / 2;
+    const hardware = new THREE.SphereGeometry(0.023, 12, 8);
+    for (const x of [0.055, -clothWidth - 0.145]) add(new THREE.Mesh(hardware, brass), stand, x, crossbarY, 0);
+    const loop = new THREE.TorusGeometry(0.029, 0.006, 6, 14);
+    for (const x of [-0.14, 0.035 - clothWidth]) {
+        add(new THREE.Mesh(loop, brass), stand, x, crossbarY - 0.014, 0).rotation.y = Math.PI / 2;
+    }
+
+    const geometry = new THREE.PlaneGeometry(clothWidth, clothHeight, lowPower ? 9 : 16, lowPower ? 6 : 11);
+    const material = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false });
+    const cloth = add(new THREE.Mesh(geometry, material), stand, -clothWidth * 0.5 - 0.052,
+        crossbarY - 0.045 - clothHeight * 0.5, 0.006);
+    cloth.visible = false;
+    new THREE.ImageLoader().load(new URL('../../media/preview.webp', import.meta.url).href, (image) => {
+        const hem = 18;
+        const texture = makeTexture(image.naturalWidth + hem * 2, image.naturalHeight + hem * 2, (ctx, w, h) => {
+            const ground = ctx.createLinearGradient(0, 0, w, h);
+            ground.addColorStop(0, '#364755');
+            ground.addColorStop(0.6, '#243343');
+            ground.addColorStop(1, '#415567');
+            ctx.fillStyle = ground;
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(image, hem, hem);
+            ctx.strokeStyle = 'rgba(231,211,166,.88)';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(13, 13, w - 26, h - 26);
+            ctx.setLineDash([3, 5]);
+            ctx.strokeStyle = 'rgba(223,235,241,.48)';
+            ctx.strokeRect(7, 7, w - 14, h - 14);
+        });
+        material.map = texture;
+        material.needsUpdate = true;
+        cloth.visible = true;
+    });
+
+    const positions = geometry.getAttribute('position');
+    const uv = geometry.getAttribute('uv');
+    positions.setUsage(THREE.DynamicDrawUsage);
+    return {
+        place(aspect) {
+            stand.position.x = lerp(2.23, wideX, THREE.MathUtils.smoothstep(aspect, 0.5, 1));
+        },
+        update(time) {
+            if (!cloth.visible) return;
+            for (let i = 0; i < positions.count; i++) {
+                const across = 1 - uv.getX(i);
+                const drop = 1 - uv.getY(i);
+                const fold = Math.sin(across * Math.PI * 3 - time * 1.35 + drop * 1.5);
+                positions.setZ(i, drop * (0.014 + across * 0.022) * fold);
+            }
+            positions.needsUpdate = true;
+        }
+    };
+}
+
 export function createBixiWorld(c) {
     const { kit, THREE, lowPower, basePath, makeTexture, clamp01, easeOut, lerp, flat, add, group, blob, lathe, curve2, strip, screenLayer, vignetteAlpha, makeFalling, makeBackdrop, glow } = c;
     const g0 = new THREE.Group();
@@ -7,6 +81,7 @@ export function createBixiWorld(c) {
     const core = group(g0, -0.46, -0.28, 0);
     core.scale.setScalar(1.18);
     const materials = createBixiMaterials(c);
+    const teaBanner = createTeaBanner(c, core, materials.timber);
 
     const backdrop = makeBackdrop({
         top: '#8fb6d6', mid: '#d9ebf7', bottom: '#e9f4fb', accent: '#ffffff',
@@ -36,9 +111,10 @@ export function createBixiWorld(c) {
     let snowBankAspect = 0;
 
     function place(_camera, renderer) {
-        if (!snowBank.visible) return;
         renderer.getSize(viewSize);
         const aspect = viewSize.x / Math.max(1, viewSize.y);
+        teaBanner.place(aspect);
+        if (!snowBank.visible) return;
         if (aspect === snowBankAspect) return;
         snowBankAspect = aspect;
         const imageAspect = snowBankTexture.image.width / snowBankTexture.image.height;
@@ -491,6 +567,7 @@ export function createBixiWorld(c) {
 
     function update(dt, t) {
         core.position.x = window.innerWidth / Math.max(1, window.innerHeight) < 0.8 ? -0.15 : -0.46;
+        teaBanner.update(t);
         time = t;
         const ent = easeOut(enterE);
         backdrop.uniforms.uTime.value = t;

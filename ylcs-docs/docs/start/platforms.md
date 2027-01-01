@@ -8,12 +8,13 @@ description: 配置 Rachel 的目标平台、源集、平台入口、资源与�
 
 ## 目标平台
 
-构建模板按模块选项启用目标。客户端常见目标包括 Android、iOS、JVM Desktop、JS、WasmJS，以及 Windows、Linux、macOS 的 Kotlin/Native 桌面目标。
+构建模板按模块选项启用目标。客户端常见目标包括 Android、iOS、OpenHarmony、JVM Desktop、JS、WasmJS，以及 Windows、Linux、macOS 的 Kotlin/Native 桌面目标。
 
 | 目标 | 典型宿主 | 入口形态 |
 | --- | --- | --- |
 | Android | Android SDK | `ComposeApplication` + `ComposeActivity` |
 | iOS | macOS + Xcode | Swift 宿主 + `buildUIViewController()` |
+| OpenHarmony | OpenHarmony SDK 与 DevEco/Hvigor | ArkTS `EntryAbility` 与 Kotlin Compose 场景 |
 | JVM Desktop | 任意 JVM 宿主 | `PlatformApplication.run()` |
 | Web | 浏览器 | `ComposeViewport` |
 | Windows Native | Windows + MSVC | Native Bridge + `NativeWindow` |
@@ -41,6 +42,8 @@ rachel {
 
 `nativeDesktopTarget` 同时控制三个桌面 Native 目标；也可以分别使用 `windowsTarget`、`linuxTarget`、`macosTarget` 覆盖默认值。iOS 模拟器目标是否启用取决于宿主与模板配置。
 
+鸿蒙模块通过 `harmonyTarget = true` 请求 `ohosArm64` 目标，平台实现放在 `harmonyMain`。鸿蒙应用再以 `harmonyApplication {}` 声明 HAP 信息。[查看鸿蒙接入与构建](../native/adaptation.md)
+
 ## 源集划分
 
 推荐的源集形态：
@@ -51,7 +54,8 @@ commonMain
 ├─ webMain → jsMain / wasmJsMain
 └─ nativeMain
    ├─ iosMain
-   └─ nativeDesktopMain → windowsMain / linuxMain / macosMain
+   ├─ nativeDesktopMain → windowsMain / linuxMain / macosMain
+   └─ harmonyMain
 ```
 
 | 内容 | 应放置的位置 |
@@ -62,6 +66,7 @@ commonMain
 | 浏览器共享 | `webMain` |
 | Kotlin/Native 目标共享 | `nativeMain` |
 | Windows、Linux、macOS 的 Kotlin/Native 共享 | `nativeDesktopMain` |
+| OpenHarmony 平台实现 | `harmonyMain` |
 | 平台入口与系统 API | 对应平台源集 |
 
 !!! tip "优先下沉，而不是复制"

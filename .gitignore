@@ -49,6 +49,7 @@ ylcs-app/config/secret/
 !/gradle/application.properties
 
 # 文档
+!/ylcs-docs/docs/build/
 ylcs-docs/docs/overrides/*
 ylcs-docs/site/
 ylcs-docs/landpage/site/

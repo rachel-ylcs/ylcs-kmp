@@ -53,6 +53,8 @@ ylcs-kmp/
 ├─ ylcs-module/          # 公共框架：core、foundation、compose、cs、platform
 ├─ ylcs-app/             # 业务应用、示例、服务端与工具
 ├─ native-compose/       # 桌面 Native Compose 移植、适配与验证
+├─ open-harmony/         # 鸿蒙工具链、移植构建与验证
+├─ ylcs-adaptation/      # 上游库平台适配源码与补丁
 ├─ ylcs-docs/            # 本指南与生成页面入口
 └─ settings.gradle.kts   # 仓库身份、全局常量与模块注册
 ```
@@ -73,15 +75,16 @@ Kotlin Multiplatform 允许声明多个目标，但每个目标仍受宿主限�
 
 ## 环境校验与常见问题
 
-### 关闭本地 Native Compose
+### 按需关闭本地移植
 
-只开发 Android、桌面 JVM、Web、iOS 或独立 Native 模块时，可以在仓库根目录的 `local.properties` 中关闭此功能。
+只开发 Android、桌面 JVM、Web、iOS 或独立 Native 模块时，可以在仓库根目录的 `local.properties` 中关闭本地移植。
 
 ```properties
 rachel.native.compose=false
+rachel.harmony=false
 ```
 
-省略该项时默认开启，CI 会继续准备和构建完整的 Native Compose 移植。关闭后，Gradle 跳过移植源码同步、组合构建和桥插件的依赖重定向，移除 `:native-compose`、`:ylcs-app:native-desktop-app` 和 `:ylcs-app:mod-manager`。使用桥插件的 KMP 模块停用 Windows、Linux 和 macOS 的 Kotlin/Native 目标。iOS 继续使用官方依赖和其所需的共享源集。核心库、服务端等独立 Native 模块仍提供原有目标。
+两个开关默认开启，Gradle 的同名 `-P` 参数覆盖本地值。`rachel.native.compose=false` 会跳过桌面移植接入，`nativeCompose {}` 下的应用模块不加载。`rachel.harmony=false` 会跳过鸿蒙工作区与 HAP 应用入口。iOS、核心库和独立 Native 服务端沿用各自的目标配置。需要构建移植目标时，参阅[平台移植](../native/adaptation.md)。
 
 Android、桌面 JVM、Web 和 iOS 任务仍按各自的要求使用官方依赖和平台工具。桌面 JVM 文件选择器在构建 JNI 库时单独准备 SDL，两个模式都使用 `vendor/native-compose` 中的同一份 SDL 源码。构建 JNI 库或运行独立 Native 任务时仍需要相应的本机工具链。
 
@@ -118,7 +121,7 @@ cd ylcs-docs
 mkdocs serve
 ```
 
-构建站点前请确认 `docs/overrides` 目录存在；CI 会在生成示例页面前创建它。指南构建成功不代表示例页面已经生成。
+手写指南可独立构建。线上工作流会把示例和两套 Dokka API 产物汇入 `docs/overrides` 后再发布。详见[文档工程](../appendix/docs.md)。
 
 ## 下一步
 
